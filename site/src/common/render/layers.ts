@@ -110,7 +110,15 @@ export function renderSection(ctx: Ctx, layer: SiteLayer, dir: string): Html {
     ctx,
     layer,
     key,
-  )}</h1><p class="lede">${ctx.t('count.items', { n: pages.length })}</p>${abrirNoCatalogo(ctx, layer, pages)}</header>${buscaDaLista(ctx)}${groupedList(ctx, pages)}`;
+  )}</h1><p class="lede">${ctx.t('count.items', { n: pages.length })}</p>${abrirNoCatalogo(ctx, layer, pages)}</header>${introDaSecao(ctx, key)}${buscaDaLista(ctx)}${groupedList(ctx, pages)}`;
+}
+
+/** Editorial opening of a listing, for the folders that have one (spec ia-e-carreira-por-papel). */
+const INTRODUCOES: Record<string, string[]> = { 'ia-no-papel': ['1', '2', '3', '4'].map((n) => `ia_no_papel.intro.${n}`) };
+
+function introDaSecao(ctx: Ctx, key: string): Html {
+  const chaves = INTRODUCOES[key];
+  return chaves ? html`<section class="block">${chaves.map((c) => html`<p>${ctx.t(c)}</p>`)}</section>` : html``;
 }
 
 /** Local filter of a listing (spec palco-nas-paginas, Requirement 1.4): hidden until the script in Base.astro runs. */

@@ -11,6 +11,7 @@ import { SITE_LAYERS, SiteIndex, readData } from '@lib/kit';
 import { areaDeRota, siteRoutes } from '../../site/src/common/render/routes';
 import { renderJourneys, renderTrilha } from '../../site/src/journeys';
 import { secoesDaNota } from '../../site/src/common/render/entity';
+import { renderSection } from '../../site/src/common/render/layers';
 import { NOTAS_JOURNEYS } from '../../site/src/journeys/render/notas';
 import type { Ctx } from '../../site/src/common/render/util';
 import { makeT } from '../../site/src/common/i18n';
@@ -398,6 +399,18 @@ describe('IA no papel (spec ia-e-carreira-por-papel, R2, R5, R7, R9)', () => {
     const html = pagina('ia_no_dev');
     expect(html).toContain('Mais de uma fonte, lado a lado');
     expect(html).toContain('Dado de fora do Brasil');
+  });
+
+  it('o índice das notas tem título e abre com a narrativa, nos dois idiomas', () => {
+    for (const [locale, titulo, trecho] of [
+      ['pt-BR', 'IA no seu papel', 'veio para revolucionar'],
+      ['en', 'AI in your role', 'has arrived to revolutionize'],
+    ] as const) {
+      const html = String(renderSection(ctxOf(locale), 'journeys', 'journeys/ia-no-papel'));
+      expect(html).toContain(titulo);
+      expect(html).toContain(trecho);
+      expect(html).not.toContain('>ia-no-papel<');
+    }
   });
 
   it('nenhuma nota do piloto publica número lido só por fonte secundária', () => {
