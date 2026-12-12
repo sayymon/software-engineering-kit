@@ -395,6 +395,15 @@ describe('IA no papel (spec ia-e-carreira-por-papel, R2, R5, R7, R9)', () => {
     ]);
   });
 
+  it('as tarefas vêm agrupadas pelo que a IA faz e cada uma abre a tarefa no fluxo', () => {
+    const html = pagina('ia_no_dev');
+    const tarefas = html.slice(html.indexOf('id="ia-tarefas"'));
+    for (const grupo of ['A IA complementa', 'A IA substitui', 'Segue humana']) expect(tarefas).toContain(`<h3>${grupo} `);
+    expect(tarefas).toContain('/pt-BR/flows/bug/#no=bug_rep_t1_st2&amp;papel=dev');
+    expect(tarefas).not.toContain('<table');
+    expect(tarefas).not.toContain('Nível de evidência');
+  });
+
   it('mais de uma fonte aparece lado a lado, e o dado de fora do Brasil diz que é de fora', () => {
     const html = pagina('ia_no_dev');
     expect(html).toContain('Mais de uma fonte, lado a lado');

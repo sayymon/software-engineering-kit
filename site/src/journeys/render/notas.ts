@@ -298,17 +298,22 @@ function iaNoPapel(ctx: Ctx, page: Page): Html {
   const marcas = Array.isArray(d.tarefas) ? (d.tarefas as MarcaDeTarefa[]) : [];
   const relacionados = [...new Set(chaves.flatMap((k) => lista(k).flatMap((a) => a.relacionados ?? [])))];
   const etapas = etapasDoGuia(ctx);
-  // The evidence column only says something when a mark has published data behind it.
-  const comNivel = marcas.some((m) => m.leituras.some((l) => l.nivel_de_evidencia !== 'leitura_do_kit'));
-  const linhas = marcas.map((m) => {
+  const item = (m: MarcaDeTarefa): Html => {
     const etapa = etapas.get(m.subtarefa);
     const demanda = etapa?.demanda ? ctx.index.byId.get(etapa.demanda) : undefined;
-    return html`<tr><td>${etapa?.rotulo ?? m.subtarefa}${demanda ? html` <span class="muted">(${anchor(ctx, demanda)})</span>` : null}</td><td><span class="badge badge-strong">${ctx.t(
-      `ia.efeito.${m.efeito_da_ia}`,
-    )}</span></td>${comNivel ? html`<td>${leituras(ctx, m.leituras)}</td>` : null}<td>${momentos(ctx, m.momento)}</td></tr>`;
-  });
+    const rotulo = etapa?.rotulo ?? m.subtarefa;
+    // The flow page opens the step and lights up the role (`no` and `papel` of its fragment).
+    return demanda
+      ? html`<li>${anchor(ctx, demanda, rotulo, `no=${m.subtarefa}&papel=${String(d.papel)}`)} <span class="muted">(${demanda.nome})</span></li>`
+      : html`<li>${rotulo}</li>`;
+  };
   const tarefas = marcas.length
-    ? html`<p class="muted">${ctx.t('ia.tarefasLede')}</p><div class="table-wrap"><table><thead><tr><th>${ctx.t('ia.tarefa')}</th><th>${ctx.t('ia.efeito')}</th>${comNivel ? html`<th>${ctx.t('ia.nivel')}</th>` : null}<th>${ctx.t('ia.momento')}</th></tr></thead><tbody>${linhas}</tbody></table></div>`
+    ? html`<p class="muted">${ctx.t('ia.tarefasLede')}</p>${(['complementa', 'substitui', 'segue_humana'] as const).map((efeito) => {
+        const doEfeito = marcas.filter((m) => m.efeito_da_ia === efeito);
+        return doEfeito.length
+          ? html`<h3>${ctx.t(`ia.efeito.${efeito}`)} <span class="count">${doEfeito.length}</span></h3><ul class="links">${doEfeito.map(item)}</ul>`
+          : html``;
+      })}`
     : html``;
   // One date for the whole page: the oldest one, so no claim looks fresher than it is (R9).
   const datas = [String(d.verificado_em ?? ''), ...chaves.flatMap((k) => lista(k).map((a) => a.verificado_em)), ...marcas.map((m) => m.verificado_em)];
