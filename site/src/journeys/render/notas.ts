@@ -246,14 +246,18 @@ const selo = (ctx: Ctx, l: Leitura): Html =>
 const momentos = (ctx: Ctx, m?: string[]): Html => (m?.length ? html`${m.map((x) => html`<span class="badge">${ctx.t(`ia.momento.${x}`)}</span> `)}` : html``);
 
 function detalheDaLeitura(ctx: Ctx, l: Leitura): Html {
-  if (l.nivel_de_evidencia === 'leitura_do_kit') return html`<span class="muted">${ctx.t('ia.leituraDoKit')}</span>`;
   return html`<span class="muted">${l.url ? html`<a href="${l.url}" rel="noopener">${l.fonte ?? l.url}</a>` : (l.fonte ?? '')}. ${l.recorte ?? ''}${
     l.metodo ? html` ${ctx.t('ia.metodo')}: ${l.metodo}.` : null
   }${l.fora_do_brasil ? html` ${ctx.t('ia.foraDoBrasil')}` : null}</span>`;
 }
 
-/** One reading: the badge and its source. Two or more are the sources that diverge or add up, side by side. */
-function leituras(ctx: Ctx, ls: Leitura[]): Html {
+/**
+ * The sources of a claim: the badge and the source; two or more sit side by side. A claim that is only the kit's own reading
+ * carries no mark (owner's decision of 2026-12-12): what has a badge is published data or a projection.
+ */
+function leituras(ctx: Ctx, todas: Leitura[]): Html {
+  const ls = todas.filter((l) => l.nivel_de_evidencia !== 'leitura_do_kit');
+  if (ls.length === 0) return html``;
   if (ls.length === 1) return html`<p>${selo(ctx, ls[0] as Leitura)} ${detalheDaLeitura(ctx, ls[0] as Leitura)}</p>`;
   return html`<p class="muted">${ctx.t('ia.divergem')}</p><div class="table-wrap"><table><thead><tr><th>${ctx.t('ia.nivel')}</th><th>${ctx.t('ia.fonteERecorte')}</th></tr></thead><tbody>${ls.map(
     (l) => html`<tr><td>${selo(ctx, l)}</td><td>${detalheDaLeitura(ctx, l)}</td></tr>`,
@@ -261,30 +265,59 @@ function leituras(ctx: Ctx, ls: Leitura[]): Html {
 }
 
 function afirmacoes(ctx: Ctx, lista: Afirmacao[]): Html {
+  if (lista.length === 0) return html``;
   return html`<ul class="links ia-afirmacoes">${lista.map(
     (a) =>
       html`<li><p>${inline(ctx, a.texto)}</p><p>${momentos(ctx, a.momento)}</p>${leituras(ctx, a.leituras)}${
         a.oQueFazer ? html`<p><strong>${ctx.t('ia.oQueFazer')}:</strong> ${inline(ctx, a.oQueFazer)}</p>` : null
-      }${a.relacionados?.length ? html`<p class="muted">${ctx.t('ia.relacionados')}: ${linkList(ctx, a.relacionados)}</p>` : null}<p class="muted">${ctx.t('ia.verificadoEm')} ${a.verificado_em}</p></li>`,
+      }</li>`,
   )}</ul>`;
+}
+
+/** A section with an id, so the side index "On this page" of the note can link to it. */
+const secaoComAncora = (id: string, titulo: string, corpo: Html): Html =>
+  corpo.__html.trim() ? html`<section class="block"><h2 id="${id}">${titulo}</h2>${corpo}</section>` : html``;
+
+type EtapaDoGuia = { rotulo: string; demanda?: string };
+
+/** Label and demand of each step of the flows, by the step id: the guide is the only list of tasks (R5). */
+function etapasDoGuia(ctx: Ctx): Map<string, EtapaDoGuia> {
+  const doc = ctx.doc() as unknown as {
+    raias?: Array<{ id: string; demanda?: string }>;
+    decisoes?: Array<{ raia: string; subtarefas?: Array<{ id: string; rotulo: string }> }>;
+  };
+  const demanda = new Map((doc.raias ?? []).map((r) => [r.id, r.demanda]));
+  return new Map((doc.decisoes ?? []).flatMap((n) => (n.subtarefas ?? []).map((s) => [s.id, { rotulo: s.rotulo, demanda: demanda.get(n.raia) }] as const)));
 }
 
 /** Page of "AI at work of a role" (spec ia-e-carreira-por-papel, R1 to R9): the four perspectives, the mark of each task and the evidence of each claim. */
 function iaNoPapel(ctx: Ctx, page: Page): Html {
   const d = page.entity.data;
+  const chaves = ['muda_o_trabalho', 'ganha_relevancia', 'riscos', 'caminhos'] as const;
   const lista = (k: string): Afirmacao[] => (Array.isArray(d[k]) ? (d[k] as Afirmacao[]) : []);
   const marcas = Array.isArray(d.tarefas) ? (d.tarefas as MarcaDeTarefa[]) : [];
+  const relacionados = [...new Set(chaves.flatMap((k) => lista(k).flatMap((a) => a.relacionados ?? [])))];
+  const etapas = etapasDoGuia(ctx);
+  // The evidence column only says something when a mark has published data behind it.
+  const comNivel = marcas.some((m) => m.leituras.some((l) => l.nivel_de_evidencia !== 'leitura_do_kit'));
   const linhas = marcas.map((m) => {
-    const p = ctx.index.byId.get(m.subtarefa);
-    return html`<tr><td>${p ? anchor(ctx, p) : m.subtarefa}</td><td><span class="badge badge-strong">${ctx.t(`ia.efeito.${m.efeito_da_ia}`)}</span></td><td>${selo(ctx, m.leituras[0] as Leitura)}</td><td>${momentos(ctx, m.momento)}</td></tr>`;
+    const etapa = etapas.get(m.subtarefa);
+    const demanda = etapa?.demanda ? ctx.index.byId.get(etapa.demanda) : undefined;
+    return html`<tr><td>${etapa?.rotulo ?? m.subtarefa}${demanda ? html` <span class="muted">(${anchor(ctx, demanda)})</span>` : null}</td><td><span class="badge badge-strong">${ctx.t(
+      `ia.efeito.${m.efeito_da_ia}`,
+    )}</span></td>${comNivel ? html`<td>${leituras(ctx, m.leituras)}</td>` : null}<td>${momentos(ctx, m.momento)}</td></tr>`;
   });
   const tarefas = marcas.length
-    ? html`<p class="muted">${ctx.t('ia.tarefasLede')}</p><div class="table-wrap"><table><thead><tr><th>${ctx.t('ia.tarefa')}</th><th>${ctx.t('ia.efeito')}</th><th>${ctx.t('ia.nivel')}</th><th>${ctx.t('ia.momento')}</th></tr></thead><tbody>${linhas}</tbody></table></div>`
+    ? html`<p class="muted">${ctx.t('ia.tarefasLede')}</p><div class="table-wrap"><table><thead><tr><th>${ctx.t('ia.tarefa')}</th><th>${ctx.t('ia.efeito')}</th>${comNivel ? html`<th>${ctx.t('ia.nivel')}</th>` : null}<th>${ctx.t('ia.momento')}</th></tr></thead><tbody>${linhas}</tbody></table></div>`
     : html``;
-  const fatos = dl([[ctx.t('ia.verificadoEm'), html`${String(d.verificado_em ?? '')}`]]);
-  return html`<p class="muted">${ctx.t('ia.aviso')}</p>${fatos}${(['muda_o_trabalho', 'ganha_relevancia', 'riscos', 'caminhos'] as const).map((k) =>
-    section(ctx.t(`ia.secao.${k}`), afirmacoes(ctx, lista(k))),
-  )}${section(ctx.t('ia.secao.tarefas'), tarefas)}`;
+  // One date for the whole page: the oldest one, so no claim looks fresher than it is (R9).
+  const datas = [String(d.verificado_em ?? ''), ...chaves.flatMap((k) => lista(k).map((a) => a.verificado_em)), ...marcas.map((m) => m.verificado_em)];
+  const verificado = datas.filter(Boolean).sort()[0] ?? '';
+  return html`<p class="muted">${ctx.t('ia.aviso')}</p>${chaves.map((k) => secaoComAncora(`ia-${k}`, ctx.t(`ia.secao.${k}`), afirmacoes(ctx, lista(k))))}${secaoComAncora(
+    'ia-relacionados',
+    ctx.t('ia.relacionados'),
+    relacionados.length ? linkList(ctx, relacionados) : html``,
+  )}${secaoComAncora('ia-tarefas', ctx.t('ia.secao.tarefas'), tarefas)}<p class="muted">${ctx.t('ia.verificadoEm')} ${verificado}</p>`;
 }
 
 export const NOTAS_JOURNEYS: NotasPorTipo = {

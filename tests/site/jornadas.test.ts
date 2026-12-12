@@ -5,10 +5,12 @@
 // followed by its Fonte_e_Data (or the Marcador_Nao_Verificado) and the "sem jornada" marker.
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { loadGuideDoc } from '@lib/flows/guide';
 import { loadContent } from '@lib/kit';
 import { SITE_LAYERS, SiteIndex, readData } from '@lib/kit';
 import { areaDeRota, siteRoutes } from '../../site/src/common/render/routes';
 import { renderJourneys, renderTrilha } from '../../site/src/journeys';
+import { secoesDaNota } from '../../site/src/common/render/entity';
 import { NOTAS_JOURNEYS } from '../../site/src/journeys/render/notas';
 import type { Ctx } from '../../site/src/common/render/util';
 import { makeT } from '../../site/src/common/i18n';
@@ -23,6 +25,7 @@ const ctxOf = (locale: 'pt-BR' | 'en'): Ctx => {
     t: makeT(locale),
     href: (r: string) => `/${locale}/${r}/`,
     data: <T>(name: string) => readData<T>(content, name),
+    doc: () => loadGuideDoc(`${content}/guide`),
   } as unknown as Ctx;
 };
 
@@ -367,9 +370,28 @@ describe('IA no papel (spec ia-e-carreira-por-papel, R2, R5, R7, R9)', () => {
 
   it('o selo de evidência aparece em texto ao lado da afirmação, com a data e as quatro perspectivas', () => {
     const html = pagina('ia_no_dev');
-    for (const rotulo of ['Medido', 'Projeção', 'Leitura do kit', 'Verificado em']) expect(html).toContain(rotulo);
+    for (const rotulo of ['Medido', 'Projeção', 'Verificado em']) expect(html).toContain(rotulo);
     for (const secao of ['Como a IA muda o trabalho', 'O que se torna mais relevante', 'Riscos', 'Caminhos', 'Tarefa por tarefa'])
       expect(html).toContain(secao);
+  });
+
+  it('a data e os relacionados aparecem uma vez, a leitura do kit não tem legenda e o índice lateral tem os tópicos', () => {
+    const html = pagina('ia_no_dev');
+    expect(html.match(/Verificado em/g)).toHaveLength(1);
+    expect(html.match(/Relacionados/g)).toHaveLength(1);
+    expect(html).not.toContain('Opinião do kit');
+    expect(html).not.toContain('Leitura do kit');
+    expect(html).toContain('Coletar logs, rastros e métricas');
+    expect(html).not.toMatch(/>bug_[a-z0-9_]+</);
+    expect(html.indexOf('id="ia-relacionados"')).toBeLessThan(html.indexOf('id="ia-tarefas"'));
+    expect(secoesDaNota(html).map((s) => s.id)).toEqual([
+      'ia-muda_o_trabalho',
+      'ia-ganha_relevancia',
+      'ia-riscos',
+      'ia-caminhos',
+      'ia-relacionados',
+      'ia-tarefas',
+    ]);
   });
 
   it('mais de uma fonte aparece lado a lado, e o dado de fora do Brasil diz que é de fora', () => {
