@@ -4,7 +4,7 @@
 
 Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 
-## Ativa (6)
+## Ativa (4)
 
 | Spec | Detalhe |
 |---|---|
@@ -12,8 +12,6 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [experiencia-por-papel](experiencia-por-papel/) | desde 2026-12-07, aprovada pelo dono (ver "Decisões do dono em 2026-12-07"). |
 | [formacao-e-certificacoes](formacao-e-certificacoes/) | desde 2026-12-08, aprovada pelo dono. Levantamento em `docs/registros/pesquisas/formacao-e-certificacoes.md`. |
 | [ia-e-carreira-por-papel](ia-e-carreira-por-papel/) | desde 2026-12-08, pedida e aprovada pelo dono. |
-| [precos-automatizados](precos-automatizados/) | desde 2026-12-02, aprovada pelo dono (decisões no design). Nasce da dívida DT-21 e do fecho da spec `precos-refinados`. |
-| [servidor-mcp](servidor-mcp/) | desde 2026-12-08, aprovada pelo dono (pacote `sek-mcp`). Rascunho em 2026-12-03, decidido pelo dono como direção no ADR 0012. Em 2026-12-08 o dono decidiu distribuição (npm, pela release) e idiomas (pt-BR e en), e depois trocou a leitura pela tag por uma cópia local baixada sob demanda, com ferramenta de sincronização, nomes em inglês, uma ferramenta para sugerir enriquecer o kit por issue ou PR e convite para dar estrela no repositório; design e tarefas para revisão. Nenhum código foi escrito. Em 2026-12-08, depois das tarefas 1 a 6, o dono ampliou o escopo: o servidor guia qualquer demanda pelo perfil de quem usa, com dicas de economia, assume papéis para simular ritos, conversas e entrevistas, afere proficiência de forma interativa e ganha uma página no site, ao lado do Ecossistema 3D (escopos 9 a 13). |
 
 ## Rascunho (20)
 
@@ -40,7 +38,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [renderizador-de-diagramas](renderizador-de-diagramas/) | em 2026-12-02, decidido pelo dono como direção no ADR 0004. Nenhum código foi escrito. |
 | [sessao-editorial](sessao-editorial/) |  |
 
-## Concluída (33)
+## Concluída (35)
 
 | Spec | Detalhe |
 |---|---|
@@ -69,12 +67,14 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [nucleo-do-engenheiro](nucleo-do-engenheiro/) | em 2026-11-28 (PR #12, v2.0.0). |
 | [palco-nas-paginas](palco-nas-paginas/) | em 2026-11-29 (PR #17). |
 | [porte-guia-typescript](porte-guia-typescript/) | em 2026-11-25 (PR #8). |
+| [precos-automatizados](precos-automatizados/) | em 2026-12-13 (ativa desde 2026-12-02, aprovada pelo dono, decisões no design). Nasce da dívida DT-21 e do fecho da spec `precos-refinados`. |
 | [precos-refinados](precos-refinados/) | em 2026-12-02 (PRs #50 a #65). Segue na spec precos-automatizados. |
 | [rbac](rbac/) | em 2026-11-28 (PR #12, v2.0.0). |
 | [renomeacao-software-engineering-kit](renomeacao-software-engineering-kit/) | em 2026-12-10 (PRs #248 a #253, releases `v2.7.0` e `v2.7.1`, `sek-mcp` no npm). Ativa desde 2026-12-09, quando o dono mandou seguir as etapas 1 e 2 e renomear o repositório no mesmo dia, para publicar o sek-mcp em seguida. |
 | [revisao-editorial-agnostica](revisao-editorial-agnostica/) | em 2026-12-07 (tarefas 0 a 11; entre os PRs, #28, #30 a #34, #36 e #38). A exibição dos destaques (requisito 3.6) saiu da tela pela decisão D18 (PR #167), com os dados mantidos; a volta é assunto da spec `recomendacao-e-selos`. A definição dos critérios segue fora do escopo (DT-13). |
 | [security-context-catalog](security-context-catalog/) | em 2026-11-28 (PR #12, v2.0.0). Testes estruturais e revisão humana movidos para a dívida DT-18. |
 | [seguranca-ofensiva-e-confiavel](seguranca-ofensiva-e-confiavel/) | em 2026-11-30 (PR #19). |
+| [servidor-mcp](servidor-mcp/) | em 2026-12-13 a pedido do dono, com a primeira rodada dos evals com modelo na dívida DT-38. Ativa desde 2026-12-08, aprovada pelo dono (pacote `sek-mcp`). Rascunho em 2026-12-03, decidido pelo dono como direção no ADR 0012. Em 2026-12-08 o dono decidiu distribuição (npm, pela release) e idiomas (pt-BR e en), e depois trocou a leitura pela tag por uma cópia local baixada sob demanda, com ferramenta de sincronização, nomes em inglês, uma ferramenta para sugerir enriquecer o kit por issue ou PR e convite para dar estrela no repositório; design e tarefas para revisão. Em 2026-12-08, depois das tarefas 1 a 6, o dono ampliou o escopo: o servidor guia qualquer demanda pelo perfil de quem usa, com dicas de economia, assume papéis para simular ritos, conversas e entrevistas, afere proficiência de forma interativa e ganha uma página no site, ao lado do Ecossistema 3D (escopos 9 a 13). |
 | [telas-largas](telas-largas/) | em 2026-12-01 (PR #25, v2.2.0). Aprovada em 2026-11-30 com tipografia fluida, som gerado + rádio e as três melhorias visuais. |
 | [testes-por-area](testes-por-area/) | em 2026-11-29 (PR #17). |
 
