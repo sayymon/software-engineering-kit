@@ -1,0 +1,86 @@
+# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Tom aprovado no piloto pelo dono em 2026-12-12; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
+id: ia_no_tech_lead
+tipo: ia_no_papel
+nome: "IA no trabalho de Tech Lead"
+descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem lidera o trabalho técnico do time."
+publico: false
+papel: tech_lead
+verificado_em: '2026-12-12'
+tarefas:
+- subtarefa: com_set_t3_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: feat_cls_t1_st4
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: doc_pla_t1_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: tqa_est_t3_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: com_set_t2_st1
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: inc_cmd_t4_st1
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+muda_o_trabalho:
+- texto: "Parte do trabalho passa a ser repartida entre pessoas e agentes. Revisar, definir limites e garantir coerência ocupa mais tempo do que escrever código."
+  momento: [comecando, experiente]
+  oQueFazer: "Combine com o time o que um agente pode fazer sozinho, o que pede revisão e o que só uma pessoa decide."
+  relacionados:
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+ganha_relevancia:
+- texto: "Especificar tarefas sem ambiguidade, conduzir revisão e formar quem está começando ganham peso."
+  momento: [comecando, experiente]
+  relacionados:
+  - "[[competencia_soft_skills|Soft skills]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+- texto: "Sustentar decisões técnicas e ensinar o time a usar IA com critério ampliam a influência."
+  momento: [experiente]
+  relacionados:
+  - "[[jornada_staff|De executor a referência]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+riscos:
+- texto: "Mais código gerado aumenta a fila de revisão e a dívida técnica. Sem critério, o time entrega rápido e entende pouco o que entregou."
+  momento: [comecando, experiente]
+  oQueFazer: "Meça falhas em produção e retrabalho junto com a velocidade, e limite o tamanho das mudanças."
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+caminhos:
+- texto: "Seguir a trilha técnica (staff e arquitetura) ou a de gestão."
+  momento: [experiente]
+  relacionados:
+  - "[[arquiteto|Arquiteto]]"
+  - "[[gerente_de_engenharia|Gerente de engenharia]]"
+  - "[[jornada_staff|De executor a referência]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'

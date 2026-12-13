@@ -56,13 +56,41 @@ export const ASSUNTOS: readonly Assunto[] = [
   { id: 'arquitetura', nome: 'arquitetura', fala: /arquitetura|system design/, categorias: ['system_design_arquitetura'], termos: /arquitet|architect/ },
 ];
 
-export const assuntoPorId = (id: string | undefined): Assunto | undefined => ASSUNTOS.find((a) => a.id === id);
+export interface AssuntoDaCategoria {
+  id: string;
+  nome: string;
+  aliases: string[];
+}
+
+const escapar = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Subjects derived from the categories of the kit: the name and the aliases of a category are how a person names it. */
+export function assuntosDasCategorias(categorias: readonly AssuntoDaCategoria[]): Assunto[] {
+  return categorias.flatMap((c) => {
+    const nomes = [c.nome, ...c.aliases].map((n) => normalizar(n).replace(/\s*\(.*\)/, '')).filter((n) => n.length >= 3);
+    if (!nomes.length) return [];
+    const alternativas = [...new Set(nomes)]
+      .sort((a, b) => b.length - a.length)
+      .map(escapar)
+      .join('|');
+    return [{ id: c.id, nome: c.nome, fala: new RegExp(`\\b(?:${alternativas})\\b`), categorias: [c.id], termos: new RegExp(`\\b(?:${alternativas})\\b`) }];
+  });
+}
+
+export const assuntoPorId = (id: string | undefined, derivados: readonly Assunto[] = []): Assunto | undefined =>
+  ASSUNTOS.find((a) => a.id === id) ?? derivados.find((a) => a.id === id);
 
 const deEntrada = (i: ItemDoGuia): boolean => i.tipo === 'certificacao' && /practitioner|fundamental/.test(normalizar(i.nome));
 
 /** Items of the given types and subject, the strongest match first. */
-export function listar(indice: readonly ItemDoGuia[], tipos: readonly string[], assunto?: string, perfil: Perfil = {}): ItemDoGuia[] {
-  const a = assuntoPorId(assunto);
+export function listar(
+  indice: readonly ItemDoGuia[],
+  tipos: readonly string[],
+  assunto?: string,
+  perfil: Perfil = {},
+  derivados: readonly Assunto[] = [],
+): ItemDoGuia[] {
+  const a = assuntoPorId(assunto, derivados);
   const pontos = (i: ItemDoGuia): number => {
     if (!a) return 1;
     if (a.grupo) return i.grupos.includes(a.grupo) ? 1 : 0;

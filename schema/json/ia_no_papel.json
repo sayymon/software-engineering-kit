@@ -1,0 +1,558 @@
+{
+  "title": "ia_no_papel",
+  "x-translatable": [
+    "nome",
+    "descricao",
+    "body",
+    "tarefas",
+    "muda_o_trabalho",
+    "ganha_relevancia",
+    "riscos",
+    "caminhos"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+    },
+    "nome": {
+      "type": "string",
+      "minLength": 1
+    },
+    "descricao": {
+      "type": "string"
+    },
+    "publico": {
+      "default": false,
+      "type": "boolean"
+    },
+    "fontes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "livro",
+              "artigo",
+              "curso",
+              "video"
+            ]
+          },
+          "titulo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "link": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status_revisao": {
+            "type": "string",
+            "enum": [
+              "pendente",
+              "em_revisao",
+              "revisada"
+            ]
+          },
+          "proxima_revisao": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "id",
+          "tipo",
+          "titulo",
+          "link",
+          "status_revisao",
+          "proxima_revisao"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "fonte_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dataVerificacao": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "guia_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+      }
+    },
+    "tipo": {
+      "type": "string",
+      "const": "ia_no_papel"
+    },
+    "papel": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+    },
+    "verificado_em": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "tarefas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "subtarefa": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+          },
+          "efeito_da_ia": {
+            "type": "string",
+            "enum": [
+              "substitui",
+              "complementa",
+              "segue_humana"
+            ]
+          },
+          "momento": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "comecando",
+                "experiente"
+              ]
+            }
+          },
+          "leituras": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "nivel_de_evidencia": {
+                  "type": "string",
+                  "enum": [
+                    "medido",
+                    "projecao",
+                    "leitura_do_kit"
+                  ]
+                },
+                "fonte": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https:\\/\\/\\S+$"
+                },
+                "recorte": {
+                  "type": "string"
+                },
+                "metodo": {
+                  "type": "string"
+                },
+                "fora_do_brasil": {
+                  "type": "boolean"
+                },
+                "fonte_secundaria": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "nivel_de_evidencia"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "verificado_em": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "subtarefa",
+          "efeito_da_ia",
+          "leituras",
+          "verificado_em"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "muda_o_trabalho": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "texto": {
+            "type": "string",
+            "minLength": 1
+          },
+          "momento": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "comecando",
+                "experiente"
+              ]
+            }
+          },
+          "oQueFazer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relacionados": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
+            }
+          },
+          "leituras": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "nivel_de_evidencia": {
+                  "type": "string",
+                  "enum": [
+                    "medido",
+                    "projecao",
+                    "leitura_do_kit"
+                  ]
+                },
+                "fonte": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https:\\/\\/\\S+$"
+                },
+                "recorte": {
+                  "type": "string"
+                },
+                "metodo": {
+                  "type": "string"
+                },
+                "fora_do_brasil": {
+                  "type": "boolean"
+                },
+                "fonte_secundaria": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "nivel_de_evidencia"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "verificado_em": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "texto",
+          "leituras",
+          "verificado_em"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ganha_relevancia": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "texto": {
+            "type": "string",
+            "minLength": 1
+          },
+          "momento": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "comecando",
+                "experiente"
+              ]
+            }
+          },
+          "oQueFazer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relacionados": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
+            }
+          },
+          "leituras": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "nivel_de_evidencia": {
+                  "type": "string",
+                  "enum": [
+                    "medido",
+                    "projecao",
+                    "leitura_do_kit"
+                  ]
+                },
+                "fonte": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https:\\/\\/\\S+$"
+                },
+                "recorte": {
+                  "type": "string"
+                },
+                "metodo": {
+                  "type": "string"
+                },
+                "fora_do_brasil": {
+                  "type": "boolean"
+                },
+                "fonte_secundaria": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "nivel_de_evidencia"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "verificado_em": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "texto",
+          "leituras",
+          "verificado_em"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "riscos": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "texto": {
+            "type": "string",
+            "minLength": 1
+          },
+          "momento": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "comecando",
+                "experiente"
+              ]
+            }
+          },
+          "oQueFazer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relacionados": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
+            }
+          },
+          "leituras": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "nivel_de_evidencia": {
+                  "type": "string",
+                  "enum": [
+                    "medido",
+                    "projecao",
+                    "leitura_do_kit"
+                  ]
+                },
+                "fonte": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https:\\/\\/\\S+$"
+                },
+                "recorte": {
+                  "type": "string"
+                },
+                "metodo": {
+                  "type": "string"
+                },
+                "fora_do_brasil": {
+                  "type": "boolean"
+                },
+                "fonte_secundaria": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "nivel_de_evidencia"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "verificado_em": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "texto",
+          "leituras",
+          "verificado_em"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "caminhos": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "texto": {
+            "type": "string",
+            "minLength": 1
+          },
+          "momento": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "comecando",
+                "experiente"
+              ]
+            }
+          },
+          "oQueFazer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relacionados": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
+            }
+          },
+          "leituras": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "nivel_de_evidencia": {
+                  "type": "string",
+                  "enum": [
+                    "medido",
+                    "projecao",
+                    "leitura_do_kit"
+                  ]
+                },
+                "fonte": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https:\\/\\/\\S+$"
+                },
+                "recorte": {
+                  "type": "string"
+                },
+                "metodo": {
+                  "type": "string"
+                },
+                "fora_do_brasil": {
+                  "type": "boolean"
+                },
+                "fonte_secundaria": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "nivel_de_evidencia"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "verificado_em": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "texto",
+          "leituras",
+          "verificado_em"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "id",
+    "nome",
+    "tipo",
+    "papel",
+    "verificado_em",
+    "muda_o_trabalho",
+    "ganha_relevancia",
+    "riscos",
+    "caminhos"
+  ],
+  "additionalProperties": false
+}

@@ -43,6 +43,13 @@ function porDemanda(ctx: Ctx, papel: string): PorDemanda[] {
   }));
 }
 
+/** "AI and your role" (spec ia-e-carreira-por-papel, task 5): the role page only links to the note of the role, without repeating it. */
+export function iaDoPapel(ctx: Ctx, papel: string): Html {
+  const nota = ctx.index.ofTipo('ia_no_papel').find((n) => n.entity.data.papel === papel);
+  if (!nota) return html``;
+  return html`<section><h2 id="ia-e-o-seu-papel">${ctx.t('ia.secaoDoPapel')}</h2><p><a href="${ctx.href(nota.route)}">${ctx.t('ia.verNoPapel')}</a></p></section>`;
+}
+
 export function corpoDoPapel(ctx: Ctx, page: Page, campos: Campos): Html {
   const d = page.entity.data;
   const papel = idDoGuiaDoPapel(page.id);
@@ -71,7 +78,7 @@ export function corpoDoPapel(ctx: Ctx, page: Page, campos: Campos): Html {
     html`<section><h2 id="recebo-e-entrego">${ctx.t('papel.recebe_entrega')}</h2><details><summary>${ctx.t('flow.mapa.recebe')} <span class="count">${recebe.length}</span></summary><p>${recebe.join(
       ', ',
     )}</p></details><details><summary>${ctx.t('flow.mapa.entrega')} <span class="count">${entrega.length}</span></summary><p>${entrega.join(', ')}</p></details></section>`
-  }${relations(ctx, d, campos.rels)}`;
+  }${iaDoPapel(ctx, papel)}${relations(ctx, d, campos.rels)}`;
 }
 
 /**

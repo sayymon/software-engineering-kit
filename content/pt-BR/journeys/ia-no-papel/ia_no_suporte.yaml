@@ -1,0 +1,122 @@
+# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Piloto aprovado pelo dono em 2026-12-12; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
+id: ia_no_suporte
+tipo: ia_no_papel
+nome: "IA no trabalho de Suporte"
+descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem atende e comunica com usuários."
+publico: false
+papel: suporte
+verificado_em: '2026-12-11'
+tarefas:
+- subtarefa: bug_rep_t1_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+- subtarefa: bug_rep_t2_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+- subtarefa: bug_tri_t8_st3
+  efeito_da_ia: substitui
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+- subtarefa: bug_cor_t3_st3
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+- subtarefa: bug_ent_t6_st3
+  efeito_da_ia: substitui
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+muda_o_trabalho:
+- texto: "Respostas de rotina e avisos a quem reportou passam a ser redigidos com ajuda da IA. Reunir contexto, decidir o que pedir a mais e avaliar o tom continuam com a pessoa."
+  momento: [comecando, experiente]
+  oQueFazer: "Use a IA para o rascunho do aviso e confira fatos, versão e promessas antes de enviar."
+  relacionados:
+  - "[[competencia_soft_skills|Soft skills]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'
+- texto: "A base de conhecimento vira insumo da automação: quem a mantém atualizada define a qualidade das respostas."
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'
+ganha_relevancia:
+- texto: "Diagnóstico, escuta e comunicação clara em situações difíceis ganham peso, porque o caso fácil é o que se automatiza."
+  momento: [comecando, experiente]
+  oQueFazer: "Pratique reunir evidência reproduzível do relato antes de passar ao time técnico."
+  relacionados:
+  - "[[competencia_soft_skills|Soft skills]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'
+- texto: "Curadoria da base de conhecimento e leitura de padrões nos relatos (o que se repete, o que é defeito novo) ampliam o escopo de quem tem experiência."
+  momento: [experiente]
+  relacionados:
+  - "[[jornada_staff|De executor a referência]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'
+riscos:
+- texto: "A projeção oficial dos EUA para suporte ao usuário é de queda de 3% entre 2025 e 2035, contra crescimento de 3% na média das ocupações. A própria fonte aponta ferramentas automatizadas, como chatbots, como razão. É projeção, não efeito medido."
+  momento: [comecando, experiente]
+  oQueFazer: "Aproxime-se do trabalho que a automação não resolve: casos complexos, diagnóstico e relação com o produto."
+  leituras:
+  - nivel_de_evidencia: "projecao"
+    fonte: "BLS, Occupational Outlook Handbook: especialistas em suporte de informática"
+    url: "https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm"
+    recorte: "EUA, 2025 a 2035, suporte ao usuário -3% contra +3% na média das ocupações; o texto da fonte aponta ferramentas automatizadas, como chatbots, como razão"
+    metodo: "Projeção oficial de emprego por ocupação; o método completo está na página da fonte e não foi reproduzido aqui"
+    fora_do_brasil: true
+  verificado_em: '2026-12-12'
+- texto: "Em ocupações expostas à IA, quem está começando contrata menos do que o esperado: nos EUA, pessoas de 22 a 25 anos; no Brasil, de 18 a 29. Quem tem mais experiência não mostra diferença comparável. São indícios descritivos, não causais, e o dado brasileiro não é por ocupação de suporte."
+  momento: [comecando]
+  oQueFazer: "Construa o que a automação entrega mal: reunir contexto, diagnosticar e explicar com clareza."
+  relacionados:
+  - "[[competencia_soft_skills|Soft skills]]"
+  leituras:
+  - nivel_de_evidencia: "medido"
+    fonte: "Brynjolfsson, Chandar e Chen, \"Canaries in the Coal Mine?\" (Stanford Digital Economy Lab, agosto de 2026)"
+    url: "https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf"
+    recorte: "EUA, folha de pagamento da ADP até junho de 2026, pessoas de 22 a 25 anos em ocupações expostas; os autores chamam de indício descritivo, não causal"
+    fora_do_brasil: true
+  - nivel_de_evidencia: "medido"
+    fonte: "Daniel Duque, FGV IBRE (27 de abril de 2026)"
+    url: "https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre"
+    recorte: "Brasil, PNAD Contínua de 2022T1 a 2025T2, diferenças em diferenças, 18 a 29 anos nos perfis mais expostos; artigo de blog de pesquisador, sem recorte por ocupação de software"
+  verificado_em: '2026-12-12'
+- texto: "Tarefa exposta não é pessoa substituída: o risco é maior para quem só faz respostas de rotina e menor para quem diagnostica e conduz o caso até o fim."
+  momento: [comecando, experiente]
+  oQueFazer: "Assuma casos até o fim e registre o diagnóstico, para mostrar o que só a pessoa fez."
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'
+caminhos:
+- texto: "Permanecer e aprofundar: suporte de segunda linha, diagnóstico técnico e comunicação de incidentes."
+  momento: [experiente]
+  relacionados:
+  - "[[competencia_soft_skills|Soft skills]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'
+- texto: "Migrar para um papel próximo: QA (reprodução e exploração), SRE (incidentes) ou produto (leitura de relatos e priorização)."
+  momento: [comecando, experiente]
+  oQueFazer: "No fluxo de bug, veja as tarefas de QA em que o suporte já apoia e comece por elas."
+  relacionados:
+  - "[[qa|QA]]"
+  - "[[sre|SRE]]"
+  - "[[pm|PM]]"
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'

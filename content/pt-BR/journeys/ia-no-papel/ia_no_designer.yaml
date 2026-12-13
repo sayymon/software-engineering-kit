@@ -1,0 +1,89 @@
+# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Tom aprovado no piloto pelo dono em 2026-12-12; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
+id: ia_no_designer
+tipo: ia_no_papel
+nome: "IA no trabalho de Design"
+descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem desenha a experiência."
+publico: false
+papel: designer
+verificado_em: '2026-12-12'
+tarefas:
+- subtarefa: feat_spc_t6_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: feat_spc_t6_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: feat_lev_t1_st6
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+muda_o_trabalho:
+- texto: "Variações de tela e protótipos ficam rápidos. Observar o trabalho real, entender o problema e escolher continuam humanos."
+  momento: [comecando, experiente]
+  oQueFazer: "Gere várias opções, descarte a maioria e teste as que sobram com pessoas."
+  relacionados:
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+ganha_relevancia:
+- texto: "Pesquisa com usuários, acessibilidade, coerência do sistema de design e critério de qualidade ganham peso."
+  momento: [comecando, experiente]
+  oQueFazer: "Confira a acessibilidade do que foi gerado, sem confiar que já veio certo."
+  relacionados:
+  - "[[competencia_soft_skills|Soft skills]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+riscos:
+- texto: "A projeção oficial dos EUA para design de interfaces web e digitais é de crescimento de 6% entre 2025 e 2035, contra 3% na média das ocupações. A mesma página avisa que a IA pode frear o crescimento do emprego no grupo de desenvolvimento web. É projeção, não efeito medido."
+  momento: [comecando, experiente]
+  oQueFazer: "Fortaleça pesquisa e acessibilidade, que a geração de telas não resolve sozinha."
+  leituras:
+  - nivel_de_evidencia: "projecao"
+    fonte: "BLS, Occupational Outlook Handbook: desenvolvedores web e designers digitais"
+    url: "https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm"
+    recorte: "EUA, 2025 a 2035, design de interfaces web e digitais +6% contra +3% na média das ocupações"
+    metodo: "Projeção oficial de emprego por ocupação; o método completo está na página da fonte e não foi reproduzido aqui"
+    fora_do_brasil: true
+  verificado_em: '2026-12-12'
+- texto: "Em ocupações expostas à IA, quem está começando contrata menos do que o esperado: nos EUA, pessoas de 22 a 25 anos; no Brasil, de 18 a 29. Quem tem mais experiência não mostra diferença comparável. São indícios descritivos, não causais, e nenhum recorte é por este papel."
+  momento: [comecando]
+  oQueFazer: "Mostre processo e decisão no portfólio, não só telas prontas."
+  relacionados:
+  - "[[competencia_soft_skills|Soft skills]]"
+  leituras:
+  - nivel_de_evidencia: "medido"
+    fonte: "Brynjolfsson, Chandar e Chen, \"Canaries in the Coal Mine?\" (Stanford Digital Economy Lab, agosto de 2026)"
+    url: "https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf"
+    recorte: "EUA, folha de pagamento da ADP até junho de 2026, pessoas de 22 a 25 anos em ocupações expostas; os autores chamam de indício descritivo, não causal"
+    fora_do_brasil: true
+  - nivel_de_evidencia: "medido"
+    fonte: "Daniel Duque, FGV IBRE (27 de abril de 2026)"
+    url: "https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre"
+    recorte: "Brasil, PNAD Contínua de 2022T1 a 2025T2, diferenças em diferenças, 18 a 29 anos nos perfis mais expostos; artigo de blog de pesquisador, sem recorte por ocupação de software"
+  verificado_em: '2026-12-12'
+- texto: "Interfaces geradas tendem a se parecer. Quem só produz tela compete com a geração."
+  momento: [comecando, experiente]
+  oQueFazer: "Leve para a mesa o problema, a evidência de uso e o motivo de cada escolha."
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+caminhos:
+- texto: "Ampliar para produto, pesquisa ou desenvolvimento de interface."
+  momento: [experiente]
+  relacionados:
+  - "[[pm|PM]]"
+  - "[[dev|Dev]]"
+  - "[[jornada_staff|De executor a referência]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'

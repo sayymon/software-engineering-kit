@@ -175,3 +175,68 @@ export const ETAPA_DE_SELECAO_TRANSLATABLE = [
   'exemplos',
   'armadilhas',
 ] as const;
+
+/** Evidence level of a claim about AI and work (spec ia-e-carreira-por-papel, R2): published data, someone's projection, or the kit's own reading. */
+export const NIVEIS_DE_EVIDENCIA = ['medido', 'projecao', 'leitura_do_kit'] as const;
+export const EFEITOS_DA_IA = ['substitui', 'complementa', 'segue_humana'] as const;
+export const MOMENTOS_DE_CARREIRA = ['comecando', 'experiente'] as const;
+const dataIso = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date like 2026-12-08');
+
+/**
+ * One reading of a claim, with its level, source and cut. `medido` and `projecao` need a source and a cut (country, period,
+ * population); `projecao` also says who projects and by which method. A source read only through the press is never published.
+ */
+const leituraDeEvidencia = z
+  .strictObject({
+    nivel_de_evidencia: z.enum(NIVEIS_DE_EVIDENCIA),
+    fonte: z.string().optional(),
+    url: httpsUrl.optional(),
+    recorte: z.string().optional(),
+    metodo: z.string().optional(),
+    /** The data is from outside Brazil; the text says so (R2). */
+    fora_do_brasil: z.boolean().optional(),
+    fonte_secundaria: z.boolean().optional(),
+  })
+  .superRefine((l, ctx) => {
+    if (l.nivel_de_evidencia === 'leitura_do_kit') return;
+    for (const campo of ['fonte', 'url', 'recorte'] as const)
+      if (!l[campo]) ctx.addIssue({ code: 'custom', path: [campo], message: `${l.nivel_de_evidencia} needs ${campo}` });
+    if (l.nivel_de_evidencia === 'projecao' && !l.metodo) ctx.addIssue({ code: 'custom', path: ['metodo'], message: 'projecao needs metodo' });
+    if (l.fonte_secundaria)
+      ctx.addIssue({ code: 'custom', path: ['fonte_secundaria'], message: 'a number read only from a secondary source is not published' });
+  });
+
+/** A claim of one of the four perspectives. Two or more `leituras` mean the sources diverge and the page shows them side by side. */
+const afirmacaoSobreIA = z.strictObject({
+  texto: text,
+  momento: z.array(z.enum(MOMENTOS_DE_CARREIRA)).min(1).optional(),
+  /** What to do about it (R8): points to journeys, competencies and certifications of the kit. */
+  oQueFazer: text.optional(),
+  relacionados: wikilinks.optional(),
+  leituras: z.array(leituraDeEvidencia).min(1),
+  verificado_em: dataIso,
+});
+
+/** Mark of one task of the role, by the id of the step in the flows (R5): no second list of tasks. */
+const marcaPorTarefa = z.strictObject({
+  subtarefa: id,
+  efeito_da_ia: z.enum(EFEITOS_DA_IA),
+  momento: z.array(z.enum(MOMENTOS_DE_CARREIRA)).min(1).optional(),
+  leituras: z.array(leituraDeEvidencia).min(1),
+  verificado_em: dataIso,
+});
+
+/** How AI changes the work of one role, in four perspectives (spec ia-e-carreira-por-papel). Abstract: no tool, company or version. */
+export const IaNoPapel = z.strictObject({
+  ...baseShape,
+  tipo: z.literal('ia_no_papel'),
+  /** Id of the role in the guide (`papeis.yaml`). */
+  papel: id,
+  verificado_em: dataIso,
+  tarefas: z.array(marcaPorTarefa).optional(),
+  muda_o_trabalho: z.array(afirmacaoSobreIA).min(1),
+  ganha_relevancia: z.array(afirmacaoSobreIA).min(1),
+  riscos: z.array(afirmacaoSobreIA).min(1),
+  caminhos: z.array(afirmacaoSobreIA).min(1),
+});
+export const IA_NO_PAPEL_TRANSLATABLE = [...BASE_TRANSLATABLE, 'tarefas', 'muda_o_trabalho', 'ganha_relevancia', 'riscos', 'caminhos'] as const;

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Panel of SEK AI Bot, the guided conversation. The logic is in lib/common/guia; this module draws it and writes the words (i18n).
-import { ASSUNTOS, type ItemDoGuia } from '@lib/common/guia/busca';
+import { ASSUNTOS, type AssuntoDaCategoria, type ItemDoGuia } from '@lib/common/guia/busca';
 import { type Estado, type Parte, responder } from '@lib/common/guia/conversa';
 import type { Intencao } from '@lib/common/guia/entender';
 import { BOTOES, paginaDe, relacionados, TODOS_OS_BOTOES } from '@lib/common/guia/pagina';
@@ -113,7 +113,7 @@ function montarPainel(doc: Document, locale: string, raiz: string, textos: Recor
   const entradas: Entrada[] = [];
   let saudada = memoria?.pagina;
 
-  let indice: ItemDoGuia[] | undefined;
+  let dados: { itens: ItemDoGuia[]; assuntos?: AssuntoDaCategoria[] } | undefined;
   let estado: Estado = memoria?.estado ?? { perfil: {} };
   let classificador: Worker | undefined;
   let pronto = false;
@@ -354,7 +354,7 @@ function montarPainel(doc: Document, locale: string, raiz: string, textos: Recor
   }
   async function mostrarRelacionados(): Promise<void> {
     fala(t('guia.i.relacionados'), true);
-    const achados = relacionados(await carregarIndice(), win.location.pathname);
+    const achados = relacionados((await carregarIndice()).itens, win.location.pathname);
     if (!achados.length) fala(t('guia.sem_relacionados'));
     for (const i of achados) cartao(i.nome, i.url, i.resumo);
     menu();
@@ -389,7 +389,7 @@ function montarPainel(doc: Document, locale: string, raiz: string, textos: Recor
       menu();
     } else if (intencao === 'buscar_fluxo') {
       fala(t('guia.qual_assunto'));
-      void carregarIndice().then((itens) =>
+      void carregarIndice().then(({ itens }) =>
         chips(
           itens
             .filter((i) => i.tipo === 'demanda')
@@ -473,9 +473,9 @@ function montarPainel(doc: Document, locale: string, raiz: string, textos: Recor
     }
   }
 
-  async function carregarIndice(): Promise<ItemDoGuia[]> {
-    indice ??= ((await (await fetch(`${raiz}/api/guia.json`)).json()) as { itens: ItemDoGuia[] }).itens;
-    return indice;
+  async function carregarIndice(): Promise<{ itens: ItemDoGuia[]; assuntos: AssuntoDaCategoria[] }> {
+    dados ??= (await (await fetch(`${raiz}/api/guia.json`)).json()) as { itens: ItemDoGuia[]; assuntos?: AssuntoDaCategoria[] };
+    return { itens: dados.itens, assuntos: dados.assuntos ?? [] };
   }
 
   async function enviar(texto: string, mostrar = true): Promise<void> {
@@ -484,7 +484,8 @@ function montarPainel(doc: Document, locale: string, raiz: string, textos: Recor
     const pensando = el(doc, 'p', 'guia__fala guia__pensando', t('guia.pensando'));
     conversa.append(pensando);
     try {
-      const r = await responder(texto, estado, { indice: await carregarIndice(), ...(pronto ? { classificar } : {}) });
+      const { itens, assuntos } = await carregarIndice();
+      const r = await responder(texto, estado, { indice: itens, assuntos, ...(pronto ? { classificar } : {}) });
       estado = r.estado;
       pensando.remove();
       desenhar(r.partes);

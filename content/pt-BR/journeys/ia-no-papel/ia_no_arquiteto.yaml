@@ -1,0 +1,88 @@
+# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Tom aprovado no piloto pelo dono em 2026-12-12; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
+id: ia_no_arquiteto
+tipo: ia_no_papel
+nome: "IA no trabalho de Arquitetura"
+descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem decide a estrutura dos sistemas."
+publico: false
+papel: arquiteto
+verificado_em: '2026-12-12'
+tarefas:
+- subtarefa: feat_ent_t2_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: spk_def_t1_st3
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: mig_ava_t1_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: dvt_ava_t2_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: com_set_t3_st2
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: cun_des_t2_st1
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+muda_o_trabalho:
+- texto: "Levantar alternativas, ler documentação e mapear dependências fica mais rápido. Escolher o trade-off e responder por ele continua humano."
+  momento: [comecando, experiente]
+  oQueFazer: "Peça à IA as alternativas e os contra-argumentos, e registre a decisão com o porquê."
+  relacionados:
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+ganha_relevancia:
+- texto: "Pensamento sistêmico, limites entre componentes e critério para aceitar ou recusar código gerado ganham peso."
+  momento: [comecando, experiente]
+  oQueFazer: "Transforme as regras de arquitetura em verificações automáticas."
+  relacionados:
+  - "[[competencia_era_ia|Era IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+- texto: "Alinhar times e negócio em torno de decisões difíceis é o que escala com a experiência."
+  momento: [experiente]
+  relacionados:
+  - "[[jornada_staff|De executor a referência]]"
+  - "[[competencia_soft_skills|Soft skills]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+riscos:
+- texto: "Uma proposta gerada soa segura mesmo quando ignora o contexto da empresa. Decidir sem provar em protótipo sai caro depois."
+  momento: [comecando, experiente]
+  oQueFazer: "Valide a hipótese mais arriscada com um experimento pequeno antes de fechar a decisão."
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+caminhos:
+- texto: "Ampliar para plataforma, segurança ou engenharia de IA."
+  momento: [experiente]
+  relacionados:
+  - "[[devops|DevOps]]"
+  - "[[seguranca|Segurança]]"
+  - "[[engenheiro_de_ia|Engenharia de IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'

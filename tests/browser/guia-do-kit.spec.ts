@@ -157,3 +157,27 @@ test('com o Hugging Face fora do ar, avisa, oferece tentar de novo e segue funci
   await campo.press('Enter');
   await expect(page.getByRole('log')).toContainText('Não entendi');
 });
+
+test('em tela estreita o painel cabe na janela e o campo continua ao alcance', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await abrir(page);
+  const painel = page.getByRole('region', { name: 'SEK AI Bot' });
+  const caixa = await painel.boundingBox();
+  expect(caixa && caixa.x >= 0 && caixa.x + caixa.width <= 320 && caixa.y >= 0 && caixa.y + caixa.height <= 640).toBe(true);
+  const campo = page.getByLabel('Pergunte sobre o kit');
+  await campo.fill('oi');
+  await campo.press('Enter');
+  await expect(page.getByRole('log')).toContainText('Tudo certo por aqui');
+  const largura = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(largura).toBeLessThanOrEqual(320);
+});
+
+test('pelo teclado: o painel leva o foco para dentro e Esc devolve o foco ao ícone', async ({ page }) => {
+  await abrir(page);
+  const painel = page.getByRole('region', { name: 'SEK AI Bot' });
+  await expect(page.getByRole('log')).toHaveAttribute('aria-live', /polite|assertive/);
+  expect(await painel.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(painel).toBeHidden();
+  await expect(page.getByRole('button', { name: 'SEK AI Bot', exact: true })).toBeFocused();
+});

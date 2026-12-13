@@ -19,6 +19,8 @@ export const TIPOS_DO_GUIA = [
 ] as const;
 
 export const GuiaApiSchema = z.object({
+  /** Categories that have at least one item: the subjects a person can name. */
+  assuntos: z.array(z.object({ id: z.string(), nome: z.string(), aliases: z.array(z.string()) })).default([]),
   itens: z.array(
     z.object({
       id: z.string(),

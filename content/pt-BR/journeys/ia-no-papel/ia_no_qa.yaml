@@ -1,0 +1,145 @@
+# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Piloto aprovado pelo dono em 2026-12-12; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
+id: ia_no_qa
+tipo: ia_no_papel
+nome: "IA no trabalho de QA"
+descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem garante a qualidade."
+publico: false
+papel: qa
+verificado_em: '2026-12-11'
+tarefas:
+- subtarefa: bug_rep_t1_st4
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+- subtarefa: bug_tri_t8_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+- subtarefa: bug_tri_t8_st2
+  efeito_da_ia: substitui
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+- subtarefa: bug_tri_t3_st1
+  efeito_da_ia: substitui
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+- subtarefa: bug_tri_t4_st1
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+- subtarefa: bug_ent_t2_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+- subtarefa: bug_ent_t2_st2
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+muda_o_trabalho:
+- texto: "Gerar casos de teste, dados e passos de reprodução passa a ser trabalho assistido. O papel se desloca de executar roteiros para decidir o que vale testar e julgar a evidência."
+  momento: [comecando, experiente]
+  oQueFazer: "Defina o critério de aceite como teste e peça à IA os casos vizinhos, conferindo cada um."
+  relacionados:
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'
+- texto: "Sistemas que usam IA respondem diferente a cada chamada: testá-los pede avaliação por amostras e critérios, não só asserções exatas."
+  momento: [comecando, experiente]
+  relacionados:
+  - "[[competencia_era_ia|Era IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'
+- texto: "No Brasil, entre 339 pessoas que atuam com QA e responderam a uma pesquisa aberta em 2026, 97,9% disseram usar IA e 51,9% acham que o mercado da área está em expansão. É percepção de quem respondeu, não medida de emprego."
+  momento: [comecando, experiente]
+  oQueFazer: "Trate o uso como ponto de partida e confira o que a IA gera contra o critério de aceite."
+  leituras:
+  - nivel_de_evidencia: "medido"
+    fonte: "Código Fonte TV, Pesquisa Salarial de Programadores 2026"
+    url: "https://pesquisa.codigofonte.com.br/2026/area/qa"
+    recorte: "Brasil, incluindo quem atua no exterior, 339 respostas de QA, de 23 de fevereiro a 9 de junho de 2026; formulário aberto e anônimo nos canais da própria pesquisa, amostra por conveniência e respostas autodeclaradas"
+  verificado_em: '2026-12-13'
+ganha_relevancia:
+- texto: "Pensamento de risco, teste exploratório e leitura de evidência ganham peso, porque a execução repetitiva é a parte mais automatizável."
+  momento: [comecando, experiente]
+  oQueFazer: "Pratique explorar cenários vizinhos onde a mesma causa pode aparecer."
+  relacionados:
+  - "[[competencia_era_ia|Era IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'
+- texto: "Avaliar qualidade de sistemas com IA e definir o que é \"bom o bastante\" amplia o escopo de quem tem experiência."
+  momento: [experiente]
+  relacionados:
+  - "[[jornada_staff|De executor a referência]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'
+riscos:
+- texto: "Em ocupações expostas à IA, quem está começando contrata menos do que o esperado: nos EUA, pessoas de 22 a 25 anos; no Brasil, de 18 a 29. Quem tem mais experiência não mostra diferença comparável. São indícios descritivos, não causais, e o dado brasileiro não é por ocupação de software."
+  momento: [comecando]
+  oQueFazer: "Aprenda a decidir o que testar e a provar o resultado, em vez de só executar roteiros."
+  relacionados:
+  - "[[competencia_era_ia|Era IA]]"
+  leituras:
+  - nivel_de_evidencia: "medido"
+    fonte: "Brynjolfsson, Chandar e Chen, \"Canaries in the Coal Mine?\" (Stanford Digital Economy Lab, agosto de 2026)"
+    url: "https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf"
+    recorte: "EUA, folha de pagamento da ADP até junho de 2026, pessoas de 22 a 25 anos em ocupações expostas; os autores chamam de indício descritivo, não causal"
+    fora_do_brasil: true
+  - nivel_de_evidencia: "medido"
+    fonte: "Daniel Duque, FGV IBRE (27 de abril de 2026)"
+    url: "https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre"
+    recorte: "Brasil, PNAD Contínua de 2022T1 a 2025T2, diferenças em diferenças, 18 a 29 anos nos perfis mais expostos; artigo de blog de pesquisador, sem recorte por ocupação de software"
+  verificado_em: '2026-12-12'
+- texto: "A projeção oficial dos EUA para análise de qualidade e teste é de crescimento de 6% entre 2025 e 2035, contra 3% na média das ocupações. É projeção estatística, não efeito medido da IA, e outras projeções, de outros recortes, podem divergir."
+  momento: [comecando, experiente]
+  oQueFazer: "Compare projeções antes de decidir um caminho e amplie para risco e automação."
+  leituras:
+  - nivel_de_evidencia: "projecao"
+    fonte: "BLS, Occupational Outlook Handbook: analistas de qualidade e testadores"
+    url: "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm"
+    recorte: "EUA, 2025 a 2035, análise de qualidade e teste +6% contra +3% na média das ocupações"
+    metodo: "Projeção oficial de emprego por ocupação; o método completo está na página da fonte e não foi reproduzido aqui"
+    fora_do_brasil: true
+  verificado_em: '2026-12-12'
+- texto: "A tarefa mais exposta é a repetitiva: executar o mesmo roteiro e consolidar evidências em tickets. O risco é ficar só nela."
+  momento: [comecando, experiente]
+  oQueFazer: "Mova o tempo ganho para exploração, análise de risco e prevenção."
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'
+caminhos:
+- texto: "Permanecer e ampliar: automação de testes, qualidade de dados e avaliação de sistemas com IA."
+  momento: [experiente]
+  relacionados:
+  - "[[jornada_staff|De executor a referência]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'
+- texto: "Migrar para um papel próximo: desenvolvimento (a automação já aproxima), SRE (confiabilidade e observabilidade) ou segurança (testes de abuso)."
+  momento: [comecando, experiente]
+  oQueFazer: "Veja no fluxo de bug quais tarefas do papel de destino você já faz como apoio."
+  relacionados:
+  - "[[dev|Dev]]"
+  - "[[sre|SRE]]"
+  - "[[seguranca|Segurança]]"
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'

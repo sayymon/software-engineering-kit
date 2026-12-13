@@ -1,0 +1,66 @@
+# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Tom aprovado no piloto pelo dono em 2026-12-12; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
+id: ia_no_mentor
+tipo: ia_no_papel
+nome: "IA no trabalho de Mentoria"
+descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem orienta outras pessoas."
+publico: false
+papel: mentor
+verificado_em: '2026-12-12'
+tarefas:
+- subtarefa: men_dia_t1_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: men_dia_t2_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: men_com_t1_st2
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: men_com_t2_st1
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+muda_o_trabalho:
+- texto: "A pessoa mentorada já chega com respostas prontas da IA. A mentoria passa a ser sobre julgamento: por que essa resposta serve ou não serve ali."
+  momento: [experiente]
+  oQueFazer: "Peça que a pessoa explique a solução e o que ela descartou."
+  relacionados:
+  - "[[competencia_soft_skills|Soft skills]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+ganha_relevancia:
+- texto: "Escuta, contexto, exemplo de como decidir e apoio na transição de carreira ganham peso."
+  momento: [experiente]
+  relacionados:
+  - "[[jornada_staff|De executor a referência]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+riscos:
+- texto: "Delegar o aprendizado à IA pode pular a prática que forma o julgamento. E o que se fala em mentoria é sensível."
+  momento: [experiente]
+  oQueFazer: "Combine o que a pessoa faz sem assistência e nunca cole conversas da mentoria em ferramentas."
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+caminhos:
+- texto: "Ampliar para liderança técnica ou gestão, onde desenvolver pessoas conta."
+  momento: [experiente]
+  relacionados:
+  - "[[tech_lead|Tech Lead]]"
+  - "[[gerente_de_engenharia|Gerente de engenharia]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'

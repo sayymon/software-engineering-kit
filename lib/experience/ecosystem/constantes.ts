@@ -22,7 +22,7 @@ const AREA_FLUXOS = new Set([
   'pergunta',
   'celula',
 ]);
-const AREA_JORNADAS = new Set(['jornada', 'competencia', 'certificacao', 'cargo', 'etapa_de_selecao']);
+const AREA_JORNADAS = new Set(['jornada', 'competencia', 'certificacao', 'cargo', 'ia_no_papel', 'etapa_de_selecao']);
 export function areaDoTipo(tipo: string): 'fluxos' | 'jornadas' | 'catalogo' {
   if (AREA_FLUXOS.has(tipo)) return 'fluxos';
   if (AREA_JORNADAS.has(tipo)) return 'jornadas';

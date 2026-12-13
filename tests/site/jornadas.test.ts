@@ -5,10 +5,15 @@
 // followed by its Fonte_e_Data (or the Marcador_Nao_Verificado) and the "sem jornada" marker.
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { loadGuideDoc } from '@lib/flows/guide';
 import { loadContent } from '@lib/kit';
 import { SITE_LAYERS, SiteIndex, readData } from '@lib/kit';
 import { areaDeRota, siteRoutes } from '../../site/src/common/render/routes';
 import { renderJourneys, renderTrilha } from '../../site/src/journeys';
+import { secoesDaNota } from '../../site/src/common/render/entity';
+import { renderSection } from '../../site/src/common/render/layers';
+import { iaDoPapel } from '../../site/src/flows/render/papel';
+import { renderDemand } from '../../site/src/flows/render/flow';
 import { NOTAS_JOURNEYS } from '../../site/src/journeys/render/notas';
 import type { Ctx } from '../../site/src/common/render/util';
 import { makeT } from '../../site/src/common/i18n';
@@ -23,6 +28,7 @@ const ctxOf = (locale: 'pt-BR' | 'en'): Ctx => {
     t: makeT(locale),
     href: (r: string) => `/${locale}/${r}/`,
     data: <T>(name: string) => readData<T>(content, name),
+    doc: () => loadGuideDoc(`${content}/guide`),
   } as unknown as Ctx;
 };
 
@@ -106,8 +112,8 @@ describe('Area Jornadas_e_Competencias (Requirement 12)', () => {
   it('carries the searchable text and the counts the island reads, in both locales', () => {
     for (const locale of ['pt-BR', 'en'] as const) {
       const page = String(renderJourneys(ctxOf(locale)));
-      expect((page.match(/data-jornadas-item /g) ?? []).length, locale).toBe(156);
-      expect((page.match(/data-jornadas-count/g) ?? []).length, locale).toBe(5);
+      expect((page.match(/data-jornadas-item /g) ?? []).length, locale).toBe(172);
+      expect((page.match(/data-jornadas-count/g) ?? []).length, locale).toBe(6);
       // Normalized: no accents, lower case.
       expect(page).toContain('data-q="aws certified cloud practitioner (clf-c02)');
     }
@@ -136,7 +142,7 @@ describe('Jornadas cards (spec palco-nas-paginas, Requirement 4)', () => {
   const html = String(renderJourneys(ctx));
 
   it('keeps the island hooks on every item', () => {
-    const total = ['jornada', 'competencia', 'certificacao', 'cargo', 'etapa_de_selecao'].reduce((n, t) => n + ctx.index.ofTipo(t).length, 0);
+    const total = ['jornada', 'competencia', 'certificacao', 'cargo', 'etapa_de_selecao', 'ia_no_papel'].reduce((n, t) => n + ctx.index.ofTipo(t).length, 0);
     expect(html.match(/data-jornadas-item/g)).toHaveLength(total);
   });
 
@@ -347,5 +353,91 @@ describe('Processo seletivo (spec cargos-e-carreira, R6)', () => {
         expect(p.fonte).toMatch(/^https:\/\//);
         expect(p.acesso).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       }
+  });
+});
+
+describe('IA no papel (spec ia-e-carreira-por-papel, R2, R5, R7, R9)', () => {
+  const ctx = ctxOf('pt-BR');
+  const notas = ctx.index.ofTipo('ia_no_papel');
+  const pagina = (id: string): string => {
+    const p = ctx.index.byId.get(id)!;
+    const corpo = NOTAS_JOURNEYS.ia_no_papel!.corpo as (c: Ctx, pg: (typeof notas)[number]) => unknown;
+    return String(corpo(ctx, p));
+  };
+
+  it('todo papel com tarefa nos fluxos tem a sua nota, todo risco diz o que fazer, e a área lista todas', () => {
+    const doc = ctx.doc() as unknown as { decisoes: Array<{ subtarefas?: Array<{ papel: string }> }> };
+    const comTarefa = new Set(doc.decisoes.flatMap((n) => (n.subtarefas ?? []).map((st) => st.papel)));
+    expect(notas.map((n) => String(n.entity.data.papel)).sort()).toEqual([...comTarefa].sort());
+    for (const n of notas) for (const r of n.entity.data.riscos as Array<{ oQueFazer?: string }>) expect(r.oQueFazer, n.id).toBeTruthy();
+    const html = String(renderJourneys(ctx));
+    for (const n of notas) expect(html).toContain(`/${n.route}/`);
+  });
+
+  it('a página do papel traz "IA e o seu papel" e o fluxo aponta para ela (tarefa 5)', () => {
+    const papel = String(iaDoPapel(ctx, 'dev'));
+    expect(papel).toContain('<h2 id="ia-e-o-seu-papel">IA e o seu papel</h2>');
+    expect(papel).toContain('href="/pt-BR/journeys/ia-no-papel/ia_no_dev/"');
+    expect(papel).not.toContain('Como a IA muda o trabalho');
+    expect(String(iaDoPapel(ctx, 'stakeholder'))).toBe('');
+    const fluxo = renderDemand(ctx, ctx.index.byId.get('bug')!).html;
+    expect(String(fluxo)).toContain('/pt-BR/journeys/ia-no-papel/ia_no_dev/');
+  });
+
+  it('o selo de evidência aparece em texto ao lado da afirmação, com a data e as quatro perspectivas', () => {
+    const html = pagina('ia_no_dev');
+    for (const rotulo of ['Medido', 'Projeção', 'Verificado em']) expect(html).toContain(rotulo);
+    for (const secao of ['Como a IA muda o trabalho', 'O que se torna mais relevante', 'Riscos', 'Caminhos', 'Tarefa por tarefa'])
+      expect(html).toContain(secao);
+  });
+
+  it('a data e os relacionados aparecem uma vez, a leitura do kit não tem legenda e o índice lateral tem os tópicos', () => {
+    const html = pagina('ia_no_dev');
+    expect(html.match(/Verificado em/g)).toHaveLength(1);
+    expect(html.match(/Relacionados/g)).toHaveLength(1);
+    expect(html).not.toContain('Opinião do kit');
+    expect(html).not.toContain('Leitura do kit');
+    expect(html).toContain('Coletar logs, rastros e métricas');
+    expect(html).not.toMatch(/>bug_[a-z0-9_]+</);
+    expect(html.indexOf('id="ia-relacionados"')).toBeLessThan(html.indexOf('id="ia-tarefas"'));
+    expect(secoesDaNota(html).map((s) => s.id)).toEqual([
+      'ia-muda_o_trabalho',
+      'ia-ganha_relevancia',
+      'ia-riscos',
+      'ia-caminhos',
+      'ia-relacionados',
+      'ia-tarefas',
+    ]);
+  });
+
+  it('as tarefas vêm agrupadas pelo que a IA faz e cada uma abre a tarefa no fluxo', () => {
+    const html = pagina('ia_no_dev');
+    const tarefas = html.slice(html.indexOf('id="ia-tarefas"'));
+    for (const grupo of ['A IA complementa', 'A IA substitui', 'Segue humana']) expect(tarefas).toContain(`<h3>${grupo} `);
+    expect(tarefas).toContain('/pt-BR/flows/bug/#no=bug_rep_t1_st2&amp;papel=dev');
+    expect(tarefas).not.toContain('<table');
+    expect(tarefas).not.toContain('Nível de evidência');
+  });
+
+  it('mais de uma fonte aparece lado a lado, e o dado de fora do Brasil diz que é de fora', () => {
+    const html = pagina('ia_no_dev');
+    expect(html).toContain('Mais de uma fonte, lado a lado');
+    expect(html).toContain('Dado de fora do Brasil');
+  });
+
+  it('o índice das notas tem título e abre com a narrativa, nos dois idiomas', () => {
+    for (const [locale, titulo, trecho] of [
+      ['pt-BR', 'IA no seu papel', 'veio para revolucionar'],
+      ['en', 'AI in your role', 'has arrived to revolutionize'],
+    ] as const) {
+      const html = String(renderSection(ctxOf(locale), 'journeys', 'journeys/ia-no-papel'));
+      expect(html).toContain(titulo);
+      expect(html).toContain(trecho);
+      expect(html).not.toContain('>ia-no-papel<');
+    }
+  });
+
+  it('nenhuma nota do piloto publica número lido só por fonte secundária', () => {
+    for (const n of notas) expect(JSON.stringify(n.entity.data)).not.toContain('"fonte_secundaria":true');
   });
 });
