@@ -377,7 +377,7 @@ describe('IA no papel (spec ia-e-carreira-por-papel, R2, R5, R7, R9)', () => {
   it('a página do papel traz "IA e o seu papel" e o fluxo aponta para ela (tarefa 5)', () => {
     const papel = String(iaDoPapel(ctx, 'dev'));
     expect(papel).toContain('<h2 id="ia-e-o-seu-papel">IA e o seu papel</h2>');
-    expect(papel).toContain('href="/pt-BR/journeys/ia-no-papel/"');
+    expect(papel).toContain('href="/pt-BR/journeys/ia-no-papel/ia_no_dev/"');
     expect(papel).not.toContain('Como a IA muda o trabalho');
     expect(String(iaDoPapel(ctx, 'stakeholder'))).toBe('');
     const fluxo = renderDemand(ctx, ctx.index.byId.get('bug')!).html;

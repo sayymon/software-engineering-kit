@@ -16,7 +16,7 @@
   - Em 2026-12-12 os números foram relidos nas fontes (Stanford no PDF, FGV IBRE, Stack Overflow e as páginas do BLS). A revisão da OIT não foi relida e segue com a data de 2026-12-08.
   - O número do WEF não entra: foi lido só pela imprensa (requisito 7).
 - [x] 5. Seção na página do papel, com selos e divergências à vista. _Requirements 1, 7, 9_
-  - Feito em 2026-12-12: "IA e o seu papel" na página do papel, e um link na página de cada demanda que tem tarefa marcada. A pedido do dono no mesmo dia, a seção não repete o conteúdo: é um link para a listagem (`journeys/ia-no-papel`), e o link da demanda leva à nota de cada papel.
+  - Feito em 2026-12-12: "IA e o seu papel" na página do papel, e um link na página de cada demanda que tem tarefa marcada. A pedido do dono no mesmo dia, a seção não repete o conteúdo: é um link para a nota do papel (como `journeys/ia-no-papel/ia_no_pm`), e o link da demanda também.
 - [x] 6. Demais papéis, em lotes. _Requirements 1 a 4_
   - Feito em 2026-12-12 num lote só: 13 notas (PM, Tech Lead, Arquiteto, Segurança, SRE, DevOps, Engenharia de dados, Design, Engenharia de IA, Gestão de engenharia, RTE, Mentor e Pessoa mentorada). Stakeholder e Times dependentes não têm tarefa nos fluxos e ficaram sem nota.
   - Onde há projeção do BLS para uma ocupação próxima, o texto diz que não é o mesmo papel; no resto, é leitura do kit, sem selo na tela. Só pt-BR, como o piloto. O tom segue o piloto aprovado, mas o dono não revisou estas 13 notas uma a uma.

@@ -43,10 +43,11 @@ function porDemanda(ctx: Ctx, papel: string): PorDemanda[] {
   }));
 }
 
-/** "AI and your role" (spec ia-e-carreira-por-papel, task 5): the role page only links to the listing, without repeating it. */
+/** "AI and your role" (spec ia-e-carreira-por-papel, task 5): the role page only links to the note of the role, without repeating it. */
 export function iaDoPapel(ctx: Ctx, papel: string): Html {
-  if (!ctx.index.ofTipo('ia_no_papel').some((n) => n.entity.data.papel === papel)) return html``;
-  return html`<section><h2 id="ia-e-o-seu-papel">${ctx.t('ia.secaoDoPapel')}</h2><p><a href="${ctx.href('journeys/ia-no-papel')}">${ctx.t('ia.verNaListagem')}</a></p></section>`;
+  const nota = ctx.index.ofTipo('ia_no_papel').find((n) => n.entity.data.papel === papel);
+  if (!nota) return html``;
+  return html`<section><h2 id="ia-e-o-seu-papel">${ctx.t('ia.secaoDoPapel')}</h2><p><a href="${ctx.href(nota.route)}">${ctx.t('ia.verNoPapel')}</a></p></section>`;
 }
 
 export function corpoDoPapel(ctx: Ctx, page: Page, campos: Campos): Html {
