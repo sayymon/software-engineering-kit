@@ -41,6 +41,43 @@ Projeções do Occupational Outlook Handbook, EUA, 2025 a 2035, média de todas 
 
 Releitura do piloto no mesmo dia: Stanford (PDF) confirma os 19% para 22 a 25 anos, sem lacuna para experientes, dados até junho de 2026 e caráter descritivo; FGV IBRE confirma o recorte de 18 a 29 anos; Stack Overflow confirma 66% e 6,6%, sem deixar claro se os 6,6% são sobre todos os respondentes.
 
+## Quarto passe (2026-12-13): OIT por ocupação e pesquisa brasileira
+
+### OIT Working Paper 140, PDF lido (maio de 2025)
+https://www.ilo.org/sites/default/files/2025-05/WP140_web.pdf . **Exposição potencial estimada, não é efeito medido.** A nota vai de 0 a 1; o gradiente 4 é o mais alto e o mais homogêneo entre as tarefas. Ocupações pela classificação ISCO-08; o PDF não traz número do Brasil por ocupação.
+
+| Ocupação (ISCO-08) | Gradiente | Nota média |
+|---|---|---|
+| Desenvolvedores web e multimídia (2513) | 4 | 0,60 |
+| Programadores de aplicações (2514) | 3 | 0,57 |
+| Projetistas e administradores de banco de dados (2521) | 3 | 0,57 |
+| Administradores de sistemas (2522) | 3 | 0,57 |
+| Desenvolvedores e analistas não classificados em outro lugar, grupo que inclui testadores (2519) | 3 | 0,55 |
+| Desenvolvedores de software (2512) | 3 | 0,53 |
+| Analistas de sistemas (2511) | 2 | 0,49 |
+| Suporte de TI ao usuário (3512) | 2 | 0,47 |
+
+### Código Fonte TV, Pesquisa Salarial de Programadores 2026 (**Brasil**)
+https://pesquisa.codigofonte.com.br/2026 . Lida em 2026-12-13. 17.046 respostas entre 2026-02-23 e 2026-06-09, por formulário aberto e anônimo divulgado nos canais do Código Fonte TV. Amostra por conveniência e autodeclarada: a própria pesquisa avisa que a audiência do canal tende a estar super-representada. Inclui quem atua no exterior. A página diz "Todos os direitos reservados": citar números com fonte e data, sem copiar gráficos.
+
+| Pergunta | Todos | Júnior | Sênior |
+|---|---|---|---|
+| Utiliza IA no trabalho | 98,5% sim | | |
+| Sensação de mais produtividade com IA | 77,2% sim, 20,0% em parte, 2,8% não | | |
+| Confia na qualidade do código gerado por IA | 36,9% sim, 46,2% em parte, 16,9% não | 37,6 / 47,5 / 14,9 | 37,4 / 45,2 / 17,4 |
+| "Seremos substituídos?" | 10,9% sim, 53,1% em parte, 36,0% não | 10,3 / 51,4 / 38,3 | 11,0 / 53,9 / 35,1 |
+| Implementou funcionalidades com IA generativa | 68,6% sim | | |
+| Mercado da própria área está em expansão | 50,3% sim, 29,7% não, 20,0% indiferente | | |
+| Demissão nos últimos 12 meses | 10,8% sim | | |
+
+Há recorte por área. Uso de IA e "mercado em expansão": QA 97,9% e 51,9% (339 respostas); DevOps 98,5% e 52,6% (331); SRE 99,3% e 57,5% (146); dados 97,1% e 78,4% (682); segurança 99,2% e 57,6% (118); UX/UI 96,7% e 40% (30, amostra pequena).
+
+Percepção de quem respondeu, não medida de emprego. Não comparar "confia" com os 6,6% do Stack Overflow: as perguntas são diferentes.
+
+### Ainda não lido
+- DORA 2025, relatório completo: o download pede formulário com dados pessoais. https://cloud.google.com/resources/content/2025-dora-ai-assisted-software-development-report?hl=pt-br
+- WEF, relatório original, e OECD: o site recusa leitura automatizada.
+
 ## Primeiro passe: medido e projetado
 
 | Fonte | Recorte | Medido | Projeção |
@@ -54,9 +91,9 @@ Releitura do piloto no mesmo dia: Stanford (PDF) confirma os 19% para 22 a 25 an
 - WEF Future of Jobs 2025 e OECD: o site recusou a leitura (HTTP 403).
 - IPEA: página sem conteúdo. IBGE: nenhum dado sobre IA e ocupações de TI nas páginas lidas.
 - Anthropic Economic Index: os dados carregam de forma dinâmica e não foram lidos.
-- ILO: o PDF completo, que pode trazer números por ocupação, não foi lido. Relatório completo do DORA também não.
+- ILO: o PDF completo foi lido no quarto passe. Relatório completo do DORA não.
 
 ## Cuidados para o conteúdo
-- **Há evidência brasileira por idade e exposição (FGV IBRE), mas não por ocupação de software.** Os números por ocupação são dos EUA ou globais.
+- **Há evidência brasileira por idade e exposição (FGV IBRE), mas não por ocupação de software.** Os números de emprego por ocupação são dos EUA ou globais; a pesquisa do Código Fonte TV traz percepção brasileira por área.
 - BLS projeta crescimento para desenvolvimento e teste e queda para suporte ao usuário. São projeções, não efeitos medidos da IA.
 - Entre os parceiros de pesquisa do DORA há fornecedores de plataformas de desenvolvimento.
