@@ -172,6 +172,24 @@ export const valid: Record<Tipo, Record<string, unknown>> = {
     verificacao: 'verificado',
     referencias: [{ titulo: 'Escada pública', url: 'https://example.org/escada', acesso: '2026-12-05' }],
   },
+  ia_no_papel: {
+    id: 'ia_no_dev',
+    tipo: 'ia_no_papel',
+    nome: 'IA no trabalho de Dev',
+    papel: 'dev',
+    verificado_em: '2026-12-08',
+    muda_o_trabalho: [{ texto: 'Passa a revisar mais do que digita.', leituras: [{ nivel_de_evidencia: 'leitura_do_kit' }], verificado_em: '2026-12-08' }],
+    ganha_relevancia: [{ texto: 'Revisar e especificar com precisão.', leituras: [{ nivel_de_evidencia: 'leitura_do_kit' }], verificado_em: '2026-12-08' }],
+    riscos: [
+      {
+        texto: 'A procura por quem começa caiu.',
+        momento: ['comecando'],
+        leituras: [{ nivel_de_evidencia: 'medido', fonte: 'Estudo X', url: 'https://example.org/x', recorte: 'EUA, 2022 a 2025, 22 a 25 anos' }],
+        verificado_em: '2026-12-08',
+      },
+    ],
+    caminhos: [{ texto: 'Aprofundar em arquitetura.', leituras: [{ nivel_de_evidencia: 'leitura_do_kit' }], verificado_em: '2026-12-08' }],
+  },
   etapa_de_selecao: {
     id: 'live_coding',
     tipo: 'etapa_de_selecao',
@@ -363,6 +381,10 @@ export const invalidMutations: Record<Tipo, { reason: string; mutate: Mutation }
   jornada: { reason: 'no stages', mutate: (v) => ({ ...v, etapas: [] }) },
   competencia: { reason: 'level outside the enum', mutate: (v) => ({ ...v, niveis: [{ nivel: 'mestre', descricao: 'x' }] }) },
   etapa_de_selecao: { reason: 'example of unknown kind', mutate: (v) => ({ ...v, exemplos: [{ tipo: 'charada', enunciado: 'x' }] }) },
+  ia_no_papel: {
+    reason: 'measured claim without source',
+    mutate: (v) => ({ ...v, riscos: [{ texto: 'x', leituras: [{ nivel_de_evidencia: 'medido' }], verificado_em: '2026-12-08' }] }),
+  },
   cargo: { reason: 'scope outside the enum', mutate: (v) => ({ ...v, niveis: [{ nivel: 'staff', escopo: 'galaxia', descricao: 'x' }] }) },
   tecnica: { reason: 'Fonte with an extra key', mutate: (v) => ({ ...v, fontes: [{ ...fonte, publico: true }] }) },
   abordagem: { reason: 'status outside the enum', mutate: (v) => ({ ...v, status: 'pronto' }) },

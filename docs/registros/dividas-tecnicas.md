@@ -6,6 +6,12 @@ Prioridade: **alta** atrapalha o trabalho diário ou pode esconder defeito; **m�
 
 ## Abertas
 
+### DT-37 · Fontes não lidas sobre IA e carreira por papel
+- **Prioridade:** baixa
+- **Observado em:** 2026-12-13, fechamento da spec `ia-e-carreira-por-papel`
+- **Evidência:** `docs/registros/pesquisas/ia-e-carreira-por-papel.md`. O relatório original do WEF e a OECD recusam leitura automatizada; o relatório completo do DORA 2025 pede formulário com dados pessoais; não foi achado dado brasileiro de emprego por ocupação de software (o do Código Fonte TV é percepção, em amostra por conveniência). Nada publicado depende dessas fontes. O número do WEF ficou de fora por ter sido lido só pela imprensa.
+- **Proposta:** ler os relatórios a partir de cópias baixadas pelo dono e incorporar na revisão de 6 meses das notas.
+
 ### DT-36 · `sek-mcp` diz só "GitHub answered 403" quando a cota da API acaba
 - **Prioridade:** média
 - **Observado em:** 2026-12-10, primeira publicação do `sek-mcp` (spec `servidor-mcp`, tarefa 19)

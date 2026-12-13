@@ -7,6 +7,7 @@ import { duplicates } from './duplicates';
 import { elos } from './elos';
 import { estilo } from './estilo';
 import { flows } from './flows';
+import { iaNoPapel } from './ia-no-papel';
 import { ids } from './ids';
 import { idsLock } from './ids-lock';
 import { licenses } from './licenses';
@@ -27,6 +28,7 @@ export const CHECKS: Check[] = [
   idsLock,
   flows,
   elos,
+  iaNoPapel,
   skills,
   atributos,
   duplicates,

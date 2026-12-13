@@ -4,6 +4,7 @@ import type { Page } from '@lib/kit';
 import { type Html, html, juntar } from '../../common/render/html';
 import { type Ctx, anchor, dl, inline, label, section } from '../../common/render/util';
 import { type Campos, type NotasPorTipo, facts, linkList, relations } from '../../common/render/entity';
+import { corpoIaNoPapel } from './ia-no-papel';
 import { ancoraDoNivel, jornadasQueLevam, linkDoPasso, listaDePassos, rotaDaTrilha } from './carreira';
 
 const CAMPOS: Record<string, Campos> = {
@@ -31,6 +32,7 @@ const CAMPOS: Record<string, Campos> = {
   competencia: { facts: ['area', 'meiaVida', 'estudo'], rels: ['habilidades', 'certificacoes'] },
   cargo: { facts: [], rels: ['papeis'] },
   etapa_de_selecao: { facts: [], rels: [] },
+  ia_no_papel: { facts: [], rels: [] },
 };
 
 function certificacao(ctx: Ctx, page: Page): Html {
@@ -233,4 +235,5 @@ export const NOTAS_JOURNEYS: NotasPorTipo = {
   competencia: { campos: CAMPOS.competencia, corpo: competencia },
   cargo: { campos: CAMPOS.cargo, corpo: cargo },
   etapa_de_selecao: { campos: CAMPOS.etapa_de_selecao, corpo: etapaDeSelecao },
+  ia_no_papel: { campos: CAMPOS.ia_no_papel, corpo: (ctx, page) => corpoIaNoPapel(ctx, page.entity.data) },
 };

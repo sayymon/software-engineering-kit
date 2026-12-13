@@ -1,0 +1,116 @@
+# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Tom aprovado no piloto pelo dono em 2026-12-12; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
+id: ia_no_devops
+tipo: ia_no_papel
+nome: "IA no trabalho de DevOps e plataforma"
+descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem cuida de infraestrutura e entrega."
+publico: false
+papel: devops
+verificado_em: '2026-12-12'
+tarefas:
+- subtarefa: inf_pla_t1_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: com_set_t1_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: com_pub_t1_st2
+  efeito_da_ia: substitui
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: inf_pla_t2_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: sec_con_t1_st3
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: com_set_t1_st5
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+muda_o_trabalho:
+- texto: "Escrever código de infraestrutura e pipeline fica assistido. Aumenta a demanda por ambientes isolados e efêmeros para agentes trabalharem com segurança."
+  momento: [comecando, experiente]
+  oQueFazer: "Simule a mudança e leia o plano de execução antes de aplicar, mesmo quando o código foi gerado."
+  relacionados:
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+- texto: "No Brasil, entre 331 pessoas que atuam com DevOps e responderam a uma pesquisa aberta em 2026, 98,5% disseram usar IA e 52,6% acham que o mercado da área está em expansão. É percepção de quem respondeu, não medida de emprego."
+  momento: [comecando, experiente]
+  oQueFazer: "Defina limites e revisão para o que a IA gera em infraestrutura antes de aplicar."
+  leituras:
+  - nivel_de_evidencia: "medido"
+    fonte: "Código Fonte TV, Pesquisa Salarial de Programadores 2026"
+    url: "https://pesquisa.codigofonte.com.br/2026/area/devops"
+    recorte: "Brasil, incluindo quem atua no exterior, 331 respostas de DevOps, de 23 de fevereiro a 9 de junho de 2026; formulário aberto e anônimo nos canais da própria pesquisa, amostra por conveniência e respostas autodeclaradas"
+  verificado_em: '2026-12-13'
+ganha_relevancia:
+- texto: "Plataforma que dá autonomia com limites, custo sob controle e volta garantida ganham peso."
+  momento: [comecando, experiente]
+  oQueFazer: "Ofereça um caminho padrão que pessoas e agentes consigam seguir sem passo manual."
+  relacionados:
+  - "[[competencia_era_ia|Era IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+riscos:
+- texto: "Não há ocupação própria de DevOps nas estatísticas dos EUA. Em administração de redes e sistemas a projeção é de queda de 4% entre 2025 e 2035, com a automação de rotinas como razão citada, e parte das tarefas passando a desenvolvedores com foco em DevOps."
+  momento: [comecando, experiente]
+  oQueFazer: "Invista em código de infraestrutura, plataforma e confiabilidade, onde a fonte vê o trabalho migrar."
+  leituras:
+  - nivel_de_evidencia: "projecao"
+    fonte: "BLS, Occupational Outlook Handbook: administradores de redes e sistemas"
+    url: "https://www.bls.gov/ooh/computer-and-information-technology/network-and-computer-systems-administrators.htm"
+    recorte: "EUA, 2025 a 2035, administração de redes e sistemas -4% contra +3% na média das ocupações"
+    metodo: "Projeção oficial de emprego por ocupação; o método completo está na página da fonte e não foi reproduzido aqui"
+    fora_do_brasil: true
+  verificado_em: '2026-12-12'
+- texto: "Em ocupações expostas à IA, quem está começando contrata menos do que o esperado: nos EUA, pessoas de 22 a 25 anos; no Brasil, de 18 a 29. Quem tem mais experiência não mostra diferença comparável. São indícios descritivos, não causais, e nenhum recorte é por este papel."
+  momento: [comecando]
+  oQueFazer: "Aprenda os fundamentos de sistema e rede e faça um ambiente completo do zero, para saber conferir o que a IA gera."
+  relacionados:
+  - "[[competencia_era_ia|Era IA]]"
+  leituras:
+  - nivel_de_evidencia: "medido"
+    fonte: "Brynjolfsson, Chandar e Chen, \"Canaries in the Coal Mine?\" (Stanford Digital Economy Lab, agosto de 2026)"
+    url: "https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf"
+    recorte: "EUA, folha de pagamento da ADP até junho de 2026, pessoas de 22 a 25 anos em ocupações expostas; os autores chamam de indício descritivo, não causal"
+    fora_do_brasil: true
+  - nivel_de_evidencia: "medido"
+    fonte: "Daniel Duque, FGV IBRE (27 de abril de 2026)"
+    url: "https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre"
+    recorte: "Brasil, PNAD Contínua de 2022T1 a 2025T2, diferenças em diferenças, 18 a 29 anos nos perfis mais expostos; artigo de blog de pesquisador, sem recorte por ocupação de software"
+  verificado_em: '2026-12-12'
+- texto: "Configuração gerada e aplicada sem leitura expõe recurso e gera custo."
+  momento: [comecando, experiente]
+  oQueFazer: "Revise o plano de execução e verifique exposição e custo antes de aplicar."
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+caminhos:
+- texto: "Ampliar para engenharia de confiabilidade, segurança ou plataforma de IA."
+  momento: [experiente]
+  relacionados:
+  - "[[sre|SRE]]"
+  - "[[seguranca|Segurança]]"
+  - "[[engenheiro_de_ia|Engenharia de IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'

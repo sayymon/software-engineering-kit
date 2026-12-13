@@ -33,6 +33,7 @@ export const AREA_DE_TIPO: Record<string, Area> = {
   jornada: 'journeys',
   competencia: 'journeys',
   cargo: 'journeys',
+  ia_no_papel: 'journeys',
   etapa_de_selecao: 'journeys',
   certificacao: 'journeys',
 };

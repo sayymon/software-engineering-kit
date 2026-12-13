@@ -6,6 +6,7 @@ import { gerarGrafo, textoAcessivel } from '@lib/flows/graph';
 import { type Html, html, juntar } from '../../common/render/html';
 import { type Ctx, anchor, label, section, dl, val } from '../../common/render/util';
 import { gruposDeDemanda } from '../../common/render/areas';
+import { idDoGuiaDoPapel } from '@lib/common/papel';
 import { hierarquia, resumoDasRaias, type DestinoApi } from './api';
 import { gerarEstrategiaDeBranch, gerarLinhaDaDemanda } from '@lib/flows/mermaid/vistas';
 
@@ -342,6 +343,20 @@ function ilhaDoDiagrama(ctx: Ctx, page: Page, raias: Item[]): Html {
   )}</h3><ul>${legenda}</ul></div>${vistasExtras(ctx, page.id)}</div></div>`;
 }
 
+/** Link from the flow to "AI and your role" (spec ia-e-carreira-por-papel, task 5): the roles whose note marks a step of this demand. */
+function iaDosPapeis(ctx: Ctx, decisoes: Item[]): Html {
+  const passos = new Set(decisoes.flatMap((n) => (Array.isArray(n.subtarefas) ? (n.subtarefas as Item[]).map((s) => String(s.id)) : [])));
+  const notas = ctx.index
+    .ofTipo('ia_no_papel')
+    .filter((n) => ((n.entity.data.tarefas as Array<{ subtarefa: string }> | undefined) ?? []).some((t) => passos.has(t.subtarefa)));
+  const porPapel = new Map(notas.map((n) => [String(n.entity.data.papel), n]));
+  const links = ctx.index.ofTipo('papel').flatMap((p) => {
+    const nota = porPapel.get(idDoGuiaDoPapel(p.id));
+    return nota ? [anchor(ctx, nota, p.nome)] : [];
+  });
+  return links.length ? html`<p class="muted">${ctx.t('ia.secaoDoPapel')}: ${juntar(links, ', ')}</p>` : html``;
+}
+
 export function renderDemand(ctx: Ctx, page: Page): { html: Html; diagrams: number; flow: boolean } {
   const d = page.entity.data;
   const raias = Array.isArray(d.raias) ? (d.raias as Item[]) : [];
@@ -354,6 +369,6 @@ export function renderDemand(ctx: Ctx, page: Page): { html: Html; diagrams: numb
     [label(ctx, 'sigla'), val(ctx, d.sigla)],
     [ctx.t('col.nodes'), html`${decisoes.length}`],
     [ctx.t('col.lanes'), html`${raias.length}`],
-  ])}${section(ctx.t('s.diagrams'), diagrama ? html`<p class="muted">${ctx.t('s.diagrams.hint')}</p>${diagrama}` : html``, 'diagrams')}`;
+  ])}${section(ctx.t('s.diagrams'), diagrama ? html`<p class="muted">${ctx.t('s.diagrams.hint')}</p>${diagrama}` : html``, 'diagrams')}${iaDosPapeis(ctx, decisoes)}`;
   return { html: corpo, diagrams: 0, flow: diagrama !== null };
 }

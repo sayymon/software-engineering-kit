@@ -1,0 +1,99 @@
+# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Tom aprovado no piloto pelo dono em 2026-12-12; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
+id: ia_no_pm
+tipo: ia_no_papel
+nome: "IA no trabalho de PM"
+descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem decide o que construir e por quê."
+publico: false
+papel: pm
+verificado_em: '2026-12-12'
+tarefas:
+- subtarefa: prp_ent_t1_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: bug_tri_t2_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: dsc_ava_t1_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: inc_com_t1_st2
+  efeito_da_ia: substitui
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: feat_ent_t1_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: apr_pub_t1_st1
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: sec_div_t1_st2
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+muda_o_trabalho:
+- texto: "Pesquisa, síntese de relatos, rascunho de documentos e protótipos ficam rápidos. A decisão do que entra, para quem e como medir continua sendo da pessoa."
+  momento: [comecando, experiente]
+  oQueFazer: "Leve um protótipo navegável para a conversa em vez de um documento longo, e decida com base no que as pessoas fazem com ele."
+  relacionados:
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+ganha_relevancia:
+- texto: "Escolher o problema, definir a métrica de sucesso e negociar escopo ganham peso quando construir fica mais barato."
+  momento: [comecando, experiente]
+  oQueFazer: "Escreva a hipótese e o resultado esperado antes de pedir qualquer coisa para a IA ou para o time."
+  relacionados:
+  - "[[competencia_soft_skills|Soft skills]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+- texto: "Juntar estratégia, dados e conversa com o cliente diferencia quem tem experiência."
+  momento: [experiente]
+  relacionados:
+  - "[[jornada_staff|De executor a referência]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+riscos:
+- texto: "Aceitar um resumo gerado sem ler as fontes leva a priorizar o que não existe. O risco é decidir mais rápido e pior."
+  momento: [comecando, experiente]
+  oQueFazer: "Confira as citações e fale direto com quem usa antes de mudar a prioridade."
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+caminhos:
+- texto: "Ampliar para liderança de produto ou aproximar-se da construção, experimentando protótipos com o time."
+  momento: [experiente]
+  relacionados:
+  - "[[competencia_soft_skills|Soft skills]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+- texto: "Migrar para papéis próximos: tech lead, design de produto ou suporte especializado, aproveitando a leitura de usuários."
+  momento: [comecando, experiente]
+  relacionados:
+  - "[[tech_lead|Tech Lead]]"
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'

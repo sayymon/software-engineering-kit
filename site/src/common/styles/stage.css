@@ -356,3 +356,11 @@ html body.palco-nota .entity-body .papel-cards .count { align-self: flex-start; 
   .referencias--clicavel :is(tbody tr, td:first-child a) { transition: none; }
   .referencias--clicavel tbody tr:is(:hover, :focus-within) td:first-child a { transform: none; }
 }
+
+/* "AI at work of a role" notes are long: the side index floats on the right from 64rem up, not only on wide screens. */
+@media (min-width: 64rem) {
+  html body main[data-layer]:has(.ia-afirmacoes) { width: min(calc(100% - 2rem), 84rem); max-width: 84rem; }
+  html body main[data-layer] > article:has(.ia-afirmacoes) { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; column-gap: 2rem; align-items: start; }
+  html body main[data-layer] > article:has(.ia-afirmacoes) > * { grid-column: 1; }
+  html body main[data-layer] > article:has(.ia-afirmacoes) > .nota-indice { display: block; grid-column: 2; grid-row: 1 / span 20; position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; margin-top: 1rem; padding: 0.9rem 1rem; border-left: 1px solid var(--color-border); font-size: 0.88rem; }
+}

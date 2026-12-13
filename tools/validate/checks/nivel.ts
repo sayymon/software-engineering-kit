@@ -19,6 +19,7 @@ export const TIPOS_ABSTRATOS: ReadonlySet<string> = new Set([
   'artefato',
   'tipo-de-artefato',
   'cargo',
+  'ia_no_papel',
   'etapa_de_selecao',
 ]);
 const TIPOS_CONCRETOS: ReadonlySet<string> = new Set(['ferramenta', 'modelo', 'skill', 'empresa', 'stack']);

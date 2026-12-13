@@ -118,6 +118,11 @@ export function renderJourneys(ctx: Ctx): Html {
       `selecao.modalidade.${String(d.modalidade)}`,
     )}</span><span class="muted">${String(d.duracaoUsual ?? '')}</span></li>`;
   });
+  const iaNoPapel = ctx.index.ofTipo('ia_no_papel').sort((a, b) => a.nome.localeCompare(b.nome, ctx.locale));
+  const iaNoPapelHtml = iaNoPapel.map(
+    (n) =>
+      html`<li data-jornadas-item data-tipo="ia_no_papel" data-q="${textoDeBusca(n.entity.data)}">${anchor(ctx, n)}<span class="muted">${String(n.entity.data.descricao ?? '')}</span></li>`,
+  );
   const comp = ctx.data<{ regraInvestimento?: RegraInvestimento }>('competencias.json');
 
   const jornadaHtml = jornadas.map((j) => {
@@ -220,7 +225,7 @@ export function renderJourneys(ctx: Ctx): Html {
       ctx.t('s.selecao'),
       etapas.length,
       html`<p class="muted">${ctx.t('selecao.lede')}</p><ul class="cards jornadas-cargos">${etapasHtml}</ul>`,
-    )}${secao('certificacoes', label(ctx, 'certificacoes'), certificacoes.length, html`${notaPendencia}<ul class="cards jornadas-certs">${certHtml}</ul>`)}${section(
+    )}${iaNoPapel.length > 0 ? secao('ia_no_papel', ctx.t('s.ia_no_papel'), iaNoPapel.length, html`<p class="muted">${ctx.t('ia_no_papel.lede')}</p><ul class="cards jornadas-cargos">${iaNoPapelHtml}</ul>`) : null}${secao('certificacoes', label(ctx, 'certificacoes'), certificacoes.length, html`${notaPendencia}<ul class="cards jornadas-certs">${certHtml}</ul>`)}${section(
       ctx.t('s.investmentRule'),
       rules.length ? html`<ul class="links">${rules}</ul>` : html``,
     )}`,

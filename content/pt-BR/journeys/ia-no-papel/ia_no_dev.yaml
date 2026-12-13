@@ -1,0 +1,165 @@
+# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Piloto aprovado pelo dono em 2026-12-12; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
+id: ia_no_dev
+tipo: ia_no_papel
+nome: "IA no trabalho de Dev"
+descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem desenvolve software."
+publico: false
+papel: dev
+verificado_em: '2026-12-11'
+tarefas:
+- subtarefa: bug_rep_t1_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+- subtarefa: bug_rep_t1_st5
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+- subtarefa: bug_cor_t1_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+- subtarefa: bug_cor_t2_st3
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+- subtarefa: bug_cor_t2_st5
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+- subtarefa: bug_ent_t3_st2
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+- subtarefa: bug_ent_t6_st1
+  efeito_da_ia: substitui
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+- subtarefa: bug_pre_t6_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-11'
+muda_o_trabalho:
+- texto: "Menos tempo digitando e mais tempo especificando, revisando e validando o que a IA propõe. Quem aceita sem ler transfere o risco para o time."
+  momento: [comecando, experiente]
+  oQueFazer: "Trate toda sugestão como código de terceiros: escreva o teste que falha antes, revise com causa e risco no PR."
+  relacionados:
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'
+- texto: "O uso já é comum e a confiança é baixa: 66% usam assistentes ou agentes de código no trabalho, e só 6,6% confiam neles em decisões importantes."
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: "medido"
+    fonte: "Stack Overflow Developer Survey (6 de outubro de 2026)"
+    url: "https://stackoverflow.co/company/press/archive/stack-overflow-annual-developer-survey-ai-trust-conditional/"
+    recorte: "Mundial, mais de 30 mil respostas, autodeclarado"
+    fora_do_brasil: true
+  verificado_em: '2026-12-12'
+- texto: "Os ganhos de produtividade são reais, mas desiguais, e os estudos com pessoas desenvolvedoras divergem sobre quem ganha mais, quem está começando ou quem tem experiência."
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: "medido"
+    fonte: "OIT, \"The impact of GenAI on jobs, productivity and work organization\" (maio de 2026)"
+    url: "https://www.ilo.org/sites/default/files/2026-06/Research%20Brief_The%20impact%20of%20GenAi%20on%20jobs%20and%20work%20organization%20a%20review%20of%20empirical%20evidence.pdf"
+    recorte: "Revisão de experimentos, dados de empresas e pesquisas representativas de sete países"
+    fora_do_brasil: true
+  verificado_em: '2026-12-08'
+- texto: "No Brasil, numa pesquisa aberta de 2026 com 17.046 respostas, 98,5% disseram usar IA no trabalho, 77,2% sentir mais produtividade e 36,9% confiar na qualidade do código gerado (46,2% confiam em parte). É percepção de quem respondeu, não o mercado inteiro."
+  momento: [comecando, experiente]
+  oQueFazer: "Como o uso já é comum, o que diferencia é conferir: exija um teste que prove o resultado antes de aceitar o código."
+  leituras:
+  - nivel_de_evidencia: "medido"
+    fonte: "Código Fonte TV, Pesquisa Salarial de Programadores 2026"
+    url: "https://pesquisa.codigofonte.com.br/2026"
+    recorte: "Brasil, incluindo quem atua no exterior, 17.046 respostas de quem desenvolve software, de 23 de fevereiro a 9 de junho de 2026; formulário aberto e anônimo nos canais da própria pesquisa, amostra por conveniência e respostas autodeclaradas"
+  verificado_em: '2026-12-13'
+ganha_relevancia:
+- texto: "Especificar com precisão, decompor o problema e transformar o critério de aceite em teste: é o que permite delegar à IA e conferir o resultado."
+  momento: [comecando, experiente]
+  oQueFazer: "Pratique escrever o teste antes do código e revisar diffs que você não escreveu."
+  relacionados:
+  - "[[competencia_era_ia|Era IA]]"
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'
+- texto: "Entender o sistema inteiro, achar a causa raiz e julgar trade-offs de arquitetura ganham peso, porque a geração de código fica barata e a decisão errada continua cara."
+  momento: [experiente]
+  relacionados:
+  - "[[jornada_staff|De executor a referência]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'
+riscos:
+- texto: "Em ocupações expostas à IA, quem está começando contrata menos do que o esperado: nos EUA, pessoas de 22 a 25 anos; no Brasil, de 18 a 29. Quem tem mais experiência não mostra diferença comparável. São indícios descritivos, não causais, e o dado brasileiro não é por ocupação de software."
+  momento: [comecando]
+  oQueFazer: "Comece pelo que a IA não entrega sozinha: provar que o código funciona, explicar a causa de um defeito e conduzir uma entrega pequena do começo ao fim."
+  relacionados:
+  - "[[competencia_era_ia|Era IA]]"
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "medido"
+    fonte: "Brynjolfsson, Chandar e Chen, \"Canaries in the Coal Mine?\" (Stanford Digital Economy Lab, agosto de 2026)"
+    url: "https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf"
+    recorte: "EUA, folha de pagamento da ADP até junho de 2026, pessoas de 22 a 25 anos em ocupações expostas; os autores chamam de indício descritivo, não causal"
+    fora_do_brasil: true
+  - nivel_de_evidencia: "medido"
+    fonte: "Daniel Duque, FGV IBRE (27 de abril de 2026)"
+    url: "https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre"
+    recorte: "Brasil, PNAD Contínua de 2022T1 a 2025T2, diferenças em diferenças, 18 a 29 anos nos perfis mais expostos; artigo de blog de pesquisador, sem recorte por ocupação de software"
+  verificado_em: '2026-12-12'
+- texto: "A projeção oficial dos EUA para desenvolvimento de software é de crescimento de 10% entre 2025 e 2035, contra 3% na média das ocupações. É projeção estatística, não efeito medido da IA."
+  momento: [comecando, experiente]
+  oQueFazer: "Use o cenário para investir em especialidade e domínio, sem contar com a projeção como garantia."
+  leituras:
+  - nivel_de_evidencia: "projecao"
+    fonte: "BLS, Occupational Outlook Handbook: desenvolvedores de software"
+    url: "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm"
+    recorte: "EUA, 2025 a 2035, desenvolvimento de software +10% contra +3% na média das ocupações"
+    metodo: "Projeção oficial de emprego por ocupação; o método completo está na página da fonte e não foi reproduzido aqui"
+    fora_do_brasil: true
+  verificado_em: '2026-12-12'
+- texto: "Código gerado sem entendimento aumenta defeitos escondidos e dependência da ferramenta. O risco é de quem entrega, não da ferramenta."
+  momento: [comecando, experiente]
+  oQueFazer: "Mantenha a revisão humana de tudo o que vai para produção e registre o que a IA gerou."
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'
+caminhos:
+- texto: "Permanecer e aprofundar: depuração, arquitetura e revisão de código, que a IA acelera mas não decide."
+  momento: [experiente]
+  relacionados:
+  - "[[jornada_staff|De executor a referência]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'
+- texto: "Migrar para um papel próximo aproveitando o que já se sabe: QA (automação e risco), SRE (confiabilidade), arquitetura ou engenharia de IA (avaliação e agentes)."
+  momento: [comecando, experiente]
+  oQueFazer: "Escolha o papel pela tarefa que você já faz bem, e use a jornada de IA do kit para ver o que falta."
+  relacionados:
+  - "[[qa|QA]]"
+  - "[[sre|SRE]]"
+  - "[[arquiteto|Arquiteto]]"
+  - "[[engenheiro_de_ia|Engenharia de IA]]"
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-11'
