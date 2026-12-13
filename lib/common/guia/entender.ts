@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Reads a message: questions with one right answer, type and subject asked, and the intent by similarity.
-import { ASSUNTOS } from './busca';
+import { type Assunto, ASSUNTOS } from './busca';
 import { normalizar } from './texto';
 
 export type Intencao =
@@ -68,11 +68,12 @@ export interface Leitura {
   curta: boolean;
 }
 
-export function ler(texto: string): Leitura {
+/** The subjects of the curated list come first; then the longest category name found in the text. */
+export function ler(texto: string, derivados: readonly Assunto[] = []): Leitura {
   const t = normalizar(texto);
   return {
     tipos: [...new Set(TIPOS.filter(([r]) => r.test(t)).flatMap(([, ids]) => ids))],
-    assunto: ASSUNTOS.find((a) => a.fala.test(t))?.id,
+    assunto: (ASSUNTOS.find((a) => a.fala.test(t)) ?? derivados.find((a) => a.fala.test(t)))?.id,
     carreira: /emprego|demit|relevante|perder (o |meu )?emprego|substitu|mercado de trabalho|ficar para tras/.test(t),
     novidade: /de novo\b|novidade|ultimas/.test(t),
     estudo: /estudar|aprender|estudando|por onde comec|me capacitar/.test(t),

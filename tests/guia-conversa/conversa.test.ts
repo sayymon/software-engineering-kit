@@ -173,3 +173,20 @@ describe('contexto da página', () => {
     expect(relacionados(indice, '/x/nada/')).toEqual([]);
   });
 });
+
+describe('assuntos derivados das categorias', () => {
+  const assuntos = [
+    { id: 'observabilidade_apm', nome: 'Observabilidade e APM', aliases: ['tracing'] },
+    { id: 'agente_codigo', nome: 'Agente de código', aliases: [] },
+  ];
+  const com = [...indice, item('datadog', 'ferramenta', 'Datadog', { categorias: ['observabilidade_apm'] })];
+  it('entende o nome ou o apelido de uma categoria fora da lista à mão', async () => {
+    const r = await responder('ferramentas de tracing', { perfil: {} }, { indice: com, assuntos });
+    expect(ids(r.partes)).toEqual(['datadog']);
+    expect(r.estado.assunto).toBe('observabilidade_apm');
+  });
+  it('sem a lista de categorias o assunto não é lido', async () => {
+    const r = await responder('ferramentas de tracing', { perfil: {} }, { indice: com });
+    expect(r.estado.assunto).toBeUndefined();
+  });
+});

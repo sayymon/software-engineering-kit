@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // One turn of the guided conversation (spec autoavaliacao-com-ia-local). Pure: returns text keys, items of the kit and
 // options; the page writes the words (i18n) and draws them. No model writes anything.
-import { buscar, type ItemDoGuia, listar, notaPorNome } from './busca';
+import { type Assunto, type AssuntoDaCategoria, assuntosDasCategorias, buscar, type ItemDoGuia, listar, notaPorNome } from './busca';
 import { type Intencao, ler, perguntaCerta, sobreTecnologia } from './entender';
 import { lerPerfil, type Perfil } from './perfil';
 import { perguntaDoMapa, tentativaDeInjecao } from './perguntas';
@@ -25,6 +25,8 @@ export type Parte =
 
 export interface Dependencias {
   indice: readonly ItemDoGuia[];
+  /** Categories of the kit (`assuntos` of `guia.json`): subjects beyond the curated list. */
+  assuntos?: readonly AssuntoDaCategoria[];
   classificar?: (texto: string) => Promise<{ ordem: Intencao[]; folga: number }>;
 }
 
@@ -40,9 +42,9 @@ const texto = (chave: string): Parte => ({ parte: 'texto', chave });
 const menu: Parte = { parte: 'menu' };
 const porIds = (indice: readonly ItemDoGuia[], ids: string[]): ItemDoGuia[] => ids.flatMap((id) => indice.filter((i) => i.id === id));
 
-function blocos(indice: readonly ItemDoGuia[], tipos: string[], assunto: string | undefined, perfil: Perfil): Parte[] {
+function blocos(indice: readonly ItemDoGuia[], tipos: string[], assunto: string | undefined, perfil: Perfil, derivados: readonly Assunto[]): Parte[] {
   return tipos.flatMap((tipo) => {
-    const todos = listar(indice, [tipo], assunto, perfil);
+    const todos = listar(indice, [tipo], assunto, perfil, derivados);
     return todos.length ? [{ parte: 'itens', tipo, itens: todos.slice(0, 12), total: todos.length } satisfies Parte] : [];
   });
 }
@@ -63,7 +65,8 @@ async function montar(fala: string, estado: Estado, deps: Dependencias): Promise
   const doMapa = perguntaDoMapa(fala);
   if (doMapa) return so(texto(`guia.${doMapa}`), menu);
 
-  const l = ler(fala);
+  const derivados = assuntosDasCategorias(deps.assuntos ?? []);
+  const l = ler(fala, derivados);
   if (l.definicao) {
     const nota = notaPorNome(indice, l.definicao);
     if (nota) return so({ parte: 'itens', tipo: nota.tipo, itens: [nota] }, menu);
@@ -79,7 +82,7 @@ async function montar(fala: string, estado: Estado, deps: Dependencias): Promise
   const novidade = l.novidade ? [texto('guia.sem_novidades')] : [];
   // Someone lost who wants to study gets a path in order: journey, then guides, tools last.
   if (l.estudo && (l.perdido || l.assunto)) {
-    const partes = blocos(indice, ['jornada', 'guia-pratico', 'ferramenta'], l.assunto, perfil);
+    const partes = blocos(indice, ['jornada', 'guia-pratico', 'ferramenta'], l.assunto, perfil, derivados);
     if (partes.length)
       return {
         estado: { ...base, assunto: l.assunto, tipos: ['jornada', 'guia-pratico', 'ferramenta'] },
@@ -91,7 +94,7 @@ async function montar(fala: string, estado: Estado, deps: Dependencias): Promise
   const assunto = l.assunto ?? (l.tipos.length && l.curta ? estado.assunto : undefined);
   if (assunto || (tipos.length === 1 && tipos[0] !== 'certificacao')) {
     const pedidos = tipos.length ? tipos : ['ferramenta', 'guia-pratico', 'jornada'];
-    const partes = blocos(indice, pedidos, assunto, perfil);
+    const partes = blocos(indice, pedidos, assunto, perfil, derivados);
     if (partes.length) return { estado: { ...base, assunto, tipos: pedidos }, partes: [...novidade, ...partes, menu] };
   }
 
