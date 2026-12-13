@@ -1,6 +1,6 @@
 # Requirements: IA e carreira por papel
 
-Estado: ativa desde 2026-12-08, pedida e aprovada pelo dono.
+Estado: concluída em 2026-12-13 (ativa desde 2026-12-08, pedida e aprovada pelo dono; PR #262). As fontes que não foram lidas ficam na dívida DT-37.
 
 ## Objetivo
 
@@ -60,3 +60,4 @@ Cada pessoa vê, para o seu papel: como a IA muda o trabalho, o que passa a vale
 6. Onde vive: o conteúdo é desta spec; a `experiencia-por-papel` só aponta para ele na página do papel.
 7. (2026-12-12, revisão do piloto) Na página, a afirmação que é só leitura do kit não leva selo nem legenda: o que tem selo é dado medido ou projeção. Vale sobre o requisito 7 nesse ponto; o `nivel_de_evidencia` continua nos dados; as tarefas aparecem agrupadas pelo que a IA faz, cada uma com link para o passo no fluxo, sem nível de evidência nem momento na tela (os dois seguem nos dados). "Relacionados" e "Verificado em" (a data mais antiga) aparecem uma vez, e a página tem o índice "Nesta página".
 8. (2026-12-12) Na página do papel não se repete o conteúdo: a seção "IA e o seu papel" é só um link para a nota do papel. Substitui a decisão 1 nesse ponto. O link da página da demanda leva à nota de cada papel.
+9. (2026-12-13) A Pesquisa Salarial de Programadores 2026, do Código Fonte TV, entra como referência brasileira nas notas de Dev, QA, DevOps, SRE e Segurança, com a ressalva da amostra. O dono deu a spec por concluída.

@@ -65,6 +65,15 @@ muda_o_trabalho:
   leituras:
   - nivel_de_evidencia: "leitura_do_kit"
   verificado_em: '2026-12-11'
+- texto: "No Brasil, entre 339 pessoas que atuam com QA e responderam a uma pesquisa aberta em 2026, 97,9% disseram usar IA e 51,9% acham que o mercado da área está em expansão. É percepção de quem respondeu, não medida de emprego."
+  momento: [comecando, experiente]
+  oQueFazer: "Trate o uso como ponto de partida e confira o que a IA gera contra o critério de aceite."
+  leituras:
+  - nivel_de_evidencia: "medido"
+    fonte: "Código Fonte TV, Pesquisa Salarial de Programadores 2026"
+    url: "https://pesquisa.codigofonte.com.br/2026/area/qa"
+    recorte: "Brasil, incluindo quem atua no exterior, 339 respostas de QA, de 23 de fevereiro a 9 de junho de 2026; formulário aberto e anônimo nos canais da própria pesquisa, amostra por conveniência e respostas autodeclaradas"
+  verificado_em: '2026-12-13'
 ganha_relevancia:
 - texto: "Pensamento de risco, teste exploratório e leitura de evidência ganham peso, porque a execução repetitiva é a parte mais automatizável."
   momento: [comecando, experiente]

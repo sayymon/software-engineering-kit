@@ -3,7 +3,8 @@
 ## Tasks
 
 - [x] 1. Respostas do dono às perguntas em aberto. _Requirements 1 a 4_
-- [ ] 2. Pesquisa de fontes primárias, com registro e data. _Requirement 2_
+- [x] 2. Pesquisa de fontes primárias, com registro e data. _Requirement 2_
+  - Quarto passe em 2026-12-13: texto completo da OIT (WP 140) e a pesquisa brasileira do Código Fonte TV, citada em cinco notas. Encerrada a pedido do dono; o que não foi lido está na dívida DT-37.
   - Terceiro passe em 2026-12-12: projeções do BLS para as ocupações próximas dos demais papéis e releitura das fontes do piloto. Continuam faltando o relatório original do WEF, a OECD, o dado brasileiro por ocupação de software e os PDFs completos da OIT (WP 140) e do DORA.
   - Primeiro passe em 2026-12-08 (`docs/registros/pesquisas/ia-e-carreira-por-papel.md`). Faltam fontes brasileiras, WEF, OECD e os PDFs completos da ILO e do DORA.
   - Segundo passe em 2026-12-08: Stanford (ago/2026), FGV IBRE (Brasil), ILO (mai/2026), Stack Overflow 2026 e WEF só pela imprensa. Falta o relatório original do WEF, a OECD e dado brasileiro por ocupação de software.

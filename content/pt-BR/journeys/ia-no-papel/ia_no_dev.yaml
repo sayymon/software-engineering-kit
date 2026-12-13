@@ -82,6 +82,15 @@ muda_o_trabalho:
     recorte: "Revisão de experimentos, dados de empresas e pesquisas representativas de sete países"
     fora_do_brasil: true
   verificado_em: '2026-12-08'
+- texto: "No Brasil, numa pesquisa aberta de 2026 com 17.046 respostas, 98,5% disseram usar IA no trabalho, 77,2% sentir mais produtividade e 36,9% confiar na qualidade do código gerado (46,2% confiam em parte). É percepção de quem respondeu, não o mercado inteiro."
+  momento: [comecando, experiente]
+  oQueFazer: "Como o uso já é comum, o que diferencia é conferir: exija um teste que prove o resultado antes de aceitar o código."
+  leituras:
+  - nivel_de_evidencia: "medido"
+    fonte: "Código Fonte TV, Pesquisa Salarial de Programadores 2026"
+    url: "https://pesquisa.codigofonte.com.br/2026"
+    recorte: "Brasil, incluindo quem atua no exterior, 17.046 respostas de quem desenvolve software, de 23 de fevereiro a 9 de junho de 2026; formulário aberto e anônimo nos canais da própria pesquisa, amostra por conveniência e respostas autodeclaradas"
+  verificado_em: '2026-12-13'
 ganha_relevancia:
 - texto: "Especificar com precisão, decompor o problema e transformar o critério de aceite em teste: é o que permite delegar à IA e conferir o resultado."
   momento: [comecando, experiente]

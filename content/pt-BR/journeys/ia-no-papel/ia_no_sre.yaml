@@ -52,6 +52,15 @@ muda_o_trabalho:
   leituras:
   - nivel_de_evidencia: "leitura_do_kit"
   verificado_em: '2026-12-12'
+- texto: "No Brasil, entre 146 pessoas que atuam com SRE e responderam a uma pesquisa aberta em 2026, 99,3% disseram usar IA e 57,5% acham que o mercado da área está em expansão. É percepção de quem respondeu, não medida de emprego."
+  momento: [comecando, experiente]
+  oQueFazer: "Combine no time o que a IA pode propor e o que só uma pessoa aprova em produção."
+  leituras:
+  - nivel_de_evidencia: "medido"
+    fonte: "Código Fonte TV, Pesquisa Salarial de Programadores 2026"
+    url: "https://pesquisa.codigofonte.com.br/2026/area/sre"
+    recorte: "Brasil, incluindo quem atua no exterior, 146 respostas de SRE, de 23 de fevereiro a 9 de junho de 2026; formulário aberto e anônimo nos canais da própria pesquisa, amostra por conveniência e respostas autodeclaradas"
+  verificado_em: '2026-12-13'
 ganha_relevancia:
 - texto: "Projetar para falhar bem, definir metas de serviço e ensaiar o retorno ganham peso, porque mais mudanças chegam à produção."
   momento: [comecando, experiente]

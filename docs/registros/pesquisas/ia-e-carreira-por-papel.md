@@ -72,7 +72,7 @@ https://pesquisa.codigofonte.com.br/2026 . Lida em 2026-12-13. 17.046 respostas 
 
 Há recorte por área. Uso de IA e "mercado em expansão": QA 97,9% e 51,9% (339 respostas); DevOps 98,5% e 52,6% (331); SRE 99,3% e 57,5% (146); dados 97,1% e 78,4% (682); segurança 99,2% e 57,6% (118); UX/UI 96,7% e 40% (30, amostra pequena).
 
-Percepção de quem respondeu, não medida de emprego. Não comparar "confia" com os 6,6% do Stack Overflow: as perguntas são diferentes.
+Citada nas notas de Dev, QA, DevOps, SRE e Segurança. Percepção de quem respondeu, não medida de emprego. Não comparar "confia" com os 6,6% do Stack Overflow: as perguntas são diferentes.
 
 ### Ainda não lido
 - DORA 2025, relatório completo: o download pede formulário com dados pessoais. https://cloud.google.com/resources/content/2025-dora-ai-assisted-software-development-report?hl=pt-br

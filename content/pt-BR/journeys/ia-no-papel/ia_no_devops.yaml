@@ -52,6 +52,15 @@ muda_o_trabalho:
   leituras:
   - nivel_de_evidencia: "leitura_do_kit"
   verificado_em: '2026-12-12'
+- texto: "No Brasil, entre 331 pessoas que atuam com DevOps e responderam a uma pesquisa aberta em 2026, 98,5% disseram usar IA e 52,6% acham que o mercado da área está em expansão. É percepção de quem respondeu, não medida de emprego."
+  momento: [comecando, experiente]
+  oQueFazer: "Defina limites e revisão para o que a IA gera em infraestrutura antes de aplicar."
+  leituras:
+  - nivel_de_evidencia: "medido"
+    fonte: "Código Fonte TV, Pesquisa Salarial de Programadores 2026"
+    url: "https://pesquisa.codigofonte.com.br/2026/area/devops"
+    recorte: "Brasil, incluindo quem atua no exterior, 331 respostas de DevOps, de 23 de fevereiro a 9 de junho de 2026; formulário aberto e anônimo nos canais da própria pesquisa, amostra por conveniência e respostas autodeclaradas"
+  verificado_em: '2026-12-13'
 ganha_relevancia:
 - texto: "Plataforma que dá autonomia com limites, custo sob controle e volta garantida ganham peso."
   momento: [comecando, experiente]

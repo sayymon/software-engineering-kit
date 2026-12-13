@@ -52,6 +52,15 @@ muda_o_trabalho:
   leituras:
   - nivel_de_evidencia: "leitura_do_kit"
   verificado_em: '2026-12-12'
+- texto: "No Brasil, entre 118 pessoas que atuam com segurança da informação e responderam a uma pesquisa aberta em 2026, 99,2% disseram usar IA e 57,6% acham que o mercado da área está em expansão. É percepção de quem respondeu, não medida de emprego."
+  momento: [comecando, experiente]
+  oQueFazer: "Inclua o código e a configuração gerados por IA no escopo da revisão de segurança."
+  leituras:
+  - nivel_de_evidencia: "medido"
+    fonte: "Código Fonte TV, Pesquisa Salarial de Programadores 2026"
+    url: "https://pesquisa.codigofonte.com.br/2026/area/seguranca-da-informacao"
+    recorte: "Brasil, incluindo quem atua no exterior, 118 respostas de segurança da informação, de 23 de fevereiro a 9 de junho de 2026; formulário aberto e anônimo nos canais da própria pesquisa, amostra por conveniência e respostas autodeclaradas"
+  verificado_em: '2026-12-13'
 ganha_relevancia:
 - texto: "Modelagem de ameaças, injeção de instruções, permissões de agentes e decisão de risco ganham peso."
   momento: [comecando, experiente]
