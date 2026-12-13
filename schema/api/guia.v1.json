@@ -3,6 +3,33 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
+    "assuntos": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "nome",
+          "aliases"
+        ],
+        "additionalProperties": false
+      }
+    },
     "itens": {
       "type": "array",
       "items": {
@@ -63,6 +90,7 @@
     }
   },
   "required": [
+    "assuntos",
     "itens"
   ],
   "additionalProperties": false

@@ -38,5 +38,9 @@ export const GET: APIRoute = ({ params }) => {
         ref: referencias.get(p.id) ?? 0,
       };
     });
-  return new Response(JSON.stringify({ itens }), { headers: { 'Content-Type': 'application/json' } });
+  const usadas = new Set(itens.flatMap((i) => i.categorias));
+  const assuntos = ctx.index.pages
+    .filter((p) => p.tipo === 'categoria' && usadas.has(p.id))
+    .map((p) => ({ id: p.id, nome: p.nome, aliases: lista(p.entity.data.aliases) }));
+  return new Response(JSON.stringify({ assuntos, itens }), { headers: { 'Content-Type': 'application/json' } });
 };
