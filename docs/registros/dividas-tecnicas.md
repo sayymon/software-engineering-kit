@@ -6,6 +6,12 @@ Prioridade: **alta** atrapalha o trabalho diário ou pode esconder defeito; **m�
 
 ## Abertas
 
+### DT-38 · Evals do `sek-mcp` sem a primeira rodada com modelo
+- **Prioridade:** média
+- **Observado em:** 2026-12-13, fechamento da spec `servidor-mcp`
+- **Evidência:** a tarefa 14 entregou o roteiro do MCP Inspector, 36 casos e o `npm run mcp:eval`, mas o script nunca rodou com modelo: ele usa a credencial do dono e não há resultado em `private/evals-mcp/`. Não está medido se o modelo escolhe a ferramenta certa a partir das descrições.
+- **Proposta:** o dono rodar `npm run mcp:eval` com a própria credencial (`-- --seco` antes, para contar tokens) e ajustar as descrições onde o acerto for baixo.
+
 ### DT-37 · Fontes não lidas sobre IA e carreira por papel
 - **Prioridade:** baixa
 - **Observado em:** 2026-12-13, fechamento da spec `ia-e-carreira-por-papel`
