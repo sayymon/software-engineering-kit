@@ -1,0 +1,106 @@
+# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Tom aprovado no piloto pelo dono em 2026-12-12; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
+id: ia_no_engenheiro_de_dados
+tipo: ia_no_papel
+nome: "IA no trabalho de Engenharia de dados"
+descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem cuida dos dados."
+publico: false
+papel: engenheiro_de_dados
+verificado_em: '2026-12-12'
+tarefas:
+- subtarefa: mig_ava_t1_st3
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: mig_lim_t2_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: com_hml_t3_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: bug_cor_t3_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: bug_cor_t3_st2
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: feat_lev_t1_st7
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+muda_o_trabalho:
+- texto: "Consultas, transformações e mapeamentos saem mais rápido. Sistemas com IA pedem dados com origem conhecida, qualidade medida e acesso controlado."
+  momento: [comecando, experiente]
+  oQueFazer: "Teste cada transformação gerada contra uma amostra com resultado conhecido."
+  relacionados:
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+ganha_relevancia:
+- texto: "Modelagem, qualidade, governança e proteção de dados sensíveis ganham peso."
+  momento: [comecando, experiente]
+  relacionados:
+  - "[[competencia_era_ia|Era IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+riscos:
+- texto: "Não há ocupação própria de engenharia de dados nas estatísticas dos EUA. Nas mais próximas, a projeção para 2025 a 2035 é de 9% em arquitetura de banco de dados e de 0% em administração."
+  momento: [comecando, experiente]
+  oQueFazer: "Aproxime-se de modelagem e arquitetura de dados, e menos de operação manual."
+  leituras:
+  - nivel_de_evidencia: "projecao"
+    fonte: "BLS, Occupational Outlook Handbook: administradores e arquitetos de banco de dados"
+    url: "https://www.bls.gov/ooh/computer-and-information-technology/database-administrators.htm"
+    recorte: "EUA, 2025 a 2035, arquitetura de banco de dados +9% e administração 0%, contra +3% na média das ocupações"
+    metodo: "Projeção oficial de emprego por ocupação; o método completo está na página da fonte e não foi reproduzido aqui"
+    fora_do_brasil: true
+  verificado_em: '2026-12-12'
+- texto: "Em ocupações expostas à IA, quem está começando contrata menos do que o esperado: nos EUA, pessoas de 22 a 25 anos; no Brasil, de 18 a 29. Quem tem mais experiência não mostra diferença comparável. São indícios descritivos, não causais, e nenhum recorte é por este papel."
+  momento: [comecando]
+  oQueFazer: "Domine modelagem e consulta antes de delegar, para perceber quando o número está errado."
+  relacionados:
+  - "[[competencia_era_ia|Era IA]]"
+  leituras:
+  - nivel_de_evidencia: "medido"
+    fonte: "Brynjolfsson, Chandar e Chen, \"Canaries in the Coal Mine?\" (Stanford Digital Economy Lab, agosto de 2026)"
+    url: "https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf"
+    recorte: "EUA, folha de pagamento da ADP até junho de 2026, pessoas de 22 a 25 anos em ocupações expostas; os autores chamam de indício descritivo, não causal"
+    fora_do_brasil: true
+  - nivel_de_evidencia: "medido"
+    fonte: "Daniel Duque, FGV IBRE (27 de abril de 2026)"
+    url: "https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre"
+    recorte: "Brasil, PNAD Contínua de 2022T1 a 2025T2, diferenças em diferenças, 18 a 29 anos nos perfis mais expostos; artigo de blog de pesquisador, sem recorte por ocupação de software"
+  verificado_em: '2026-12-12'
+- texto: "Uma consulta plausível e errada gera decisão errada, e um reparo mal testado perde dado."
+  momento: [comecando, experiente]
+  oQueFazer: "Ensaie o reparo numa cópia e confira antes de aplicar."
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+caminhos:
+- texto: "Ampliar para arquitetura de dados, plataforma ou engenharia de IA."
+  momento: [experiente]
+  relacionados:
+  - "[[arquiteto|Arquiteto]]"
+  - "[[devops|DevOps]]"
+  - "[[engenheiro_de_ia|Engenharia de IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'

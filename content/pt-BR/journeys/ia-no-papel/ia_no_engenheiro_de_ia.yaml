@@ -1,0 +1,79 @@
+# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Tom aprovado no piloto pelo dono em 2026-12-12; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
+id: ia_no_engenheiro_de_ia
+tipo: ia_no_papel
+nome: "IA no trabalho de Engenharia de IA"
+descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem constrói com modelos e agentes."
+publico: false
+papel: engenheiro_de_ia
+verificado_em: '2026-12-12'
+tarefas:
+- subtarefa: com_set_t2_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: com_set_t6_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: com_set_t6_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: com_set_t4_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+muda_o_trabalho:
+- texto: "O papel nasce junto com a IA e muda rápido: preparar contexto, definir agentes, avaliar respostas e controlar custo. A técnica de hoje pode sair de uso em meses."
+  momento: [comecando, experiente]
+  oQueFazer: "Monte avaliações com casos reais antes de trocar modelo ou instrução."
+  relacionados:
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+ganha_relevancia:
+- texto: "Avaliação, segurança de agentes, custo por tarefa e engenharia de software sólida ganham peso."
+  momento: [comecando, experiente]
+  oQueFazer: "Trate instrução e skill como código: versão, teste e revisão."
+  relacionados:
+  - "[[competencia_era_ia|Era IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+riscos:
+- texto: "A projeção oficial dos EUA para desenvolvimento de software é de crescimento de 10% entre 2025 e 2035, contra 3% na média das ocupações, com a expansão de software para IA como motor. Não há ocupação própria para este papel."
+  momento: [comecando, experiente]
+  oQueFazer: "Sustente o papel com engenharia de software sólida, que vale além de uma ferramenta."
+  leituras:
+  - nivel_de_evidencia: "projecao"
+    fonte: "BLS, Occupational Outlook Handbook: desenvolvedores de software"
+    url: "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm"
+    recorte: "EUA, 2025 a 2035, desenvolvimento de software +10% contra +3% na média das ocupações"
+    metodo: "Projeção oficial de emprego por ocupação; o método completo está na página da fonte e não foi reproduzido aqui"
+    fora_do_brasil: true
+  verificado_em: '2026-12-12'
+- texto: "Especializar-se só numa ferramenta envelhece rápido."
+  momento: [comecando, experiente]
+  oQueFazer: "Invista no que atravessa as trocas: fundamentos, medição e desenho de sistemas."
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+caminhos:
+- texto: "Ampliar para arquitetura, dados ou plataforma."
+  momento: [experiente]
+  relacionados:
+  - "[[arquiteto|Arquiteto]]"
+  - "[[engenheiro_de_dados|Engenharia de dados]]"
+  - "[[devops|DevOps]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'

@@ -1,0 +1,91 @@
+# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Tom aprovado no piloto pelo dono em 2026-12-12; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
+id: ia_no_sre
+tipo: ia_no_papel
+nome: "IA no trabalho de SRE"
+descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem cuida da confiabilidade em produção."
+publico: false
+papel: sre
+verificado_em: '2026-12-12'
+tarefas:
+- subtarefa: inc_tri_t1_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: inc_tri_t1_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: com_prf_t1_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: sus_pas_t2_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: bug_tri_t9_st2
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: inf_pla_t2_st4
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+muda_o_trabalho:
+- texto: "Correlacionar sinais, resumir incidentes e sugerir causa fica assistido. Decidir reverter, escalar ou esperar continua com a pessoa de plantão."
+  momento: [comecando, experiente]
+  oQueFazer: "Peça à IA a linha do tempo e as hipóteses, e confirme cada uma nos dados antes de agir."
+  relacionados:
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+ganha_relevancia:
+- texto: "Projetar para falhar bem, definir metas de serviço e ensaiar o retorno ganham peso, porque mais mudanças chegam à produção."
+  momento: [comecando, experiente]
+  oQueFazer: "Exercite o caminho de volta antes de precisar dele."
+  relacionados:
+  - "[[competencia_era_ia|Era IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+riscos:
+- texto: "Não há ocupação própria de SRE nas estatísticas dos EUA. A mais próxima, administração de redes e sistemas, tem queda projetada de 4% entre 2025 e 2035; a fonte cita a automação de rotinas e tarefas que passam a desenvolvedores com foco em DevOps."
+  momento: [comecando, experiente]
+  oQueFazer: "Saia da operação manual repetitiva e vá para automação e engenharia de confiabilidade."
+  leituras:
+  - nivel_de_evidencia: "projecao"
+    fonte: "BLS, Occupational Outlook Handbook: administradores de redes e sistemas"
+    url: "https://www.bls.gov/ooh/computer-and-information-technology/network-and-computer-systems-administrators.htm"
+    recorte: "EUA, 2025 a 2035, administração de redes e sistemas -4% contra +3% na média das ocupações"
+    metodo: "Projeção oficial de emprego por ocupação; o método completo está na página da fonte e não foi reproduzido aqui"
+    fora_do_brasil: true
+  verificado_em: '2026-12-12'
+- texto: "Uma ação automática com permissão demais amplia o incidente."
+  momento: [comecando, experiente]
+  oQueFazer: "Deixe ações destrutivas atrás de aprovação humana."
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+caminhos:
+- texto: "Migrar ou ampliar para plataforma, segurança ou arquitetura."
+  momento: [experiente]
+  relacionados:
+  - "[[devops|DevOps]]"
+  - "[[seguranca|Segurança]]"
+  - "[[arquiteto|Arquiteto]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'

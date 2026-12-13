@@ -1,0 +1,83 @@
+# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Tom aprovado no piloto pelo dono em 2026-12-12; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
+id: ia_no_rte
+tipo: ia_no_papel
+nome: "IA no trabalho de RTE"
+descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem facilita o trabalho entre times."
+publico: false
+papel: rte
+verificado_em: '2026-12-12'
+tarefas:
+- subtarefa: prg_pla_t2_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: prg_pla_t2_st3
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: prg_aco_t1_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: cun_rev_t1_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: cun_rev_t2_st1
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+muda_o_trabalho:
+- texto: "Consolidar dependências, riscos e métricas entre times fica mais rápido. Facilitar acordos e destravar conflitos continua presencial e humano."
+  momento: [experiente]
+  oQueFazer: "Use o tempo ganho para conversar com os times que estão travados."
+  relacionados:
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+ganha_relevancia:
+- texto: "Facilitação, negociação e leitura do fluxo de entrega ganham peso."
+  momento: [experiente]
+  relacionados:
+  - "[[competencia_soft_skills|Soft skills]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+riscos:
+- texto: "Nos EUA, a projeção para especialistas em gestão de projetos, a ocupação mais próxima, é de crescimento de 7% entre 2025 e 2035, contra 3% na média das ocupações. A página não cita IA."
+  momento: [comecando, experiente]
+  oQueFazer: "Desenvolva facilitação e gestão de dependências, que são o diferencial do papel."
+  leituras:
+  - nivel_de_evidencia: "projecao"
+    fonte: "BLS, Occupational Outlook Handbook: especialistas em gestão de projetos"
+    url: "https://www.bls.gov/ooh/business-and-financial/project-management-specialists.htm"
+    recorte: "EUA, 2025 a 2035, gestão de projetos +7% contra +3% na média das ocupações"
+    metodo: "Projeção oficial de emprego por ocupação; o método completo está na página da fonte e não foi reproduzido aqui"
+    fora_do_brasil: true
+  verificado_em: '2026-12-12'
+- texto: "Quem só coleta status é o que mais facilmente vira painel automático."
+  momento: [comecando, experiente]
+  oQueFazer: "Seja quem resolve a dependência, não quem a anota."
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+caminhos:
+- texto: "Ampliar para gestão de programa ou de engenharia."
+  momento: [experiente]
+  relacionados:
+  - "[[gerente_de_engenharia|Gerente de engenharia]]"
+  - "[[pm|PM]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'

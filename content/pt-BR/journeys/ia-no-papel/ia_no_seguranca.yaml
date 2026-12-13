@@ -1,0 +1,107 @@
+# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Tom aprovado no piloto pelo dono em 2026-12-12; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
+id: ia_no_seguranca
+tipo: ia_no_papel
+nome: "IA no trabalho de Segurança"
+descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem protege sistemas e dados."
+publico: false
+papel: seguranca
+verificado_em: '2026-12-12'
+tarefas:
+- subtarefa: sec_tri_t1_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: sec_tri_t2_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: com_set_t7_st3
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: sec_tri_t2_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: com_set_t4_st3
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: com_set_t1_st3
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+muda_o_trabalho:
+- texto: "Triagem de achados e análise de código ficam assistidas, dos dois lados: quem ataca também usa IA. Agentes com acesso viram uma superfície nova a proteger."
+  momento: [comecando, experiente]
+  oQueFazer: "Trate cada agente como um usuário: menor privilégio, registro do que fez e aprovação para ações que não voltam."
+  relacionados:
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+ganha_relevancia:
+- texto: "Modelagem de ameaças, injeção de instruções, permissões de agentes e decisão de risco ganham peso."
+  momento: [comecando, experiente]
+  oQueFazer: "Teste os limites dos agentes como testaria os de um sistema exposto."
+  relacionados:
+  - "[[competencia_era_ia|Era IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+riscos:
+- texto: "A projeção oficial dos EUA para análise de segurança da informação é de crescimento de 21% entre 2025 e 2035, contra 3% na média das ocupações. A fonte cita o uso de IA entre as razões. É projeção, não efeito medido."
+  momento: [comecando, experiente]
+  oQueFazer: "Aproveite a demanda especializando-se em um campo, sem tratar a projeção como garantia."
+  leituras:
+  - nivel_de_evidencia: "projecao"
+    fonte: "BLS, Occupational Outlook Handbook: analistas de segurança da informação"
+    url: "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm"
+    recorte: "EUA, 2025 a 2035, análise de segurança da informação +21% contra +3% na média das ocupações"
+    metodo: "Projeção oficial de emprego por ocupação; o método completo está na página da fonte e não foi reproduzido aqui"
+    fora_do_brasil: true
+  verificado_em: '2026-12-12'
+- texto: "Em ocupações expostas à IA, quem está começando contrata menos do que o esperado: nos EUA, pessoas de 22 a 25 anos; no Brasil, de 18 a 29. Quem tem mais experiência não mostra diferença comparável. São indícios descritivos, não causais, e nenhum recorte é por este papel."
+  momento: [comecando]
+  oQueFazer: "Construa base em redes, sistemas e código antes de depender de ferramenta que aponta o problema."
+  relacionados:
+  - "[[competencia_era_ia|Era IA]]"
+  leituras:
+  - nivel_de_evidencia: "medido"
+    fonte: "Brynjolfsson, Chandar e Chen, \"Canaries in the Coal Mine?\" (Stanford Digital Economy Lab, agosto de 2026)"
+    url: "https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf"
+    recorte: "EUA, folha de pagamento da ADP até junho de 2026, pessoas de 22 a 25 anos em ocupações expostas; os autores chamam de indício descritivo, não causal"
+    fora_do_brasil: true
+  - nivel_de_evidencia: "medido"
+    fonte: "Daniel Duque, FGV IBRE (27 de abril de 2026)"
+    url: "https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre"
+    recorte: "Brasil, PNAD Contínua de 2022T1 a 2025T2, diferenças em diferenças, 18 a 29 anos nos perfis mais expostos; artigo de blog de pesquisador, sem recorte por ocupação de software"
+  verificado_em: '2026-12-12'
+- texto: "Volume de alertas gerado por ferramenta não é cobertura. O risco é aprovar o que ninguém entendeu."
+  momento: [comecando, experiente]
+  oQueFazer: "Confirme cada alerta relevante reproduzindo a falha antes de priorizar ou descartar."
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+caminhos:
+- texto: "Aprofundar em segurança de aplicações, de nuvem ou de sistemas com IA."
+  momento: [experiente]
+  relacionados:
+  - "[[engenheiro_de_ia|Engenharia de IA]]"
+  - "[[devops|DevOps]]"
+  - "[[jornada_staff|De executor a referência]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'

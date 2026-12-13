@@ -1,0 +1,92 @@
+# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Tom aprovado no piloto pelo dono em 2026-12-12; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
+id: ia_no_gerente_de_engenharia
+tipo: ia_no_papel
+nome: "IA no trabalho de Gestão de engenharia"
+descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem cuida das pessoas e do resultado dos times."
+publico: false
+papel: gerente_de_engenharia
+verificado_em: '2026-12-12'
+tarefas:
+- subtarefa: prj_pla_t2_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: prg_pla_t2_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: sus_rev_t1_st2
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: ftm_nec_t1_st1
+  efeito_da_ia: complementa
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: ftm_com_t1_st1
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+- subtarefa: prj_pla_t2_st3
+  efeito_da_ia: segue_humana
+  momento: [comecando, experiente]
+  leituras:
+  - nivel_de_evidencia: leitura_do_kit
+  verificado_em: '2026-12-12'
+muda_o_trabalho:
+- texto: "Relatórios, estimativas iniciais e acompanhamento ficam assistidos. Decidir quem faz o quê, incluindo o que vai para agentes, passa a ser parte da gestão."
+  momento: [experiente]
+  oQueFazer: "Apresente ao time o que muda, o que não muda e como cada pessoa vai se desenvolver."
+  relacionados:
+  - "[[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+ganha_relevancia:
+- texto: "Conversa difícil, desenvolvimento de pessoas, clareza de missão e medição honesta do ganho ganham peso."
+  momento: [experiente]
+  relacionados:
+  - "[[competencia_soft_skills|Soft skills]]"
+  - "[[jornada_staff|De executor a referência]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+riscos:
+- texto: "A projeção oficial dos EUA para gerência de tecnologia da informação é de crescimento de 16% entre 2025 e 2035, contra 3% na média das ocupações. É projeção, não efeito medido."
+  momento: [comecando, experiente]
+  oQueFazer: "Planeje a formação do time junto com a adoção da IA, sem contar só com contratação."
+  leituras:
+  - nivel_de_evidencia: "projecao"
+    fonte: "BLS, Occupational Outlook Handbook: gerentes de sistemas de informação"
+    url: "https://www.bls.gov/ooh/management/computer-and-information-systems-managers.htm"
+    recorte: "EUA, 2025 a 2035, gerência de tecnologia da informação +16% contra +3% na média das ocupações"
+    metodo: "Projeção oficial de emprego por ocupação; o método completo está na página da fonte e não foi reproduzido aqui"
+    fora_do_brasil: true
+  verificado_em: '2026-12-12'
+- texto: "Cortar quem está começando porque a IA faz o básico seca a formação de quem lideraria depois."
+  momento: [experiente]
+  oQueFazer: "Reserve trabalho de aprendizado para quem começa e acompanhe com mentoria."
+  relacionados:
+  - "[[mentor|Mentor]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'
+caminhos:
+- texto: "Ampliar para gestão de várias equipes ou voltar à trilha técnica."
+  momento: [experiente]
+  relacionados:
+  - "[[tech_lead|Tech Lead]]"
+  - "[[arquiteto|Arquiteto]]"
+  leituras:
+  - nivel_de_evidencia: "leitura_do_kit"
+  verificado_em: '2026-12-12'

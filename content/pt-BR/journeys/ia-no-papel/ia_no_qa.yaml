@@ -1,4 +1,4 @@
-# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Piloto, aguardando a revisão do dono; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
+# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Piloto aprovado pelo dono em 2026-12-12; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
 id: ia_no_qa
 tipo: ia_no_papel
 nome: "IA no trabalho de QA"
@@ -97,9 +97,10 @@ riscos:
     fonte: "Daniel Duque, FGV IBRE (27 de abril de 2026)"
     url: "https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre"
     recorte: "Brasil, PNAD Contínua de 2022T1 a 2025T2, diferenças em diferenças, 18 a 29 anos nos perfis mais expostos; artigo de blog de pesquisador, sem recorte por ocupação de software"
-  verificado_em: '2026-12-08'
+  verificado_em: '2026-12-12'
 - texto: "A projeção oficial dos EUA para análise de qualidade e teste é de crescimento de 6% entre 2025 e 2035, contra 3% na média das ocupações. É projeção estatística, não efeito medido da IA, e outras projeções, de outros recortes, podem divergir."
   momento: [comecando, experiente]
+  oQueFazer: "Compare projeções antes de decidir um caminho e amplie para risco e automação."
   leituras:
   - nivel_de_evidencia: "projecao"
     fonte: "BLS, Occupational Outlook Handbook: analistas de qualidade e testadores"
@@ -107,7 +108,7 @@ riscos:
     recorte: "EUA, 2025 a 2035, análise de qualidade e teste +6% contra +3% na média das ocupações"
     metodo: "Projeção oficial de emprego por ocupação; o método completo está na página da fonte e não foi reproduzido aqui"
     fora_do_brasil: true
-  verificado_em: '2026-12-08'
+  verificado_em: '2026-12-12'
 - texto: "A tarefa mais exposta é a repetitiva: executar o mesmo roteiro e consolidar evidências em tickets. O risco é ficar só nela."
   momento: [comecando, experiente]
   oQueFazer: "Mova o tempo ganho para exploração, análise de risco e prevenção."

@@ -1,4 +1,4 @@
-# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Piloto, aguardando a revisão do dono; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
+# IA no trabalho de um papel (spec ia-e-carreira-por-papel). Piloto aprovado pelo dono em 2026-12-12; fontes em docs/registros/pesquisas/ia-e-carreira-por-papel.md.
 id: ia_no_dev
 tipo: ia_no_papel
 nome: "IA no trabalho de Dev"
@@ -72,7 +72,7 @@ muda_o_trabalho:
     url: "https://stackoverflow.co/company/press/archive/stack-overflow-annual-developer-survey-ai-trust-conditional/"
     recorte: "Mundial, mais de 30 mil respostas, autodeclarado"
     fora_do_brasil: true
-  verificado_em: '2026-12-08'
+  verificado_em: '2026-12-12'
 - texto: "Os ganhos de produtividade são reais, mas desiguais, e os estudos com pessoas desenvolvedoras divergem sobre quem ganha mais, quem está começando ou quem tem experiência."
   momento: [comecando, experiente]
   leituras:
@@ -116,9 +116,10 @@ riscos:
     fonte: "Daniel Duque, FGV IBRE (27 de abril de 2026)"
     url: "https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre"
     recorte: "Brasil, PNAD Contínua de 2022T1 a 2025T2, diferenças em diferenças, 18 a 29 anos nos perfis mais expostos; artigo de blog de pesquisador, sem recorte por ocupação de software"
-  verificado_em: '2026-12-08'
+  verificado_em: '2026-12-12'
 - texto: "A projeção oficial dos EUA para desenvolvimento de software é de crescimento de 10% entre 2025 e 2035, contra 3% na média das ocupações. É projeção estatística, não efeito medido da IA."
   momento: [comecando, experiente]
+  oQueFazer: "Use o cenário para investir em especialidade e domínio, sem contar com a projeção como garantia."
   leituras:
   - nivel_de_evidencia: "projecao"
     fonte: "BLS, Occupational Outlook Handbook: desenvolvedores de software"
@@ -126,7 +127,7 @@ riscos:
     recorte: "EUA, 2025 a 2035, desenvolvimento de software +10% contra +3% na média das ocupações"
     metodo: "Projeção oficial de emprego por ocupação; o método completo está na página da fonte e não foi reproduzido aqui"
     fora_do_brasil: true
-  verificado_em: '2026-12-08'
+  verificado_em: '2026-12-12'
 - texto: "Código gerado sem entendimento aumenta defeitos escondidos e dependência da ferramenta. O risco é de quem entrega, não da ferramenta."
   momento: [comecando, experiente]
   oQueFazer: "Mantenha a revisão humana de tudo o que vai para produção e registre o que a IA gerou."
