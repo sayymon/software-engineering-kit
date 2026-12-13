@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
-// How AI changes the work of a role (spec ia-e-carreira-por-papel): drawn on the note's own page and on the page of the role.
-import { type Html, html } from './html';
-import { type Ctx, anchor, inline, linkList } from './util';
+// Page of the note "AI at work of a role" (spec ia-e-carreira-por-papel); the page of the role only links to it.
+import { type Html, html } from '../../common/render/html';
+import { type Ctx, anchor, inline, linkList } from '../../common/render/util';
 
 type Leitura = {
   nivel_de_evidencia: string;
@@ -50,12 +50,8 @@ function afirmacoes(ctx: Ctx, lista: Afirmacao[]): Html {
 }
 
 /** A section with an id, so the side index "On this page" of the note can link to it. */
-const secaoComAncora = (nivel: 2 | 3, id: string, titulo: string, corpo: Html): Html => {
-  if (!corpo.__html.trim()) return html``;
-  return nivel === 2
-    ? html`<section class="block"><h2 id="${id}">${titulo}</h2>${corpo}</section>`
-    : html`<section><h3 id="${id}">${titulo}</h3>${corpo}</section>`;
-};
+const secaoComAncora = (id: string, titulo: string, corpo: Html): Html =>
+  corpo.__html.trim() ? html`<section class="block"><h2 id="${id}">${titulo}</h2>${corpo}</section>` : html``;
 
 type EtapaDoGuia = { rotulo: string; demanda?: string };
 
@@ -70,7 +66,7 @@ function etapasDoGuia(ctx: Ctx): Map<string, EtapaDoGuia> {
 }
 
 /** Page of "AI at work of a role" (spec ia-e-carreira-por-papel, R1 to R9): the four perspectives, the mark of each task and the evidence of each claim. */
-export function corpoIaNoPapel(ctx: Ctx, d: Record<string, unknown>, nivel: 2 | 3 = 2): Html {
+export function corpoIaNoPapel(ctx: Ctx, d: Record<string, unknown>): Html {
   const chaves = ['muda_o_trabalho', 'ganha_relevancia', 'riscos', 'caminhos'] as const;
   const lista = (k: string): Afirmacao[] => (Array.isArray(d[k]) ? (d[k] as Afirmacao[]) : []);
   const marcas = Array.isArray(d.tarefas) ? (d.tarefas as MarcaDeTarefa[]) : [];
@@ -89,17 +85,16 @@ export function corpoIaNoPapel(ctx: Ctx, d: Record<string, unknown>, nivel: 2 | 
     ? html`<p class="muted">${ctx.t('ia.tarefasLede')}</p>${(['complementa', 'substitui', 'segue_humana'] as const).map((efeito) => {
         const doEfeito = marcas.filter((m) => m.efeito_da_ia === efeito);
         return doEfeito.length
-          ? html`${nivel === 2 ? html`<h3>${ctx.t(`ia.efeito.${efeito}`)} <span class="count">${doEfeito.length}</span></h3>` : html`<p><strong>${ctx.t(`ia.efeito.${efeito}`)}</strong> <span class="count">${doEfeito.length}</span></p>`}<ul class="links">${doEfeito.map(item)}</ul>`
+          ? html`<h3>${ctx.t(`ia.efeito.${efeito}`)} <span class="count">${doEfeito.length}</span></h3><ul class="links">${doEfeito.map(item)}</ul>`
           : html``;
       })}`
     : html``;
   // One date for the whole page: the oldest one, so no claim looks fresher than it is (R9).
   const datas = [String(d.verificado_em ?? ''), ...chaves.flatMap((k) => lista(k).map((a) => a.verificado_em)), ...marcas.map((m) => m.verificado_em)];
   const verificado = datas.filter(Boolean).sort()[0] ?? '';
-  return html`<p class="muted">${ctx.t('ia.aviso')}</p>${chaves.map((k) => secaoComAncora(nivel, `ia-${k}`, ctx.t(`ia.secao.${k}`), afirmacoes(ctx, lista(k))))}${secaoComAncora(
-    nivel,
+  return html`<p class="muted">${ctx.t('ia.aviso')}</p>${chaves.map((k) => secaoComAncora(`ia-${k}`, ctx.t(`ia.secao.${k}`), afirmacoes(ctx, lista(k))))}${secaoComAncora(
     'ia-relacionados',
     ctx.t('ia.relacionados'),
     relacionados.length ? linkList(ctx, relacionados) : html``,
-  )}${secaoComAncora(nivel, 'ia-tarefas', ctx.t('ia.secao.tarefas'), tarefas)}<p class="muted">${ctx.t('ia.verificadoEm')} ${verificado}</p>`;
+  )}${secaoComAncora('ia-tarefas', ctx.t('ia.secao.tarefas'), tarefas)}<p class="muted">${ctx.t('ia.verificadoEm')} ${verificado}</p>`;
 }

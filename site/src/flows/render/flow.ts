@@ -346,19 +346,15 @@ function ilhaDoDiagrama(ctx: Ctx, page: Page, raias: Item[]): Html {
 /** Link from the flow to "AI and your role" (spec ia-e-carreira-por-papel, task 5): the roles whose note marks a step of this demand. */
 function iaDosPapeis(ctx: Ctx, decisoes: Item[]): Html {
   const passos = new Set(decisoes.flatMap((n) => (Array.isArray(n.subtarefas) ? (n.subtarefas as Item[]).map((s) => String(s.id)) : [])));
-  const marcados = new Set(
-    ctx.index
-      .ofTipo('ia_no_papel')
-      .filter((n) => ((n.entity.data.tarefas as Array<{ subtarefa: string }> | undefined) ?? []).some((t) => passos.has(t.subtarefa)))
-      .map((n) => String(n.entity.data.papel)),
-  );
-  const papeis = ctx.index.ofTipo('papel').filter((p) => marcados.has(idDoGuiaDoPapel(p.id)));
-  return papeis.length
-    ? html`<p class="muted">${ctx.t('ia.secaoDoPapel')}: ${juntar(
-        papeis.map((p) => anchor(ctx, p, undefined, 'ia-e-o-seu-papel')),
-        ', ',
-      )}</p>`
-    : html``;
+  const notas = ctx.index
+    .ofTipo('ia_no_papel')
+    .filter((n) => ((n.entity.data.tarefas as Array<{ subtarefa: string }> | undefined) ?? []).some((t) => passos.has(t.subtarefa)));
+  const porPapel = new Map(notas.map((n) => [String(n.entity.data.papel), n]));
+  const links = ctx.index.ofTipo('papel').flatMap((p) => {
+    const nota = porPapel.get(idDoGuiaDoPapel(p.id));
+    return nota ? [anchor(ctx, nota, p.nome)] : [];
+  });
+  return links.length ? html`<p class="muted">${ctx.t('ia.secaoDoPapel')}: ${juntar(links, ', ')}</p>` : html``;
 }
 
 export function renderDemand(ctx: Ctx, page: Page): { html: Html; diagrams: number; flow: boolean } {

@@ -377,10 +377,11 @@ describe('IA no papel (spec ia-e-carreira-por-papel, R2, R5, R7, R9)', () => {
   it('a página do papel traz "IA e o seu papel" e o fluxo aponta para ela (tarefa 5)', () => {
     const papel = String(iaDoPapel(ctx, 'dev'));
     expect(papel).toContain('<h2 id="ia-e-o-seu-papel">IA e o seu papel</h2>');
-    for (const secao of ['Como a IA muda o trabalho', 'O que se torna mais relevante', 'Riscos', 'Caminhos']) expect(papel).toContain(`>${secao}</h3>`);
+    expect(papel).toContain('href="/pt-BR/journeys/ia-no-papel/"');
+    expect(papel).not.toContain('Como a IA muda o trabalho');
     expect(String(iaDoPapel(ctx, 'stakeholder'))).toBe('');
     const fluxo = renderDemand(ctx, ctx.index.byId.get('bug')!).html;
-    expect(String(fluxo)).toContain('#ia-e-o-seu-papel');
+    expect(String(fluxo)).toContain('/pt-BR/journeys/ia-no-papel/ia_no_dev/');
   });
 
   it('o selo de evidência aparece em texto ao lado da afirmação, com a data e as quatro perspectivas', () => {

@@ -4,7 +4,7 @@ import type { Page } from '@lib/kit';
 import { type Html, html, juntar } from '../../common/render/html';
 import { type Ctx, anchor, dl, inline, label, section } from '../../common/render/util';
 import { type Campos, type NotasPorTipo, facts, linkList, relations } from '../../common/render/entity';
-import { corpoIaNoPapel } from '../../common/render/ia-no-papel';
+import { corpoIaNoPapel } from './ia-no-papel';
 import { ancoraDoNivel, jornadasQueLevam, linkDoPasso, listaDePassos, rotaDaTrilha } from './carreira';
 
 const CAMPOS: Record<string, Campos> = {
