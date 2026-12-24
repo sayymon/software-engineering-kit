@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Role lens on the diagram (spec experiencia-por-papel, Requirements 3 and 14). Applied after each draw without redrawing Mermaid:
 // a badge with the letter inside the node, the others greyed and dashed, a legend and a status line. Rules live in lib/flows/papel.
-import { marcasDosPapeis, passosDosPapeis, type Marca } from '@lib/flows/papel';
+import { contagemPorRaia, marcasDosPapeis, passosDosPapeis, type Marca } from '@lib/flows/papel';
 import type { ModeloDeGrafo } from '@lib/flows/schema/grafo';
 import type { FluxoJson } from './loader';
 
@@ -117,6 +117,60 @@ export function marcarPalco(palco: HTMLElement, t: Traduzir, papeis: readonly Pa
   }
 }
 
+/** Number of steps of the selection on each lane tab. An empty map clears them. */
+export function marcarAbas(raiz: ParentNode, t: Traduzir, contagem: ReadonlyMap<string, number>): void {
+  for (const aba of raiz.querySelectorAll<HTMLElement>('[role="tab"][data-view^="raia:"]')) {
+    aba.querySelector('.flow-tab__conta')?.remove();
+    const n = contagem.get(aba.dataset.view!.slice('raia:'.length));
+    if (!n) continue;
+    const doc = aba.ownerDocument;
+    const conta = doc.createElement('span');
+    conta.className = 'flow-tab__conta';
+    const numero = doc.createElement('span');
+    numero.setAttribute('aria-hidden', 'true');
+    numero.textContent = String(n);
+    const lido = doc.createElement('span');
+    lido.className = 'sr-only';
+    lido.textContent = ` (${n === 1 ? t('flow.lente.contagem.um') : t('flow.lente.contagem', { n })})`;
+    conta.title = lido.textContent.trim().slice(1, -1);
+    conta.append(numero, lido);
+    aba.append(conta);
+  }
+}
+
+/** Marks one mention of a chosen role with its colour and, for screen readers, in words. */
+export function marcarMencao(alvo: HTMLElement, t: Traduzir, cor: string): void {
+  const doc = alvo.ownerDocument;
+  alvo.dataset.papelEscolhido = '';
+  alvo.style.setProperty('--papel-cor', cor);
+  const lido = doc.createElement('span');
+  lido.className = 'sr-only';
+  lido.dataset.lido = '';
+  lido.textContent = ` (${t('flow.lente.escolhido')})`;
+  alvo.append(lido);
+}
+
+/** Marks the chosen roles in the lane summaries ("Faz", "Aprova", "Consulta"). An empty selection clears them. */
+export function marcarResumos(raiz: ParentNode, t: Traduzir, papeis: readonly string[]): void {
+  for (const m of raiz.querySelectorAll<HTMLElement>('[data-papel-resumo]')) {
+    delete m.dataset.papelEscolhido;
+    m.style.removeProperty('--papel-cor');
+    m.querySelector('[data-lido]')?.remove();
+    const i = papeis.indexOf(m.dataset.papelResumo ?? '');
+    if (i >= 0) marcarMencao(m, t, CORES[i % CORES.length]!);
+  }
+}
+
+type Outras = Record<string, Array<{ nome: string; url: string; n: number }>>;
+
+function lerOutras(raiz: HTMLElement): Outras {
+  try {
+    return JSON.parse(raiz.dataset.flowOutras ?? '{}') as Outras;
+  } catch {
+    return {};
+  }
+}
+
 export interface Lente {
   /** Applies the selection to the current drawing. Empty selection removes every mark. */
   aplicar(papeis: readonly string[]): Promise<void>;
@@ -158,7 +212,9 @@ export function montarLente(opcoes: {
     legenda.append(item);
   }
   const cores = el('ul', 'flow-lente__legenda flow-lente__cores');
-  barra.append(status, escolher, limpar, cores, legenda);
+  const outras = el('div', 'flow-lente__outras');
+  const demandasDe = lerOutras(raiz);
+  barra.append(status, escolher, limpar, outras, cores, legenda);
   // Below the drawing and above the diagram legend (owner request, 2026-12-07).
   palco.after(barra);
   let vez = 0;
@@ -169,6 +225,8 @@ export function montarLente(opcoes: {
       if (papeis.length === 0) {
         barra.hidden = true;
         marcarPalco(palco, t, []);
+        marcarAbas(raiz, t, new Map());
+        marcarResumos(raiz, t, []);
         return;
       }
       let fluxo: FluxoJson;
@@ -204,13 +262,32 @@ export function montarLente(opcoes: {
             })
           : []),
       );
-      const passos = passosDosPapeis(fluxo, grafo, escolhidos).length;
+      const lista = passosDosPapeis(fluxo, grafo, escolhidos);
+      const passos = lista.length;
+      marcarAbas(raiz, t, contagemPorRaia(lista));
+      marcarResumos(raiz, t, papeis);
+      // Nobody of the selection has a step here: say where each one does.
+      outras.replaceChildren(
+        ...(passos ? [] : naLente).flatMap((p) => {
+          const demandas = demandasDe[p.id] ?? [];
+          if (!demandas.length) return [];
+          const linha = el('p', '', `${t('flow.lente.outras', { nome: p.nome })} `);
+          demandas.forEach((d, i) => {
+            const a = el('a', '', `${d.nome} (${d.n})`);
+            a.href = d.url;
+            linha.append(...(i ? [', '] : []), a);
+          });
+          return [linha];
+        }),
+      );
       const texto = passos ? t('flow.lente.status', { nomes, n: passos }) : t('flow.lente.semPassos', { nomes });
       if (status.textContent !== texto) status.textContent = texto;
       barra.hidden = false;
     },
     destruir() {
       vez++;
+      marcarAbas(raiz, t, new Map());
+      marcarResumos(raiz, t, []);
       barra.remove();
     },
   };

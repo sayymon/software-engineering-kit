@@ -43,6 +43,27 @@ function porDemanda(ctx: Ctx, papel: string): PorDemanda[] {
   }));
 }
 
+const comPasso = new WeakMap<object, Map<string, Array<{ pagina: Page; n: number }>>>();
+
+/** Demands where each role that has no step in `demandaId` does have some, for the suggestion of the role lens (Requirement 3). */
+export function outrasDemandas(ctx: Ctx, demandaId: string): Record<string, Array<{ nome: string; url: string; n: number }>> {
+  const doc = ctx.doc() as object;
+  let mapa = comPasso.get(doc);
+  if (!mapa) {
+    mapa = new Map();
+    for (const papel of ctx.index.ofTipo('papel').map((p) => idDoGuiaDoPapel(p.id))) {
+      const lista = porDemanda(ctx, papel).flatMap((x) => (x.passos.length ? [{ pagina: x.pagina, n: x.passos.length }] : []));
+      if (lista.length) mapa.set(papel, lista);
+    }
+    comPasso.set(doc, mapa);
+  }
+  return Object.fromEntries(
+    [...mapa]
+      .filter(([, lista]) => !lista.some((x) => x.pagina.id === demandaId))
+      .map(([papel, lista]) => [papel, lista.map((x) => ({ nome: x.pagina.nome, url: `${ctx.href(x.pagina.route)}#papel=${papel}`, n: x.n }))]),
+  );
+}
+
 /** "AI and your role" (spec ia-e-carreira-por-papel, task 5): the role page only links to the note of the role, without repeating it. */
 export function iaDoPapel(ctx: Ctx, papel: string): Html {
   const nota = ctx.index.ofTipo('ia_no_papel').find((n) => n.entity.data.papel === papel);

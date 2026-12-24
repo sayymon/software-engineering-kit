@@ -227,6 +227,8 @@ html body .flow-modal__cabecalho { flex-wrap: wrap; }
 .flow-modal__tipo[hidden] { display: none; }
 .flow-modal__acoes-topo { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .flow-modal__acoes-topo:empty { display: none; }
+/* Narrow screens: the actions take their own line, so the name keeps the width and Fechar stays beside it */
+@media (max-width: 47.9rem) { .flow-modal__acoes-topo { order: 1; flex-basis: 100%; } }
 .flow-zoom .flow-subtarefas:not([hidden]) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
 .flow-mapa__subtarefa h4 .flow-modal__item { font: inherit; color: #fff; text-align: left; }
 .flow-mapa__subtarefa h4 .flow-modal__item:hover { text-decoration: underline; }

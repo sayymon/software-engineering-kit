@@ -16,6 +16,7 @@ import { botaoItem, el, juntar, limpar, lista, meta, secao, secaoDeDestinos, sem
 import { botaoDestacar, detalheDoItem, secaoDeRitos } from './modal-itens';
 import { categoriasNoMapa, mapaDaTarefa } from './modal-mapa';
 import { diagramaDaTarefa } from './modal-diagrama';
+import { CORES, marcarMencao } from './lente';
 
 export { semWikilinks };
 
@@ -24,6 +25,8 @@ export interface OpcoesDoConteudo {
   carregar(): Promise<FluxoJson>;
   /** Facts of a Pagina_Canonica, read when an artefact or variable opens (loader.ts `carregarFatos`). Absent: the detail skips them. */
   carregarFatos?(url: string): Promise<FatosDaPagina>;
+  /** Roles chosen in the lens, in order: their line in the roles section is marked. */
+  papeisDaLente?(): readonly string[];
 }
 
 const LETRAS = ['R', 'A', 'C', 'I'] as const;
@@ -50,6 +53,7 @@ function papeisComLetra(doc: Document, ctx: ContextoDoModal, f: FluxoJson, raci:
   if (porPapel.size === 0) return undefined;
   const itens = [...porPapel].map(([id, letras]) => {
     const linha = el(doc, 'span', 'flow-modal__papel');
+    linha.dataset.papel = id;
     for (const letra of letras) {
       const marca = el(doc, 'abbr', 'flow-modal__raci', letra);
       marca.dataset.raci = letra;
@@ -388,6 +392,11 @@ export function criarRenderizadorDeConteudo(opcoes: OpcoesDoConteudo): Renderiza
     const preencher = (nos: Node[]): void => {
       const tinhaFoco = container.contains(doc.activeElement) && doc.activeElement !== container;
       container.replaceChildren(...nos);
+      const escolhidos = opcoes.papeisDaLente?.() ?? [];
+      for (const linha of container.querySelectorAll<HTMLElement>('.flow-modal__papel[data-papel]')) {
+        const i = escolhidos.indexOf(linha.dataset.papel ?? '');
+        if (i >= 0) marcarMencao(linha, ctx.t, CORES[i % CORES.length]!);
+      }
       container.removeAttribute('aria-busy');
       if (tinhaFoco) container.focus();
     };

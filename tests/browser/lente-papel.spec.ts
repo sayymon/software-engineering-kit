@@ -117,3 +117,83 @@ test('ferramentas, técnicas, o que estudar e ritos em cards de três colunas', 
   await page.reload();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('abas contam os passos, e o papel fica marcado no resumo da raia e no painel do passo', async ({ page }) => {
+  await page.goto('/pt-BR/flows/bug/#papel=dev');
+  await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
+  const abas = page.locator('[role="tab"]:has(.flow-tab__conta)');
+  expect(await abas.count()).toBeGreaterThan(1);
+  await page.locator('#flow-perspectiva').selectOption('passos');
+  await expect(page.locator('.flow-passos__item').first()).toBeVisible();
+  // Each count is the number of steps the list shows for that lane. Shared lanes are in the list and have no tab.
+  const [nasAbas, naLista] = await page.evaluate(() => [
+    [...document.querySelectorAll('.flow-tab__conta')].map((c) => [
+      c.parentElement!.querySelector(':scope > [lang], :scope > span:not(.swatch, .flow-tab__conta)')!.textContent!.trim(),
+      Number(c.querySelector('[aria-hidden]')!.textContent),
+    ]),
+    [...document.querySelectorAll('.flow-passos__raia')].map((h) => [h.textContent!.trim(), h.nextElementSibling!.children.length]),
+  ]);
+  expect(naLista).toEqual(expect.arrayContaining(nasAbas!));
+  await page
+    .getByRole('button', { name: /^Abrir:/ })
+    .first()
+    .click();
+  await expect(page.locator('.flow-modal__papel[data-papel="dev"][data-papel-escolhido]')).toContainText('papel escolhido');
+  await page.keyboard.press('Escape');
+  await page.locator('#flow-perspectiva').selectOption('mermaid');
+  await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
+  await abas.first().click();
+  await expect(page.locator('.flow-raia-resumo:visible [data-papel-resumo="dev"][data-papel-escolhido]').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Ver tudo' }).click();
+  await expect(page.locator('.flow-tab__conta')).toHaveCount(0);
+});
+
+test('o esmaecido segue legível e não depende da cor', async ({ page }) => {
+  await page.goto('/pt-BR/flows/bug/#papel=dev');
+  await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
+  const nos = await page.locator('[data-flow-stage] [data-papel-fora]').evaluateAll((els) => {
+    const rgb = (c: string): number[] => (c.match(/[\d.]+/g) ?? []).map(Number);
+    const cinza = ([r, g, b]: number[]): number[] => Array(3).fill(0.2126 * r! + 0.7152 * g! + 0.0722 * b!);
+    const lum = (c: number[]): number => {
+      const [r, g, b] = c.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+    };
+    const razao = (a: number[], b: number[]): number => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+    return els.flatMap((no) => {
+      const forma = no.querySelector(':scope > :is(rect, polygon, circle, path)');
+      const texto = no.querySelector('.nodeLabel, text');
+      if (!forma || !texto) return [];
+      const f = getComputedStyle(forma);
+      const e = getComputedStyle(texto);
+      const fundo = cinza(rgb(f.fill));
+      const palco = rgb(getComputedStyle(no.closest('[data-flow-stage]')!).backgroundColor);
+      return [
+        {
+          id: no.getAttribute('data-id'),
+          texto: razao(rgb(texto.namespaceURI?.endsWith('svg') ? e.fill : e.color).slice(0, 3), fundo),
+          borda: razao(cinza(rgb(f.stroke)), palco.slice(0, 3)),
+          tracejado: f.strokeDasharray,
+        },
+      ];
+    });
+  });
+  expect(nos.length).toBeGreaterThan(0);
+  for (const no of nos) {
+    expect(no.tracejado, no.id!).not.toBe('none');
+    expect(no.texto, `texto de ${no.id}`).toBeGreaterThanOrEqual(4.5);
+    expect(no.borda, `borda de ${no.id}`).toBeGreaterThanOrEqual(3);
+  }
+});
+
+test('no celular o nome do passo e o Fechar ficam na mesma linha', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/pt-BR/flows/bug/#papel=dev&vista=passos');
+  await page
+    .getByRole('button', { name: /^Abrir:/ })
+    .first()
+    .click();
+  const titulo = await page.locator('.flow-modal__titulo').boundingBox();
+  const fechar = await page.locator('.flow-modal__cabecalho > button:last-child').boundingBox();
+  expect(titulo!.width).toBeGreaterThan(180);
+  expect(fechar!.y).toBeLessThan(titulo!.y + titulo!.height);
+});
