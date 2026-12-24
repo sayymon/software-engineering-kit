@@ -89,3 +89,16 @@ test('botão Filtros tem aria-controls para o menu', async ({ page }) => {
   await expect(botao).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator(`#${alvo}`)).toBeVisible();
 });
+
+test('papel escolhido abre o grupo "Usadas nos seus passos" e o resumo diz por quê', async ({ page }) => {
+  const erros = await abrir(page);
+  await page.getByRole('combobox', { name: 'Papel', exact: true }).selectOption('dev');
+  await expect(page).toHaveURL(/#papeis=dev$/);
+  const grupo = page.locator('[data-catalog-nos-passos]');
+  await expect(grupo.getByRole('heading', { name: /Usadas nos seus passos/ })).toBeVisible();
+  await grupo.locator('a[data-catalog-open]').first().click();
+  const motivo = page.locator('[data-catalog-usada-por] details').first();
+  await expect(motivo.locator('summary')).toContainText('Dev');
+  await expect(motivo.locator('a').first()).toHaveAttribute('href', /\/flows\/.+#no=.+&papel=/);
+  expect(erros).toEqual([]);
+});

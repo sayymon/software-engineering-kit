@@ -26,8 +26,11 @@ export interface ListaDaIlha {
   readonly principal: HTMLElement;
   /** The undo button of the "nenhum item" state; island.ts fills its data with the Filtro to remove. */
   readonly desfazer: HTMLButtonElement;
-  /** Draws the ids from the first window, for the selected category (folds) or for the whole catalog. */
-  mostrar(ids: readonly string[], categoria: ItemDoCatalogo | undefined): void;
+  /**
+   * Draws the ids from the first window, for the selected category (folds) or for the whole catalog. `nosPassos` are the items
+   * used in the steps of the selected role, already in order: they open the list as a group of their own.
+   */
+  mostrar(ids: readonly string[], categoria: ItemDoCatalogo | undefined, nosPassos?: readonly string[]): void;
   destruir(): void;
 }
 
@@ -69,6 +72,12 @@ export function criarLista(base: BaseDaIlha, detalheCategoria: HTMLElement, acoe
   principal.dataset.catalogMain = '';
   const tituloResultados = el(doc, 'h2', 'catalog-results-heading', t('catalog.results.title'));
   tituloResultados.dataset.catalogResultsHeading = '';
+  const doPapel = el(doc, 'section', 'catalog-do-papel');
+  doPapel.dataset.catalogNosPassos = '';
+  doPapel.hidden = true;
+  const doPapelTitulo = el(doc, 'h2', 'catalog-results-heading');
+  const doPapelLista = el(doc, 'ul', 'catalog-lista');
+  doPapel.append(doPapelTitulo, el(doc, 'p', 'muted', t('catalog.role.hint')), doPapelLista);
   // With a category selected the full list is folded under "Demais ferramentas"; use cases get their own fold.
   const demais = doc.createElement('details');
   demais.className = 'catalog-dobra';
@@ -103,7 +112,7 @@ export function criarLista(base: BaseDaIlha, detalheCategoria: HTMLElement, acoe
   const outros = dobraComLista('catalogOutros');
   const resultados = el(doc, 'div', 'catalog-results');
   resultados.append(lista, sentinela);
-  principal.append(detalheCategoria, tituloResultados, resultados, demais, ...dobrasPorTipo.map((d) => d.dobra), outros.dobra, usos, vazio);
+  principal.append(detalheCategoria, doPapel, tituloResultados, resultados, demais, ...dobrasPorTipo.map((d) => d.dobra), outros.dobra, usos, vazio);
 
   let janela = JANELA;
   let observador: IntersectionObserver | undefined;
@@ -238,12 +247,17 @@ export function criarLista(base: BaseDaIlha, detalheCategoria: HTMLElement, acoe
   return {
     principal,
     desfazer,
-    mostrar(ids, categoria) {
-      tituloResultados.textContent = categoria ? t('catalog.results.inCategory', { name: categoria.nome }) : t('catalog.results.title');
+    mostrar(ids, categoria, nosPassos = []) {
+      doPapel.hidden = nosPassos.length === 0;
+      doPapelTitulo.textContent = `${t('catalog.role.used')} (${nosPassos.length})`;
+      doPapelLista.replaceChildren(...nosPassos.map((id) => itemLi(engine.itens.get(id)!)));
+      const titulo = nosPassos.length ? t('catalog.role.others') : t('catalog.results.title');
+      tituloResultados.textContent = categoria ? t('catalog.results.inCategory', { name: categoria.nome }) : titulo;
       janela = JANELA;
       desenharLista(ids);
       organizar(categoria, ids);
-      vazio.hidden = ids.length > 0;
+      if (nosPassos.length && !ids.length) tituloResultados.hidden = true;
+      vazio.hidden = ids.length + nosPassos.length > 0;
     },
     destruir() {
       vivo = false;

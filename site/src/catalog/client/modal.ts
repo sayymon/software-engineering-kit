@@ -3,7 +3,9 @@
 // features, alternatives, shortcuts and quick filter chips. A chip closes the modal and applies its Filtro (island.ts).
 import type { ItemDoCatalogo } from '../render/catalog-api';
 import { type BaseDaIlha, type OpcaoDaFaixa, textoDoCampo } from './base';
+import { idDoGuiaDoPapel } from '@lib/common/papel';
 import { el } from './dom';
+import { CAMPO_DO_PAPEL, quemUsaOItem } from './papel';
 
 export interface ModalDaIlha {
   readonly elemento: HTMLDialogElement;
@@ -14,7 +16,10 @@ export interface ModalDaIlha {
 /** Fields whose valores become quick filter chips in the modal, in this order. */
 const CAMPOS_DOS_CHIPS = ['plataformas', 'linguagens', 'porte', 'segmentos', 'modeloContratacao'];
 
-export function criarModal(base: BaseDaIlha, aoFiltroRapido: (ev: Event) => void): ModalDaIlha {
+/** Steps listed per role; the rest is only counted. */
+const PASSOS_POR_PAPEL = 3;
+
+export function criarModal(base: BaseDaIlha, aoFiltroRapido: (ev: Event) => void, papeisEscolhidos: () => readonly string[]): ModalDaIlha {
   const { doc, t, engine, rotulos } = base;
   const modal = doc.createElement('dialog');
   modal.className = 'catalog-modal';
@@ -34,6 +39,39 @@ export function criarModal(base: BaseDaIlha, aoFiltroRapido: (ev: Event) => void
       ul.append(li);
     }
     secao.append(el(doc, 'h3', undefined, titulo), ul);
+    return secao;
+  };
+
+  /** "Used by": one fold per role, with the steps (link to the flow, already in the role) and the category that links them. */
+  const usadaPor = (item: ItemDoCatalogo | undefined, escolhidos: readonly string[]): HTMLElement | undefined => {
+    const todos = item ? quemUsaOItem(engine, item) : [];
+    const escolhido = (p: { papel: string }): boolean => escolhidos.includes(p.papel);
+    // The role the reader chose comes first and open; the others stay folded.
+    const papeis = [...todos.filter(escolhido), ...todos.filter((p) => !escolhido(p))];
+    if (!papeis.length) return undefined;
+    const secao = el(doc, 'section');
+    secao.dataset.catalogUsadaPor = '';
+    secao.append(el(doc, 'h3', undefined, t('catalog.usedBy')), el(doc, 'p', 'muted', t('catalog.role.hint')));
+    for (const { papel, passos } of papeis) {
+      const dobra = doc.createElement('details');
+      dobra.open = escolhidos.includes(papel);
+      const ul = el(doc, 'ul', 'catalog-modal__passos');
+      for (const p of passos.slice(0, PASSOS_POR_PAPEL)) {
+        const a = el(doc, 'a', undefined, p.rotulo);
+        a.href = `${p.url}#no=${p.passo}&papel=${idDoGuiaDoPapel(papel)}`;
+        const li = el(doc, 'li');
+        li.append(
+          a,
+          ' ',
+          el(doc, 'span', 'muted', t('catalog.usedBy.reason', { demand: p.nome, category: engine.itens.get(p.categoria)?.nome ?? p.categoria })),
+        );
+        ul.append(li);
+      }
+      const resto = passos.length - PASSOS_POR_PAPEL;
+      if (resto > 0) ul.append(el(doc, 'li', 'muted', t('catalog.usedBy.more', { n: resto })));
+      dobra.append(el(doc, 'summary', undefined, `${rotulos.valor(CAMPO_DO_PAPEL, papel)} (${passos.length})`), ul);
+      secao.append(dobra);
+    }
     return secao;
   };
 
@@ -73,6 +111,7 @@ export function criarModal(base: BaseDaIlha, aoFiltroRapido: (ev: Event) => void
     partes.push(el(doc, 'p', undefined, texto || t('catalog.modal.nodescription')));
     for (const s of [
       secaoDoModal(t('catalog.usecases'), item?.detalhe?.casosDeUso),
+      usadaPor(item, papeisEscolhidos()),
       secaoDoModal(t('catalog.features'), item?.detalhe?.funcionalidades),
       secaoDoModal(t('catalog.alternatives'), item?.detalhe?.alternativas),
       secaoDoModal(
