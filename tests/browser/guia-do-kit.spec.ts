@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Guided conversation of Jornadas (spec autoavaliacao-com-ia-local), without downloading the classifier.
+import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const abrir = async (page: import('@playwright/test').Page) => {
@@ -181,3 +182,28 @@ test('pelo teclado: o painel leva o foco para dentro e Esc devolve o foco ao íc
   await expect(painel).toBeHidden();
   await expect(page.getByRole('button', { name: 'SEK AI Bot', exact: true })).toBeFocused();
 });
+
+for (const [tela, tamanho] of [
+  ['computador', { width: 1280, height: 800 }],
+  ['celular', { width: 320, height: 640 }],
+] as const) {
+  test(`axe não acha violação da WCAG 2.2 AA no painel do bot, da abertura à resposta com cartões (${tela})`, async ({ page }) => {
+    await page.setViewportSize(tamanho);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await abrir(page);
+    const painel = page.getByRole('region', { name: 'SEK AI Bot' });
+    await expect(painel).toBeVisible();
+    const violacoes = async (): Promise<string[]> => {
+      const { violations } = await new AxeBuilder({ page }).include('.guia').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+      return violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target.join(' ')} (${n.failureSummary})`));
+    };
+    expect(await violacoes()).toEqual([]);
+    const campo = page.getByLabel('Pergunte sobre o kit');
+    await campo.fill('ferramentas de observabilidade');
+    await campo.press('Enter');
+    await expect(page.getByRole('log').locator('a.guia__cartao').first()).toBeVisible();
+    expect(await violacoes()).toEqual([]);
+    await page.getByRole('button', { name: 'Outras opções' }).click();
+    expect(await violacoes()).toEqual([]);
+  });
+}

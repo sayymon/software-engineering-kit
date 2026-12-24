@@ -156,6 +156,9 @@ function montarPainel(doc: Document, locale: string, raiz: string, textos: Recor
   const conversa = el(doc, 'div', 'guia__conversa');
   conversa.setAttribute('role', 'log');
   conversa.setAttribute('aria-live', 'polite');
+  // It scrolls when the panel is short: without focus a keyboard user could not reach the hidden messages (axe scrollable-region-focusable).
+  conversa.tabIndex = 0;
+  conversa.setAttribute('aria-label', t('guia.titulo'));
   const consentimento = el(doc, 'div', 'guia__consentimento');
   // Links of the explanation open in another tab, so the conversation is not lost.
   const noutraAba = (a: HTMLAnchorElement) => {
