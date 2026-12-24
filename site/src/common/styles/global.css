@@ -83,6 +83,8 @@ summary { cursor: pointer; }
 .flow-tab[aria-selected="true"] { background: var(--color-surface); border-color: var(--color-border); border-bottom-color: var(--color-accent); font-weight: 600; }
 .flow-tab--raia .swatch { background: var(--raia-cor); }
 .flow-tab--raia[aria-selected="true"] { border-bottom-color: var(--raia-cor); background: color-mix(in srgb, var(--raia-cor) 22%, var(--color-bg)); }
+.flow-tab__conta { display: inline-block; min-width: 1.4em; margin-inline-start: 0.4rem; padding: 0 0.35em; border-radius: 999px; background: #ffb000; color: #000; font-size: 0.8em; font-weight: 700; text-align: center; }
+[data-papel-escolhido] { font-weight: 700; box-shadow: inset 0 -0.2em 0 var(--papel-cor, #ffb000); }
 .flow-stage { position: relative; min-height: 8rem; border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-2); overflow: auto; }
 .flow-stage[aria-busy="true"] { opacity: 0.85; }
 .flow-diagrama svg { max-width: none; height: auto; }
@@ -243,12 +245,14 @@ p.flow-modal__aviso { margin: var(--space-2) 0; padding: var(--space-1) var(--sp
 .flow-lente__status { margin: 0; margin-right: auto; font-weight: 600; }
 .flow-lente__botao { min-height: 2.2rem; padding: 0.2rem 0.8rem; border: 1px solid var(--color-border); border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
 .flow-lente__legenda { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; width: 100%; margin: 0; padding: 0; list-style: none; font-size: 0.85rem; }
-.flow-lente__cores:empty { display: none; }
+.flow-lente__cores:empty, .flow-lente__outras:empty { display: none; }
+.flow-lente__outras { width: 100%; }
+.flow-lente__outras p { margin: 0; }
 .flow-lente__marca { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--papel-cor, #ffb000); border: 1px solid #000; color: #000; font-weight: 700; font-size: 0.75rem; vertical-align: middle; }
 /* Consulted or informed: white inside, the role colour only on the ring. */
 .flow-lente__marca--C, .flow-lente__marca--I, .flow-lente__marca[data-selo='C'], .flow-lente__marca[data-selo='I'] { background: #fff; border: 3px solid var(--papel-cor, #ffb000); }
 .flow-lente__marca--fora { border-radius: 4px; background: #bbb; border: 2px dashed #555; }
-.flow-stage [data-papel-fora] > :is(rect, polygon, circle, path, g.basic) { filter: grayscale(1); stroke-dasharray: 5 4 !important; }
+.flow-stage [data-papel-fora] > :is(rect, polygon, circle, path, g.basic) { filter: grayscale(1) brightness(1.05); stroke-dasharray: 5 4 !important; }
 .flow-selo circle { fill: var(--papel-cor, #fff) !important; stroke: #000 !important; stroke-width: 1px !important; stroke-dasharray: none !important; }
 .flow-selo text { fill: #000 !important; font: 700 12px system-ui, sans-serif !important; }
 .flow-selo[data-selo='C'] circle, .flow-selo[data-selo='I'] circle { fill: #fff !important; stroke: var(--papel-cor) !important; stroke-width: 3px !important; }

@@ -394,6 +394,7 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       renderizar: criarRenderizadorDeConteudo({
         carregar: () => (deps.carregarFluxo ?? carregarFluxo)(raiz.dataset.flowId ?? '', base),
         carregarFatos: (url) => (deps.carregarFatos ?? carregarFatos)(url),
+        papeisDaLente: () => lerSelecao(lerDaUrl(grafo, win).papel),
       }),
       abrirRaia: (id) => irParaRaia(id),
       destacarNo: (id) => destacar(id),

@@ -6,6 +6,18 @@ Prioridade: **alta** atrapalha o trabalho diário ou pode esconder defeito; **m�
 
 ## Abertas
 
+### DT-40 · O dependency-cruiser não aceita o TypeScript 7.0
+- **Prioridade:** média
+- **Observado em:** 2026-12-24
+- **Evidência:** `npm run deps` passa, mas avisa `missing-tsc-transpiler`: a ferramenta pede `typescript` abaixo de 7.0 ou a partir de 7.1, e o repositório usa 7.0.2. Segundo o aviso, ela pode deixar de ver arquivos e dependências TypeScript, então o verde pode esconder um import proibido.
+- **Proposta:** subir para o TypeScript 7.1 quando couber e conferir, com um import proibido plantado, que a checagem falha.
+
+### DT-39 · A chave `f` do endereço do fluxo não tem leitor
+- **Prioridade:** baixa
+- **Observado em:** 2026-12-24
+- **Evidência:** `site/src/flows/client/state.ts` lê e escreve `f` no fragmento, mas nenhum outro módulo de `site/src/flows` ou `lib/flows` usa `estado.f` (`git grep -nE "\.f\b"`). O `#f=<id>` do Ecossistema é outro estado.
+- **Proposta:** tirar a chave do estado do fluxo, conferindo que links antigos com `f` continuam abrindo.
+
 ### DT-38 · Evals do `sek-mcp` sem a primeira rodada com modelo
 - **Prioridade:** média
 - **Observado em:** 2026-12-13, fechamento da spec `servidor-mcp`

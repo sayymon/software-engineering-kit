@@ -8,6 +8,7 @@ import { type Ctx, anchor, label, section, dl, val } from '../../common/render/u
 import { gruposDeDemanda } from '../../common/render/areas';
 import { idDoGuiaDoPapel } from '@lib/common/papel';
 import { hierarquia, resumoDasRaias, type DestinoApi } from './api';
+import { outrasDemandas } from './papel';
 import { gerarEstrategiaDeBranch, gerarLinhaDaDemanda } from '@lib/flows/mermaid/vistas';
 
 type Item = Record<string, any>;
@@ -49,6 +50,10 @@ export const CHAVES_DO_CLIENTE = [
   'flow.lente.semPassos',
   'flow.lente.escolher',
   'flow.lente.verTudo',
+  'flow.lente.outras',
+  'flow.lente.contagem',
+  'flow.lente.contagem.um',
+  'flow.lente.escolhido',
   'flow.progress.drawing',
   'flow.progress.drawing.nodes',
   'flow.progress.elapsed',
@@ -247,6 +252,12 @@ function resumosDasRaias(ctx: Ctx, demandaId: string, viewInicial: string): Html
       lista.map((d) => (d.url ? html`<a href="${d.url}">${d.nome}</a>` : html`${d.nome}`)),
       ', ',
     );
+  // The role lens finds each role by its guide id and marks the chosen ones.
+  const papeis = (lista: DestinoApi[]): Html =>
+    juntar(
+      lista.map((d) => html`<span data-papel-resumo="${idDoGuiaDoPapel(d.id)}">${links([d])}</span>`),
+      ', ',
+    );
   // An input is an artifact made inside the demand by another lane, so each one says where it comes from.
   const recebe = (lista: Array<DestinoApi & { de: string[] }>): Html =>
     juntar(
@@ -260,16 +271,16 @@ function resumosDasRaias(ctx: Ctx, demandaId: string, viewInicial: string): Html
     Object.entries(resumoDasRaias(ctx, demandaId)).map(([id, r]) => {
       const linhas = (
         [
-          [ctx.t('flow.resumo.faz'), r.papeis.R],
-          [ctx.t('flow.resumo.aprova'), r.papeis.A],
-          [ctx.t('flow.resumo.consulta'), r.papeis.C],
-          [ctx.t('flow.resumo.recebe'), r.entradas, true],
-          [ctx.t('flow.resumo.entrega'), r.saidas],
-        ] as Array<[string, DestinoApi[], boolean?]>
-      ).filter(([, v]) => v.length > 0);
+          [ctx.t('flow.resumo.faz'), papeis(r.papeis.R), r.papeis.R.length],
+          [ctx.t('flow.resumo.aprova'), papeis(r.papeis.A), r.papeis.A.length],
+          [ctx.t('flow.resumo.consulta'), papeis(r.papeis.C), r.papeis.C.length],
+          [ctx.t('flow.resumo.recebe'), recebe(r.entradas), r.entradas.length],
+          [ctx.t('flow.resumo.entrega'), links(r.saidas), r.saidas.length],
+        ] as Array<[string, Html, number]>
+      ).filter(([, , n]) => n > 0);
       return html`<section class="flow-raia-resumo" data-raia-resumo="${id}"${viewInicial !== `raia:${id}` && html` hidden`}>${
         r.responsabilidade && html`<p class="flow-raia-resumo__missao"${linguaDoGuia(ctx)}>${r.responsabilidade}</p>`
-      }<dl>${linhas.map(([k, v, entradas]) => html`<dt>${k}</dt><dd${linguaDoGuia(ctx)}>${entradas ? recebe(v as Array<DestinoApi & { de: string[] }>) : links(v)}</dd>`)}</dl></section>`;
+      }<dl>${linhas.map(([k, v]) => html`<dt>${k}</dt><dd${linguaDoGuia(ctx)}>${v}</dd>`)}</dl></section>`;
     }),
   );
 }
@@ -334,7 +345,7 @@ function ilhaDoDiagrama(ctx: Ctx, page: Page, raias: Item[]): Html {
   const textos = Object.fromEntries(CHAVES_DO_CLIENTE.map((k) => [k, ctx.t(k)]));
   return html`<div class="flow-app" data-island="flow" data-flow-id="${page.id}" data-flow-base="${ctx.base}" data-flow-locale="${ctx.locale}" data-flow-i18n="${JSON.stringify(
     textos,
-  )}"><noscript><p class="muted">${ctx.t('flow.nojs')}</p></noscript><div class="flow-controls" data-flow-controls hidden><div class="flow-toolbar"><label for="flow-demanda">${ctx.t(
+  )}" data-flow-outras="${JSON.stringify(outrasDemandas(ctx, page.id))}"><noscript><p class="muted">${ctx.t('flow.nojs')}</p></noscript><div class="flow-controls" data-flow-controls hidden><div class="flow-toolbar"><label for="flow-demanda">${ctx.t(
     'flow.demand.label',
   )}</label><select id="flow-demanda" data-flow-select>${opcoes}</select></div><div class="flow-tabs" role="tablist" aria-label="${ctx.t(
     'flow.tabs.label',

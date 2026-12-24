@@ -18,11 +18,13 @@ interface PorDemanda {
 
 const memoria = new WeakMap<object, Array<{ pagina: Page; fluxo: ReturnType<typeof flowJson>; grafo: ReturnType<typeof gerarGrafo> }>>();
 
-/** Flows of every demand, in the guide order, computed once per guide document (every role page reads them). */
-function fluxos(ctx: Ctx) {
-  const doc = ctx.doc() as object;
-  let lista = memoria.get(doc);
+/** Flows of every demand, in the guide order, computed once per content index (role pages and demand pages read them). */
+function fluxos(ctxDaPagina: Ctx) {
+  let lista = memoria.get(ctxDaPagina.index);
   if (!lista) {
+    // One reading of the guide for every demand: `doc()` may load it again on each call.
+    const doc = ctxDaPagina.doc();
+    const ctx: Ctx = { ...ctxDaPagina, doc: () => doc };
     const ordem = ((ctx.index.byId.get('comum')?.entity.data.ordem_das_demandas as unknown[] | undefined) ?? []).map(String);
     const posicao = (id: string): number => ordem.indexOf(id) + 1 || ordem.length + 1;
     lista = ctx.index
@@ -30,7 +32,7 @@ function fluxos(ctx: Ctx) {
       .filter((p) => p.entity.data.biblioteca !== true && Array.isArray(p.entity.data.raias))
       .sort((a, b) => posicao(a.id) - posicao(b.id))
       .map((pagina) => ({ pagina, fluxo: flowJson(ctx, pagina), grafo: gerarGrafo(ctx.doc(), pagina.id) }));
-    memoria.set(doc, lista);
+    memoria.set(ctx.index, lista);
   }
   return lista;
 }
@@ -41,6 +43,26 @@ function porDemanda(ctx: Ctx, papel: string): PorDemanda[] {
     passos: passosDosPapeis(fluxo, grafo, new Set([papel])),
     nomes: (ids) => ids.map((d) => fluxo.dados[d.id]?.nome ?? d.id),
   }));
+}
+
+const comPasso = new WeakMap<object, Map<string, Array<{ pagina: Page; n: number }>>>();
+
+/** Demands where each role that has no step in `demandaId` does have some, for the suggestion of the role lens (Requirement 3). */
+export function outrasDemandas(ctx: Ctx, demandaId: string): Record<string, Array<{ nome: string; url: string; n: number }>> {
+  let mapa = comPasso.get(ctx.index);
+  if (!mapa) {
+    mapa = new Map();
+    for (const papel of ctx.index.ofTipo('papel').map((p) => idDoGuiaDoPapel(p.id))) {
+      const lista = porDemanda(ctx, papel).flatMap((x) => (x.passos.length ? [{ pagina: x.pagina, n: x.passos.length }] : []));
+      if (lista.length) mapa.set(papel, lista);
+    }
+    comPasso.set(ctx.index, mapa);
+  }
+  return Object.fromEntries(
+    [...mapa]
+      .filter(([, lista]) => !lista.some((x) => x.pagina.id === demandaId))
+      .map(([papel, lista]) => [papel, lista.map((x) => ({ nome: x.pagina.nome, url: `${ctx.href(x.pagina.route)}#papel=${papel}`, n: x.n }))]),
+  );
 }
 
 /** "AI and your role" (spec ia-e-carreira-por-papel, task 5): the role page only links to the note of the role, without repeating it. */
