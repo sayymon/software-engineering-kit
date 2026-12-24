@@ -6,6 +6,12 @@ Prioridade: **alta** atrapalha o trabalho diário ou pode esconder defeito; **m�
 
 ## Abertas
 
+### DT-39 · A chave `f` do endereço do fluxo não tem leitor
+- **Prioridade:** baixa
+- **Observado em:** 2026-12-24
+- **Evidência:** `site/src/flows/client/state.ts` lê e escreve `f` no fragmento, mas nenhum outro módulo de `site/src/flows` ou `lib/flows` usa `estado.f` (`git grep -nE "\.f\b"`). O `#f=<id>` do Ecossistema é outro estado.
+- **Proposta:** tirar a chave do estado do fluxo, conferindo que links antigos com `f` continuam abrindo.
+
 ### DT-38 · Evals do `sek-mcp` sem a primeira rodada com modelo
 - **Prioridade:** média
 - **Observado em:** 2026-12-13, fechamento da spec `servidor-mcp`
