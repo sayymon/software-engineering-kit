@@ -15,6 +15,7 @@
 .guia__convite a { color: #9db4ff; }
 .guia__apagar { align-self: flex-start; flex-shrink: 0; }
 .guia__conversa, .guia__sobre { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.45rem; }
+.guia__conversa:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 .guia__sobre { font-size: 0.92rem; }
 .guia__sobre p, .guia__sobre h3 { margin: 0; }
 .guia__sobre > button { align-self: flex-start; flex-shrink: 0; }
