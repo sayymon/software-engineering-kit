@@ -22,7 +22,7 @@ export const AREAS_DE_TESTE = {
   },
   catalog: {
     descricao: 'Contexto catalog: ilha do Catálogo, facetas, API do catálogo e decisor',
-    unit: ['tests/catalog-app/', 'tests/facets/', 'tests/site/catalog-api.test.ts', 'tests/decisor.test.ts'],
+    unit: ['tests/catalog-app/', 'tests/facets/', 'tests/catalog/', 'tests/site/catalog-api.test.ts', 'tests/decisor.test.ts'],
     browser: ['catalogo-area.spec.ts', 'atalho.spec.ts'],
   },
   flows: {
@@ -68,6 +68,7 @@ export const AREAS_DE_TESTE = {
     descricao: 'Partes comuns do site: menu das Áreas, rotas, listagens, mapas, 404, nota, telas largas e som',
     unit: [
       'tests/site/areas.test.ts',
+      'tests/site/contraste.test.ts',
       'tests/site/busca-relevancia.test.ts',
       'tests/site/rotas.test.ts',
       'tests/site/listagens.test.ts',

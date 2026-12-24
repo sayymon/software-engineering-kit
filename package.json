@@ -68,6 +68,7 @@
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "1.20.0",
+    "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.10",
     "@playwright/test": "^1.65.2",
     "@swc/core": "1.16.30",
@@ -81,5 +82,12 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0",
+      "domutils": "^4.1.2"
+    }
   }
 }

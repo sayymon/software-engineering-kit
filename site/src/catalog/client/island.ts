@@ -8,7 +8,7 @@
 // This file is the controller: it loads, owns the state, the undo stack and the busca, and joins the parts of the
 // screen, each in its own module: facetas.ts (filter menu), categorias.ts (sidebar and category detail), lista.ts
 // (results) and modal.ts (item summary).
-import { filtrar, type ResultadoDoFiltro } from '@lib/catalog/facets/filtrar';
+import { filtrar } from '@lib/catalog/facets/filtrar';
 // Type-only: render/catalog-api.ts is build-side; only its types cross into the client bundle.
 import type { CatalogoApi, FacetasApi } from '../render/catalog-api';
 import { type BaseDaIlha, criarRotulos, tradutor } from './base';
@@ -19,6 +19,7 @@ import { criarFacetas } from './facetas';
 import { criarLista, filtrarEssenciais } from './lista';
 import { carregarCatalogo, carregarFacetas } from './loader';
 import { criarModal } from './modal';
+import { CAMPO_DO_PAPEL, comPapelGuardado, criarSeletorDePapel, usadasNosPassos } from './papel';
 import { atualizarEstado, escreverEstado, lerDaUrl, type EstadoDoCatalogo } from './state';
 
 export { type Traduzir, tradutor } from './base';
@@ -85,11 +86,14 @@ export function criarControlador(deps: DependenciasDaIlha = {}, win: Window & ty
     const M = engine.ids.length;
     const modelo = engine.modelo;
     const aplicados: FiltroAplicado[] = [];
-    let ultimo: { estado: EstadoDoCatalogo; resultado: ResultadoDoFiltro } | undefined;
+    /** What the windowed list shows: the result without the group of the role. */
+    let restantes: readonly string[] | undefined;
     const base: BaseDaIlha = { doc, win, t, locale, engine, rotulos: criarRotulos(t, engine) };
 
     // Fragmento_de_Estado: canonicalize what the URL opened with (unknown keys/valores fall out, the form normalizes).
-    const inicial = lerDaUrl(modelo, win);
+    const daUrl = lerDaUrl(modelo, win);
+    const inicial = comPapelGuardado(engine, daUrl, win);
+    if (inicial !== daUrl) for (const valor of inicial.facetas[CAMPO_DO_PAPEL] ?? []) aplicados.push({ campo: CAMPO_DO_PAPEL, valor });
     escreverEstado(modelo, inicial, 'replace', win);
 
     // Busca em primeiro plano; o seletor de dimensões abre um multiselect e só então mostra valores da Faceta.
@@ -112,16 +116,17 @@ export function criarControlador(deps: DependenciasDaIlha = {}, win: Window & ty
     contagem.setAttribute('role', 'status');
 
     const facetas = criarFacetas(base, inicial, { alternarValor, alterarCampo: alterarCampoAtivo });
-    const modal = criarModal(base, aoClicarChip);
+    const modal = criarModal(base, aoClicarChip, () => lerDaUrl(modelo, win).facetas[CAMPO_DO_PAPEL] ?? []);
     const categorias = criarCategorias(base, raiz, inicial, { selecionar: selecionarCategoria, filtroRapido: aoClicarChip });
     const lista = criarLista(base, categorias.detalhe, {
       abrir: (id) => modal.abrir(id, categorias.opcao(id)),
-      idsDoResultado: () => ultimo?.resultado.ids,
+      idsDoResultado: () => restantes,
     });
     const desfazer = lista.desfazer;
+    const seletorDePapel = criarSeletorDePapel(base, escolherPapel);
 
     const controles = el(doc, 'div', 'catalog-controls');
-    controles.append(buscaEl, limpar, contagem, facetas.botao);
+    controles.append(buscaEl, seletorDePapel.elemento, limpar, contagem, facetas.botao);
     const layout = el(doc, 'div', 'catalog-layout');
     layout.dataset.catalogLayout = '';
     const coluna = el(doc, 'div', 'catalog-coluna');
@@ -172,6 +177,16 @@ export function criarControlador(deps: DependenciasDaIlha = {}, win: Window & ty
       desenhar(atualizarEstado(modelo, { facetas: { ...atual.facetas, categorias: [id] } }, 'push', win));
     }
 
+    /** The role selector replaces the roles of the `papeis` facet; no role takes the filter out. */
+    function escolherPapel(papel: string | undefined): void {
+      if (!vivo) return;
+      const atual = lerDaUrl(modelo, win);
+      const { [CAMPO_DO_PAPEL]: anteriores = [], ...outras } = atual.facetas;
+      for (const valor of anteriores) retirarDaPilha({ campo: CAMPO_DO_PAPEL, valor });
+      if (papel) aplicados.push({ campo: CAMPO_DO_PAPEL, valor: papel });
+      desenhar(atualizarEstado(modelo, { facetas: papel ? { ...outras, [CAMPO_DO_PAPEL]: [papel] } : outras }, 'push', win));
+    }
+
     /** A quick filter chip (category detail or modal) toggles its valor. */
     function aoClicarChip(ev: Event): void {
       const b = (ev.target as Element).closest<HTMLButtonElement>('[data-catalog-quick-filter]');
@@ -206,8 +221,8 @@ export function criarControlador(deps: DependenciasDaIlha = {}, win: Window & ty
 
     function desenhar(estado: EstadoDoCatalogo): void {
       const resultado = filtrar(engine.contexto, { facetas: estado.facetas, busca: estado.busca });
-      ultimo = { estado, resultado };
       facetas.desenhar(estado, resultado);
+      seletorDePapel.desenhar(estado);
       raiz.dataset.catalogResultado = String(resultado.ids.length);
       // "N de M": the Filters change N, never M (Requirement 11.7).
       contagem.textContent = t('catalog.count', { n: resultado.ids.length, m: M });
@@ -216,7 +231,12 @@ export function criarControlador(deps: DependenciasDaIlha = {}, win: Window & ty
       // Tela inicial (sem busca nem Filtro): só os essenciais. Quem busca ou filtra vê todo o resultado.
       const inicio = !estado.busca && Object.keys(estado.facetas).length === 0;
       const idsParaMostrar = inicio ? filtrarEssenciais(engine, resultado.ids) : resultado.ids;
-      lista.mostrar(idsParaMostrar, categoria);
+      const papeis = estado.facetas[CAMPO_DO_PAPEL] ?? [];
+      // Inside a category every tool is reached by the same steps, so the group would say nothing.
+      const nosPassos = papeis.length && !categoria ? usadasNosPassos(engine, idsParaMostrar, papeis) : [];
+      const agrupados = new Set(nosPassos);
+      restantes = nosPassos.length ? idsParaMostrar.filter((id) => !agrupados.has(id)) : idsParaMostrar;
+      lista.mostrar(restantes, categoria, nosPassos);
       if (idsParaMostrar.length === 0) ajustarDesfazer(estado);
       raiz.dispatchEvent(new CustomEvent('catalog:estado', { detail: { resultado: idsParaMostrar.length, total: M } }));
     }
@@ -305,6 +325,7 @@ export function criarControlador(deps: DependenciasDaIlha = {}, win: Window & ty
         categorias.destruir();
         lista.destruir();
         modal.destruir();
+        seletorDePapel.destruir();
         buscaEl.removeEventListener('input', aoBuscar);
         limpar.removeEventListener('click', aoLimpar);
         desfazer.removeEventListener('click', aoDesfazer);

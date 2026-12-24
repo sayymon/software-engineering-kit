@@ -434,6 +434,44 @@
               ],
               "additionalProperties": false
             }
+          },
+          "motivosPapel": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "demanda": {
+                  "type": "string"
+                },
+                "nome": {
+                  "type": "string"
+                },
+                "passo": {
+                  "type": "string"
+                },
+                "rotulo": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "papeis": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "demanda",
+                "nome",
+                "passo",
+                "rotulo",
+                "url",
+                "papeis"
+              ],
+              "additionalProperties": false
+            }
           }
         },
         "required": [
