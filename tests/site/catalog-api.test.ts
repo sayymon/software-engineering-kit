@@ -14,6 +14,7 @@ import { FACETAS_DECLARADAS } from '@lib/catalog/facets/declaradas';
 import pt from '../../site/src/common/i18n/pt-BR.json';
 import en from '../../site/src/common/i18n/en.json';
 import { catalogJson, facetsJson } from '../../site/src/catalog/render/catalog-api';
+import { loadGuideDoc } from '@lib/flows/guide/load';
 import { selosVisiveis } from '@lib/catalog';
 import { AREA_DE_CAMADA } from '../../site/src/common/render/routes';
 import type { Ctx } from '../../site/src/common/render/util';
@@ -22,7 +23,8 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 process.env.KIT_ROOT = root.replace(/\/$/, '');
 const { entities } = loadContent(join(root, 'content'), 'pt-BR');
 const index = new SiteIndex('pt-BR', entities);
-const ctx = { locale: 'pt-BR', index, planos: planosPorProduto(join(root, 'content')), href: (r: string) => `/pt-BR/${r}/` } as unknown as Ctx;
+const guia = loadGuideDoc(join(root, 'content/guide'));
+const ctx = { locale: 'pt-BR', index, doc: () => guia, planos: planosPorProduto(join(root, 'content')), href: (r: string) => `/pt-BR/${r}/` } as unknown as Ctx;
 const catalogo = catalogJson(ctx);
 const facetas = facetsJson(ctx);
 const indexo = indexJson(ctx);
@@ -129,6 +131,33 @@ describe('skills in the catalog', () => {
     expect(skills.length).toBe(entities.filter((e) => e.tipo === 'skill').length);
     for (const campo of ['papeis', 'tecnicas', 'colecao']) expect(facetas.facetas.find((f) => f.campo === campo)?.aplicavelA, campo).toContain('skill');
     expect(skills.find((s) => s.id === 'tdd')?.facetas).toMatchObject({ colecao: ['mattpocock_skills'], papeis: ['dev', 'qa'] });
+  });
+});
+
+describe('roles derived from the flows', () => {
+  const papeisFaceta = facetas.facetas.find((f) => f.campo === 'papeis')!;
+  it('fills the papeis facet of tools, categories and use cases, with entity ids and matching counts', () => {
+    expect(papeisFaceta.aplicavelA).toEqual(expect.arrayContaining(['caso-de-uso', 'categoria', 'ferramenta', 'skill']));
+    for (const tipo of ['ferramenta', 'categoria', 'caso-de-uso'])
+      expect(
+        catalogo.items.some((i) => i.tipo === tipo && i.facetas.papeis?.length),
+        tipo,
+      ).toBe(true);
+    for (const { valor, contagem } of papeisFaceta.valores) {
+      expect(index.byId.get(valor)?.tipo, valor).toBe('papel');
+      expect(catalogo.items.filter((i) => i.facetas.papeis?.includes(valor)).length, valor).toBe(contagem);
+    }
+    expect(papeisFaceta.valores.map((v) => v.valor)).toContain('seguranca_papel');
+  });
+
+  it('publishes the reason once, on the category, and every role of a tool has one there', () => {
+    const porId = new Map(catalogo.items.map((i) => [i.id, i]));
+    for (const i of catalogo.items) {
+      if (i.tipo !== 'categoria') expect(i.motivosPapel, i.id).toBeUndefined();
+      if (i.tipo !== 'ferramenta' && i.tipo !== 'caso-de-uso') continue;
+      const motivos = (i.facetas.categorias ?? []).flatMap((c) => porId.get(c)?.motivosPapel ?? []);
+      expect([...new Set(motivos.flatMap((m) => m.papeis))].sort(), i.id).toEqual([...(i.facetas.papeis ?? [])].sort());
+    }
   });
 });
 

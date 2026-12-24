@@ -13,6 +13,7 @@ import { classificar } from '@lib/catalog/precos/classificacao-preco';
 import type { Plano } from '@lib/catalog/schema/planos';
 import type { Ctx } from '../../common/render/util';
 import { AREA_DE_CAMADA } from '../../common/render/routes';
+import { motivosDaCategoria, papeisDoItem, TIPOS_COM_PAPEL_DERIVADO } from './papeis';
 import { faixasDaCategoria } from './preco';
 
 // The types of both payloads come from the contract in lib/catalog/api.ts (Zod is the source; schema/api has the JSON Schema).
@@ -81,6 +82,22 @@ export function resumoDaNota(data: Record<string, unknown>, corpo: string): stri
 type Base = { entidades: EntidadeFacetavel[]; definicoes: DefinicaoDeFaceta[]; indice: IndiceDeFacetas };
 const cache = new Map<string, Base>();
 
+/** Adds the roles derived from the flows to the `papeis` facet, next to the ones the skills declare. */
+function derivarPapeis(ctx: Ctx, base: Base): void {
+  const valores = base.indice.valores.get('papeis') ?? new Map<string, Set<string>>();
+  const universo = base.indice.universo.get('papeis') ?? new Set<string>();
+  for (const e of base.entidades) {
+    if (!TIPOS_COM_PAPEL_DERIVADO.has(e.tipo)) continue;
+    universo.add(e.id);
+    for (const { papel } of papeisDoItem(ctx, ctx.index.byId.get(e.id)!)) valores.set(papel, (valores.get(papel) ?? new Set()).add(e.id));
+  }
+  base.indice.valores.set('papeis', valores);
+  base.indice.universo.set('papeis', universo);
+  base.definicoes = base.definicoes.map((d) =>
+    d.campo === 'papeis' ? { ...d, aplicavelA: [...new Set([...d.aplicavelA, ...TIPOS_COM_PAPEL_DERIVADO])].sort() } : d,
+  );
+}
+
 /** Entities of the Catalogo Area (same selection as the Area pages), with their Facet index. */
 export function baseDoCatalogo(ctx: Ctx, schemaDir = join(process.env.KIT_ROOT ?? process.cwd(), 'schema', 'json')): Base {
   const chave = `${ctx.locale}|${schemaDir}`;
@@ -92,6 +109,7 @@ export function baseDoCatalogo(ctx: Ctx, schemaDir = join(process.env.KIT_ROOT ?
     const declaradas = new Set<string>(FACETAS_DECLARADAS);
     const definicoes = derivarFacetas(lerSchemasJson(schemaDir)).filter((d) => declaradas.has(d.campo));
     base = { entidades, definicoes, indice: construirIndice(definicoes, entidades) };
+    derivarPapeis(ctx, base);
     cache.set(chave, base);
   }
   return base;
@@ -240,6 +258,8 @@ export function catalogJson(ctx: Ctx): CatalogoApi {
       };
     }
     if (item.tipo === 'categoria') {
+      const motivos = motivosDaCategoria(ctx, item.id);
+      if (motivos.length) item.motivosPapel = motivos;
       // Tiers come from what the tools declare and from their price plans, not from lists on the category.
       const f = faixasDaCategoria(ctx, page);
       const faixa = (lista: string[]): OpcaoDeFaixa[] => lista.map(opcaoDe).filter((x): x is OpcaoDeFaixa => !!x);

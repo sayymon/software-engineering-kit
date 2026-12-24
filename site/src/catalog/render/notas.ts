@@ -11,6 +11,7 @@ import { type Html, html, juntar } from '../../common/render/html';
 import { type Ctx, anchor, cardList, cardText, dl, diagram, ext, groupBy, inline, label, section, table, val } from '../../common/render/util';
 import { type Campos, type NotasPorTipo, conceitual, facts, licenseNotice, linkList, notaConceitual, relations } from '../../common/render/entity';
 import { selosVisiveis } from '@lib/catalog/selos';
+import { quemUsa } from './papeis';
 import { classificacaoPorPreco, planosDaFerramenta } from './preco';
 
 const CAMPOS: Record<string, Campos> = {
@@ -118,7 +119,7 @@ function rowList(ctx: Ctx, list: TabelaRow[]): Html {
 function ferramenta(ctx: Ctx, page: Page): Html {
   const d = page.entity.data;
   const alt = alternatives(ctx, page);
-  return html`${facts(ctx, d, CAMPOS.ferramenta.facts)}${planosDaFerramenta(ctx, page.id)}${relations(ctx, d, CAMPOS.ferramenta.rels)}${section(
+  return html`${facts(ctx, d, CAMPOS.ferramenta.facts)}${planosDaFerramenta(ctx, page.id)}${relations(ctx, d, CAMPOS.ferramenta.rels)}${quemUsa(ctx, page)}${section(
     ctx.t('s.alternatives'),
     alt.length ? html`<p class="muted">${ctx.t('s.alternatives.hint')}</p>${cardList(ctx, alt, false)}` : html``,
   )}`;
@@ -235,7 +236,7 @@ function casoDeUso(ctx: Ctx, page: Page): Html {
     ctx,
     (d) => d.casoDeUso === page.id && !d.variacao,
     blocoDeSecao,
-  )}${section(label(ctx, 'variacoes'), juntar(v))}`;
+  )}${quemUsa(ctx, page)}${section(label(ctx, 'variacoes'), juntar(v))}`;
 }
 
 function benchmark(ctx: Ctx, page: Page): Html {

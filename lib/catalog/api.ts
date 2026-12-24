@@ -48,6 +48,20 @@ export const DetalheDoCatalogoSchema = z.object({
 });
 export type DetalheDoCatalogo = z.infer<typeof DetalheDoCatalogoSchema>;
 
+/** Step of a demand that cites a category: why the roles in `facetas.papeis` use it (spec experiencia-por-papel, Requirement 6). */
+export const MotivoPapelSchema = z.object({
+  demanda: z.string(),
+  /** Name of the demand. */
+  nome: z.string(),
+  passo: z.string(),
+  rotulo: z.string(),
+  /** Page of the demand, without fragment. */
+  url: z.string(),
+  /** Entity ids of the roles that do or approve the step, as in the `papeis` facet. */
+  papeis: z.array(z.string()),
+});
+export type MotivoPapel = z.infer<typeof MotivoPapelSchema>;
+
 export const ItemDoCatalogoSchema = z.object({
   id: z.string().min(1),
   tipo: z.string(),
@@ -68,6 +82,8 @@ export const ItemDoCatalogoSchema = z.object({
   faixas: FaixasDoCatalogoSchema.optional(),
   /** Guias práticos, stacks, padrões e empresa relacionados; apenas relações resolvidas do SiteIndex. */
   atalhos: z.array(AtalhoDoCatalogoSchema).optional(),
+  /** Only on categories: tools and use cases get their reasons from their categories, so nothing is repeated per item. */
+  motivosPapel: z.array(MotivoPapelSchema).optional(),
 });
 export type ItemDoCatalogo = z.infer<typeof ItemDoCatalogoSchema>;
 
