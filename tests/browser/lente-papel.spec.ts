@@ -148,42 +148,45 @@ test('abas contam os passos, e o papel fica marcado no resumo da raia e no paine
   await expect(page.locator('.flow-tab__conta')).toHaveCount(0);
 });
 
-test('o esmaecido segue legível e não depende da cor', async ({ page }) => {
-  await page.goto('/pt-BR/flows/bug/#papel=dev');
-  await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
-  const nos = await page.locator('[data-flow-stage] [data-papel-fora]').evaluateAll((els) => {
-    const rgb = (c: string): number[] => (c.match(/[\d.]+/g) ?? []).map(Number);
-    const cinza = ([r, g, b]: number[]): number[] => Array(3).fill(0.2126 * r! + 0.7152 * g! + 0.0722 * b!);
-    const lum = (c: number[]): number => {
-      const [r, g, b] = c.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
-      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
-    };
-    const razao = (a: number[], b: number[]): number => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
-    return els.flatMap((no) => {
-      const forma = no.querySelector(':scope > :is(rect, polygon, circle, path)');
-      const texto = no.querySelector('.nodeLabel, text');
-      if (!forma || !texto) return [];
-      const f = getComputedStyle(forma);
-      const e = getComputedStyle(texto);
-      const fundo = cinza(rgb(f.fill));
-      const palco = rgb(getComputedStyle(no.closest('[data-flow-stage]')!).backgroundColor);
-      return [
-        {
-          id: no.getAttribute('data-id'),
-          texto: razao(rgb(texto.namespaceURI?.endsWith('svg') ? e.fill : e.color).slice(0, 3), fundo),
-          borda: razao(cinza(rgb(f.stroke)), palco.slice(0, 3)),
-          tracejado: f.strokeDasharray,
-        },
-      ];
+for (const view of ['geral', 'completo'])
+  test(`o esmaecido segue legível e não depende da cor (${view})`, async ({ page }) => {
+    await page.goto(`/pt-BR/flows/bug/#view=${view}&papel=dev`);
+    await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
+    const nos = await page.locator('[data-flow-stage] [data-papel-fora]').evaluateAll((els) => {
+      const rgb = (c: string): number[] => (c.match(/[\d.]+/g) ?? []).map(Number);
+      // The filter of the stylesheet: grayscale, then the brightness factor.
+      const cinza = ([r, g, b]: number[], brilho: number): number[] => Array(3).fill(Math.min(255, (0.2126 * r! + 0.7152 * g! + 0.0722 * b!) * brilho));
+      const lum = (c: number[]): number => {
+        const [r, g, b] = c.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+      };
+      const razao = (a: number[], b: number[]): number => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+      return els.flatMap((no) => {
+        const forma = no.querySelector(':scope > :is(rect, polygon, circle, path)');
+        const texto = no.querySelector('.nodeLabel, text');
+        if (!forma || !texto) return [];
+        const f = getComputedStyle(forma);
+        const e = getComputedStyle(texto);
+        const brilho = Number(/brightness\(([\d.]+)\)/.exec(f.filter)?.[1] ?? 1);
+        const fundo = cinza(rgb(f.fill), brilho);
+        const palco = rgb(getComputedStyle(no.closest('[data-flow-stage]')!).backgroundColor);
+        return [
+          {
+            id: no.getAttribute('data-id'),
+            texto: razao(rgb(texto.namespaceURI?.endsWith('svg') ? e.fill : e.color).slice(0, 3), fundo),
+            borda: razao(cinza(rgb(f.stroke), brilho), palco.slice(0, 3)),
+            tracejado: f.strokeDasharray,
+          },
+        ];
+      });
     });
+    expect(nos.length).toBeGreaterThan(0);
+    for (const no of nos) {
+      expect(no.tracejado, no.id!).not.toBe('none');
+      expect(no.texto, `texto de ${no.id}`).toBeGreaterThanOrEqual(4.5);
+      expect(no.borda, `borda de ${no.id}`).toBeGreaterThanOrEqual(3);
+    }
   });
-  expect(nos.length).toBeGreaterThan(0);
-  for (const no of nos) {
-    expect(no.tracejado, no.id!).not.toBe('none');
-    expect(no.texto, `texto de ${no.id}`).toBeGreaterThanOrEqual(4.5);
-    expect(no.borda, `borda de ${no.id}`).toBeGreaterThanOrEqual(3);
-  }
-});
 
 test('no celular o nome do passo e o Fechar ficam na mesma linha', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });

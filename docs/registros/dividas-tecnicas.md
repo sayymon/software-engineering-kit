@@ -6,6 +6,12 @@ Prioridade: **alta** atrapalha o trabalho diário ou pode esconder defeito; **m�
 
 ## Abertas
 
+### DT-40 · O dependency-cruiser não aceita o TypeScript 7.0
+- **Prioridade:** média
+- **Observado em:** 2026-12-24
+- **Evidência:** `npm run deps` passa, mas avisa `missing-tsc-transpiler`: a ferramenta pede `typescript` abaixo de 7.0 ou a partir de 7.1, e o repositório usa 7.0.2. Segundo o aviso, ela pode deixar de ver arquivos e dependências TypeScript, então o verde pode esconder um import proibido.
+- **Proposta:** subir para o TypeScript 7.1 quando couber e conferir, com um import proibido plantado, que a checagem falha.
+
 ### DT-39 · A chave `f` do endereço do fluxo não tem leitor
 - **Prioridade:** baixa
 - **Observado em:** 2026-12-24

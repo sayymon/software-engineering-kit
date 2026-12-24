@@ -252,7 +252,7 @@ p.flow-modal__aviso { margin: var(--space-2) 0; padding: var(--space-1) var(--sp
 /* Consulted or informed: white inside, the role colour only on the ring. */
 .flow-lente__marca--C, .flow-lente__marca--I, .flow-lente__marca[data-selo='C'], .flow-lente__marca[data-selo='I'] { background: #fff; border: 3px solid var(--papel-cor, #ffb000); }
 .flow-lente__marca--fora { border-radius: 4px; background: #bbb; border: 2px dashed #555; }
-.flow-stage [data-papel-fora] > :is(rect, polygon, circle, path, g.basic) { filter: grayscale(1); stroke-dasharray: 5 4 !important; }
+.flow-stage [data-papel-fora] > :is(rect, polygon, circle, path, g.basic) { filter: grayscale(1) brightness(1.05); stroke-dasharray: 5 4 !important; }
 .flow-selo circle { fill: var(--papel-cor, #fff) !important; stroke: #000 !important; stroke-width: 1px !important; stroke-dasharray: none !important; }
 .flow-selo text { fill: #000 !important; font: 700 12px system-ui, sans-serif !important; }
 .flow-selo[data-selo='C'] circle, .flow-selo[data-selo='I'] circle { fill: #fff !important; stroke: var(--papel-cor) !important; stroke-width: 3px !important; }

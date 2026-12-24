@@ -10,7 +10,7 @@ type Traduzir = (chave: string, vars?: Record<string, string | number>) => strin
 const SVG = 'http://www.w3.org/2000/svg';
 const MARCAS = ['R', 'A', 'C', 'I'] as const;
 /** One colour per selected role, in the order of the selection (they repeat after the sixth). The letter never depends on it. */
-export const CORES = ['#ffb000', '#648fff', '#dc267f', '#fe6100', '#9b7bff', '#00a88f'];
+export const CORES = ['#ffb000', '#648fff', '#ff5fa8', '#fe6100', '#9b7bff', '#00a88f'];
 /** Badges drawn on a node; the rest becomes `+n`, still named in the tooltip and to screen readers. */
 const MAXIMO_NO_NO = 3;
 
@@ -214,7 +214,11 @@ export function montarLente(opcoes: {
   const cores = el('ul', 'flow-lente__legenda flow-lente__cores');
   const outras = el('div', 'flow-lente__outras');
   const demandasDe = lerOutras(raiz);
-  barra.append(status, escolher, limpar, outras, cores, legenda);
+  // The choice sits beside the demand selector, so it is there before any role is chosen (Requirement 1).
+  const seletorDeDemanda = raiz.querySelector('[data-flow-select]');
+  barra.append(status, limpar, outras, cores, legenda);
+  if (seletorDeDemanda) seletorDeDemanda.after(escolher);
+  else status.after(escolher);
   // Below the drawing and above the diagram legend (owner request, 2026-12-07).
   palco.after(barra);
   let vez = 0;
@@ -288,6 +292,7 @@ export function montarLente(opcoes: {
       vez++;
       marcarAbas(raiz, t, new Map());
       marcarResumos(raiz, t, []);
+      escolher.remove();
       barra.remove();
     },
   };
