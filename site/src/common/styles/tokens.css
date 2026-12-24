@@ -7,6 +7,9 @@
   --color-muted: #566074;
   --color-border: #d6dae2;
   --color-accent: #1f5fd1;
+  /* Behind white text, in light and dark: every point keeps 4.5:1 or more (tests/site/contraste.test.ts). */
+  --gradiente-destaque: linear-gradient(135deg, #3b6bd0, #8e55a3);
+  --gradiente-mcp: linear-gradient(135deg, #257a63, #3b6bd0);
   --color-accent-contrast: #ffffff;
   --color-focus: #ffb000;
   --color-notice-bg: #fff6dd;

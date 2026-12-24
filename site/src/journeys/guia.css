@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 /* SEK AI Bot: a round icon above "Filtros", bottom right, and a panel that opens over it. */
-.guia__abrir { position: fixed; z-index: 39; right: 1rem; bottom: 6.3rem; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; padding: 0; border: 1px solid var(--color-border); border-radius: 50%; color: #fff; background: linear-gradient(135deg, #5b8def, #b479c8); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); cursor: pointer; }
+.guia__abrir { position: fixed; z-index: 39; right: 1rem; bottom: 6.3rem; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; padding: 0; border: 1px solid var(--color-border); border-radius: 50%; color: #fff; background: var(--gradiente-destaque); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); cursor: pointer; }
 .guia__abrir:is(:hover, :focus-visible) { filter: brightness(1.12); }
 .guia { position: fixed; z-index: 42; right: 1rem; bottom: 10.4rem; display: flex; flex-direction: column; gap: 0.6rem; width: min(max(34rem, 50vw), 46rem, calc(100vw - 2rem)); height: min(42rem, calc(100vh - 11.5rem)); padding: 1rem; border: 1px solid var(--color-border); border-radius: 18px; color: var(--color-text); background: #0c1226; box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55); }
 .guia, .guia * { box-sizing: border-box; }
@@ -28,7 +28,7 @@
 .guia__opcoes { display: flex; flex-wrap: wrap; gap: 0.35rem; max-height: 7.5rem; overflow-y: auto; }
 .guia__chip, .guia__fechar { min-height: 2.2rem; padding: 0.3rem 0.8rem; border: 1px solid var(--color-border); border-radius: 999px; color: inherit; font: inherit; font-size: 0.88rem; background: #141c39; cursor: pointer; }
 .guia__chip:disabled { opacity: 0.5; }
-.guia__chip--destaque { border-color: transparent; color: #fff; font-weight: 600; background: linear-gradient(90deg, #5b8def, #b479c8); }
+.guia__chip--destaque { border-color: transparent; color: #fff; font-weight: 600; background: var(--gradiente-destaque); }
 .guia__form { display: flex; gap: 0.4rem; }
 .guia__campo { flex: 1; min-width: 0; padding: 0.5rem 1rem; border: 1px solid var(--color-border); border-radius: 999px; color: inherit; font: inherit; background: #101732; }
 @media (max-width: 40rem), (max-height: 36rem) { .guia { inset: 0; width: auto; height: 100dvh; border-radius: 0; } }

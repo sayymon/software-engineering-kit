@@ -45,16 +45,16 @@ main[data-layer='home'] { max-width: none; padding: 0; }
 /* The text takes the title's width without widening the block. */
 .home .cena[data-cena='apresentacao'] .lede { width: 0; min-width: 100%; max-width: none; text-align: center; white-space: pre-line; text-wrap: balance; font-size: clamp(1.05rem, 1.3vw, 1.25rem); }
 /* Same colours as the 3D shortcut of the inner pages. */
-html[data-visual] .home .hero-actions a.glass-btn { background: linear-gradient(135deg, #5b8def, #b078c9); }
+html[data-visual] .home .hero-actions a.glass-btn { background: var(--gradiente-destaque); }
 /* MCP: the same colors as the MCP badge in the header of the other pages (common/styles/stage.css). */
-html[data-visual] .home .hero-actions a.glass-btn[data-mcp] { background: linear-gradient(135deg, #3fa58a, #5b8def); }
+html[data-visual] .home .hero-actions a.glass-btn[data-mcp] { background: var(--gradiente-mcp); }
 .home .cena[data-cena='apresentacao'] .hero-actions { justify-content: center; }
 .home .cena[data-cena='apresentacao'] .hero-actions .hero-search { flex: 0 1 34rem; }
 .home-chips, .home-groups { list-style: none; margin: 1rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .home-chips a { display: inline-block; padding: 0.3rem 0.8rem; border: 1px solid var(--h-line); border-radius: 999px; background: rgba(255, 255, 255, 0.05); text-decoration: none; font-size: 0.88rem; }
 .home-chips a:hover, .home-chips a:focus-visible, .home-chips a.em-foco, .home-chips a[aria-current='true'] { background: rgba(255, 255, 255, 0.16); border-color: var(--h-accent); }
 .home-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
-.home .glass-btn { display: inline-flex; align-items: center; padding: 0.65rem 1.2rem; border-radius: 999px; font-weight: 600; text-decoration: none; color: #fff; background: linear-gradient(135deg, #5b8def, #b078c9); border: 1px solid rgba(255, 255, 255, 0.25); }
+.home .glass-btn { display: inline-flex; align-items: center; padding: 0.65rem 1.2rem; border-radius: 999px; font-weight: 600; text-decoration: none; color: #fff; background: var(--gradiente-destaque); border: 1px solid rgba(255, 255, 255, 0.25); }
 .home .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem 1rem; align-items: center; margin-top: 1.2rem; }
 .home .search-box { display: flex; gap: 0.3rem; flex: 1 1 20rem; max-width: 32rem; }
 .home .search-box input { flex: 1; padding: 0.6rem 1rem; color: var(--h-text); background: rgba(255, 255, 255, 0.07); border: 1px solid var(--h-line); border-radius: 999px; font: inherit; }
