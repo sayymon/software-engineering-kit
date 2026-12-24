@@ -4,14 +4,52 @@
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadGuideDoc } from '@lib/flows/guide/load';
+import { papeisDasCategorias, passosPorCategoria } from '@lib/catalog/papeis-derivados';
+import { parseWikilinks } from '@lib/common/wikilinks';
+import { citacoesDoGuia } from '@lib/flows';
+import { loadContent } from '@lib/kit';
 import { medirFluxos, PERGUNTAS_MAX, PERGUNTAS_MIN, somarMedicao, type MedicaoDemanda } from '@lib/flows/medicao';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const linhas = medirFluxos(loadGuideDoc(join(root, 'content/guide')));
+const guia = loadGuideDoc(join(root, 'content/guide'));
+const linhas = medirFluxos(guia);
 const total = somarMedicao(linhas);
 
+/** Macro use cases of software engineering; the others (personal life, devices, commerce) have no role by design (Requirement 6). */
+const MACROS_DE_ENGENHARIA = new Set(['desenvolvimento_de_software', 'infraestrutura_devops_e_seguranca']);
+
+/** Correlation of the Catalogo with the roles (spec experiencia-por-papel): only informs, nothing fails because of it. */
+function correlacao() {
+  const passos = passosPorCategoria(citacoesDoGuia(guia));
+  const notas = loadContent(join(root, 'content'), 'pt-BR').entities;
+  const ids = (v: unknown): string[] => (Array.isArray(v) ? v : v ? [v] : []).map((x) => parseWikilinks(String(x))[0]?.id ?? String(x));
+  const medir = (tipo: string) => {
+    const lista = notas
+      .filter((e) => e.tipo === tipo)
+      .map((e) => {
+        const d = e.data as Record<string, unknown>;
+        const id = String(d.id);
+        return { id, macro: ids(d.macro)[0], papeis: papeisDasCategorias(tipo === 'categoria' ? [id] : ids(d.categorias), (c) => passos.get(c)).length };
+      });
+    const sem = lista.filter((x) => !x.papeis);
+    return { total: lista.length, comPapel: lista.length - sem.length, sem };
+  };
+  const resumo = (m: ReturnType<typeof medir>, sem = m.sem) => ({ total: m.total, comPapel: m.comPapel, semPapel: sem.map((x) => x.id).sort() });
+  const casos = medir('caso-de-uso');
+  return {
+    categorias: resumo(medir('categoria')),
+    ferramentas: resumo(medir('ferramenta')),
+    /** `semPapel` lists only the engineering ones. */
+    casosDeUso: resumo(
+      casos,
+      casos.sem.filter((x) => MACROS_DE_ENGENHARIA.has(x.macro ?? x.id) || MACROS_DE_ENGENHARIA.has(x.id)),
+    ),
+  };
+}
+const papeis = correlacao();
+
 if (process.argv.includes('--json')) {
-  console.log(JSON.stringify({ linhas, total }, null, 1));
+  console.log(JSON.stringify({ linhas, total, correlacao: papeis }, null, 1));
 } else {
   const col = (v: string | number, n: number) => String(v).padStart(n);
   const tabela = (titulo: string, campos: Array<[string, (m: MedicaoDemanda) => string | number]>) => {
@@ -55,4 +93,14 @@ if (process.argv.includes('--json')) {
     ['g.entrada', (m) => `${m.gatesComEntrada}/${m.gates}`],
     ['g.saida', (m) => `${m.gatesComSaida}/${m.gates}`],
   ]);
+  console.log('\nCorrelação com papéis (derivada das categorias que os passos citam; só informa)');
+  for (const [nome, m] of [
+    ['categorias', papeis.categorias],
+    ['ferramentas', papeis.ferramentas],
+    ['casos de uso', papeis.casosDeUso],
+  ] as const)
+    console.log(`  ${nome.padEnd(16)} com papel ${m.comPapel}/${m.total}`);
+  console.log(`  categorias que nenhum passo cita: ${papeis.categorias.semPapel.join(', ')}`);
+  console.log(`  casos de uso de engenharia sem papel: ${papeis.casosDeUso.semPapel.join(', ') || 'nenhum'}`);
+  console.log('  ferramentas sem papel: lista completa em --json');
 }

@@ -14,6 +14,7 @@ export type {
 } from './guide/validate';
 
 export * from './schema';
+export { citacoesDoGuia, type CitacaoDoGuia } from './citacoes';
 export { derivadorDoGuia } from './derivador';
 export { visoesDoGuia } from './mermaid';
 export { NIVEIS_DE_DEMANDA, hierarquiaDoGuia, nivelDaDemanda, type Hierarquia, type NivelDeDemanda } from './hierarquia';
