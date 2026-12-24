@@ -234,7 +234,7 @@ p.flow-modal__aviso { margin: var(--space-2) 0; padding: var(--space-1) var(--sp
 .prefs .muted { color: #b8c1e0; font-size: 0.85rem; }
 .prefs-acoes { display: flex; gap: 0.8rem; align-items: center; justify-content: flex-end; margin: 0.6rem 0 0; }
 .prefs-acoes a { margin-right: auto; color: #9ec1ff; }
-.prefs-acoes button { min-height: 2.75rem; padding: 0.4rem 1rem; border: 0; border-radius: 999px; background: linear-gradient(135deg, #5b8def, #b078c9); color: #fff; font-weight: 600; cursor: pointer; }
+.prefs-acoes button { min-height: 2.75rem; padding: 0.4rem 1rem; border: 0; border-radius: 999px; background: var(--gradiente-destaque); color: #fff; font-weight: 600; cursor: pointer; }
 .prefs { max-height: calc(100vh - 6rem); overflow: auto; }
 .prefs fieldset { margin: 0.8rem 0 0; padding: 0; border: 0; max-height: 12rem; overflow: auto; }
 .prefs legend { padding: 0; margin-bottom: 0.3rem; font-weight: 600; }

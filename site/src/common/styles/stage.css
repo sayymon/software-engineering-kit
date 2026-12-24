@@ -24,8 +24,8 @@ html[data-visual='glass'] .site-header.palco-topo::before { display: none; }
 html body .site-header.palco-topo > .site-nav { grid-area: auto; min-width: 0; }
 .marca-grupo { flex: none; width: max-content; max-width: 100%; display: flex; align-items: center; gap: 1.2rem; min-width: 0; }
 html body .hero-title.marca-viva { display: block; margin: 0; width: max-content; max-width: 100%; padding-right: 0.15em; letter-spacing: normal; font-size: clamp(1.5rem, 3.4vw, 3rem); text-decoration: none; }
-html body .palco-topo a.selo-3d { position: relative; z-index: 2; margin: 0; padding: 0.3rem 0.7rem; font-size: 0.85rem; font-weight: 700; border-radius: 999px; text-decoration: none; color: #fff; background: linear-gradient(135deg, #5b8def, #b078c9); }
-html body .palco-topo a.selo-mcp { background: linear-gradient(135deg, #3fa58a, #5b8def); }
+html body .palco-topo a.selo-3d { position: relative; z-index: 2; margin: 0; padding: 0.3rem 0.7rem; font-size: 0.85rem; font-weight: 700; border-radius: 999px; text-decoration: none; color: #fff; background: var(--gradiente-destaque); }
+html body .palco-topo a.selo-mcp { background: var(--gradiente-mcp); }
 
 /* The Areas drift around like the terms of the Home; they stop under the pointer or the keyboard focus. */
 html body .palco-topo .site-nav ul { display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 0.5rem 2rem; min-height: 5rem; width: 100%; max-width: none; margin: 0; padding: 0; background: none; box-shadow: none; overflow: visible; }
@@ -109,7 +109,7 @@ html body .lista-busca input:focus-visible { outline: 2px solid var(--color-acce
 html body.palco-lista .search-controls :is(input, select, button) { padding: 0.55rem 1.1rem; font: inherit; color: var(--color-text); background: rgba(255, 255, 255, 0.07); border: 1px solid var(--color-border); border-radius: 999px; }
 html body.palco-lista .search-controls input { flex: 1 1 18rem; }
 html body.palco-lista .search-controls select option { color: #0c1022; }
-html body.palco-lista .search-controls button { color: #fff; font-weight: 600; background: linear-gradient(135deg, #5b8def, #b078c9); cursor: pointer; }
+html body.palco-lista .search-controls button { color: #fff; font-weight: 600; background: var(--gradiente-destaque); cursor: pointer; }
 html body.palco-lista .search-controls :is(input, select, button):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 html body.palco-lista .search-results li { border-bottom-color: rgba(160, 180, 255, 0.2); }
 html body.palco-lista .search-results p { color: #d3daf2; }
