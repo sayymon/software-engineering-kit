@@ -9,9 +9,10 @@
 import { mostrarVista } from './vistas';
 import { comRotulosLegiveis } from '@lib/flows/graph';
 import type { ModeloDeGrafo } from '@lib/flows/schema/grafo';
+import { foraDoCaminho } from '@lib/flows/caminho';
 import { lerSelecao, passosDosPapeis } from '@lib/flows/papel';
 import { EVENTO_PAPEIS, guardarPapel, lerPapel } from '../../common/scripts/preferencias';
-import { CORES, montarLente } from './lente';
+import { CORES, montarLente, soDoCaminho } from './lente';
 import { htmlDosPassos } from './passos';
 import { carregarFatos, carregarFluxo, carregarGrafo, type FatosDaPagina, type FluxoJson } from './loader';
 import { planejarDestaque } from './destaque';
@@ -271,7 +272,7 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
     passos.hidden = true;
     passos.setAttribute('aria-label', t('flow.passos.titulo'));
     palco.before(passos);
-    const desenharPassos = async (papel: string, meu: number): Promise<void> => {
+    const desenharPassos = async (papel: string, min: boolean, meu: number): Promise<void> => {
       palco.hidden = true;
       passos.hidden = false;
       voltar.atualizar(historico.podeVoltar);
@@ -283,11 +284,15 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
         passos.textContent = t('flow.error.graph');
         return;
       }
-      await lente.aplicar(ids);
+      await lente.aplicar(ids, min);
       if (!vivo || meu !== desenho) return;
       const papeis = ids.map((id, i) => ({ id, nome: fluxo.papeis.find((p) => p.id === id)?.nome ?? id, cor: CORES[i % CORES.length]! }));
+      const caminho = min ? fluxo.caminhoMinimo : undefined;
+      const visivel = caminho ? soDoCaminho(fluxo, foraDoCaminho(grafo, caminho)) : fluxo;
+      const lista = passosDosPapeis(visivel, grafo, new Set(ids));
       passos.replaceChildren(
-        htmlDosPassos(doc, t, grafo, fluxo, passosDosPapeis(fluxo, grafo, new Set(ids)), papeis, {
+        htmlDosPassos(doc, t, grafo, fluxo, lista, papeis, {
+          alternativas: caminho?.alternativas,
           abrir: (id, origem) => void modal.abrir(id, origem),
           verNoDiagrama: (id) => {
             void desenhar(empurrar({ vista: undefined })).then(() => destacar(id));
@@ -309,7 +314,7 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       seletorPersp.permitirPassos(Boolean(estado.papel));
       if (estado.vista && estado.papel) seletorPersp.atualizar(OPCAO_PASSOS);
       raiz.toggleAttribute('data-lista', Boolean(estado.vista && estado.papel));
-      if (estado.vista && estado.papel) return desenharPassos(estado.papel, meu);
+      if (estado.vista && estado.papel) return desenharPassos(estado.papel, estado.min === true, meu);
       const saiuDosPassos = palco.hidden;
       passos.hidden = true;
       passos.replaceChildren();
@@ -361,7 +366,7 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
         const alvo = [...palco.querySelectorAll('[data-destacado]')][0];
         (alvo as Element | undefined)?.scrollIntoView?.({ block: 'center', inline: 'center' });
       }
-      await lente.aplicar(lerSelecao(estado.papel));
+      await lente.aplicar(lerSelecao(estado.papel), estado.min);
       if (!vivo || meu !== desenho) return;
       palco.dataset.rendered = palco.querySelector('.flow-erro') ? 'error' : 'true';
     };
@@ -526,7 +531,15 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       carregar: () => (deps.carregarFluxo ?? carregarFluxo)(raiz.dataset.flowId ?? '', base),
       verTudo: () => {
         guardarPapel('', win);
+        atualizarEstado(grafo, { min: undefined }, 'replace', win);
         trocarPapel('');
+      },
+      // Only the marks and the list change; the drawing stays, and Back undoes it.
+      alternarMin: () => {
+        const estado = empurrar({ min: lerDaUrl(grafo, win).min ? undefined : true });
+        voltar.atualizar(historico.podeVoltar);
+        if (estado.vista && estado.papel) void desenhar(estado);
+        else void lente.aplicar(lerSelecao(estado.papel), estado.min);
       },
     });
     const trocarPapel = (papel: string): void => {
@@ -535,7 +548,7 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       historico.substituir(win.location.hash);
       seletorPersp.permitirPassos(Boolean(estado.papel));
       if (antes.vista) void desenhar(estado);
-      else void lente.aplicar(lerSelecao(estado.papel));
+      else void lente.aplicar(lerSelecao(estado.papel), estado.min);
     };
     const aoMudarPreferencia = (): void => trocarPapel(lerPapel(win) ?? '');
     doc.addEventListener(EVENTO_PAPEIS, aoMudarPreferencia);

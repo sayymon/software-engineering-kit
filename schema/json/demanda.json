@@ -264,6 +264,15 @@
       },
       "additionalProperties": {}
     },
+    "desfecho_principal": {
+      "type": "string"
+    },
+    "caminho_passa_por": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "nivel": {
       "type": "string",
       "enum": [

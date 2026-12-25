@@ -200,3 +200,33 @@ test('no celular o nome do passo e o Fechar ficam na mesma linha', async ({ page
   expect(titulo!.width).toBeGreaterThan(180);
   expect(fechar!.y).toBeLessThan(titulo!.y + titulo!.height);
 });
+
+test('caminho mínimo: liga sem papel, cruza com o papel na lista, e o Voltar desliga', async ({ page }) => {
+  await page.goto('/pt-BR/flows/bug/#view=geral');
+  await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
+  const botao = page.getByRole('button', { name: 'Caminho mínimo' });
+  await botao.click();
+  await expect(botao).toHaveAttribute('aria-pressed', 'true');
+  await expect(botao).toHaveCSS('background-color', 'rgb(255, 176, 0)');
+  await expect(page).toHaveURL(/min=1/);
+  await expect(page.locator('.flow-lente__status')).toHaveText('Caminho mínimo: 20 de 40 tarefas');
+  await expect(page.locator('.flow-lente__nota')).toContainText('Bug corrigido, verificado e fechado');
+  await page.goBack();
+  await expect(botao).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('[data-flow-stage] [data-papel-fora]')).toHaveCount(0);
+
+  await page.goto('about:blank');
+  await page.goto('/pt-BR/flows/bug/#papel=qa&vista=passos');
+  const itens = page.locator('.flow-passos__item');
+  await expect(itens.first()).toBeVisible({ timeout: 60_000 });
+  const todos = await itens.count();
+  await botao.click();
+  await expect.poll(() => itens.count()).toBeLessThan(todos);
+  await expect(page.locator('.flow-passos__opcao').first()).toHaveText('uma das opções');
+  await page.getByRole('button', { name: 'Ver tudo' }).click();
+  await expect(page).not.toHaveURL(/min=|papel=/);
+
+  await page.goto('/pt-BR/flows/incidente/');
+  await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
+  await expect(botao).toBeHidden();
+});

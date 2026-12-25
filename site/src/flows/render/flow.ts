@@ -2,6 +2,7 @@
 // Demand flow pages: the interactive Diagrama island (demand selector, view tabs, legend), the textual alternative, raias with
 // responsabilidade, playbooks and the build, buy or subscribe table read from the guide.
 import type { Page } from '@lib/kit';
+import { declaradoNaDemanda } from '@lib/flows/caminho';
 import { gerarGrafo, textoAcessivel } from '@lib/flows/graph';
 import { type Html, html, juntar } from '../../common/render/html';
 import { type Ctx, anchor, label, section, dl, val } from '../../common/render/util';
@@ -54,6 +55,14 @@ export const CHAVES_DO_CLIENTE = [
   'flow.lente.contagem',
   'flow.lente.contagem.um',
   'flow.lente.escolhido',
+  'flow.min.botao',
+  'flow.min.status',
+  'flow.min.papel',
+  'flow.min.semPassos',
+  'flow.min.nota',
+  'flow.min.fora',
+  'flow.min.opcao',
+  'flow.min.vazio',
   'flow.progress.drawing',
   'flow.progress.drawing.nodes',
   'flow.progress.elapsed',
@@ -345,7 +354,7 @@ function ilhaDoDiagrama(ctx: Ctx, page: Page, raias: Item[]): Html {
   const textos = Object.fromEntries(CHAVES_DO_CLIENTE.map((k) => [k, ctx.t(k)]));
   return html`<div class="flow-app" data-island="flow" data-flow-id="${page.id}" data-flow-base="${ctx.base}" data-flow-locale="${ctx.locale}" data-flow-i18n="${JSON.stringify(
     textos,
-  )}" data-flow-outras="${JSON.stringify(outrasDemandas(ctx, page.id))}"><noscript><p class="muted">${ctx.t('flow.nojs')}</p></noscript><div class="flow-controls" data-flow-controls hidden><div class="flow-toolbar"><label for="flow-demanda">${ctx.t(
+  )}" data-flow-outras="${JSON.stringify(outrasDemandas(ctx, page.id))}"${declaradoNaDemanda(page.entity.data as Parameters<typeof declaradoNaDemanda>[0]) && html` data-flow-min`}><noscript><p class="muted">${ctx.t('flow.nojs')}</p></noscript><div class="flow-controls" data-flow-controls hidden><div class="flow-toolbar"><label for="flow-demanda">${ctx.t(
     'flow.demand.label',
   )}</label><select id="flow-demanda" data-flow-select>${opcoes}</select></div><div class="flow-tabs" role="tablist" aria-label="${ctx.t(
     'flow.tabs.label',
