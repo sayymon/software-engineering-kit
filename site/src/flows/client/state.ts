@@ -36,6 +36,8 @@ export interface EstadoDoFragmento {
   papel?: string;
   /** `passos`: the "Meus passos" list takes the place of the stage (`vista`). Only means something with a role. */
   vista?: 'passos';
+  /** `min=1`: only the minimum path of the demand stands out; the rest is greyed and leaves "Meus passos". */
+  min?: boolean;
   /** Catalog filters, opaque to this module (`f`), e.g. `raia:feat_ent,papel:po`. */
   f?: string;
 }
@@ -81,6 +83,7 @@ export function normalizarEstado(estado: EstadoDoFragmento, grafo: ModeloDeGrafo
   if (estado.persp && PERSPECTIVAS_CONHECIDAS.includes(estado.persp)) saida.persp = estado.persp;
   if (estado.papel) saida.papel = estado.papel;
   if (estado.vista === 'passos') saida.vista = estado.vista;
+  if (estado.min) saida.min = true;
   if (estado.f) saida.f = estado.f;
   return saida;
 }
@@ -106,6 +109,7 @@ export function lerEstado(hash: string, grafo: ModeloDeGrafo): EstadoDoFragmento
   const papel = chaves.get('papel');
   if (papel) bruto.papel = desfaz(papel);
   if (chaves.get('vista') === 'passos') bruto.vista = 'passos';
+  if (chaves.get('min') === '1') bruto.min = true;
   if (no) bruto.no = desfaz(no);
   if (view) bruto.view = desfaz(view);
   if (persp) bruto.persp = desfaz(persp);
@@ -134,6 +138,7 @@ export function serializarEstado(estado: EstadoDoFragmento): string {
   if (estado.persp) partes.push(`persp=${seguro(estado.persp)}`);
   if (estado.papel) partes.push(`papel=${seguro(estado.papel)}`);
   if (estado.vista) partes.push(`vista=${estado.vista}`);
+  if (estado.min) partes.push('min=1');
   if (estado.f) partes.push(`f=${seguro(estado.f)}`);
   return partes.join('&');
 }

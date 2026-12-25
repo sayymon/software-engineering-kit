@@ -2,6 +2,7 @@
 // Role lens on the diagram (spec experiencia-por-papel, Requirements 3 and 14). Applied after each draw without redrawing Mermaid:
 // a badge with the letter inside the node, the others greyed and dashed, a legend and a status line. Rules live in lib/flows/papel.
 import { contagemPorRaia, marcasDosPapeis, passosDosPapeis, type Marca } from '@lib/flows/papel';
+import { foraDoCaminho } from '@lib/flows/caminho';
 import type { ModeloDeGrafo } from '@lib/flows/schema/grafo';
 import type { FluxoJson } from './loader';
 
@@ -85,8 +86,11 @@ function seloNoTexto(doc: Document, alvo: Element, selos: Selo[], dica: string):
   alvo.after(grupo);
 }
 
-/** Marks (or clears, with no roles) every node of the stage: the Mermaid drawing or the lines of the text perspective. */
-export function marcarPalco(palco: HTMLElement, t: Traduzir, papeis: readonly PapelNaLente[]): void {
+/**
+ * Marks (or clears, with no roles) every node of the stage: the Mermaid drawing or the lines of the text perspective. `fora` holds what
+ * the minimum path leaves out: greyed whatever the role.
+ */
+export function marcarPalco(palco: HTMLElement, t: Traduzir, papeis: readonly PapelNaLente[], fora?: ReadonlySet<string>): void {
   const doc = palco.ownerDocument;
   for (const velho of palco.querySelectorAll('.flow-selos, .flow-selos-texto')) velho.remove();
   for (const no of palco.querySelectorAll<SVGGraphicsElement>('[data-id]')) {
@@ -95,6 +99,15 @@ export function marcarPalco(palco: HTMLElement, t: Traduzir, papeis: readonly Pa
     const rotulo = no.getAttribute('data-rotulo');
     if (rotulo !== null) no.setAttribute('aria-label', rotulo);
     const id = no.getAttribute('data-id') ?? '';
+    if (fora?.has(id)) {
+      no.setAttribute('data-papel-fora', '');
+      const nome = rotulo ?? no.getAttribute('aria-label');
+      if (nome && no.namespaceURI === SVG) {
+        no.setAttribute('data-rotulo', nome);
+        no.setAttribute('aria-label', `${nome}, ${t('flow.min.fora')}`);
+      }
+      continue;
+    }
     if (!papeis.some((p) => p.marcas.has(id))) continue; // start, end or not part of the flow data
     const selos: Selo[] = papeis.flatMap((p, i) => {
       const letra = p.marcas.get(id);
@@ -171,9 +184,15 @@ function lerOutras(raiz: HTMLElement): Outras {
   }
 }
 
+/** The flow data without what the minimum path leaves out, so marks, counts and the list only see the path. */
+export const soDoCaminho = (fluxo: FluxoJson, fora: ReadonlySet<string>): FluxoJson => ({
+  ...fluxo,
+  nos: fluxo.nos.filter((n) => !fora.has(n.id)).map((n) => ({ ...n, subtarefas: n.subtarefas.filter((s) => !fora.has(s.id)) })),
+});
+
 export interface Lente {
-  /** Applies the selection to the current drawing. Empty selection removes every mark. */
-  aplicar(papeis: readonly string[]): Promise<void>;
+  /** Applies the selection and the minimum path to the current drawing. With neither, removes every mark. */
+  aplicar(papeis: readonly string[], min?: boolean): Promise<void>;
   destruir(): void;
 }
 
@@ -184,8 +203,9 @@ export function montarLente(opcoes: {
   t: Traduzir;
   carregar(): Promise<FluxoJson>;
   verTudo(): void;
+  alternarMin(): void;
 }): Lente {
-  const { raiz, palco, grafo, t, carregar, verTudo } = opcoes;
+  const { raiz, palco, grafo, t, carregar, verTudo, alternarMin } = opcoes;
   const doc = raiz.ownerDocument;
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, classe: string, texto = ''): HTMLElementTagNameMap[K] => {
     const e = doc.createElement(tag);
@@ -213,20 +233,31 @@ export function montarLente(opcoes: {
   }
   const cores = el('ul', 'flow-lente__legenda flow-lente__cores');
   const outras = el('div', 'flow-lente__outras');
+  const nota = el('p', 'flow-lente__nota');
+  // Only in a demand whose outcome was reviewed (`desfecho_principal` in the guide).
+  const temMin = raiz.dataset.flowMin !== undefined;
+  const botaoMin = el('button', 'flow-lente__botao flow-lente__min', t('flow.min.botao'));
+  botaoMin.type = 'button';
+  botaoMin.hidden = !temMin;
+  botaoMin.setAttribute('aria-pressed', 'false');
+  botaoMin.addEventListener('click', alternarMin);
   const demandasDe = lerOutras(raiz);
   // The choice sits beside the demand selector, so it is there before any role is chosen (Requirement 1).
   const seletorDeDemanda = raiz.querySelector('[data-flow-select]');
-  barra.append(status, limpar, outras, cores, legenda);
+  barra.append(status, limpar, nota, outras, cores, legenda);
   if (seletorDeDemanda) seletorDeDemanda.after(escolher);
   else status.after(escolher);
+  escolher.after(botaoMin);
   // Below the drawing and above the diagram legend (owner request, 2026-12-07).
   palco.after(barra);
   let vez = 0;
 
   return {
-    async aplicar(papeis) {
+    async aplicar(papeis, pedido = false) {
+      const min = pedido && temMin;
       const minha = ++vez;
-      if (papeis.length === 0) {
+      botaoMin.setAttribute('aria-pressed', String(min));
+      if (papeis.length === 0 && !min) {
         barra.hidden = true;
         marcarPalco(palco, t, []);
         marcarAbas(raiz, t, new Map());
@@ -241,18 +272,25 @@ export function montarLente(opcoes: {
       }
       if (minha !== vez) return;
       const escolhidos = new Set(papeis);
+      const caminho = min ? fluxo.caminhoMinimo : undefined;
+      const fora = caminho && foraDoCaminho(grafo, caminho);
+      if (fora) fluxo = soDoCaminho(fluxo, fora);
       // A role without a part in this demand is not in its data: the preferences box lists every role by name.
       const nomeDe = (id: string): string =>
         fluxo.papeis.find((p) => p.id === id)?.nome ??
         [...doc.querySelectorAll<HTMLInputElement>('[data-prefs] input')].find((i) => i.value === id)?.parentElement?.textContent?.trim() ??
         id;
       const naLente = papeis.map((id) => ({ id, nome: nomeDe(id), marcas: marcasDosPapeis(fluxo, grafo, new Set([id])) }));
-      marcarPalco(palco, t, naLente);
+      marcarPalco(palco, t, naLente, fora);
       const nomes = naLente.map((p) => p.nome).join(', ');
       // With a single role the legend names it; with more, the colours above say who is who.
       for (const frase of legenda.querySelectorAll<HTMLElement>('[data-marca]')) {
         const verbo = t(`flow.lente.${frase.dataset.marca}`);
-        frase.textContent = naLente.length === 1 ? `${naLente[0]!.nome} ${verbo}` : verbo;
+        const deQuem = naLente.length === 1 ? `${naLente[0]!.nome} ${verbo}` : verbo;
+        const ehFora = frase.dataset.marca === 'fora';
+        frase.textContent = !ehFora || !caminho ? deQuem : naLente.length ? `${deQuem}, ${t('flow.min.fora')}` : t('flow.min.fora');
+        // Without a role there are no letters on the drawing, so the legend only explains the greyed nodes.
+        frase.parentElement!.hidden = !ehFora && naLente.length === 0;
       }
       // With two or more roles the legend also says which colour is whose.
       cores.replaceChildren(
@@ -284,7 +322,11 @@ export function montarLente(opcoes: {
           return [linha];
         }),
       );
-      const texto = passos ? t('flow.lente.status', { nomes, n: passos }) : t('flow.lente.semPassos', { nomes });
+      const chave = `${caminho ? 'flow.min' : 'flow.lente'}.${passos ? (caminho ? 'papel' : 'status') : 'semPassos'}`;
+      const total = grafo.nos.filter((n) => n.tipo === 'tarefa').length;
+      const texto = naLente.length ? t(chave, { nomes, n: passos }) : t('flow.min.status', { n: caminho?.tarefas ?? 0, total });
+      nota.hidden = !caminho;
+      nota.textContent = caminho ? t('flow.min.nota', { desfecho: grafo.nos.find((n) => n.id === caminho.desfecho)?.rotulo ?? '' }) : '';
       if (status.textContent !== texto) status.textContent = texto;
       barra.hidden = false;
     },
@@ -293,6 +335,7 @@ export function montarLente(opcoes: {
       marcarAbas(raiz, t, new Map());
       marcarResumos(raiz, t, []);
       escolher.remove();
+      botaoMin.remove();
       barra.remove();
     },
   };

@@ -247,6 +247,10 @@ p.flow-modal__aviso { margin: var(--space-2) 0; padding: var(--space-1) var(--sp
 .flow-lente__legenda { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; width: 100%; margin: 0; padding: 0; list-style: none; font-size: 0.85rem; }
 .flow-lente__cores:empty, .flow-lente__outras:empty { display: none; }
 .flow-lente__outras { width: 100%; }
+.flow-lente__nota { width: 100%; margin: 0; color: var(--color-muted); }
+.flow-lente__nota[hidden], .flow-lente__min[hidden], .flow-lente__legenda [hidden] { display: none; }
+html body.palco-demanda main .flow-app .flow-toolbar button.flow-lente__min[aria-pressed='true'] { background: #ffb000; border-color: #ffb000; color: #000; font-weight: 700; }
+.flow-passos__opcao { padding: 0 0.5rem; border: 1px dashed currentColor; border-radius: 999px; font-size: 0.85em; }
 .flow-lente__outras p { margin: 0; }
 .flow-lente__marca { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--papel-cor, #ffb000); border: 1px solid #000; color: #000; font-weight: 700; font-size: 0.75rem; vertical-align: middle; }
 /* Consulted or informed: white inside, the role colour only on the ring. */

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Static JSON API of a flow (/api/flows/<id>.json): lanes, nodes, roles, data, rites and questions, read by the flow island.
 import type { Page } from '@lib/kit';
+import { caminhoMinimo, declaradoNaDemanda } from '@lib/flows/caminho';
 import { comRotulosLegiveis, gerarGrafo } from '@lib/flows/graph';
 import { type Hierarquia, hierarquiaDoGuia } from '@lib/flows/hierarquia';
 import { gerarDiagramaDoGrafo, mostrarIdNoRotulo } from '@lib/flows/mermaid';
@@ -368,6 +369,16 @@ export function hierarquia(ctx: Ctx, demandaId: string): Hierarquia {
   return mapa.get(demandaId) ?? { nivel: 'execucao', filhas: [], pais: [] };
 }
 
+/** The minimum path of a demand that declares its outcome; the `caminho` check guarantees it can be derived. */
+export function caminhoDaDemanda(ctx: Ctx, demandaId: string): Pick<FluxoApi, 'caminhoMinimo'> {
+  const doc = ctx.doc() as Record<string, unknown>;
+  const demanda = (Array.isArray(doc.demandas) ? doc.demandas : []).filter(isMap).find((d) => d.id === demandaId);
+  const declarado = declaradoNaDemanda(demanda as Parameters<typeof declaradoNaDemanda>[0]);
+  if (!declarado) return {};
+  const caminho = caminhoMinimo(gerarGrafo(doc, demandaId), declarado.desfecho, declarado.passaPor);
+  return caminho ? { caminhoMinimo: { desfecho: declarado.desfecho, ...caminho } } : {};
+}
+
 export function flowJson(ctx: Ctx, page: Page): FluxoApi {
   const d = page.entity.data;
   const library = d.biblioteca === true;
@@ -393,6 +404,7 @@ export function flowJson(ctx: Ctx, page: Page): FluxoApi {
     sigla: typeof d.sigla === 'string' ? d.sigla : null,
     biblioteca: library,
     ...hierarquia(ctx, page.id),
+    ...caminhoDaDemanda(ctx, page.id),
     raias,
     // Raw guide items: their shape is the contract of schema/flows.schema.json, which the `flows` check validates.
     decisoes: doGuia(d.decisoes),

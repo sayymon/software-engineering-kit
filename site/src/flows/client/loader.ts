@@ -59,6 +59,8 @@ export interface PlaybookJson {
   perguntas_chave?: string[];
 }
 export interface FluxoJson {
+  /** Minimum path of the demand (lib/flows/caminho.ts). Absent while the guide declares no outcome for it. */
+  caminhoMinimo?: { desfecho: string; nos: string[]; alternativas: string[]; tarefas: number };
   id: string;
   locale: string;
   /** True when the locale has no translation of the guide and the pt-BR text is shown. */

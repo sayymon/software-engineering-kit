@@ -5,6 +5,9 @@ demandas:
     descricao: "Um comportamento diferente do esperado: reproduzir, classificar, corrigir, validar a entrega e prevenir a repetição."
     sigla: bug
     publico: false
+    desfecho_principal: bug_orq_e4
+    # Sem isto o trajeto mais curto seria o do hotfix, que pula o ambiente de testes e a regressão.
+    caminho_passa_por: [bug_tri_t7, bug_orq_c6]
     estrategia_de_branch:
       porque: "A correção nasce de um teste que reproduz o defeito, num ramo próprio, e sai numa versão de correção."
       passos:

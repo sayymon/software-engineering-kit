@@ -92,6 +92,11 @@ describe('Fragmento_de_Estado', () => {
     expect(serializarEstado(e)).toBe('view=completo');
   });
 
+  it('min=1 liga o caminho mínimo e qualquer outro valor é ignorado', () => {
+    expect(serializarEstado(lerEstado('#min=1&papel=dev', grafo))).toBe('papel=dev&min=1');
+    expect(lerEstado('#min=2', grafo).min).toBeUndefined();
+  });
+
   it('faz round trip de no, view, exp, sub, persp e f', () => {
     const e = lerEstado('#no=a1&view=raia:b&exp=a&sub=1&persp=mermaid&f=raia:a,papel:po', grafo);
     expect(e.exp.todasSubtarefas).toBe(true);

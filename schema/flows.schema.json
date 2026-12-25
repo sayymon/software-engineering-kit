@@ -205,6 +205,19 @@
         "estrategia_de_branch": {
           "$ref": "#/$defs/EstrategiaDeBranch"
         },
+        "desfecho_principal": {
+          "type": "string",
+          "description": "Id do `fim` da raia orquestradora que a demanda busca. O caminho mínimo é derivado do início até ele (`lib/flows/caminho.ts`)."
+        },
+        "caminho_passa_por": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Nós por onde o caminho mínimo tem que passar, quando o trajeto mais curto é um atalho de exceção (ex.: hotfix)."
+        },
         "nivel": {
           "enum": [
             "execucao",
