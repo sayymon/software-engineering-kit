@@ -1,6 +1,6 @@
 # Software Engineering Kit (English)
 
-Português: [README.pt-BR.md](README.pt-BR.md). Overview: [README.md](README.md).
+Português: [README.pt-BR.md](README.pt-BR.md). Overview: [README.md](README.md). Site: [sayymon.github.io/software-engineering-kit](https://sayymon.github.io/software-engineering-kit/en/).
 
 ## What the kit is
 A place to look things up and use as a guide for software and AI engineering decisions. It gathers tools, fundamentals (patterns, data structures, algorithms and licenses), stacks, practical guides, journeys, skills and certifications, with navigation between related terms. Content is written in Portuguese (pt-BR) and gains an English layer (`content/en`) over time. The site is static (Astro, with Pagefind search).

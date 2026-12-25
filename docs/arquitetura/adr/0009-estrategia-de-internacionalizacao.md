@@ -34,6 +34,6 @@ Nomes: pastas, contextos e código em inglês (ADR 0008). Os termos de domínio 
 
 - Adicionar um idioma é configuração: o código do idioma em `LOCALES`, os textos da interface e os overlays. Nada muda na estrutura do conteúdo.
 - A interface em inglês está completa e testada. O conteúdo em inglês é o pt-BR com aviso até a spec de i18n.
-- As páginas sem tradução ainda não seguem a regra de `canonical`, `hreflang` e `lang` desta decisão (DT-25).
+- As páginas sem tradução seguem a regra de `canonical`, `hreflang` e `lang` desta decisão desde 2026-12-25 (DT-25, spec `seo-e-indexacao`).
 - O `source_hash` é o gancho para uma tradução automática que traduza só o que mudou (ADR 0003).
 - O `llms.txt` e o MCP (ADR 0012) começam só em pt-BR e seguem o mesmo modelo de idioma.

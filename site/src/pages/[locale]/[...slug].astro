@@ -4,6 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import { buildLocales, ctxFor, redirecionamentos, siteIndex } from '../../common/kit';
 import { areaDeRota, rotasDeRedirecionamento, siteRoutes } from '../../common/render/routes';
+import { descricaoDaNota } from '../../common/render/seo';
 import { renderEntity } from '../../notas';
 import { contextoDoCatalogo } from '../../catalog';
 import { renderLayer, renderLicenses, renderSection } from '../../common/render/layers';
@@ -26,6 +27,7 @@ let description = '';
 let layer = 'site';
 let tipo = 'page';
 let fallback = false;
+let redirecionaPara: string | undefined;
 let diagrams = 0;
 let flow = false;
 const area = areaDeRota(ctx.index, route.slug);
@@ -37,7 +39,7 @@ switch (route.kind) {
     diagrams = r.diagrams;
     flow = r.flow === true;
     title = page.nome;
-    description = String(page.entity.data.descricao ?? '');
+    description = descricaoDaNota(page.entity.data, page.entity.body);
     layer = page.layer;
     tipo = page.tipo;
     fallback = page.entity.fallback;
@@ -64,6 +66,7 @@ switch (route.kind) {
     tipo = 'licenses';
     break;
   case 'redirect': {
+    redirecionaPara = route.para;
     const destino = ctx.href(route.para);
     const alvo = ctx.index.byRoute.get(route.para);
     title = alvo?.nome ?? route.para;
@@ -103,7 +106,7 @@ const atalho =
         })
       : undefined;
 ---
-<Base atalho={atalho} locale={locale} title={title} slug={route.slug} base={ctx.base} description={description} layer={layer} tipo={tipo} fallback={fallback} hasDiagram={diagrams > 0} hasFlow={flow} area={area} nota={route.kind === 'entity' && tipo !== 'demanda'}>
+<Base atalho={atalho} locale={locale} title={title} slug={route.slug} base={ctx.base} description={description} layer={layer} tipo={tipo} fallback={fallback} redirecionaPara={redirecionaPara} hasDiagram={diagrams > 0} hasFlow={flow} area={area} nota={route.kind === 'entity' && tipo !== 'demanda'}>
   <article>
     <Fragment set:html={html} />
   </article>

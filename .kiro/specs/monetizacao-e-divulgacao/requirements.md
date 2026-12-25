@@ -9,7 +9,7 @@ Ganhar com o site sem perder a confiança de quem o usa, e divulgá-lo depois qu
 ## Escopo previsto (a detalhar quando a spec sair da pausa)
 
 1. Sistema de links e patrocínio: links de afiliado e destaques patrocinados identificados como tais, sem mudar os destaques editoriais nem o critério deles.
-2. SEO: metadados, sitemap e dados estruturados das páginas.
+2. SEO: saiu para a spec [seo-e-indexacao](../seo-e-indexacao/requirements.md) em 2026-12-25, por decisão do dono.
 3. Anúncios (por exemplo, Google Ads), se fizerem sentido depois do patrocínio.
 4. O post de divulgação, herdado do backlog (abaixo).
 

@@ -53,6 +53,11 @@ export function siteIndex(locale: Locale): SiteIndex {
   return index;
 }
 
+/** Locales of this build in which a page has its own text: a note without overlay has only pt-BR; generated pages have all. */
+export function localesComTexto(slug: string): Locale[] {
+  return buildLocales().filter((l) => !siteIndex(l).byRoute.get(slug)?.entity.fallback);
+}
+
 /** Renamed entities (content/ids.lock.json, `redirecionamentos`): old id to new id. */
 export function redirecionamentos(): Record<string, string> {
   try {
