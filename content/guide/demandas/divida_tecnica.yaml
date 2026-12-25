@@ -5,6 +5,7 @@ demandas:
     descricao: "Melhorar a estrutura sem mudar o comportamento: avaliar a dívida, planejar a refatoração segura e fechar o ciclo."
     sigla: dvt
     publico: false
+    desfecho_principal: dvt_orq_e1
     estrategia_de_branch:
       porque: "Refatoração em passos pequenos, cada um com os testes verdes, protegida pelos testes de caracterização que entram antes."
       passos:

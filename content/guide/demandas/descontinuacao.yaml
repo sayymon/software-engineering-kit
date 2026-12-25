@@ -5,6 +5,7 @@ demandas:
     descricao: "Retirar algo de uso com cuidado: medir o uso e o impacto, avisar e apoiar a saída dos consumidores."
     sigla: dsc
     publico: false
+    desfecho_principal: dsc_orq_e1
     estrategia_de_branch:
       porque: "Primeiro o aviso numa versão, depois a remoção numa versão maior, quando o prazo de transição acaba."
       passos:

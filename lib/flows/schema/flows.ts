@@ -38,6 +38,8 @@ export const Demanda = z.strictObject({
   /** End node the minimum path leads to, and the nodes it has to go through (lib/flows/caminho.ts, spec experiencia-por-papel). */
   desfecho_principal: z.string().optional(),
   caminho_passa_por: z.array(z.string()).optional(),
+  caminho_evita: z.array(z.string()).optional(),
+  caminho_observacao: z.string().optional(),
   /** Level in the hierarchy (spec hierarquia-de-demandas, P2): execucao when absent. */
   nivel: z.enum(['execucao', 'projeto', 'programa']).optional(),
 });

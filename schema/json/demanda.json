@@ -273,6 +273,15 @@
         "type": "string"
       }
     },
+    "caminho_evita": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "caminho_observacao": {
+      "type": "string"
+    },
     "nivel": {
       "type": "string",
       "enum": [
