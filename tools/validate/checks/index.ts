@@ -6,6 +6,7 @@ import { destaques } from './destaques';
 import { duplicates } from './duplicates';
 import { elos } from './elos';
 import { estilo } from './estilo';
+import { caminho } from './caminho';
 import { flows } from './flows';
 import { iaNoPapel } from './ia-no-papel';
 import { ids } from './ids';
@@ -27,6 +28,7 @@ export const CHECKS: Check[] = [
   ids,
   idsLock,
   flows,
+  caminho,
   elos,
   iaNoPapel,
   skills,

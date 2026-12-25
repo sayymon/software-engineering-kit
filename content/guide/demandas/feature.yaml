@@ -5,6 +5,7 @@ demandas:
     descricao: "Uma capacidade nova para quem usa o produto: entender a necessidade, levantar requisitos, definir escopo, especificar e dividir em tarefas."
     sigla: feat
     publico: false
+    desfecho_principal: feat_orq_e1
     estrategia_de_branch:
       porque: "A feature cresce num ramo curto a partir da main, passa por PR com review e testes e entra por squash; a release marca a versão."
       passos:

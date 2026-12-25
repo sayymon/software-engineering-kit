@@ -8,6 +8,8 @@ import type { FluxoJson } from './loader';
 type Traduzir = (chave: string, vars?: Record<string, string | number>) => string;
 
 export interface AcoesDosPassos {
+  /** With the minimum path on: tasks that are one of the equivalent options. Absent without it. */
+  alternativas?: readonly string[];
   abrir(id: string, origem: HTMLElement): void;
   verNoDiagrama(id: string): void;
 }
@@ -39,7 +41,7 @@ export function htmlDosPassos(
   titulo.tabIndex = -1;
   raiz.append(titulo);
   if (passos.length === 0) {
-    raiz.append(el('p', 'muted', t('flow.passos.vazio')));
+    raiz.append(el('p', 'muted', t(acoes.alternativas ? 'flow.min.vazio' : 'flow.passos.vazio')));
     // The role page lists the demands where the role does have steps; its address comes from the preferences box.
     for (const p of papeis) {
       const href = [...doc.querySelectorAll<HTMLInputElement>('[data-prefs] input')].find((i) => i.value === p.id)?.dataset.href;
@@ -81,6 +83,7 @@ export function htmlDosPassos(
       .filter((p) => (passo.decide ? p.id === passo.decide : passo.letras[p.id]))
       .map((p) => `${p.nome} ${t(passo.decide ? 'flow.passos.decide' : `flow.lente.${passo.letras[p.id]}`)}`);
     cabeca.append(el('span', 'muted', frases.join(' · ')));
+    if (acoes.alternativas?.includes(passo.id)) cabeca.append(el('span', 'flow-passos__opcao', t('flow.min.opcao')));
     li.append(cabeca);
     if (passo.entradas.length) li.append(el('p', 'flow-passos__dado', `${t('flow.mapa.recebe')}: ${nomes(passo.entradas)}`));
     if (passo.saidas.length) li.append(el('p', 'flow-passos__dado', `${t('flow.mapa.entrega')}: ${nomes(passo.saidas)}`));

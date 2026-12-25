@@ -35,6 +35,9 @@ export const Demanda = z.strictObject({
   categorias_ferramenta: z.array(id).optional(),
   /** How the code moves in version control for this demand (validated by flows.schema.json, EstrategiaDeBranch). */
   estrategia_de_branch: z.record(z.string(), z.unknown()).optional(),
+  /** End node the minimum path leads to, and the nodes it has to go through (lib/flows/caminho.ts, spec experiencia-por-papel). */
+  desfecho_principal: z.string().optional(),
+  caminho_passa_por: z.array(z.string()).optional(),
   /** Level in the hierarchy (spec hierarquia-de-demandas, P2): execucao when absent. */
   nivel: z.enum(['execucao', 'projeto', 'programa']).optional(),
 });

@@ -32,7 +32,15 @@ const fluxo = {
 const aba = (view: string): string => document.querySelector(`[data-view="${view}"]`)!.textContent!;
 const lente = (papel: string[]) => {
   const raiz = document.querySelector<HTMLElement>('#raiz')!;
-  const l = montarLente({ raiz, palco: raiz.querySelector('#palco')!, grafo, t, carregar: () => Promise.resolve(fluxo), verTudo: () => {} });
+  const l = montarLente({
+    raiz,
+    palco: raiz.querySelector('#palco')!,
+    grafo,
+    t,
+    carregar: () => Promise.resolve(fluxo),
+    verTudo: () => {},
+    alternarMin: () => {},
+  });
   return { l, pronto: l.aplicar(papel) };
 };
 
@@ -91,6 +99,62 @@ describe('lente fora do desenho', () => {
     expect(select.nextElementSibling!.textContent).toBe('Escolher papéis');
     l.destruir();
     expect(select.nextElementSibling!.textContent).not.toBe('Escolher papéis');
+  });
+});
+
+describe('caminho mínimo', () => {
+  const comCaminho = { ...fluxo, caminhoMinimo: { desfecho: 'a2', nos: ['a1', 'a2'], alternativas: ['a2'], tarefas: 1 } } as FluxoJson;
+  const montar = (alternarMin = () => {}) => {
+    const raiz = document.querySelector<HTMLElement>('#raiz')!;
+    raiz.dataset.flowMin = '';
+    raiz.querySelector('#palco')!.innerHTML = '<button data-id="a1">a1</button><button data-id="b1">b1</button>';
+    const l = montarLente({
+      raiz,
+      palco: raiz.querySelector('#palco')!,
+      grafo,
+      t,
+      carregar: () => Promise.resolve(comCaminho),
+      verTudo: () => {},
+      alternarMin,
+    });
+    return { l, botao: raiz.querySelector<HTMLButtonElement>('.flow-lente__min')! };
+  };
+  const fora = (id: string): boolean => document.querySelector(`#palco [data-id="${id}"]`)!.hasAttribute('data-papel-fora');
+
+  it('sem papel esmaece o que está fora, conta as tarefas e diz aonde leva', async () => {
+    const { l, botao } = montar();
+    await l.aplicar([], true);
+    expect(botao.getAttribute('aria-pressed')).toBe('true');
+    expect([fora('a1'), fora('b1')]).toEqual([false, true]);
+    expect(document.querySelector('.flow-lente__status')!.textContent).toBe('Caminho mínimo: 1 de 3 tarefas');
+    expect(document.querySelector('.flow-lente__nota')!.textContent).toContain('“a2”');
+    await l.aplicar([]);
+    expect(botao.getAttribute('aria-pressed')).toBe('false');
+    expect([fora('a1'), fora('b1')]).toEqual([false, false]);
+    expect(document.querySelector<HTMLElement>('.flow-lente')!.hidden).toBe(true);
+  });
+
+  it('com papel mostra só a interseção', async () => {
+    const { l } = montar();
+    await l.aplicar(['pm'], true); // the only step of pm is off the path
+    expect(document.querySelector('.flow-lente__status')!.textContent).toContain('nenhum passo seu no caminho mínimo');
+    await l.aplicar(['dev'], true);
+    expect(document.querySelector('.flow-lente__status')!.textContent).toBe(
+      'Vendo como Dev: 2 passos seus no caminho mínimo, com as decisões e as opções equivalentes',
+    );
+  });
+
+  it('o botão só aparece na demanda com desfecho revisado, e chama a ilha', () => {
+    let vezes = 0;
+    const { l, botao } = montar(() => vezes++);
+    expect(botao.hidden).toBe(false);
+    botao.click();
+    expect(vezes).toBe(1);
+    l.destruir();
+    expect(document.querySelector('.flow-lente__min')).toBeNull();
+    delete document.querySelector<HTMLElement>('#raiz')!.dataset.flowMin;
+    lente([]);
+    expect(document.querySelector<HTMLElement>('.flow-lente__min')!.hidden).toBe(true);
   });
 });
 

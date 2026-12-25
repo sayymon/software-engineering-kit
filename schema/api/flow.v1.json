@@ -49,6 +49,38 @@
         "type": "string"
       }
     },
+    "caminhoMinimo": {
+      "type": "object",
+      "properties": {
+        "desfecho": {
+          "type": "string"
+        },
+        "nos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "alternativas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tarefas": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "desfecho",
+        "nos",
+        "alternativas",
+        "tarefas"
+      ],
+      "additionalProperties": false
+    },
     "raias": {
       "type": "array",
       "items": {
