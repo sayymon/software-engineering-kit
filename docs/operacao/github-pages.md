@@ -12,6 +12,15 @@ The site is published from releases only. A merge to `main` does not publish. Pu
 
 The site lives at the address in `SITE_URL`. A rename of the repository or a custom domain changes only these two variables. A local build without `SITE_URL` uses `http://localhost:4321`.
 
+## Search engines
+
+The build writes `sitemap.xml` with the canonical pages, using `SITE_URL` and `SITE_BASE`. After a release:
+
+1. In [Google Search Console](https://search.google.com/search-console), add a "URL prefix" property with the site address, including the path.
+2. Verify it, then submit `sitemap.xml` under Sitemaps.
+
+Under `user.github.io/project/`, search engines ignore a `robots.txt` of the project, because they only read the one at the root of the host.
+
 ## Trade-off
 
 The site can lag behind `main` until the owner cuts a tag. In exchange, only a tag created by the owner changes what is published.

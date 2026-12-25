@@ -147,12 +147,6 @@ Prioridade: **alta** atrapalha o trabalho diário ou pode esconder defeito; **m�
 - **Evidência:** as 12 páginas de fluxo carregam a build ESM dividida (entrada de 11,7 kB gzip e os pedaços sob demanda). As 48 páginas com diagrama estático (`site/src/components/Diagram.astro`: 11 de padrões, guias e outras) carregam o arquivo único vendorizado, de 1,66 MB gzip, que cresceu 70% na subida para o Mermaid 12. São duas cópias da mesma versão para manter, travadas por sha256 (`tests/vendor/mermaid.test.ts`).
 - **Proposta:** levar o `Diagram.astro` ao carregador ESM dos fluxos (`site/src/flow-app/mermaid-loader.ts`), com o mesmo SVG, `securityLevel: 'strict'` e o `<pre>` sem JavaScript. Depois, medir e decidir se o arquivo único segue como reserva ou sai do repositório. A spec `renderizador-de-diagramas` pode tornar esta dívida desnecessária.
 
-### DT-25 · Páginas sem tradução se declaram em inglês
-- **Prioridade:** média
-- **Observado em:** 2026-12-02, ADR 0009
-- **Evidência:** `/en/ai/tools/kiro_cli/` (e as 2.554 páginas em inglês sem overlay) declara `<html lang="en">`, aparece no `hreflang` como versão em inglês e não tem `canonical`, mas o texto está em português. Buscadores veem conteúdo duplicado com o idioma errado, e leitores de tela pronunciam o texto como inglês.
-- **Proposta:** na página com `fallback`, marcar o bloco de texto com `lang="pt-BR"`, apontar o `canonical` para a versão pt-BR e tirar a página do `hreflang`. Um teste do build confere a regra numa página traduzida e numa sem tradução.
-
 ### DT-28 · dependency-cruiser sem compilador TypeScript compatível
 - **Prioridade:** média
 - **Observado em:** 2026-12-07, ao pagar a DT-01
@@ -178,6 +172,13 @@ Prioridade: **alta** atrapalha o trabalho diário ou pode esconder defeito; **m�
   - lista da categoria só pelo campo `categorias`, com os outros links sob "Citada em".
 
 ## Pagas
+
+### DT-25 · Páginas sem tradução se declaram em inglês
+- **Prioridade:** média
+- **Observado em:** 2026-12-02, ADR 0009
+- **Evidência:** `/en/ai/tools/kiro_cli/` (e as 2.554 páginas em inglês sem overlay) declara `<html lang="en">`, aparece no `hreflang` como versão em inglês e não tem `canonical`, mas o texto está em português. Buscadores veem conteúdo duplicado com o idioma errado, e leitores de tela pronunciam o texto como inglês.
+- **Proposta:** na página com `fallback`, marcar o bloco de texto com `lang="pt-BR"`, apontar o `canonical` para a versão pt-BR e tirar a página do `hreflang`. Um teste do build confere a regra numa página traduzida e numa sem tradução.
+- **Paga em:** 2026-12-25, branch `feat/seo-indexacao`, spec `seo-e-indexacao`. O bloco de texto já tinha `lang="pt-BR"`; entraram o `canonical` e o `hreflang`, com testes em `tests/site/seo.test.ts` e checagem no smoke.
 
 ### DT-31 · Competências sem ligação curada com as notas
 - **Prioridade:** baixa

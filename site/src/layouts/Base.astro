@@ -21,6 +21,8 @@ import Preferencias from '../common/components/Preferencias.astro';
 import AtalhoDoCatalogo from '../catalog/components/AtalhoDoCatalogo.astro';
 import type { Atalho } from '../catalog';
 import { makeT } from '../common/i18n';
+import { localesComTexto } from '../common/kit';
+import { resumir, seoDaPagina } from '../common/render/seo';
 interface Props {
   locale: 'pt-BR' | 'en';
   title: string;
@@ -32,6 +34,8 @@ interface Props {
   layer?: string;
   tipo?: string;
   fallback?: boolean;
+  /** Route of the renamed note, on the pages that only redirect. */
+  redirecionaPara?: string;
   hasDiagram?: boolean;
   hasFlow?: boolean;
   searchPage?: boolean;
@@ -51,6 +55,7 @@ const {
   layer = 'site',
   tipo = 'page',
   fallback = false,
+  redirecionaPara,
   hasDiagram = false,
   hasFlow = false,
   immersive = false,
@@ -59,8 +64,8 @@ const {
 } = Astro.props;
 const t = makeT(locale);
 const home = layer === 'home';
-const other = locale === 'pt-BR' ? 'en' : 'pt-BR';
 const site = t('site.title');
+const seo = seoDaPagina({ site: Astro.site!, base, locale, slug, fallback, traduzida: localesComTexto(slug), redirecionaPara });
 /** Stage of the page (specs palco-nas-paginas and fluxo-de-demanda): full note, demand flow, Area home with an island, or a listing. */
 const PALCO_DE_LISTAGEM = new Set(['layer', 'section', 'licenses', 'carreira', 'search']);
 const palco = nota
@@ -86,9 +91,9 @@ const palco = nota
     <script is:inline>(function(){var r=false;try{r=localStorage.getItem('software-engineering-kit:acessivel')==='sim'}catch(e){}try{r=r||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}if(r)document.documentElement.dataset.movimento='reduzido'})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title === site ? site : `${title} | ${site}`}</title>
-    {description && <meta name="description" content={description.slice(0, 200)} />}
-    <link rel="alternate" hreflang="pt-BR" href={`${base}/pt-BR/${slug ? `${slug}/` : ''}`} />
-    <link rel="alternate" hreflang="en" href={`${base}/en/${slug ? `${slug}/` : ''}`} />
+    {description && <meta name="description" content={resumir(description)} />}
+    <link rel="canonical" href={seo.canonical} />
+    {seo.alternates.map((a) => <link rel="alternate" hreflang={a.locale} href={a.href} />)}
   </head>
   <body class={palco ? `palco-escuro palco-${palco}` : undefined}>
     {!immersive && !home && <Header locale={locale} base={base} slug={slug} area={area} t={t} palco={palco} />}

@@ -12,6 +12,7 @@ import { FsContentRepository, LOCALES, type Locale } from '@lib/kit';
 import { SiteIndex } from '@lib/kit';
 import { validarApi } from './api';
 import { conferirLlmsTxt } from './llms';
+import { conferirSeo } from './seo';
 import { gerarAssets } from '../mcp/conteudo';
 import { gerarGuia } from '../mcp/guia';
 
@@ -241,6 +242,13 @@ function checkLlmsTxt(): void {
   if (!erros.length) pass('llms.txt lists every flow and its site links exist in the build');
 }
 
+/** Search signals (spec seo-e-indexacao): the sitemap lists only pages that exist, are canonical and have their own text. */
+function checkSeo(): void {
+  const erros = conferirSeo(outDir, base);
+  for (const erro of erros.slice(0, 20)) fail(`seo: ${erro}`);
+  if (!erros.length) pass('sitemap.xml lists only canonical pages that exist in the build');
+}
+
 /** Content assets of the release for the MCP server (spec servidor-mcp): built from this build, valid against format 1. */
 function checkMcpAssets(): void {
   for (const locale of locales) {
@@ -452,6 +460,7 @@ async function main() {
     checkInternalLinks();
     checkApiContract();
     checkLlmsTxt();
+    checkSeo();
     checkMcpAssets();
   } finally {
     stop();

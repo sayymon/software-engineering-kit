@@ -71,6 +71,7 @@ export const AREAS_DE_TESTE = {
       'tests/site/contraste.test.ts',
       'tests/site/busca-relevancia.test.ts',
       'tests/site/rotas.test.ts',
+      'tests/site/seo.test.ts',
       'tests/site/listagens.test.ts',
       'tests/site/notas-diagrama.test.ts',
       'tests/site/html.test.ts',
