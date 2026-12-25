@@ -226,7 +226,10 @@ test('caminho mínimo: liga sem papel, cruza com o papel na lista, e o Voltar de
   await page.getByRole('button', { name: 'Ver tudo' }).click();
   await expect(page).not.toHaveURL(/min=|papel=/);
 
-  await page.goto('/pt-BR/flows/incidente/');
+  await page.goto('/pt-BR/flows/spike/#min=1');
+  await expect(page.locator('.flow-lente__nota')).toContainText('Descartar a abordagem com evidência também é um bom resultado.', { timeout: 60_000 });
+
+  await page.goto('/pt-BR/flows/sustentacao_de_produto/');
   await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
   await expect(botao).toBeHidden();
 });

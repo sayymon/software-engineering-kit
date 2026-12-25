@@ -77,6 +77,11 @@ describe('caminhoMinimo', () => {
     expect(c).toMatchObject({ alternativas: [], tarefas: 4 });
   });
 
+  it('evita os nós pedidos, e sem outra saída não há caminho', () => {
+    expect(caminhoMinimo(grafo, 'fim', [], ['t2'])).toMatchObject({ alternativas: [], tarefas: 3 });
+    expect(caminhoMinimo(grafo, 'fim', [], ['t3'])).toBeUndefined();
+  });
+
   it('sem caminho, com fim que não é fim, ou com nó pedido fora do trajeto, não devolve nada', () => {
     expect(caminhoMinimo(grafo, 't3')).toBeUndefined();
     expect(caminhoMinimo(grafo, 'nada')).toBeUndefined();
@@ -101,7 +106,7 @@ describe('caminho mínimo do guia', () => {
   const demandas = (doc as unknown as { demandas: Array<{ id: string }> }).demandas;
   const caminhoDe = (id: string) => {
     const d = declaradoNaDemanda(demandas.find((x) => x.id === id))!;
-    return caminhoMinimo(gerarGrafo(doc as never, id), d.desfecho, d.passaPor)!;
+    return caminhoMinimo(gerarGrafo(doc as never, id), d.desfecho, d.passaPor, d.evita)!;
   };
 
   // Decision of the owner (2026-12-25): the common path of a bug, not the hotfix; every equivalent option is shown.
@@ -113,8 +118,35 @@ describe('caminho mínimo do guia', () => {
     expect(c.alternativas).toEqual(expect.arrayContaining(['bug_ent_t2', 'bug_ent_t3', 'bug_pre_t2', 'bug_pre_t6']));
   });
 
-  it('feature tem 38 tarefas', () => {
-    expect(caminhoDe('feature').tarefas).toBe(38);
+  // Reviewed by the owner on 2026-12-25. The other demands have no button: the path is every task of them, or they are a cycle.
+  it.each([
+    ['feature', 38],
+    ['incidente', 12],
+    ['spike', 6],
+    ['chore', 8],
+    ['seguranca', 17],
+    ['divida_tecnica', 16],
+    ['infraestrutura', 11],
+    ['teste_qa', 7],
+    ['migracao', 15],
+    ['descontinuacao', 12],
+  ])('%s tem %i tarefas', (id, tarefas) => {
+    expect(caminhoDe(id).tarefas).toBe(tarefas);
+  });
+
+  it('só as demandas revisadas declaram o caminho', () => {
+    expect(problemasDoCaminho(doc).declaradas).toBe(11);
+  });
+
+  it('incidente exige o post-mortem e não mistura os ramos de SEV3 nem a escalada', () => {
+    const { nos } = caminhoDe('incidente');
+    for (const id of ['inc_pos_t1', 'inc_pos_t2', 'inc_pos_t3', 'inc_com_t1', 'inc_com_t2']) expect(nos).toContain(id);
+    for (const id of ['inc_pos_t4', 'inc_cmd_t1', 'inc_com_t3', 'inc_con_t3', 'inc_esc_t1']) expect(nos).not.toContain(id);
+  });
+
+  it('spike passa pelo experimento, e segurança não supõe segredo exposto', () => {
+    expect(caminhoDe('spike').nos).toEqual(expect.arrayContaining(['spk_poc_t1', 'spk_poc_t2']));
+    expect(caminhoDe('seguranca').nos).toContain('sec_tri_g2');
   });
 
   it('o check aponta desfecho inexistente, fora da orquestradora e fora de alcance', () => {
