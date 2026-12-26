@@ -28,9 +28,7 @@ interface Selo {
   cor: string;
 }
 
-function seloNoDiagrama(doc: Document, no: SVGGraphicsElement, selos: Selo[], dica: string): void {
-  const caixa = no.getBBox?.();
-  if (!caixa) return;
+function seloNoDiagrama(doc: Document, no: SVGGraphicsElement, caixa: DOMRect, selos: Selo[], dica: string): void {
   const visiveis = selos.slice(0, MAXIMO_NO_NO);
   const resto = selos.length - visiveis.length;
   const itens = [...visiveis, ...(resto ? [undefined] : [])];
@@ -93,7 +91,11 @@ function seloNoTexto(doc: Document, alvo: Element, selos: Selo[], dica: string):
 export function marcarPalco(palco: HTMLElement, t: Traduzir, papeis: readonly PapelNaLente[], fora?: ReadonlySet<string>): void {
   const doc = palco.ownerDocument;
   for (const velho of palco.querySelectorAll('.flow-selos, .flow-selos-texto')) velho.remove();
-  for (const no of palco.querySelectorAll<SVGGraphicsElement>('[data-id]')) {
+  const nos = [...palco.querySelectorAll<SVGGraphicsElement>('[data-id]')];
+  // Every box is read before the first write: reading one after drawing a badge makes the browser lay out the whole drawing again,
+  // once per node (seconds on the full view with subtasks).
+  const caixas = new Map(nos.flatMap((no) => (papeis.length && no.namespaceURI === SVG && no.getBBox ? [[no, no.getBBox()] as const] : [])));
+  for (const no of nos) {
     no.removeAttribute('data-papel-letra');
     no.removeAttribute('data-papel-fora');
     const rotulo = no.getAttribute('data-rotulo');
@@ -123,7 +125,8 @@ export function marcarPalco(palco: HTMLElement, t: Traduzir, papeis: readonly Pa
       seloNoTexto(doc, no, selos, dica);
       continue;
     }
-    seloNoDiagrama(doc, no, selos, dica);
+    const caixa = caixas.get(no);
+    if (caixa) seloNoDiagrama(doc, no, caixa, selos, dica);
     const atual = rotulo ?? no.getAttribute('aria-label') ?? '';
     no.setAttribute('data-rotulo', atual);
     no.setAttribute('aria-label', `${atual}, ${dica}`);

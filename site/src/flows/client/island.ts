@@ -290,6 +290,9 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       const caminho = min ? fluxo.caminhoMinimo : undefined;
       const visivel = caminho ? soDoCaminho(fluxo, foraDoCaminho(grafo, caminho)) : fluxo;
       const lista = passosDosPapeis(visivel, grafo, new Set(ids));
+      // Closing the panel redraws the list right after it returned the focus: the same button of the same step gets it back.
+      const focado = passos.contains(doc.activeElement) ? doc.activeElement?.getAttribute('aria-label') : null;
+      const passoFocado = doc.activeElement?.closest<HTMLElement>('[data-passo]')?.dataset.passo;
       passos.replaceChildren(
         htmlDosPassos(doc, t, grafo, fluxo, lista, papeis, {
           alternativas: caminho?.alternativas,
@@ -299,6 +302,10 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
           },
         }),
       );
+      if (focado && passoFocado) {
+        const item = [...passos.querySelectorAll<HTMLElement>('[data-passo]')].find((li) => li.dataset.passo === passoFocado);
+        [...(item?.querySelectorAll('button') ?? [])].find((b) => b.getAttribute('aria-label') === focado)?.focus();
+      }
       palco.dataset.rendered = 'true';
     };
 
@@ -589,6 +596,12 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
     perspDesconhecida = fragmentoTemPersp(win.location.hash) && !lerDaUrl(grafo, win).persp;
     const daUrl = lerDaUrl(grafo, win);
     const inicial = { ...daUrl, papel: daUrl.papel ?? lerPapel(win) };
+    // Requirement 9: on a narrow screen the diagram opens too small, so the list of the role comes first. A URL that already chose
+    // a view, a Perspectiva or a Nó wins, and so does a role with no step here (the diagram and the other demands help more).
+    const escolheu = /[#&](?:view|persp|no|vista)=/.test(win.location.hash);
+    const semPassos = Object.keys(JSON.parse(raiz.dataset.flowOutras ?? '{}') as Record<string, unknown>);
+    const comPassos = lerSelecao(inicial.papel).some((p) => !semPassos.includes(p));
+    if (!escolheu && comPassos && win.matchMedia?.('(max-width: 48rem)').matches) inicial.vista = 'passos';
     escreverEstado(inicial, 'replace', win); // canonical fragment: `view=visao` and old forms collapse to the current one
     historico.substituir(win.location.hash);
     modal.sincronizar(inicial.no); // a URL with `no=` reopens the Modal_de_Playbook (an unknown `no` was already dropped by lerDaUrl)

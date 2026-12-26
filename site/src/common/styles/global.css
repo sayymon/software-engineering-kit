@@ -43,6 +43,10 @@ h2 { margin-top: var(--space-4); font-size: 1.35rem; }
 .facts ul { margin: 0; padding-left: 1.1rem; }
 dl.nested { display: grid; grid-template-columns: auto 1fr; gap: 0 var(--space-2); }
 .table-wrap { overflow-x: auto; margin-block: var(--space-2); }
+/* Role by demand matrix: the demand stays in sight while the roles scroll sideways. */
+.papel-matriz th[scope='row'], .papel-matriz thead th:first-child { position: sticky; left: 0; background: var(--bg); z-index: 1; min-width: 9rem; }
+.papel-matriz td, .papel-matriz thead th:not(:first-child) { text-align: center; }
+.papel-matriz td a { display: inline-block; min-width: 2rem; padding-block: 0.25rem; }
 table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 th, td { border: 1px solid var(--color-border); padding: var(--space-1) var(--space-2); text-align: left; vertical-align: top; }
 th { background: var(--color-surface); }

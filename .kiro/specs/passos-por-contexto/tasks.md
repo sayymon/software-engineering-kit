@@ -10,3 +10,4 @@
 - [ ] 6. `guide_demand`: argumentos `complexity` e `impact`, seção de filtrados com risco e recomendação; testes.
 - [ ] 7. Demais demandas.
 - [ ] 8. `relatorio:fluxos` contando as regras por contexto; medição final.
+- [ ] 9. Vindo da experiência por papel (tarefa 15, decisões D14, D16, D20, D21 e D32): filtro por `porte`, `ponto_de_partida`, `jurisdicao` e `estrutura_do_time`, com vocabulário único de `porte`; DPO no seletor de papéis só em média e grande; `niveis` da competência no checklist por nível; menus laterais do Catálogo e selo de curadoria. O que não for contexto pode sair para outra spec na revisão.

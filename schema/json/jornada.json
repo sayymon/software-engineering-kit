@@ -4,7 +4,6 @@
     "nome",
     "descricao",
     "body",
-    "perfil",
     "etapas"
   ],
   "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -115,9 +114,6 @@
         "type": "string",
         "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
       }
-    },
-    "perfil": {
-      "type": "string"
     },
     "etapas": {
       "minItems": 1,

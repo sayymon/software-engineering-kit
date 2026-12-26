@@ -4,12 +4,11 @@
 
 Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 
-## Ativa (4)
+## Ativa (3)
 
 | Spec | Detalhe |
 |---|---|
 | [autoavaliacao-com-ia-local](autoavaliacao-com-ia-local/) | ; em 2026-12-08, depois de quatro protótipos, a direção passou a ser conversa guiada com classificador por similaridade, sem modelo gerativo. |
-| [experiencia-por-papel](experiencia-por-papel/) | desde 2026-12-07, aprovada pelo dono (ver "Decisões do dono em 2026-12-07"). |
 | [formacao-e-certificacoes](formacao-e-certificacoes/) | desde 2026-12-08, aprovada pelo dono. Levantamento em `docs/registros/pesquisas/formacao-e-certificacoes.md`. |
 | [seo-e-indexacao](seo-e-indexacao/) | desde 2026-12-25, a pedido do dono. Separa o item "SEO" da spec `monetizacao-e-divulgacao`, porque a indexação demora e não depende do patrocínio. |
 
@@ -38,7 +37,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [renderizador-de-diagramas](renderizador-de-diagramas/) | em 2026-12-02, decidido pelo dono como direção no ADR 0004. Nenhum código foi escrito. |
 | [sessao-editorial](sessao-editorial/) |  |
 
-## Concluída (36)
+## Concluída (37)
 
 | Spec | Detalhe |
 |---|---|
@@ -58,6 +57,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [experiencia-ecossistema-3d](experiencia-ecossistema-3d/) | em 2026-11-27 (PR #9). Pendências movidas para as dívidas DT-16 (orçamento e quadros) e DT-19 (atalho "Ver no ecossistema" nas notas). |
 | [experiencia-fluxos-catalogo](experiencia-fluxos-catalogo/) | em 2026-11-30 (PRs #9 a #20); catálogo da demanda e matriz RACI superados por `fluxo-de-demanda`. Pendências movidas para as dívidas DT-15 (navegador no CI), DT-16 (desempenho) e DT-17 (i18n e arestas). |
 | [experiencia-home-imersiva](experiencia-home-imersiva/) | em 2026-11-27 (PR #9) e refeita por `home-cenas-e-mapas`. O orçamento no CI foi para a dívida DT-16. |
+| [experiencia-por-papel](experiencia-por-papel/) | em 2026-12-26. Aprovada pelo dono em 2026-12-07 (ver "Decisões do dono em 2026-12-07"). Os filtros por contexto (tarefa 15) seguiram para a spec `passos-por-contexto`. |
 | [fluxo-de-demanda](fluxo-de-demanda/) | em 2026-11-30 (PR #20, v2.1.0). Aprovada em 2026-11-29 com todos os diagramas do Requisito 4 e a revisão dos elos das 12 demandas. |
 | [fluxos-e-casos-de-uso](fluxos-e-casos-de-uso/) | em 2026-12-04 (PRs #114 a #145), aprovada pelo dono (objetivo no `resumo`, sem campo novo). Substitui o escopo de `conteudo-das-demandas` (as 9 demandas novas passam a ser a Frente A daqui) e entra no lugar do esforço de cobertura de preços, congelada em 76,0% por decisão do dono em 2026-12-03. |
 | [hierarquia-de-demandas](hierarquia-de-demandas/) | em 2026-12-07 (PRs #162 a #164), com as decisões do dono (P1 a P5 no design): ligação `orquestra` no nó do pai, programa orquestra projetos e algumas demandas de execução, chips com link no site e entrega junto com a demanda `projeto`. Nasce da tarefa 8 da spec `novas-demandas` (R3C.4); as demandas `projeto` e `programa` (tarefa 9 de lá) já usam o modelo. Ficam fora: o mapa da hierarquia numa página própria (P4, opção B) e o diagrama aninhado, ambos com decisão do dono. |

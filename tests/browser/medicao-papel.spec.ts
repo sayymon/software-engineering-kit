@@ -16,25 +16,29 @@ test('medição: da Home até os passos de um papel numa demanda', async ({ page
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const casos = [];
   for (const { papel, demanda } of CASOS) {
-    // Shortest path that exists today: Home -> flows listing -> roles index -> role page.
+    // Shortest path since the role lens: Home -> roles index -> the cell of the role and the demand, which opens the ordered list.
+    // The baseline of 2026-12-07 followed Home -> flows -> roles index -> role page, and stopped at an alphabetical list.
     let interacoes = 0;
     await page.goto('/pt-BR/');
-    for (const destino of ['/pt-BR/flows/', '/pt-BR/flows/papeis/', `/pt-BR/flows/papeis/${papel}/`]) {
+    for (const destino of ['/pt-BR/flows/papeis/', `/pt-BR/flows/${demanda}/#papel=${papel}&vista=passos`]) {
       await page.locator(`a[href="${destino}"]`).first().click();
-      await expect(page).toHaveURL(new RegExp(`${destino}$`));
       interacoes++;
     }
-    const linksDaPagina = await page.locator('main a[href*="/pt-BR/flows/"]').count();
-    await page.goto(`/pt-BR/flows/${demanda}/`);
+    const itens = page.locator('ol > .flow-passos__item');
+    await expect(itens.first()).toBeVisible({ timeout: 60_000 });
+    const passosNaLista = await itens.count();
+    await page.goto('about:blank');
+    await page.goto(`/pt-BR/flows/${demanda}/#papel=${papel}`);
     const nos = page.locator('[data-flow-stage] [data-id][role="button"]');
     await expect(nos.first()).toBeVisible();
     casos.push({
       papel,
       demanda,
-      interacoesAteAPaginaDoPapel: interacoes,
-      listaOrdenadaDosPassosNaDemanda: false,
-      linksDeFluxoNaPaginaDoPapel: linksDaPagina,
+      interacoesAteAListaOrdenada: interacoes,
+      listaOrdenadaDosPassosNaDemanda: true,
+      passosNaLista,
       nosNoPalcoDaDemanda: await nos.count(),
+      nosSemEsmaecer: await page.locator('[data-flow-stage] [data-id][role="button"]:not([data-papel-fora])').count(),
     });
   }
   const medida = process.env.KIT_MEDIDA ?? 'baseline';

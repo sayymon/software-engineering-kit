@@ -54,6 +54,7 @@ test('Comece por aqui está nos mapas e todos os links da página existem', asyn
   await expect(page.locator('h1')).toHaveText('Comece por aqui');
   const links = await page.locator('main a[href^="/pt-BR/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''));
   expect(links.length).toBeGreaterThan(10);
+  await expect(page.locator('main a[href*="/issues/"]')).toHaveCount(2);
   for (const href of links) expect((await request.get(href)).status(), href).toBe(200);
 });
 
@@ -105,4 +106,20 @@ test('quem pede menos movimento no sistema já recebe o menu estático (D06)', a
       .first()
       .evaluate((li) => getComputedStyle(li).animationName),
   ).toBe('none');
+});
+
+test.describe('sem JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('a porta do iniciante, a matriz de papéis e a página do papel funcionam', async ({ page }) => {
+    await page.goto('/pt-BR/');
+    await page.locator('[data-mapa="comece"]').click();
+    await expect(page.locator('h1')).toHaveText('Comece por aqui');
+    await expect(page.locator('main ol.cards > li')).toHaveCount(11);
+    await page.locator('main a[href="/pt-BR/flows/papeis/"]').last().click();
+    await expect(page.getByRole('region', { name: 'Papel por demanda' }).getByRole('table')).toBeVisible();
+    await page.locator('.papel-matriz thead a', { hasText: 'QA' }).click();
+    await expect(page.locator('.papel-passos details[open] li a').first()).toBeVisible();
+    await expect(page.locator('main')).toContainText('Agente executa');
+  });
 });

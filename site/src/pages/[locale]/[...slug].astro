@@ -8,6 +8,7 @@ import { descricaoDaNota } from '../../common/render/seo';
 import { renderEntity } from '../../notas';
 import { contextoDoCatalogo } from '../../catalog';
 import { renderLayer, renderLicenses, renderSection } from '../../common/render/layers';
+import { matrizDePapeis } from '../../flows';
 import { renderJourneys, renderTrilha } from '../../journeys';
 import { renderArea, renderFluxos } from '../../common/render/areas';
 export function getStaticPaths() {
@@ -53,7 +54,7 @@ switch (route.kind) {
     tipo = 'layer';
     break;
   case 'section':
-    html = String(renderSection(ctx, route.layer, route.dir));
+    html = String(renderSection(ctx, route.layer, route.dir, route.dir === 'flows/papeis' ? matrizDePapeis(ctx) : undefined));
     title = route.dir;
     layer = route.layer;
     tipo = 'section';
