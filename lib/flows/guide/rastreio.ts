@@ -156,6 +156,7 @@ export function usosEmCondicoes(doc: unknown): Record<string, UsoEmCondicao[]> {
     }
     if (subtarefa) registrar(id, d.quando, 'subtarefa');
     else for (const pc of lista(d.por_contexto)) if (eMapa(pc)) registrar(id, pc.quando, 'contexto');
+    for (const regra of lista(d.dispensavel_quando)) if (eMapa(regra)) registrar(id, regra.quando, 'contexto');
   };
   for (const no of lista(data.decisoes)) {
     varrer(no);

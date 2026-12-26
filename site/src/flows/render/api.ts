@@ -84,6 +84,35 @@ function porContextoDe(no: Record<string, unknown>, legivel: (texto: string) => 
   };
 }
 
+/** Rules that let a context skip the step, and the reason no context may (spec passos-por-contexto). */
+function dispensaDe(
+  no: Record<string, unknown>,
+  legivel: (texto: string) => string,
+  destinos: (v: unknown) => DestinoApi[],
+): Pick<NoApi, 'dispensavel' | 'indispensavel'> {
+  const regras = doGuia(no.dispensavel_quando).filter((regra) => isMap(regra.quando));
+  return {
+    ...(regras.length
+      ? {
+          dispensavel: regras.map((regra) => {
+            const quando = regra.quando as Record<string, unknown>;
+            const termos = doGuia([...(Array.isArray(quando.todos) ? quando.todos : []), ...(Array.isArray(quando.algum) ? quando.algum : [])]);
+            return {
+              quando: legivel(descreverCondicao(quando)),
+              variaveis: uniq(termos.map((t) => t.var).filter((v): v is string => typeof v === 'string')),
+              motivo: String(regra.motivo),
+              risco: String(regra.risco),
+              recomendacao: String(regra.recomendacao),
+              fontes: destinos(regra.fontes),
+              ...(typeof regra.segue_por === 'string' ? { seguePor: regra.segue_por } : {}),
+            };
+          }),
+        }
+      : {}),
+    ...(typeof no.indispensavel === 'string' ? { indispensavel: no.indispensavel } : {}),
+  };
+}
+
 function uniaoRaci(partes: LetrasRaci[]): LetrasRaci {
   const saida: LetrasRaci = { R: [], A: [], C: [], I: [] };
   for (const l of ['R', 'A', 'C', 'I'] as const) saida[l] = uniq(partes.flatMap((p) => p[l]));
@@ -207,6 +236,7 @@ function dadosDoFluxo(
       ...(no.sem_ferramenta === true ? { semFerramenta: true } : {}),
       ...diagramaDe(no),
       ...porContextoDe(no, condicaoLegivel),
+      ...dispensaDe(no, condicaoLegivel, destinos),
     };
   });
   // Roles that only take part in one work context still need a name on the page.

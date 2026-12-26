@@ -1,6 +1,6 @@
 # Requirements: passos e gates por contexto
 
-Estado: rascunho. Aberta em 2026-12-09 pelo dono, depois da `guide_demand` do sek-mcp (spec `servidor-mcp`, tarefa 10, PR #234).
+Estado: ativa (feature, bug, chore e infraestrutura entregues; faltam as demais demandas). Aberta em 2026-12-09 pelo dono, depois da `guide_demand` do sek-mcp (spec `servidor-mcp`, tarefa 10, PR #234).
 
 ## Objetivo
 
@@ -54,3 +54,17 @@ Hoje o porte não muda nenhum passo das demandas: as decisões `por_contexto` do
 5. **Como o perfil escolhe complexidade e impacto.**
    - Recomendação: são da demanda e não da pessoa.
    - A `guide_demand` pergunta ou recebe por argumento, e o `profile` guarda só porte e estrutura do time.
+
+## Decisões do dono (2026-12-26)
+
+- **Tabela das quatro primeiras demandas aprovada:** feature, bug, chore e infraestrutura, com o risco e o que fazer no lugar de cada passo.
+- **Chore feita por uma pessoa só** pode dispensar o review de outra pessoa.
+- **Complexidade e impacto são da demanda**, nunca do perfil salvo.
+
+## O que mudou na implementação
+
+- **Id da variável:** `complexidade_do_fluxo` manteve o id, porque ids publicados são estáveis. Só o nome e os valores (baixa, média, alta) foram generalizados.
+- **`impacto` é variável nova.** `impacto_da_falha` continua, porque mede uma falha que já aconteceu, e `impacto` é uma estimativa feita no refinamento.
+- **Testes integrados:** a dispensa não vale com cliente contratante, porque o aceite do cliente acontece nessa etapa.
+- **`indispensavel` guarda o motivo** em texto, no lugar de `true` mais um segundo campo. A proteção vale também para quem chama a raia do passo.
+- **Fontes** das regras são técnicas do guia.

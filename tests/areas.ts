@@ -43,6 +43,7 @@ export const AREAS_DE_TESTE = {
       'fluxos-cena.spec.ts',
       'demanda.spec.ts',
       'flow-ilha.spec.ts',
+      'contexto.spec.ts',
       'lente-papel.spec.ts',
       'demanda-troca.spec.ts',
       'diagrama-ids.spec.ts',

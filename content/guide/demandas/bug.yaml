@@ -315,6 +315,12 @@ decisoes:
     playbook: pb_bug_orq_c8
     layout:
       coluna: 8
+    dispensavel_quando:
+    - quando: {todos: [{var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
+      motivo: "A análise completa rende pouco para um defeito isolado e de baixo impacto."
+      risco: "O mesmo tipo de defeito volta por outro caminho."
+      recomendacao: "Mantenha o teste de regressão da correção. Se o tipo de defeito se repetir, faça a análise."
+      fontes: [tec_escape_analysis, tec_teste_regressao]
     status: rascunho
     publico: false
   - id: bug_orq_e1
@@ -898,6 +904,7 @@ decisoes:
     papel: qa
     apoio: [seguranca]
     playbook: pb_bug_tri_g7
+    indispensavel: "Dado exposto ou acesso indevido traz risco às pessoas e obrigação legal."
     status: rascunho
     publico: false
   - id: bug_tri_t3
@@ -1635,6 +1642,7 @@ decisoes:
     apoio: [engenheiro_de_dados]
     consultado: [suporte]
     playbook: pb_bug_cor_g1
+    indispensavel: "Dado corrompido ou perdido não volta sozinho com a correção do código."
     status: rascunho
     publico: false
   - id: bug_cor_t3
@@ -1799,6 +1807,12 @@ decisoes:
     playbook: pb_bug_ent_t2
     layout:
       coluna: 3
+    dispensavel_quando:
+    - quando: {todos: [{var: porte, em: [freelance, startup]}, {var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
+      motivo: "O defeito é pequeno, e quem corrigiu conhece a área."
+      risco: "Um defeito vizinho passa sem ser visto."
+      recomendacao: "Quem corrigiu testa também os casos ao lado e anota no PR o que testou."
+      fontes: [tec_teste_exploratorio, tec_risk_based_testing]
     status: rascunho
     publico: false
   - id: bug_ent_t3

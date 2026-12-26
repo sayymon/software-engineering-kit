@@ -265,6 +265,22 @@ html body.palco-demanda main .flow-app .flow-toolbar button.flow-lente__min[aria
 .flow-selo text { fill: #000 !important; font: 700 12px system-ui, sans-serif !important; }
 .flow-selo[data-selo='C'] circle, .flow-selo[data-selo='I'] circle { fill: #fff !important; stroke: var(--papel-cor) !important; stroke-width: 3px !important; }
 .flow-selos-texto { display: inline-flex; gap: 0.2rem; margin-left: 0.4rem; vertical-align: middle; }
+.flow-stage [data-dispensado] > :is(rect, polygon, circle, path, g.basic) { opacity: 0.45; stroke-dasharray: 2 5 !important; }
+.flow-stage :not(svg *)[data-dispensado] { text-decoration: line-through; }
+.contexto form { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; }
+.contexto form[hidden], .contexto [data-selo-contexto][hidden] { display: none; }
+.contexto label { display: grid; gap: 0.2rem; font-size: 0.9rem; }
+.contexto select { min-height: 2.2rem; max-width: 100%; }
+.contexto > ul { display: grid; gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
+.contexto li { padding: 0.8rem 1rem; border: 1px solid var(--color-border); border-radius: 0.5rem; }
+.contexto li[data-estado='dispensado'] { border-style: dashed; border-width: 2px; }
+.contexto li h3 { margin: 0; font-size: 1rem; }
+.contexto li p { margin: 0.2rem 0 0.5rem; }
+.contexto dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.15rem 0.8rem; margin: 0; }
+.contexto dt { color: var(--color-muted); }
+.contexto dd { margin: 0; }
+@media (max-width: 48rem) { .contexto dl { grid-template-columns: 1fr; } .contexto dd { margin-bottom: 0.3rem; } }
+.contexto__selo { padding: 0.1rem 0.5rem; border: 1px solid currentColor; border-radius: 999px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
 .flow-texto [data-papel-fora] { color: var(--color-muted); text-decoration-style: dotted; }
 .flow-passos { display: grid; gap: 0.5rem; padding: 0.5rem 0; }
 .flow-passos h3, .flow-passos h4, .flow-passos p { margin: 0; }

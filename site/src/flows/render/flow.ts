@@ -9,6 +9,7 @@ import { type Ctx, anchor, label, section, dl, val } from '../../common/render/u
 import { gruposDeDemanda } from '../../common/render/areas';
 import { idDoGuiaDoPapel } from '@lib/common/papel';
 import { hierarquia, resumoDasRaias, type DestinoApi } from './api';
+import { secaoDeContexto } from './contexto';
 import { outrasDemandas } from './papel';
 import { gerarEstrategiaDeBranch, gerarLinhaDaDemanda } from '@lib/flows/mermaid/vistas';
 
@@ -148,6 +149,13 @@ export const CHAVES_DO_CLIENTE = [
   'flow.modal.por_contexto.decide',
   'flow.modal.por_contexto.aprova',
   'flow.modal.por_contexto.apoio',
+  'flow.modal.dispensa',
+  'flow.modal.dispensa.aviso',
+  'flow.modal.dispensa.motivo',
+  'flow.modal.dispensa.risco',
+  'flow.modal.dispensa.recomendacao',
+  'flow.modal.dispensa.fontes',
+  'flow.modal.indispensavel',
   'flow.modal.executar_quando',
   'flow.modal.nao_informado',
   'flow.modal.raia_chamada',
@@ -389,6 +397,6 @@ export function renderDemand(ctx: Ctx, page: Page): { html: Html; diagrams: numb
     [label(ctx, 'sigla'), val(ctx, d.sigla)],
     [ctx.t('col.nodes'), html`${decisoes.length}`],
     [ctx.t('col.lanes'), html`${raias.length}`],
-  ])}${section(ctx.t('s.diagrams'), diagrama ? html`<p class="muted">${ctx.t('s.diagrams.hint')}</p>${diagrama}` : html``, 'diagrams')}${iaDosPapeis(ctx, decisoes)}`;
+  ])}${section(ctx.t('s.diagrams'), diagrama ? html`<p class="muted">${ctx.t('s.diagrams.hint')}</p>${diagrama}` : html``, 'diagrams')}${diagrama ? secaoDeContexto(ctx, page.id) : null}${iaDosPapeis(ctx, decisoes)}`;
   return { html: corpo, diagrams: 0, flow: diagrama !== null };
 }
