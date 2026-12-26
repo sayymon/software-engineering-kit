@@ -44,6 +44,7 @@ path = [
   "config/**",
   "schema/**",
   "site/src/**",
+  "site/public/google*.html",
   "site/astro.config.mjs",
   "site/tsconfig.json",
   ".github/**",

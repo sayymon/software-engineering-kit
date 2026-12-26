@@ -19,6 +19,8 @@ The build writes `sitemap.xml` with the canonical pages, using `SITE_URL` and `S
 1. In [Google Search Console](https://search.google.com/search-console), add a "URL prefix" property with the site address, including the path.
 2. Verify it, then submit `sitemap.xml` under Sitemaps.
 
+The ownership proof is the file `site/public/google7a892f671be2d858.html`. Keep it: Google checks it again from time to time, and removing it drops the verification.
+
 Under `user.github.io/project/`, search engines ignore a `robots.txt` of the project, because they only read the one at the root of the host.
 
 ## Trade-off
