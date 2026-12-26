@@ -5,6 +5,7 @@ demandas:
     descricao: "Manutenção de rotina que não muda o que o produto faz, como atualizar dependências: enquadrar a tarefa, mudar com segurança e verificar."
     sigla: cho
     publico: false
+    desfecho_principal: cho_orq_e1
     estrategia_de_branch:
       porque: "Manutenção de rotina em ramo curto, com PR e verificações automáticas, sem se misturar com feature."
       passos:

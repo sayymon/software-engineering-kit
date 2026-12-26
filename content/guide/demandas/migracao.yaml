@@ -5,6 +5,7 @@ demandas:
     descricao: "Trocar de versão, plataforma ou sistema: avaliar, planejar, migrar e limpar o que ficou para trás."
     sigla: mig
     publico: false
+    desfecho_principal: mig_orq_e1
     estrategia_de_branch:
       porque: "A migração sai em duas entregas, expandir e contrair, para sempre existir caminho de volta."
       passos:

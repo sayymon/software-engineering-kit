@@ -5,6 +5,7 @@ demandas:
     descricao: "Uma mudança em ambientes, redes, pipelines ou plataforma, planejada antes de ser aplicada."
     sigla: inf
     publico: false
+    desfecho_principal: inf_orq_e1
     estrategia_de_branch:
       porque: "A mudança de infraestrutura entra como código: o plano é revisado no PR e aplicado a partir da main."
       passos:

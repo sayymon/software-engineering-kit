@@ -327,6 +327,11 @@ export function montarLente(opcoes: {
       const texto = naLente.length ? t(chave, { nomes, n: passos }) : t('flow.min.status', { n: caminho?.tarefas ?? 0, total });
       nota.hidden = !caminho;
       nota.textContent = caminho ? t('flow.min.nota', { desfecho: grafo.nos.find((n) => n.id === caminho.desfecho)?.rotulo ?? '' }) : '';
+      if (caminho?.observacao) {
+        const aviso = el('span', '', ` ${caminho.observacao}`);
+        aviso.lang = 'pt-BR'; // guide text, without a translation
+        nota.append(aviso);
+      }
       if (status.textContent !== texto) status.textContent = texto;
       barra.hidden = false;
     },

@@ -6,6 +6,10 @@ demandas:
     descricao: "Um risco ou vulnerabilidade a tratar: triar, conter a exposição, corrigir e cuidar da conformidade e da divulgação."
     sigla: sec
     publico: false
+    desfecho_principal: sec_orq_e1
+    # Sem isto o trajeto mais curto seria o de segredo exposto, que exige contenção.
+    caminho_passa_por: [sec_tri_g2]
+    caminho_observacao: "Com severidade crítica ou alta exposta na internet, ou com segredo exposto, contenha antes de corrigir."
     estrategia_de_branch:
       porque: "A correção de vulnerabilidade anda em ramo restrito até a versão corrigida sair; a divulgação vem depois do patch."
       passos:

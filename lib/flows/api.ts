@@ -143,7 +143,9 @@ export const FluxoApiSchema = z.object({
   /** Projetos and programas that can orchestrate this demand. */
   pais: z.array(z.string()),
   /** Steps without which the demand does not reach its main outcome. Absent while the demand declares no `desfecho_principal`. */
-  caminhoMinimo: z.object({ desfecho: z.string(), nos: z.array(z.string()), alternativas: z.array(z.string()), tarefas: z.number().int() }).optional(),
+  caminhoMinimo: z
+    .object({ desfecho: z.string(), nos: z.array(z.string()), alternativas: z.array(z.string()), tarefas: z.number().int(), observacao: z.string().optional() })
+    .optional(),
   raias: z.array(paraOGuia('Raia')),
   decisoes: z.array(paraOGuia('Decisao')),
   playbooks: z.array(paraOGuia('Playbook')),

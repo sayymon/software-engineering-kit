@@ -218,6 +218,19 @@
           "uniqueItems": true,
           "description": "Nós por onde o caminho mínimo tem que passar, quando o trajeto mais curto é um atalho de exceção (ex.: hotfix)."
         },
+        "caminho_evita": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Nós que o caminho mínimo não usa, quando um ramo equivalente não combina com o resto do trajeto (ex.: os ramos de SEV3 num caminho com post-mortem)."
+        },
+        "caminho_observacao": {
+          "type": "string",
+          "description": "Aviso curto mostrado junto do caminho mínimo: quando ele vale ou o que mais conta como bom resultado."
+        },
         "nivel": {
           "enum": [
             "execucao",

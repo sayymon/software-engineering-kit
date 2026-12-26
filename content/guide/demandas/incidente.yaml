@@ -5,6 +5,10 @@ demandas:
     descricao: "Uma falha em produção que afeta o serviço agora: detectar, definir a severidade, comandar, comunicar, conter, mitigar e aprender depois."
     sigla: inc
     publico: false
+    desfecho_principal: inc_orq_e2
+    # Sem os ramos de SEV3 (que fecham com registro leve) e sem a escalada, que é exceção.
+    caminho_evita: [inc_cls_e3, inc_cmd_t1, inc_com_t3, inc_con_t3, inc_pos_t4, inc_orq_c7]
+    caminho_observacao: "Vale para SEV1 e SEV2, que exigem post-mortem. Um SEV3 sem recorrência pode fechar com o registro leve."
     estrategia_de_branch:
       porque: "O hotfix parte da versão em produção, não da main com trabalho novo; sai como versão de correção e volta para a main para o defeito não reaparecer."
       passos:

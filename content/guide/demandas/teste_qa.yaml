@@ -5,6 +5,7 @@ demandas:
     descricao: "Trabalho voltado a aumentar a confiança no produto, a começar por uma estratégia de testes."
     sigla: tqa
     publico: false
+    desfecho_principal: tqa_orq_e1
     estrategia_de_branch:
       porque: "Os testes novos entram por PR com a suíte verde, como qualquer código do produto."
       passos:

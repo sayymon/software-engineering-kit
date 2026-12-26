@@ -375,8 +375,8 @@ export function caminhoDaDemanda(ctx: Ctx, demandaId: string): Pick<FluxoApi, 'c
   const demanda = (Array.isArray(doc.demandas) ? doc.demandas : []).filter(isMap).find((d) => d.id === demandaId);
   const declarado = declaradoNaDemanda(demanda as Parameters<typeof declaradoNaDemanda>[0]);
   if (!declarado) return {};
-  const caminho = caminhoMinimo(gerarGrafo(doc, demandaId), declarado.desfecho, declarado.passaPor);
-  return caminho ? { caminhoMinimo: { desfecho: declarado.desfecho, ...caminho } } : {};
+  const caminho = caminhoMinimo(gerarGrafo(doc, demandaId), declarado.desfecho, declarado.passaPor, declarado.evita);
+  return caminho ? { caminhoMinimo: { desfecho: declarado.desfecho, ...caminho, ...(declarado.observacao ? { observacao: declarado.observacao } : {}) } } : {};
 }
 
 export function flowJson(ctx: Ctx, page: Page): FluxoApi {
