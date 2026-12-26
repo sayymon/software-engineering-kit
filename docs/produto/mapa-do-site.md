@@ -41,7 +41,11 @@ flowchart TD
   modal --> vtf["Ferramentas e guias da tarefa"]
   modal --> pcan["Página canônica da entidade"]
   modal -->|"chamada de raia"| vraia
-  fluxos --> pap["Papéis"]
+  fluxos --> pap["Papéis e matriz papel por demanda"]
+  home --> pap
+  home --> comece["Comece por aqui"]
+  comece --> pap
+  pap -->|"número de passos"| pdem
   fluxos --> rit["Ritos"]
   fluxos --> art["Artefatos"]
 

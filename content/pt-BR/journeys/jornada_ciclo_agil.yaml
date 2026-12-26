@@ -1,9 +1,13 @@
 id: jornada_ciclo_agil
 tipo: jornada
+papeis:
+  - '[[tech_lead|Tech Lead]]'
+  - '[[dev|Dev]]'
+  - '[[qa|QA]]'
+  - '[[pm|PM]]'
 nome: "O ciclo ágil: comportamentos por cerimônia"
 descricao: Dailies, planning, review, retro e refinement
 publico: false
-perfil: Engenheiro de software
 cargoDestino:
   cargo: '[[engenheiro_de_software|Engenheiro de software]]'
   nivel: junior

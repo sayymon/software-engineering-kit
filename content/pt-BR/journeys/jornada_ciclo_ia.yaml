@@ -6,7 +6,6 @@ papeis:
 nome: Ciclo de desenvolvimento com IA
 descricao: Spec, delegação, review humano e ship com observabilidade
 publico: false
-perfil: Engenheiro de software
 cargoDestino:
   cargo: '[[engenheiro_de_software|Engenheiro de software]]'
   nivel: pleno

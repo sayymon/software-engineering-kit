@@ -85,14 +85,13 @@ export const Jornada = z.strictObject({
   ...baseShape,
   tipo: z.literal('jornada'),
   papeis: wikilinks.optional(),
-  perfil: z.string().optional(),
   etapas: z.array(etapa).min(1),
   certificacoes: wikilinks.optional(),
   competencias: wikilinks.optional(),
   /** The cargo (and level) this journey prepares for; the cargo page lists the journeys that lead to it (R5.2). */
   cargoDestino: passoDeCarreira.optional(),
 });
-export const JORNADA_TRANSLATABLE = [...BASE_TRANSLATABLE, 'perfil', 'etapas'] as const;
+export const JORNADA_TRANSLATABLE = [...BASE_TRANSLATABLE, 'etapas'] as const;
 
 export const Competencia = z.strictObject({
   ...baseShape,

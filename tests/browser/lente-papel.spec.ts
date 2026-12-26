@@ -233,3 +233,50 @@ test('caminho mínimo: liga sem papel, cruza com o papel na lista, e o Voltar de
   await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
   await expect(botao).toBeHidden();
 });
+
+test('na tela estreita "Meus passos" abre primeiro, e a escolha da URL vence', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.addInitScript(() => localStorage.setItem('software-engineering-kit:papel', 'dev'));
+  await page.goto('/pt-BR/flows/bug/');
+  await expect(page.locator('.flow-passos__item').first()).toBeVisible({ timeout: 60_000 });
+  await expect(page).toHaveURL(/vista=passos/);
+  await page.locator('#flow-perspectiva').selectOption('mermaid');
+  await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
+  await expect(page).not.toHaveURL(/vista=/);
+  await page.goto('about:blank');
+  await page.goto('/pt-BR/flows/bug/#view=geral&papel=dev');
+  await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
+  await expect(page.locator('.flow-passos__item')).toHaveCount(0);
+});
+
+test('"Meus passos" por teclado, com região, títulos e nomes para leitor de tela', async ({ page }) => {
+  await page.goto('/pt-BR/flows/bug/#papel=dev&vista=passos');
+  const regiao = page.getByRole('region', { name: 'Meus passos' });
+  await expect(regiao.getByRole('listitem').first()).toBeVisible({ timeout: 60_000 });
+  await expect(regiao.getByRole('heading', { level: 3, name: 'Meus passos' })).toHaveCount(1);
+  expect(await regiao.getByRole('heading', { level: 4 }).count()).toBeGreaterThan(1);
+  const passo = await regiao.locator('.flow-passos__cabeca strong').first().innerText();
+  const abrir = regiao.getByRole('button', { name: `Abrir: ${passo}`, exact: true }).first();
+  await regiao.getByRole('heading', { level: 3 }).focus();
+  await page.keyboard.press('Tab');
+  await expect(abrir).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog').first()).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(abrir).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(regiao.getByRole('button', { name: `Ver no diagrama: ${passo}`, exact: true }).first()).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-flow-stage] [data-destacado]').first()).toBeVisible({ timeout: 60_000 });
+});
+
+test('a matriz do índice de papéis leva à lista com o número de passos que mostra', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/pt-BR/flows/papeis/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const celula = page.getByRole('link', { name: /^QA em Bug, passos: \d+$/ });
+  const n = Number(await celula.innerText());
+  await celula.click();
+  await expect(page.locator('.flow-passos__item')).toHaveCount(n, { timeout: 60_000 });
+});

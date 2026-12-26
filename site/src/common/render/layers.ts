@@ -103,14 +103,15 @@ export function renderLayer(ctx: Ctx, layer: SiteLayer): Html {
   }${hubs.length > 0 && section(ctx.t('s.maps'), html`<ul class="links">${hubs.map((h) => html`<li>${anchor(ctx, h)}</li>`)}</ul>`)}`;
 }
 
-export function renderSection(ctx: Ctx, layer: SiteLayer, dir: string): Html {
+/** `abertura`: what a context puts before the cards of its own listing (the role by demand matrix). */
+export function renderSection(ctx: Ctx, layer: SiteLayer, dir: string, abertura?: Html): Html {
   const pages = ctx.index.ofLayer(layer).filter((p) => p.route.split('/').slice(0, -1).join('/') === dir);
   const key = dir.slice(layer.length + 1).replace(/\//g, '.');
   return html`<header class="entity-head"><p class="eyebrow"><a href="${ctx.href(layer)}">${ctx.t(`layer.${layer}`)}</a></p><h1>${sectionTitle(
     ctx,
     layer,
     key,
-  )}</h1><p class="lede">${ctx.t('count.items', { n: pages.length })}</p>${abrirNoCatalogo(ctx, layer, pages)}</header>${introDaSecao(ctx, key)}${buscaDaLista(ctx)}${groupedList(ctx, pages)}`;
+  )}</h1><p class="lede">${ctx.t('count.items', { n: pages.length })}</p>${abrirNoCatalogo(ctx, layer, pages)}</header>${introDaSecao(ctx, key)}${abertura}${buscaDaLista(ctx)}${groupedList(ctx, pages)}`;
 }
 
 /** Editorial opening of a listing, for the folders that have one (spec ia-e-carreira-por-papel). */
@@ -231,6 +232,12 @@ export function renderHome(ctx: Ctx): Html {
   // Maps of the kit (Requirement 5): the destination is a map note when there is one, else the listing of the type.
   const MAPAS: Array<[string, string, string, string]> = [
     ['comece', COMECE_SLUG, '#7aa8ff', 'M5 21V4 M5 4h12l-2 4 2 4H5'],
+    [
+      'papeis',
+      'flows/papeis',
+      '#CC79A7',
+      'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M2.5 20a5.500 5.500 0 0 1 11 0 M16 5a3 3 0 0 1 0 6 M16.500 14.500a5.500 5.500 0 0 1 5 5.500',
+    ],
     ['modelos', 'ai/models', '#56B4E9', 'M9 3v2 M15 3v2 M9 19v2 M15 19v2 M3 9h2 M3 15h2 M19 9h2 M19 15h2 M6 5h12v14H6z M10 10h4v4h-4z'],
     ['tecnicas', 'fundamentals/techniques', '#009E73', ICONE.catalogo],
     ['padroes', 'hubs/hub_patterns', '#F0E442', 'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z'],

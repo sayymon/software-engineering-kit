@@ -136,7 +136,7 @@ export function renderJourneys(ctx: Ctx): Html {
     );
     return html`<article class="variant jornada-card" data-jornadas-item data-tipo="jornada" data-papeis="${papeisDe(d)}" data-q="${textoDeBusca(d)}"><h3>${anchor(ctx, j)}</h3>${
       d.descricao ? html`<p>${inline(ctx, String(d.descricao))}</p>` : null
-    }${d.perfil ? html`<p class="muted">${label(ctx, 'perfil')}: ${String(d.perfil)}</p>` : null}${
+    }${
       passos.length > 0 &&
       html`<details class="jornada-mais"><summary>${label(ctx, 'etapas')} <span class="count">${etapas.length}</span></summary><ol class="steps">${passos}</ol></details>`
     }${relDaEntidade(ctx, d, 'certificacoes')}${relDaEntidade(ctx, d, 'competencias')}</article>`;

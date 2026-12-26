@@ -3,4 +3,5 @@
 // and `components/FluxosPalco.astro`.
 export * from './render/flow';
 export * from './render/api';
+export { matrizDePapeis } from './render/papel';
 export { NOTAS_FLOWS } from './render/notas';

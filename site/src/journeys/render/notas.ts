@@ -28,7 +28,7 @@ const CAMPOS: Record<string, Campos> = {
     ],
     rels: ['ferramentas', 'categorias', 'habilidadesRelacionadas'],
   },
-  jornada: { facts: ['perfil'], rels: ['certificacoes', 'competencias'] },
+  jornada: { facts: [], rels: ['certificacoes', 'competencias'] },
   competencia: { facts: ['area', 'meiaVida', 'estudo'], rels: ['habilidades', 'certificacoes'] },
   cargo: { facts: [], rels: ['papeis'] },
   etapa_de_selecao: { facts: [], rels: [] },

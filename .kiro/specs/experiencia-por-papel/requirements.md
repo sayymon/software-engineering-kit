@@ -1,6 +1,6 @@
 # Requirements: experiência por papel
 
-Estado: ativa desde 2026-12-07, aprovada pelo dono (ver "Decisões do dono em 2026-12-07").
+Estado: concluída em 2026-12-26. Aprovada pelo dono em 2026-12-07 (ver "Decisões do dono em 2026-12-07"). Os filtros por contexto (tarefa 15) seguiram para a spec `passos-por-contexto`.
 
 Aberta em 2026-12-04 a partir da avaliação holística por papel (`docs/registros/reviews/avaliacao-holistica-por-papel.md`), problema 1 da tabela "Problemas que se repetem" e item 3 da "Direção do dono". Escrita pelo agente Designer, com a visão de PM e do iniciante.
 

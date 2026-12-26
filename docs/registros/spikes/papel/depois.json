@@ -1,0 +1,42 @@
+{
+  "data": "2026-12-26",
+  "commit": "21dda6cb",
+  "casos": [
+    {
+      "papel": "dev",
+      "demanda": "bug",
+      "interacoesAteAListaOrdenada": 2,
+      "listaOrdenadaDosPassosNaDemanda": true,
+      "passosNaLista": 27,
+      "nosNoPalcoDaDemanda": 16,
+      "nosSemEsmaecer": 15
+    },
+    {
+      "papel": "qa",
+      "demanda": "feature",
+      "interacoesAteAListaOrdenada": 2,
+      "listaOrdenadaDosPassosNaDemanda": true,
+      "passosNaLista": 34,
+      "nosNoPalcoDaDemanda": 25,
+      "nosSemEsmaecer": 18
+    },
+    {
+      "papel": "sre",
+      "demanda": "incidente",
+      "interacoesAteAListaOrdenada": 2,
+      "listaOrdenadaDosPassosNaDemanda": true,
+      "passosNaLista": 37,
+      "nosNoPalcoDaDemanda": 13,
+      "nosSemEsmaecer": 13
+    },
+    {
+      "papel": "pm",
+      "demanda": "feature",
+      "interacoesAteAListaOrdenada": 2,
+      "listaOrdenadaDosPassosNaDemanda": true,
+      "passosNaLista": 46,
+      "nosNoPalcoDaDemanda": 25,
+      "nosSemEsmaecer": 25
+    }
+  ]
+}
