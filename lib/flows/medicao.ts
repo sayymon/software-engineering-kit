@@ -44,6 +44,9 @@ export type MedicaoDemanda = {
   gatesComEntrada: number;
   gatesComSaida: number;
   gatesComAprova: number;
+  /** Steps a context can skip, and steps no context may skip (spec passos-por-contexto). */
+  dispensaveis: number;
+  indispensaveis: number;
 };
 
 const lista = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
@@ -96,11 +99,15 @@ export function medirFluxos(doc: GuideDoc): MedicaoDemanda[] {
       gatesComEntrada: 0,
       gatesComSaida: 0,
       gatesComAprova: 0,
+      dispensaveis: 0,
+      indispensaveis: 0,
     };
     const perguntasDoDemanda = new Map<string, GuideDoc[]>();
     for (const q of perguntas) for (const alvo of ids(q.depende_de)) perguntasDoDemanda.set(alvo, [...(perguntasDoDemanda.get(alvo) ?? []), q]);
 
     for (const n of doDemanda) {
+      if (lista(n.dispensavel_quando).length) m.dispensaveis++;
+      if (n.indispensavel) m.indispensaveis++;
       if (n.tipo === 'bifurcacao') {
         m.gates++;
         if (ids(n.apoio).length) m.gatesComApoio++;

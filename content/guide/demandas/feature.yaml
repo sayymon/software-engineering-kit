@@ -468,6 +468,13 @@ decisoes:
     playbook: pb_feat_orq_c15
     layout:
       coluna: 16
+    dispensavel_quando:
+    - quando: {todos: [{var: porte, em: [freelance, startup]}, {var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}, {var: relacao_com_cliente, diferente: cliente_contratante}]}
+      motivo: "Manter mais um ambiente custa caro para uma entrega pequena e fácil de desfazer."
+      risco: "Uma falha de integração aparece só em produção."
+      recomendacao: "Confira a entrega no ambiente de testes e deixe a volta pronta antes de implantar."
+      fontes: [tec_risk_based_testing, tec_rollback]
+      segue_por: feat_orq_c16
     status: rascunho
     publico: false
   - id: feat_orq_c16
@@ -1092,6 +1099,7 @@ decisoes:
     - tipo_de_contexto
     - tem_muitos_dependentes
     - complexidade_do_fluxo
+    - impacto
     - existe_processo_atual
     - ha_dados_disponiveis
     subtarefas:
@@ -1106,6 +1114,7 @@ decisoes:
       - tipo_de_contexto
       - tem_muitos_dependentes
       - complexidade_do_fluxo
+      - impacto
       - existe_processo_atual
       - ha_dados_disponiveis
       exemplo: Contexto core, 4 sistemas dependentes, fluxo com variações por meio de pagamento, processo atual manual, dados de compra disponíveis.
@@ -1160,8 +1169,8 @@ decisoes:
         todos:
         - var: complexidade_do_fluxo
           em:
-          - complexo
-          - com_variacoes
+          - media
+          - alta
       porque: fluxo complexo ou com variações esconde regras que só aparecem quando os eventos são colocados em ordem
       saidas:
       - requisitos_levantados
@@ -1649,6 +1658,13 @@ decisoes:
     entradas: [escopo_da_feature, requisitos_classificados, caso_de_negocio, metricas_de_sucesso]
     saidas: [adr_de_fornecimento, relatorio_de_custo, opcao_de_fornecimento]
     playbook: pb_feat_cls_c2
+    dispensavel_quando:
+    - quando: {todos: [{var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
+      motivo: "Numa mudança pequena, comparar fornecedores custa mais do que fazer."
+      risco: "Construir algo que já existe pronto."
+      recomendacao: "Escreva no card uma linha dizendo por que construir. Se aparecer custo novo ou fornecedor, faça a comparação."
+      fontes: [tec_construir_comprar_assinar]
+      segue_por: feat_cls_c1
     status: rascunho
     publico: false
   - id: feat_cls_c3
@@ -2019,6 +2035,12 @@ decisoes:
     playbook: pb_feat_spc_t3
     layout:
       coluna: 4
+    dispensavel_quando:
+    - quando: {todos: [{var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
+      motivo: "A mudança usa conceitos que o sistema já tem."
+      risco: "Nomes e regras do negócio ficam confusos com o tempo."
+      recomendacao: "Use no código e na spec os termos que o sistema já usa. Se surgir um conceito novo, modele só ele."
+      fontes: [tec_ddd_estrategico]
     status: rascunho
     publico: true
   - id: feat_spc_t4
@@ -2147,6 +2169,12 @@ decisoes:
       porque: "responde à pergunta-chave: As alternativas descartadas e os riscos estão registrados"
     layout:
       coluna: 5
+    dispensavel_quando:
+    - quando: {todos: [{var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
+      motivo: "A mudança cabe na arquitetura atual, sem componente novo."
+      risco: "Uma decisão de arquitetura passa sem ninguém perceber."
+      recomendacao: "Descreva a mudança em poucas linhas no PR. Se tocar em dados ou integração, faça o design."
+      fontes: [tec_design_docs]
     status: rascunho
     publico: true
   - id: feat_spc_t5
@@ -2214,6 +2242,12 @@ decisoes:
       porque: "responde à pergunta-chave: Quais stakeholders precisam aprovar cada decisão"
     layout:
       coluna: 6
+    dispensavel_quando:
+    - quando: {todos: [{var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
+      motivo: "Sem decisão nova de arquitetura, não há o que registrar."
+      risco: "Uma decisão fica sem histórico e volta à discussão depois."
+      recomendacao: "Se tocar em dados ou integração, escreva um registro curto da decisão."
+      fontes: [tec_adrs]
     status: rascunho
     publico: true
   - id: feat_spc_g2

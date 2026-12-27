@@ -226,6 +226,12 @@ decisoes:
         exemplo: "Risco de mudar o resultado de preços; mitigado por testes de caracterização e passos reversíveis."
         status: rascunho
     playbook: pb_dvt_ava_t2
+    dispensavel_quando:
+    - quando: {todos: [{var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
+      motivo: "Estimar o custo leva mais tempo do que pagar uma dívida pequena."
+      risco: "Pagar uma dívida que não compensa."
+      recomendacao: "Escreva no card uma linha dizendo por que pagar agora. Se o trabalho crescer, pare e faça a estimativa."
+      fontes: [tec_wsjf]
     status: rascunho
     publico: false
   - id: dvt_ava_g1
@@ -580,6 +586,13 @@ decisoes:
         condicao: ajustes_solicitados
     estado: {}
     playbook: pb_dvt_orq_c7
+    dispensavel_quando:
+    - quando: {todos: [{var: porte, em: [freelance, startup]}, {var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}, {var: estrutura_do_time, igual: uma_pessoa}]}
+      motivo: "Com uma pessoa só, não há outra para revisar."
+      risco: "Um erro passa sem um segundo olhar."
+      recomendacao: "Passe o checklist de revisão, confira os testes de caracterização e peça a revisão de um agente. Se tocar em segurança ou em dados pessoais, procure uma pessoa de fora."
+      fontes: [tec_checklist_revisao, tec_code_review]
+      segue_por: dvt_orq_c8
     status: rascunho
     publico: false
   - id: dvt_orq_c8

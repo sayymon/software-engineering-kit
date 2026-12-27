@@ -287,6 +287,7 @@ decisoes:
     consultado: [sre]
     aprova: tech_lead
     playbook: pb_mig_ava_g1
+    indispensavel: "Sem caminho de volta, uma falha no meio da migração pode não ter conserto."
     status: rascunho
     publico: false
   - id: mig_ava_e1
@@ -371,6 +372,7 @@ decisoes:
     consultado: [arquiteto]
     aprova: tech_lead
     playbook: pb_mig_lim_g1
+    indispensavel: "Depois de remover o legado, não há para onde voltar."
     status: rascunho
     publico: false
   - id: mig_lim_t1
@@ -535,6 +537,13 @@ decisoes:
         condicao: nao_aplicavel
     estado: {}
     playbook: pb_mig_orq_c5
+    dispensavel_quando:
+    - quando: {todos: [{var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
+      motivo: "O volume é pequeno, e uma lentidão seria fácil de desfazer."
+      risco: "Uma lentidão aparece só em produção."
+      recomendacao: "Meça o tempo de resposta no caminho antigo e no novo. Se piorar, faça o teste antes de implantar."
+      fontes: [tec_teste_de_carga, tec_risk_based_testing]
+      segue_por: mig_orq_c6
     status: rascunho
     publico: false
   - id: mig_orq_c6

@@ -123,6 +123,51 @@
    "path": "decisoes[90].por_contexto[0].quando.todos[0].var"
   }
  ],
+ "DISPENSA_DE_INDISPENSAVEL no próprio passo": [
+  {
+   "code": "DISPENSA_DE_INDISPENSAVEL",
+   "item_id": "inf_pla_g4",
+   "message": "'inf_pla_g4' não pode ser dispensado: 'inf_pla_g4' é indispensável",
+   "nivel": "erro",
+   "path": "decisoes[513].dispensavel_quando"
+  }
+ ],
+ "DISPENSA_DE_INDISPENSAVEL pela raia chamada": [
+  {
+   "code": "DISPENSA_DE_INDISPENSAVEL",
+   "item_id": "feat_orq_c15",
+   "message": "'feat_orq_c15' não pode ser dispensado: 'com_hml_g1' é indispensável",
+   "nivel": "erro",
+   "path": "decisoes[156].dispensavel_quando"
+  }
+ ],
+ "DISPENSA_DE_PROTECAO": [
+  {
+   "code": "DISPENSA_DE_PROTECAO",
+   "item_id": "inf_pla_g4",
+   "message": "'inf_pla_g4' é decidido ou aprovado por segurança, privacidade ou jurídico e não pode ser dispensado",
+   "nivel": "erro",
+   "path": "decisoes[513].dispensavel_quando"
+  }
+ ],
+ "DISPENSA_SEM_SAIDA": [
+  {
+   "code": "DISPENSA_SEM_SAIDA",
+   "item_id": "inf_pla_g4",
+   "message": "'inf_pla_g4' dispensado precisa seguir por uma das suas saídas: inf_pla_e1, inf_pla_t1",
+   "nivel": "erro",
+   "path": "decisoes[513].dispensavel_quando[0].segue_por"
+  }
+ ],
+ "DISPENSA_VARIAVEL_NAO_CONTEXTUAL": [
+  {
+   "code": "DISPENSA_VARIAVEL_NAO_CONTEXTUAL",
+   "item_id": "inf_pla_g4",
+   "message": "'inf_pla_g4': 'alocacao' não é variável de contexto (`contexto: true`)",
+   "nivel": "erro",
+   "path": "decisoes[513].dispensavel_quando[0].quando.todos[0].var"
+  }
+ ],
  "SUBTAREFA_EM_NAO_TAREFA": [
   {
    "code": "SUBTAREFA_EM_NAO_TAREFA",

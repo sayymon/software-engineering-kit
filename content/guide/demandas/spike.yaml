@@ -577,6 +577,12 @@ decisoes:
         exemplo: "Apresentação na revisão de quinta; duas dúvidas viram itens no rastreador."
         status: rascunho
     playbook: pb_spk_rec_t2
+    dispensavel_quando:
+    - quando: {todos: [{var: porte, em: [freelance, startup]}, {var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}, {var: relacao_com_cliente, diferente: cliente_contratante}]}
+      motivo: "Quem fez o spike e quem decide trabalham juntos, e a decisão é pequena."
+      risco: "Quem decide não vê as ressalvas do experimento."
+      recomendacao: "Escreva no card a recomendação, as ressalvas e a decisão tomada."
+      fontes: [tec_adrs]
     status: rascunho
     publico: false
   - id: spk_rec_g1

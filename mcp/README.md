@@ -43,7 +43,7 @@ claude mcp add sek-mcp -- npx -y sek-mcp
 | `read_note` | Reads a note of the kit by id. |
 | `read_flow` | Reads a demand flow (feature, bug, incident and others), or one lane of it. |
 | `get_relations` | Lists what a note points to and what points to it. |
-| `guide_demand` | Walks a demand for your profile: your role's steps first, the decisions for your context, and cost and optimization tips with source and date. |
+| `guide_demand` | Walks a demand for your profile: your role's steps first, the decisions for your context, and cost and optimization tips with source and date. Pass `complexity` and `impact` to see which steps a small demand can skip, each with its risk and what to do instead. |
 | `profile` | Reads, sets or clears your profile: company size, starting point, jurisdiction, team structure, client relation, role, position and level, and whether you are a person or an agent. It stays on your machine. |
 | `roleplay` | Plays a part for practice: a rite, a hard conversation or a mock interview. |
 | `assess` | Measures your proficiency in a competency or technique, one question at a time. |
