@@ -9,6 +9,7 @@ import { type Ctx, anchor, label, section, dl, val } from '../../common/render/u
 import { gruposDeDemanda } from '../../common/render/areas';
 import { idDoGuiaDoPapel } from '@lib/common/papel';
 import { hierarquia, resumoDasRaias, type DestinoApi } from './api';
+import { secaoDeContexto } from './contexto';
 import { outrasDemandas } from './papel';
 import { gerarEstrategiaDeBranch, gerarLinhaDaDemanda } from '@lib/flows/mermaid/vistas';
 
@@ -148,6 +149,13 @@ export const CHAVES_DO_CLIENTE = [
   'flow.modal.por_contexto.decide',
   'flow.modal.por_contexto.aprova',
   'flow.modal.por_contexto.apoio',
+  'flow.modal.dispensa',
+  'flow.modal.dispensa.aviso',
+  'flow.modal.dispensa.motivo',
+  'flow.modal.dispensa.risco',
+  'flow.modal.dispensa.recomendacao',
+  'flow.modal.dispensa.fontes',
+  'flow.modal.indispensavel',
   'flow.modal.executar_quando',
   'flow.modal.nao_informado',
   'flow.modal.raia_chamada',
@@ -327,6 +335,8 @@ function vistasExtras(ctx: Ctx, demandaId: string): Html {
   return html`<section class="flow-vista" data-flow-vista hidden></section>${modelos}`;
 }
 
+// "What fits your context" sits right below the drawing it marks and before the extra views, outside the controls so it stays
+// readable without JavaScript (owner request, 2026-12-26).
 function ilhaDoDiagrama(ctx: Ctx, page: Page, raias: Item[]): Html {
   const demandas = demandasDoSeletor(ctx);
   const opcao = (p: Page): Html => html`<option value="${ctx.href(p.route)}"${p.id === page.id && html` selected`}>${p.nome}</option>`;
@@ -360,7 +370,7 @@ function ilhaDoDiagrama(ctx: Ctx, page: Page, raias: Item[]): Html {
     'flow.tabs.label',
   )}" data-flow-tabs>${abas}</div>${resumosDasRaias(ctx, page.id, viewInicial)}<div id="flow-panel" class="flow-stage" role="tabpanel" tabindex="0" aria-labelledby="flow-tab-${abaInicial}" data-flow-stage${linguaDoGuia(ctx)}></div><div class="flow-legend"><h3>${ctx.t(
     'flow.legend.title',
-  )}</h3><ul>${legenda}</ul></div>${vistasExtras(ctx, page.id)}</div></div>`;
+  )}</h3><ul>${legenda}</ul></div></div>${secaoDeContexto(ctx, page.id)}${vistasExtras(ctx, page.id)}</div>`;
 }
 
 /** Link from the flow to "AI and your role" (spec ia-e-carreira-por-papel, task 5): the roles whose note marks a step of this demand. */

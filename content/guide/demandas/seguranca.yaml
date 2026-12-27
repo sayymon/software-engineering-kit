@@ -308,6 +308,7 @@ decisoes:
     apoio: [devops]
     consultado: [sre]
     playbook: pb_sec_tri_g3
+    indispensavel: "Um segredo exposto pode ser usado por qualquer pessoa até ser trocado."
     status: rascunho
     publico: false
   - id: sec_tri_g2
@@ -464,6 +465,7 @@ decisoes:
     consultado: [devops]
     aprova: tech_lead
     playbook: pb_sec_con_g2
+    indispensavel: "Sem prova, a exposição pode continuar aberta."
     status: rascunho
     publico: false
   - id: sec_con_e1
@@ -661,6 +663,7 @@ decisoes:
         exemplo: "Houve exposição de dados pessoais; o jurídico confirmou o prazo legal de notificação contado da ciência do incidente."
         status: rascunho
     playbook: pb_sec_div_t1
+    indispensavel: "Sem essa avaliação, ninguém sabe se pessoas foram expostas."
     status: rascunho
     publico: false
   - id: sec_div_g1
@@ -678,6 +681,7 @@ decisoes:
     papel: seguranca
     entradas: [avaliacao_de_dados_pessoais, houve_exposicao_de_dados]
     playbook: pb_sec_div_g1
+    indispensavel: "A exposição de dados pessoais atinge pessoas e pode gerar obrigação legal."
     status: rascunho
     publico: false
   - id: sec_div_t2
@@ -721,6 +725,7 @@ decisoes:
         exemplo: "Envio à autoridade no segundo dia útil e e-mail aos titulares no mesmo dia, com protocolo guardado."
         status: rascunho
     playbook: pb_sec_div_t2
+    indispensavel: "A notificação pode ser obrigação legal com prazo."
     status: rascunho
     publico: false
   - id: sec_div_g2

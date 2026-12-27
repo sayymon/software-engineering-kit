@@ -1,6 +1,6 @@
 # Design: passos e gates por contexto
 
-Rascunho. Os detalhes dependem das decisões do `requirements.md`.
+A forma final está em "O que mudou na implementação" do `requirements.md`. O avaliador das condições é `lib/flows/contexto.ts`: uma resposta que falta nunca dispensa um passo.
 
 ## Regra no passo (decisão 2)
 

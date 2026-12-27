@@ -517,6 +517,13 @@ decisoes:
     entradas:
       - documentacao_validada
     playbook: pb_doc_orq_c3
+    dispensavel_quando:
+    - quando: {todos: [{var: porte, em: [freelance, startup]}, {var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}, {var: estrutura_do_time, igual: uma_pessoa}]}
+      motivo: "Com uma pessoa só, não há outra para revisar."
+      risco: "Um erro passa sem um segundo olhar."
+      recomendacao: "Releia o texto no dia seguinte, siga cada passo descrito e peça a revisão de um agente. Se tratar de segurança ou de dados pessoais, procure uma pessoa de fora."
+      fontes: [tec_checklist_revisao, tec_code_review]
+      segue_por: doc_orq_c4
     status: rascunho
     publico: false
   - id: doc_orq_c4

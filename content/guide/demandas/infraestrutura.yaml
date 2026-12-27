@@ -151,6 +151,7 @@ decisoes:
     apoio: [seguranca]
     consultado: [arquiteto]
     playbook: pb_inf_pla_g1
+    indispensavel: "A simulação mostra o que a mudança apaga antes de ela acontecer."
     status: rascunho
     publico: false
   - id: inf_pla_t2
@@ -236,6 +237,7 @@ decisoes:
     consultado: [sre]
     aprova: arquiteto
     playbook: pb_inf_pla_g2
+    indispensavel: "Apagar recurso, dado, rede ou identidade pode não ter volta."
     status: rascunho
     publico: false
   - id: inf_pla_t3
@@ -277,6 +279,7 @@ decisoes:
         exemplo: "Aprovação do arquiteto registrada no pull request, com o resultado do teste de restauração."
         status: rascunho
     playbook: pb_inf_pla_t3
+    indispensavel: "A restauração testada e a aprovação são a proteção contra uma perda definitiva."
     status: rascunho
     publico: false
   - id: inf_pla_g3
@@ -294,6 +297,7 @@ decisoes:
     papel: sre
     apoio: [devops]
     playbook: pb_inf_pla_g3
+    indispensavel: "Uma volta que nunca foi exercitada pode falhar quando for necessária."
     status: rascunho
     publico: false
   - id: inf_pla_g4
@@ -311,6 +315,13 @@ decisoes:
     papel: devops
     aprova: gerente_de_engenharia
     playbook: pb_inf_pla_g4
+    dispensavel_quando:
+    - quando: {todos: [{var: porte, em: [freelance, startup]}, {var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
+      motivo: "Quem faz a mudança também paga a conta, e o valor é pequeno."
+      risco: "Uma conta inesperada no fim do mês."
+      recomendacao: "Configure um alerta de gasto antes de aplicar a mudança."
+      fontes: [tec_tco, tec_alertas]
+      segue_por: inf_pla_e1
     status: rascunho
     publico: false
   - id: inf_pla_e1
