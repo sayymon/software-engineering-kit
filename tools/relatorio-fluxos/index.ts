@@ -92,6 +92,8 @@ if (process.argv.includes('--json')) {
     ['g.consul', (m) => `${m.gatesComConsultado}/${m.gates}`],
     ['g.entrada', (m) => `${m.gatesComEntrada}/${m.gates}`],
     ['g.saida', (m) => `${m.gatesComSaida}/${m.gates}`],
+    ['dispensa', (m) => m.dispensaveis],
+    ['fixos', (m) => m.indispensaveis],
   ]);
   console.log('\nCorrelação com papéis (derivada das categorias que os passos citam; só informa)');
   for (const [nome, m] of [

@@ -241,6 +241,33 @@ function porContexto(doc: Document, ctx: ContextoDoModal, f: FluxoJson, api: NoA
   return secao(doc, ctx.t('flow.modal.por_contexto'), 'por-contexto', lista(doc, linhas));
 }
 
+/** Contexts that can skip the step, each with the risk and what to do instead; or why no context may (spec passos-por-contexto). */
+function dispensa(doc: Document, ctx: ContextoDoModal, api: NoApi | undefined): HTMLElement | undefined {
+  if (api?.indispensavel) return secao(doc, ctx.t('flow.modal.indispensavel'), 'indispensavel', el(doc, 'p', undefined, limpar(api.indispensavel)));
+  const regras = api?.dispensavel ?? [];
+  if (!regras.length) return undefined;
+  const linhas = regras.map((regra) => {
+    const linha = el(doc, 'span', 'flow-modal__contexto');
+    linha.dataset.variaveis = regra.variaveis.join(' ');
+    linha.append(el(doc, 'strong', undefined, limpar(regra.quando)));
+    for (const campo of ['motivo', 'risco', 'recomendacao'] as const) {
+      const parte = el(doc, 'span', 'flow-modal__contexto-exemplo');
+      parte.dataset.campo = campo;
+      parte.append(el(doc, 'strong', undefined, `${ctx.t(`flow.modal.dispensa.${campo}`)}: `), limpar(regra[campo]));
+      linha.append(parte);
+    }
+    const fontes = el(doc, 'span', 'flow-modal__contexto-exemplo muted', `${ctx.t('flow.modal.dispensa.fontes')}: `);
+    regra.fontes.forEach((f, i) => {
+      const a = el(doc, 'a', undefined, f.nome);
+      if (f.url) a.href = f.url;
+      fontes.append(...(i ? [', '] : []), a);
+    });
+    linha.append(fontes);
+    return linha;
+  });
+  return secao(doc, ctx.t('flow.modal.dispensa'), 'dispensa', el(doc, 'p', 'muted', ctx.t('flow.modal.dispensa.aviso')), lista(doc, linhas));
+}
+
 function acaoDestacar(doc: Document, ctx: ContextoDoModal, id: string, nome: string): HTMLElement | undefined {
   const b = botaoDestacar(doc, ctx, id, nome);
   if (!b) return undefined;
@@ -329,6 +356,7 @@ function conteudoDoNo(doc: Document, ctx: ContextoDoModal, f: FluxoJson, no: NoD
     passosVizinhos(doc, ctx, no),
     ...(gateway ? conteudoDoGateway(doc, ctx, f, no, decisao) : []),
     conteudoDaChamada(doc, ctx, no),
+    dispensa(doc, ctx, api),
     pb?.resumo ? secao(doc, ctx.t('flow.modal.resumo'), 'resumo', el(doc, 'p', undefined, limpar(pb.resumo))) : undefined,
     // Who takes part comes right after the summary (spec fluxo-de-demanda): the roles with their RACI letter.
     gateway ? undefined : api ? papeisComLetra(doc, ctx, f, api.raci) : undefined,

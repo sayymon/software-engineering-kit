@@ -31,6 +31,8 @@ export function registerGuideDemand(server: McpServer, content: Content, profile
         role: Value.optional().describe('Role id (dev, qa, pm, tech_lead, sre…); default: the saved profile.'),
         size: Value.optional().describe('Company size: freelance, startup, pequena, media or grande; default: the saved profile.'),
         team: Value.optional().describe('Team structure (uma_pessoa, papeis_acumulados, papel_por_pessoa, pessoas_com_agentes, agentes_com_revisao).'),
+        complexity: z.enum(['baixa', 'media', 'alta']).optional().describe('How complex this demand is; it belongs to the demand and is never saved.'),
+        impact: z.enum(['baixo', 'medio', 'alto']).optional().describe('How much harm a failure of this demand can do; ask the user, never assume.'),
         actor: z.enum(['person', 'agent']).optional().describe('Who does the work: a person or an agent; default: the saved profile, else person.'),
         locale: z.enum(LOCALES).default('en').describe('Content language: pt-BR or en.'),
       },
@@ -43,7 +45,12 @@ export function registerGuideDemand(server: McpServer, content: Content, profile
           Object.entries({ role: args.role, size: args.size, team: args.team, actor: args.actor }).filter(([, v]) => v),
         );
         checkProfile(overrides, guide);
-        const profile = { ...profiles.read(), ...overrides };
+        const profile = {
+          ...profiles.read(),
+          ...overrides,
+          ...(args.complexity ? { complexity: args.complexity } : {}),
+          ...(args.impact ? { impact: args.impact } : {}),
+        };
         const match = matchDemand(flows.flows, args.demand);
         if (!match.id)
           return success(

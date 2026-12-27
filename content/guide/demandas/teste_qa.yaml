@@ -337,6 +337,13 @@ decisoes:
       condicao: nao_aplicavel
     estado: {}
     playbook: pb_tqa_orq_c5
+    dispensavel_quando:
+    - quando: {todos: [{var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
+      motivo: "O volume é pequeno, e uma lentidão seria fácil de desfazer."
+      risco: "Uma lentidão aparece só em produção."
+      recomendacao: "Compare o tempo da suíte e das telas principais antes e depois. Se piorar, faça o teste."
+      fontes: [tec_teste_de_carga, tec_risk_based_testing]
+      segue_por: tqa_orq_g1
     status: rascunho
     publico: false
   - id: tqa_orq_g1
@@ -370,6 +377,13 @@ decisoes:
         condicao: ajustes_solicitados
     estado: {}
     playbook: pb_tqa_orq_c6
+    dispensavel_quando:
+    - quando: {todos: [{var: porte, em: [freelance, startup]}, {var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}, {var: estrutura_do_time, igual: uma_pessoa}]}
+      motivo: "Com uma pessoa só, não há outra para revisar."
+      risco: "Um erro passa sem um segundo olhar."
+      recomendacao: "Passe o checklist de revisão, veja cada teste novo falhar pelo motivo certo e peça a revisão de um agente."
+      fontes: [tec_checklist_revisao, tec_code_review]
+      segue_por: tqa_orq_e1
     status: rascunho
     publico: false
   - id: tqa_orq_e1

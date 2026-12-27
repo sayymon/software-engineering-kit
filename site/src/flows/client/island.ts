@@ -12,6 +12,7 @@ import type { ModeloDeGrafo } from '@lib/flows/schema/grafo';
 import { foraDoCaminho } from '@lib/flows/caminho';
 import { lerSelecao, passosDosPapeis } from '@lib/flows/papel';
 import { EVENTO_PAPEIS, guardarPapel, lerPapel } from '../../common/scripts/preferencias';
+import { montarContexto } from './contexto';
 import { CORES, montarLente, soDoCaminho } from './lente';
 import { htmlDosPassos } from './passos';
 import { carregarFatos, carregarFluxo, carregarGrafo, type FatosDaPagina, type FluxoJson } from './loader';
@@ -549,6 +550,7 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
         else void lente.aplicar(lerSelecao(estado.papel), estado.min);
       },
     });
+    const desfazerContexto = montarContexto(doc.querySelector<HTMLElement>('[data-contexto]'), palco);
     const trocarPapel = (papel: string): void => {
       const antes = lerDaUrl(grafo, win);
       const estado = atualizarEstado(grafo, { papel: papel || undefined, vista: papel ? antes.vista : undefined }, 'replace', win);
@@ -572,6 +574,7 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
         vivo = false;
         doc.removeEventListener(EVENTO_PAPEIS, aoMudarPreferencia);
         lente.destruir();
+        desfazerContexto();
         passos.remove();
         abas.removeEventListener('click', aoClicar);
         abas.removeEventListener('keydown', aoTeclar);

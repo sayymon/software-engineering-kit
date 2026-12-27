@@ -57,6 +57,9 @@ const nodeShape = {
   diagrama: rawMap.optional(),
   /** RACI and example of a gateway per work context (validated by flows.schema.json, PorContexto; spec novas-demandas, R2.3). */
   por_contexto: raw.optional(),
+  /** Contexts where the kit recommends skipping the step, and why no context may skip it (flows.schema.json, Dispensa). */
+  dispensavel_quando: raw.optional(),
+  indispensavel: z.string().optional(),
   ...raci,
   ...ferramentas,
 };
