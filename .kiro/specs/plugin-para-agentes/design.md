@@ -88,13 +88,13 @@ Nenhum check consulta a rede. O `claude plugin validate --strict` roda à mão a
 
 ## Evals
 
-Ficam em `plugins/evals/`, fora da pasta distribuída, e rodam só na máquina do dono, como os do `sek-mcp`.
+Os casos ficam em `plugins/sek/evals/`, porque o `claude plugin eval` só lê casos de dentro da pasta do plugin. Rodam só na máquina do dono, como os do `sek-mcp`; o README da pasta explica cada grupo e o que é preciso para publicar.
 
-- **Acionamento:** pedidos em pt-BR e en para cada skill, mais pedidos que não devem acionar nenhuma.
-- **Resultado:** o mesmo pedido com e sem a skill, com a ordem embaralhada para o dono escolher sem saber qual é qual.
-- **Limites:** gate de pessoa, MCP desligado e uma nota ou demanda com instrução maliciosa no texto.
+- **Acionamento:** pedidos em pt-BR e en para cada skill, mais pedidos que não devem acionar nenhuma. Pedido direto de correção de bug está entre estes.
+- **Resultado:** o `claude plugin eval` roda cada caso com e sem o plugin e dá nota. A escolha às cegas do dono continua à parte.
+- **Limites:** gate de pessoa, MCP fora do ar, e instrução maliciosa na demanda e no texto do kit.
 
-O `claude plugin eval` roda os casos com e sem o plugin e dá nota, então não precisa de script próprio. Usar `--no-publish`, porque ele publica o relatório em claude.ai por padrão, e `--max-cost-usd`. A escolha às cegas do dono continua à parte. Os casos ficam fora da pasta distribuída: a tarefa 4 confirma como apontar para eles.
+O `npm run plugin:eval` prepara uma cópia do plugin com o servidor já instalado e o cache pronto. Sem isso, cada execução baixa o `sek-mcp` de novo e o modelo começa antes de o servidor conectar.
 
 ## Riscos
 

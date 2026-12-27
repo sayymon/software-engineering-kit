@@ -16,6 +16,7 @@ dist/
 tests/.tmp-*/
 site/dist-*/
 /private/
+plugins/*/evals/results/
 playwright-report/
 test-results/
 .kiro/agents/*.bak

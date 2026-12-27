@@ -10,7 +10,7 @@ As tarefas marcadas com **(dono)** dependem de conta, credencial ou julgamento d
 
 ## Fase 1: primeira entrega
 
-- [ ] 4. Casos de eval de `clarify-demand` e `run-demand`, escritos antes das skills. _(critérios de aceite)_
+- [x] 4. Casos de eval de `clarify-demand` e `run-demand`, escritos antes das skills. _(critérios de aceite)_ Feito em 2026-12-27: 19 casos em `plugins/sek/evals/`, `npm run plugin:eval` e um ensaio com a skill do protótipo.
 - [ ] 5. ADR da distribuição por plugin.
 - [ ] 6. `without-mcp.md`, a partir do texto do protótipo. _(R2)_
 - [ ] 7. `plugins/sek/` com manifesto, `.mcp.json`, README e licença, e o `marketplace.json`; pastas novas no `REUSE.toml`. _(R4, R5)_

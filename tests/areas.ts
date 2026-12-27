@@ -84,6 +84,11 @@ export const AREAS_DE_TESTE = {
     unit: ['tests/mcp/'],
     browser: ['mcp-pagina.spec.ts'],
   },
+  plugin: {
+    descricao: 'Plugin sek para agentes de código (pasta plugins/): skills, configuração e casos de eval',
+    unit: ['tests/plugin/'],
+    browser: [],
+  },
   arquitetura: {
     descricao: 'Organização do repositório: índice das specs e regras de arquitetura',
     unit: ['tests/arquitetura/'],
