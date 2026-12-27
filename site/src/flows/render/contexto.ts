@@ -51,9 +51,7 @@ export function secaoDeContexto(ctx: Ctx, demandaId: string): Html {
   });
   return section(
     ctx.t('s.contexto'),
-    html`<div class="contexto" data-contexto data-texto-dispensado="${ctx.t('flow.contexto.dispensado')}"><p>${ctx.t('flow.contexto.intro')}</p><form data-contexto-form hidden>${campos}</form><p role="status" data-contexto-resumo data-texto="${ctx.t(
-      'flow.contexto.resumo',
-    )}"></p><ul>${itens}</ul></div>`,
+    html`<div class="contexto" data-contexto data-texto-dispensado="${ctx.t('flow.contexto.dispensado')}"><p>${ctx.t('flow.contexto.intro')}</p><p role="status" class="contexto__aviso" data-contexto-aviso hidden></p><form data-contexto-form hidden>${campos}</form><p role="status" data-contexto-resumo></p><ul>${itens}</ul></div>`,
     'contexto',
   );
 }
