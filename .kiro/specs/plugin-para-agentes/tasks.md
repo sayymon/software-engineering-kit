@@ -22,7 +22,7 @@ As tarefas marcadas com **(dono)** dependem de conta, credencial ou julgamento d
 ## Fase 2: publicação
 
 - [ ] 12. `mcpName`, `server.json` e publicação no registro de MCP pela release. _(escopo 3)_
-- [ ] 13. `llms.txt`: listar as dez ferramentas a partir do código, dar o comando de instalação do MCP local e orientar a leitura sem ele, inclusive a de fluxos grandes. Pode sair antes, num PR próprio. _(R2)_
+- [x] 13. `llms.txt`: listar as dez ferramentas a partir do código, dar o comando de instalação do MCP local e orientar a leitura sem ele, inclusive a de fluxos grandes. Pode sair antes, num PR próprio. _(R2)_ Feito em 2026-12-26, com a revisão do ADR 0012.
 - [ ] 14. Instalação do plugin na página do MCP, nos dois idiomas, e nos READMEs. _(R5)_
 - [ ] 15. Passo do plugin no `docs/operacao/publicacao.md`, com a subida de versão depois da release.
 - [ ] 16. **(dono)** Registrar a linha de base das medidas. _(R6)_

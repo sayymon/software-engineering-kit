@@ -13,7 +13,7 @@ O ganho esperado é uso recorrente, no meio do trabalho, e descoberta pelos cat�
 - `sek-mcp` 2.10.0 está no npm, com dez ferramentas e três prompts. Teve 1.002 downloads em 30 dias, número que inclui robôs e CI.
 - Os evals com modelo do `sek-mcp` nunca rodaram (DT-38).
 - O pacote não tem `mcpName` nem `server.json`, então não está pronto para o registro oficial de MCP.
-- O `llms.txt` cita só seis das dez ferramentas do `sek-mcp`.
+- O `llms.txt` citava só seis das dez ferramentas do `sek-mcp` (corrigido na tarefa 13).
 - Sem o MCP, a API do site é grande demais para um modelo ler: 933 KB no `index.json` e 832 KB no JSON do fluxo `feature`. O `llms.txt` tem 12 KB e aponta o arquivo-fonte de cada fluxo, que vai de 24 KB (`teste_qa`) a 181 KB (`feature`).
 
 ### O que cada plataforma exige
