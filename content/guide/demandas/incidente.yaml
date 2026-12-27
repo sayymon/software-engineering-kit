@@ -574,6 +574,7 @@ decisoes:
     papel: sre
     apoio: [seguranca]
     playbook: pb_inc_tri_g2
+    indispensavel: "Um ataque tratado como falha comum continua em andamento."
     status: rascunho
     publico: false
   - id: inc_tri_t3
@@ -1635,6 +1636,7 @@ decisoes:
     apoio: [suporte]
     consultado: [stakeholder]
     playbook: pb_inc_com_g2
+    indispensavel: "Contrato e prazo legal valem em qualquer porte."
     status: rascunho
     publico: false
   - id: inc_com_t4
@@ -1684,6 +1686,7 @@ decisoes:
         exemplo: "Protocolo de cada envio guardado com o horário, para a auditoria."
         status: rascunho
     playbook: pb_inc_com_t4
+    indispensavel: "O comunicado formal cumpre contrato ou lei, com prazo."
     status: rascunho
     publico: false
   - id: inc_com_e1
@@ -2008,6 +2011,7 @@ decisoes:
     apoio: [engenheiro_de_dados]
     consultado: [pm]
     playbook: pb_inc_mit_g3
+    indispensavel: "Dado perdido ou corrompido não volta sozinho com o serviço no ar."
     status: rascunho
     publico: false
   - id: inc_mit_t2
@@ -2104,6 +2108,7 @@ decisoes:
         exemplo: "Aviso aos 3.100 clientes: o pedido foi restaurado e o que fazer se algo estiver diferente."
         status: rascunho
     playbook: pb_inc_mit_t4
+    indispensavel: "Quem teve os dados afetados precisa deles de volta e precisa saber."
     status: rascunho
     publico: false
   - id: inc_mit_t3

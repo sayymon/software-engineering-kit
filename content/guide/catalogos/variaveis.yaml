@@ -567,14 +567,20 @@ variaveis:
     tipo: booleano
     status: rascunho
   - id: complexidade_do_fluxo
-    nome: Complexidade do fluxo
-    descricao: Quão complexo é o fluxo e se ele tem variações
-    exemplo: com_variacoes (cartão, boleto e saldo)
+    nome: Complexidade
+    descricao: "Quão complexa é a demanda, definida no refinamento: baixa (um caminho, numa área que o time conhece), média (variações ou mais de uma área) ou alta (muitas regras, integrações ou incerteza)"
+    exemplo: "media (cartão, boleto e saldo)"
     tipo: enum
-    valores:
-    - simples
-    - complexo
-    - com_variacoes
+    valores: [baixa, media, alta]
+    contexto: true
+    status: rascunho
+  - id: impacto
+    nome: Impacto
+    descricao: "Quanto a demanda pode prejudicar pessoas, dados ou o negócio se der errado, definido no refinamento: baixo (poucas pessoas e fácil de desfazer), médio ou alto (muitas pessoas, dinheiro, dados pessoais ou difícil de desfazer)"
+    exemplo: "baixo (texto de ajuda numa tela interna)"
+    tipo: enum
+    valores: [baixo, medio, alto]
+    contexto: true
     status: rascunho
   - id: existe_processo_atual
     nome: Existe processo atual

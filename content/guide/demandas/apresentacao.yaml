@@ -785,6 +785,12 @@ decisoes:
         exemplo: "Custo estourou 4 minutos; ninguém entendeu o gráfico de latência; a pergunta sobre ordem das mensagens ficou sem resposta."
         status: rascunho
     playbook: pb_apr_ens_t1
+    dispensavel_quando:
+    - quando: {todos: [{var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
+      motivo: "Reunir uma plateia de teste custa mais do que a apresentação pede."
+      risco: "Um ponto confuso aparece só na hora."
+      recomendacao: "Ensaie sozinho, em voz alta e com cronômetro, e corte o que passar do tempo."
+      fontes: [tec_ensaio_com_plateia]
     status: rascunho
     publico: false
   - id: apr_ens_g1
@@ -802,6 +808,13 @@ decisoes:
     papel: pm
     consultado: [tech_lead, arquiteto]
     playbook: pb_apr_ens_g1
+    dispensavel_quando:
+    - quando: {todos: [{var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
+      motivo: "Sem plateia de teste, não há retorno para avaliar."
+      risco: "Um ponto que quebra a fala passa sem ajuste."
+      recomendacao: "Se você travar em algum ponto no ensaio sozinho, volte à narrativa antes de apresentar."
+      fontes: [tec_ensaio_com_plateia]
+      segue_por: apr_ens_t2
     status: rascunho
     publico: false
   - id: apr_ens_t2

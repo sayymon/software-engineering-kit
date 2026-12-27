@@ -211,6 +211,13 @@
       "type": "array",
       "items": {}
     },
+    "dispensavel_quando": {
+      "type": "array",
+      "items": {}
+    },
+    "indispensavel": {
+      "type": "string"
+    },
     "papel": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"

@@ -295,6 +295,7 @@ decisoes:
         exemplo: "Dos 3 clientes que usam o formato antigo, 2 têm contrato com o prazo acima."
         status: rascunho
     playbook: pb_dsc_avi_t3
+    indispensavel: "Sem o levantamento, a remoção pode ferir contrato ou lei."
     status: rascunho
     publico: false
   - id: dsc_avi_g1
@@ -313,6 +314,7 @@ decisoes:
     apoio: [suporte]
     consultado: [stakeholder]
     playbook: pb_dsc_avi_g1
+    indispensavel: "Contrato, prazo de retenção e lei valem em qualquer porte."
     status: rascunho
     publico: false
   - id: dsc_avi_t4
@@ -480,6 +482,7 @@ decisoes:
     consultado: [times_dependentes]
     aprova: tech_lead
     playbook: pb_dsc_avi_g2
+    indispensavel: "A remoção pode não ter volta para quem ainda usa."
     status: rascunho
     publico: false
   - id: dsc_avi_e1

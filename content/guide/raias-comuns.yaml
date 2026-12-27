@@ -947,6 +947,12 @@ decisoes:
       porque: "responde à pergunta-chave: Quais tarefas não dependem umas das outras"
     layout:
       coluna: 11
+    dispensavel_quando:
+    - quando: {todos: [{var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
+      motivo: "Há pouco trabalho para dividir em paralelo."
+      risco: "A entrega pode demorar um pouco mais, porque as tarefas seguem em sequência."
+      recomendacao: "Faça uma lista de tarefas em ordem e execute uma por vez."
+      fontes: [tec_multi_agent]
     status: rascunho
     publico: true
   - id: com_set_e1
@@ -1989,6 +1995,7 @@ decisoes:
     playbook: pb_com_val_g1
     layout:
       coluna: 3
+    indispensavel: "Sem teste passando, ninguém sabe se a entrega funciona."
     status: rascunho
     publico: false
   - id: com_val_t3
@@ -2903,6 +2910,7 @@ decisoes:
     playbook: pb_com_seg_g1
     layout:
       coluna: 3
+    indispensavel: "Uma falha de segurança atinge pessoas e dados em qualquer porte."
     status: rascunho
     publico: false
   - id: com_seg_e1
@@ -3868,6 +3876,7 @@ decisoes:
     playbook: pb_com_etg_g2
     layout:
       coluna: 5
+    indispensavel: "Conferir a implantação é o que permite desfazer antes de prejudicar as pessoas."
     status: rascunho
     publico: false
   - id: com_etg_t4
