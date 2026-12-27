@@ -8634,6 +8634,22 @@
    ],
    "complexidade_do_fluxo": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -8661,6 +8677,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -8717,6 +8757,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -8797,6 +8869,22 @@
      "dono": "com_hml_g2",
      "origem": "contexto",
      "quando": "quando estrutura_do_time = agentes_com_revisao",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -8904,6 +8992,14 @@
      "tecnica": "",
      "uso": "",
      "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
     }
    ],
    "exige_seguranca_reforcada": [
@@ -8958,6 +9054,22 @@
    ],
    "impacto": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -8985,6 +9097,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -9033,6 +9169,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -9270,6 +9438,22 @@
      "variante": ""
     },
     {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "feat_orq_c15",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
@@ -9281,6 +9465,22 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -9341,6 +9541,14 @@
     },
     {
      "dono": "feat_orq_c15",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
      "tecnica": "",
@@ -17971,6 +18179,22 @@
    ],
    "complexidade_do_fluxo": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -17998,6 +18222,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -18046,6 +18294,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -18126,6 +18406,22 @@
      "dono": "com_hml_g2",
      "origem": "contexto",
      "quando": "quando estrutura_do_time = agentes_com_revisao",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -18233,6 +18529,14 @@
      "tecnica": "",
      "uso": "",
      "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
     }
    ],
    "exige_seguranca_reforcada": [
@@ -18287,6 +18591,22 @@
    ],
    "impacto": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -18314,6 +18634,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -18362,6 +18706,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -18581,6 +18957,22 @@
      "variante": ""
     },
     {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "feat_orq_c15",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
@@ -18592,6 +18984,22 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -18652,6 +19060,14 @@
     },
     {
      "dono": "feat_orq_c15",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
      "tecnica": "",
@@ -27239,6 +27655,22 @@
    ],
    "complexidade_do_fluxo": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -27266,6 +27698,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -27322,6 +27778,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -27392,6 +27880,22 @@
      "dono": "com_hml_g2",
      "origem": "contexto",
      "quando": "quando estrutura_do_time = agentes_com_revisao",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -27499,6 +28003,14 @@
      "tecnica": "",
      "uso": "",
      "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
     }
    ],
    "exige_seguranca_reforcada": [
@@ -27543,6 +28055,22 @@
    ],
    "impacto": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -27570,6 +28098,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -27618,6 +28170,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -27837,6 +28421,22 @@
      "variante": ""
     },
     {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "feat_orq_c15",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
@@ -27848,6 +28448,22 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -27908,6 +28524,14 @@
     },
     {
      "dono": "feat_orq_c15",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
      "tecnica": "",
@@ -36524,6 +37148,22 @@
    ],
    "complexidade_do_fluxo": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -36551,6 +37191,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -36607,6 +37271,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -36677,6 +37373,22 @@
      "dono": "com_hml_g2",
      "origem": "contexto",
      "quando": "quando estrutura_do_time = agentes_com_revisao",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -36784,6 +37496,14 @@
      "tecnica": "",
      "uso": "",
      "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
     }
    ],
    "exige_seguranca_reforcada": [
@@ -36838,6 +37558,22 @@
    ],
    "impacto": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -36865,6 +37601,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -36913,6 +37673,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -37132,6 +37924,22 @@
      "variante": ""
     },
     {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "feat_orq_c15",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
@@ -37143,6 +37951,22 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -37203,6 +38027,14 @@
     },
     {
      "dono": "feat_orq_c15",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
      "tecnica": "",
@@ -45792,6 +46624,22 @@
    ],
    "complexidade_do_fluxo": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -45819,6 +46667,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -45875,6 +46747,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -45955,6 +46859,22 @@
      "dono": "com_hml_g2",
      "origem": "contexto",
      "quando": "quando estrutura_do_time = agentes_com_revisao",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -46062,6 +46982,14 @@
      "tecnica": "",
      "uso": "",
      "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
     }
    ],
    "exige_seguranca_reforcada": [
@@ -46116,6 +47044,22 @@
    ],
    "impacto": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -46143,6 +47087,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -46191,6 +47159,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -46408,6 +47408,22 @@
      "variante": ""
     },
     {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "feat_orq_c15",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
@@ -46419,6 +47435,22 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -46471,6 +47503,14 @@
     },
     {
      "dono": "feat_orq_c15",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
      "tecnica": "",
@@ -55048,6 +56088,22 @@
    ],
    "complexidade_do_fluxo": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -55075,6 +56131,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -55131,6 +56211,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -55201,6 +56313,22 @@
      "dono": "com_hml_g2",
      "origem": "contexto",
      "quando": "quando estrutura_do_time = agentes_com_revisao",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -55308,6 +56436,14 @@
      "tecnica": "",
      "uso": "",
      "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
     }
    ],
    "exige_seguranca_reforcada": [
@@ -55352,6 +56488,22 @@
    ],
    "impacto": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -55379,6 +56531,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -55427,6 +56603,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -55644,6 +56852,22 @@
      "variante": ""
     },
     {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "feat_orq_c15",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
@@ -55655,6 +56879,22 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -55715,6 +56955,14 @@
     },
     {
      "dono": "feat_orq_c15",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
      "tecnica": "",
@@ -64244,6 +65492,22 @@
    ],
    "complexidade_do_fluxo": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -64271,6 +65535,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -64319,6 +65607,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -64399,6 +65719,22 @@
      "dono": "com_hml_g2",
      "origem": "contexto",
      "quando": "quando estrutura_do_time = agentes_com_revisao",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -64506,6 +65842,14 @@
      "tecnica": "",
      "uso": "",
      "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
     }
    ],
    "exige_seguranca_reforcada": [
@@ -64560,6 +65904,22 @@
    ],
    "impacto": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -64587,6 +65947,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -64635,6 +66019,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -64844,6 +66260,22 @@
      "variante": ""
     },
     {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "feat_orq_c15",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
@@ -64855,6 +66287,22 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -64915,6 +66363,14 @@
     },
     {
      "dono": "feat_orq_c15",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
      "tecnica": "",
@@ -73580,6 +75036,22 @@
    ],
    "complexidade_do_fluxo": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -73607,6 +75079,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -73655,6 +75151,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -73735,6 +75263,22 @@
      "dono": "com_hml_g2",
      "origem": "contexto",
      "quando": "quando estrutura_do_time = agentes_com_revisao",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -73842,6 +75386,14 @@
      "tecnica": "",
      "uso": "",
      "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
     }
    ],
    "exige_seguranca_reforcada": [
@@ -73896,6 +75448,22 @@
    ],
    "impacto": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -73923,6 +75491,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -73971,6 +75563,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -74182,6 +75806,22 @@
      "variante": ""
     },
     {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "feat_orq_c15",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
@@ -74193,6 +75833,22 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -74253,6 +75909,14 @@
     },
     {
      "dono": "feat_orq_c15",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
      "tecnica": "",
@@ -82840,6 +84504,22 @@
    ],
    "complexidade_do_fluxo": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -82867,6 +84547,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -82923,6 +84627,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -83003,6 +84739,22 @@
      "dono": "com_hml_g2",
      "origem": "contexto",
      "quando": "quando estrutura_do_time = agentes_com_revisao",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -83110,6 +84862,14 @@
      "tecnica": "",
      "uso": "",
      "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
     }
    ],
    "exige_seguranca_reforcada": [
@@ -83164,6 +84924,22 @@
    ],
    "impacto": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -83191,6 +84967,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -83239,6 +85039,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -83458,6 +85290,22 @@
      "variante": ""
     },
     {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "feat_orq_c15",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
@@ -83469,6 +85317,22 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -83529,6 +85393,14 @@
     },
     {
      "dono": "feat_orq_c15",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
      "tecnica": "",
@@ -92484,6 +94356,22 @@
    ],
    "complexidade_do_fluxo": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -92511,6 +94399,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -92567,6 +94479,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -92647,6 +94591,22 @@
      "dono": "com_hml_g2",
      "origem": "contexto",
      "quando": "quando estrutura_do_time = agentes_com_revisao",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -92754,6 +94714,14 @@
      "tecnica": "",
      "uso": "",
      "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
     }
    ],
    "exige_seguranca_reforcada": [
@@ -92808,6 +94776,22 @@
    ],
    "impacto": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -92835,6 +94819,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -92883,6 +94891,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -93110,6 +95150,22 @@
      "variante": ""
     },
     {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "feat_orq_c15",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
@@ -93121,6 +95177,22 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -93181,6 +95253,14 @@
     },
     {
      "dono": "feat_orq_c15",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
      "tecnica": "",
@@ -102159,6 +104239,22 @@
    ],
    "complexidade_do_fluxo": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -102186,6 +104282,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -102242,6 +104362,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -102322,6 +104474,22 @@
      "dono": "com_hml_g2",
      "origem": "contexto",
      "quando": "quando estrutura_do_time = agentes_com_revisao",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -102429,6 +104597,14 @@
      "tecnica": "",
      "uso": "",
      "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
     }
    ],
    "exige_seguranca_reforcada": [
@@ -102483,6 +104659,22 @@
    ],
    "impacto": [
     {
+     "dono": "apr_ens_g1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "apr_ens_t1",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "bug_ent_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
@@ -102510,6 +104702,30 @@
      "dono": "com_set_t8",
      "origem": "contexto",
      "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_ava_t2",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -102558,6 +104774,38 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "mig_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c5",
+     "origem": "contexto",
+     "quando": "quando complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -102785,6 +105033,22 @@
      "variante": ""
     },
     {
+     "dono": "doc_orq_c3",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "dvt_orq_c7",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "feat_orq_c15",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
@@ -102796,6 +105060,22 @@
      "dono": "inf_pla_g4",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "tqa_orq_c6",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e estrutura_do_time = uma_pessoa",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -102856,6 +105136,14 @@
     },
     {
      "dono": "feat_orq_c15",
+     "origem": "contexto",
+     "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
+     "dono": "spk_rec_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
      "tecnica": "",

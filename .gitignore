@@ -6,6 +6,7 @@
 !.agents/SKILLS.md
 # Externally sourced skills are regenerated from skills-lock.json.
 .claude/skills/
+.claude/worktrees/
 .kiro/skills/
 node_modules/
 dist/

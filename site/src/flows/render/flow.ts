@@ -335,6 +335,8 @@ function vistasExtras(ctx: Ctx, demandaId: string): Html {
   return html`<section class="flow-vista" data-flow-vista hidden></section>${modelos}`;
 }
 
+// "What fits your context" sits right below the drawing it marks and before the extra views, outside the controls so it stays
+// readable without JavaScript (owner request, 2026-12-26).
 function ilhaDoDiagrama(ctx: Ctx, page: Page, raias: Item[]): Html {
   const demandas = demandasDoSeletor(ctx);
   const opcao = (p: Page): Html => html`<option value="${ctx.href(p.route)}"${p.id === page.id && html` selected`}>${p.nome}</option>`;
@@ -368,7 +370,7 @@ function ilhaDoDiagrama(ctx: Ctx, page: Page, raias: Item[]): Html {
     'flow.tabs.label',
   )}" data-flow-tabs>${abas}</div>${resumosDasRaias(ctx, page.id, viewInicial)}<div id="flow-panel" class="flow-stage" role="tabpanel" tabindex="0" aria-labelledby="flow-tab-${abaInicial}" data-flow-stage${linguaDoGuia(ctx)}></div><div class="flow-legend"><h3>${ctx.t(
     'flow.legend.title',
-  )}</h3><ul>${legenda}</ul></div>${vistasExtras(ctx, page.id)}</div></div>`;
+  )}</h3><ul>${legenda}</ul></div></div>${secaoDeContexto(ctx, page.id)}${vistasExtras(ctx, page.id)}</div>`;
 }
 
 /** Link from the flow to "AI and your role" (spec ia-e-carreira-por-papel, task 5): the roles whose note marks a step of this demand. */
@@ -397,6 +399,6 @@ export function renderDemand(ctx: Ctx, page: Page): { html: Html; diagrams: numb
     [label(ctx, 'sigla'), val(ctx, d.sigla)],
     [ctx.t('col.nodes'), html`${decisoes.length}`],
     [ctx.t('col.lanes'), html`${raias.length}`],
-  ])}${section(ctx.t('s.diagrams'), diagrama ? html`<p class="muted">${ctx.t('s.diagrams.hint')}</p>${diagrama}` : html``, 'diagrams')}${diagrama ? secaoDeContexto(ctx, page.id) : null}${iaDosPapeis(ctx, decisoes)}`;
+  ])}${section(ctx.t('s.diagrams'), diagrama ? html`<p class="muted">${ctx.t('s.diagrams.hint')}</p>${diagrama}` : html``, 'diagrams')}${iaDosPapeis(ctx, decisoes)}`;
   return { html: corpo, diagrams: 0, flow: diagrama !== null };
 }

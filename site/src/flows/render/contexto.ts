@@ -45,11 +45,11 @@ export function secaoDeContexto(ctx: Ctx, demandaId: string): Html {
       const p = ctx.index.byId.get(f);
       return p ? [anchor(ctx, p, p.nome)] : [];
     });
-    return html`<li data-contexto-no="${id}" data-quando="${JSON.stringify(regra.quando)}"><h3><span${guia}>${rotulo}</span> ${['dispensado', 'faca', 'depende'].map(selo)}</h3><p class="muted">${ctx.t(
+    return html`<li data-contexto-no="${id}" data-quando="${JSON.stringify(regra.quando)}"><details><summary><h3><span${guia}>${rotulo}</span> ${['dispensado', 'faca', 'depende'].map(selo)}</h3></summary><p class="muted">${ctx.t(
       'flow.contexto.quando',
     )} ${condicao(regra)}</p><dl><dt>${ctx.t('flow.modal.dispensa.motivo')}</dt><dd${guia}>${regra.motivo}</dd><dt>${ctx.t('flow.modal.dispensa.risco')}</dt><dd${guia}>${regra.risco}</dd><dt>${ctx.t(
       'flow.modal.dispensa.recomendacao',
-    )}</dt><dd${guia}>${regra.recomendacao}</dd><dt>${ctx.t('flow.modal.dispensa.fontes')}</dt><dd>${juntar(fontes, ', ')}</dd></dl></li>`;
+    )}</dt><dd${guia}>${regra.recomendacao}</dd><dt>${ctx.t('flow.modal.dispensa.fontes')}</dt><dd>${juntar(fontes, ', ')}</dd></dl></details></li>`;
   });
   return section(
     ctx.t('s.contexto'),

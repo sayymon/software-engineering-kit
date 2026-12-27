@@ -19,6 +19,20 @@ const SIMPLES: Respostas = {
 };
 const GRANDE: Respostas = { ...SIMPLES, porte: 'grande', estrutura_do_time: 'papel_por_pessoa', complexidade_do_fluxo: 'alta', impacto: 'alto' };
 
+const COBERTAS = ['feature', 'bug', 'chore', 'infraestrutura', 'spike', 'divida_tecnica', 'teste_qa', 'documentacao', 'migracao', 'apresentacao'];
+const SEM_DISPENSA = [
+  'seguranca',
+  'incidente',
+  'descontinuacao',
+  'proposta',
+  'mentoria',
+  'projeto',
+  'programa',
+  'sustentacao_de_produto',
+  'formacao_de_time',
+  'criacao_de_unidade',
+];
+
 const dispensados = (demanda: string, respostas: Respostas): string[] =>
   gerarGrafo(doc as never, demanda)
     .nos.map((n) => n.id)
@@ -48,9 +62,23 @@ describe('contextos opostos', () => {
     ['bug', ['bug_ent_t2', 'bug_orq_c8']],
     ['chore', ['cho_orq_c4']],
     ['infraestrutura', ['inf_pla_g4']],
+    ['spike', ['spk_rec_t2']],
+    ['divida_tecnica', ['dvt_ava_t2', 'dvt_orq_c7']],
+    ['teste_qa', ['tqa_orq_c5', 'tqa_orq_c6']],
+    ['documentacao', ['doc_orq_c3']],
+    ['migracao', ['mig_orq_c5']],
+    ['apresentacao', ['apr_ens_g1', 'apr_ens_t1']],
   ])('%s: o simples dispensa a lista aprovada e o grande não dispensa nada', (demanda, esperado) => {
     expect(dispensados(demanda, SIMPLES)).toEqual(esperado);
     expect(dispensados(demanda, GRANDE)).toEqual([]);
+  });
+
+  it.each(SEM_DISPENSA)('%s: nenhum contexto dispensa passo próprio da demanda', (demanda) => {
+    expect(dispensados(demanda, SIMPLES)).toEqual([]);
+  });
+
+  it('com cliente contratante, a recomendação do spike é apresentada', () => {
+    expect(dispensados('spike', { ...SIMPLES, relacao_com_cliente: 'cliente_contratante' })).toEqual([]);
   });
 
   it('com cliente contratante, os testes integrados ficam: neles o cliente dá o aceite', () => {
@@ -62,7 +90,7 @@ describe('contextos opostos', () => {
   });
 
   it('o caminho continua do início ao fim sem os passos dispensados', () => {
-    for (const demanda of ['feature', 'bug', 'chore', 'infraestrutura']) {
+    for (const demanda of COBERTAS) {
       const fora = new Set(dispensados(demanda, SIMPLES));
       const g = gerarGrafo(doc as never, demanda);
       const segue = (id: string): string[] => {

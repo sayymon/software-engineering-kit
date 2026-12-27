@@ -15,6 +15,9 @@ test('as respostas marcam o passo dispensado na lista e no diagrama, e trocar um
   await secao.getByLabel('Impacto se der errado').selectOption('baixo');
   await expect(review).toHaveAttribute('data-estado', 'dispensado');
   await expect(review.getByText('Dispensável no seu contexto')).toBeVisible();
+  // Each rule starts closed: the name and the badge stay in view, the reason and the risk open on demand.
+  await expect(review.getByText('Um erro passa sem um segundo olhar.')).toBeHidden();
+  await review.locator('summary').press('Enter');
   await expect(review.getByText('Um erro passa sem um segundo olhar.')).toBeVisible();
   await expect(secao.getByRole('status')).toHaveText(/Dispensáveis no seu contexto: 1 de \d+\./);
   const no = page.locator('[data-flow-stage] [data-id="cho_orq_c4"]').first();
@@ -23,6 +26,12 @@ test('as respostas marcam o passo dispensado na lista e no diagrama, e trocar um
   await secao.getByLabel('Impacto se der errado').selectOption('alto');
   await expect(review).toHaveAttribute('data-estado', 'faca');
   await expect(no).not.toHaveAttribute('data-dispensado', '');
+});
+
+test('a seção vem logo abaixo do diagrama, antes das vistas da visão geral', async ({ page }) => {
+  await page.goto(`${FLUXO}#view=geral`);
+  await expect(page.locator('[data-flow-vista]')).toBeVisible();
+  await expect(page.locator('[data-flow-controls] + .contexto + [data-flow-vista]')).toHaveCount(1);
 });
 
 test.describe('sem JavaScript', () => {
