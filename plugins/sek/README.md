@@ -15,13 +15,20 @@ A direct request, such as fixing a bug in a function, does not start any of them
 
 ## Install
 
-You need Node.js 22 or newer for the local server that reads the kit.
+You need Node.js 22 or newer for the local server that reads the kit. Download it first, in a terminal:
 
-```text
-/plugin install sek --marketplace sayymon/software-engineering-kit
+```bash
+npx -y -p sek-mcp@2.10.0 node -v
 ```
 
-The first session downloads the server. If the agent says it is still starting, wait a few seconds and ask again.
+Then install the plugin and open a new session:
+
+```bash
+claude plugin marketplace add sayymon/software-engineering-kit
+claude plugin install sek@software-engineering-kit
+```
+
+Without the first command, the download happens while the agent waits for the server, and a slow machine can pass the 30-second limit. The agent may then wait 15 minutes before it tries again. If that happens, run the first command and open a new session after that time.
 
 ## Limits and privacy
 

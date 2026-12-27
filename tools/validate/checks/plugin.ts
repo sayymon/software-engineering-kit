@@ -30,6 +30,9 @@ export function problemasDoPlugin(root: string): string[] {
   const versao = servidores['sek-mcp']?.args?.map((a) => /^sek-mcp@(\d+\.\d+\.\d+)$/.exec(a)?.[1]).find(Boolean);
   if (!versao) problemas.push('.mcp.json: o sek-mcp precisa de versão exata (sek-mcp@X.Y.Z)');
   else if (maior(versao, kit)) problemas.push(`.mcp.json: sek-mcp@${versao} é maior que a versão do kit (${kit})`);
+  else
+    for (const [, citada] of ler('README.md').matchAll(/sek-mcp@(\d+\.\d+\.\d+)/g))
+      if (citada !== versao) problemas.push(`README.md: cita sek-mcp@${citada}, mas o .mcp.json usa ${versao}`);
 
   const nomes = new Set(TOOLS.map((t) => t.name));
   const semMcp = new Set<string>();

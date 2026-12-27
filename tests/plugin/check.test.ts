@@ -36,6 +36,7 @@ describe('check do plugin', () => {
   it.each([
     ['versão solta', '.mcp.json', /sek-mcp@[\d.]+/, 'sek-mcp@latest', 'versão exata'],
     ['versão que ainda não saiu', '.mcp.json', /sek-mcp@[\d.]+/, 'sek-mcp@999.0.0', 'maior que a versão do kit'],
+    ['README com outra versão', 'README.md', /sek-mcp@[\d.]+/, 'sek-mcp@1.0.0', 'mas o .mcp.json usa'],
     ['ferramenta inexistente', SKILL, /`read_note`/, '`read_notes`', 'read_notes não é ferramenta'],
     ['fornecedor no texto', SKILL, /# Run a demand/, '# Run a demand with Claude', 'neutro de fornecedor'],
     ['pré-aprovação', SKILL, /name: run-demand\n/, 'name: run-demand\nallowed-tools: Bash\n', 'allowed-tools'],
