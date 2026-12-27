@@ -1,6 +1,6 @@
 # Requirements: plugin do kit para agentes de código
 
-Estado: ativa desde 2026-12-26, aprovada pelo dono. Protótipo feito (tarefa 2); o próximo passo é a rodada de evals do `sek-mcp` (tarefa 3).
+Estado: ativa desde 2026-12-26, aprovada pelo dono. As skills `clarify-demand` e `run-demand` existem e passaram num ensaio de uma execução por caso (18 de 18, em 2026-12-27); faltam a rodada completa dos evals pelo dono (tarefas 3 e 11) e a publicação.
 
 ## Objetivo
 

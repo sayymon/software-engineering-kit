@@ -14,6 +14,7 @@ import { idsLock } from './ids-lock';
 import { licenses } from './licenses';
 import { links } from './links';
 import { nivel } from './nivel';
+import { plugin } from './plugin';
 import { precos } from './precos';
 import { schema } from './schema';
 import { skills } from './skills';
@@ -41,6 +42,7 @@ export const CHECKS: Check[] = [
   precos,
   destaques,
   specs,
+  plugin,
   tipos,
   deps,
 ];
