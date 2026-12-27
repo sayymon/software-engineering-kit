@@ -37,6 +37,8 @@ export interface OpcoesDeInteracao {
   t: TraduzirInteracao;
   /** Called besides the event, when given. */
   aoAbrirNo?: (id: string) => void;
+  /** The stage entered or left the expanded screen. */
+  aoExpandir?: (expandido: boolean) => void;
 }
 
 export interface InteracaoMontada {
@@ -202,16 +204,17 @@ export function montarInteracao(palco: HTMLElement, opcoes: OpcoesDeInteracao): 
     expandir.textContent = t(valor ? 'flow.expandir.sair' : 'flow.expandir');
     expandir.setAttribute('aria-label', t(valor ? 'flow.expandir.sair.rotulo' : 'flow.expandir.rotulo'));
     expandir.setAttribute('aria-pressed', String(valor));
+    opcoes.aoExpandir?.(valor);
     if (valor)
       palco.focus(); // the stage owns the keyboard: Esc leaves the mode
     else expandir.focus();
   };
   const aoExpandirClicar = (): void => definirExpandido(!emTelaExpandida);
   expandir.addEventListener('click', aoExpandirClicar);
-  // Esc leaves the expanded screen. Only when the focus is inside the stage: the modal (a dialog outside it) keeps its own Esc.
+  // Esc leaves the expanded screen. Only when the focus is inside the stage or its bar: the modal (a dialog outside it) keeps its own Esc.
   const aoTeclarDoc = (ev: KeyboardEvent): void => {
     if (ev.key !== 'Escape' || !emTelaExpandida) return;
-    if (!palco.contains(doc.activeElement)) return;
+    if (!palco.contains(doc.activeElement) && !barra.contains(doc.activeElement)) return;
     ev.preventDefault();
     definirExpandido(false);
   };

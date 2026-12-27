@@ -37,7 +37,7 @@ De cima para baixo:
 
 1. **Sua configuração:** as respostas dadas, cada uma com botão de remover, o total de dispensáveis e "Limpar". Sem resposta, uma frase curta convida a escolher.
 2. **Contexto:** as perguntas de hoje, nos mesmos campos.
-3. **Dispensáveis no seu contexto:** só os passos que se aplicam. Cada um abre motivo, risco, recomendação e fonte, e tem "Ver no fluxo", que abre o passo.
+3. **Dispensáveis no seu contexto:** só os passos que se aplicam. Cada um abre motivo, risco, recomendação e fonte, e tem "Ver no fluxo", que destaca o passo no diagrama.
 4. **Todas as regras:** recolhido, com as que não se aplicam ou ainda dependem de resposta.
 
 ### 3. Três formas do mesmo menu
@@ -47,7 +47,7 @@ De cima para baixo:
 | Situação | Forma |
 |---|---|
 | Tela a partir de 64rem | Coluna à direita, com "Recolher menu" |
-| Tela mais estreita | Botão "Configurar" com o número de respostas; abre um painel que sobe de baixo |
+| Tela mais estreita | Botão "Configurar" junto do diagrama, com o número de respostas; abre um painel que sobe de baixo |
 | Diagrama em tela expandida | O mesmo botão, na barra flutuante; abre uma gaveta à direita |
 
 - O painel e a gaveta não bloqueiam a página: o diagrama continua visível e muda junto.
@@ -101,6 +101,7 @@ A marca e a contagem entram em 160 ms, só com opacidade. Quem pede menos movime
 | `site/src/flows/client/state.ts` | Chave `ctx` na leitura, na escrita e na normalização |
 | `site/src/flows/client/configuracao.ts` (novo) | Funções puras: texto da chave para respostas e de volta, opções inválidas, contagem por etapa, link completo |
 | `site/src/flows/client/contexto.ts` | Vira o menu: respostas vindas do endereço, lista do que se aplica, marcas e contagem |
+| `site/src/flows/client/contagem.ts` (novo) | Contagem nas abas, por cima do desenho e no texto |
 | `site/src/flows/client/menu.ts` (novo) | As três formas: recolher, painel, gaveta, foco e `Esc` |
 | `site/src/flows/client/copiar-link.ts` (novo) | Botão, confirmação e campo de reserva |
 | `site/src/flows/client/island.ts` | Liga as peças; Voltar reaplica as respostas; troca de demanda leva o contexto geral |
@@ -125,7 +126,7 @@ Nenhuma dependência nova e nenhuma requisição a mais.
 | O que | Onde |
 |---|---|
 | Leitura e escrita de `ctx`, ordem estável, opção inválida, link completo, contagem | Unidade: `tests/flow-app/state.test.ts` e `configuracao.test.ts` (novo) |
-| Voltar desfaz só a resposta; trocar de demanda leva só o contexto geral | Unidade: `tests/flow-app/island.test.ts` |
+| Voltar desfaz só a resposta; trocar de demanda leva só o contexto geral | Unidade: `tests/flow-app/contexto-ilha.test.ts` (novo) |
 | Menu ao lado do diagrama, contagem nas três formas, demanda sem regra | Navegador: `tests/browser/contexto.spec.ts` |
 | Link aberto em outro navegador, com outra visão salva, mostra a mesma tela | Navegador: `tests/browser/link-da-configuracao.spec.ts` (novo) |
 | Painel no celular, gaveta na tela expandida, foco, `Esc`, teclado | Navegador: `tests/browser/menu-da-demanda.spec.ts` (novo) |

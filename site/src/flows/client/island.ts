@@ -20,6 +20,7 @@ import { htmlDosPassos } from './passos';
 import { carregarFatos, carregarFluxo, carregarGrafo, type FatosDaPagina, type FluxoJson } from './loader';
 import { planejarDestaque } from './destaque';
 import { EVENTO_ABRIR_RAIA, EVENTO_EXPANDIR_RAIA, montarInteracao, PERSPECTIVA_TEXTO } from './interaction';
+import { montarMenu } from './menu';
 import { montarModal } from './modal';
 import { criarRenderizadorDeConteudo } from './modal-conteudo';
 import { criarBarraDeRaias } from './raias';
@@ -193,6 +194,8 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
     const seletor = raiz.querySelector<HTMLSelectElement>('[data-flow-select]');
     if (!controles || !palco || !abas) return;
     controles.hidden = false;
+    const corpo = raiz.querySelector<HTMLElement>('[data-flow-corpo]');
+    if (corpo) corpo.hidden = false;
     palco.dataset.rendered = 'false';
     rota = win.location.pathname;
 
@@ -575,7 +578,10 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
         else void lente.aplicar(lerSelecao(estado.papel), estado.min);
       },
     });
-    const contexto = montarContexto(raiz.querySelector<HTMLElement>('[data-contexto]'), palco, {
+    const secaoDoMenu = raiz.querySelector<HTMLElement>('[data-contexto]');
+    const menu = secaoDoMenu ? montarMenu(secaoDoMenu, t, win) : undefined;
+    if (menu) toolbar?.append(menu.botoes.barra);
+    const contexto = montarContexto(secaoDoMenu, raiz, palco, grafo, {
       t,
       ler: () => lerDaUrl(grafo, win).ctx,
       gravar: (ctx, modo) => {
@@ -586,6 +592,13 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
         }
         voltar.atualizar(historico.podeVoltar);
       },
+      verNoFluxo: (id) => {
+        menu?.fecharPainel();
+        // The role list has no drawing to point at: the stage comes back first.
+        if (lerDaUrl(grafo, win).vista) void desenhar(empurrar({ vista: undefined })).then(() => destacar(id));
+        else destacar(id);
+      },
+      aoMudar: (n) => menu?.contar(n),
     });
     const trocarPapel = (papel: string): void => {
       const antes = lerDaUrl(grafo, win);
@@ -611,6 +624,7 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
         doc.removeEventListener(EVENTO_PAPEIS, aoMudarPreferencia);
         lente.destruir();
         contexto.destruir();
+        menu?.destruir();
         copiar.destruir();
         passos.remove();
         abas.removeEventListener('click', aoClicar);
@@ -629,9 +643,10 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       },
     };
 
-    const interacao = montarInteracao(palco, { t });
+    const interacao = montarInteracao(palco, { t, aoExpandir: (valor) => menu?.aoExpandir(valor) });
     // The subtasks toggle sits beside "Tela expandida" (spec fluxo-de-demanda), in the bar that floats over the expanded stage.
     raiz.querySelector<HTMLElement>('.flow-zoom')?.append(barraSub.elemento);
+    if (menu) raiz.querySelector<HTMLElement>('.flow-zoom')?.append(menu.botoes.flutuante);
     aliasDaUrl(win);
     perspDesconhecida = fragmentoTemPersp(win.location.hash) && !lerDaUrl(grafo, win).persp;
     const daUrl = lerDaUrl(grafo, win);
