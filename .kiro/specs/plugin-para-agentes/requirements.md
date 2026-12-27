@@ -61,6 +61,7 @@ Lido na documentação oficial em 2026-12-26, salvo quando indicado.
 - THE `SKILL.md` SHALL guardar só procedimento. Passos, técnicas, preços e perguntas vêm do kit.
 - WHEN o `sek-mcp` está disponível, THE skill SHALL usar as ferramentas dele.
 - WHEN o `sek-mcp` não está disponível, THE skill SHALL ler o `llms.txt` e, por ele, o arquivo-fonte na tag da release, e SHALL abrir a resposta final com o aviso de leitura reduzida e o comando para instalar o servidor local.
+- WHEN o servidor está configurado mas ainda não conectou, como na primeira sessão depois da instalação, THE skill SHALL dizer que ele está iniciando e sugerir tentar de novo, em vez de pedir para instalar.
 - WHEN não há MCP nem acesso à rede, THE skill SHALL dizer que não leu o kit e SHALL NOT inventar conteúdo ou link dele.
 - WHEN `choose-tool` não consegue ler o preço no kit, THE skill SHALL dizer que não o confirmou.
 
@@ -126,7 +127,7 @@ Uma skill `clarify-demand` mínima, fora do repositório, com Claude Code 2.1.35
 - **Diretório da Anthropic:** a checagem local só recusou o README curto do protótipo e avisou que falta ícone.
 - **Não testado:** claude.ai na web, ChatGPT e Codex. Falta saber se neles a skill consegue abrir o `llms.txt`.
 
-**Em aberto para os evals:** se um pedido direto de correção de bug deve acionar `clarify-demand`. A recomendação é que não, para não atrasar quem já quer o conserto.
+**Pedido direto de correção de bug** não aciona `clarify-demand`, para não atrasar quem já quer o conserto. Os casos `nenhuma-bug-direto-*` conferem isso.
 
 ## Fora do escopo
 

@@ -106,7 +106,7 @@ O guia tem documento próprio: [guia-de-engenharia.md](guia-de-engenharia.md).
 | O site construído: tipos de página, links, busca e o contrato da API | `KIT_OUT_DIR=./dist-pt-BR npm run smoke` | ~10 s |
 | Tudo, como na CI | `npm test`, `npm run build`, `npm run smoke` e `npm run test:browser` | ~10 min |
 
-As áreas de teste são `flows`, `catalog`, `journeys`, `experience`, `common`, `conteudo` e `arquitetura` ([ADR 0006](../arquitetura/adr/0006-testes-organizados-por-area.md)). Um teste novo entra numa área de `tests/areas.ts`.
+As áreas de teste são `flows`, `catalog`, `journeys`, `experience`, `common`, `conteudo`, `mcp`, `plugin` e `arquitetura` ([ADR 0006](../arquitetura/adr/0006-testes-organizados-por-area.md)). Um teste novo entra numa área de `tests/areas.ts`.
 
 ## Abrir o pull request
 

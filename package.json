@@ -27,6 +27,7 @@
     "mcp:conteudo": "tsx tools/mcp/index.ts",
     "mcp:local": "tsx tools/mcp/local.ts",
     "mcp:eval": "tsx mcp/evals/rodar.ts",
+    "plugin:eval": "tsx tools/plugin/eval.ts",
     "specs": "tsx tools/specs/indice.ts",
     "ids:lock": "tsx tools/ids/lock.ts",
     "precos:organizar": "tsx tools/precos/organizar.ts",
