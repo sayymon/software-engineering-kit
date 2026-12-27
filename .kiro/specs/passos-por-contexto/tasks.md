@@ -9,5 +9,5 @@
 - [x] 5. Site: seção "Filtrado pelo seu contexto" com o aviso; testes no navegador.
 - [x] 6. `guide_demand`: argumentos `complexity` e `impact`, seção de filtrados com risco e recomendação; testes.
 - [x] 7. Demais demandas: regras em spike, dívida técnica, teste de QA, documentação, migração e apresentação; passos indispensáveis em segurança, incidente, migração e descontinuação.
-- [ ] 8. Medição final (o `relatorio:fluxos` já conta as regras por contexto).
+- [x] 8. Medição final (o `relatorio:fluxos` já conta as regras por contexto): 19 passos com regra de dispensa e 24 indispensáveis em 2026-12-27.
 - [ ] 9. Vindo da experiência por papel (tarefa 15, decisões D14, D16, D20, D21 e D32): filtro por `porte`, `ponto_de_partida`, `jurisdicao` e `estrutura_do_time`, com vocabulário único de `porte`; DPO no seletor de papéis só em média e grande; `niveis` da competência no checklist por nível; menus laterais do Catálogo e selo de curadoria. O que não for contexto pode sair para outra spec na revisão.

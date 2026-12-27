@@ -1,6 +1,6 @@
 # Requirements: passos e gates por contexto
 
-Estado: ativa (regras entregues em todas as demandas; faltam a medição final e a tarefa 9). Aberta em 2026-12-09 pelo dono, depois da `guide_demand` do sek-mcp (spec `servidor-mcp`, tarefa 10, PR #234).
+Estado: ativa (regras e medição final entregues em todas as demandas; falta a tarefa 9). Aberta em 2026-12-09 pelo dono, depois da `guide_demand` do sek-mcp (spec `servidor-mcp`, tarefa 10, PR #234).
 
 ## Objetivo
 
@@ -19,6 +19,12 @@ Hoje o porte não muda nenhum passo das demandas: as decisões `por_contexto` do
   - `complexidade_do_fluxo` e `impacto_da_falha` existem;
   - `risco_de_liberacao` e `severidade` existem, ligadas a demandas específicas;
   - nenhuma é variável de contexto (`contexto: true`).
+
+## Medição final (2026-12-27)
+
+- **Regras de dispensa:** 19 passos, em dez demandas e na raia comum. Na partida, nenhum.
+- **Indispensáveis:** 24 passos, em seis demandas e na raia comum.
+- **Sem dispensa própria:** dez demandas, garantidas por teste.
 
 ## Requisitos
 
