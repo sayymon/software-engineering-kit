@@ -11,12 +11,12 @@ As tarefas marcadas com **(dono)** dependem de conta, credencial ou julgamento d
 ## Fase 1: primeira entrega
 
 - [x] 4. Casos de eval de `clarify-demand` e `run-demand`, escritos antes das skills. _(critérios de aceite)_ Feito em 2026-12-27: 19 casos em `plugins/sek/evals/`, `npm run plugin:eval` e um ensaio com a skill do protótipo.
-- [ ] 5. ADR da distribuição por plugin.
-- [ ] 6. `without-mcp.md`, a partir do texto do protótipo. _(R2)_
-- [ ] 7. `plugins/sek/` com manifesto, `.mcp.json`, README e licença, e o `marketplace.json`; pastas novas no `REUSE.toml`. _(R4, R5)_
-- [ ] 8. Skill `clarify-demand`. _(R1 a R4)_
-- [ ] 9. Skill `run-demand`. _(R1 a R4)_
-- [ ] 10. Check `plugin` no `npm run validate`, com testes numa área de `tests/areas.ts`. _(R2, R4)_
+- [x] 5. ADR da distribuição por plugin. Feito em 2026-12-27.
+- [x] 6. `without-mcp.md`, a partir do texto do protótipo. _(R2)_ Feito em 2026-12-27.
+- [x] 7. `plugins/sek/` com manifesto, `.mcp.json`, README e licença, e o `marketplace.json`; pastas novas no `REUSE.toml`. _(R4, R5)_ Feito em 2026-12-27.
+- [x] 8. Skill `clarify-demand`. _(R1 a R4)_ Feito em 2026-12-27.
+- [x] 9. Skill `run-demand`. _(R1 a R4)_ Feito em 2026-12-27.
+- [x] 10. Check `plugin` no `npm run validate`, com testes numa área de `tests/areas.ts`. _(R2, R4)_ Feito em 2026-12-27.
 - [ ] 11. **(dono)** Rodar os evals e a comparação às cegas. Ajustar ou retirar a skill que não vencer.
 
 ## Fase 2: publicação

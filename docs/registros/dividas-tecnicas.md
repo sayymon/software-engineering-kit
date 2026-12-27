@@ -6,12 +6,6 @@ Prioridade: **alta** atrapalha o trabalho diário ou pode esconder defeito; **m�
 
 ## Abertas
 
-### DT-41 · Sessões simultâneas do `sek-mcp` falham com o cache vazio
-- **Prioridade:** alta
-- **Observado em:** 2026-12-27, ensaio dos evals do plugin (spec `plugin-para-agentes`, tarefa 4)
-- **Evidência:** com o `sek-mcp` 2.10.0 no Windows, quatro servidores que chamam `guide_demand` juntos sobre um cache vazio: em três de três tentativas, só um respondeu e os outros devolveram `sek-mcp: internal error`. Com o cache pronto, os quatro respondem. O `prune` de `mcp/src/cache.ts` apaga toda pasta `.v*.tmp-*`, inclusive a que outro processo ainda está preparando, e o `switchVersion` apaga e renomeia a pasta final sem trava. Atinge quem abre duas sessões logo depois de instalar ou de atualizar.
-- **Proposta:** apagar só pasta temporária antiga, aceitar a versão que outro processo já deixou pronta e cobrir com um teste de processos concorrentes.
-
 ### DT-40 · O dependency-cruiser não aceita o TypeScript 7.0
 - **Prioridade:** média
 - **Observado em:** 2026-12-24
@@ -178,6 +172,13 @@ Prioridade: **alta** atrapalha o trabalho diário ou pode esconder defeito; **m�
   - lista da categoria só pelo campo `categorias`, com os outros links sob "Citada em".
 
 ## Pagas
+
+### DT-41 · Sessões simultâneas do `sek-mcp` falham com o cache vazio
+- **Prioridade:** alta
+- **Observado em:** 2026-12-27, ensaio dos evals do plugin (spec `plugin-para-agentes`, tarefa 4)
+- **Evidência:** com o `sek-mcp` 2.10.0 no Windows, quatro servidores que chamam `guide_demand` juntos sobre um cache vazio: em três de três tentativas, só um respondeu e os outros devolveram `sek-mcp: internal error`. Com o cache pronto, os quatro respondem. O `prune` de `mcp/src/cache.ts` apaga toda pasta `.v*.tmp-*`, inclusive a que outro processo ainda está preparando, e o `switchVersion` apaga e renomeia a pasta final sem trava. Atinge quem abre duas sessões logo depois de instalar ou de atualizar.
+- **Proposta:** apagar só pasta temporária antiga, aceitar a versão que outro processo já deixou pronta e cobrir com um teste de processos concorrentes.
+- **Paga em:** 2026-12-27, PR #292. As sessões juntam os arquivos na pasta da versão em vez de trocá-la, e a limpeza só apaga pasta temporária com mais de 24 horas. Testes em `tests/mcp/cache.test.ts`. O usuário recebe a correção na release seguinte à 2.10.0.
 
 ### DT-25 · Páginas sem tradução se declaram em inglês
 - **Prioridade:** média

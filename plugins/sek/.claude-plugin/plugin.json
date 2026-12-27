@@ -1,0 +1,11 @@
+{
+  "name": "sek",
+  "displayName": "Software Engineering Kit",
+  "version": "0.1.0",
+  "description": "Turns vague requests into clear demands and leads the work step by step, with the Software Engineering Kit.",
+  "author": { "name": "Saymon Silva" },
+  "homepage": "https://sayymon.github.io/software-engineering-kit/",
+  "repository": "https://github.com/sayymon/software-engineering-kit",
+  "license": "MIT",
+  "keywords": ["software-engineering", "requirements", "workflow", "mcp"]
+}
