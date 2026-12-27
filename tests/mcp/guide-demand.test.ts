@@ -39,7 +39,26 @@ const PROPOSTA = {
         { id: 'prp_pre_t1_st2', quando: { todos: [{ var: 'tem_sla', igual: 'sim' }] } },
       ],
     },
-    { id: 'prp_pre_t2', raia: 'prp_pre', tipo: 'tarefa', rotulo: 'Comparar contratar ou construir a ferramenta de cobrança' },
+    {
+      id: 'prp_pre_t2',
+      raia: 'prp_pre',
+      tipo: 'tarefa',
+      rotulo: 'Comparar contratar ou construir a ferramenta de cobrança',
+      dispensavel_quando: [
+        {
+          quando: {
+            todos: [
+              { var: 'complexidade_do_fluxo', igual: 'baixa' },
+              { var: 'impacto', igual: 'baixo' },
+            ],
+          },
+          motivo: 'Comparar custa mais do que fazer.',
+          risco: 'Construir o que já existe.',
+          recomendacao: 'Escreva uma linha dizendo por que construir.',
+          fontes: ['tec_estimativa'],
+        },
+      ],
+    },
     { id: 'prp_orq_e1', raia: 'prp_orq', tipo: 'fim', rotulo: 'Proposta enviada' },
   ],
   nos: [
@@ -218,5 +237,28 @@ describe('economia e otimização', () => {
   it('sem dado no kit, diz que não há e não estima', async () => {
     const r = (await guiar({ demand: 'bug', role: 'dev' })).texto;
     expect(r).toContain('- No economy data in the kit for these steps; say so, and do not estimate.');
+  });
+});
+
+describe('passos dispensados pelo contexto', () => {
+  const passo = 'Comparar contratar ou construir a ferramenta de cobrança';
+  it('demanda simples: o passo sai da lista e aparece com o risco e a alternativa', async () => {
+    const { texto } = await guiar({ demand: 'proposta', role: 'pm', complexity: 'baixa', impact: 'baixo' });
+    const [antes, depois] = texto.split('## Steps your context can skip');
+    expect(antes).not.toContain(passo);
+    expect(depois).toContain(passo);
+    expect(depois).toContain('Risk: Construir o que já existe.');
+    expect(depois).toContain('Do instead: Escreva uma linha dizendo por que construir.');
+    expect(depois).toContain('the team decides');
+  });
+  it('impacto alto: nada é dispensado', async () => {
+    const { texto } = await guiar({ demand: 'proposta', role: 'pm', complexity: 'baixa', impact: 'alto' });
+    expect(texto).toContain(passo);
+    expect(texto).not.toContain('Steps your context can skip');
+  });
+  it('sem complexidade nem impacto: pede as duas, sem supor', async () => {
+    const { texto } = await guiar({ demand: 'proposta', role: 'pm' });
+    expect(texto).toContain(passo);
+    expect(texto).toMatch(/1 step\(s\) may be skipped.*complexity.*impact/);
   });
 });

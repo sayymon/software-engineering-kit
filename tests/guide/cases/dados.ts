@@ -3,7 +3,7 @@
 // Each case mutates a copy of the real guide document. Single source: do not duplicate these in the tests.
 export type Flags = { avisos?: boolean; completude?: boolean };
 type D = any; // eslint-disable-line @typescript-eslint/no-explicit-any
-export const CODES = ['CONDICAO_INVALIDA', 'CONDICAO_AUSENTE', 'VARIAVEL_ENUM_SEM_VALORES', 'VARIANTE_DUPLICADA', 'SUBTAREFA_EM_NAO_TAREFA', 'SUBTAREFA_ID_PADRAO', 'CONTEXTO_FORA_DE_GATEWAY', 'CONTEXTO_SEM_ENTRADA', 'CONTEXTO_VARIAVEL_NAO_CONTEXTUAL', 'CONTEXTO_DUPLICADO'];
+export const CODES = ['CONDICAO_INVALIDA', 'CONDICAO_AUSENTE', 'VARIAVEL_ENUM_SEM_VALORES', 'VARIANTE_DUPLICADA', 'SUBTAREFA_EM_NAO_TAREFA', 'SUBTAREFA_ID_PADRAO', 'CONTEXTO_FORA_DE_GATEWAY', 'CONTEXTO_SEM_ENTRADA', 'CONTEXTO_VARIAVEL_NAO_CONTEXTUAL', 'CONTEXTO_DUPLICADO', 'DISPENSA_DE_INDISPENSAVEL', 'DISPENSA_DE_PROTECAO', 'DISPENSA_VARIAVEL_NAO_CONTEXTUAL', 'DISPENSA_SEM_SAIDA'];
 export type Expected = { code: string; path: string; itemId: string };
 export type Case = [name: string, plant: (doc: D) => Expected];
 
@@ -12,6 +12,8 @@ export const find = <T>(list: T[], pred: (x: T) => boolean): number => {
   if (i < 0) throw new Error('no item in the real document for this planted defect');
   return i;
 };
+/** A gateway of the real guide that a context can skip. */
+const idxDispensavel = (doc: D) => find(doc.decisoes, (d: D) => d.tipo === 'bifurcacao' && d.dispensavel_quando?.length);
 /** A gateway of the real guide that varies by work context. */
 export const idxComContexto = (doc: D) => find(doc.decisoes, (d: D) => d.por_contexto?.length);
 export const varDe = (doc: D, tipo: string): D => doc.variaveis.find((v: D) => v.tipo === tipo && v.contexto !== true && (tipo !== 'enum' || v.valores?.length));
@@ -88,6 +90,32 @@ export const cases: Case[] = [
     const pc = doc.decisoes[i].por_contexto;
     pc.push({ quando: structuredClone(pc[0].quando) });
     return { code: 'CONTEXTO_DUPLICADO', path: `decisoes[${i}].por_contexto[${pc.length - 1}].quando`, itemId: doc.decisoes[i].id };
+  }],
+  ['DISPENSA_DE_INDISPENSAVEL no próprio passo', (doc) => {
+    const i = idxDispensavel(doc);
+    doc.decisoes[i].indispensavel = 'Protege dados.';
+    return { code: 'DISPENSA_DE_INDISPENSAVEL', path: `decisoes[${i}].dispensavel_quando`, itemId: doc.decisoes[i].id };
+  }],
+  ['DISPENSA_DE_INDISPENSAVEL pela raia chamada', (doc) => {
+    const i = find(doc.decisoes, (d: D) => d.tipo === 'chamada' && d.dispensavel_quando?.length);
+    doc.decisoes[find(doc.decisoes, (d: D) => d.raia === doc.decisoes[i].raia_chamada && d.tipo === 'bifurcacao')].indispensavel = 'Protege dados.';
+    return { code: 'DISPENSA_DE_INDISPENSAVEL', path: `decisoes[${i}].dispensavel_quando`, itemId: doc.decisoes[i].id };
+  }],
+  ['DISPENSA_DE_PROTECAO', (doc) => {
+    const i = idxDispensavel(doc);
+    doc.decisoes[i].aprova = 'seguranca';
+    return { code: 'DISPENSA_DE_PROTECAO', path: `decisoes[${i}].dispensavel_quando`, itemId: doc.decisoes[i].id };
+  }],
+  ['DISPENSA_VARIAVEL_NAO_CONTEXTUAL', (doc) => {
+    const i = idxDispensavel(doc);
+    const comum = varDe(doc, 'enum');
+    doc.decisoes[i].dispensavel_quando[0].quando = { todos: [{ var: comum.id, igual: comum.valores[0] }] };
+    return { code: 'DISPENSA_VARIAVEL_NAO_CONTEXTUAL', path: `decisoes[${i}].dispensavel_quando[0].quando.todos[0].var`, itemId: doc.decisoes[i].id };
+  }],
+  ['DISPENSA_SEM_SAIDA', (doc) => {
+    const i = idxDispensavel(doc);
+    delete doc.decisoes[i].dispensavel_quando[0].segue_por;
+    return { code: 'DISPENSA_SEM_SAIDA', path: `decisoes[${i}].dispensavel_quando[0].segue_por`, itemId: doc.decisoes[i].id };
   }],
 ];
 

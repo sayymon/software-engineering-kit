@@ -880,6 +880,73 @@
               ],
               "additionalProperties": false
             }
+          },
+          "dispensavel": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "quando": {
+                  "type": "string"
+                },
+                "variaveis": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "motivo": {
+                  "type": "string"
+                },
+                "risco": {
+                  "type": "string"
+                },
+                "recomendacao": {
+                  "type": "string"
+                },
+                "fontes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "nome": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "nome",
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "seguePor": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "quando",
+                "variaveis",
+                "motivo",
+                "risco",
+                "recomendacao",
+                "fontes"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "indispensavel": {
+            "type": "string"
           }
         },
         "required": [

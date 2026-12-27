@@ -87,6 +87,22 @@ export const NoApiSchema = z.object({
       }),
     )
     .optional(),
+  /** Contexts where the kit recommends skipping the step (spec passos-por-contexto): why, the risk and what to do instead. */
+  dispensavel: z
+    .array(
+      z.object({
+        quando: z.string(),
+        variaveis: z.array(z.string()),
+        motivo: z.string(),
+        risco: z.string(),
+        recomendacao: z.string(),
+        fontes: z.array(DestinoApiSchema),
+        seguePor: z.string().optional(),
+      }),
+    )
+    .optional(),
+  /** Why no context may skip this step. */
+  indispensavel: z.string().optional(),
 });
 export type NoApi = z.infer<typeof NoApiSchema>;
 

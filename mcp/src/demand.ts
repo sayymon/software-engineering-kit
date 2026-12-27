@@ -10,7 +10,17 @@ type Ref = { id?: string; nome?: string; url?: string; uso?: string; tipo?: stri
 type Condition = { var: string; igual?: string | number; diferente?: string | number; em?: (string | number)[]; maior_ou_igual?: number };
 type When = { todos?: Condition[] };
 type ContextRule = { quando?: When; exemplo?: string; aprova?: string | null };
-type Step = { id: string; raia?: string; tipo?: string; rotulo?: string; por_contexto?: ContextRule[]; subtarefas?: { id: string; quando?: When }[] };
+type SkipRule = { quando?: When; motivo?: string; risco?: string; recomendacao?: string; fontes?: string[]; segue_por?: string };
+type Step = {
+  id: string;
+  raia?: string;
+  tipo?: string;
+  rotulo?: string;
+  por_contexto?: ContextRule[];
+  dispensavel_quando?: SkipRule[];
+  indispensavel?: string;
+  subtarefas?: { id: string; quando?: When }[];
+};
 type Category = { nome?: string; catalogo?: { id: string; nome?: string; url?: string } };
 type Sub = { id: string; rotulo?: string; raci?: Raci; categorias?: Category[] };
 type Raci = Partial<Record<'R' | 'A' | 'C' | 'I', string[]>>;
@@ -72,15 +82,20 @@ export function matchDemand(flows: Record<string, Record<string, unknown>>, text
 
 const STOP = new Set(['projeto', 'produto', 'tecnologia', 'servico', 'unidade', 'time', 'tarefa', 'project', 'product', 'service']);
 
+/** The profile plus what belongs to the demand and is never saved: how complex it is and how much harm it can do. */
+export type Context = Profile & { complexity?: string; impact?: string };
+
 /** Value of a context variable in the profile, by the name the flows use. */
-function profileValue(profile: Profile, variable: string): string | undefined {
+function profileValue(profile: Context, variable: string): string | undefined {
+  if (variable === 'complexidade_do_fluxo') return profile.complexity;
+  if (variable === 'impacto') return profile.impact;
   const field = (Object.entries(CONTEXT_FIELDS).find(([, v]) => v === variable) ?? [])[0] as keyof Profile | undefined;
   const value = field ? profile[field] : undefined;
   return typeof value === 'string' ? value : undefined;
 }
 
 /** true or false when the profile decides the condition, undefined when it depends on the demand itself. */
-function evaluate(when: When | undefined, profile: Profile): boolean | undefined {
+function evaluate(when: When | undefined, profile: Context): boolean | undefined {
   const conditions = when?.todos ?? [];
   if (!conditions.length) return true;
   let unknown = false;
@@ -108,9 +123,9 @@ const describe = (when: When | undefined) =>
     )
     .join(' and ');
 
-export type DemandGuide = { text: string; demand: string; steps: number; tips: number; missing: string[] };
+export type DemandGuide = { text: string; demand: string; steps: number; tips: number; missing: string[]; skipped: string[] };
 
-export function guideDemand(raw: Record<string, unknown>, l: Lookup, guide: Guide, profile: Profile): DemandGuide {
+export function guideDemand(raw: Record<string, unknown>, l: Lookup, guide: Guide, profile: Context): DemandGuide {
   const flow = raw as unknown as Flow;
   const manifest: Manifest = l.manifest;
   const roleName = new Map(arr<Ref>(flow.papeis).map((p) => [p.id, p.nome ?? p.id]));
@@ -144,8 +159,15 @@ export function guideDemand(raw: Record<string, unknown>, l: Lookup, guide: Guid
   );
 
   // Steps of the role first, with the contextual decisions resolved by the profile.
-  const mine = steps.filter((s) => involved(nodes.get(s.id)));
-  const listed = (role ? mine : steps.filter((s) => lanes.find((x) => x.id === s.raia)?.orquestradora)).slice(0, MAX_STEPS);
+  const skipRule = (s: Step) => arr<SkipRule>(s.dispensavel_quando).find((rule) => evaluate(rule.quando, profile) === true);
+  const skipped = steps.flatMap((s) => {
+    const rule = skipRule(s);
+    return rule ? [{ s, rule }] : [];
+  });
+  const open = steps.filter((s) => !skipRule(s) && arr<SkipRule>(s.dispensavel_quando).some((rule) => evaluate(rule.quando, profile) === undefined));
+  const isSkipped = new Set(skipped.map(({ s }) => s.id));
+  const mine = steps.filter((s) => involved(nodes.get(s.id)) && !isSkipped.has(s.id));
+  const listed = (role ? mine : steps.filter((s) => lanes.find((x) => x.id === s.raia)?.orquestradora && !isSkipped.has(s.id))).slice(0, MAX_STEPS);
   const tips: string[] = [];
   out.push(role ? `## Steps of ${roleName.get(role) ?? role} (${mine.length})` : '## Main path (orchestrating lane; give a role for the steps of that role)');
   for (const s of listed) {
@@ -190,6 +212,32 @@ export function guideDemand(raw: Record<string, unknown>, l: Lookup, guide: Guid
   const otherLanes = lanes.filter((x) => !listed.some((s) => s.raia === x.id));
   if (otherLanes.length) out.push('', `Other lanes: ${otherLanes.map((x) => `${x.nome} (${x.id})`).join(', ')}.`);
 
+  // Nothing disappears silently: every step the context skips is listed with its risk and what to do instead.
+  if (skipped.length) {
+    out.push('', '## Steps your context can skip', 'A recommendation of the kit for this context; the team decides. Tell the user each risk before skipping.');
+    for (const { s, rule } of skipped) {
+      out.push(
+        `- ${s.rotulo ?? s.id} (${describe(rule.quando)})`,
+        `  - Why: ${rule.motivo}`,
+        `  - Risk: ${rule.risco}`,
+        `  - Do instead: ${rule.recomendacao}`,
+      );
+      const next = steps.find((x) => x.id === rule.segue_por);
+      if (next) out.push(`  - Continue at: ${next.rotulo ?? next.id}`);
+      const sources = arr<string>(rule.fontes).map((id) => {
+        const item = l.byId.get(id);
+        return item ? `[${item.name}](${siteUrl(manifest, item.url)})` : id;
+      });
+      if (sources.length) out.push(`  - Source: ${sources.join(', ')}`);
+    }
+  }
+  if (open.length && !(profile.complexity && profile.impact)) {
+    out.push(
+      '',
+      `${open.length} step(s) may be skipped in a simple demand. Ask the user how complex it is (complexity: baixa, media, alta) and how much harm a failure can do (impact: baixo, medio, alto), then call again.`,
+    );
+  }
+
   // Economy and optimization: always present, each tip with source and date.
   out.push('', '## Economy and optimization');
   const categories = new Map<string, Category['catalogo']>();
@@ -233,5 +281,5 @@ export function guideDemand(raw: Record<string, unknown>, l: Lookup, guide: Guid
     );
   if (tips.length) out.push(...tips);
   else out.push('- No economy data in the kit for these steps; say so, and do not estimate.');
-  return { text: out.join('\n').trim(), demand: flow.id, steps: listed.length, tips: tips.length, missing };
+  return { text: out.join('\n').trim(), demand: flow.id, steps: listed.length, tips: tips.length, missing, skipped: skipped.map(({ s }) => s.id) };
 }

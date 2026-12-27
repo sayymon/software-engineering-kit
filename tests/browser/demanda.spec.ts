@@ -72,7 +72,7 @@ test('o diagrama abre ajustado à tela, sem a legenda interna, e a página termi
   const palco = (await page.locator('[data-flow-stage]').boundingBox())!;
   expect(caixa.width).toBeLessThanOrEqual(palco.width);
   await expect(page.locator('[data-flow-stage] svg [id*="z_LEG"]')).toHaveCount(0);
-  await expect(page.locator('main h2')).toHaveText(['Diagramas', 'Referenciado por']);
+  await expect(page.locator('main h2')).toHaveText(['Diagramas', 'O que cabe no seu contexto', 'Referenciado por']);
 });
 
 test('o painel mostra os papéis cedo e leva ao passo anterior e ao próximo', async ({ page }) => {
