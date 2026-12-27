@@ -53,6 +53,7 @@ export const AREAS_DE_TESTE = {
       'experiencia-fluxo.spec.ts',
       'label-overlap.spec.ts',
       'mermaid-carga.spec.ts',
+      'rotulo-inteiro.spec.ts',
       'modal-playbook.spec.ts',
       'nucleo-engenheiro.spec.ts',
       'ordem-views.spec.ts',
