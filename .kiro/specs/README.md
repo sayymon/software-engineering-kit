@@ -4,13 +4,14 @@
 
 Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 
-## Ativa (4)
+## Ativa (5)
 
 | Spec | Detalhe |
 |---|---|
 | [autoavaliacao-com-ia-local](autoavaliacao-com-ia-local/) | ; em 2026-12-08, depois de quatro protótipos, a direção passou a ser conversa guiada com classificador por similaridade, sem modelo gerativo. |
 | [formacao-e-certificacoes](formacao-e-certificacoes/) | desde 2026-12-08, aprovada pelo dono. Levantamento em `docs/registros/pesquisas/formacao-e-certificacoes.md`. |
 | [passos-por-contexto](passos-por-contexto/) | (regras e medição final entregues em todas as demandas; falta a tarefa 9). Aberta em 2026-12-09 pelo dono, depois da `guide_demand` do sek-mcp (spec `servidor-mcp`, tarefa 10, PR #234). |
+| [plugin-para-agentes](plugin-para-agentes/) | desde 2026-12-26, aprovada pelo dono. Protótipo feito (tarefa 2); o próximo passo é a rodada de evals do `sek-mcp` (tarefa 3). |
 | [seo-e-indexacao](seo-e-indexacao/) | desde 2026-12-25, a pedido do dono. Separa o item "SEO" da spec `monetizacao-e-divulgacao`, porque a indexação demora e não depende do patrocínio. |
 
 ## Rascunho (19)

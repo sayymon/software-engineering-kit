@@ -49,3 +49,10 @@ A spec `servidor-mcp` mudou duas coisas desta decisão, ambas por decisão do do
 - **O MCP faz mais do que ler.** Além de buscar e ler por id, ele guia uma demanda pelo perfil, simula ritos, conversas e entrevistas, afere proficiência e prepara sugestões para o kit, sempre com o conteúdo do kit como dado e nada enviado sem a pessoa.
 
 O pacote se chama `sek-mcp`, com README em inglês em `mcp/README.md`, e é publicado no npm pela release com trusted publishing (`docs/operacao/publicacao.md`).
+
+## Revisão de 2026-12-26
+
+O `llms.txt` passa a ser o caminho oficial de quem não pode rodar o MCP local (decisão do dono, spec `plugin-para-agentes`). Com isso:
+- **O MCP local vem primeiro**, com o comando de instalação e a lista de ferramentas gerados do código.
+- **O link de fonte aponta o arquivo bruto** (`raw.githubusercontent.com`), que uma ferramenta de leitura abre sem montar a URL.
+- **O JSON de cada fluxo sai da lista** e vira uma linha para programas: o do `feature` tem 832 KB, grande demais para uma conversa.
