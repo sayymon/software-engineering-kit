@@ -1,6 +1,6 @@
 # Requirements: variantes de demanda por deltas e fluxos imersivos em 3D
 
-Estado: ativa desde 2026-12-27. Ideia do dono registrada em 2026-12-27, com as decisões 1 a 21 do dono no mesmo dia. O [design](design.md) e as [tarefas](tasks.md) da primeira parte (menu lateral e link), revisados pelo dono em 2026-12-27, estão em andamento.
+Estado: ativa desde 2026-12-27, por ideia do dono (decisões 1 a 21). A primeira parte (menu lateral e link compartilhável) está implementada e segue para PR; a segunda (variantes por deltas) espera design próprio.
 
 ## Ideia do dono
 
@@ -173,7 +173,7 @@ Dois deltas que tocam o mesmo item estão em um destes casos:
 2. [x] Revisão da análise pelo dono: eixos iniciais e conflitos.
 3. [x] Revisão do protótipo da tela pelo dono (aprovado) e [levantamento das variáveis](levantamento-variaveis.md).
 4. [ ] Modelo de trabalho no papel: os dois sentidos, com um time Scrum informado e com uma demanda sem time.
-5. [ ] Primeira parte da entrega 1: menu lateral e link. [Design](design.md) e [tarefas](tasks.md) escritos, revisados pelo dono; implementação em andamento.
+5. [x] Primeira parte da entrega 1: menu lateral e link. [Design](design.md) e [tarefas](tasks.md).
 6. [ ] Segunda parte da entrega 1: design e tarefas das variantes, com a feature. As demais demandas repetem a análise depois, começando por bug.
 7. [ ] Design da entrega 2, só com a entrega 1 em uso.
 

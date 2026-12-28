@@ -14,8 +14,8 @@ Segue o [design](design.md). Cada tarefa termina com a área `flows` passando (`
 - [x] 7. **Contagem por etapa** nas abas, no diagrama e no texto, com leitor de tela, sem redesenhar.
 - [x] 8. **Painel no celular e gaveta na tela expandida,** com foco e `Esc`.
 - [x] 9. **Acabamento:** transição de 160 ms, menos movimento, teclado, contraste e textos em inglês.
-- [ ] 10. **Conferência visual** com o dono no preview local: feature, chore, incidente (sem regra), celular e tela expandida, em escala de 100% e 175%.
-- [ ] 11. **Fechamento:** suíte completa, `validate`, build e smoke; PR com capturas.
+- [x] 10. **Conferência visual** com o dono no preview local: feature, chore, incidente (sem regra), celular e tela expandida, em escala de 100% e 175%.
+- [ ] 11. **Fechamento:** suíte completa, `validate`, build e smoke feitos em 2026-12-27; falta o merge do PR.
 
 ## Depende de quê
 
