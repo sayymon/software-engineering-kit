@@ -1,7 +1,7 @@
 {
   "name": "sek",
   "displayName": "Software Engineering Kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Turns vague requests into clear demands and leads the work step by step, with the Software Engineering Kit.",
   "author": { "name": "Saymon Silva" },
   "homepage": "https://sayymon.github.io/software-engineering-kit/",

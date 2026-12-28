@@ -18,7 +18,7 @@ A direct request, such as fixing a bug in a function, does not start any of them
 You need Node.js 22 or newer for the local server that reads the kit. Download it first, in a terminal:
 
 ```bash
-npx -y -p sek-mcp@2.10.0 node -v
+npx -y -p sek-mcp@2.11.0 node -v
 ```
 
 Then install the plugin and open a new session:
