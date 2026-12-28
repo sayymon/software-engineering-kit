@@ -1,5 +1,5 @@
 {
   "mcpServers": {
-    "sek-mcp": { "command": "npx", "args": ["-y", "sek-mcp@2.10.0"] }
+    "sek-mcp": { "command": "npx", "args": ["-y", "sek-mcp@2.11.0"] }
   }
 }
