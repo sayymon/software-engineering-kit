@@ -1,0 +1,55 @@
+# Eixo de variantes: IA no produto. Preenche a variável `usa_ia`; o gateway que a definia passa a confirmar.
+eixos_de_variante:
+- id: ia_produto
+  nome: IA no produto
+  pergunta: O que será entregue usa um modelo de IA?
+  selecao: uma
+  opcoes:
+  - id: com_ia
+    nome: Com IA aplicada
+    descricao: A entrega chama um modelo para gerar, classificar, buscar ou decidir.
+    preenche:
+      usa_ia: sim
+    deltas:
+    - responde: feat_spc_g1
+      segue_por: feat_spc_t1
+      motivo: A entrega usa IA.
+      fontes: [tec_evals]
+    - responde: com_evl_g1
+      segue_por: com_evl_t1
+      motivo: A entrega usa IA.
+      fontes: [tec_evals]
+    - complementa: feat_spc_t4
+      item: tecnica
+      texto: Limites do modelo, plano sem IA e pessoa no circuito
+      motivo: O modelo pode errar ou ficar fora do ar.
+      fontes: [guardrails_llm]
+    - complementa: com_dcs_t1
+      item: artefato
+      texto: Custo por uso do modelo
+      motivo: O custo cresce com o uso.
+      fontes: [controlar_custo_de_llm]
+    - complementa: com_seg_t2
+      item: tecnica
+      texto: Teste de injeção de prompt
+      motivo: O texto da pessoa pode virar instrução para o modelo.
+      fontes: [tec_teste_de_injecao_de_prompt]
+    - complementa: com_mon_t1
+      item: ferramenta
+      texto: Qualidade das respostas, custo e desvio do modelo
+      motivo: A qualidade muda sem o código mudar.
+      fontes: [tec_observabilidade_de_llm]
+  - id: sem_ia
+    nome: Sem IA
+    descricao: A entrega segue só regras definidas no código.
+    preenche:
+      usa_ia: nao
+    deltas:
+    - responde: feat_spc_g1
+      segue_por: feat_spc_g3
+      motivo: A entrega não usa IA.
+      fontes: [tec_evals]
+    - responde: com_evl_g1
+      segue_por: com_evl_e3
+      motivo: Não há modelo para avaliar.
+      fontes: [tec_evals]

@@ -30,11 +30,11 @@ Segue o [design](design.md). Cada tarefa termina com a área `flows` passando (`
 Segue o [design](design-variantes.md). Cada tarefa termina com a área afetada passando e um commit próprio.
 
 - [x] 12. **Revisão** do design, do exercício e destas tarefas pelo dono, com as quatro decisões.
-- [ ] 13. **Formato e carga:** esquema do eixo, da opção e do delta; pasta `content/guide/variantes/`; eixos aceitos na demanda. Sem conteúdo real ainda.
-- [ ] 14. **Cálculo** em `lib/flows/variantes.ts`, com testes sobre um fluxo pequeno: gate respondido, remoção, necessidade, conflito, etapa chamada e ordem de escolha.
-- [ ] 15. **Regras do `validate`,** com um defeito plantado para cada uma: id inexistente, saída inválida, indispensável removido, artefato sem origem e conflito sem regra.
-- [ ] 16. **Conteúdo dos três eixos** para a feature, com fonte em todas as regras e textos em inglês. Testes das 384 combinações e dos dois casos do exercício. Medir o tamanho dos dados da página.
-- [ ] 17. **Menu e endereço:** eixos no menu, chave `var`, link e troca de demanda.
+- [x] 13. **Formato e carga:** esquema do eixo, da opção e do delta; pasta `content/guide/variantes/`; eixos aceitos na demanda. Sem conteúdo real ainda.
+- [x] 14. **Cálculo** em `lib/flows/variantes.ts`, com testes sobre um fluxo pequeno: gate respondido, remoção, necessidade, conflito, etapa chamada e ordem de escolha.
+- [x] 15. **Regras do `validate`,** com um defeito plantado para cada uma: id inexistente, saída inválida, indispensável removido, artefato sem origem e conflito sem regra.
+- [x] 16. **Conteúdo dos três eixos** para a feature, com fonte em todas as regras. Testes das 384 combinações e dos dois casos do exercício. Tamanho medido: 10 KB a mais em 763 KB (1,3%).
+- [ ] 17. **Menu e endereço:** eixos no menu, chave `var`, link e troca de demanda. Rótulos dos eixos e das opções também em inglês.
 - [ ] 18. **Contagem e diagrama:** +N, −N, ponto de mudança, passo e etapa apagados, sem refazer o desenho.
 - [ ] 19. **O que mudou:** lista na etapa aberta, complementos por variante no passo aberto e regras em texto sem JavaScript.
 - [ ] 20. **Conflitos na tela:** marca, explicação e decisão da pessoa, guardada no endereço.

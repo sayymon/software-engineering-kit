@@ -1,0 +1,110 @@
+// SPDX-License-Identifier: MIT
+// Variants of the real guide (spec variantes-e-fluxos-3d): every combination of the three axes of the feature, the two cases of the
+// exercise (modelo-de-trabalho.md), and one planted defect per rule of the validator.
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { guideDir, loadGuideDoc } from '@lib/flows/guide';
+import { validateGuide } from '@lib/flows/guide/validate';
+import { aplicarVariantes, contarVariantes, type EixoDeVariante, type Escolhas, type FluxoBase, type RegraDeConflito } from '@lib/flows/variantes';
+import { fontesDasVariantes } from '../../tools/validate/checks/flows';
+import { root, type D } from './support/expected';
+
+const doc = loadGuideDoc(guideDir(`${root}content`)) as D;
+const schema = JSON.parse(readFileSync(`${root}schema/flows.schema.json`, 'utf8'));
+const feature = doc.demandas.find((d: D) => d.id === 'feature');
+const eixos: EixoDeVariante[] = feature.eixos_aceitos.map((id: string) => doc.eixos_de_variante.find((e: D) => e.id === id));
+const rodar = (demanda: Escolhas) =>
+  aplicarVariantes(doc as unknown as FluxoBase, 'feature', eixos, doc.conflitos_de_variantes as RegraDeConflito[], { demanda });
+
+/** Every way to answer an axis, no answer included. */
+const respostas = (e: EixoDeVariante): string[][] =>
+  e.selecao === 'uma'
+    ? [[], ...e.opcoes.map((o) => [o.id])]
+    : Array.from({ length: 2 ** e.opcoes.length }, (_, b) => e.opcoes.filter((_o, i) => (b >> i) & 1).map((o) => o.id));
+
+describe('feature with the three axes', () => {
+  const combinacoes = eixos.reduce<Record<string, string[]>[]>((acc, e) => acc.flatMap((c) => respostas(e).map((r) => ({ ...c, [e.id]: r }))), [{}]);
+
+  it('every combination reaches the outcome, keeps the protected steps and has a rule for every conflict', () => {
+    const protegidos = doc.decisoes.filter((n: D) => n.indispensavel).map((n: D) => n.id);
+    const tamanhos: number[] = [];
+    const problemas = combinacoes.flatMap((c) => {
+      const r = rodar(c);
+      tamanhos.push(r.ficam.size);
+      const falhas = [
+        ...(r.fins.has(feature.desfecho_principal) ? [] : ['sem fim']),
+        ...protegidos.filter((id: string) => r.base.has(id) && !r.ficam.has(id)),
+        ...r.conflitos.filter((x) => x.regra === undefined).map((x) => `${x.tipo} em ${x.passo}`),
+      ];
+      return falhas.map((f) => `${JSON.stringify(c)}: ${f}`);
+    });
+    expect(problemas).toEqual([]);
+    expect(combinacoes).toHaveLength(384);
+    expect([Math.min(...tamanhos), Math.max(...tamanhos)]).toEqual([114, 138]);
+  });
+
+  it.each([
+    ['sem agentes', { modo_ia: ['sem_agentes'] }, 19],
+    ['assistida', { modo_ia: ['assistida'] }, 11],
+    ['agent driven', { modo_ia: ['agent_driven'] }, 0],
+    ['sem IA', { ia_produto: ['sem_ia'] }, 4],
+    ['front', { camada: ['front'] }, 1],
+    ['back', { camada: ['back'] }, 1],
+    ['front e back', { camada: ['front', 'back'] }, 0],
+  ])('%s drops %#', (_nome, escolha, saem) => {
+    expect(rodar(escolha as Escolhas).saem.size).toBe(saem);
+  });
+
+  it('case 1 of the exercise: 123 steps, with the count per lane', () => {
+    const r = rodar({ modo_ia: ['assistida'], camada: ['back', 'mobile'], ia_produto: ['sem_ia'] });
+    expect(r.ficam.size).toBe(123);
+    const c = contarVariantes(doc as unknown as FluxoBase, r);
+    expect(c.get('feat_spc')).toEqual({ mais: 2, menos: 1, mudam: 0 });
+    expect(c.get('com_exe')).toEqual({ mais: 1, menos: 4, mudam: 0 });
+    expect(c.get('com_etg')).toEqual({ mais: 0, menos: 0, mudam: 2 });
+  });
+
+  it('case 2 of the exercise: 127 steps', () => {
+    expect(rodar({ modo_ia: ['assistida'], camada: ['front', 'back'], ia_produto: ['com_ia'] }).ficam.size).toBe(127);
+  });
+
+  it('fills the variable the guide already has', () => {
+    expect(rodar({ ia_produto: ['com_ia'] }).preenchidas).toEqual({ usa_ia: 'sim' });
+  });
+});
+
+describe('planted defects', () => {
+  const eixo = (d: D, id: string) => d.eixos_de_variante.find((e: D) => e.id === id);
+  const opcao = (d: D, e: string, o: string) => eixo(d, e).opcoes.find((x: D) => x.id === o);
+  const m = { motivo: 'Teste.', fontes: ['tec_evals'] };
+  const casos: Array<[string, (d: D) => void]> = [
+    ['REF_QUEBRADA', (d) => opcao(d, 'camada', 'back').deltas.push({ precisa: 'feat_spc_t99', ...m })],
+    ['REF_QUEBRADA', (d) => (d.conflitos_de_variantes[0].opcoes[0] = 'modo_ia:nenhuma')],
+    ['REF_QUEBRADA', (d) => (d.demandas.find((x: D) => x.id === 'bug').eixos_aceitos = ['nao_existe'])],
+    ['REF_QUEBRADA', (d) => (opcao(d, 'camada', 'dados').deltas.find((x: D) => x.papel).papel = 'ninguem')],
+    ['ID_DUPLICADO', (d) => eixo(d, 'camada').opcoes.push(structuredClone(opcao(d, 'camada', 'back')))],
+    ['VARIANTE_VALOR_INVALIDO', (d) => (opcao(d, 'ia_produto', 'com_ia').preenche.usa_ia = 'talvez')],
+    ['VARIANTE_OPERACAO', (d) => opcao(d, 'camada', 'back').deltas.push({ responde: 'feat_spc_t4', segue_por: 'feat_spc_t5', ...m })],
+    ['VARIANTE_SEM_SAIDA', (d) => (opcao(d, 'camada', 'back').deltas[0].segue_por = 'feat_spc_t4')],
+    ['VARIANTE_DE_INDISPENSAVEL', (d) => (d.decisoes.find((n: D) => n.id === 'com_evl_t1').indispensavel = 'Protege.')],
+    ['VARIANTE_SEM_FIM', (d) => opcao(d, 'ia_produto', 'sem_ia').deltas.push({ responde: 'com_mon_g1', segue_por: 'com_mon_t2', ...m })],
+    ['VARIANTE_ARTEFATO_SEM_ORIGEM', (d) => delete opcao(d, 'camada', 'front').deltas.find((x: D) => x.remove).no_lugar],
+    ['VARIANTE_CONFLITO_SEM_REGRA', (d) => d.conflitos_de_variantes.pop()],
+    ['VARIANTE_CONFLITO_SEM_REGRA', (d) => opcao(d, 'modo_ia', 'agent_driven').deltas.push({ precisa: 'com_evl_t1', ...m })],
+    ['SCHEMA', (d) => (opcao(d, 'camada', 'back').deltas[0].fontes = [])],
+    ['SCHEMA', (d) => opcao(d, 'camada', 'back').deltas.push({ complementa: 'feat_spc_t4', texto: 'sem item', ...m })],
+  ];
+  it('lists every cited source with where it is', () => {
+    const fontes = fontesDasVariantes(doc);
+    expect(fontes).toContainEqual({ onde: 'variant camada:back', fonte: 'tec_contract_testing' });
+    expect(fontes).toContainEqual({ onde: 'variant conflict agentes_e_dados', fonte: 'tec_matriz_de_alocacao' });
+  });
+  it('the real document has no issue', () => {
+    expect(validateGuide(structuredClone(doc), schema)).toEqual([]);
+  });
+  it.each(casos)('%s (case %#)', (codigo, plantar) => {
+    const copia = structuredClone(doc);
+    plantar(copia);
+    expect([...new Set(validateGuide(copia, schema).map((p) => p.code))]).toEqual([codigo]);
+  });
+});

@@ -11,6 +11,8 @@ O guia é a metodologia do kit: para cada tipo de demanda (feature, bug, inciden
 | `content/guide/catalogos/*.yaml` | O que as demandas citam por id: papéis, artefatos, variáveis, técnicas, requisitos, categorias de ferramenta, fontes e o Decisor |
 | `content/guide/comum.yaml` | Cabeçalho, versão e a ordem das demandas no site |
 | `content/guide/ritos.yaml` | Ritos: refinamento, planning, daily, review e outros |
+| `content/guide/variantes/<eixo>.yaml` | Um eixo de variantes: a pergunta, as opções e o que cada opção muda no fluxo |
+| `content/guide/variantes/conflitos.yaml` | O que vale quando duas opções mudam quem faz o mesmo passo |
 
 ## Como uma demanda é montada
 
@@ -27,11 +29,31 @@ Todo id citado precisa existir no catálogo ou na própria demanda. Por exemplo,
 2. Mude o que precisa: `rotulo`, uma subtarefa, o `papel`, as entradas e saídas.
 3. Se criou um id novo (nó, subtarefa, artefato), congele-o com `npm run ids:lock`.
 
+## Criar uma variante
+
+Uma variante diz só o que muda em relação à demanda base. Criar um eixo ou uma opção não exige mexer em código.
+
+1. Escreva o eixo em `content/guide/variantes/<eixo>.yaml`. Use `selecao: uma` ou `selecao: varias`.
+2. Em cada opção, liste os `deltas`, sempre com `motivo` e `fontes` (técnica do guia ou nota do kit):
+
+| Delta | O que faz |
+|---|---|
+| `responde` + `segue_por` | Escolhe a saída de um gate. O que só as outras saídas alcançam sai do fluxo |
+| `remove` | Tira um passo que não depende de gate. Com mais de uma saída, exige `segue_por`; se alguém ainda usa um artefato dele, exige `no_lugar` |
+| `precisa` | Garante que o passo fica, mesmo que outra opção o tire |
+| `complementa` + `item` + `texto` | Soma um artefato, uma técnica, uma ferramenta ou um rito ao passo |
+| `muda` + `item` + `texto` | Troca quem faz (`papel`), quem aprova (`aprova`) ou como se faz |
+
+3. Acrescente o id do eixo em `eixos_aceitos` da demanda.
+4. Rode `npm run validate`. Ele testa cada opção e cada par: o fluxo chega ao fim, nenhum passo indispensável sai e nenhum conflito fica sem regra.
+
+O delta aponta para o id do passo. Se o passo é de uma raia comum, a mesma regra vale para toda demanda que aceita o eixo.
+
 ## Validar
 
 | Comando | O que confere |
 |---|---|
-| `npm run validate` | Tudo, inclusive o check `flows`: o schema do guia e as 44 regras do validador ([paridade](paridade-das-regras-do-guia.md)) |
+| `npm run validate` | Tudo, inclusive o check `flows`: o schema do guia e as 44 regras do validador ([paridade](paridade-das-regras-do-guia.md)), mais as das variantes |
 | `npm run guide -- validar` | Só o guia, com erros e avisos legíveis |
 | `npm run guide -- validar --estrito` | O mesmo, mas aviso também falha |
 | `npm run guide -- rastrear <id>` | Quem produz e quem consome um artefato ou variável |

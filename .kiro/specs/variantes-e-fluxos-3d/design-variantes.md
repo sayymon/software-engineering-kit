@@ -79,7 +79,7 @@ São cinco operações:
 
 - `complementa` e `muda` também contam como precisar do passo.
 - `muda` pode trazer `papel` e `aprova`, para a página e o sek-mcp mostrarem o papel certo.
-- `fontes` aceita técnicas do guia e notas do kit, porque seis fontes destas regras são notas. A regra de Front ainda "a pesquisar" só entra depois de ter fonte.
+- `fontes` aceita técnicas do guia e notas do kit, porque seis fontes destas regras são notas. A regra de Front sobre medidas da experiência real no navegador ficou de fora, porque o kit ainda não tem fonte para ela.
 - **Criar passo novo não está no formato,** porque nenhuma regra da feature precisou. Entra quando uma demanda pedir.
 
 ### 3. Como o resultado é calculado
@@ -191,14 +191,14 @@ As regras ficam em `content/guide/variantes/conflitos.yaml`. O `validate` compar
 | `site/src/flows/client/contexto.ts`, `contagem.ts` | Seleção, +N, −N e o que mudou |
 | `site/src/flows/client/modal*.ts` | Complementos e conflitos no passo aberto |
 | `mcp/src/` | Campo `variants` e a cópia do cálculo |
-| `site/src/common/i18n/`, `content/en/` | Textos nos dois idiomas |
+| `site/src/common/i18n/` | Rótulos nos dois idiomas. Motivos e textos dos deltas seguem o resto do guia, que aparece em português na página em inglês |
 
 Nenhuma dependência nova.
 
 ## Cuidados
 
 - **Indispensável:** o `validate` falha se uma opção, ou um par, tirar um passo marcado, inclusive por gate respondido.
-- **Peso da página:** a tarefa 16 mede o tamanho dos dados da feature antes e depois. Se crescer mais de 10%, os motivos passam a ser carregados sob demanda.
+- **Peso da página:** os três eixos somam 10 KB aos 763 KB de dados da feature (1,3%), abaixo do limite de 10%. O cálculo leva cerca de 2 ms.
 - **Lente por papel:** com `muda`, o papel do passo pode ser outro, e a lente precisa usar o papel já trocado.
 - **Caminho mínimo:** passa a ser calculado sobre os passos que ficaram.
 - **Raia comum em demanda sem eixo:** a regra não se aplica, porque a demanda não aceita o eixo.

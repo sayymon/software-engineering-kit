@@ -12,6 +12,7 @@ Software Engineering Kit (repositório `software-engineering-kit`) é o guia de 
 |---|---|
 | `content/guide/comum.yaml`, `content/guide/catalogos/*.yaml` | `comum.yaml` guarda cabeçalho, `versao` e `ordem_das_demandas`. Os catálogos (papéis, artefatos, variáveis, técnicas, requisitos, ferramentas, fontes e decisor) vivem em `catalogos/` |
 | `content/guide/demandas/*.yaml` | Fluxos por demanda (feature, bug, incidente e demais), em raias |
+| `content/guide/variantes/*.yaml` | Eixos de variantes: cada opção declara só o que muda no fluxo da demanda |
 | `content/pt-BR/**`, `content/en/**` | Conteúdo (pt-BR é a fonte, en é overlay) |
 | `content/ids.lock.json` | Ids estáveis dos conceitos |
 | `schema/`, `tools/` | Esquemas, validação, build e CLI do guia |

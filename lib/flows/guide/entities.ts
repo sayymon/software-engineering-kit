@@ -71,6 +71,9 @@ const KNOWN_KEYS = new Set([
   'papeis',
   'ritos',
   'decisor_construir_comprar_assinar',
+  // Read as raw guide data by the flow page: an axis has no page of its own.
+  'eixos_de_variante',
+  'conflitos_de_variantes',
   ...Object.keys(COLLECTION_TIPO),
 ]);
 

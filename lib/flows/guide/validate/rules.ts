@@ -6,6 +6,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import type { GuideDoc } from '../index';
 import { checarDados, pyFloat, pyRepr, checarFontes, checarLigacoes, type AddIssue } from './dados';
 import { checarCoresDasRaias, checarDemandaDasRaias } from './raias';
+import { checarVariantes } from './variantes';
 export type Doc = GuideDoc;
 export type FlowIssue = { code: string; path: string; message: string; itemId?: string | null };
 
@@ -327,5 +328,7 @@ export function checkDoc(doc: Doc): FlowIssue[] {
   checarFontes(doc, ids, broken);
   checarLigacoes(doc, ids, broken, add);
   checarDados(doc, add);
+  // The variants run the flow, so they need one that is already whole.
+  if (!issues.length) checarVariantes(doc, add);
   return issues;
 }
