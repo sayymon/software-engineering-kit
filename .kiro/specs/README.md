@@ -13,7 +13,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [passos-por-contexto](passos-por-contexto/) | (regras e medição final entregues em todas as demandas; falta a tarefa 9). Aberta em 2026-12-09 pelo dono, depois da `guide_demand` do sek-mcp (spec `servidor-mcp`, tarefa 10, PR #234). |
 | [plugin-para-agentes](plugin-para-agentes/) | desde 2026-12-26, aprovada pelo dono. As skills `clarify-demand` e `run-demand` existem e passaram num ensaio de uma execução por caso (18 de 18, em 2026-12-27); faltam a rodada completa dos evals pelo dono (tarefas 3 e 11) e a publicação. |
 | [seo-e-indexacao](seo-e-indexacao/) | desde 2026-12-25, a pedido do dono. Separa o item "SEO" da spec `monetizacao-e-divulgacao`, porque a indexação demora e não depende do patrocínio. |
-| [variantes-e-fluxos-3d](variantes-e-fluxos-3d/) | desde 2026-12-27, por ideia do dono (decisões 1 a 21). A primeira parte (menu lateral e link compartilhável) está implementada e segue para PR; a segunda (variantes por deltas) espera design próprio. |
+| [variantes-e-fluxos-3d](variantes-e-fluxos-3d/) | desde 2026-12-27, por ideia do dono (decisões 1 a 25). A primeira parte (menu lateral e link compartilhável) está na main desde 2026-12-28; a segunda (variantes por deltas) tem design aprovado e está em implementação. |
 
 ## Rascunho (19)
 
