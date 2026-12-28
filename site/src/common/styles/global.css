@@ -267,21 +267,60 @@ html body.palco-demanda main .flow-app .flow-toolbar button.flow-lente__min[aria
 .flow-selos-texto { display: inline-flex; gap: 0.2rem; margin-left: 0.4rem; vertical-align: middle; }
 .flow-stage [data-dispensado] > :is(rect, polygon, circle, path, g.basic) { opacity: 0.45; stroke-dasharray: 2 5 !important; }
 .flow-stage :not(svg *)[data-dispensado] { text-decoration: line-through; }
-.contexto form { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; }
-.contexto form[hidden], .contexto [data-selo-contexto][hidden] { display: none; }
-.contexto label { display: grid; gap: 0.2rem; font-size: 0.9rem; }
-.contexto select { min-height: 2.2rem; max-width: 100%; }
-.contexto > ul { display: grid; gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
-.contexto li { padding: 0.8rem 1rem; border: 1px solid var(--color-border); border-radius: 0.5rem; }
-.contexto li[data-estado='dispensado'] { border-style: dashed; border-width: 2px; }
-.contexto li h3 { display: inline; margin: 0; font-size: 1rem; }
+/* Menu of a demand (spec variantes-e-fluxos-3d): a column beside the drawing, a panel from the bottom or a drawer over the expanded stage. */
+.contexto [hidden], .contexto[hidden] { display: none; }
+.contexto { min-width: 0; padding: 1rem 1.1rem 5rem; border: 1px solid var(--color-border); border-radius: 18px; background: var(--color-surface); }
+.contexto__topo { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.contexto h2 { margin: 0; font-size: 1.1rem; }
+.contexto h2:focus { outline: none; }
+.contexto h3 { margin: 1.1rem 0 0.5rem; font-size: 1rem; }
+.contexto form { display: grid; gap: 0.7rem; margin-top: 0.9rem; }
+.contexto label { display: grid; gap: 0.2rem; font-size: 0.9rem; color: var(--color-muted); }
+.contexto select { width: 100%; min-height: 2.4rem; padding: 0.3rem 0.6rem; font: inherit; color: var(--color-text); }
+.contexto button { cursor: pointer; }
+.contexto ul { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.contexto .contexto__escolhas { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
+.contexto__resumo { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin: 0.7rem 0; }
+.contexto__resumo p { margin: 0; }
+.contexto__topo button { white-space: nowrap; }
+.contexto__aviso { margin: 0.6rem 0; padding: 0.5rem 0.7rem; border: 1px solid currentColor; border-radius: 0.5rem; }
+.contexto li[data-contexto-no] { padding: 0.6rem 0.8rem; border: 1px solid var(--color-border); border-radius: 0.7rem; }
+.contexto li[data-estado='dispensado'] { border-style: dashed; }
+.contexto li h4 { display: inline; margin: 0; font-size: 0.95rem; }
+.contexto [data-contexto-aplicaveis] .contexto__selo { display: none; }
 .contexto summary { cursor: pointer; }
+.contexto [data-contexto-todas] { margin-top: 1.1rem; }
 .contexto details[open] > summary { margin-bottom: 0.4rem; }
-.contexto li p { margin: 0.2rem 0 0.5rem; }
-.contexto dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.15rem 0.8rem; margin: 0; }
+.contexto li p { margin: 0.2rem 0 0.5rem; font-size: 0.9rem; }
+.contexto dl { margin: 0 0 0.6rem; font-size: 0.9rem; }
 .contexto dt { color: var(--color-muted); }
-.contexto dd { margin: 0; }
-@media (max-width: 48rem) { .contexto dl { grid-template-columns: 1fr; } .contexto dd { margin-bottom: 0.3rem; } }
+.contexto dd { margin: 0 0 0.4rem; }
+.flow-corpo__palco { min-width: 0; }
+.flow-copiar { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; }
+.flow-copiar input { width: min(22rem, 100%); font: inherit; }
+.flow-app .flow-stage { scroll-margin-top: 0.8rem; }
+/* Narrow: the button sits beside the drawing. The toolbar has it on wide screens and when the role list replaces the drawing. */
+@media (max-width: 63.99rem) { .flow-app:not([data-lista]) .flow-toolbar [data-menu-botao] { display: none; } }
+@media (min-width: 64rem) {
+  .flow-zoom:not(.flow-zoom--flutuante) .flow-zoom__menu { display: none; }
+  .flow-corpo:has(> .contexto:not([hidden], [data-forma='gaveta'])) { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1rem; align-items: start; }
+  .contexto:not([data-forma='gaveta']) { position: sticky; top: 5rem; max-height: calc(100dvh - 6rem); overflow-y: auto; margin-block: 0; }
+}
+.contexto:is([data-forma='painel'], [data-forma='gaveta']) { position: fixed; z-index: 82; overflow-y: auto; overscroll-behavior: contain; margin: 0; background: var(--color-bg); box-shadow: 0 0 40px -8px rgb(0 0 0 / 0.6); }
+.contexto[data-forma='painel'] { inset: auto 0 0; max-height: 58dvh; border-radius: 18px 18px 0 0; }
+.contexto[data-forma='gaveta'] { inset: 0.8rem 0.8rem 4.8rem auto; width: min(22rem, calc(100vw - 1.6rem)); }
+.contexto:is([data-forma='painel'], [data-forma='gaveta']) .contexto__topo { position: sticky; top: -1rem; z-index: 1; margin: -1rem -1.1rem 0; padding: 0.8rem 1.1rem; background: inherit; }
+main[data-layer]:has(.contexto[data-forma='painel']:not([hidden])) { z-index: 90; }
+/* Count per lane: dashed, like the steps it counts. The sign never depends on the colour. */
+span.flow-contagem > span:first-child { display: inline-block; min-width: 1.5em; margin-inline-start: 0.4rem; padding: 0 0.45rem; border: 1px dashed currentColor; border-radius: 999px; font-size: 0.8rem; font-weight: 600; text-align: center; white-space: nowrap; }
+.flow-stage g.flow-contagem > rect { fill: #fff !important; stroke: #10131c !important; stroke-width: 1.5px !important; stroke-dasharray: 4 3; }
+.flow-stage g.flow-contagem > text { fill: #10131c !important; stroke: none !important; font: 600 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+@media (prefers-reduced-motion: no-preference) {
+  .flow-contagem, .contexto:is([data-forma='painel'], [data-forma='gaveta']) { animation: flow-surge 160ms ease-out; }
+  .flow-stage [data-id] > :is(rect, polygon, circle, path, g.basic) { transition: opacity 160ms ease-out; }
+  @keyframes flow-surge { from { opacity: 0; } }
+}
+@media print { .contexto:not([data-forma]), .contexto { position: static; max-height: none; } }
 .contexto__selo { padding: 0.1rem 0.5rem; border: 1px solid currentColor; border-radius: 999px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
 .flow-texto [data-papel-fora] { color: var(--color-muted); text-decoration-style: dotted; }
 .flow-passos { display: grid; gap: 0.5rem; padding: 0.5rem 0; }

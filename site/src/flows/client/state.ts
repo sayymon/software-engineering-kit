@@ -38,6 +38,8 @@ export interface EstadoDoFragmento {
   vista?: 'passos';
   /** `min=1`: only the minimum path of the demand stands out; the rest is greyed and leaves "Meus passos". */
   min?: boolean;
+  /** Answers of the context menu, opaque to this module (`ctx`), e.g. `porte:startup,impacto:baixo` (see configuracao.ts). */
+  ctx?: string;
   /** Catalog filters, opaque to this module (`f`), e.g. `raia:feat_ent,papel:po`. */
   f?: string;
 }
@@ -84,6 +86,7 @@ export function normalizarEstado(estado: EstadoDoFragmento, grafo: ModeloDeGrafo
   if (estado.papel) saida.papel = estado.papel;
   if (estado.vista === 'passos') saida.vista = estado.vista;
   if (estado.min) saida.min = true;
+  if (estado.ctx) saida.ctx = estado.ctx;
   if (estado.f) saida.f = estado.f;
   return saida;
 }
@@ -113,6 +116,8 @@ export function lerEstado(hash: string, grafo: ModeloDeGrafo): EstadoDoFragmento
   if (no) bruto.no = desfaz(no);
   if (view) bruto.view = desfaz(view);
   if (persp) bruto.persp = desfaz(persp);
+  const ctx = chaves.get('ctx');
+  if (ctx) bruto.ctx = desfaz(ctx);
   if (f) bruto.f = desfaz(f);
   return normalizarEstado(bruto, grafo);
 }
@@ -139,6 +144,7 @@ export function serializarEstado(estado: EstadoDoFragmento): string {
   if (estado.papel) partes.push(`papel=${seguro(estado.papel)}`);
   if (estado.vista) partes.push(`vista=${estado.vista}`);
   if (estado.min) partes.push('min=1');
+  if (estado.ctx) partes.push(`ctx=${seguro(estado.ctx)}`);
   if (estado.f) partes.push(`f=${seguro(estado.f)}`);
   return partes.join('&');
 }

@@ -187,16 +187,17 @@ html body.palco-demanda main[data-layer], html[data-visual='glass'] body.palco-d
 /* A backdrop filter on an ancestor makes position: fixed relative to it: the expanded stage and its floating bar need the viewport. */
 /* The page panel is a stacking context below the header: while the stage is expanded the panel comes to the front. */
 html body.palco-demanda main[data-layer]:has(.flow-stage--expandido) { z-index: 90; }
-html body.palco-demanda :is(.flow-toolbar, .flow-persp) select,
+html body.palco-demanda :is(.flow-toolbar, .flow-persp, .contexto) select,
 html body.palco-demanda :is(.flow-app, .flow-modal) button:not(.flow-tab):not(.flow-modal__item) { padding: 0.4rem 0.9rem; font: inherit; color: var(--color-text); background: rgba(255, 255, 255, 0.07); border: 1px solid var(--color-border); border-radius: 999px; cursor: pointer; }
 html body.palco-demanda :is(.flow-app, .flow-modal) button:not(.flow-tab):not(.flow-modal__item):is(:hover, :focus-visible) { border-color: var(--color-accent); background: rgba(255, 255, 255, 0.14); }
 html body.palco-demanda .flow-app button:disabled { opacity: 0.45; cursor: default; }
-html body.palco-demanda :is(.flow-toolbar, .flow-persp) option { color: #eef1ff; background: #0c1022; }
+html body.palco-demanda :is(.flow-toolbar, .flow-persp, .contexto) option { color: #eef1ff; background: #0c1022; }
 html body.palco-demanda .flow-tab { padding: 0.35rem 0.85rem; color: #d3daf2; border: 1px solid transparent; border-radius: 999px; }
 html body.palco-demanda .flow-tab:hover { background: rgba(255, 255, 255, 0.08); }
 html body.palco-demanda .flow-tab[aria-selected='true'] { color: #fff; background: rgba(255, 255, 255, 0.1); border-color: var(--color-accent); }
 html body.palco-demanda .flow-tab--raia[aria-selected='true'] { border-color: var(--raia-cor); background: color-mix(in srgb, var(--raia-cor) 30%, transparent); }
 html body.palco-demanda .flow-stage { background: #eef1f7; color: #10131c; border-color: rgba(160, 180, 255, 0.35); border-radius: 18px; }
+html body.palco-demanda .flow-app .contexto .contexto__escolhas button { padding: 0.2rem 0.65rem; font-size: 0.85rem; }
 /* The light stage is for the drawing; the text perspective keeps the page colours. */
 html body.palco-demanda .flow-stage[data-perspectiva="texto"] { background: var(--color-bg); color: var(--color-text); }
 html body.palco-demanda .flow-stage.flow-stage--expandido { border: 0; border-radius: 0; }
@@ -217,7 +218,7 @@ html body.palco-demanda .flow-app :focus-visible { outline: 2px solid var(--colo
 .flow-vista__desenho svg { max-width: 100%; height: auto; }
 /* Narrow screens: the controls wrap and the wide tables of the page scroll inside themselves */
 html body.palco-demanda .flow-toolbar, html body.palco-demanda .flow-controls, html body.palco-demanda .flow-zoom, html body.palco-demanda .flow-zoom__botoes { flex-wrap: wrap; }
-html body.palco-demanda :is(.flow-toolbar, .flow-persp) select { max-width: 100%; }
+html body.palco-demanda :is(.flow-toolbar, .flow-persp, .contexto) select { max-width: 100%; }
 html body.palco-demanda main table:not(.flow-mapa__tabela) { display: block; max-width: 100%; overflow-x: auto; }
 @media (max-width: 47.9rem) { html body.palco-demanda .flow-persp { margin-inline-start: 0; flex-wrap: wrap; } }
 /* The task panel: dark like the Catalogo panels */

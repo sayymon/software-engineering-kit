@@ -32,6 +32,11 @@ export class HistoricoDeViews {
     return this.pos > 0;
   }
 
+  /** Fragment of the entry the page is showing. */
+  get hashAtual(): string {
+    return (this.entradas[this.pos] as Entrada).hash;
+  }
+
   get tamanho(): number {
     return this.entradas.length;
   }

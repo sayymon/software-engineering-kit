@@ -101,6 +101,22 @@ export const CHAVES_DO_CLIENTE = [
   'flow.raias.alternador.rotulo',
   'flow.voltar',
   'flow.voltar.rotulo',
+  'flow.copiar',
+  'flow.copiar.feito',
+  'flow.copiar.campo',
+  'flow.contexto.resumo',
+  'flow.contexto.aviso',
+  'flow.contexto.aviso.um',
+  'flow.contexto.resumo.um',
+  'flow.contexto.convite',
+  'flow.contexto.tirar',
+  'flow.menu.recolher',
+  'flow.menu.configurar',
+  'flow.menu.configurar.n',
+  'flow.contagem',
+  'flow.contagem.um',
+  'flow.contagem.lido',
+  'flow.contagem.lido.um',
   'flow.cluster.label',
   'flow.sub.group',
   'flow.sub.alternador',
@@ -368,9 +384,9 @@ function ilhaDoDiagrama(ctx: Ctx, page: Page, raias: Item[]): Html {
     'flow.demand.label',
   )}</label><select id="flow-demanda" data-flow-select>${opcoes}</select></div><div class="flow-tabs" role="tablist" aria-label="${ctx.t(
     'flow.tabs.label',
-  )}" data-flow-tabs>${abas}</div>${resumosDasRaias(ctx, page.id, viewInicial)}<div id="flow-panel" class="flow-stage" role="tabpanel" tabindex="0" aria-labelledby="flow-tab-${abaInicial}" data-flow-stage${linguaDoGuia(ctx)}></div><div class="flow-legend"><h3>${ctx.t(
+  )}" data-flow-tabs>${abas}</div></div><div class="flow-corpo"><div class="flow-corpo__palco" data-flow-corpo hidden>${resumosDasRaias(ctx, page.id, viewInicial)}<div id="flow-panel" class="flow-stage" role="tabpanel" tabindex="0" aria-labelledby="flow-tab-${abaInicial}" data-flow-stage${linguaDoGuia(ctx)}></div><div class="flow-legend"><h3>${ctx.t(
     'flow.legend.title',
-  )}</h3><ul>${legenda}</ul></div></div>${secaoDeContexto(ctx, page.id)}${vistasExtras(ctx, page.id)}</div>`;
+  )}</h3><ul>${legenda}</ul></div></div>${secaoDeContexto(ctx, page.id)}</div>${vistasExtras(ctx, page.id)}</div>`;
 }
 
 /** Link from the flow to "AI and your role" (spec ia-e-carreira-por-papel, task 5): the roles whose note marks a step of this demand. */

@@ -44,6 +44,8 @@ export const AREAS_DE_TESTE = {
       'demanda.spec.ts',
       'flow-ilha.spec.ts',
       'contexto.spec.ts',
+      'link-da-configuracao.spec.ts',
+      'menu-da-demanda.spec.ts',
       'lente-papel.spec.ts',
       'demanda-troca.spec.ts',
       'diagrama-ids.spec.ts',
