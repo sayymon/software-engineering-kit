@@ -194,6 +194,7 @@ condicoes:
       - Muitos times alterando o mesmo código com ritmos de release diferentes.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "Cada time publica o próprio serviço quando quiser."
   escala_volume:
     favorece:
       - Carga previsível, atendida por escala vertical e por réplicas do mesmo processo.
@@ -201,6 +202,7 @@ condicoes:
       - Partes do sistema com picos muito distintos do restante.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "Só a parte com pico cresce, e o resto fica como está."
   orcamento:
     favorece:
       - Poucas peças de infraestrutura reduzem o custo fixo.
@@ -208,6 +210,7 @@ condicoes:
       - Orçamento que não comporta nem o banco gerenciado, caso em que um site estático basta.
     preferir:
       - "[[site_conteudo_estatico|Site de conteúdo estático]]"
+    porque: "Página pronta não precisa de servidor nem de banco."
   latencia:
     favorece:
       - Chamadas em memória entre módulos mantêm a latência baixa.
@@ -215,6 +218,7 @@ condicoes:
       - Usuários distribuídos globalmente que pedem execução próxima da borda.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "O código roda perto de cada pessoa."
   compliance_dados:
     favorece:
       - Um único banco simplifica controles de acesso, auditoria e retenção.
@@ -222,6 +226,7 @@ condicoes:
       - Isolamento por regulação entre domínios, que pede fronteiras físicas.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "Cada domínio vira um serviço, com banco e acesso próprios."
   prazo_entrega:
     favorece:
       - Convenções do framework aceleram as primeiras entregas.
@@ -229,6 +234,7 @@ condicoes:
       - Prazo curto para um conteúdo que quase não muda, caso do site estático.
     preferir:
       - "[[site_conteudo_estatico|Site de conteúdo estático]]"
+    porque: "Não há servidor nem banco para montar."
   lock_in:
     favorece:
       - Frameworks e bancos abertos mantêm a portabilidade entre provedores.

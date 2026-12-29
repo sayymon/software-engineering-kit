@@ -135,6 +135,7 @@ condicoes:
       - Time sem quem opere a infraestrutura e acompanhe novas versões de modelos.
     preferir:
       - "[[app_rag_producao|App RAG de produção]]"
+    porque: "O modelo vem por API, e o fornecedor cuida da operação e das versões."
   escala_volume:
     favorece:
       - Milhões de tokens por dia com batching contínuo.
@@ -142,6 +143,7 @@ condicoes:
       - Poucas requisições por dia, que não ocupam as GPUs.
     preferir:
       - "[[app_rag_producao|App RAG de produção]]"
+    porque: "Por API, paga-se pelo que foi usado."
   orcamento:
     favorece:
       - Custo por token cai com alta utilização das GPUs.
@@ -149,6 +151,7 @@ condicoes:
       - GPUs ociosas pagas por hora.
     preferir:
       - "[[app_rag_producao|App RAG de produção]]"
+    porque: "Por API, não há máquina parada na conta."
   latencia:
     favorece:
       - Servidores próximos dos usuários eliminam a ida a APIs externas.
@@ -156,6 +159,7 @@ condicoes:
       - Modelos grandes que não cabem na memória disponível.
     preferir:
       - "[[app_rag_producao|App RAG de produção]]"
+    porque: "Por API, a memória da máquina deixa de ser um limite seu."
   compliance_dados:
     favorece:
       - Dados e prompts ficam dentro da fronteira da organização.
@@ -170,6 +174,7 @@ condicoes:
       - Prazo que inclui dimensionar capacidade e alta disponibilidade.
     preferir:
       - "[[app_rag_producao|App RAG de produção]]"
+    porque: "Por API, capacidade e disponibilidade já estão prontas."
   lock_in:
     favorece:
       - Pesos e servidores abertos permitem trocar de modelo sem mudar de fornecedor.

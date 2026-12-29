@@ -136,6 +136,7 @@ condicoes:
       - Time sem quem acompanhe atraso de consumidores e rebalanceamentos.
     preferir:
       - "[[pipeline_dados_batch|Pipeline de dados batch]]"
+    porque: "O lote roda em horário marcado e pode ser repetido quando falha."
   escala_volume:
     favorece:
       - Milhões de eventos por segundo com particionamento por chave.
@@ -143,6 +144,7 @@ condicoes:
       - Poucos eventos por minuto, que cabem em uma fila simples.
     preferir:
       - "[[automacao_integracoes|Automação e integrações orquestradas]]"
+    porque: "Uma fila simples dá conta e custa menos para manter."
   orcamento:
     favorece:
       - Brokers abertos e autohospedados reduzem o custo por evento.
@@ -150,6 +152,7 @@ condicoes:
       - Clusters gerenciados com retenção longa elevam a fatura.
     preferir:
       - "[[pipeline_dados_batch|Pipeline de dados batch]]"
+    porque: "O lote usa máquina só enquanto roda."
   latencia:
     favorece:
       - Latência de segundos entre o evento e a decisão.
@@ -157,6 +160,7 @@ condicoes:
       - Respostas síncronas de milissegundos, que pedem uma API.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "A API responde a quem perguntou, e o streaming só entrega o evento adiante."
   compliance_dados:
     favorece:
       - Retenção e reprocessamento controlados por tópico.
@@ -171,6 +175,7 @@ condicoes:
       - Prazo curto para um time que ainda aprende o modelo de eventos.
     preferir:
       - "[[pipeline_dados_batch|Pipeline de dados batch]]"
+    porque: "O lote usa consultas que o time já conhece."
   lock_in:
     favorece:
       - O protocolo aberto de Kafka é aceito por vários provedores.

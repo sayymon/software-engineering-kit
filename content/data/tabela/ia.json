@@ -1284,7 +1284,7 @@
     "id": "cohere-rerank",
     "nome": "Cohere Rerank",
     "categorias": [
-      "Ferramentas de RAG"
+      "Reranking"
     ],
     "empresa": "Cohere",
     "url": "https://cohere.com/rerank",
@@ -1309,7 +1309,7 @@
     ],
     "destaques": [
       {
-        "categoria": "rag_categoria",
+        "categoria": "reranking",
         "nivel": "qualidade-maxima",
         "criterio": "não verificado"
       },

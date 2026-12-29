@@ -135,6 +135,7 @@ condicoes:
       - Time que depende de depuração local com estado e processos longos.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "Tudo roda num processo só, que a pessoa abre e depura na própria máquina."
   escala_volume:
     favorece:
       - Escala automática de zero a picos de milhares de execuções.
@@ -142,6 +143,7 @@ condicoes:
       - Volume alto e constante, em que servidores dedicados custam menos.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "Servidores sempre ligados saem mais baratos quando o uso não para."
   orcamento:
     favorece:
       - Pagamento por execução cobre protótipos e tráfego baixo.
@@ -149,6 +151,7 @@ condicoes:
       - Faturas imprevisíveis sem limites de concorrência.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "O servidor tem preço fixo por mês, com ou sem pico."
   latencia:
     favorece:
       - Execução na borda reduz a latência para usuários distantes.
@@ -156,6 +159,7 @@ condicoes:
       - Partida a frio em rotas críticas que exigem tempo de resposta estável.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "O serviço fica sempre no ar, então a primeira chamada não espera a partida."
   compliance_dados:
     favorece:
       - Isolamento de execução por função e permissões mínimas por rota.
@@ -163,6 +167,7 @@ condicoes:
       - Dados que não podem sair de uma região específica.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "Você escolhe a região onde o serviço e o banco ficam."
   prazo_entrega:
     favorece:
       - Primeira versão em dias, sem provisionar servidores.
@@ -170,6 +175,7 @@ condicoes:
       - Prazo que inclui migrar um sistema legado com muitas dependências.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "Um sistema legado muda por partes dentro de uma aplicação só, sem dividir tudo em funções."
   lock_in:
     favorece:
       - Padrões de HTTP e frameworks portáveis reduzem a troca de plataforma.

@@ -137,6 +137,7 @@ condicoes:
       - Time sem experiência em autenticação OAuth.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "A função fica atrás do controle de acesso que o provedor já oferece."
   escala_volume:
     favorece:
       - Muitos agentes e clientes consumindo as mesmas ferramentas.
@@ -144,6 +145,7 @@ condicoes:
       - Um consumidor único, em que uma biblioteca interna resolve.
     preferir:
       - "[[agente_ferramentas_memoria|Agente com ferramentas e memória]]"
+    porque: "A ferramenta pode ficar dentro do próprio agente, sem servidor à parte."
   orcamento:
     favorece:
       - SDKs abertos e servidores de referência reduzem o custo inicial.
@@ -158,6 +160,7 @@ condicoes:
       - Operações longas que pedem execução assíncrona e notificação.
     preferir:
       - "[[automacao_integracoes|Automação e integrações orquestradas]]"
+    porque: "A automação roda em segundo plano e avisa quando termina."
   compliance_dados:
     favorece:
       - Escopos por ferramenta e trilha de auditoria por chamada.
@@ -172,6 +175,7 @@ condicoes:
       - Prazo que ignora autenticação e limites de uso.
     preferir:
       - "[[agente_ferramentas_memoria|Agente com ferramentas e memória]]"
+    porque: "Uma ferramenta dentro do agente não abre uma porta nova na rede."
   lock_in:
     favorece:
       - O protocolo aberto torna o servidor utilizável por vários clientes.

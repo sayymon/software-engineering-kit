@@ -23,8 +23,7 @@ disponibilidade:
 ferramentas:
   - "[[chatgpt|ChatGPT]]"
 categorias:
-  - "[[modelo_fundacional|Modelo fundacional]]"
-  - "[[rag_categoria|Ferramentas de RAG]]"
+  - "[[modelo_de_embedding|Modelo de embedding]]"
 funcionalidades:
   - "[[geracao_de_embeddings|Geração de embeddings]]"
   - "[[busca_semantica|Busca semântica]]"
@@ -77,7 +76,7 @@ Sem custo de saída (embeddings). Janela máxima de entrada não consta na pági
 ## Casos de uso e funcionalidades
 - **Casos de uso:** [[geracao_de_embeddings_para_busca|Geração de embeddings para busca]], [[rag_sobre_base_de_conhecimento|RAG sobre base de conhecimento]], [[busca_semantica_em_acervos|Busca semântica em acervos]]
 - **Funcionalidades:** [[geracao_de_embeddings|Geração de embeddings]], [[busca_semantica|Busca semântica]]
-- **Categorias:** [[modelo_fundacional|Modelo fundacional]], [[rag_categoria|Ferramentas de RAG]]
+- **Categorias:** [[modelo_de_embedding|Modelo de embedding]]
 ## Alternativas
 - [[gemini_embedding_2|Gemini Embedding 2]] - alternativa de outro fornecedor
 - [[qwen3_8_27b|Qwen3.8-27B]] - alternativa de outro fornecedor

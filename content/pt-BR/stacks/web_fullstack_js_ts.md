@@ -187,6 +187,7 @@ condicoes:
       - Time com especialistas separados de backend em outra linguagem.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "Cada pessoa trabalha na linguagem que já domina."
   escala_volume:
     favorece:
       - Escala horizontal de processos sem estado atrás de um balanceador.
@@ -194,6 +195,7 @@ condicoes:
       - Carga de CPU contínua que bloqueia o laço de eventos.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "O trabalho pesado vai para uma fila, e outro processo cuida dele."
   orcamento:
     favorece:
       - Camadas gratuitas de hospedagem cobrem a validação do produto.
@@ -201,13 +203,15 @@ condicoes:
       - Faturas de plataformas gerenciadas crescem com o tráfego.
     preferir:
       - "[[site_conteudo_estatico|Site de conteúdo estático]]"
+    porque: "Se o conteúdo quase não muda, a página pronta custa pouco mesmo com muito acesso."
   latencia:
     favorece:
       - Renderização no servidor e cache de borda cobrem a maioria das telas.
     contra:
       - Operações em tempo real que exigem latência previsível de poucos milissegundos.
     preferir:
-      - "[[api_serverless_edge|API serverless e edge]]"
+      - "[[servico_rust_alto_desempenho|Serviço Rust de alto desempenho]]"
+    porque: "O tempo de resposta varia pouco, porque não há pausa para limpar a memória."
   compliance_dados:
     favorece:
       - Validação com esquemas compartilhados reduz entradas inválidas.
@@ -215,6 +219,7 @@ condicoes:
       - Dados regulados que exigem hospedagem própria e controles além da plataforma.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "A aplicação e o banco rodam no servidor que você escolher."
   prazo_entrega:
     favorece:
       - Pré-visualização por pull request e convenções de framework aceleram entregas.
@@ -222,6 +227,7 @@ condicoes:
       - Prazo curto para conteúdo quase fixo, que o site estático atende.
     preferir:
       - "[[site_conteudo_estatico|Site de conteúdo estático]]"
+    porque: "Não há servidor nem banco para montar."
   lock_in:
     favorece:
       - TypeScript e SQL mantêm a base portável entre provedores.

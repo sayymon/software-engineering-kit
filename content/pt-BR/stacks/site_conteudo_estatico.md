@@ -137,6 +137,7 @@ condicoes:
       - Fluxos de edição que exigem lógica de aplicação própria.
     preferir:
       - "[[web_fullstack_js_ts|Aplicação web full-stack em JavaScript e TypeScript]]"
+    porque: "A aplicação tem servidor, onde a regra de edição pode ficar."
   escala_volume:
     favorece:
       - Pico de acessos absorvido pela CDN sem custo de computação.
@@ -144,6 +145,7 @@ condicoes:
       - Milhões de páginas com regeneração completa lenta.
     preferir:
       - "[[web_fullstack_js_ts|Aplicação web full-stack em JavaScript e TypeScript]]"
+    porque: "Cada página é gerada quando alguém pede, e não todas de uma vez."
   orcamento:
     favorece:
       - Hospedagem estática gratuita ou de centavos por mês.
@@ -158,6 +160,7 @@ condicoes:
       - Dados que mudam a cada segundo.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "A função busca o dado na hora do pedido."
   compliance_dados:
     favorece:
       - Superfície de ataque pequena e sem banco exposto.
@@ -165,6 +168,7 @@ condicoes:
       - Dados pessoais coletados por formulários, que exigem um serviço com controles próprios.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "O dado fica num banco seu, com controle de acesso e prazo para apagar."
   prazo_entrega:
     favorece:
       - Publicação em horas com um gerador pronto e um tema.
@@ -172,6 +176,7 @@ condicoes:
       - Funcionalidades interativas complexas, que levam ao full-stack.
     preferir:
       - "[[web_fullstack_js_ts|Aplicação web full-stack em JavaScript e TypeScript]]"
+    porque: "Tela e servidor no mesmo projeto evitam juntar peças soltas."
   lock_in:
     favorece:
       - Arquivos e HTML são portáveis entre provedores.
