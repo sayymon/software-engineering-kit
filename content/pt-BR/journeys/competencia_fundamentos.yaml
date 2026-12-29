@@ -11,20 +11,28 @@ itens:
     detalhe: Decomposição, abstração
   - nome: Estruturas de dados e algoritmos
     detalhe: Trade-offs de complexidade
+    nota: "[[analise_de_complexidade|Análise de complexidade]]"
   - nome: SOLID e clean code
     detalhe: Manutenibilidade
+    nota: "[[principios_de_design|Princípios de design de software]]"
   - nome: Testes
     detalhe: Unidade, integração, contrato
+    nota: "[[teoria_de_testes|Teoria de testes]]"
   - nome: Git
     detalhe: Rebase, bisect, cherry-pick, workflows
+    nota: "[[controle_de_versao|Controle de versão]]"
   - nome: SQL e modelagem de dados
     detalhe: Relacional, índices, transações
+    nota: "[[consultas_sql|Consultas SQL]]"
   - nome: HTTP e APIs
     detalhe: Protocolos, status codes, caching
+    nota: "[[http_e_rest|HTTP e REST]]"
   - nome: Segurança básica
     detalhe: OWASP Top 10, IAM, segredos
+    nota: "[[seguranca_por_design|Segurança por design]]"
   - nome: Depuração sistemática
     detalhe: Hipótese → teste → conclusão
+    nota: "[[depuracao_sistematica|Depuração sistemática]]"
 niveis:
   - nivel: fundamental
     descricao: "Resolve problemas pequenos com código correto e testado."

@@ -1,40 +1,5 @@
 [
   {
-    "id": "git",
-    "nome": "Git",
-    "categorias": [
-      "Controle de versão e colaboração"
-    ],
-    "empresa": "Git Project",
-    "url": "https://git-scm.com/",
-    "plataformas": [
-      "linux",
-      "macos",
-      "windows",
-      "cli"
-    ],
-    "linguagens": [
-      "agnostica"
-    ],
-    "porte": [
-      "freelance",
-      "pequena",
-      "media",
-      "grande"
-    ],
-    "segmentos": [
-      "geral"
-    ],
-    "nota": "Sistema de controle de versão distribuído, base de todo fluxo de colaboração em código.",
-    "destaques": [
-      {
-        "categoria": "controle_versao_colaboracao",
-        "nivel": "essencial",
-        "criterio": "não verificado"
-      }
-    ]
-  },
-  {
     "id": "curl",
     "nome": "curl",
     "categorias": [

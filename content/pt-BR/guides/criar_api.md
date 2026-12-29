@@ -498,6 +498,8 @@ perguntasDecisao:
     eixo: time_maturidade
 objetivo: Entregar uma API com contrato versionado, protegida e observável, na abordagem (assinar, comprar ou construir) que melhor atende ao prazo, ao custo e ao controle exigidos.
 preRequisitos:
+  - "Entender métodos, códigos de resposta e contrato: [[http_e_rest|HTTP e REST]]."
+  - "Saber consultar um banco com parâmetros: [[consultas_sql|Consultas SQL]]."
   - Lista dos consumidores previstos e do que cada um precisa fazer.
   - Premissas de volume, latência, dados sensíveis, prazo e orçamento.
   - Acesso a um repositório e a um pipeline de integração contínua.
@@ -619,6 +621,9 @@ tags:
   - guia-pratico
 ---
 # Como criar uma API
+
+## Se é a primeira vez
+Faça uma API com um recurso só, na sua máquina: criar, listar, ler um e responder erro quando não existe. Valide a entrada, use parâmetros nas consultas e escreva um teste por operação. Autenticação, versão e publicação entram depois. Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
 
 ## Relacionamentos
 - **Hub:** [[hub_guides|Mapa de Guias Práticos]], [[hub_stacks|Mapa de Stacks de Engenharia]], [[hub_tools|Mapa de Ferramentas de Engenharia]] e [[hub_patterns|Mapa de Padrões de Engenharia]]

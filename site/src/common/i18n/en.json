@@ -1736,5 +1736,7 @@
   "jornadas.pais.label": "Country of the course",
   "jornadas.pais.todos": "All countries",
   "jornadas.modalidade.label": "Format of the course",
-  "jornadas.modalidade.todos": "All formats"
+  "jornadas.modalidade.todos": "All formats",
+  "jornada.prontoQuando": "You are done when",
+  "section.fundamentals.version-control": "Version control"
 }

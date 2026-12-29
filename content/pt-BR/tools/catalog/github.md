@@ -83,4 +83,5 @@ Maior plataforma de hospedagem Git com Actions, PRs e [[github_copilot|Copilot]]
 ## Relacionamentos
 - **Empresa:** [[github_inc|GitHub Inc]]
 - **Categorias:** [[controle_versao_colaboracao|Controle de versão e colaboração]]
+- **Base:** [[git|Git]]
 - **Mapa:** [[hub_tools|Mapa de Ferramentas de Engenharia]]

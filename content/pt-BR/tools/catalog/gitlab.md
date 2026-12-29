@@ -95,4 +95,5 @@ Plataforma DevSecOps que reúne hospedagem Git, gestão de projeto, CI/CD embuti
 - **Empresa:** [[gitlab_inc|GitLab Inc]]
 - **Categorias:** [[ci_cd_deploy|CI-CD e deploy]], [[controle_versao_colaboracao|Controle de versão e colaboração]]
 - **Casos de uso:** [[pipelines_de_ci_e_cd|Pipelines de CI e CD]]
+- **Base:** [[git|Git]]
 - **Mapa:** [[hub_tools|Mapa de Ferramentas de Engenharia]]

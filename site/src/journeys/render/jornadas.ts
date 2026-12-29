@@ -9,7 +9,7 @@ import { type Html, html, juntar } from '../../common/render/html';
 import { NAO_VERIFICADO } from '@lib/common/verificacao';
 import { MODALIDADES_DE_FORMACAO, NIVEIS_DE_CARGO, NIVEIS_DE_FORMACAO, TRILHAS_DE_CARGO } from '@lib/kit';
 import { rotaDaTrilha } from './carreira';
-import { nomeDoCodigo } from './notas';
+import { itemDeCompetencia, nomeDoCodigo, prontoQuando } from './notas';
 import { type Ctx, anchor, dl, inline, label, linkList, section, val } from '../../common/render/util';
 
 type RegraInvestimento = Array<{ camada: string; regra: string }>;
@@ -133,7 +133,7 @@ export function renderJourneys(ctx: Ctx): Html {
       (e) =>
         html`<li><strong>${String(e.titulo)}</strong>${e.descricao ? html`<p>${inline(ctx, String(e.descricao))}</p>` : null}${
           Array.isArray(e.itens) && e.itens.length > 0 && linkList(ctx, e.itens)
-        }</li>`,
+        }${prontoQuando(ctx, e)}</li>`,
     );
     return html`<article class="variant jornada-card" data-jornadas-item data-tipo="jornada" data-papeis="${papeisDe(d)}" data-q="${textoDeBusca(d)}"><h3>${anchor(ctx, j)}</h3>${
       d.descricao ? html`<p>${inline(ctx, String(d.descricao))}</p>` : null
@@ -154,9 +154,7 @@ export function renderJourneys(ctx: Ctx): Html {
       [label(ctx, 'estudo'), d.estudo ? inline(ctx, String(d.estudo)) : html``],
     ])}${
       itens.length > 0 &&
-      html`<details class="jornada-mais"><summary>${label(ctx, 'itens')} <span class="count">${itens.length}</span></summary><ul class="links">${itens.map(
-        (i) => html`<li><strong>${String(i.nome)}</strong>${i.detalhe && html`: ${i.detalhe}`}</li>`,
-      )}</ul></details>`
+      html`<details class="jornada-mais"><summary>${label(ctx, 'itens')} <span class="count">${itens.length}</span></summary><ul class="links">${itens.map((i) => itemDeCompetencia(ctx, i))}</ul></details>`
     }${relDaEntidade(ctx, d, 'habilidades')}${relDaEntidade(ctx, d, 'certificacoes')}</article>`;
   });
 
