@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { guideDir, hasGuide, loadGuideDoc, type GuideDoc } from '@lib/flows/guide';
 import { validateGuide } from '@lib/flows/guide/validate';
+import type { EixoDeVariante, RegraDeConflito } from '@lib/flows/variantes';
 import { fail, na, ok, type Check } from '../types';
 
 /** Strict: schema, rules, warnings (`avisos`) and completeness (`completude`) all count as problems. */
@@ -29,6 +30,18 @@ export function citacoesDeId(doc: GuideDoc): string[] {
   return achados;
 }
 
+/** Every source cited by the axes of variants and their conflict rules, with where it is. */
+export function fontesDasVariantes(doc: GuideDoc): Array<{ onde: string; fonte: string }> {
+  const { eixos_de_variante: eixos = [], conflitos_de_variantes: regras = [] } = doc as {
+    eixos_de_variante?: EixoDeVariante[];
+    conflitos_de_variantes?: RegraDeConflito[];
+  };
+  return [
+    ...eixos.flatMap((e) => e.opcoes.flatMap((o) => o.deltas.flatMap((d) => d.fontes.map((fonte) => ({ onde: `variant ${e.id}:${o.id}`, fonte }))))),
+    ...regras.flatMap((r) => r.fontes.map((fonte) => ({ onde: `variant conflict ${r.id}`, fonte }))),
+  ];
+}
+
 const LETTER: Record<string, string> = { inicio: 's', tarefa: 't', bifurcacao: 'g', chamada: 'c', fim: 'e' };
 
 export const flows: Check = {
@@ -45,6 +58,9 @@ export const flows: Check = {
     const schema = JSON.parse(readFileSync(schemaFile, 'utf8')) as object;
     problems.push(...guideProblems(doc, schema));
     for (const c of citacoesDeId(doc)) problems.push(`raw id quoted in the text, use the node label: ${c}`);
+    // Sources of the variants are techniques of the guide or notes of the kit (by id or by the id the note absorbed).
+    const conhecidos = new Set(entities.flatMap((e) => [e.id, ...((e.data.guia_ids as string[] | undefined) ?? [])]));
+    for (const { onde, fonte } of fontesDasVariantes(doc)) if (!conhecidos.has(fonte)) problems.push(`${onde}: source "${fonte}" does not exist`);
     const order = (demands.find((d) => d.id === 'comum')?.data.ordem_das_demandas as string[] | undefined) ?? [];
     for (const id of order) if (!demands.some((d) => d.id === id)) problems.push(`demand "${id}" listed in ordem_das_demandas has no flow`);
     // Practical guides (kit shape): lanes, nodes, orchestrator, calls.

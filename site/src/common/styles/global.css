@@ -269,6 +269,11 @@ html body.palco-demanda main .flow-app .flow-toolbar button.flow-lente__min[aria
 .flow-selos-texto { display: inline-flex; gap: 0.2rem; margin-left: 0.4rem; vertical-align: middle; }
 .flow-stage [data-dispensado] > :is(rect, polygon, circle, path, g.basic) { opacity: 0.45; stroke-dasharray: 2 5 !important; }
 .flow-stage :not(svg *)[data-dispensado] { text-decoration: line-through; }
+/* Left the flow with the chosen variants: in the same place, faded and dotted. */
+.flow-stage svg [data-fora] > :is(rect, polygon, circle, path, g.basic) { opacity: 0.25; stroke-dasharray: 1 6 !important; }
+.flow-stage svg [data-fora] > .label, .flow-stage svg [data-fora] > .cluster-label { opacity: 0.45; }
+.flow-stage :not(svg *)[data-fora], .flow-tab[data-fora] { opacity: 0.6; }
+.flow-stage :not(svg *)[data-fora] { text-decoration: line-through dotted; }
 /* Menu of a demand (spec variantes-e-fluxos-3d): a column beside the drawing, a panel from the bottom or a drawer over the expanded stage. */
 .contexto [hidden], .contexto[hidden] { display: none; }
 .contexto { min-width: 0; padding: 1rem 1.1rem 5rem; border: 1px solid var(--color-border); border-radius: 18px; background: var(--color-surface); }
@@ -280,6 +285,24 @@ html body.palco-demanda main .flow-app .flow-toolbar button.flow-lente__min[aria
 .contexto label { display: grid; gap: 0.2rem; font-size: 0.9rem; color: var(--color-muted); }
 .contexto select { width: 100%; min-height: 2.4rem; padding: 0.3rem 0.6rem; font: inherit; color: var(--color-text); }
 .contexto button { cursor: pointer; }
+.contexto fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.contexto legend { padding: 0; margin-bottom: 0.3rem; font-size: 0.9rem; color: var(--color-muted); }
+.contexto__opcoes { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.contexto__opcoes label { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.2rem; padding: 0.2rem 0.7rem; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-text); cursor: pointer; }
+.contexto__opcoes label:has(:checked) { border-color: currentColor; font-weight: 600; }
+.contexto__opcoes label:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.contexto [data-variantes-etapa] { margin-top: 0.9rem; font-size: 0.95rem; }
+.contexto [data-contexto-titulo] + p { margin: 0; font-size: 0.9rem; color: var(--color-muted); }
+.contexto [data-mudancas] details { margin-bottom: 0.4rem; }
+.mudancas { font-size: 0.9rem; }
+.mudancas > li { padding: 0.6rem 0.8rem; border: 1px solid var(--color-border); border-radius: 0.7rem; }
+.mudancas > li[data-mudanca='sai'] { border-style: dotted; }
+.contexto .mudancas li ul { gap: 0.1rem; margin: 0.3rem 0; }
+.contexto .mudancas p { margin: 0.3rem 0 0; }
+.contexto .mudancas .mudancas__porque { margin: 0 0 0.4rem; }
+.mudancas__conta { font-weight: 600; white-space: nowrap; }
+.mudancas__conflito { padding-inline-start: 0.6rem; border-inline-start: 3px solid currentColor; }
+.mudancas__fontes { display: block; font-size: 0.85rem; }
 .contexto ul { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
 .contexto .contexto__escolhas { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
 .contexto__resumo { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin: 0.7rem 0; }
@@ -315,7 +338,9 @@ html body.palco-demanda main .flow-app .flow-toolbar button.flow-lente__min[aria
 main[data-layer][data-menu='painel'] { z-index: 90; }
 /* Count per lane: dashed, like the steps it counts. The sign never depends on the colour. */
 span.flow-contagem > span:first-child { display: inline-block; min-width: 1.5em; margin-inline-start: 0.4rem; padding: 0 0.45rem; border: 1px dashed currentColor; border-radius: 999px; font-size: 0.8rem; font-weight: 600; text-align: center; white-space: nowrap; }
+span.flow-contagem--variante > span:first-child { border-style: solid; }
 .flow-stage g.flow-contagem > rect { fill: #fff !important; stroke: #10131c !important; stroke-width: 1.5px !important; stroke-dasharray: 4 3; }
+.flow-stage g.flow-contagem--variante > rect { stroke-dasharray: none !important; }
 .flow-stage g.flow-contagem > text { fill: #10131c !important; stroke: none !important; font: 600 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
 @media (prefers-reduced-motion: no-preference) {
   .flow-contagem, .contexto:is([data-forma='painel'], [data-forma='gaveta']) { animation: flow-surge 160ms ease-out; }

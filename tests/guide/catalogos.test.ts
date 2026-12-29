@@ -44,6 +44,7 @@ describe('real guide cut into catalogos/', () => {
   });
 
   it('keeps the merged top-level key order identical', () => {
-    expect(Object.keys(doc)).toEqual(ORDEM_ANTES);
+    // The variants came later, from their own folder, so their keys go last.
+    expect(Object.keys(doc)).toEqual([...ORDEM_ANTES, 'eixos_de_variante', 'conflitos_de_variantes']);
   });
 });

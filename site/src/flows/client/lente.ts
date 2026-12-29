@@ -276,6 +276,7 @@ export function montarLente(opcoes: {
       if (minha !== vez) return;
       const escolhidos = new Set(papeis);
       const caminho = min ? fluxo.caminhoMinimo : undefined;
+      const noFluxo = new Set(fluxo.nos.map((n) => n.id)); // the variants may have taken steps out
       const fora = caminho && foraDoCaminho(grafo, caminho);
       if (fora) fluxo = soDoCaminho(fluxo, fora);
       // A role without a part in this demand is not in its data: the preferences box lists every role by name.
@@ -326,7 +327,7 @@ export function montarLente(opcoes: {
         }),
       );
       const chave = `${caminho ? 'flow.min' : 'flow.lente'}.${passos ? (caminho ? 'papel' : 'status') : 'semPassos'}`;
-      const total = grafo.nos.filter((n) => n.tipo === 'tarefa').length;
+      const total = grafo.nos.filter((n) => n.tipo === 'tarefa' && noFluxo.has(n.id)).length;
       const texto = naLente.length ? t(chave, { nomes, n: passos }) : t('flow.min.status', { n: caminho?.tarefas ?? 0, total });
       nota.hidden = !caminho;
       nota.textContent = caminho ? t('flow.min.nota', { desfecho: grafo.nos.find((n) => n.id === caminho.desfecho)?.rotulo ?? '' }) : '';

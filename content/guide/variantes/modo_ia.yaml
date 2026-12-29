@@ -1,0 +1,84 @@
+# Eixo de variantes: modo de trabalho com IA. Cada opção declara só o que muda na demanda base (lib/flows/variantes.ts).
+eixos_de_variante:
+- id: modo_ia
+  nome: Modo de trabalho com IA
+  pergunta: Como os agentes de IA participam do trabalho?
+  selecao: uma
+  opcoes:
+  - id: sem_agentes
+    nome: Sem agentes
+    descricao: As pessoas fazem todo o trabalho.
+    deltas:
+    - responde: com_set_g1
+      segue_por: com_set_t8
+      motivo: Sem agentes, todas as tarefas são de pessoas.
+      fontes: [tec_matriz_de_alocacao]
+    - remove: com_set_t8
+      segue_por: com_set_e1
+      motivo: O plano de execução em paralelo organiza agentes, e aqui não há nenhum.
+      fontes: [tec_matriz_de_alocacao]
+    - responde: com_exe_g1
+      segue_por: com_exe_g2
+      motivo: Nenhuma decisão bloqueia agentes, porque eles não participam.
+      fontes: [tec_matriz_de_alocacao]
+    - responde: com_exe_g2
+      segue_por: com_exe_c4
+      motivo: As pessoas executam todas as tarefas.
+      fontes: [tec_matriz_de_alocacao]
+    - responde: com_exp_g1
+      segue_por: com_exp_e1
+      motivo: Não há tarefa dividida com um agente.
+      fontes: [tec_matriz_de_alocacao]
+  - id: assistida
+    nome: Assistida por IA
+    descricao: A pessoa conduz a tarefa e o agente ajuda. O agente não trabalha sozinho.
+    deltas:
+    - responde: com_exe_g1
+      segue_por: com_exe_g2
+      motivo: Nenhum agente trabalha sozinho, então nenhuma decisão fica bloqueando um.
+      fontes: [tec_agente_de_codigo]
+    - responde: com_exe_g2
+      segue_por: com_exe_c4
+      motivo: Quem executa é a pessoa, com a ajuda do agente.
+      fontes: [tec_agente_de_codigo]
+    - responde: com_exp_g1
+      segue_por: com_exp_t2
+      motivo: O par da pessoa com o agente é o modo padrão.
+      fontes: [tec_agente_de_codigo]
+    - complementa: [com_exe_t1, com_rev_t1]
+      item: tecnica
+      texto: O autor confere o código gerado antes de pedir a revisão
+      motivo: Código gerado pode parecer certo e estar errado.
+      fontes: [tec_checklist_revisao]
+  - id: agent_driven
+    nome: Agent Driven
+    descricao: Os agentes executam as tarefas. As pessoas decidem, revisam e aprovam.
+    deltas:
+    - responde: com_set_g1
+      segue_por: com_set_t4
+      motivo: Os agentes são o caminho principal da execução.
+      fontes: [tec_multi_agent]
+    - responde: com_exe_g2
+      segue_por: com_exe_c2
+      motivo: Os agentes são o caminho principal da execução.
+      fontes: [tec_multi_agent]
+    - complementa: [feat_spc_t2, feat_spc_t4, feat_alo_t1]
+      item: artefato
+      texto: Critérios que uma máquina consegue verificar e tarefas com limite de escopo
+      motivo: O agente só acerta o que está escrito.
+      fontes: [tec_spec_driven_development]
+    - muda: com_exp_t1
+      item: papel
+      texto: As pessoas decidem e revisam, e os agentes escrevem
+      motivo: Muda quem executa.
+      fontes: [tec_matriz_de_alocacao]
+    - muda: [com_rev_t1, com_rev_g1]
+      item: papel
+      texto: A revisão por agentes vem antes, e uma pessoa aprova
+      motivo: O volume de PRs cresce, e a decisão continua humana.
+      fontes: [tec_piramide_de_revisao_de_pr]
+    - complementa: [com_dea_t1, com_seg_t1]
+      item: tecnica
+      texto: Permissão mínima e teste de abuso dos agentes
+      motivo: Um agente com acesso é mais um caminho de ataque.
+      fontes: [tec_red_teaming_de_agentes]

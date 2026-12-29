@@ -1,4 +1,6 @@
-# Tasks: primeira parte, menu lateral e link compartilhável
+# Tasks: menu lateral e link; eixos e variantes
+
+## Primeira parte: menu lateral e link compartilhável (concluída)
 
 Segue o [design](design.md). Cada tarefa termina com a área `flows` passando (`npm run test:area -- flows`) e um commit próprio.
 
@@ -15,10 +17,39 @@ Segue o [design](design.md). Cada tarefa termina com a área `flows` passando (`
 - [x] 8. **Painel no celular e gaveta na tela expandida,** com foco e `Esc`.
 - [x] 9. **Acabamento:** transição de 160 ms, menos movimento, teclado, contraste e textos em inglês.
 - [x] 10. **Conferência visual** com o dono no preview local: feature, chore, incidente (sem regra), celular e tela expandida, em escala de 100% e 175%.
-- [ ] 11. **Fechamento:** suíte completa, `validate`, build e smoke feitos em 2026-12-27; falta o merge do PR.
+- [x] 11. **Fechamento:** suíte completa, `validate`, build e smoke feitos em 2026-12-27; merge em 2026-12-28 (PR #296).
 
-## Depende de quê
+### Depende de quê
 
 - As tarefas 4 e 5 dependem da 3.
 - A tarefa 7 depende da 3, e a 8 depende da 6.
 - A 4 e a 5 já entregam valor sozinhas: se o menu atrasar, o link pode ir antes.
+
+## Segunda parte: eixos e variantes por deltas
+
+Segue o [design](design-variantes.md). Cada tarefa termina com a área afetada passando e um commit próprio.
+
+- [x] 12. **Revisão** do design, do exercício e destas tarefas pelo dono, com as quatro decisões.
+- [x] 13. **Formato e carga:** esquema do eixo, da opção e do delta; pasta `content/guide/variantes/`; eixos aceitos na demanda. Sem conteúdo real ainda.
+- [x] 14. **Cálculo** em `lib/flows/variantes.ts`, com testes sobre um fluxo pequeno: gate respondido, remoção, necessidade, conflito, etapa chamada e ordem de escolha.
+- [x] 15. **Regras do `validate`,** com um defeito plantado para cada uma: id inexistente, saída inválida, indispensável removido, artefato sem origem e conflito sem regra.
+- [x] 16. **Conteúdo dos três eixos** para a feature, com fonte em todas as regras. Testes das 384 combinações e dos dois casos do exercício. Tamanho medido: 10 KB a mais em 763 KB (1,3%).
+- [x] 17. **Menu e endereço:** eixos no menu, chave `var`, link e troca de demanda. Rótulos dos eixos e das opções também em inglês.
+- [x] 18. **Contagem e diagrama:** +N, −N, ponto de mudança, passo e etapa apagados, sem refazer o desenho.
+- [x] 19. **O que mudou:** lista na etapa aberta, complementos por variante no passo aberto e regras em texto sem JavaScript.
+- [x] 20. **Conflitos na tela:** marca e explicação no passo e na lista. A decisão da pessoa, guardada no endereço, fica para quando um eixo tiver um conflito sem regra: nos três eixos, todos têm.
+- [x] 21. **Lente por papel e caminho mínimo** sobre o fluxo resultante.
+- [x] 22. **Variante só numa etapa.**
+- [x] 23. **sek-mcp:** campo `variants`, cópia do cálculo com teste de igualdade e README. As raias comuns já chegam no pacote pelo `comum.json`; o JSON da demanda ganha só os eixos.
+- [x] 24. **Conferência visual** com o dono no preview local: os dois casos do exercício, um conflito, celular, tela expandida e escala de 175%.
+- [x] 25. **Fechamento:** suíte completa, `validate`, build, smoke e PR.
+
+### Depende de quê
+
+- As tarefas 14 e 15 dependem da 13, e a 16 depende das duas.
+- As telas (17 a 22) dependem da 16. A 18 depende da 17, e a 19 e a 20 dependem da 18.
+- A 23 depende só da 16 e pode andar ao lado das telas.
+
+### Onde dá para dividir
+
+Se o PR ficar grande, o corte natural é depois da tarefa 16: formato, cálculo e conteúdo entram primeiro, sem nada novo na tela, e as telas vêm no PR seguinte.

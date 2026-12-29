@@ -40,6 +40,8 @@ export const Demanda = z.strictObject({
   caminho_passa_por: z.array(z.string()).optional(),
   caminho_evita: z.array(z.string()).optional(),
   caminho_observacao: z.string().optional(),
+  /** Axes of variants this demand takes, in the order the page asks them (spec variantes-e-fluxos-3d). */
+  eixos_aceitos: z.array(z.string()).optional(),
   /** Level in the hierarchy (spec hierarquia-de-demandas, P2): execucao when absent. */
   nivel: z.enum(['execucao', 'projeto', 'programa']).optional(),
 });

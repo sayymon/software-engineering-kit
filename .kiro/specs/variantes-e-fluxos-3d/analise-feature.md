@@ -27,6 +27,8 @@ Primeira versão, de 2026-12-27, para revisão do dono. Percorre os 138 passos d
 
 Um passo pode contar em mais de uma coluna. "Responde" quer dizer que a variante já responde a uma pergunta do fluxo.
 
+> **Correção de 2026-12-28:** a simulação do [design das variantes](design-variantes.md) mostrou que "Sem agentes" tira 19 passos, e não 18, e que "Assistida por IA" tira 11, e não 3. Os números abaixo são os da primeira leitura.
+
 ## O que a análise mostrou
 
 1. **O fluxo já tem variantes escondidas.** Nove gates são perguntas que uma variante responde no começo, como "A feature usa IA?" e "Há tarefas para agentes?". Escolhida a variante, a pessoa não precisa responder no meio do caminho.

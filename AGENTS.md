@@ -12,6 +12,7 @@ Software Engineering Kit (repositório `software-engineering-kit`) é o guia de 
 |---|---|
 | `content/guide/comum.yaml`, `content/guide/catalogos/*.yaml` | `comum.yaml` guarda cabeçalho, `versao` e `ordem_das_demandas`. Os catálogos (papéis, artefatos, variáveis, técnicas, requisitos, ferramentas, fontes e decisor) vivem em `catalogos/` |
 | `content/guide/demandas/*.yaml` | Fluxos por demanda (feature, bug, incidente e demais), em raias |
+| `content/guide/variantes/*.yaml` | Eixos de variantes: cada opção declara só o que muda no fluxo da demanda |
 | `content/pt-BR/**`, `content/en/**` | Conteúdo (pt-BR é a fonte, en é overlay) |
 | `content/ids.lock.json` | Ids estáveis dos conceitos |
 | `schema/`, `tools/` | Esquemas, validação, build e CLI do guia |
@@ -51,6 +52,7 @@ npm run precos:relatorio-auto  # junta importação, sinais, fila e propostas no
 npm run precos:frescor    # relatório de idade dos planos por segmento
 npm run precos:organizar  # move os arquivos de content/data/precos para o lugar que o layout manda
 npm run mcp:local    # prepara o sek-mcp para testar no cliente antes da publicação (cache local, sem rede) e mostra o comando claude mcp add
+npm run mcp:variantes  # copia o cálculo das variantes (lib/flows/variantes.ts) para o sek-mcp; um teste falha se a cópia ficar velha
 npm run mcp:eval     # eval das descrições do sek-mcp com um modelo Claude, só na máquina do dono (credencial do ambiente; -- --seco só conta tokens)
 npm run plugin:eval  # eval das skills do plugin sek com o Claude Code, só na máquina do dono (casos em plugins/sek/evals)
 npm run agents:sync  # regenera os agentes a partir de .agents/
