@@ -1302,7 +1302,7 @@ fontes:
     publicador: "OWASP Foundation"
     link: https://asvs.owasp.org/
     consultado_em: 2026-12-29
-    edicao: "não verificado"
+    edicao: "5.0.0"
     acesso: livre
     licenca: "não verificado"
     papel_no_kit: citada
@@ -1607,6 +1607,28 @@ fontes:
     titulo: "Confidence intervals (NIST/SEMATECH e-Handbook of Statistical Methods, 7.2.4.1)"
     publicador: "NIST"
     link: https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: owasp_threat_modeling
+    tipo: site
+    titulo: "Threat Modeling Cheat Sheet (OWASP)"
+    publicador: "OWASP"
+    link: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: threat_modeling_manifesto
+    tipo: site
+    titulo: "Threat Modeling Manifesto"
+    publicador: "Threat Modeling Manifesto Working Group"
+    link: https://www.threatmodelingmanifesto.org/
     consultado_em: 2026-12-29
     acesso: livre
     licenca: "não verificado"

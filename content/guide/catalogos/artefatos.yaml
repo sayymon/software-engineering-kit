@@ -986,6 +986,27 @@ artefatos:
     tipo: documento
     subtipo: relatorio
     status: rascunho
+  - id: modelo_de_ameacas
+    nome: "Modelo de ameaças"
+    descricao: "Escopo, fluxo de dados com as fronteiras de confiança, ameaças por categoria, controle de cada uma, teste que prova o controle, risco que sobrou e data da próxima revisão"
+    exemplo: "Recuperação de senha: 6 ameaças, 6 controles, 5 testes automáticos e 1 item de revisão; risco que sobrou: aviso por e-mail pode demorar; revisão em junho"
+    tipo: documento
+    subtipo: analise
+    status: rascunho
+  - id: politica_de_prazos_de_correcao
+    nome: "Política de prazos de correção"
+    descricao: "Tabela com o prazo máximo de correção por severidade ajustada e quem pode aceitar o risco em cada faixa. O time define os prazos com quem responde pelo negócio"
+    exemplo: "Uma linha por faixa, de crítica a baixa: prazo combinado, quem é avisado quando ele vence e quem aprova uma exceção"
+    tipo: documento
+    subtipo: especificacao
+    status: rascunho
+  - id: aceite_de_risco
+    nome: "Aceite de risco"
+    descricao: "Achado, severidade ajustada, justificativa de negócio, controle que reduz o risco enquanto isso, dono do risco (uma pessoa, não um time), quem aprovou, validade e o que faz reavaliar antes"
+    exemplo: "Falha alta num relatório interno: acesso restrito à rede da empresa como controle; dona do risco: PM de Relatórios; aprovado pelo patrocinador; vale até 30/04"
+    tipo: documento
+    subtipo: registro
+    status: rascunho
   - id: relatorio_de_custo
     nome: "Relatório de custo"
     descricao: "Custo de construir, de comprar e de assinar no curto (até 6 meses), médio (1 a 2 anos) e longo prazo (3 a 5 anos), mais o custo de não fazer, o ROI esperado e o orçamento previsto"

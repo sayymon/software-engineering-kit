@@ -910,11 +910,49 @@ tecnicas:
     como_aplicar:
     - "Calcular a nota base do vetor"
     - "Ajustar pelo contexto: exposição, dados e exploração conhecida"
-    - "Definir o prazo de correção pela faixa"
+    - "Ler o prazo de correção na política de prazos do time, pela severidade ajustada"
     resultado_esperado: "Severidade comparável entre achados, com prazo de correção."
     status: rascunho
     publico: false
-    exemplo: "CVSS 8,1 em endpoint público com exploração conhecida: correção em 72 horas."
+    exemplo: "CVSS 8,1 em endpoint público com exploração conhecida: a severidade ajustada é crítica, e o prazo sai da política de prazos de correção."
+  - id: tec_priorizacao_por_exploracao
+    nome: Priorização pela chance de exploração
+    descricao: "Ordena as vulnerabilidades pela severidade junto com a chance de exploração, o registro de exploração real, o alcance do código vulnerável e a exposição do componente."
+    quando_usar:
+    - "Há mais vulnerabilidades abertas do que o time consegue corrigir agora"
+    - "Triagem de um achado de dependência"
+    quando_evitar:
+    - "Segredo exposto ou ataque em andamento: contenha primeiro"
+    - "Falha em código próprio, que não tem registro público de exploração"
+    como_aplicar:
+    - "Calcule a severidade e ajuste pela exposição"
+    - "Consulte a probabilidade de exploração nos próximos 30 dias, publicada todo dia para cada falha conhecida"
+    - "Consulte um catálogo público de falhas já exploradas; se estiver lá, trate como crítica para o prazo"
+    - "Confira se o código vulnerável é chamado pelo sistema"
+    - "Registre os cinco fatores na classificação, para a decisão poder ser revista"
+    resultado_esperado: "Fila em que a primeira posição é a falha com mais chance de causar dano aqui, e não a de maior nota."
+    fonte_ids: [first_epss]
+    status: rascunho
+    publico: false
+    exemplo: "Falha A: nota 9,1, código nunca chamado, chance de 0,2%. Falha B: nota 7,5, em endpoint público e já explorada. A B vem primeiro."
+  - id: tec_requisitos_de_seguranca_verificaveis
+    nome: Requisitos de segurança verificáveis
+    descricao: "Escreve cada requisito de segurança como um critério que um teste ou uma revisão comprova, escolhido de um padrão de verificação pelo risco da entrega."
+    quando_usar:
+    - "Feature com interface exposta, dado sensível, autenticação ou autorização"
+    - "Contrato que pede segurança e precisa dizer como ela é comprovada"
+    quando_evitar:
+    - "Copiar o padrão inteiro para a spec, sem escolher o que se aplica"
+    como_aplicar:
+    - "Liste o que a entrega expõe e que dado ela toca"
+    - "Escolha no padrão de verificação os itens que se aplicam, no nível que o risco pede"
+    - "Escreva cada um com a condição, o comportamento esperado e a prova"
+    - "Ligue a prova a um teste automatizado ou a um item da revisão"
+    resultado_esperado: "Requisitos numerados na spec, cada um com a sua prova."
+    fonte_ids: [owasp_asvs]
+    status: rascunho
+    publico: false
+    exemplo: "R-SEC-3: o endpoint de cupom recusa o id de um comprador que não seja o do token. Prova: teste de autorização por recurso."
   - id: tec_patch_virtual
     nome: Patch virtual
     descricao: "Regra no firewall de aplicação ou no gateway que bloqueia a exploração de uma vulnerabilidade enquanto a correção no código não chega."
@@ -1404,17 +1442,18 @@ tecnicas:
     exemplo: Checkout testado com leitor de tela; o campo de cupom ganhou rótulo e a mensagem de erro passou a ser anunciada.
   - id: tec_modelagem_de_ameacas
     nome: Modelagem de ameaças
-    descricao: Análise estruturada de como um atacante poderia abusar da solução, por categoria de ameaça, antes de testar.
+    descricao: Análise estruturada de como um atacante poderia abusar da solução, por categoria de ameaça, antes de testar. A nota [[threat_modeling|Modelagem de ameaças]] traz as quatro perguntas e as seis categorias.
     quando_usar:
     - Mudança em autenticação, autorização ou dados sensíveis
     - Correção de uma vulnerabilidade
     quando_evitar:
-    - Mudança sem superfície de ataque nova
+    - Repetir o modelo inteiro quando só um componente mudou; atualize a parte afetada
     como_aplicar:
     - Desenhar o fluxo de dados e as fronteiras de confiança
     - Listar as ameaças por categoria (falsificação, adulteração, repúdio, vazamento, negação de serviço, elevação de privilégio)
     - Ligar cada ameaça a um controle e a um teste
     resultado_esperado: Lista de ameaças com controle e teste, revisada antes da liberação.
+    fonte_ids: [owasp_threat_modeling, threat_modeling_manifesto]
     status: rascunho
     publico: false
     exemplo: Recuperação de senha com 6 ameaças mapeadas; o limite de tentativas virou teste automatizado.
@@ -1581,6 +1620,12 @@ tecnicas:
     - Reduzir carga do code review
     quando_evitar:
     - Regra com muitos falsos positivos que o time passa a ignorar
+    como_aplicar:
+    - Rode no editor e em cada PR
+    - Bloqueie só o achado novo alto ou crítico; o que já existia entra na fila com prazo
+    - Marque o falso positivo com o motivo, junto do código
+    - Reveja todo mês as regras que mais geram ruído
+    resultado_esperado: PR com o resultado da análise visível para quem revisa, sem achado novo alto ou crítico.
     status: rascunho
     publico: false
     exemplo: Análise estática no pipeline encontrou um log com dado pessoal.
@@ -1873,6 +1918,12 @@ tecnicas:
     - Todo build com dependências externas
     quando_evitar:
     - 'Nunca evitar: as dependências mudam sem aviso'
+    como_aplicar:
+    - Rode em cada PR e todos os dias na versão em produção, porque a falha aparece depois da publicação
+    - Olhe também as dependências indiretas e as licenças
+    - "Priorize pelo alcance: o código vulnerável é mesmo chamado?"
+    - Atualize em lotes pequenos, com a suíte de testes
+    resultado_esperado: Lista de componentes com versão, licença e vulnerabilidade, e cada achado com decisão.
     status: rascunho
     publico: false
     exemplo: Biblioteca de datas com vulnerabilidade média atualizada para a versão corrigida.
@@ -1883,6 +1934,12 @@ tecnicas:
     - Todo commit e toda branch
     quando_evitar:
     - Nunca evitar
+    como_aplicar:
+    - Rode antes do commit, na máquina de quem desenvolve
+    - Repita em cada PR, bloqueando o merge
+    - Varra o histórico inteiro ao adotar e de tempos em tempos
+    - Segredo encontrado é trocado e revogado, e não só apagado do código
+    resultado_esperado: Nenhum segredo válido no código, na configuração ou no histórico.
     status: rascunho
     publico: false
     exemplo: Varredura no histórico da branch não encontrou tokens nem senhas.
@@ -1895,6 +1952,12 @@ tecnicas:
     - Interfaces expostas a clientes ou parceiros
     quando_evitar:
     - Componente sem interface exposta
+    como_aplicar:
+    - Rode no ambiente de testes, com dado fictício e autorização registrada
+    - Cubra as interfaces expostas, com e sem usuário autenticado
+    - Confirme cada achado à mão antes de abrir a correção
+    - Transforme o achado confirmado em teste automatizado
+    resultado_esperado: Achados confirmados com o passo a passo para reproduzir, e um teste para cada correção.
     status: rascunho
     publico: false
     exemplo: Endpoint de validação testado contra injeção, força bruta de códigos e abuso de taxa.

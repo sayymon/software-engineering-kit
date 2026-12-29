@@ -402,6 +402,8 @@ decisoes:
     proximo:
       - para: inf_orq_c5
         condicao: aprovado
+      - para: inf_orq_c5
+        condicao: aprovado_com_risco_aceito
       - para: inf_orq_c3
         condicao: reprovado
     estado: {}

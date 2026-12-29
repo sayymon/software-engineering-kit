@@ -238,18 +238,36 @@ decisoes:
     rotulo: Classificar a severidade
     condicao: ''
     proximo:
-    - para: inc_orq_c3
+    - para: inc_orq_c11
       condicao: sev1
-    - para: inc_orq_c3
+    - para: inc_orq_c11
       condicao: sev2
-    - para: inc_orq_c3
+    - para: inc_orq_c11
       condicao: sev3
     estado: {}
     entradas: [alerta_triado, impacto_confirmado, tem_slo, sinais_do_alerta, tem_sla]
-    saidas: [severidade, janela_critica, tipo_janela, contencao_restrita, orcamento_erro_estourado]
+    saidas: [severidade, janela_critica, tipo_janela, contencao_restrita, orcamento_erro_estourado, dados_pessoais_no_alcance]
     playbook: pb_inc_orq_c2
     layout:
       coluna: 2
+    status: rascunho
+    publico: false
+  - id: inc_orq_c11
+    raia: inc_orq
+    tipo: chamada
+    raia_chamada: com_prv
+    rotulo: "Avaliação de privacidade, em paralelo ao incidente"
+    condicao: ''
+    proximo:
+    - para: inc_orq_c3
+      condicao: exposicao_notificada
+    - para: inc_orq_c3
+      condicao: sem_exposicao
+    - para: inc_orq_c3
+      condicao: nao_aplicavel
+    estado: {}
+    entradas: [dados_pessoais_no_alcance]
+    playbook: pb_inc_orq_c11
     status: rascunho
     publico: false
   - id: inc_orq_c3
@@ -589,6 +607,12 @@ decisoes:
     estado: {}
     entradas: [sinais_do_alerta, alerta_triado]
     saidas: [evidencias_preservadas, linha_do_tempo_do_incidente]
+    ligacoes:
+    - demanda_destino: seguranca
+      para: sec_orq_s0
+      condicao: "há sinal de causa maliciosa"
+      tipo: aciona
+      rotulo: "Segurança investiga em paralelo"
     subtarefas:
       - id: inc_tri_t3_st1
         categorias_ferramenta: [cf_rastreio_de_tarefas]
@@ -686,16 +710,16 @@ decisoes:
     estado:
       severidade: sev1|sev2|sev3
     entradas: [alerta_triado, impacto_confirmado, tem_slo, tem_sla]
-    saidas: [raio_de_impacto, severidade, justificativa_da_severidade, orcamento_erro_estourado]
+    saidas: [raio_de_impacto, severidade, justificativa_da_severidade, orcamento_erro_estourado, dados_pessoais_no_alcance]
     subtarefas:
       - id: inc_cls_t1_st1
         categorias_ferramenta: [cf_observabilidade]
         exemplo: "Compras afetadas: 8 mil nos últimos 15 minutos, em 3 países, com cerca de 12% das tentativas de pagamento falhando."
-        rotulo: "Estimar o raio de impacto"
+        rotulo: "Estimar o raio de impacto e dizer se há dados pessoais no alcance"
         papel: sre
         apoio: [dev]
         entradas: [alerta_triado, impacto_confirmado]
-        saidas: [raio_de_impacto]
+        saidas: [raio_de_impacto, dados_pessoais_no_alcance]
         tecnicas:
           - tecnica: tec_blast_radius
             uso: obrigatoria
@@ -2399,7 +2423,7 @@ decisoes:
     estado:
       severidade: sev1|sev2
     entradas: [linha_do_tempo_do_incidente, severidade]
-    saidas: [post_mortem, impacto_no_sla, diagrama_de_ishikawa]
+    saidas: [post_mortem, impacto_no_sla, diagrama_de_ishikawa, registro_de_rotacao_de_segredos, analise_de_variantes]
     subtarefas:
       - id: inc_pos_t1_st1
         categorias_ferramenta: [cf_observabilidade]
@@ -2446,6 +2470,20 @@ decisoes:
             uso: obrigatoria
             porque: "mede o tempo consumido contra o compromisso e os prazos contratuais"
         exemplo: "38 minutos consumiram 88% do SLA do mês; sem violação; aviso contratual a 2 parceiros."
+        status: rascunho
+      - id: inc_pos_t1_st4
+        categorias_ferramenta: [cf_gerenciamento_de_segredos]
+        rotulo: "Confirmar a troca dos segredos e procurar a mesma falha em outros lugares"
+        papel: seguranca
+        apoio: [devops]
+        descricao: "Só quando a causa foi maliciosa ou quando uma credencial esteve envolvida."
+        entradas: [linha_do_tempo_do_incidente, post_mortem]
+        saidas: [registro_de_rotacao_de_segredos, analise_de_variantes]
+        tecnicas:
+          - tecnica: tec_varredura_de_segredos
+            uso: recomendada
+            porque: "credencial vista por um atacante continua valendo até ser trocada"
+        exemplo: "Chave do provedor de pagamento trocada e a antiga revogada; a mesma configuração aberta foi achada em mais um serviço."
         status: rascunho
     playbook: pb_inc_pos_t1
     layout:
@@ -2627,11 +2665,16 @@ playbooks:
     status: rascunho
     publico: false
   - id: pb_inc_orq_c2
-    exemplo: "Chama a raia Classificação de severidade; «Severidade SEV1» leva a «Assumir o comando e decidir a escalada»; «Severidade SEV2» leva a «Assumir o comando e decidir a escalada»; «Severidade SEV3» leva a «Assumir o comando e decidir a escalada»."
+    exemplo: "Chama a raia Classificação de severidade; «Severidade SEV1» leva a «Avaliação de privacidade, em paralelo ao incidente»; «Severidade SEV2» leva a «Avaliação de privacidade, em paralelo ao incidente»; «Severidade SEV3» leva a «Avaliação de privacidade, em paralelo ao incidente»."
     resumo: 'Chama a raia Classificação de severidade: classificar a severidade do incidente, considerando janelas críticas. O fluxo segue pelo retorno que a raia devolver.'
     fazer:
     - 'Retornos possíveis: sev1, sev2, sev3'
     - Siga a saída que corresponde ao retorno da raia chamada
+    status: rascunho
+    publico: false
+  - id: pb_inc_orq_c11
+    exemplo: "Uma configuração errada deixou cadastros abertos: uma pessoa levanta quais e de quem, enquanto o comando do incidente é assumido."
+    resumo: "Chama a raia Avaliação de privacidade, que corre em paralelo: comece já, e siga para o próximo passo sem esperar o retorno. Retornos possíveis: exposicao_notificada, sem_exposicao, nao_aplicavel."
     status: rascunho
     publico: false
   - id: pb_inc_orq_c3

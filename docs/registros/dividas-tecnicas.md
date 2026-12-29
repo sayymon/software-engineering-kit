@@ -6,6 +6,12 @@ Prioridade: **alta** atrapalha o trabalho diário ou pode esconder defeito; **m�
 
 ## Abertas
 
+### DT-43 · Manutenção e migração não passam pelos testes de segurança
+- **Prioridade:** média
+- **Observado em:** 2026-12-29, área de segurança da spec `lacunas-por-papel`
+- **Evidência:** `content/guide/demandas/chore.yaml` e `migracao.yaml` não chamam a raia `com_seg`. Atualizar dependência é uma manutenção típica, e a análise de dependências só aparece no pipeline preparado em outra demanda. Feature, bug, infraestrutura e segurança já chamam a raia.
+- **Proposta:** decisão 7 de `areas/seguranca.md`: chamar `com_seg` nas duas demandas, ou só a parte de código, dependências e segredos na manutenção.
+
 ### DT-42 · Ameaças gravadas como padrão
 - **Prioridade:** média
 - **Observado em:** 2026-12-29, área de arquitetura da spec `lacunas-por-papel`

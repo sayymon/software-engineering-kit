@@ -427,6 +427,8 @@ decisoes:
     proximo:
     - para: feat_orq_c14
       condicao: aprovado
+    - para: feat_orq_c14
+      condicao: aprovado_com_risco_aceito
     - para: feat_orq_c19
       condicao: reprovado
     estado: {}
@@ -1445,7 +1447,7 @@ decisoes:
       porque: "responde à pergunta-chave: Cada card tem critérios de aceite e dependências"
     - tecnica: tec_modelagem_de_ameacas
       uso: recomendada
-      porque: "responde à pergunta-chave: O contrato diz quais testes e quais análises de segurança provam o pronto"
+      porque: "aqui ela só marca o que vai precisar de modelo de ameaças; o modelo nasce no design"
     layout:
       coluna: 3
     status: rascunho
@@ -1499,7 +1501,7 @@ decisoes:
     estado: {}
     categorias_ferramenta: [cf_rastreio_de_tarefas, cf_documentacao_e_diagramas]
     entradas: [requisitos_levantados, historias_refinadas, contrato_funcional_e_tecnico, tipo_de_feature, porte]
-    saidas: [requisitos_classificados, escopo_da_feature, tem_requisito_de_performance, precisa_de_experimento, tem_integracao, tem_requisito_de_acessibilidade, exige_seguranca_reforcada, altera_comportamento_existente, e_epico, card_do_epico]
+    saidas: [requisitos_classificados, escopo_da_feature, tem_requisito_de_performance, precisa_de_experimento, tem_integracao, tem_requisito_de_acessibilidade, exige_seguranca_reforcada, trata_dados_pessoais, altera_comportamento_existente, e_epico, card_do_epico]
     subtarefas:
       - id: feat_cls_t1_st1
         rotulo: "Classificar em funcional, não funcional, restrição ou inverso"
@@ -1550,13 +1552,13 @@ decisoes:
         status: rascunho
       - id: feat_cls_t1_st4
         rotulo: "Derivar as variáveis genéricas dos requisitos no escopo"
-        descricao: "Os requisitos não funcionais que ficaram no escopo ligam as variáveis que as raias comuns leem, e o tipo de feature serve de ponto de partida: performance sugere tem_requisito_de_performance; experimento sugere precisa_de_experimento; integracao sugere tem_integracao; acessibilidade sugere tem_requisito_de_acessibilidade; seguranca sugere exige_seguranca_reforcada; melhoria_funcional, performance e acessibilidade sugerem altera_comportamento_existente. Vale o que os requisitos mostram; a spec confirma."
+        descricao: "Os requisitos não funcionais que ficaram no escopo ligam as variáveis que as raias comuns leem, e o tipo de feature serve de ponto de partida: performance sugere tem_requisito_de_performance; experimento sugere precisa_de_experimento; integracao sugere tem_integracao; acessibilidade sugere tem_requisito_de_acessibilidade; seguranca sugere exige_seguranca_reforcada; melhoria_funcional, performance e acessibilidade sugerem altera_comportamento_existente. Requisito que lê ou grava dado de uma pessoa liga trata_dados_pessoais. Vale o que os requisitos mostram; a spec confirma."
         porque: "mantém as raias comuns desacopladas da feature, porque elas leem só as variáveis genéricas e nunca o tipo"
         papel: tech_lead
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         apoio: [pm, arquiteto]
         entradas: [requisitos_classificados, escopo_da_feature, tipo_de_feature]
-        saidas: [requisitos_classificados, tem_requisito_de_performance, precisa_de_experimento, tem_integracao, tem_requisito_de_acessibilidade, exige_seguranca_reforcada, altera_comportamento_existente]
+        saidas: [requisitos_classificados, tem_requisito_de_performance, precisa_de_experimento, tem_integracao, tem_requisito_de_acessibilidade, exige_seguranca_reforcada, trata_dados_pessoais, altera_comportamento_existente]
         exemplo: "Tipo melhoria_funcional, mas o escopo traz meta de p95 abaixo de 300 ms: altera_comportamento_existente e tem_requisito_de_performance ficam sim."
         status: rascunho
       - id: feat_cls_t1_st5
@@ -1979,6 +1981,18 @@ decisoes:
         saidas: [requirements_md]
         exemplo: "Seção de requisitos de IA com os casos de avaliação, o limiar e o teto de custo."
         status: rascunho
+      - id: feat_spc_t2_st5
+        rotulo: "Registrar os requisitos de segurança verificáveis"
+        papel: seguranca
+        categorias_ferramenta: [cf_documentacao_e_diagramas]
+        apoio: [arquiteto]
+        saidas: [requirements_md]
+        tecnicas:
+          - tecnica: tec_requisitos_de_seguranca_verificaveis
+            uso: obrigatoria
+            porque: "requisito sem prova vira intenção, e a falha só aparece depois da integração"
+        exemplo: "R-SEC-3: o endpoint de cupom recusa o id de um comprador que não seja o do token. Prova: teste de autorização por recurso."
+        status: rascunho
       - id: feat_spc_t2_st4
         rotulo: "Revisar o requirements.md com os interessados"
         papel: pm
@@ -2097,6 +2111,7 @@ decisoes:
     - risco_de_liberacao
     - diagrama_entidade_relacionamento
     - contrato_de_api
+    - modelo_de_ameacas
     subtarefas:
     - id: feat_spc_t4_st1
       rotulo: Desenhar a arquitetura em contexto, contêineres e componentes
@@ -2174,6 +2189,34 @@ decisoes:
         porque: padrões conhecidos reduzem decisões repetidas e revisões longas
       exemplo: Strategy para regras de elegibilidade; repositório para o histórico; idempotência no consumidor.
       status: rascunho
+    - id: feat_spc_t4_st7
+      rotulo: Modelar as ameaças do desenho
+      papel: seguranca
+      categorias_ferramenta: [cf_diagramas]
+      apoio:
+      - arquiteto
+      quando:
+        algum:
+        - var: expoe_interface_externa
+          igual: sim
+        - var: exige_seguranca_reforcada
+          igual: sim
+        - var: trata_dados_pessoais
+          igual: sim
+      porque: no desenho a correção custa uma conversa; depois da integração, custa refazer. Sem nada disso, o design diz em uma linha por que não há entrada nova
+      entradas:
+      - diagrama_de_arquitetura
+      - diagrama_de_sequencia
+      - contrato_de_api
+      saidas:
+      - modelo_de_ameacas
+      - design_md
+      tecnicas:
+      - tecnica: tec_modelagem_de_ameacas
+        uso: obrigatoria
+        porque: cada ameaça sai daqui com um controle e um teste
+      exemplo: 'Validação de cupom: 5 ameaças. Tentar códigos em massa ganha limite de tentativas e um teste; ler o histórico de outro comprador ganha autorização por recurso.'
+      status: rascunho
     - id: feat_spc_t4_st6
       rotulo: Consolidar a visão arquitetural no design.md
       papel: arquiteto
@@ -2183,6 +2226,7 @@ decisoes:
       - diagrama_de_sequencia
       - visao_de_tecnologia
       - diagrama_entidade_relacionamento
+      - modelo_de_ameacas
       saidas:
       - design_md
       - risco_de_liberacao
@@ -2292,7 +2336,7 @@ decisoes:
     - para: feat_spc_t4
       condicao: "não, rever o design"
     estado: {}
-    entradas: [decisoes_com_stakeholders]
+    entradas: [decisoes_com_stakeholders, modelo_de_ameacas]
     papel: tech_lead
     apoio: [stakeholder]
     aprova: arquiteto
@@ -2513,7 +2557,7 @@ decisoes:
         porque: ajuda a esclarecer tarefas ambíguas antes de mapear o papel
       - tecnica: tec_modelagem_de_ameacas
         uso: recomendada
-        porque: "responde à pergunta-chave: Quais tarefas tocam segurança, dados pessoais ou decisões de arquitetura"
+        porque: "o modelo de ameaças do design mostra quais tarefas criam um controle, e elas pedem quem entende de segurança"
       exemplo: 'Acesso ao histórico de compras: dado pessoal, apoio obrigatório de DevSecOps.'
       status: rascunho
     - id: feat_alo_t2_st3
@@ -3269,7 +3313,7 @@ playbooks:
   - id: pb_feat_spc_t4
     resumo: "Objetivo: reunir a visão arquitetural no design.md, de forma que dê para decompor em tarefas. O design.md reúne a visão arquitetural completa: diagramas de arquitetura e de sequência, dados, contratos, tecnologias, stack, estrutura do projeto, padrões e boas práticas. É dele que saem as tarefas."
     exemplo: "design.md do cupom recorrente: C4 com 3 contêineres, 2 diagramas de sequência, contrato de validação, stack e padrões."
-    perguntas_chave: [pq_feat_spc_t4_1, pq_feat_spc_t4_2, pq_feat_spc_t4_3]
+    perguntas_chave: [pq_feat_spc_t4_1, pq_feat_spc_t4_2, pq_feat_spc_t4_3, pq_feat_spc_t4_4]
     fazer:
     - "Desenhe contexto, contêineres e componentes"
     - "Registre alternativas descartadas e riscos"
@@ -4197,6 +4241,13 @@ perguntas:
     responde_com: [tec_design_docs, tec_adrs]
     registra_em: [design_md]
     texto: "As alternativas descartadas e os riscos estão registrados?"
+    depende_de: [feat_spc_t4]
+    status: rascunho
+    publico: true
+  - id: pq_feat_spc_t4_4
+    responde_com: [tec_modelagem_de_ameacas]
+    registra_em: [modelo_de_ameacas]
+    texto: "Cada ameaça do modelo tem um controle e um teste?"
     depende_de: [feat_spc_t4]
     status: rascunho
     publico: true

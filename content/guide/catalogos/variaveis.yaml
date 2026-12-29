@@ -406,6 +406,19 @@ variaveis:
     exemplo: "sim (troca o fluxo de recuperação de senha)"
     tipo: booleano
     status: rascunho
+  - id: trata_dados_pessoais
+    nome: "Trata dados pessoais"
+    descricao: "A entrega lê, grava ou envia dado que identifica uma pessoa"
+    exemplo: "sim (o histórico de compras é ligado ao comprador)"
+    tipo: booleano
+    inicial: nao
+    status: rascunho
+  - id: dados_pessoais_no_alcance
+    nome: "Dados pessoais no alcance"
+    descricao: "A falha, o ataque ou o incidente alcança um lugar onde há dados pessoais, mesmo que ainda não se saiba se foram expostos"
+    exemplo: "sim (o serviço afetado lê nome e e-mail dos clientes)"
+    tipo: booleano
+    status: rascunho
   - id: altera_comportamento_existente
     nome: "Altera comportamento existente"
     descricao: "A entrega muda algo que já está em produção, então precisa de uma linha de base do comportamento atual para comparar"
