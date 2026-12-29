@@ -1,6 +1,6 @@
 # Requirements: revisão dos mecanismos de preço
 
-Estado: rascunho.
+Estado: pausada. A fase exploratória terminou em 2026-12-29 (`docs/registros/reviews/precos-exploracao.md`) e espera a revisão do dono sobre a unidade, a completude e o custo à parte.
 
 Nasce da avaliação holística por papel (`docs/registros/reviews/avaliacao-holistica-por-papel.md`, problema 4 e direção 6 do dono). Segue as specs `precos-e-planos`, `precos-refinados` e `precos-automatizados`, que criaram o dado, o preencheram e automatizaram a coleta. Esta spec não coleta preço novo: ela revisa como o preço é modelado, comparado e mostrado.
 
