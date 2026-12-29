@@ -375,7 +375,7 @@ function stack(ctx: Ctx, page: Page): Html {
       html`<article class="axis"><h3>${ctx.t(`axis.${axis}`)}</h3><h4>${label(ctx, 'favorece')}</h4>${val(ctx, e.favorece)}<h4>${label(ctx, 'contra')}</h4>${val(
         ctx,
         e.contra,
-      )}${Array.isArray(e.preferir) && e.preferir.length > 0 && html`<h4>${label(ctx, 'preferir')}</h4>${linkList(ctx, e.preferir)}`}${
+      )}${Array.isArray(e.preferir) && e.preferir.length > 0 && html`<h4>${label(ctx, 'preferir')}</h4>${linkList(ctx, e.preferir)}${e.porque ? html`<p>${inline(ctx, String(e.porque))}</p>` : null}`}${
         e.semAlternativa ? html`<p class="muted">${inline(ctx, String(e.semAlternativa))}</p>` : null
       }</article>`,
   );

@@ -3,7 +3,10 @@ id: agente_ferramentas_memoria
 tipo: stack
 nome: Agente com ferramentas e memória
 descricao: Aplicação em que um modelo decide os próximos passos, chama ferramentas por protocolos como MCP, mantém memória de curto e longo prazo e opera dentro de limites de ação, aprovação humana e avaliação contínua.
-fonte_ids: []
+fonte_ids:
+  - anthropic_agents
+  - owasp_llm_2026
+  - anthropic_define_success_evals
 exemplo: Um agente de operações que consulta o sistema de tickets, executa verificações e abre um pull request, pedindo aprovação antes de ações com efeito.
 quando_usar:
   - A tarefa tem passos que dependem de resultados intermediários e de ferramentas externas.
@@ -16,6 +19,7 @@ fontes: []
 categorias:
   - "[[modelo_fundacional|Modelo fundacional]]"
   - "[[framework_agentes|Framework de agentes]]"
+  - "[[memoria_de_agente|Memória de agente]]"
   - "[[mcp_integracoes|MCP e integrações]]"
   - "[[vector_store|Vector store]]"
   - "[[orquestracao_llm|Orquestração de LLM]]"
@@ -60,7 +64,7 @@ slots:
     lacuna: ""
   - id: memoria
     papel: Memória do agente
-    categoria: "[[framework_agentes|Framework de agentes]]"
+    categoria: "[[memoria_de_agente|Memória de agente]]"
     obrigatorio: true
     maisBarata:
       - tabela:mem0
@@ -136,6 +140,7 @@ condicoes:
       - Time sem hábito de avaliação, em que o agente falha sem ser percebido.
     preferir:
       - "[[automacao_integracoes|Automação e integrações orquestradas]]"
+    porque: "O fluxo fixo faz sempre o mesmo caminho, e a falha aparece no registro."
   escala_volume:
     favorece:
       - Muitas execuções paralelas com isolamento por tarefa.
@@ -143,6 +148,7 @@ condicoes:
       - Execuções longas sem limite de passos e de tokens.
     preferir:
       - "[[automacao_integracoes|Automação e integrações orquestradas]]"
+    porque: "O número de passos é conhecido, e o custo cresce junto com o volume."
   orcamento:
     favorece:
       - Roteamento entre modelos pequenos e grandes reduz o custo por tarefa.
@@ -150,20 +156,21 @@ condicoes:
       - Loops de ferramentas que consomem tokens sem limite.
     preferir:
       - "[[automacao_integracoes|Automação e integrações orquestradas]]"
+    porque: "Sem um modelo decidindo a cada passo, não há consumo de tokens em repetição."
   latencia:
     favorece:
       - Tarefas assíncronas que toleram minutos de execução.
     contra:
       - Interação em tempo real com respostas abaixo de um segundo.
-    preferir:
-      - "[[api_serverless_edge|API serverless e edge]]"
+    preferir: []
+    semAlternativa: "Nenhuma stack de agente responde nesse tempo. Responda na hora que recebeu o pedido e avise quando a tarefa terminar."
   compliance_dados:
     favorece:
       - Aprovação humana e trilha de auditoria por ação.
     contra:
       - Ações com dados sensíveis delegadas sem revisão.
-    preferir:
-      - "[[servidor_mcp|Servidor MCP]]"
+    preferir: []
+    semAlternativa: "Trocar de stack não resolve. Exija aprovação humana nas ações sensíveis e dê ao agente só o acesso de que ele precisa."
   prazo_entrega:
     favorece:
       - Frameworks e servidores MCP prontos aceleram o protótipo.
@@ -171,6 +178,7 @@ condicoes:
       - Prazo que exclui avaliações e limites de ação.
     preferir:
       - "[[automacao_integracoes|Automação e integrações orquestradas]]"
+    porque: "Um fluxo sem decisão do modelo se testa com casos comuns e entra em produção antes."
   lock_in:
     favorece:
       - Protocolos abertos como MCP mantêm as ferramentas portáveis entre agentes.
@@ -517,5 +525,26 @@ tags:
 ---
 # Agente com ferramentas e memória
 <!-- stack:gen -->
+## O caminho da tarefa
+1. **Planejamento:** o modelo recebe o objetivo, os limites e as ferramentas permitidas, e escolhe o próximo passo.
+2. **Ferramenta:** o sistema confere o pedido, executa com o acesso mínimo e devolve o resultado.
+3. **Memória:** só o que serve para depois é guardado, com data e origem.
+4. **Verificação:** um teste, uma regra ou uma pessoa confere o resultado antes de a tarefa terminar.
+
+## Onde medir
+| Etapa | O que medir | Sinal de problema |
+|---|---|---|
+| Planejamento | Passos por tarefa | O agente repete o mesmo passo |
+| Ferramenta | Chamadas com erro ou recusadas | O agente insiste numa ferramenta que não serve |
+| Memória | Lembranças usadas e lembranças velhas | O agente segue uma regra que já mudou |
+| Verificação | Tarefas concluídas sem correção humana | A pessoa refaz o trabalho |
+| Uso | Custo e tempo por tarefa | Poucas tarefas gastam a maior parte |
+
+## Riscos
+- **Instrução escondida no resultado de uma ferramenta:** uma página ou um e-mail pode dar ordens ao agente. Trate o resultado como dado.
+- **Ação sem volta:** apagar, pagar, publicar e enviar pedem aprovação de uma pessoa.
+- **Repetição sem fim:** defina um limite de passos, de tempo e de gasto por tarefa.
+- **Memória contaminada:** o que veio de fora não vira regra permanente sem revisão.
+
 ## Relacionamentos
 - **Hub:** [[hub_stacks|Mapa de Stacks de Engenharia]], [[hub_tools|Mapa de Ferramentas de Engenharia]] e [[hub_patterns|Mapa de Padrões de Engenharia]]

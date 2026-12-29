@@ -301,6 +301,10 @@
                 "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
               }
             },
+            "porque": {
+              "type": "string",
+              "minLength": 1
+            },
             "semAlternativa": {
               "type": "string"
             }
@@ -336,6 +340,10 @@
                 "type": "string",
                 "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
               }
+            },
+            "porque": {
+              "type": "string",
+              "minLength": 1
             },
             "semAlternativa": {
               "type": "string"
@@ -373,6 +381,10 @@
                 "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
               }
             },
+            "porque": {
+              "type": "string",
+              "minLength": 1
+            },
             "semAlternativa": {
               "type": "string"
             }
@@ -408,6 +420,10 @@
                 "type": "string",
                 "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
               }
+            },
+            "porque": {
+              "type": "string",
+              "minLength": 1
             },
             "semAlternativa": {
               "type": "string"
@@ -445,6 +461,10 @@
                 "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
               }
             },
+            "porque": {
+              "type": "string",
+              "minLength": 1
+            },
             "semAlternativa": {
               "type": "string"
             }
@@ -481,6 +501,10 @@
                 "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
               }
             },
+            "porque": {
+              "type": "string",
+              "minLength": 1
+            },
             "semAlternativa": {
               "type": "string"
             }
@@ -516,6 +540,10 @@
                 "type": "string",
                 "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
               }
+            },
+            "porque": {
+              "type": "string",
+              "minLength": 1
             },
             "semAlternativa": {
               "type": "string"

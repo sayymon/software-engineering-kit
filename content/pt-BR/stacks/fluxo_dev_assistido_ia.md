@@ -132,8 +132,8 @@ condicoes:
       - Time com testes automatizados e hábito de revisão.
     contra:
       - Time sem testes, em que o código gerado não tem como ser validado.
-    preferir:
-      - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    preferir: []
+    semAlternativa: "Outra stack não cria os testes que faltam. Escreva antes os testes do comportamento atual e só depois use a IA nessa parte."
   escala_volume:
     favorece:
       - Vários repositórios com convenções compartilhadas por skills.
@@ -162,6 +162,7 @@ condicoes:
       - Código proprietário enviado a serviços sem contrato adequado.
     preferir:
       - "[[inferencia_llm_autohospedada|Inferência de LLM auto-hospedada]]"
+    porque: "O modelo roda na sua infraestrutura, e o código não sai dela."
   prazo_entrega:
     favorece:
       - Ganho imediato de produtividade em tarefas repetitivas.

@@ -195,6 +195,7 @@ condicoes:
       - Time sem quem opere o orquestrador e os conectores.
     preferir:
       - "[[automacao_integracoes|Automação e integrações orquestradas]]"
+    porque: "A ferramenta de automação já traz agenda, conectores e tela de acompanhamento."
   escala_volume:
     favorece:
       - Terabytes por dia com janelas de processamento previsíveis.
@@ -202,13 +203,14 @@ condicoes:
       - Volume baixo, em que uma planilha ou um banco relacional bastam.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "Um banco comum guarda e consulta pouco dado, sem outra peça para cuidar."
   orcamento:
     favorece:
       - Armazéns que cobram por consulta mantêm custo proporcional ao uso.
     contra:
       - Consultas sem limite de custo em tabelas grandes.
-    preferir:
-      - "[[automacao_integracoes|Automação e integrações orquestradas]]"
+    preferir: []
+    semAlternativa: "Outra stack não limita a consulta. Defina um teto por consulta e por dia, e divida as tabelas por data."
   latencia:
     favorece:
       - Atualizações de horas ou de um dia atendem os consumidores.
@@ -216,6 +218,7 @@ condicoes:
       - Decisões que dependem de dados com segundos de atraso.
     preferir:
       - "[[pipeline_dados_streaming|Pipeline de dados em streaming]]"
+    porque: "O dado é tratado quando chega, sem esperar o próximo lote."
   compliance_dados:
     favorece:
       - Linhagem e catálogo documentam origem e uso dos dados.
@@ -230,6 +233,7 @@ condicoes:
       - Fontes sem conector e sem API estável.
     preferir:
       - "[[automacao_integracoes|Automação e integrações orquestradas]]"
+    porque: "A automação lê arquivo, e-mail ou tela enquanto não há conector."
   lock_in:
     favorece:
       - Formatos abertos de tabela mantêm os dados portáveis.

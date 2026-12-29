@@ -22,6 +22,8 @@ publico: false
 categorias:
   - "[[rag_categoria|Ferramentas de RAG]]"
   - "[[vector_store|Vector store]]"
+  - "[[modelo_de_embedding|Modelo de embedding]]"
+  - "[[reranking|Reranking]]"
 familia: ia
 subfamilia: RAG
 problema: A busca só vetorial erra termos exatos, siglas e códigos, e a ordem dos resultados nem sempre coloca o trecho mais útil no topo.

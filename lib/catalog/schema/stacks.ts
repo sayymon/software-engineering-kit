@@ -24,12 +24,17 @@ const instancia = z.strictObject({
   fonte_ids: z.array(id).optional(),
 });
 
-const eixo = z.strictObject({
-  favorece: z.array(text).min(1),
-  contra: z.array(text).min(1),
-  preferir: wikilinks.optional(),
-  semAlternativa: z.string().optional(),
-});
+const eixo = z
+  .strictObject({
+    favorece: z.array(text).min(1),
+    contra: z.array(text).min(1),
+    preferir: wikilinks.optional(),
+    /** Why the preferred stack is better at what `contra` says. Required with `preferir`. */
+    porque: text.optional(),
+    /** What to do when no other stack solves it. */
+    semAlternativa: z.string().optional(),
+  })
+  .refine((e) => !e.preferir?.length || e.porque, { message: "'preferir' needs 'porque': say why that stack is better here", path: ['porque'] });
 
 const checklistItem = z.strictObject({
   id: z.string().regex(CHECKLIST_ID_RE),

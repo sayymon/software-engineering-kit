@@ -180,6 +180,7 @@ condicoes:
       - Time que ainda não escreveu Rust em produção e depende de curva de aprendizado curta.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "O time usa a linguagem que já conhece."
   escala_volume:
     favorece:
       - Volume alto por máquina, em que menos instâncias atendem o mesmo tráfego.
@@ -187,6 +188,7 @@ condicoes:
       - Tráfego pequeno e estável, em que o ganho de desempenho por máquina não compensa o esforço da linguagem.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "Com pouco uso, paga-se só pelas chamadas feitas."
   orcamento:
     favorece:
       - Orçamento de infraestrutura apertado, pago por desempenho e memória por instância.
@@ -194,6 +196,7 @@ condicoes:
       - Orçamento de folha que não absorve a curva de aprendizado da linguagem nem a contratação escassa.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "É mais fácil contratar e treinar nas linguagens mais usadas."
   latencia:
     favorece:
       - Latência p95 exigente e estável, sem pausas de coletor de lixo na rota crítica.
@@ -201,6 +204,7 @@ condicoes:
       - Requisito tolerante a dezenas de milissegundos, em que qualquer stack de API entrega.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "A meta é atendida sem aprender outra linguagem."
   compliance_dados:
     favorece:
       - Binário único sem runtime externo reduz a superfície de dependências no destino.
@@ -215,6 +219,7 @@ condicoes:
       - CRUD com prazo curto, em que a produtividade inicial manda mais que o desempenho.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "Cadastro e consulta já vêm prontos na maioria dos frameworks."
   lock_in:
     favorece:
       - Todas as camadas são open-source, sem fornecedor que prenda o contrato de licença.

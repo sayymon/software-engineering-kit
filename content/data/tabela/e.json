@@ -5969,7 +5969,7 @@
     "id": "mem0",
     "nome": "Mem0",
     "categorias": [
-      "Framework de agentes"
+      "Memória de agente"
     ],
     "empresa": "Mem0",
     "url": "https://mem0.ai/",
@@ -6001,7 +6001,8 @@
     "id": "letta",
     "nome": "Letta",
     "categorias": [
-      "Framework de agentes"
+      "Framework de agentes",
+      "Memória de agente"
     ],
     "empresa": "Letta",
     "url": "https://www.letta.com/",
@@ -6032,7 +6033,7 @@
     "id": "graphiti",
     "nome": "Graphiti",
     "categorias": [
-      "Framework de agentes"
+      "Memória de agente"
     ],
     "empresa": "Zep",
     "url": "https://github.com/getzep/graphiti",
@@ -6064,7 +6065,7 @@
     "id": "cognee",
     "nome": "Cognee",
     "categorias": [
-      "Framework de agentes"
+      "Memória de agente"
     ],
     "empresa": "Topoteretes",
     "url": "https://www.cognee.ai/",
@@ -8668,5 +8669,55 @@
       "devops-infra"
     ],
     "nota": "Integração e entrega contínuas em nuvem ou em servidor próprio, com cobrança por uso."
+  },
+  {
+    "id": "bge-m3",
+    "nome": "BGE-M3",
+    "categorias": [
+      "Modelo de embedding"
+    ],
+    "empresa": "BAAI",
+    "url": "https://huggingface.co/BAAI/bge-m3",
+    "plataformas": [
+      "self-hosted"
+    ],
+    "linguagens": [
+      "python"
+    ],
+    "porte": [
+      "freelance",
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "desenvolvimento-software"
+    ],
+    "nota": "Modelo aberto de embedding em vários idiomas, que roda na própria máquina."
+  },
+  {
+    "id": "bge-reranker-v2-m3",
+    "nome": "BGE Reranker v2 M3",
+    "categorias": [
+      "Reranking"
+    ],
+    "empresa": "BAAI",
+    "url": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+    "plataformas": [
+      "self-hosted"
+    ],
+    "linguagens": [
+      "python"
+    ],
+    "porte": [
+      "freelance",
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "desenvolvimento-software"
+    ],
+    "nota": "Modelo aberto de reranking em vários idiomas, que roda na própria máquina."
   }
 ]

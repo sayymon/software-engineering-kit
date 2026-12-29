@@ -3,7 +3,10 @@ id: app_rag_producao
 tipo: stack
 nome: App RAG de produção
 descricao: "Aplicação que responde com base em documentos próprios: ingere e converte conteúdo, indexa em um vector store, recupera trechos com busca híbrida e reranking, gera respostas com modelo fundacional e mede qualidade com avaliações contínuas."
-fonte_ids: []
+fonte_ids:
+  - arxiv_rag
+  - owasp_llm_2026
+  - anthropic_define_success_evals
 exemplo: Um assistente de documentação que responde dúvidas com citação das páginas de origem e é avaliado a cada mudança de prompt ou de índice.
 quando_usar:
   - As respostas precisam se apoiar em documentos que mudam e que o modelo não conhece.
@@ -17,6 +20,8 @@ categorias:
   - "[[modelo_fundacional|Modelo fundacional]]"
   - "[[extracao_conversao_documentos|Extração e conversão de documentos]]"
   - "[[vector_store|Vector store]]"
+  - "[[modelo_de_embedding|Modelo de embedding]]"
+  - "[[reranking|Reranking]]"
   - "[[rag_categoria|Ferramentas de RAG]]"
   - "[[busca_analitico|Busca]]"
   - "[[analitico_olap|Banco analítico (OLAP)]]"
@@ -70,18 +75,37 @@ slots:
     qualidadeMaxima:
       - "[[pinecone|Pinecone]]"
     lacuna: ""
+  - id: embedding
+    papel: Modelo de embedding
+    categoria: "[[modelo_de_embedding|Modelo de embedding]]"
+    obrigatorio: true
+    maisBarata:
+      - tabela:bge-m3
+    custoBeneficio:
+      - "[[text_embedding_3_large|Text Embedding 3 Large]]"
+    qualidadeMaxima:
+      - "[[gemini_embedding_2|Gemini Embedding 2]]"
+    lacuna: ""
+  - id: reranker
+    papel: Reranking dos trechos
+    categoria: "[[reranking|Reranking]]"
+    obrigatorio: false
+    maisBarata:
+      - tabela:bge-reranker-v2-m3
+    custoBeneficio: []
+    qualidadeMaxima:
+      - tabela:cohere-rerank
+    lacuna: "Falta uma opção intermediária no catálogo."
   - id: rag
-    papel: Recuperação e reranking
+    papel: Framework de RAG
     categoria: "[[rag_categoria|Ferramentas de RAG]]"
     obrigatorio: true
     maisBarata:
-      - "[[chromadb|ChromaDB]]"
-    custoBeneficio:
       - "[[llamaindex|LlamaIndex]]"
+    custoBeneficio:
       - "[[langchain|LangChain]]"
     qualidadeMaxima:
-      - tabela:cohere-rerank
-      - "[[gemini_embedding_2|Gemini Embedding 2]]"
+      - tabela:amazon-bedrock-knowledge-bases
     lacuna: ""
   - id: busca
     papel: Busca lexical
@@ -136,15 +160,15 @@ condicoes:
       - Time com base em engenharia de dados e disciplina de avaliação.
     contra:
       - Time sem quem mantenha índices e conjuntos de avaliação.
-    preferir:
-      - "[[agente_ferramentas_memoria|Agente com ferramentas e memória]]"
+    preferir: []
+    semAlternativa: "Outra stack de IA pediria a mesma avaliação. Reduza o escopo: poucos documentos, uma pergunta típica e um conjunto pequeno de casos."
   escala_volume:
     favorece:
       - Milhões de trechos indexados com filtros por metadados.
     contra:
       - Poucas dezenas de documentos, que cabem no contexto.
-    preferir:
-      - "[[agente_ferramentas_memoria|Agente com ferramentas e memória]]"
+    preferir: []
+    semAlternativa: "Não crie índice. Envie os documentos direto no contexto do modelo, com cache do prefixo que se repete."
   orcamento:
     favorece:
       - Modelos pequenos e índices abertos controlam o custo por consulta.
@@ -152,13 +176,14 @@ condicoes:
       - Modelos de ponta em toda consulta elevam a fatura de tokens.
     preferir:
       - "[[inferencia_llm_autohospedada|Inferência de LLM auto-hospedada]]"
+    porque: "O gasto passa a ser o da máquina, e não o de cada consulta. O volume a partir do qual isso compensa não foi verificado: calcule com o seu uso."
   latencia:
     favorece:
       - Cache semântico e índices em memória mantêm a resposta em segundos.
     contra:
       - Respostas com reranking e geração longa que passam de poucos segundos.
-    preferir:
-      - "[[agente_ferramentas_memoria|Agente com ferramentas e memória]]"
+    preferir: []
+    semAlternativa: "Um agente seria mais lento. Mostre a resposta enquanto ela é gerada, guarde em cache as perguntas repetidas e reduza os trechos reordenados."
   compliance_dados:
     favorece:
       - Respostas com citação e controle de acesso por documento.
@@ -166,13 +191,14 @@ condicoes:
       - Documentos sensíveis enviados a APIs de terceiros sem contrato adequado.
     preferir:
       - "[[inferencia_llm_autohospedada|Inferência de LLM auto-hospedada]]"
+    porque: "O modelo roda na sua infraestrutura, e o documento não sai dela."
   prazo_entrega:
     favorece:
       - Frameworks de RAG entregam um protótipo em dias.
     contra:
       - Prazo que exclui montar avaliações antes de ir para produção.
-    preferir:
-      - "[[agente_ferramentas_memoria|Agente com ferramentas e memória]]"
+    preferir: []
+    semAlternativa: "Um agente levaria mais tempo. Entregue antes para um grupo pequeno, com poucos documentos e revisão humana das respostas."
   lock_in:
     favorece:
       - Embeddings e índices abertos permitem trocar de modelo e de provedor.
@@ -454,7 +480,8 @@ checklist:
     nivel: essencial
     slots:
       - evals
-      - rag
+      - embedding
+      - reranker
     depende: []
   - id: ia.citacao_de_fontes
     dominio: IA
@@ -498,7 +525,10 @@ ferramentas:
   - tabela:weaviate
   - tabela:milvus
   - "[[pinecone|Pinecone]]"
-  - "[[chromadb|ChromaDB]]"
+  - tabela:bge-m3
+  - "[[text_embedding_3_large|Text Embedding 3 Large]]"
+  - tabela:bge-reranker-v2-m3
+  - tabela:amazon-bedrock-knowledge-bases
   - "[[llamaindex|LlamaIndex]]"
   - "[[langchain|LangChain]]"
   - tabela:cohere-rerank
@@ -523,5 +553,26 @@ tags:
 ---
 # App RAG de produção
 <!-- stack:gen -->
+## O caminho do dado
+1. **Ingestão:** o documento é convertido em texto, com a origem, a data e quem pode ler.
+2. **Indexação:** o texto é dividido em trechos, e cada um vira um vetor guardado no índice.
+3. **Consulta:** a busca junta significado e palavra exata, filtra pelo acesso da pessoa e reordena os trechos.
+4. **Geração:** o modelo responde só com os trechos escolhidos e cita cada um.
+
+## Onde medir
+| Etapa | O que medir | Sinal de problema |
+|---|---|---|
+| Ingestão | Documentos que falharam e idade do índice | A resposta cita uma versão antiga |
+| Consulta | Se o trecho certo está entre os primeiros | A resposta certa existe, mas não é encontrada |
+| Geração | Se cada frase tem apoio nos trechos | A resposta parece boa e não está no documento |
+| Uso | Custo e tempo por pergunta | O gasto cresce mais que o uso |
+
+Meça a busca separada da geração. Quando a resposta sai errada, isso diz qual das duas corrigir.
+
+## Riscos
+- **Instrução escondida no documento:** um texto indexado pode dar ordens ao modelo. Trate o trecho como dado e não deixe a resposta disparar uma ação sozinha.
+- **Vazamento entre pessoas:** o filtro de acesso fica na busca, antes de o trecho chegar ao modelo.
+- **Troca do modelo de embedding:** exige refazer o índice inteiro. Guarde os textos de origem.
+
 ## Relacionamentos
 - **Hub:** [[hub_stacks|Mapa de Stacks de Engenharia]], [[hub_tools|Mapa de Ferramentas de Engenharia]] e [[hub_patterns|Mapa de Padrões de Engenharia]]

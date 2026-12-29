@@ -140,6 +140,7 @@ condicoes:
       - Fluxos críticos mantidos sem revisão nem versionamento.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "O fluxo vira código no repositório, com revisão, teste e versão."
   escala_volume:
     favorece:
       - Milhares de execuções por dia com retentativas e filas.
@@ -147,6 +148,7 @@ condicoes:
       - Milhões de eventos por dia, que pedem uma pipeline de streaming.
     preferir:
       - "[[pipeline_dados_streaming|Pipeline de dados em streaming]]"
+    porque: "O streaming divide os eventos entre consumidores, e a automação trata um por vez."
   orcamento:
     favorece:
       - Opções autohospedadas mantêm o custo por execução baixo.
@@ -161,6 +163,7 @@ condicoes:
       - Respostas síncronas a usuários em milissegundos.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "A função responde na hora, sem passar pela fila da automação."
   compliance_dados:
     favorece:
       - Credenciais por integração com escopo mínimo e auditoria.
@@ -175,6 +178,7 @@ condicoes:
       - Sistemas sem API, que exigem trabalho de integração sob medida.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "Um serviço próprio pode ler arquivo, banco ou tela onde não existe API."
   lock_in:
     favorece:
       - Fluxos exportáveis e plataformas abertas facilitam a saída.

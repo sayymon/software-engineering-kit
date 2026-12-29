@@ -208,6 +208,7 @@ condicoes:
       - Time sem experiência em JVM, que pagará o imposto de aprendizado da plataforma.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "O time usa a linguagem que já conhece."
   escala_volume:
     favorece:
       - Carga previsível atendida por escala vertical e por réplicas do mesmo processo.
@@ -215,6 +216,7 @@ condicoes:
       - Escalabilidade horizontal extrema com orçamento de memória apertado por instância.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "Cada função sobe com pouca memória e só quando é chamada."
   orcamento:
     favorece:
       - Pilha open-source sem licença por nó e mercado de pessoas contratáveis reduzem o custo da equipe.
@@ -222,6 +224,7 @@ condicoes:
       - Orçamento de memória que não comporta o heap de centenas de MB por réplica.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "Há opções que rodam com bem menos memória por cópia."
   latencia:
     favorece:
       - Chamadas entre módulos em memória e JIT aquecido mantêm a latência baixa em regime contínuo.
@@ -229,6 +232,7 @@ condicoes:
       - Aquecimento de instâncias novas da JVM em dezenas de segundos penaliza a escala abrupta.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "As funções sobem mais rápido quando o uso cresce de repente."
   compliance_dados:
     favorece:
       - Um único banco e um único processo simplificam controles de acesso, auditoria e retenção fiscal.
@@ -236,6 +240,7 @@ condicoes:
       - Isolamento por regulação entre domínios, que pede fronteiras físicas.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "Cada domínio vira um serviço, com banco e acesso próprios."
   prazo_entrega:
     favorece:
       - Convenções maduras do framework e mercado de pessoas contratáveis aceleram as primeiras entregas.
@@ -243,6 +248,7 @@ condicoes:
       - Prazo curto com time que precisaria aprender a JVM do zero.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "O time começa na linguagem que já conhece."
   lock_in:
     favorece:
       - Padrões abertos de Java e Jakarta, SQL e HTTP mantêm a portabilidade entre provedores e runtimes.

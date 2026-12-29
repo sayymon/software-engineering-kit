@@ -195,6 +195,7 @@ condicoes:
       - Time pequeno que ainda não opera filas em produção.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "Uma aplicação e um banco dispensam operar filas."
   escala_volume:
     favorece:
       - Volume alto de eventos e vários consumidores independentes.
@@ -202,6 +203,7 @@ condicoes:
       - Poucas requisições por minuto, em que a fila só acrescenta custo.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "Com pouco uso, paga-se só pelas chamadas feitas."
   orcamento:
     favorece:
       - Equipe que já paga um broker gerenciado ou opera um aberto.
@@ -209,6 +211,7 @@ condicoes:
       - Orçamento que não comporta broker, banco e observabilidade dedicados.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "Um servidor e um banco substituem fila, serviços e painéis separados."
   latencia:
     favorece:
       - Fluxos assíncronos em que a latência de ponta a ponta tolera segundos.
@@ -216,6 +219,7 @@ condicoes:
       - Respostas que dependem de confirmação síncrona de vários serviços em milissegundos.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "Uma função que responde sozinha evita esperar por vários serviços."
   compliance_dados:
     favorece:
       - Trilha de auditoria exigida, com eventos imutáveis e rastreáveis.
@@ -230,6 +234,7 @@ condicoes:
       - Entrega em poucas semanas, em que o monolito chega antes.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "Uma base só tem menos partes para montar antes da primeira entrega."
   lock_in:
     favorece:
       - Padrões abertos como Kafka e SQL mantêm a saída possível.

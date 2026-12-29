@@ -151,13 +151,14 @@ condicoes:
       - Cientistas de dados sem apoio de engenharia para produção.
     preferir:
       - "[[app_rag_producao|App RAG de produção]]"
+    porque: "Usa um modelo pronto, sem treino para manter em produção."
   escala_volume:
     favorece:
       - Conjuntos de dados grandes e treinos distribuídos.
     contra:
       - Dados pequenos, em que modelos clássicos resolvem em uma máquina.
-    preferir:
-      - "[[app_rag_producao|App RAG de produção]]"
+    preferir: []
+    semAlternativa: "Nenhuma stack do kit cobre esse caso. Comece por um modelo clássico, que treina numa máquina comum."
   orcamento:
     favorece:
       - Ajuste leve de modelos abertos limita o custo de GPU.
@@ -165,6 +166,7 @@ condicoes:
       - Treino completo de modelos grandes exige orçamento elevado.
     preferir:
       - "[[app_rag_producao|App RAG de produção]]"
+    porque: "O conhecimento vem dos documentos, sem pagar o treino."
   latencia:
     favorece:
       - Modelos menores ajustados atendem com baixa latência de inferência.
@@ -172,6 +174,7 @@ condicoes:
       - Modelos que só funcionam em hardware de ponta.
     preferir:
       - "[[inferencia_llm_autohospedada|Inferência de LLM auto-hospedada]]"
+    porque: "A stack trata de reduzir o modelo para caber na máquina e de servir vários pedidos juntos."
   compliance_dados:
     favorece:
       - Linhagem de dados e versionamento sustentam auditoria do modelo.
@@ -186,6 +189,7 @@ condicoes:
       - Prazo que exclui construir o conjunto de avaliação.
     preferir:
       - "[[app_rag_producao|App RAG de produção]]"
+    porque: "Também pede avaliação, mas começa com um conjunto menor de perguntas e respostas."
   lock_in:
     favorece:
       - Formatos abertos de modelo e registros neutros evitam a dependência.
