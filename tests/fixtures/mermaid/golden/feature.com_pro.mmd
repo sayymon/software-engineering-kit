@@ -6,14 +6,14 @@ flowchart LR
   subgraph z_SG_com_pro["<b>Prontidão (Definition of Ready)</b>"]
     direction LR
     com_pro_s0(["<small><b>com_pro_s0</b></small><br/>Escopo definido, checar a prontidão"])
+    com_pro_t1["<small><b>com_pro_t1</b></small><br/>Refinar com o time até a Definition of Ready<br/><i>▸ 3 subtarefas</i>"]
     com_pro_g1{"<small><b>com_pro_g1</b></small><br/>Definition of Ready?"}
     com_pro_e1(["<small><b>com_pro_e1</b></small><br/>Pronto para iniciar<br/><i>retorno: pronto_para_iniciar</i>"])
-    com_pro_t1["<small><b>com_pro_t1</b></small><br/>Refinar com o time até a Definition of Ready<br/><i>▸ 3 subtarefas</i>"]
   end
-  com_pro_s0 --> com_pro_g1
+  com_pro_s0 --> com_pro_t1
+  com_pro_t1 --> com_pro_g1
   com_pro_g1 -->|"não"| com_pro_t1
   com_pro_g1 -->|"sim"| com_pro_e1
-  com_pro_t1 --> com_pro_g1
   classDef z_R_0 fill:#607D8B,stroke:#3A4B53,stroke-width:1px,color:#000000
   classDef z_R_1 fill:#332288,stroke:#1F1452,stroke-width:1px,color:#FFFFFF
   classDef z_R_2 fill:#117733,stroke:#0A471F,stroke-width:1px,color:#FFFFFF
@@ -47,6 +47,6 @@ flowchart LR
   class z_LEG_s,z_LEG_t,z_LEG_g,z_LEG_e leg
   class z_LEG_c legc
   style z_LEG fill:#FAFAFA,stroke:#999999,stroke-width:1px
-  class com_pro_s0,com_pro_g1,com_pro_e1,com_pro_t1 z_R_21
+  class com_pro_s0,com_pro_t1,com_pro_g1,com_pro_e1 z_R_21
   class com_pro_g1 gw
   style z_SG_com_pro fill:#FAF7EB,stroke:#DDCC77,stroke-width:3px,color:#000000

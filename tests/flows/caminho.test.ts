@@ -118,17 +118,17 @@ describe('caminho mínimo do guia', () => {
     expect(c.alternativas).toEqual(expect.arrayContaining(['bug_ent_t2', 'bug_ent_t3', 'bug_pre_t2', 'bug_pre_t6']));
   });
 
-  // Reviewed by the owner on 2026-12-25; the exploratory session of `com_val` (spec lacunas-por-papel, QA1) added one to each demand that validates. The other demands have no button: the path is every task of them, or they are a cycle.
+  // Reviewed by the owner on 2026-12-25; the exploratory session of `com_val` (spec lacunas-por-papel, QA1) added one to each demand that validates, and readiness and enrichment stopped being optional on 2026-12-29. The other demands have no button: the path is every task of them, or they are a cycle.
   it.each([
-    ['feature', 39],
+    ['feature', 41],
     ['incidente', 12],
     ['spike', 6],
     ['chore', 9],
     ['seguranca', 18],
-    ['divida_tecnica', 17],
-    ['infraestrutura', 13],
+    ['divida_tecnica', 18],
+    ['infraestrutura', 14],
     ['teste_qa', 9],
-    ['migracao', 16],
+    ['migracao', 17],
     ['descontinuacao', 13],
   ])('%s tem %i tarefas', (id, tarefas) => {
     expect(caminhoDe(id).tarefas).toBe(tarefas);

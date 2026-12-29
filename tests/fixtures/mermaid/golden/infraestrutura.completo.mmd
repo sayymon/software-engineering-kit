@@ -26,9 +26,9 @@ flowchart LR
   subgraph z_SG_com_pro["<b>Prontidão (Definition of Ready)</b>"]
     direction LR
     com_pro_s0(["<small><b>com_pro_s0</b></small><br/>Escopo definido, checar a prontidão"])
+    com_pro_t1["<small><b>com_pro_t1</b></small><br/>Refinar com o time até a Definition of Ready<br/><i>▸ 3 subtarefas</i>"]
     com_pro_g1{"<small><b>com_pro_g1</b></small><br/>Definition of Ready?"}
     com_pro_e1(["<small><b>com_pro_e1</b></small><br/>Pronto para iniciar<br/><i>retorno: pronto_para_iniciar</i>"])
-    com_pro_t1["<small><b>com_pro_t1</b></small><br/>Refinar com o time até a Definition of Ready<br/><i>▸ 3 subtarefas</i>"]
   end
   subgraph z_SG_com_exe["<b>Execução por papéis</b>"]
     direction LR
@@ -116,10 +116,10 @@ flowchart LR
   inf_pla_s0 --> inf_pla_t1
   inf_pla_t1 --> inf_pla_t2
   inf_pla_t2 --> inf_pla_e1
-  com_pro_s0 --> com_pro_g1
+  com_pro_s0 --> com_pro_t1
+  com_pro_t1 --> com_pro_g1
   com_pro_g1 -->|"não"| com_pro_t1
   com_pro_g1 -->|"sim"| com_pro_e1
-  com_pro_t1 --> com_pro_g1
   com_exe_s0 --> com_exe_g1
   com_exe_g1 -->|"sim"| com_exe_c1
   com_exe_g1 -->|"não"| com_exe_g2
@@ -242,7 +242,7 @@ flowchart LR
   class com_exe_c3 z_C_3_10
   class inf_orq_s0,inf_orq_e1,inf_orq_e2 z_R_0
   class inf_pla_s0,inf_pla_t1,inf_pla_t2,inf_pla_e1 z_R_1
-  class com_pro_s0,com_pro_g1,com_pro_e1,com_pro_t1 z_R_2
+  class com_pro_s0,com_pro_t1,com_pro_g1,com_pro_e1 z_R_2
   class com_exe_s0,com_exe_g1,com_exe_g2,com_exe_g3,com_exe_t1,com_exe_e1 z_R_3
   class com_seg_s0,com_seg_t1,com_seg_t2,com_seg_g1,com_seg_e1,com_seg_e2,com_seg_e3 z_R_4
   class com_rev_s0,com_rev_t1,com_rev_g1,com_rev_e1,com_rev_e2 z_R_5

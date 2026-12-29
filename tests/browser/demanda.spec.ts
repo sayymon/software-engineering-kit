@@ -64,7 +64,8 @@ test('a visão geral traz a linha da demanda e a estratégia de branch; as raias
 });
 
 test('o diagrama abre ajustado à tela, sem a legenda interna, e a página termina em Referenciado por', async ({ page }) => {
-  await abrir(page, '/pt-BR/flows/feature/#view=raia:feat_lev');
+  // A lane that fits: the longer ones open at the readable floor and scroll (D08, diagrama-interacao.spec.ts).
+  await abrir(page, '/pt-BR/flows/feature/#view=raia:com_pro');
   const zoom = Number.parseInt((await page.locator('[data-flow-zoom="reset"]').textContent()) ?? '100', 10);
   expect(zoom).toBeLessThanOrEqual(100);
   const svg = page.locator('[data-flow-stage] svg').first();
@@ -86,7 +87,7 @@ test('o painel mostra os papéis cedo e leva ao passo anterior e ao próximo', a
   const vizinhos = secao(page, 'vizinhos');
   await expect(vizinhos.locator('.flow-modal__anteriores button')).toHaveText(['Necessidade entendida, levantar requisitos']);
   await vizinhos.locator('.flow-modal__proximos button').first().click();
-  await expect(dialogo(page).locator('h2')).toHaveText('Requisitos claros e completos?');
+  await expect(dialogo(page).locator('h2')).toHaveText('Enriquecer: INVEST, 3 Amigos, BDD e DoD');
   await dialogo(page).locator('[data-flow-modal-voltar]').click();
   await expect(dialogo(page).locator('h2')).toHaveText('Elicitar com as técnicas que o contexto pede');
 });

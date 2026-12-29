@@ -4606,6 +4606,22 @@ decisoes:
       - notas_de_versao
       exemplo: Notas da 4.12.0 e guia do atendimento sobre cupons recusados.
       status: rascunho
+    - id: com_lib_t1_st3
+      categorias_ferramenta: [cf_documentacao_e_diagramas, cf_comunicacao_da_equipe]
+      rotulo: Trocar o processo antigo pelo novo
+      papel: pm
+      apoio:
+      - qa
+      - suporte
+      quando:
+        todos:
+        - var: existe_processo_atual
+          igual: sim
+      porque: sem uma data para parar, os dois processos convivem e as pessoas fazem o trabalho em dobro
+      saidas:
+      - comunicado_de_lancamento
+      exemplo: 'Os cupons da planilha entram com data de corte, e a soma é conferida com a planilha. O atendimento usa os dois por uma semana, com um guia de uma página, e a planilha é arquivada na sexta.'
+      status: rascunho
     playbook: pb_com_lib_t1
     tecnicas:
     - tecnica: tec_mapa_de_interessados
@@ -5020,7 +5036,7 @@ decisoes:
     rotulo: Escopo definido, checar a prontidão
     condicao: ''
     proximo:
-    - para: com_pro_g1
+    - para: com_pro_t1
       condicao: ''
     estado: {}
     playbook: pb_com_pro_s0
@@ -5048,7 +5064,7 @@ decisoes:
     apoio: [pm]
     playbook: pb_com_pro_g1
     layout:
-      coluna: 1
+      coluna: 2
     status: rascunho
     publico: false
     entradas:
@@ -5077,7 +5093,7 @@ decisoes:
       uso: recomendada
       porque: "responde à pergunta-chave: As dependências estão confirmadas"
     layout:
-      coluna: 2
+      coluna: 1
     status: rascunho
     publico: true
     entradas:
@@ -5727,7 +5743,12 @@ playbooks:
     publico: true
   - id: pb_com_lib_t1
     resumo: 'Depois de implantada, a feature é comunicada: interessados, suporte e times dependentes sabem o que muda, para quem, quando e como desligar.'
-    perguntas_chave: [pq_com_lib_t1_1, pq_com_lib_t1_2, pq_com_lib_t1_3]
+    perguntas_chave: [pq_com_lib_t1_1, pq_com_lib_t1_2, pq_com_lib_t1_3, pq_com_lib_t1_4]
+    fazer:
+    - 'Quando a entrega substitui um processo: defina a data de corte, confira os dados que passaram e marque o dia de parar o antigo'
+    - Entregue a quem opera um guia curto, com o que fazer se der erro
+    evitar:
+    - Deixar os dois processos em paralelo sem data para acabar
     status: rascunho
     publico: true
     exemplo: Aviso à liderança comercial, ao atendimento e a Pagamentos; notas da 4.12.0 publicadas.
@@ -6513,7 +6534,7 @@ playbooks:
     status: rascunho
     publico: true
   - id: pb_com_pro_s0
-    exemplo: "A raia Prontidão (Definition of Ready) começa recebendo Histórias refinadas, Escopo da feature e Definition of Done; o primeiro passo é «Definition of Ready?». Por exemplo, Histórias refinadas: 6 histórias com 14 critérios."
+    exemplo: "A raia Prontidão (Definition of Ready) começa recebendo Histórias refinadas, Escopo da feature e Definition of Done; o primeiro passo é «Refinar com o time até a Definition of Ready». Por exemplo, Histórias refinadas: 6 histórias com 14 critérios."
     resumo: 'Início da raia Prontidão (Definition of Ready). Responsabilidade: garantir que o requisito atende à Definition of Ready.'
     perguntas_chave: [pq_com_pro_s0_1]
     status: rascunho
@@ -6957,6 +6978,13 @@ perguntas:
     responde_com: [tec_versionamento_semantico]
     registra_em: [notas_de_versao]
     texto: "As notas de versão e a documentação de uso estão publicadas?"
+    depende_de: [com_lib_t1]
+    status: rascunho
+    publico: true
+  - id: pq_com_lib_t1_4
+    responde_com: [tec_mapa_de_interessados]
+    registra_em: [comunicado_de_lancamento]
+    texto: "Se a entrega substitui um processo, quando o antigo para e quem confere os dados que passaram?"
     depende_de: [com_lib_t1]
     status: rascunho
     publico: true

@@ -1195,7 +1195,7 @@ decisoes:
     rotulo: Elicitar com as técnicas que o contexto pede
     condicao: ''
     proximo:
-    - para: feat_lev_g1
+    - para: feat_lev_t2
       condicao: ''
     estado: {}
     entradas:
@@ -1356,7 +1356,22 @@ decisoes:
         porque: logs, métricas e funis medem o tamanho real da necessidade
       exemplo: 'Funil: 38% dos compradores recorrentes abandonam na etapa de pagamento.'
       status: rascunho
-    categorias_ferramenta: [cf_analise_de_uso_do_produto, cf_documentacao_e_diagramas]
+    - id: feat_lev_t1_st8
+      rotulo: Mostrar um esboço cedo e observar a reação
+      papel: designer
+      categorias_ferramenta: [cf_design_e_prototipacao]
+      apoio:
+      - pm
+      porque: quem vê uma tela lembra do que nenhuma pergunta alcançou, e mudar um rascunho custa pouco
+      saidas:
+      - requisitos_levantados
+      tecnicas:
+      - tecnica: tec_prototipacao
+        uso: recomendada
+        porque: um rascunho em texto ou papel já provoca a reação de quem usa
+      exemplo: 'Rascunho da tela de cupom mostrado na segunda conversa. O comprador estranha ver o e-mail inteiro na tela, porque costuma comprar no computador do trabalho.'
+      status: rascunho
+    categorias_ferramenta: [cf_analise_de_uso_do_produto, cf_documentacao_e_diagramas, cf_design_e_prototipacao]
     playbook: pb_feat_lev_t1
     tecnicas:
     - tecnica: tec_ddd_estrategico
@@ -1400,7 +1415,7 @@ decisoes:
     consultado: [tech_lead]
     playbook: pb_feat_lev_g1
     layout:
-      coluna: 2
+      coluna: 3
     status: rascunho
     publico: false
   - id: feat_lev_t2
@@ -1494,7 +1509,7 @@ decisoes:
       uso: recomendada
       porque: "responde à pergunta-chave: Como sabemos que está pronto"
     layout:
-      coluna: 3
+      coluna: 2
     status: rascunho
     publico: true
   - id: feat_lev_t3
@@ -2009,7 +2024,7 @@ decisoes:
     rotulo: "Prototipar a interface e definir a acessibilidade"
     condicao: ''
     proximo:
-    - para: feat_spc_t2
+    - para: feat_spc_g4
       condicao: ''
     estado: {}
     entradas: [requisitos_classificados, escopo_da_feature]
@@ -2069,6 +2084,24 @@ decisoes:
         exemplo: "Produto, design e QA leem os problemas do teste e fecham 2 ajustes antes do requirements.md."
         status: rascunho
     playbook: pb_feat_spc_t6
+    status: rascunho
+    publico: false
+  - id: feat_spc_g4
+    raia: feat_spc
+    tipo: bifurcacao
+    rotulo: "O protótipo passou no teste com quem usa?"
+    condicao: "Quem usa concluiu as tarefas no protótipo, sem problema que mude a interface?"
+    proximo:
+    - para: feat_spc_t2
+      condicao: "sim"
+    - para: feat_spc_t6
+      condicao: "não, ajustar e testar de novo"
+    estado: {}
+    entradas: [prototipo_da_interface]
+    papel: pm
+    apoio: [designer]
+    consultado: [stakeholder, qa]
+    playbook: pb_feat_spc_g4
     status: rascunho
     publico: false
   - id: feat_spc_t2
@@ -2477,6 +2510,8 @@ decisoes:
       condicao: sim
     - para: feat_spc_t4
       condicao: "não, rever o design"
+    - para: feat_spc_t2
+      condicao: "não, rever os requisitos"
     estado: {}
     entradas: [decisoes_com_stakeholders, modelo_de_ameacas]
     papel: tech_lead
@@ -3371,7 +3406,7 @@ playbooks:
   - id: pb_feat_lev_t1
     resumo: "Objetivo: levantar os requisitos com as técnicas que o contexto pede, e não só com entrevista. Entrevista não basta. A primeira subtarefa classifica o contexto, e cada técnica só entra quando o contexto pede."
     exemplo: "Contexto core com 4 dependentes e fluxo com variações: Impact Mapping, Event Storming e análise de dados."
-    perguntas_chave: [pq_feat_lev_t1_1, pq_feat_lev_t1_2, pq_feat_lev_t1_3, pq_feat_lev_t1_4]
+    perguntas_chave: [pq_feat_lev_t1_1, pq_feat_lev_t1_2, pq_feat_lev_t1_3, pq_feat_lev_t1_4, pq_feat_lev_t1_5, pq_feat_lev_t1_6, pq_feat_lev_t1_7]
     fazer:
     - "Classifique o contexto antes de escolher as técnicas"
     - "5 porquês com incerteza alta"
@@ -3380,6 +3415,9 @@ playbooks:
     - "Jobs to Be Done para necessidade de usuário"
     - "Observação do trabalho real quando há processo atual"
     - "Análise de dados quando há dados disponíveis"
+    - "Pergunte pelo ambiente de uso: lugar, equipamento, conexão, horário de pico e quem está por perto"
+    - "Pergunte a quem conhece cada sistema de que a solução depende: horário, paradas, limites e o que o usuário vê quando ele não responde"
+    - "Quando a demanda tem tela, mostre um esboço já nas primeiras conversas"
     evitar:
     - "Elicitação só com quem fala mais alto"
     - "Confundir o que pedem com o que precisam"
@@ -3459,6 +3497,7 @@ playbooks:
     exemplo: "requirements.md com 6 histórias, 14 critérios em EARS e 4 requisitos não funcionais."
     perguntas_chave: [pq_feat_spc_t2_1, pq_feat_spc_t2_2, pq_feat_spc_t2_3]
     fazer:
+    - "Em trabalho de poucos dias, junte requisitos, design e decisões num documento só, e escreva apenas o que muda a construção ou a aprovação"
     - "Escreva critérios de aceite que um teste verifica"
     - "Dê meta numérica aos requisitos não funcionais"
     - "Registre se a feature muda uma jornada"
@@ -3505,7 +3544,7 @@ playbooks:
     status: rascunho
     publico: true
   - id: pb_feat_spc_g2
-    resumo: A spec só segue para a decomposição com requirements, design e ADRs aprovados. Sem aprovação, o design é revisto.
+    resumo: A spec só segue para a decomposição com requirements, design e ADRs aprovados. Sem aprovação, volta para onde está o problema, nos requisitos ou no design. Aprovação com condição só vale depois que a condição for conferida.
     perguntas_chave: [pq_feat_spc_g2_1]
     status: rascunho
     publico: true
@@ -3530,6 +3569,8 @@ playbooks:
     - "Cada tarefa precisa de entrada, saída e critério de aceite que um teste ou uma pessoa consiga checar"
     - "Tamanho de referência: uma tarefa cabe em uma única revisão"
     - "A decomposição é uma proposta: o agente pode rascunhar e a pessoa valida o recorte"
+    - "Em trabalho de poucos dias, basta uma lista em ordem, com dono e critério de aceite"
+    - "Se a entrega substitui um processo atual, a troca também é tarefa: passar os dados, conferir, usar os dois por um tempo e parar o antigo"
     evitar:
     - "Tarefa gigante que mistura decisão e implementação"
     - "Tarefa sem critério de aceite verificável"
@@ -3859,6 +3900,17 @@ playbooks:
     evitar:
     - "Deixar a interface para depois da spec"
     tecnicas: [tec_prototipacao, tec_teste_de_usabilidade, tec_teste_de_acessibilidade, tec_x3_amigos]
+    status: rascunho
+    publico: false
+  - id: pb_feat_spc_g4
+    exemplo: "Duas de cinco pessoas não acharam o botão de remover o cupom: o protótipo é ajustado e testado de novo com elas."
+    resumo: "O protótipo só vira requisito depois que quem usa consegue concluir as tarefas. O que travou ou incomodou volta para o desenho."
+    perguntas_chave: [pq_feat_spc_g4_1]
+    fazer:
+    - "Teste de novo a tarefa que falhou, com a mesma pessoa quando der"
+    - "Se o ajuste muda escopo, prazo ou preço, atualize os três e peça nova aprovação antes de seguir"
+    evitar:
+    - "Tratar a reprovação como detalhe para resolver na implementação"
     status: rascunho
     publico: false
 
@@ -4264,6 +4316,27 @@ perguntas:
     responde_com: [tec_analise_de_dependencias]
     registra_em: [requisitos_levantados]
     texto: "Quantos sistemas dependem desta mudança?"
+    depende_de: [feat_lev_t1]
+    status: rascunho
+    publico: true
+  - id: pq_feat_lev_t1_5
+    responde_com: [tec_gemba_observa_o]
+    registra_em: [requisitos_levantados]
+    texto: "Onde, em que equipamento e com que conexão a pessoa vai usar, e como fica no pior momento do dia?"
+    depende_de: [feat_lev_t1]
+    status: rascunho
+    publico: true
+  - id: pq_feat_lev_t1_6
+    responde_com: [tec_gemba_observa_o]
+    registra_em: [requisitos_levantados]
+    texto: "Quem mais vê a tela, ou divide o mesmo equipamento e o mesmo acesso?"
+    depende_de: [feat_lev_t1]
+    status: rascunho
+    publico: true
+  - id: pq_feat_lev_t1_7
+    responde_com: [tec_analise_de_dependencias]
+    registra_em: [requisitos_levantados]
+    texto: "De que sistemas a solução depende, em que horários e com que limites funcionam, e o que o usuário vê quando param?"
     depende_de: [feat_lev_t1]
     status: rascunho
     publico: true
@@ -4866,5 +4939,12 @@ perguntas:
     registra_em: [prototipo_da_interface]
     texto: "Que critérios de acessibilidade um teste consegue verificar?"
     depende_de: [feat_spc_t6]
+    status: rascunho
+    publico: false
+  - id: pq_feat_spc_g4_1
+    responde_com: [tec_prototipacao]
+    registra_em: [prototipo_da_interface]
+    texto: "Em que ponto alguém parou, desistiu ou se incomodou, e o que mudou por causa disso?"
+    depende_de: [feat_spc_g4]
     status: rascunho
     publico: false
