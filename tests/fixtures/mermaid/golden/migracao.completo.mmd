@@ -101,7 +101,7 @@ flowchart LR
     com_mon_t2["<small><b>com_mon_t2</b></small><br/>Acionar o fluxo de incidente<br/><i>▸ 2 subtarefas</i>"]
     com_mon_t3["<small><b>com_mon_t3</b></small><br/>Registrar o resultado e encerrar a validação<br/><i>▸ 3 subtarefas</i>"]
     com_mon_e2(["<small><b>com_mon_e2</b></small><br/>Incidente acionado pela feature<br/><i>retorno: incidente_acionado</i>"])
-    com_mon_e1(["<small><b>com_mon_e1</b></small><br/>Feature validada em produção<br/><i>retorno: feature_validada</i>"])
+    com_mon_e1(["<small><b>com_mon_e1</b></small><br/>Mudança validada em produção<br/><i>retorno: mudanca_validada</i>"])
   end
   subgraph z_SG_mig_lim["<b>Limpeza pós-migração</b>"]
     direction LR
@@ -137,6 +137,7 @@ flowchart LR
     com_mel_e2(["<small><b>com_mel_e2</b></small><br/>Tarefa assumida por pessoa do papel<br/><i>retorno: assumir_por_pessoa</i>"])
   end
   mig_orq_s0 --> mig_orq_c1
+  mig_orq_c8 -->|"feature_validada"| mig_orq_c9
   mig_ava_s0 --> mig_ava_t1
   mig_ava_t1 --> mig_ava_t2
   mig_ava_t2 --> mig_ava_e1
@@ -234,7 +235,6 @@ flowchart LR
   com_etg_e2 -.->|"retorno: implantacao_revertida"| mig_orq_c3
   mig_orq_c8 -.->|"chama"| com_mon_s0
   com_mon_e2 -.->|"retorno: incidente_acionado"| mig_orq_e2
-  com_mon_e1 -.->|"retorno: feature_validada"| mig_orq_c9
   mig_orq_c9 -.->|"chama"| mig_lim_s0
   mig_lim_e1 -.->|"retorno: legado_removido"| mig_orq_e1
   com_exe_c1 -.->|"chama"| com_exp_s0

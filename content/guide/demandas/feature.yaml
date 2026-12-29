@@ -524,7 +524,7 @@ decisoes:
     condicao: ''
     proximo:
     - para: feat_orq_g1
-      condicao: feature_validada
+      condicao: mudanca_validada
     - para: feat_orq_c19
       condicao: incidente_acionado
     estado: {}
@@ -3292,7 +3292,7 @@ playbooks:
     status: rascunho
     publico: true
   - id: pb_feat_orq_c18
-    exemplo: "Chama a raia Validação em produção e monitoramento; «Feature validada em produção» leva a «As metas foram atingidas?»; «Incidente acionado pela feature» leva a «Analisar a reprovação e iterar»."
+    exemplo: "Chama a raia Validação em produção e monitoramento; «Mudança validada em produção» leva a «As metas foram atingidas?»; «Incidente acionado pela feature» leva a «Analisar a reprovação e iterar»."
     resumo: Ciclo de validação em produção com monitoramento técnico e de negócio. Incidente causado pela feature aciona o fluxo de incidente.
     perguntas_chave: [pq_feat_orq_c18_1]
     status: rascunho

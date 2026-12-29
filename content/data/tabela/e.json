@@ -8530,7 +8530,7 @@
     "nota": "Visibilidade e otimização de custos de nuvem."
   },
   {
-    "id": "flux-ci-cd-e-depl",
+    "id": "flux-cd",
     "nome": "Flux",
     "categorias": [
       "CI-CD e deploy"

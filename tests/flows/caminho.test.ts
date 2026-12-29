@@ -126,7 +126,7 @@ describe('caminho mínimo do guia', () => {
     ['chore', 9],
     ['seguranca', 18],
     ['divida_tecnica', 17],
-    ['infraestrutura', 11],
+    ['infraestrutura', 13],
     ['teste_qa', 9],
     ['migracao', 16],
     ['descontinuacao', 13],

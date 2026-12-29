@@ -1069,7 +1069,7 @@ decisoes:
     condicao: ''
     proximo:
     - para: sec_orq_c10
-      condicao: feature_validada
+      condicao: mudanca_validada
     - para: sec_orq_e4
       condicao: incidente_acionado
     estado: {}
@@ -1382,8 +1382,8 @@ playbooks:
     status: rascunho
     publico: false
   - id: pb_sec_orq_c9
-    exemplo: "Chama a raia Validação em produção e monitoramento; «Feature validada em produção» leva a «Conformidade e divulgação»; «Incidente acionado pela feature» leva a «Incidente acionado em produção»."
-    resumo: "Chama a raia Validação em produção e monitoramento. Retornos possíveis: feature_validada, incidente_acionado."
+    exemplo: "Chama a raia Validação em produção e monitoramento; «Mudança validada em produção» leva a «Conformidade e divulgação»; «Incidente acionado pela feature» leva a «Incidente acionado em produção»."
+    resumo: "Chama a raia Validação em produção e monitoramento. Retornos possíveis: mudanca_validada, incidente_acionado."
     status: rascunho
     publico: false
   - id: pb_sec_orq_c10

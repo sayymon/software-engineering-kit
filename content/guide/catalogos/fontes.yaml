@@ -1723,3 +1723,25 @@ fontes:
     papel_no_kit: citada
     status_revisao: revisada
     proxima_revisao: 2027-12-29
+  - id: opengitops
+    tipo: artigo
+    titulo: "OpenGitOps: principles"
+    publicador: "OpenGitOps"
+    link: https://opengitops.dev/
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: hashicorp_drift
+    tipo: artigo
+    titulo: "Manage resource drift"
+    publicador: "HashiCorp"
+    link: https://developer.hashicorp.com/terraform/tutorials/state/resource-drift
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29

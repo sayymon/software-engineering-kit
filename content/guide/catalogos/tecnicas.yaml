@@ -1434,6 +1434,45 @@ tecnicas:
     status: rascunho
     publico: false
     exemplo: Versão 4.12.0 revertida para a 4.11.3 em 1 comando pelo pipeline.
+  - id: tec_gitops
+    nome: GitOps
+    descricao: "O repositório guarda o estado desejado do ambiente, e um agente busca esse estado e corrige o ambiente sozinho."
+    quando_usar:
+    - "Vários serviços num ambiente que aceita estado declarado"
+    - "Quando é preciso saber quem mudou o quê e poder voltar"
+    quando_evitar:
+    - "Poucos serviços sem orquestrador: o pipeline comum resolve"
+    - "Time sem ninguém para cuidar do agente que aplica"
+    como_aplicar:
+    - "Descreva o estado desejado em arquivos, sem passo a passo"
+    - "Mude só por pull request, com revisão"
+    - "Deixe o agente buscar a mudança, para o pipeline não precisar de acesso ao ambiente"
+    - "Guarde segredo fora do repositório e deixe só a referência"
+    - "Para voltar, reverta o commit"
+    resultado_esperado: "Ambiente que volta sozinho ao que foi aprovado."
+    fonte_ids: [opengitops]
+    status: rascunho
+    publico: false
+    exemplo: "Alguém muda o número de réplicas pelo painel. Em minutos o agente volta para as 3 do repositório."
+  - id: tec_deteccao_de_drift
+    nome: Detecção de drift
+    descricao: "Compara, em agenda fixa, o ambiente real com o que o código descreve, para achar mudança feita por fora."
+    quando_usar:
+    - "Ambiente descrito em código e com mais de uma pessoa com acesso"
+    - "Depois de um incidente resolvido com mudança manual"
+    quando_evitar:
+    - "Recurso que muda sozinho por desenho, como o número de réplicas: ignore só esse campo"
+    como_aplicar:
+    - "Agende a simulação em cada ambiente, sem aplicar nada"
+    - "Avise o dono quando a lista de diferenças não estiver vazia"
+    - "Descubra quem mudou e por quê"
+    - "Traga a mudança para o código ou desfaça, com dono e prazo"
+    - "Simule de novo e confirme que a lista ficou vazia"
+    resultado_esperado: "Código que descreve o ambiente de verdade, e simulação que não assusta."
+    fonte_ids: [hashicorp_drift]
+    status: rascunho
+    publico: false
+    exemplo: "A simulação das 6h mostra uma regra de rede aberta à mão no incidente de ontem. O time fecha a regra no mesmo dia."
   - id: tec_failover_dr
     nome: Failover para o ambiente de DR
     descricao: Transferência do tráfego da produção principal para o ambiente de recuperação de desastre, com o plano testado antes do incidente.
