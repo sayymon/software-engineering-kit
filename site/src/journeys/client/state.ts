@@ -9,6 +9,7 @@
 //   - `q` is the busca (URL-encoded); `emissor` and `area` are single values of the page selects.
 //   - `emissor` filters the certifications (Requirement 12.5: "emissor da certificação"); `area` filters the
 //     competências (Requirement 12.5: "área da competência"). The text busca spans the three groups.
+//   - `nivel`, `pais` and `modalidade` filter the degrees and courses (spec formacao-e-certificacoes).
 //   - Values unknown to the page (not offered by the selects) are ignored on read, and the fragment is rewritten
 //     in canonical form (`q`, `emissor`, `area`, in this order), so copying the URL always reproduces the result.
 export type ModoDeEscrita = 'replace' | 'push';
@@ -20,14 +21,28 @@ export interface EstadoDasJornadas {
   emissor?: string;
   /** Área selected in the competências filter. Absent = sem Filtro. */
   area?: string;
+  /** Filters of the degrees and courses: level, country code and format of the classes. */
+  nivel?: string;
+  pais?: string;
+  modalidade?: string;
   /** Role the page is seen as (guide id); `todos` turns off the stored preference. */
   papel?: string;
   /** Single group of the page to show (section id). Absent = every group. */
   grupo?: string;
 }
 
+/** Filters of the degrees and courses, in the order of the address. */
+export const FILTROS_DE_FORMACAO = ['nivel', 'pais', 'modalidade'] as const;
+export type FiltroDeFormacao = (typeof FILTROS_DE_FORMACAO)[number];
+
 /** Values the page offers (the selects), so unknown fragments fall out on read. */
-export type ModeloDoEstado = { emissores: readonly string[]; areas: readonly string[]; papeis?: readonly string[]; grupos?: readonly string[] };
+export type ModeloDoEstado = {
+  emissores: readonly string[];
+  areas: readonly string[];
+  papeis?: readonly string[];
+  grupos?: readonly string[];
+  formacao?: Partial<Record<FiltroDeFormacao, readonly string[]>>;
+};
 
 export const estadoVazio = (): EstadoDasJornadas => ({});
 
@@ -47,7 +62,15 @@ export function normalizarEstado(estado: EstadoDasJornadas, modelo: ModeloDoEsta
   const area = modelo.areas.includes(estado.area ?? '') ? estado.area : undefined;
   const papel = estado.papel === 'todos' || modelo.papeis?.includes(estado.papel ?? '') ? estado.papel : undefined;
   const grupo = modelo.grupos?.includes(estado.grupo ?? '') ? estado.grupo : undefined;
-  return { ...(busca ? { busca } : {}), ...(emissor ? { emissor } : {}), ...(area ? { area } : {}), ...(papel ? { papel } : {}), ...(grupo ? { grupo } : {}) };
+  const formacao = Object.fromEntries(FILTROS_DE_FORMACAO.flatMap((f) => (modelo.formacao?.[f]?.includes(estado[f] ?? '') ? [[f, estado[f]]] : [])));
+  return {
+    ...(busca ? { busca } : {}),
+    ...(emissor ? { emissor } : {}),
+    ...(area ? { area } : {}),
+    ...formacao,
+    ...(papel ? { papel } : {}),
+    ...(grupo ? { grupo } : {}),
+  };
 }
 
 /** Parses `location.hash` (with or without `#`). Unknown keys and values fall out; the rest is normalized. */
@@ -69,6 +92,8 @@ export function lerEstado(hash: string, modelo: ModeloDoEstado): EstadoDasJornad
       bruto.papel = valor;
     } else if (chave === 'grupo') {
       bruto.grupo = valor;
+    } else if ((FILTROS_DE_FORMACAO as readonly string[]).includes(chave)) {
+      bruto[chave as FiltroDeFormacao] = valor;
     }
   }
   return normalizarEstado(bruto, modelo);
@@ -81,6 +106,7 @@ export function serializarEstado(estado: EstadoDasJornadas, modelo: ModeloDoEsta
   if (e.busca) partes.push(`q=${seguro(e.busca)}`);
   if (e.emissor) partes.push(`emissor=${seguro(e.emissor)}`);
   if (e.area) partes.push(`area=${seguro(e.area)}`);
+  for (const f of FILTROS_DE_FORMACAO) if (e[f]) partes.push(`${f}=${seguro(e[f])}`);
   if (e.papel) partes.push(`papel=${seguro(e.papel)}`);
   if (e.grupo) partes.push(`grupo=${seguro(e.grupo)}`);
   return partes.join('&');

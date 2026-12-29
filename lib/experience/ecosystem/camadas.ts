@@ -27,6 +27,7 @@ export const CAMADA_DO_TIPO: Record<Tipo, Camada> = {
   stack: 'nucleo',
   'guia-pratico': 'nucleo',
   certificacao: 'nucleo',
+  formacao: 'nucleo',
   licenca: 'nucleo',
   hub: 'nucleo',
   demanda: 'nucleo',
@@ -101,6 +102,7 @@ export const GRUPO_DO_TIPO: Record<Tipo, Grupo> = {
   ia_no_papel: 'aprendizado',
   etapa_de_selecao: 'aprendizado',
   certificacao: 'aprendizado',
+  formacao: 'aprendizado',
   hub: 'hubs',
 };
 
@@ -159,6 +161,7 @@ export const FORMA_DO_TIPO: Record<Tipo, Forma> = {
   ia_no_papel: 'icosaedro',
   etapa_de_selecao: 'cubo',
   certificacao: 'dodecaedro',
+  formacao: 'dodecaedro',
   hub: 'anel',
 };
 
