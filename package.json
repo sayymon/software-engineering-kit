@@ -15,6 +15,7 @@
     "validate": "tsx tools/validate/index.ts",
     "deps": "depcruise lib site/src tools tests mcp/src --config .dependency-cruiser.cjs --output-type err-long",
     "lint": "biome lint .",
+    "fontes:links": "tsx tools/fontes/links.ts",
     "format": "biome format --write .",
     "test": "vitest run",
     "schema:gen": "tsx tools/schema/generate.ts",

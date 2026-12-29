@@ -43,7 +43,7 @@ const FOLDER: Record<string, string> = {
   abordagem: 'flows/catalog',
   estrategia: 'flows/catalog',
   'categoria-ferramenta': 'flows/catalog',
-  'fonte-guia': 'flows/catalog',
+  'fonte-guia': 'fundamentals/fontes',
   'padrao-guia': 'flows/catalog',
   'tipo-de-artefato': 'flows/tipos-de-artefato',
 };

@@ -1,0 +1,7 @@
+id: safe_framework
+tipo: fonte-guia
+source_hash: e1b0881c94a99d3da80ecab856a6e0c399edfdfdeb545671eb77ef8fffdac1ec
+nome: Scaled Agile Framework
+descricao: Model for scaling agile practices, with program events and roles.
+diferencial: Defines events and roles for several teams.
+uso_no_kit: Source of the scaled events.

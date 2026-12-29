@@ -1,0 +1,7 @@
+id: pragmatic_engineer
+tipo: fonte-guia
+source_hash: afabfb842d9496b0fa8e44d25d9a12b7871b25899ac7154bc87699031a91713e
+nome: The Pragmatic Engineer
+descricao: Newsletter on how technology companies work.
+diferencial: Reports on the current market, with named cases.
+uso_no_kit: Cite only a specific article, never as structural data.

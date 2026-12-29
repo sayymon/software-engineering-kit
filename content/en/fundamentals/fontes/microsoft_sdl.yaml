@@ -1,0 +1,7 @@
+id: microsoft_sdl
+tipo: fonte-guia
+source_hash: 97be10df61710ce9dea28d29eb67a216f050aa29c5f76e36ef07a422879d2fbd
+nome: Security Development Lifecycle
+descricao: Secure development lifecycle with ten practices.
+diferencial: Practices by phase of the lifecycle.
+uso_no_kit: Comparison with the security demand.

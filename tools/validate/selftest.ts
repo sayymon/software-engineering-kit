@@ -165,6 +165,9 @@ const SCENARIOS: Scenario[] = [
     name: 'glossary term with a long definition fails glossario',
     files: { 'content/pt-BR/tools/alfa.md': entity('alfa', `descricao: ${'a'.repeat(161)}\nglossario: true\n`) },
     expect: { glossario: 'fail' },
+    name: 'fonte_ids outside the note and the catalog fails fontes',
+    files: { 'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\npublico: false\nfonte_ids: [sumiu]\n---\nTexto limpo.\n' },
+    expect: { fontes: 'fail' },
   },
   {
     name: 'dash and emoji fail estilo',

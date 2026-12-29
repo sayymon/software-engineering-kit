@@ -22,7 +22,7 @@ export const TIPOS_ABSTRATOS: ReadonlySet<string> = new Set([
   'ia_no_papel',
   'etapa_de_selecao',
 ]);
-const TIPOS_CONCRETOS: ReadonlySet<string> = new Set(['ferramenta', 'modelo', 'skill', 'empresa', 'stack']);
+const TIPOS_CONCRETOS: ReadonlySet<string> = new Set(['ferramenta', 'modelo', 'skill', 'empresa', 'stack', 'fonte-guia']);
 /** Guides may name categories and companies, but not tools or model versions. */
 const VETADOS_EM_GUIA: ReadonlySet<string> = new Set(['ferramenta', 'modelo']);
 /** Guides whose subject requires products and versions. */

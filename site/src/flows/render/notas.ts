@@ -5,6 +5,7 @@ import { type Campos, type NotasPorTipo, notaConceitual } from '../../common/ren
 import { renderDemand } from './flow';
 import { aprendizadoDoPapel, corpoDoPapel, ferramentasDoPapel } from './papel';
 import { html } from '../../common/render/html';
+import { corpoDaFonte } from './fonte';
 import { corpoDoTipoDeArtefato } from './tipo-de-artefato';
 
 const CAMPOS: Record<string, Campos> = {
@@ -25,7 +26,10 @@ const CAMPOS: Record<string, Campos> = {
   rito: { facts: ['nivel', 'ordem', 'cadencia', 'duracao', 'objetivo', 'premissas', 'comportamentos_esperados', 'evitar', 'exemplo'], rels: ['relacoes'] },
   'tipo-de-artefato': { facts: ['artefato_tipo', 'legado'], rels: ['relacoes'] },
   'categoria-ferramenta': { facts: ['custo', 'beneficio', 'dependencia_fornecedor'], rels: ['relacoes'] },
-  'fonte-guia': { facts: ['fonte_tipo', 'titulo', 'link', 'status_revisao', 'proxima_revisao'], rels: ['relacoes'] },
+  'fonte-guia': {
+    facts: ['fonte_tipo', 'publicador', 'edicao', 'link', 'acesso', 'licenca', 'consultado_em', 'status_revisao', 'proxima_revisao', 'ferramenta'],
+    rels: [],
+  },
   'padrao-guia': { facts: [], rels: ['relacoes'] },
 };
 
@@ -38,5 +42,6 @@ export const NOTAS_FLOWS: NotasPorTipo = {
     campos: CAMPOS['tipo-de-artefato']!,
     corpo: corpoDoTipoDeArtefato,
   },
+  'fonte-guia': { campos: CAMPOS['fonte-guia']!, corpo: corpoDaFonte },
   papel: { campos: CAMPOS.papel!, corpo: corpoDoPapel, depoisDasSkills: (ctx, page) => html`${ferramentasDoPapel(ctx, page)}${aprendizadoDoPapel(ctx, page)}` },
 };

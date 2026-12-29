@@ -1,0 +1,7 @@
+id: llamaindex_docs
+tipo: fonte-guia
+source_hash: abb5ccc33d35e790546f9c62d8803362ed85250d0e8401a2c0fa8460777980fd
+nome: LlamaIndex, documentation
+descricao: Documentation of a data framework for applications with language models.
+diferencial: Guides on retrieval-augmented generation, not checked yet.
+uso_no_kit: Check before citing.

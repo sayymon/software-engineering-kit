@@ -350,10 +350,12 @@ function inbound(ctx: Ctx, page: Page): Html {
 
 function fontes(ctx: Ctx, d: Record<string, unknown>): Html {
   const list = Array.isArray(d.fontes) ? (d.fontes as Array<Record<string, string>>) : [];
-  if (list.length === 0) return html``;
+  const doCatalogo = ctx.index.fontesCitadas(d);
+  if (list.length === 0 && doCatalogo.length === 0) return html``;
+  const rotulo = (tipo: unknown) => ctx.t(`v.fonte_tipo.${tipo}`);
   return section(
     ctx.t('s.sources'),
-    html`<ul class="cards link-cards">${list.map((f) => html`<li class="card-link">${ext(f.link as string, f.titulo)}<span class="muted">${f.tipo}</span></li>`)}</ul>`,
+    html`<ul class="cards link-cards">${doCatalogo.map((p) => html`<li class="card-link">${anchor(ctx, p)}<span class="muted">${rotulo(p.entity.data.fonte_tipo)}</span></li>`)}${list.map((f) => html`<li class="card-link">${ext(f.link as string, f.titulo)}<span class="muted">${rotulo(f.tipo)}</span></li>`)}</ul>`,
   );
 }
 

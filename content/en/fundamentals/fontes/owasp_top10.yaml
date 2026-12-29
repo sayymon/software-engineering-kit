@@ -1,0 +1,7 @@
+id: owasp_top10
+tipo: fonte-guia
+source_hash: 8b099ec70b2326d8651e07301588ea90d876312b9bc53ae41cafddaa7745a8eb
+nome: OWASP Top 10
+descricao: List of the most critical security risks in web applications.
+diferencial: Standard accepted by the market.
+uso_no_kit: Source of the security notes. ASVS, SAMM and the list for language models are sister projects.

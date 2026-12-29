@@ -18,12 +18,6 @@ fonte_ids:
   - owasp_asvs
   - saltzer_schroeder
 fontes:
-  - id: nist_ssdf
-    tipo: artigo
-    titulo: NIST Secure Software Development Framework
-    link: https://csrc.nist.gov/Projects/ssdf
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
   - id: owasp_asvs
     tipo: artigo
     titulo: OWASP Application Security Verification Standard

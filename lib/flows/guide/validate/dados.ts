@@ -7,8 +7,7 @@ type Doc = GuideDoc;
 export type AddIssue = (code: string, path: string, message: string, itemId?: string | null) => void;
 export type Broken = (path: string, target: string, collection: string, origin: string) => void;
 
-const CITAVEIS = ['demandas', 'requisitos', 'decisoes', 'playbooks', 'abordagens', 'tecnicas', 'padroes', 'estrategias', 'categorias_ferramenta'] as const;
-const COM_FONTE_IDS = ['abordagens', 'tecnicas', 'padroes', 'estrategias'] as const;
+const COM_FONTE_IDS = ['abordagens', 'tecnicas', 'padroes', 'estrategias', 'requisitos', 'artefatos', 'ritos'] as const;
 const list = (v: unknown): Doc[] => (Array.isArray(v) ? (v as Doc[]) : []);
 const strs = (v: unknown): string[] => (Array.isArray(v) ? (v as string[]) : []);
 
@@ -79,13 +78,12 @@ function checarTermo(termo: Doc, variavel: Doc, path: string, itemId: string, ad
   }
 }
 
-/** Source items and `fonte_ids` of conceptual items. */
+/** Roles of the references and `fonte_ids` of the items that cite them. */
 export function checarFontes(doc: Doc, ids: Record<string, Set<string>>, broken: Broken): void {
-  const citaveis = new Set<string>();
-  for (const c of CITAVEIS) for (const id of ids[c]) citaveis.add(id);
+  const papeis = new Set(list(doc.papeis).map((p) => p.id));
   list(doc.fontes).forEach((f, i) => {
-    strs(f.itens).forEach((alvo, j) => {
-      if (!citaveis.has(alvo)) broken(`fontes[${i}].itens[${j}]`, alvo, 'itens do guia', f.id);
+    strs(f.papeis).forEach((alvo, j) => {
+      if (!papeis.has(alvo)) broken(`fontes[${i}].papeis[${j}]`, alvo, 'papeis', f.id);
     });
   });
   for (const c of COM_FONTE_IDS) {

@@ -1,0 +1,7 @@
+id: ai_engineering_livro
+tipo: fonte-guia
+source_hash: 7d02e572d3ad0e9e9eb5ab22c117a8e21427220e8dd944ddaf7bd148b225c4eb
+nome: AI Engineering
+descricao: Book on building applications with foundation models.
+diferencial: Treats model evaluation with method.
+uso_no_kit: Source of the model evaluation technique.

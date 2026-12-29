@@ -44,7 +44,8 @@ describe('entities derived from the guide YAML', () => {
       'categoria-ferramenta': len(doc.categorias_ferramenta),
     };
     for (const [tipo, n] of Object.entries(expected)) expect(count(tipo), tipo).toBe(n);
-    for (const tipo of ['abordagem', 'estrategia', 'fonte-guia', 'padrao-guia']) expect(count(tipo), tipo).toBe(0);
+    expect(count('fonte-guia')).toBeGreaterThanOrEqual(50);
+    for (const tipo of ['abordagem', 'estrategia', 'padrao-guia']) expect(count(tipo), tipo).toBe(0);
   });
   it('agrees with the merged guide document', () => {
     const doc = loadGuideDoc(guideDir(`${root}content`));
