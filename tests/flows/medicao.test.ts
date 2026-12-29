@@ -2,7 +2,7 @@
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadGuideDoc, type GuideDoc } from '@lib/flows/guide/load';
-import { medirFluxos, somarMedicao } from '@lib/flows/medicao';
+import { medirFluxos, passagensSemLigacao, somarMedicao } from '@lib/flows/medicao';
 
 const doc: GuideDoc = {
   demandas: [{ id: 'a' }, { id: 'b' }],
@@ -76,6 +76,19 @@ describe('medirFluxos', () => {
 
   it('soma as demandas', () => {
     expect(somarMedicao([a, b])).toMatchObject({ demanda: 'total', tarefas: 2, gates: 1, perguntas: 3 });
+  });
+
+  it('acha a passagem para outra demanda que só está no texto', () => {
+    const raias = [{ id: 'x_tri', demanda: 'x' }];
+    const no = (extra: object) =>
+      ({ raias, decisoes: [{ id: 'x_t1', raia: 'x_tri', rotulo: 'Encaminhar como demanda de feature', ...extra }] }) as unknown as GuideDoc;
+    expect(passagensSemLigacao(no({})).map((p) => [p.no, p.destino])).toEqual([['x_t1', 'feature']]);
+    expect(passagensSemLigacao(no({ ligacoes: [{ demanda_destino: 'feature' }] }))).toEqual([]);
+    expect(passagensSemLigacao(no({ rotulo: 'Encerrar a feature' }))).toEqual([]);
+  });
+
+  it('nenhuma passagem do guia real fica só no texto', () => {
+    expect(passagensSemLigacao(loadGuideDoc(join(__dirname, '../../content/guide')))).toEqual([]);
   });
 
   it('lê o guia real sem falhar e acha as demandas conhecidas', () => {

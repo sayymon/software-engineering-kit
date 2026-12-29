@@ -57,7 +57,7 @@
    "item_id": "pull_request_da_feature",
    "message": "o tipo 'pull_request' de 'pull_request_da_feature' não tem subtipos",
    "nivel": "aviso",
-   "path": "artefatos[90].subtipo"
+   "path": "artefatos[92].subtipo"
   }
  ],
  "TIPO_LEGADO (dado)": [

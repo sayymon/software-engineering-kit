@@ -22,6 +22,7 @@ flowchart LR
     direction TB
     tec[tecnica]
     pad[padrao]
+    anti[antipadrao]
     alg[algoritmo]
     eds[estrutura-de-dados]
     lic[licenca]
@@ -57,7 +58,7 @@ flowchart LR
 | Contexto | Responsabilidade | Tipos principais | Fonte |
 |---|---|---|---|
 | Fluxos de demanda | Dizer o que fazer, quem faz e o que é produzido em cada demanda | `demanda`, `raia`, `tarefa`, `decisao`, `no`, `subtarefa`, `playbook`, `pergunta`, `celula`, `papel`, `rito`, `artefato`, `variavel`, `requisito` | `content/guide/*.yaml` (ADR 0001) |
-| Fundamentos | Conceitos reutilizáveis de engenharia | `tecnica`, `padrao`, `algoritmo`, `estrutura-de-dados`, `abordagem`, `estrategia`, `licenca` | `content/pt-BR/fundamentals/` e guia |
+| Fundamentos | Conceitos reutilizáveis de engenharia | `tecnica`, `padrao`, `antipadrao`, `algoritmo`, `estrutura-de-dados`, `abordagem`, `estrategia`, `licenca` | `content/pt-BR/fundamentals/` e guia |
 | Catálogo | O que existe no mercado e como se combina | `ferramenta`, `categoria`, `caso-de-uso`, `empresa`, `modelo`, `benchmark`, `funcionalidade`, `stack`, `guia-pratico`, `ai` | `content/pt-BR/tools`, `ai`, `stacks`, `guides` |
 | Aprendizado | Trilhas e provas de competência | `jornada`, `competencia`, `certificacao` | `content/pt-BR/journeys`, `certifications` |
 | Decisão | Pontuar construir, comprar ou assinar, com o orçamento como portão | Decisor, pesos, critérios | `lib/decisor.ts`, bloco `decisor_construir_comprar_assinar` |

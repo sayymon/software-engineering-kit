@@ -32,6 +32,13 @@ tradeoffs:
 consequencias:
   - Observabilidade com correlation id vira requisito
   - Mudar o fluxo exige alterar vários serviços
+sinais:
+  compensa:
+    - "O processo tem poucos passos e cada serviço sabe o que fazer"
+    - "Os times querem evoluir sem um ponto central"
+  nao_compensa:
+    - "Ninguém consegue dizer em que passo está um pedido"
+    - "Um serviço precisa conhecer eventos de quase todos os outros"
 padroes:
   - "[[arquitetura_orientada_a_eventos|Arquitetura Orientada a Eventos]]"
   - "[[event_sourcing|Event Sourcing]]"
@@ -55,3 +62,4 @@ tags:
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]
+- **Evita:** [[saga_sem_idempotencia|Saga sem idempotência]]

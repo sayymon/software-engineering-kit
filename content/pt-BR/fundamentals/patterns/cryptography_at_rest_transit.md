@@ -15,6 +15,16 @@ fontes:
     link: https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
     status_revisao: revisada
     proxima_revisao: 2027-11-28
+tradeoffs:
+  - "Ganha: cópia, disco ou tráfego capturado não revela o dado; paga: gestão de chaves"
+  - "Ganha: atende exigência de lei e de contrato; paga: busca e índice limitados no campo cifrado"
+sinais:
+  compensa:
+    - "Há dado pessoal, de pagamento ou segredo"
+    - "Cópias de segurança saem do ambiente principal"
+  nao_compensa:
+    - "A chave ficaria guardada ao lado do dado"
+    - "O risco é de quem já tem acesso legítimo, que a cifra não barra"
 dataVerificacao: 2026-11-28
 tags:
   - categoria:defesa

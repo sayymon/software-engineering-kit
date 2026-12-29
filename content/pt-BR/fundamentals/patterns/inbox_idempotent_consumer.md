@@ -42,6 +42,14 @@ tradeoffs:
 consequencias:
   - O ID de deduplicação precisa ser estável e vir do produtor
   - A verificação e o efeito devem ocorrer na mesma transação para evitar janela de duplicação
+sinais:
+  compensa:
+    - "A mensageria entrega ao menos uma vez e a mensagem muda dinheiro, estoque ou saldo"
+    - "Já houve efeito em dobro depois de uma falha"
+    - "O time quer poder repetir mensagens sem medo"
+  nao_compensa:
+    - "A operação já dá o mesmo resultado quando repetida"
+    - "A mensagem só atualiza uma leitura que é refeita inteira"
 padroes:
   - "[[competing_consumers|Competing Consumers]]"
   - "[[dead_letter_queue|DLQ]]"
@@ -74,3 +82,4 @@ Operacao que pode ser executada multiplas vezes sem efeitos colaterais adicionai
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]
+- **Evita:** [[saga_sem_idempotencia|Saga sem idempotência]] e [[escrita_dupla|Escrita dupla sem outbox]]

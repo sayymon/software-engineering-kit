@@ -1302,7 +1302,7 @@ fontes:
     publicador: "OWASP Foundation"
     link: https://asvs.owasp.org/
     consultado_em: 2026-12-29
-    edicao: "não verificado"
+    edicao: "5.0.0"
     acesso: livre
     licenca: "não verificado"
     papel_no_kit: citada
@@ -1567,3 +1567,71 @@ fontes:
     papel_no_kit: citada
     status_revisao: revisada
     proxima_revisao: 2027-11-27
+  - id: kanban_guide
+    tipo: site
+    titulo: "The Kanban Guide (Kanban University)"
+    publicador: "Kanban University"
+    link: https://kanban.university/kanban-guide/
+    consultado_em: 2026-12-29
+    edicao: "2.1"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: kanban_cadences
+    tipo: site
+    titulo: "Kanban Cadences (Kanban University)"
+    publicador: "Kanban University"
+    link: https://kanban.university/kanban-cadences/
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: kanban_guide_flow
+    tipo: site
+    titulo: "The Kanban Guide, May 2025 (kanbanguides.org)"
+    publicador: "Kanban Guides"
+    link: https://kanbanguides.org/the-kanban-guide/2025.5/
+    consultado_em: 2026-12-29
+    edicao: "2025.5"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: nist_intervalo_proporcao
+    tipo: site
+    titulo: "Confidence intervals (NIST/SEMATECH e-Handbook of Statistical Methods, 7.2.4.1)"
+    publicador: "NIST"
+    link: https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: owasp_threat_modeling
+    tipo: site
+    titulo: "Threat Modeling Cheat Sheet (OWASP)"
+    publicador: "OWASP"
+    link: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: threat_modeling_manifesto
+    tipo: site
+    titulo: "Threat Modeling Manifesto"
+    publicador: "Threat Modeling Manifesto Working Group"
+    link: https://www.threatmodelingmanifesto.org/
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29

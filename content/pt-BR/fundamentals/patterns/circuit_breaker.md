@@ -46,6 +46,14 @@ tradeoffs:
 consequencias:
   - Cada estado do circuito vira métrica e alerta
   - Precisa de comportamento de fallback definido para o circuito aberto
+sinais:
+  compensa:
+    - "A lentidão de uma dependência ocupa todas as conexões do serviço"
+    - "A dependência fica fora por minutos, e não por instantes"
+    - "Existe uma resposta alternativa aceitável"
+  nao_compensa:
+    - "A chamada é rara ou acontece em lote noturno"
+    - "Sem a dependência o serviço não tem o que responder"
 padroes:
   - "[[bulkhead|Bulkhead]]"
   - "[[decorator|Decorator (GoF)]]"

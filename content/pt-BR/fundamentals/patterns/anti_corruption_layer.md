@@ -39,8 +39,17 @@ tradeoffs:
 consequencias:
   - A ACL precisa de testes de contrato com o sistema externo
   - Combina com Strangler Fig em migrações
+sinais:
+  compensa:
+    - "Nomes e códigos do sistema externo aparecem na regra de negócio"
+    - "Uma mudança do fornecedor obrigou a mexer em várias partes"
+    - "A troca do sistema externo está nos planos"
+  nao_compensa:
+    - "O modelo externo serve bem ao domínio"
+    - "A integração será desligada em pouco tempo"
 padroes:
   - "[[adapter|Adapter (GoF)]]"
+  - "[[bounded_context|Contexto delimitado]]"
   - "[[arquitetura_hexagonal|Arquitetura Hexagonal]]"
   - "[[backend_for_frontend|Backend for Frontend]]"
   - "[[sidecar|Sidecar]]"
@@ -61,3 +70,4 @@ tags:
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]
+- **Conceito:** [[ddd_estrategico|DDD estratégico]], em que a camada é um dos tipos de relação entre contextos

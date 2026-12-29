@@ -13,6 +13,7 @@ const TIPOS = [
   'ferramenta',
   'papel',
   'padrao',
+  'antipadrao',
   'algoritmo',
   'estrutura-de-dados',
   'stack',

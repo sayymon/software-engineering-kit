@@ -41,6 +41,7 @@ const CONCEITO = ['descricao', 'exemplo', 'quando_usar', 'quando_evitar'];
  */
 export const CAMPOS_OBRIGATORIOS: Readonly<Record<string, readonly string[]>> = {
   padrao: [...CONCEITO, 'problema', 'tradeoffs'],
+  antipadrao: ['descricao', 'exemplo', 'sintomas', 'causas', 'consequencias', 'saida', 'corrigidoPor'],
   abordagem: CONCEITO,
   tecnica: [...CONCEITO, 'como_aplicar', 'resultado_esperado'],
   requisito: CONCEITO,

@@ -944,7 +944,7 @@
       ]
     },
     "Ligacao": {
-      "description": "aciona: o fluxo de origem dispara o de destino. alimenta: a saída do fluxo de origem gera entrada do outro. orquestra: o projeto ou o programa aciona a demanda filha e trata os retornos listados em `espera`.",
+      "description": "aciona: o fluxo de origem dispara o de destino. alimenta: a saída do fluxo de origem gera entrada do outro. encaminha: a demanda de origem termina e a de destino assume. depende_de: o nó de origem espera uma saída da demanda de destino. orquestra: o projeto ou o programa aciona a demanda filha e trata os retornos listados em `espera`.",
       "type": "object",
       "required": [
         "demanda_destino",
@@ -966,6 +966,8 @@
           "enum": [
             "aciona",
             "alimenta",
+            "encaminha",
+            "depende_de",
             "orquestra"
           ],
           "default": "aciona"

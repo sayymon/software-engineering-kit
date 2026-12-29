@@ -39,6 +39,15 @@ tradeoffs:
 consequencias:
   - A escolha da chave é difícil de reverter
   - Resharding precisa de estratégia desde o início
+sinais:
+  compensa:
+    - "A escrita não cabe mais numa máquina, mesmo depois de índice, arquivo morto e máquina maior"
+    - "Existe uma chave presente em quase toda consulta"
+    - "Um cliente grande atrapalha os outros"
+  nao_compensa:
+    - "O problema é de leitura, que réplica ou cache resolvem"
+    - "As consultas cruzam dados de todas as partes"
+    - "O volume ainda cabe com folga numa máquina"
 padroes:
   - "[[cache_aside|Cache-aside]]"
   - "[[cqrs|CQRS]]"

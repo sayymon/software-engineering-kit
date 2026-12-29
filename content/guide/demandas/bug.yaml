@@ -267,9 +267,9 @@ decisoes:
     rotulo: Regressão das jornadas afetadas e das jornadas core
     condicao: ''
     proximo:
-    - para: bug_orq_c7
+    - para: bug_orq_c9
       condicao: aprovado
-    - para: bug_orq_c7
+    - para: bug_orq_c9
       condicao: nao_aplicavel
     - para: bug_orq_c3
       condicao: reprovado
@@ -280,6 +280,27 @@ decisoes:
     playbook: pb_bug_orq_c6
     layout:
       coluna: 6
+    status: rascunho
+    publico: false
+  - id: bug_orq_c9
+    raia: bug_orq
+    tipo: chamada
+    raia_chamada: com_seg
+    rotulo: Testes de segurança da correção
+    condicao: ''
+    proximo:
+    - para: bug_orq_c7
+      condicao: aprovado
+    - para: bug_orq_c7
+      condicao: aprovado_com_risco_aceito
+    - para: bug_orq_c3
+      condicao: reprovado
+    estado: {}
+    entradas:
+    - entrega_integrada
+    playbook: pb_bug_orq_c9
+    layout:
+      coluna: 7
     status: rascunho
     publico: false
   - id: bug_orq_c7
@@ -396,6 +417,12 @@ decisoes:
     condicao: ''
     proximo: []
     estado: {}
+    ligacoes:
+    - demanda_destino: seguranca
+      para: sec_orq_s0
+      condicao: "o defeito é uma falha de segurança"
+      tipo: aciona
+      rotulo: "Bug segue como segurança"
     retorno: reclassificar_como_seguranca
     playbook: pb_bug_orq_e6
     status: rascunho
@@ -777,6 +804,12 @@ decisoes:
       tipo_defeito: pedido_feature
     entradas: [relato_do_bug, requisito_de_referencia]
     saidas: [demanda_de_feature, resposta_ao_relator]
+    ligacoes:
+    - demanda_destino: feature
+      para: feat_orq_s0
+      condicao: "o relato é um pedido, e não um defeito"
+      tipo: encaminha
+      rotulo: "Pedido segue como feature"
     subtarefas:
       - id: bug_tri_t2_st1
         categorias_ferramenta: [cf_rastreio_de_tarefas]
@@ -2407,11 +2440,18 @@ playbooks:
     status: rascunho
     publico: false
   - id: pb_bug_orq_c6
-    exemplo: "Chama a raia Testes de ponta a ponta (E2E); «Jornadas críticas aprovadas» leva a «Validar, entregar e verificar em produção»; «Sem jornada de usuário afetada» leva a «Validar, entregar e verificar em produção»; «Jornada crítica reprovada» leva a «Corrigir a causa raiz». Por exemplo, Entrega integrada: PR de integração com os 3 PRs da onda 2 e os ajustes das pessoas."
+    exemplo: "Chama a raia Testes de ponta a ponta (E2E); «Jornadas críticas aprovadas» leva a «Testes de segurança da correção»; «Sem jornada de usuário afetada» leva a «Testes de segurança da correção»; «Jornada crítica reprovada» leva a «Corrigir a causa raiz». Por exemplo, Entrega integrada: PR de integração com os 3 PRs da onda 2 e os ajustes das pessoas."
     resumo: 'Regressão de ponta a ponta das jornadas que o bug afeta e das jornadas core que não podem quebrar. Reprovação volta para a correção.'
     perguntas_chave: [pq_bug_orq_c6_1]
     fazer:
     - 'Retornos possíveis: aprovado, reprovado, nao_aplicavel'
+    status: rascunho
+    publico: false
+  - id: pb_bug_orq_c9
+    exemplo: "A correção trocou a versão de uma biblioteca: a análise de dependências confirma que a nova não tem falha conhecida, e o bug segue para a entrega."
+    resumo: 'Correção também abre falha. No hotfix, rode ao menos a análise de código, de dependências e de segredos; o teste da aplicação em execução segue as condições da raia.'
+    fazer:
+    - 'Retornos possíveis: aprovado, aprovado_com_risco_aceito, reprovado'
     status: rascunho
     publico: false
   - id: pb_bug_orq_c7

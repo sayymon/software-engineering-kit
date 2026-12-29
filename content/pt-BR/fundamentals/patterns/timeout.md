@@ -31,6 +31,12 @@ tradeoffs:
 consequencias:
   - Os timeouts devem diminuir ao longo da cadeia de chamadas (deadline propagation)
   - O valor deve ser medido, não adivinhado
+sinais:
+  compensa:
+    - "Existe qualquer chamada pela rede"
+    - "Conexões se acumulam quando uma dependência demora"
+  nao_compensa:
+    - "O trabalho é longo por natureza: aí o caminho é processar em segundo plano e consultar o andamento"
 padroes:
   - "[[bulkhead|Bulkhead]]"
   - "[[circuit_breaker|Circuit Breaker]]"

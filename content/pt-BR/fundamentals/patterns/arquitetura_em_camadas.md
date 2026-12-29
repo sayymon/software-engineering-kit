@@ -32,6 +32,13 @@ tradeoffs:
 consequencias:
   - A regra de dependência para baixo precisa ser verificada
   - Camadas anêmicas indicam que o padrão deixou de ajudar
+sinais:
+  compensa:
+    - "O sistema é de cadastro e consulta, com regra simples"
+    - "O time é novo e precisa de uma convenção conhecida"
+  nao_compensa:
+    - "Toda mudança atravessa todas as camadas"
+    - "As camadas só repassam a chamada, sem fazer nada"
 padroes:
   - "[[arquitetura_hexagonal|Arquitetura Hexagonal]]"
   - "[[clean_architecture|Clean Architecture]]"

@@ -36,6 +36,13 @@ tradeoffs:
 consequencias:
   - Papéis e permissões precisam de proprietários, revisão periódica e trilha de auditoria
   - A atribuição de papéis deve seguir o menor privilégio e separar funções incompatíveis
+sinais:
+  compensa:
+    - "As permissões seguem a função da pessoa"
+    - "A mesma lista de permissões é copiada de usuário para usuário"
+  nao_compensa:
+    - "A decisão depende do registro, do horário ou do lugar"
+    - "O número de papéis já se aproxima do número de pessoas"
 padroes:
   - "[[abac|ABAC]]"
   - "[[access_control_list|Access Control List (ACL)]]"

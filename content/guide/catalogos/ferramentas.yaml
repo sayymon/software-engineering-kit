@@ -48,6 +48,15 @@ categorias_ferramenta:
     dependencia_fornecedor: baixo
     status: rascunho
     publico: false
+  - id: cf_evals_de_ia
+    nome: Evals de IA
+    categoria_catalogo: evals_observabilidade
+    descricao: Roda conjuntos de casos contra um modelo ou um agente, corrige por regra ou por outro modelo e compara versões de prompt e de modelo.
+    custo: medio
+    beneficio: alto
+    dependencia_fornecedor: medio
+    status: rascunho
+    publico: false
   - id: cf_seguranca_de_codigo
     nome: Segurança do código
     categoria_catalogo: seguranca_codigo

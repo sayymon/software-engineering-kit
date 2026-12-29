@@ -8,6 +8,15 @@ fonte_ids:
 status: rascunho
 publico: false
 familia: distribuido-arquitetura
+tradeoffs:
+  - "Ganha: falha encontrada antes de publicar; paga: tempo no pipeline e triagem de falso positivo"
+  - "Ganha: cobertura contínua de erro conhecido; paga: não substitui revisão nem teste por pessoa"
+sinais:
+  compensa:
+    - "O código publica com frequência"
+    - "A mesma falha já voltou depois de corrigida"
+  nao_compensa:
+    - "Os achados atuais não são tratados: mais uma varredura só aumenta a fila"
 dataVerificacao: 2026-11-28
 tags:
   - categoria:defesa

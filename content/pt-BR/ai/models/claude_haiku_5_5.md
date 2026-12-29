@@ -40,7 +40,6 @@ casosDeUso:
   - "[[traducao_de_textos|Tradução de textos]]"
   - "[[chat_e_assistente_geral|Chat e assistente geral]]"
   - "[[analise_de_documentos_e_imagens|Análise de documentos e imagens]]"
-  - "[[assistente_de_voz_em_tempo_real|Assistente de voz em tempo real]]"
   - "[[atendimento_e_suporte|Atendimento e suporte]]"
   - "[[contratos_e_documentos_juridicos|Contratos e documentos jurídicos]]"
   - "[[depuracao_e_correcao_de_bugs|Depuração e correção de bugs]]"

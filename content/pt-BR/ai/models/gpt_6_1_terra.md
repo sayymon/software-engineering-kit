@@ -45,7 +45,6 @@ casosDeUso:
   - "[[contratos_e_documentos_juridicos|Contratos e documentos jurídicos]]"
   - "[[depuracao_e_correcao_de_bugs|Depuração e correção de bugs]]"
   - "[[analise_de_sentimento|Análise de sentimento]]"
-  - "[[assistente_de_voz_em_tempo_real|Assistente de voz em tempo real]]"
   - "[[classificacao_e_extracao_em_alto_volume|Classificação e extração em alto volume]]"
   - "[[raciocinio_complexo_e_matematica|Raciocínio complexo e matemática]]"
   - "[[traducao_de_textos|Tradução de textos]]"
@@ -72,10 +71,6 @@ destaques:
     criterio: não verificado
   - casoDeUso: analise_de_sentimento
     variacao: sentimento-atendimento
-    nivel: custo-beneficio
-    criterio: não verificado
-  - casoDeUso: assistente_de_voz_em_tempo_real
-    variacao: voz-tutor-idiomas
     nivel: custo-beneficio
     criterio: não verificado
   - casoDeUso: classificacao_e_extracao_em_alto_volume

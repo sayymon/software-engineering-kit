@@ -35,6 +35,14 @@ tradeoffs:
 consequencias:
   - Retornar 429 com Retry-After ajuda os clientes a se adaptarem
   - Limites por cliente, por rota e globais podem coexistir
+sinais:
+  compensa:
+    - "Um único consumidor já deixou os outros lentos"
+    - "A dependência por trás cobra por chamada ou tem cota"
+    - "Há tentativa repetida de senha ou de cadastro"
+  nao_compensa:
+    - "O serviço é interno, com poucos consumidores conhecidos"
+    - "A capacidade sobra mesmo no pico medido"
 padroes:
   - "[[api_gateway|API Gateway (padrão)]]"
   - "[[backpressure|Backpressure]]"

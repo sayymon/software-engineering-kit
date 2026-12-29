@@ -30,6 +30,13 @@ tradeoffs:
 consequencias:
   - Entradas de permissão e negação precisam de proprietário, expiração quando aplicável e revisão
   - A ausência de uma entrada deve ter comportamento definido e seguro pelo sistema
+sinais:
+  compensa:
+    - "Cada recurso tem a sua própria lista de quem acessa, como um documento compartilhado"
+    - "São poucos recursos ou o dono de cada um cuida da lista"
+  nao_compensa:
+    - "A mesma lista se repete em muitos recursos"
+    - "É preciso responder rápido a tudo que uma pessoa acessa"
 padroes:
   - "[[rbac|RBAC]]"
   - "[[abac|ABAC]]"

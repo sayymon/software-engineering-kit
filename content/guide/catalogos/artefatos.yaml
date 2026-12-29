@@ -166,7 +166,7 @@ artefatos:
     status: rascunho
   - id: quadro_do_programa
     nome: "Quadro do programa"
-    descricao: "Quadro com as entregas de cada time por iteração, as dependências entre times e os marcos do PI"
+    descricao: "Quadro com as entregas de cada time por iteração, os registros de dependência entre times e os marcos do PI"
     exemplo: "11 dependências; a API de cupons do time B é pré-requisito do checkout na iteração 2"
     tipo: diagrama
     subtipo: quadro
@@ -177,6 +177,13 @@ artefatos:
     exemplo: "Atraso da API de cupons: mitigado (ordem das histórias trocada); dona é a tech lead do checkout"
     tipo: documento
     subtipo: analise
+    status: rascunho
+  - id: metricas_de_fluxo
+    nome: "Métricas de fluxo"
+    descricao: "Tempo de entrega, vazão, trabalho em progresso, idade dos itens em andamento e previsibilidade (valor entregue sobre o valor planejado), com a tendência de cada uma"
+    exemplo: "Tempo de entrega de 85% dos itens: 9 dias, eram 12. Vazão: 7 por semana. Em progresso: 11. Item mais velho: 21 dias. Previsibilidade do PI: 82%"
+    tipo: documento
+    subtipo: relatorio
     status: rascunho
   - id: impacto_no_sla
     nome: "Impacto no SLA"
@@ -226,6 +233,13 @@ artefatos:
     exemplo: "A tarefa 3 (API de validação) depende da tarefa 1 (tabela de cupons)"
     tipo: documento
     subtipo: analise
+    status: rascunho
+  - id: dependencia_entre_times
+    nome: "Dependência entre times"
+    descricao: "Um registro por dependência: time que pede, time que entrega, o que é entregue, data de necessidade, dono no time que entrega, estado (pedida, aceita, em andamento, entregue, em risco ou recusada) e o risco ligado a ela. Num programa, mudar a data ou recusar vira risco do PI"
+    exemplo: "Checkout pede a Cupons a API de validação até 12/03. Dono: tech lead de Cupons. Estado: aceita. Risco ligado: atraso da API, mitigado"
+    tipo: documento
+    subtipo: registro
     status: rascunho
   - id: decisoes_bloqueantes
     nome: "Decisões bloqueantes"
@@ -716,8 +730,8 @@ artefatos:
     status: rascunho
   - id: requisitos_de_ia
     nome: Requisitos de IA
-    descricao: Casos de avaliação, limiar de aceite, custo por chamada, plano B e riscos de alucinação e fornecedor
-    exemplo: Aceite com 90% de sugestões válidas em 50 casos; fallback para regra fixa
+    descricao: Casos de avaliação e limiar de aceite pelo intervalo, custo por chamada, latência, versão fixada do modelo e o que fazer quando ela for aposentada, plano B, conteúdo de fora que o modelo lê, ações que pedem aprovação e riscos de alucinação e fornecedor
+    exemplo: "Aceite quando o limite inferior passa de 90% em 140 casos; resposta em até 2 s em 95% das chamadas; o modelo lê a descrição do produto, escrita por terceiros; cupom acima de 30% pede aprovação; fallback para regra fixa"
     tipo: documento
     subtipo: especificacao
     status: rascunho
@@ -730,8 +744,8 @@ artefatos:
     status: rascunho
   - id: mapa_de_contextos
     nome: Mapa de contextos
-    descricao: Contextos delimitados, donos, linguagem ubíqua e integrações entre eles
-    exemplo: Promoções consome eventos de Pedidos
+    descricao: Contextos delimitados, dono de cada um, tipo de relação e direção entre eles
+    exemplo: Promoções (time de Crescimento) consome eventos de Pedidos (time de Checkout), que é o fornecedor
     tipo: diagrama
     subtipo: contextos
     status: rascunho
@@ -930,8 +944,8 @@ artefatos:
     status: rascunho
   - id: evals
     nome: "Evals"
-    descricao: "Conjunto de casos, métricas e limiares que avalia um comportamento probabilístico. É o mesmo artefato em dois contextos: a IA aplicada numa feature e os agentes que constroem a entrega"
-    exemplo: "120 casos com resposta esperada, limiar de 90% de acerto, até 2% de alucinação e custo médio abaixo do orçamento"
+    descricao: "Conjunto de casos, métricas e limiares que avalia um comportamento probabilístico. É o mesmo artefato em dois contextos: a IA aplicada numa feature e os agentes que constroem a entrega. Registra o número de casos por tipo, a parte reservada, os casos com instrução plantada, o limiar e a versão do modelo e do prompt"
+    exemplo: "140 casos com resposta esperada, 20 deles com instrução plantada num documento; aceite quando o limite inferior do intervalo passa de 90% de acerto; custo médio abaixo do orçamento"
     tipo: teste
     subtipo: evals
     variantes:
@@ -946,8 +960,8 @@ artefatos:
     status: rascunho
   - id: resultado_dos_evals
     nome: Resultado dos evals
-    descricao: Qualidade, alucinação, custo e latência medidos
-    exemplo: 92% válidas, zero cupons inventados
+    descricao: Taxa observada com o intervalo de confiança, limiar, alucinação, latência, custo da rodada, versão do modelo e do prompt e data
+    exemplo: "140 casos, 95% válidas (90,0% a 97,6%), limiar de 90%: aceito. Zero cupons inventados, 1,8 s no pior 5%, versão de prompt 14, 12/03"
     tipo: documento
     subtipo: relatorio
     status: rascunho
@@ -971,6 +985,27 @@ artefatos:
     exemplo: Nenhum achado alto ou crítico; uma dependência média corrigida
     tipo: documento
     subtipo: relatorio
+    status: rascunho
+  - id: modelo_de_ameacas
+    nome: "Modelo de ameaças"
+    descricao: "Escopo, fluxo de dados com as fronteiras de confiança, ameaças por categoria, controle de cada uma, teste que prova o controle, risco que sobrou e data da próxima revisão"
+    exemplo: "Recuperação de senha: 6 ameaças, 6 controles, 5 testes automáticos e 1 item de revisão; risco que sobrou: aviso por e-mail pode demorar; revisão em junho"
+    tipo: documento
+    subtipo: analise
+    status: rascunho
+  - id: politica_de_prazos_de_correcao
+    nome: "Política de prazos de correção"
+    descricao: "Tabela com o prazo máximo de correção por severidade ajustada e quem pode aceitar o risco em cada faixa. O time define os prazos com quem responde pelo negócio"
+    exemplo: "Uma linha por faixa, de crítica a baixa: prazo combinado, quem é avisado quando ele vence e quem aprova uma exceção"
+    tipo: documento
+    subtipo: especificacao
+    status: rascunho
+  - id: aceite_de_risco
+    nome: "Aceite de risco"
+    descricao: "Achado, severidade ajustada, justificativa de negócio, controle que reduz o risco enquanto isso, dono do risco (uma pessoa, não um time), quem aprovou, validade e o que faz reavaliar antes"
+    exemplo: "Falha alta num relatório interno: acesso restrito à rede da empresa como controle; dona do risco: PM de Relatórios; aprovado pelo patrocinador; vale até 30/04"
+    tipo: documento
+    subtipo: registro
     status: rascunho
   - id: relatorio_de_custo
     nome: "Relatório de custo"

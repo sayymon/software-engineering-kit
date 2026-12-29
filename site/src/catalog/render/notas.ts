@@ -52,6 +52,7 @@ const CAMPOS: Record<string, Campos> = {
   },
   funcionalidade: { facts: [], rels: [] },
   padrao: { facts: ['familia', 'subfamilia', 'problema'], rels: ['categorias', 'padroes', 'casosDeUso', 'notaCompleta'] },
+  antipadrao: { facts: ['exemplo'], rels: ['corrigidoPor'] },
   algoritmo: {
     facts: ['area', 'subarea', 'classeDoAlgoritmo', 'entrada', 'saida'],
     rels: ['estruturasDeDados', 'algoritmosRelacionados', 'padroes'],
@@ -255,12 +256,29 @@ function benchmark(ctx: Ctx, page: Page): Html {
   )}`;
 }
 
+/** Two lists that help decide: what shows that the pattern already pays off, and what shows that it does not yet. */
+function sinaisDoPadrao(ctx: Ctx, d: Record<string, unknown>): Html {
+  const s = d.sinais as { compensa: string[]; nao_compensa: string[] } | undefined;
+  if (!s) return html``;
+  return section(
+    label(ctx, 'sinais'),
+    html`<h3>${ctx.t('sinais.compensa')}</h3>${val(ctx, s.compensa)}<h3>${ctx.t('sinais.nao_compensa')}</h3>${val(ctx, s.nao_compensa)}`,
+  );
+}
+
 function padrao(ctx: Ctx, page: Page): Html {
   const d = page.entity.data;
   return html`${facts(ctx, d, CAMPOS.padrao.facts)}${conceitual(ctx, d)}${section(label(ctx, 'tradeoffs'), val(ctx, d.tradeoffs))}${section(
     label(ctx, 'consequencias'),
     val(ctx, d.consequencias),
-  )}${section(label(ctx, 'variacoes'), variacoesLigadas(ctx, d.variacoes))}${relations(ctx, d, CAMPOS.padrao.rels)}`;
+  )}${sinaisDoPadrao(ctx, d)}${section(label(ctx, 'variacoes'), variacoesLigadas(ctx, d.variacoes))}${relations(ctx, d, CAMPOS.padrao.rels)}`;
+}
+
+function antipadrao(ctx: Ctx, page: Page): Html {
+  const d = page.entity.data;
+  return html`${['sintomas', 'causas', 'consequencias', 'saida'].map((k) =>
+    section(k === 'saida' ? ctx.t('antipadrao.saida') : label(ctx, k), val(ctx, d[k])),
+  )}${facts(ctx, d, CAMPOS.antipadrao.facts)}${relations(ctx, d, CAMPOS.antipadrao.rels)}`;
 }
 
 function implementacao(ctx: Ctx, d: Record<string, unknown>): Html {
@@ -482,6 +500,7 @@ export const NOTAS_CATALOG: NotasPorTipo = {
   benchmark: { campos: CAMPOS.benchmark, corpo: benchmark },
   funcionalidade: { campos: CAMPOS.funcionalidade },
   padrao: { campos: CAMPOS.padrao, corpo: padrao },
+  antipadrao: { campos: CAMPOS.antipadrao, corpo: antipadrao },
   algoritmo: { campos: CAMPOS.algoritmo, corpo: algoritmo },
   'estrutura-de-dados': { campos: CAMPOS['estrutura-de-dados'], corpo: estrutura },
   stack: { campos: CAMPOS.stack, corpo: stack },

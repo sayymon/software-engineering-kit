@@ -38,6 +38,13 @@ tradeoffs:
 consequencias:
   - Contratos de evento viram interface pública e precisam de versionamento
   - Cada assinante deve ser idempotente
+sinais:
+  compensa:
+    - "Mais de um sistema reage ao mesmo fato"
+    - "Entra consumidor novo sem que o produtor devesse mudar"
+  nao_compensa:
+    - "Há um só destinatário e ele precisa responder"
+    - "Quem publica precisa saber se deu certo antes de seguir"
 padroes:
   - "[[arquitetura_orientada_a_eventos|Arquitetura Orientada a Eventos]]"
   - "[[claim_check|Claim Check]]"

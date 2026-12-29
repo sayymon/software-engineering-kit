@@ -35,7 +35,7 @@ test.describe('tela larga', () => {
 
   test('no bug achado antes de publicar, saem o incidente, a volta e o hotfix, e a regra do encontro aparece', async ({ page }) => {
     await abrir(page, '/pt-BR/flows/bug/#view=raia:bug_tri&persp=mermaid&var=origem_do_defeito:antes_de_publicar,camada:mobile');
-    await expect(menu(page).locator('[data-variantes-resumo]')).toHaveText('70 de 75 passos ficam no fluxo.');
+    await expect(menu(page).locator('[data-variantes-resumo]')).toHaveText('74 de 79 passos ficam no fluxo.');
     await expect(menu(page).locator('[data-conflito="corte"]').first()).toContainText('O passo sai');
     await page.goto('/en/flows/bug/#view=raia:bug_tri&persp=mermaid');
     await pronto(page);

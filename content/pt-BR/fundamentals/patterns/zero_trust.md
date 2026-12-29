@@ -15,6 +15,16 @@ fontes:
   link: https://csrc.nist.gov/pubs/sp/800/207/final
   status_revisao: pendente
   proxima_revisao: '2027-11-30'
+tradeoffs:
+  - "Ganha: estar na rede interna deixa de dar acesso; paga: identidade e verificação em toda chamada"
+  - "Ganha: trabalho remoto e nuvem seguem a mesma regra; paga: migração longa e sistemas antigos sem suporte"
+sinais:
+  compensa:
+    - "Pessoas e serviços acessam de fora da rede da empresa"
+    - "Um invasor na rede interna alcançaria quase tudo"
+  nao_compensa:
+    - "Ainda não há identidade central nem segundo fator"
+    - "Não existe inventário dos sistemas e de quem os usa"
 dataVerificacao: '2026-11-30'
 tags:
 - categoria:defesa

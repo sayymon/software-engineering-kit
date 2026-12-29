@@ -339,6 +339,7 @@ flowchart LR
       com_mon_t3["<small><b>com_mon_t3</b></small><br/>Registrar o resultado e encerrar a validação"]
       com_mon_t3_st1("<small><b>com_mon_t3_st1</b></small><br/>Registrar o resultado contra as metas de sucesso<br/><i>PM</i>")
       com_mon_t3_st2("<small><b>com_mon_t3_st2</b></small><br/>Remover a feature flag e o código temporário<br/><i>Dev</i>")
+      com_mon_t3_st3("<small><b>com_mon_t3_st3</b></small><br/>◆ Registrar qual objetivo do PI a entrega atendeu<br/><i>PM</i>")
     end
     com_mon_e2(["<small><b>com_mon_e2</b></small><br/>Incidente acionado pela feature<br/><i>retorno: incidente_acionado</i>"])
     com_mon_e1(["<small><b>com_mon_e1</b></small><br/>Feature validada em produção<br/><i>retorno: feature_validada</i>"])
@@ -432,6 +433,7 @@ flowchart LR
   com_mon_t2_st1 --> com_mon_t2_st2
   com_mon_t3 --> com_mon_t3_st1
   com_mon_t3_st1 --> com_mon_t3_st2
+  com_mon_t3_st2 --> com_mon_t3_st3
   bug_orq_s0 --> bug_orq_c1
   bug_orq_g1 -->|"sim: hotfix segue direto para a validação e entrega"| bug_orq_c7
   bug_orq_g1 -->|"não: publicar e rodar a regressão"| bug_orq_c4
@@ -526,7 +528,7 @@ flowchart LR
   com_mon_g2 -->|"sim, com as metas avaliadas"| com_mon_t3
   com_mon_g2 -->|"não, continuar observando"| com_mon_t1
   com_mon_t2_st2 --> com_mon_e2
-  com_mon_t3_st2 --> com_mon_e1
+  com_mon_t3_st3 --> com_mon_e1
   bug_orq_c1 -.->|"chama"| bug_rep_s0
   bug_rep_e1 -.->|"retorno: reproduzido"| bug_orq_c2
   bug_rep_e2 -.->|"retorno: nao_reproduzido"| bug_orq_e1
@@ -645,7 +647,7 @@ flowchart LR
   class com_val_t1_st3,com_val_t1_st4 z_SC_6
   class com_e2e_t1_st3 z_SC_8
   class com_etg_t3_st4 z_SC_10
-  class com_mon_t1_st3 z_SC_11
+  class com_mon_t1_st3,com_mon_t3_st3 z_SC_11
   class bug_rep_t1_st1,bug_rep_t1_st2,bug_rep_t1_st3,bug_rep_t1_st4,bug_rep_t2_st1,bug_rep_t2_st2,bug_rep_t2_st3 z_S_1
   class bug_tri_t1_st1,bug_tri_t1_st2,bug_tri_t2_st1,bug_tri_t2_st2,bug_tri_t3_st1,bug_tri_t3_st2,bug_tri_t3_st3,bug_tri_t4_st1,bug_tri_t4_st2,bug_tri_t4_st3,bug_tri_t5_st1,bug_tri_t5_st2,bug_tri_t6_st1,bug_tri_t6_st2,bug_tri_t6_st3,bug_tri_t7_st1,bug_tri_t7_st2 z_S_2
   class bug_cor_t1_st1,bug_cor_t1_st3,bug_cor_t1_st4,bug_cor_t2_st1,bug_cor_t2_st5 z_S_3

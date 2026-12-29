@@ -15,6 +15,15 @@ fontes:
   link: https://cheatsheetseries.owasp.org/cheatsheets/User_Privacy_Protection_Cheat_Sheet.html
   status_revisao: pendente
   proxima_revisao: '2027-11-30'
+tradeoffs:
+  - "Ganha: a maioria dos sistemas deixa de guardar o dado real; paga: um cofre essencial para operar"
+  - "Ganha: escopo menor de auditoria; paga: consulta ao cofre quando o dado real é preciso"
+sinais:
+  compensa:
+    - "O mesmo dado sensível está copiado em vários sistemas"
+    - "Relatórios usam o dado só como identificador"
+  nao_compensa:
+    - "Um único sistema guarda e usa o dado"
 dataVerificacao: '2026-11-30'
 tags:
 - categoria:defesa

@@ -39,6 +39,14 @@ tradeoffs:
 consequencias:
   - Regras de dependência entre módulos precisam de testes automatizados
   - Evite compartilhar tabelas entre módulos
+sinais:
+  compensa:
+    - "Um a poucos times trabalham no mesmo sistema"
+    - "As fronteiras ainda estão sendo descobertas"
+    - "O custo de operar vários serviços não se paga hoje"
+  nao_compensa:
+    - "Os módulos já precisam de publicação ou escala independentes"
+    - "Nada no build impede um módulo de acessar o interno do outro"
 padroes:
   - "[[arquitetura_em_camadas|Arquitetura em Camadas]]"
   - "[[arquitetura_hexagonal|Arquitetura Hexagonal]]"

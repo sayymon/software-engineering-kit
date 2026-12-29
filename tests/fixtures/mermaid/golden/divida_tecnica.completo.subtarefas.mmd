@@ -183,6 +183,7 @@ flowchart LR
       com_mon_t3["<small><b>com_mon_t3</b></small><br/>Registrar o resultado e encerrar a validação"]
       com_mon_t3_st1("<small><b>com_mon_t3_st1</b></small><br/>Registrar o resultado contra as metas de sucesso<br/><i>PM</i>")
       com_mon_t3_st2("<small><b>com_mon_t3_st2</b></small><br/>Remover a feature flag e o código temporário<br/><i>Dev</i>")
+      com_mon_t3_st3("<small><b>com_mon_t3_st3</b></small><br/>◆ Registrar qual objetivo do PI a entrega atendeu<br/><i>PM</i>")
     end
     com_mon_e2(["<small><b>com_mon_e2</b></small><br/>Incidente acionado pela feature<br/><i>retorno: incidente_acionado</i>"])
     com_mon_e1(["<small><b>com_mon_e1</b></small><br/>Feature validada em produção<br/><i>retorno: feature_validada</i>"])
@@ -270,6 +271,7 @@ flowchart LR
   com_mon_t2_st1 --> com_mon_t2_st2
   com_mon_t3 --> com_mon_t3_st1
   com_mon_t3_st1 --> com_mon_t3_st2
+  com_mon_t3_st2 --> com_mon_t3_st3
   com_mel_t1 --> com_mel_t1_st1
   com_mel_t1_st1 --> com_mel_t1_st2
   com_mel_t2 --> com_mel_t2_st1
@@ -330,7 +332,7 @@ flowchart LR
   com_mon_g2 -->|"sim, com as metas avaliadas"| com_mon_t3
   com_mon_g2 -->|"não, continuar observando"| com_mon_t1
   com_mon_t2_st2 --> com_mon_e2
-  com_mon_t3_st2 --> com_mon_e1
+  com_mon_t3_st3 --> com_mon_e1
   com_exp_s0 --> com_exp_t1
   com_exp_t1 --> com_exp_g1
   com_exp_g1 -->|"sim, há tarefa híbrida"| com_exp_t2
@@ -461,7 +463,7 @@ flowchart LR
   class com_pub_t2_st3 z_SC_5
   class com_val_t1_st3,com_val_t1_st4 z_SC_6
   class com_etg_t3_st4 z_SC_8
-  class com_mon_t1_st3 z_SC_9
+  class com_mon_t1_st3,com_mon_t3_st3 z_SC_9
   class com_mel_t2_st1,com_mel_t2_st2,com_mel_t2_st3 z_SC_12
   class com_pro_t1_st1,com_pro_t1_st2,com_pro_t1_st3 z_S_3
   class com_exe_t1_st1,com_exe_t1_st2,com_exe_t1_st3,com_exe_t1_st4 z_S_4

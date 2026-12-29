@@ -8,6 +8,15 @@ fonte_ids:
 status: rascunho
 publico: false
 familia: distribuido-arquitetura
+tradeoffs:
+  - "Ganha: vulnerabilidade de terceiro conhecida cedo; paga: fluxo contínuo de atualizações"
+  - "Ganha: origem do pacote verificada; paga: build mais lento e exceções para administrar"
+sinais:
+  compensa:
+    - "O sistema publica com pacotes de terceiros"
+    - "Ninguém sabe responder se usa uma versão vulnerável"
+  nao_compensa:
+    - "Os alertas atuais já estão sem dono"
 dataVerificacao: 2026-11-28
 tags:
   - categoria:defesa

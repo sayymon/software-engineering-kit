@@ -8,7 +8,7 @@ import { descricaoDaNota } from '../../common/render/seo';
 import { renderEntity } from '../../notas';
 import { contextoDoCatalogo } from '../../catalog';
 import { renderLayer, renderLicenses, renderSection } from '../../common/render/layers';
-import { matrizDePapeis } from '../../flows';
+import { cicloDoPrograma, matrizDePapeis } from '../../flows';
 import { renderJourneys, renderTrilha } from '../../journeys';
 import { renderArea, renderFluxos } from '../../common/render/areas';
 export function getStaticPaths() {
@@ -22,6 +22,8 @@ export function getStaticPaths() {
 const locale = Astro.params.locale as 'pt-BR' | 'en';
 const { route } = Astro.props;
 const ctx = ctxFor(locale);
+// What a listing shows before its cards.
+const ABERTURAS: Record<string, typeof matrizDePapeis> = { 'flows/papeis': matrizDePapeis, 'flows/ritos': cicloDoPrograma };
 let html = '';
 let title = '';
 let description = '';
@@ -54,7 +56,7 @@ switch (route.kind) {
     tipo = 'layer';
     break;
   case 'section':
-    html = String(renderSection(ctx, route.layer, route.dir, route.dir === 'flows/papeis' ? matrizDePapeis(ctx) : undefined));
+    html = String(renderSection(ctx, route.layer, route.dir, ABERTURAS[route.dir]?.(ctx)));
     title = route.dir;
     layer = route.layer;
     tipo = 'section';

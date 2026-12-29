@@ -35,6 +35,13 @@ tradeoffs:
 consequencias:
   - Detecção de falha precisa evitar flapping entre primário e secundário
   - O caminho de failover deve ser exercitado em game days
+sinais:
+  compensa:
+    - "O tempo parado aceito é menor que o de restaurar uma cópia"
+    - "A troca já foi ensaiada e medida"
+  nao_compensa:
+    - "Restaurar a cópia atende o prazo combinado"
+    - "A réplica depende da mesma infraestrutura que pode falhar"
 padroes:
   - "[[circuit_breaker|Circuit Breaker]]"
   - "[[dead_letter_queue|DLQ]]"

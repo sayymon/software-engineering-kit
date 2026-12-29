@@ -26,9 +26,9 @@ const respostas = (e: EixoDeVariante): string[][] =>
 describe('every combination of the axes of a demand', () => {
   it.each([
     ['feature', 384, 114, 138],
-    ['bug', 1152, 70, 75],
-    ['incidente', 1920, 52, 55],
-    ['seguranca', 1920, 50, 51],
+    ['bug', 1152, 74, 79],
+    ['incidente', 1920, 57, 60],
+    ['seguranca', 1920, 55, 56],
     ['migracao', 1536, 50, 63],
     ['divida_tecnica', 128, 47, 59],
     ['chore', 128, 25, 37],

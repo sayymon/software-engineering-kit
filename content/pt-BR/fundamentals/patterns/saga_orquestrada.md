@@ -33,6 +33,14 @@ tradeoffs:
 consequencias:
   - "Isolamento ausente: leituras intermediárias exigem contramedidas semânticas"
   - Passos e compensações precisam ser idempotentes
+sinais:
+  compensa:
+    - "O processo atravessa mais de um serviço, com vários passos e exceções"
+    - "É preciso responder em que passo cada pedido está"
+    - "A falha de um passo exige desfazer os anteriores em ordem"
+  nao_compensa:
+    - "Tudo cabe numa transação do mesmo banco"
+    - "São dois passos e o segundo sempre pode ser repetido até dar certo"
 padroes:
   - "[[database_per_service|Database per Service]]"
   - "[[inbox_idempotent_consumer|Idempotência]]"
@@ -58,3 +66,4 @@ tags:
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]
+- **Evita:** [[saga_sem_idempotencia|Saga sem idempotência]]

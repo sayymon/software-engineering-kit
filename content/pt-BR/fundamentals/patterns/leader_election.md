@@ -38,6 +38,13 @@ tradeoffs:
 consequencias:
   - Split brain exige fencing tokens e leases com expiração
   - Clocks e partições de rede devem ser considerados no desenho
+sinais:
+  compensa:
+    - "Uma tarefa agendada roda em dobro quando há mais de uma instância"
+    - "Só uma instância pode escrever ou coordenar por vez"
+  nao_compensa:
+    - "O trabalho pode ser dividido por chave ou por fila"
+    - "Rodar em dobro não causa efeito"
 padroes:
   - "[[competing_consumers|Competing Consumers]]"
   - "[[failover|Estratégias de failover]]"

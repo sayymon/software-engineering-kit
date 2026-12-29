@@ -40,6 +40,14 @@ tradeoffs:
 consequencias:
   - A malha vira dependência crítica e precisa de upgrades planejados
   - Custos de CPU e memória dos proxies entram no capacity planning
+sinais:
+  compensa:
+    - "Muitos serviços, em linguagens diferentes, repetem a mesma lógica de rede"
+    - "É obrigatório cifrar e identificar toda chamada interna"
+    - "Existe um time de plataforma para operar"
+  nao_compensa:
+    - "São poucos serviços, que uma biblioteca atende"
+    - "Ninguém tem tempo para manter mais uma camada"
 padroes:
   - "[[api_gateway|API Gateway (padrão)]]"
   - "[[circuit_breaker|Circuit Breaker]]"

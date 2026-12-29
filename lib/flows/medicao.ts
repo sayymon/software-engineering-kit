@@ -166,3 +166,43 @@ export function somarMedicao(linhas: MedicaoDemanda[]): MedicaoDemanda {
   }
   return total;
 }
+
+/** A step that hands work over to another demand only in its text, with no `ligacoes` (spec lacunas-por-papel, area of scale, E7). */
+export type PassagemSemLigacao = { no: string; texto: string; destino: string };
+
+const DESTINOS_NO_TEXTO: Array<[string, RegExp]> = [
+  ['feature', /\b(demanda de feature|como feature|abrir feature)\b/iu],
+  ['divida_tecnica', /\b(abrir|registrar|encaminhar|vincular)\b[^.;]*(?<!\p{L})dívida técnica(?!\p{L})/iu],
+  ['incidente', /\babrir o incidente\b|\bfluxo de incidente\b/iu],
+  ['bug', /\babrir o bug\b|\bcomo bug\b/iu],
+];
+
+/** Only labels and conditions count. The step passes when it, the step before or the step after links to the demand it names. */
+export function passagensSemLigacao(doc: GuideDoc): PassagemSemLigacao[] {
+  type No = {
+    id: string;
+    raia?: string;
+    rotulo?: string;
+    condicao?: string;
+    proximo?: Array<{ para: string; condicao?: string }>;
+    subtarefas?: Array<{ rotulo?: string }>;
+    ligacoes?: Array<{ demanda_destino: string }>;
+  };
+  const nos = (doc.decisoes ?? []) as No[];
+  const demandaDaRaia = new Map(((doc.raias ?? []) as Array<{ id: string; demanda: string }>).map((r) => [r.id, r.demanda]));
+  const liga = (n: No | undefined, destino: string): boolean => !!n?.ligacoes?.some((l) => l.demanda_destino === destino);
+  const porId = new Map(nos.map((n) => [n.id, n]));
+  const antes = new Map<string, No[]>();
+  for (const n of nos) for (const p of n.proximo ?? []) antes.set(p.para, [...(antes.get(p.para) ?? []), n]);
+  return nos.flatMap((n) => {
+    const textos = [n.rotulo, n.condicao, ...(n.proximo ?? []).map((p) => p.condicao), ...(n.subtarefas ?? []).map((s) => s.rotulo)].filter(
+      (t): t is string => !!t,
+    );
+    const vizinhos = [n, ...(n.proximo ?? []).map((p) => porId.get(p.para)), ...(antes.get(n.id) ?? [])];
+    return DESTINOS_NO_TEXTO.flatMap(([destino, padrao]) => {
+      if (demandaDaRaia.get(n.raia ?? '') === destino) return [];
+      const texto = textos.find((t) => padrao.test(t));
+      return texto && !vizinhos.some((v) => liga(v, destino)) ? [{ no: n.id, texto, destino }] : [];
+    });
+  });
+}

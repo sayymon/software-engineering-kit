@@ -401,7 +401,7 @@ passos:
   - id: prep.conjunto_de_casos
     titulo: Montar o conjunto de casos com respostas de referência
     descricao: Reunir casos reais anonimizados, incluindo casos difíceis, raros e adversariais, com a resposta de referência ou a regra de correção.
-    verificacao: O conjunto tem casos por tipo, ao menos cinquenta no total, e uma parte é reservada e não é usada para ajustar prompts.
+    verificacao: O conjunto tem casos por tipo, em número suficiente para a precisão da decisão (veja [[tec_evals|Evals de IA]]), e uma parte é reservada e não é usada para ajustar prompts.
     depende:
       - ctx.riscos_a_medir
   - id: exec.metricas_e_corretores

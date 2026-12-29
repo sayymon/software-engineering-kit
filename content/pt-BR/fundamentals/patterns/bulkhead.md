@@ -39,6 +39,13 @@ tradeoffs:
 consequencias:
   - Os limites de cada compartimento precisam de métricas de saturação
   - Combina com Circuit Breaker e Timeout
+sinais:
+  compensa:
+    - "Uma função secundária consome todas as conexões e derruba a principal"
+    - "Clientes ou funções têm importância diferente"
+  nao_compensa:
+    - "Existe uma só dependência"
+    - "A divisão deixaria cada parte pequena demais para o pico"
 padroes:
   - "[[circuit_breaker|Circuit Breaker]]"
   - "[[load_shedding|Load Shedding]]"

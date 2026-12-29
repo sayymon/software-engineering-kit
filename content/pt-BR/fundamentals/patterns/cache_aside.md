@@ -39,6 +39,15 @@ tradeoffs:
 consequencias:
   - Cache stampede exige locks ou expiração com jitter
   - TTL e política de invalidação são decisões de negócio
+sinais:
+  compensa:
+    - "O mesmo dado é lido muitas vezes entre uma mudança e outra"
+    - "O banco é o gargalo medido nas leituras"
+    - "O negócio aceita ler um valor de alguns instantes atrás"
+  nao_compensa:
+    - "Quase toda leitura é de um dado diferente"
+    - "A consulta lenta ainda não tem índice"
+    - "O dado precisa estar certo na hora, como o saldo antes do débito"
 padroes:
   - "[[backpressure|Backpressure]]"
   - "[[database_per_service|Database per Service]]"

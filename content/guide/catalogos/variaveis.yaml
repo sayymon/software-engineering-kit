@@ -371,6 +371,14 @@ variaveis:
     status: rascunho
 
   # RASCUNHO: revisão humana. Variáveis de classificação da feature (tarefa 2.24).
+  # Evento do trabalho, não contexto (decisão D33 do dono, 2026-12-05): independente de `usa_ia`.
+  - id: muda_modelo_ou_prompt
+    nome: "Muda modelo ou prompt"
+    descricao: "A demanda troca o modelo, a versão dele, o prompt ou o índice de busca que já está em uso"
+    exemplo: "sim (o prompt do assistente de cupons passa da versão 13 para a 14)"
+    tipo: booleano
+    inicial: nao
+    status: rascunho
   - id: origem_da_demanda
     nome: "Origem da demanda"
     descricao: "De onde vem a feature"
@@ -396,6 +404,19 @@ variaveis:
     nome: "Exige segurança reforçada"
     descricao: "A entrega mexe em autenticação, autorização, dados sensíveis ou corrige uma vulnerabilidade, e pede modelagem de ameaças e teste de intrusão"
     exemplo: "sim (troca o fluxo de recuperação de senha)"
+    tipo: booleano
+    status: rascunho
+  - id: trata_dados_pessoais
+    nome: "Trata dados pessoais"
+    descricao: "A entrega lê, grava ou envia dado que identifica uma pessoa"
+    exemplo: "sim (o histórico de compras é ligado ao comprador)"
+    tipo: booleano
+    inicial: nao
+    status: rascunho
+  - id: dados_pessoais_no_alcance
+    nome: "Dados pessoais no alcance"
+    descricao: "A falha, o ataque ou o incidente alcança um lugar onde há dados pessoais, mesmo que ainda não se saiba se foram expostos"
+    exemplo: "sim (o serviço afetado lê nome e e-mail dos clientes)"
     tipo: booleano
     status: rascunho
   - id: altera_comportamento_existente
@@ -431,6 +452,13 @@ variaveis:
     nome: "Atua em programa"
     descricao: "O time faz parte de um programa com vários times que planejam juntos em incrementos (trem de entrega no SAFe)"
     exemplo: "sim (5 times no trem de pagamentos, PI de 10 semanas)"
+    tipo: booleano
+    inicial: nao
+    status: rascunho
+  - id: depende_de_outro_time
+    nome: "Depende de outro time"
+    descricao: "A entrega precisa de algo que outro time faz, com ou sem programa"
+    exemplo: "sim (a API de cupons é do time de Promoções)"
     tipo: booleano
     inicial: nao
     status: rascunho
