@@ -4,8 +4,8 @@ tipo: certificacao
 papeis:
   - "[[engenheiro_de_dados|Engenharia de dados]]"
 nome: "AWS Certified Data Engineer Associate"
-emissor: AWS
-emissorEmpresa: "AWS"
+emissor: Amazon Web Services
+emissorEmpresa: ""
 area: tecnica
 nivel: associado
 formato: "65 questões em 130 minutos, de múltipla escolha ou múltipla resposta"

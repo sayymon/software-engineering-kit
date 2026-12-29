@@ -5,8 +5,8 @@ papeis:
   - "[[devops|DevOps]]"
   - "[[sre|SRE]]"
 nome: "AWS Certified DevOps Engineer Professional"
-emissor: AWS
-emissorEmpresa: "AWS"
+emissor: Amazon Web Services
+emissorEmpresa: ""
 area: tecnica
 nivel: profissional
 formato: "75 questões em 180 minutos, de múltipla escolha ou múltipla resposta"

@@ -5,7 +5,7 @@ papeis:
   - "[[engenheiro_de_dados|Engenharia de dados]]"
 nome: "Google Professional Data Engineer"
 emissor: Google Cloud
-emissorEmpresa: "Google"
+emissorEmpresa: ""
 area: tecnica
 nivel: profissional
 formato: "40 a 50 questões de múltipla escolha e múltipla seleção em 2 horas"

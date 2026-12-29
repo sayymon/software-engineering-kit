@@ -6,7 +6,7 @@ papeis:
   - "[[sre|SRE]]"
 nome: "Google Professional Cloud DevOps Engineer"
 emissor: Google Cloud
-emissorEmpresa: "Google"
+emissorEmpresa: ""
 area: tecnica
 nivel: profissional
 formato: "50 a 60 questões de múltipla escolha em 2 horas"
