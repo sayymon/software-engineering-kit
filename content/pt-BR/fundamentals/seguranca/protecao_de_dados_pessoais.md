@@ -45,4 +45,4 @@ No Brasil, a referência é a Lei Geral de Proteção de Dados (Lei 13.709, de 2
 ## Limite desta nota
 Ela ajuda a fazer as perguntas certas. A resposta jurídica é de quem cuida do assunto na sua organização.
 
-Relacionado: [[seguranca_por_design|Segurança por design]] e [[identidade_e_acesso|Identidade e acesso]].
+Relacionado: [[privacidade_no_ciclo_de_vida_do_dado|Privacidade no ciclo de vida do dado]], [[seguranca_por_design|Segurança por design]] e [[identidade_e_acesso|Identidade e acesso]].

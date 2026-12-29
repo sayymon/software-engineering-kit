@@ -1866,3 +1866,47 @@ fontes:
     papel_no_kit: citada
     status_revisao: revisada
     proxima_revisao: 2027-12-29
+  - id: kimball_modelagem_dimensional
+    tipo: artigo
+    titulo: "Dimensional Modeling Techniques"
+    publicador: "Kimball Group"
+    link: https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: lgpd_lei_13709
+    tipo: artigo
+    titulo: "Lei 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais), texto original"
+    publicador: "Câmara dos Deputados"
+    link: https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-publicacaooriginal-156212-pl.html
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: sre_workbook_pipelines_de_dados
+    tipo: artigo
+    titulo: "Data Processing Pipelines"
+    publicador: "Google"
+    link: https://sre.google/workbook/data-processing/
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: owasp_privacy
+    tipo: artigo
+    titulo: "OWASP User Privacy Protection"
+    publicador: "OWASP"
+    link: https://cheatsheetseries.owasp.org/cheatsheets/User_Privacy_Protection_Cheat_Sheet.html
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "CC BY-SA 4.0"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
