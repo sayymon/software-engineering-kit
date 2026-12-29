@@ -5,7 +5,7 @@
    "item_id": "comunicado_do_incidente",
    "message": "a comunicação 'comunicado_do_incidente' não declara `destinatarios` (papéis que a recebem)",
    "nivel": "aviso",
-   "path": "artefatos[8]"
+   "path": "artefatos[9]"
   }
  ],
  "COMUNICACAO_SEM_DESTINATARIO (destinatarios vazio)": [
@@ -14,7 +14,7 @@
    "item_id": "comunicado_do_incidente",
    "message": "a comunicação 'comunicado_do_incidente' não declara `destinatarios` (papéis que a recebem)",
    "nivel": "aviso",
-   "path": "artefatos[8]"
+   "path": "artefatos[9]"
   }
  ],
  "COMUNICACAO_SEM_DESTINATARIO + TIPO_LEGADO (tipo comunicacao)": [
@@ -23,14 +23,14 @@
    "item_id": "raio_de_impacto",
    "message": "a comunicação 'raio_de_impacto' não declara `destinatarios` (papéis que a recebem)",
    "nivel": "aviso",
-   "path": "artefatos[2]"
+   "path": "artefatos[3]"
   },
   {
    "code": "TIPO_LEGADO",
    "item_id": "raio_de_impacto",
    "message": "'raio_de_impacto' usa o tipo legado 'comunicacao'; use a taxonomia nova (card, comunicação e configuração são subtipos de ação; dado é documento)",
    "nivel": "aviso",
-   "path": "artefatos[2].tipo"
+   "path": "artefatos[3].tipo"
   }
  ],
  "SUBTIPO_AUSENTE": [
@@ -39,7 +39,7 @@
    "item_id": "raio_de_impacto",
    "message": "'raio_de_impacto' é do tipo 'documento' e não declara `subtipo` (especificacao, plano, analise, relatorio, checklist, registro, guia)",
    "nivel": "aviso",
-   "path": "artefatos[2]"
+   "path": "artefatos[3]"
   }
  ],
  "SUBTIPO_INVALIDO (subtipo fora da lista)": [
@@ -48,7 +48,7 @@
    "item_id": "raio_de_impacto",
    "message": "o subtipo 'inexistente' de 'raio_de_impacto' não existe no tipo 'documento' (especificacao, plano, analise, relatorio, checklist, registro, guia)",
    "nivel": "aviso",
-   "path": "artefatos[2].subtipo"
+   "path": "artefatos[3].subtipo"
   }
  ],
  "SUBTIPO_INVALIDO (tipo sem subtipos)": [
@@ -57,7 +57,7 @@
    "item_id": "pull_request_da_feature",
    "message": "o tipo 'pull_request' de 'pull_request_da_feature' não tem subtipos",
    "nivel": "aviso",
-   "path": "artefatos[93].subtipo"
+   "path": "artefatos[94].subtipo"
   }
  ],
  "TIPO_LEGADO (dado)": [
@@ -66,7 +66,7 @@
    "item_id": "raio_de_impacto",
    "message": "'raio_de_impacto' usa o tipo legado 'dado'; use a taxonomia nova (card, comunicação e configuração são subtipos de ação; dado é documento)",
    "nivel": "aviso",
-   "path": "artefatos[2].tipo"
+   "path": "artefatos[3].tipo"
   }
  ]
 }

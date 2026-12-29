@@ -304,7 +304,7 @@ describe('Roteiro de carreira (spec cargos-e-carreira, R5)', () => {
       .ofTipo('jornada')
       .map((j) => j.entity.data.cargoDestino as Passo | undefined)
       .filter((d): d is Passo => !!d);
-    expect(destinos).toHaveLength(8);
+    expect(destinos).toHaveLength(9);
     for (const d of destinos) expect(niveisDe(alvo(d)), d.cargo).toContain(d.nivel);
   });
 

@@ -133,9 +133,9 @@ describe('guide_demand com variantes', () => {
 describe('os eixos reais do guia na feature', () => {
   const feature = { ...ler('demandas/feature.yaml'), id: 'feature', variantes: { eixos, conflitos } };
   const comum = ler('raias-comuns.yaml');
-  it('Sem agentes dá o mesmo número da página: 119 de 138', () => {
+  it('Sem agentes dá o mesmo número da página: 121 de 140', () => {
     const r = applyVariants(feature, comum, ['modo_ia:sem_agentes'], (id) => id);
-    expect(r?.lines[0]).toBe('119 of 138 steps stay, counting the common lanes.');
+    expect(r?.lines[0]).toBe('121 of 140 steps stay, counting the common lanes.');
     expect(r?.lines.join('\n')).not.toMatch(/undefined|\[\?\]/);
   });
 });

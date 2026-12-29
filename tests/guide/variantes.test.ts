@@ -25,16 +25,16 @@ const respostas = (e: EixoDeVariante): string[][] =>
 
 describe('every combination of the axes of a demand', () => {
   it.each([
-    ['feature', 384, 114, 138],
-    ['bug', 1152, 74, 79],
+    ['feature', 384, 116, 140],
+    ['bug', 1152, 76, 81],
     ['incidente', 1920, 57, 60],
-    ['seguranca', 1920, 55, 56],
-    ['migracao', 1536, 50, 63],
-    ['divida_tecnica', 128, 47, 59],
-    ['chore', 128, 25, 37],
+    ['seguranca', 1920, 56, 57],
+    ['migracao', 1536, 51, 64],
+    ['divida_tecnica', 128, 48, 60],
+    ['chore', 128, 26, 38],
     ['infraestrutura', 4, 38, 50],
-    ['teste_qa', 384, 31, 43],
-    ['descontinuacao', 512, 36, 48],
+    ['teste_qa', 384, 35, 47],
+    ['descontinuacao', 512, 37, 49],
     ['spike', 384, 14, 14],
     ['documentacao', 20, 13, 13],
     ['proposta', 15, 17, 17],
@@ -117,17 +117,17 @@ describe('feature with the three axes', () => {
     expect(rodar(escolha as Escolhas).saem.size).toBe(saem);
   });
 
-  it('case 1 of the exercise: 123 steps, with the count per lane', () => {
+  it('case 1 of the exercise: 125 steps, with the count per lane', () => {
     const r = rodar({ modo_ia: ['assistida'], camada: ['back', 'mobile'], ia_produto: ['sem_ia'] });
-    expect(r.ficam.size).toBe(123);
+    expect(r.ficam.size).toBe(125);
     const c = contarVariantes(doc as unknown as FluxoBase, r);
     expect(c.get('feat_spc')).toEqual({ mais: 2, menos: 1, mudam: 0 });
     expect(c.get('com_exe')).toEqual({ mais: 1, menos: 4, mudam: 0 });
     expect(c.get('com_etg')).toEqual({ mais: 0, menos: 0, mudam: 2 });
   });
 
-  it('case 2 of the exercise: 127 steps', () => {
-    expect(rodar({ modo_ia: ['assistida'], camada: ['front', 'back'], ia_produto: ['com_ia'] }).ficam.size).toBe(127);
+  it('case 2 of the exercise: 129 steps', () => {
+    expect(rodar({ modo_ia: ['assistida'], camada: ['front', 'back'], ia_produto: ['com_ia'] }).ficam.size).toBe(129);
   });
 
   it('fills the variable the guide already has', () => {

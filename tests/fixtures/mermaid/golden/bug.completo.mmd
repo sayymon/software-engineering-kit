@@ -84,8 +84,9 @@ flowchart LR
   subgraph z_SG_com_val["<b>Testes automatizados e regressão</b>"]
     direction LR
     com_val_s0(["<small><b>com_val_s0</b></small><br/>Execução integrada, testar a feature"])
-    com_val_t1["<small><b>com_val_t1</b></small><br/>Revisar e aprimorar os testes (TDD e pirâmide)<br/><i>▸ 5 subtarefas</i>"]
+    com_val_t1["<small><b>com_val_t1</b></small><br/>Revisar e aprimorar os testes (TDD e pirâmide)<br/><i>▸ 7 subtarefas</i>"]
     com_val_t2["<small><b>com_val_t2</b></small><br/>Executar os testes da feature<br/><i>▸ 2 subtarefas</i>"]
+    com_val_t4["<small><b>com_val_t4</b></small><br/>Explorar a entrega numa sessão com tempo fixo<br/><i>▸ 3 subtarefas</i>"]
     com_val_g1{"<small><b>com_val_g1</b></small><br/>Os testes passaram?"}
     com_val_e1(["<small><b>com_val_e1</b></small><br/>Testes da feature aprovados<br/><i>retorno: testes_aprovados</i>"])
     com_val_e2(["<small><b>com_val_e2</b></small><br/>Testes reprovados depois de 3 tentativas<br/><i>retorno: testes_reprovados</i>"])
@@ -109,8 +110,8 @@ flowchart LR
     com_e2e_s0(["<small><b>com_e2e_s0</b></small><br/>Entrega pronta, automatizar as jornadas críticas afetadas"])
     com_e2e_g1{"<small><b>com_e2e_g1</b></small><br/>A entrega afeta uma<br/>jornada de usuário?"}
     com_e2e_e3(["<small><b>com_e2e_e3</b></small><br/>Sem jornada de usuário afetada<br/><i>retorno: nao_aplicavel</i>"])
-    com_e2e_t1["<small><b>com_e2e_t1</b></small><br/>Automatizar as jornadas críticas afetadas<br/><i>▸ 4 subtarefas</i>"]
-    com_e2e_t2["<small><b>com_e2e_t2</b></small><br/>Executar os testes E2E em ambiente integrado<br/><i>▸ 2 subtarefas</i>"]
+    com_e2e_t1["<small><b>com_e2e_t1</b></small><br/>Automatizar as jornadas críticas afetadas<br/><i>▸ 5 subtarefas</i>"]
+    com_e2e_t2["<small><b>com_e2e_t2</b></small><br/>Executar os testes E2E em ambiente integrado<br/><i>▸ 3 subtarefas</i>"]
     com_e2e_g2{"<small><b>com_e2e_g2</b></small><br/>As jornadas<br/>passaram?"}
     com_e2e_e1(["<small><b>com_e2e_e1</b></small><br/>Jornadas críticas aprovadas<br/><i>retorno: aprovado</i>"])
     com_e2e_e2(["<small><b>com_e2e_e2</b></small><br/>Jornada crítica reprovada<br/><i>retorno: reprovado</i>"])
@@ -195,7 +196,8 @@ flowchart LR
   bug_ent_t6 --> bug_ent_e1
   com_val_s0 --> com_val_t1
   com_val_t1 --> com_val_t2
-  com_val_t2 --> com_val_g1
+  com_val_t2 --> com_val_t4
+  com_val_t4 --> com_val_g1
   com_val_g1 -->|"sim"| com_val_e1
   com_val_g1 -->|"não e tentativas #lt; 3: corrigir e reforçar"| com_val_t3
   com_val_g1 -->|"não e tentativas #gt;= 3: reprovado"| com_val_e2
@@ -326,7 +328,7 @@ flowchart LR
   class bug_cor_s0,bug_cor_t1,bug_cor_t2,bug_cor_e1 z_R_3
   class com_pub_s0,com_pub_t1,com_pub_t2,com_pub_g1,com_pub_e1,com_pub_e2 z_R_4
   class bug_ent_s0,bug_ent_e2,bug_ent_g1,bug_ent_t2,bug_ent_t3,bug_ent_t5,bug_ent_g2,bug_ent_t6,bug_ent_e1 z_R_5
-  class com_val_s0,com_val_t1,com_val_t2,com_val_g1,com_val_e1,com_val_e2,com_val_t3 z_R_6
+  class com_val_s0,com_val_t1,com_val_t2,com_val_t4,com_val_g1,com_val_e1,com_val_e2,com_val_t3 z_R_6
   class bug_pre_s0,bug_pre_t1,bug_pre_g1,bug_pre_t2,bug_pre_t3,bug_pre_t4,bug_pre_t5,bug_pre_t6,bug_pre_t7,bug_pre_e1 z_R_7
   class com_e2e_s0,com_e2e_g1,com_e2e_e3,com_e2e_t1,com_e2e_t2,com_e2e_g2,com_e2e_e1,com_e2e_e2 z_R_8
   class com_rev_s0,com_rev_t1,com_rev_g1,com_rev_e1,com_rev_e2 z_R_9

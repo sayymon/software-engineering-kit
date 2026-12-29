@@ -22,7 +22,7 @@ test.describe('tela larga', () => {
       .evaluate((s) => s.setAttribute('data-marca-do-teste', ''));
     await menu(page).getByRole('combobox', { name: 'Modo de trabalho com IA' }).selectOption('sem_agentes');
     await expect(page).toHaveURL(/var=modo_ia:sem_agentes/);
-    await expect(menu(page).locator('[data-variantes-resumo]')).toHaveText('119 de 138 passos ficam no fluxo.');
+    await expect(menu(page).locator('[data-variantes-resumo]')).toHaveText('121 de 140 passos ficam no fluxo.');
     await expect(page.locator('[data-flow-stage] g[data-fora]').first()).toBeVisible();
     await expect(page.locator('[data-flow-stage] g.flow-contagem--variante').first()).toBeVisible();
     await expect(page.locator('svg[data-marca-do-teste]')).toHaveCount(1);
@@ -35,7 +35,7 @@ test.describe('tela larga', () => {
 
   test('no bug achado antes de publicar, saem o incidente, a volta e o hotfix, e a regra do encontro aparece', async ({ page }) => {
     await abrir(page, '/pt-BR/flows/bug/#view=raia:bug_tri&persp=mermaid&var=origem_do_defeito:antes_de_publicar,camada:mobile');
-    await expect(menu(page).locator('[data-variantes-resumo]')).toHaveText('74 de 79 passos ficam no fluxo.');
+    await expect(menu(page).locator('[data-variantes-resumo]')).toHaveText('76 de 81 passos ficam no fluxo.');
     await expect(menu(page).locator('[data-conflito="corte"]').first()).toContainText('O passo sai');
     await page.goto('/en/flows/bug/#view=raia:bug_tri&persp=mermaid');
     await pronto(page);
