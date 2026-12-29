@@ -9,11 +9,11 @@ export const COMECE_SLUG = 'comece';
 const ESTUDO = 'fundamentals/aprendizado/estudo_de_tecnologia';
 
 const TERMOS: Array<[string, string]> = [
-  ['demanda', 'flows'],
-  ['raia', 'flows/raias'],
-  ['tarefa', 'flows/tarefas'],
-  ['papel', 'flows/papeis'],
-  ['artefato', 'flows/artefatos'],
+  ['demanda', 'fundamentals/processo/demanda_de_trabalho'],
+  ['raia', 'fundamentals/processo/raia'],
+  ['tarefa', 'fundamentals/processo/tarefa_do_fluxo'],
+  ['papel', 'fundamentals/processo/papel_no_time'],
+  ['artefato', 'fundamentals/processo/artefato_de_trabalho'],
 ];
 
 /** Items of competencia_fundamentos with the note that covers each one; a gap shows as such, with the address of its issue. */

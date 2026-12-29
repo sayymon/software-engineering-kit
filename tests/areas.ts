@@ -75,6 +75,7 @@ export const AREAS_DE_TESTE = {
       'tests/site/areas.test.ts',
       'tests/site/contraste.test.ts',
       'tests/site/busca-relevancia.test.ts',
+      'tests/site/glossario.test.ts',
       'tests/site/rotas.test.ts',
       'tests/site/seo.test.ts',
       'tests/site/listagens.test.ts',
@@ -83,7 +84,7 @@ export const AREAS_DE_TESTE = {
       'tests/site/icones.test.ts',
       'tests/telas-largas/',
     ],
-    browser: ['areas-menu.spec.ts', 'busca.spec.ts', 'idioma.spec.ts', 'listagens.spec.ts', 'telas-largas.spec.ts'],
+    browser: ['areas-menu.spec.ts', 'busca.spec.ts', 'glossario.spec.ts', 'idioma.spec.ts', 'listagens.spec.ts', 'telas-largas.spec.ts'],
   },
   mcp: {
     descricao: 'Servidor MCP sek-mcp (pasta mcp/): cache, opções, ferramentas e protocolo',

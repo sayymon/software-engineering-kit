@@ -42,6 +42,8 @@ export const baseShape = {
   fonte_ids: z.array(id).optional(),
   tags: z.array(z.string()).optional(),
   aliases: z.array(z.string()).optional(),
+  /** The note defines a term of the glossary (spec glossario-de-engenharia): `nome` and `aliases` are the term, `descricao` is the short definition. */
+  glossario: z.boolean().optional(),
   dataVerificacao: isoDate.optional(),
   /** Ids of guide items (flows) merged into this note. They stay resolvable as references. */
   guia_ids: z.array(id).optional(),

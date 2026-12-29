@@ -4,12 +4,13 @@
 
 Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 
-## Ativa (8)
+## Ativa (9)
 
 | Spec | Detalhe |
 |---|---|
 | [autoavaliacao-com-ia-local](autoavaliacao-com-ia-local/) | ; em 2026-12-08, depois de quatro protótipos, a direção passou a ser conversa guiada com classificador por similaridade, sem modelo gerativo. |
 | [formacao-e-certificacoes](formacao-e-certificacoes/) | desde 2026-12-08, aprovada pelo dono. Levantamento em `docs/registros/pesquisas/formacao-e-certificacoes.md`. |
+| [glossario-de-engenharia](glossario-de-engenharia/) | Página, API, notas e bloco "Definição" da busca prontos em 2026-12-29. Faltam os rótulos com link, a dica do painel, a primeira menção no texto e a catraca de siglas (tarefas 9 a 15). |
 | [identidade-visual](identidade-visual/) | desde 2026-12-29, a pedido do dono, para a divulgação do kit. |
 | [plugin-para-agentes](plugin-para-agentes/) | desde 2026-12-26, aprovada pelo dono. As skills `clarify-demand` e `run-demand` existem e passaram num ensaio de uma execução por caso (18 de 18, em 2026-12-27); faltam a rodada completa dos evals pelo dono (tarefas 3 e 11) e a publicação. |
 | [recomendacao-e-selos](recomendacao-e-selos/) | A fase 1 (selos fora da tela) saiu em 2026-12-07; o relatório, os critérios, a lista de revisores e a licença do radar, em 2026-12-29. As tarefas 2.3, 2.4, 3.2, 3.4 e 4.x voltam ao dono. |
@@ -17,7 +18,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [sessao-editorial](sessao-editorial/) | desde 2026-12-29. O relatório, o critério, a trava e o selo existem. Faltam os lotes de revisão e a limpeza de `publico`. |
 | [variantes-e-fluxos-3d](variantes-e-fluxos-3d/) | desde 2026-12-27, por ideia do dono (decisões 1 a 25). A primeira parte (menu lateral e link compartilhável) está na main desde 2026-12-28; a segunda (variantes por deltas na feature) foi entregue em 2026-12-29. No mesmo dia, bug e mais seis demandas ganharam variantes. Faltam 12 demandas e a visão 3D. |
 
-## Rascunho (14)
+## Rascunho (13)
 
 | Spec | Detalhe |
 |---|---|
@@ -27,7 +28,6 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [catalogo-tela-inicial-por-grupos](catalogo-tela-inicial-por-grupos/) |  |
 | [decisor-no-site](decisor-no-site/) | em 2026-12-01, vindo do backlog (checkpoint 3.12 do guia). Já feito: `content/data/matriz.json` saiu e `lib/decisor.ts` lê o bloco do guia; falta a revisão dos pesos e a decisão sobre o HTML. |
 | [estimativa-por-pontos-de-funcao](estimativa-por-pontos-de-funcao/) |  |
-| [glossario-de-engenharia](glossario-de-engenharia/) |  |
 | [guia-juridico](guia-juridico/) |  |
 | [lacunas-por-papel](lacunas-por-papel/) | Aberta em 2026-12-04 a partir da avaliação por papel (`docs/registros/reviews/avaliacao-holistica-por-papel.md`), para revisão do dono. |
 | [monetizacao-e-divulgacao](monetizacao-e-divulgacao/) | planejada para entrar entre as últimas specs, depois de fechadas as demais (decisão do dono em 2026-12-07). Antes, pausada em 2026-12-01: links patrocinados, sistema de patrocínio, SEO, anúncios e o post de divulgação começam depois do sistema de links e patrocínio (decisão do dono). |

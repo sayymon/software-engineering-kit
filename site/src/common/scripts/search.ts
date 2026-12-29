@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Pagefind search page script. Loads the index from the built files, no server needed.
+import { chaveDeBusca, indexar, type Termo } from '@lib/common/glossario';
 import { ordenarPorRelevancia } from './relevancia';
 
 type PagefindResult = { url: string; excerpt: string; content: string; meta: { title?: string } };
@@ -27,11 +28,33 @@ if (form) {
       return mod;
     })());
 
+  let glossario: Promise<Map<string, Termo>> | undefined;
+  const definicao = document.getElementById('search-definicao') as HTMLElement;
+
+  /** The term the query names (its name or an acronym), above the results. The search works the same without the glossary. */
+  async function mostrarDefinicao(q: string) {
+    definicao.hidden = true;
+    if (!q) return;
+    glossario ??= fetch(`${base}/${form!.dataset.locale}/api/glossario.json`)
+      .then((r) => (r.ok ? r.json() : { termos: [] }))
+      .then((d: { termos: Termo[] }) => indexar(d.termos))
+      .catch(() => new Map<string, Termo>());
+    const termo = (await glossario).get(chaveDeBusca(q));
+    if (!termo || input.value.trim() !== q) return;
+    const link = definicao.querySelector('a') as HTMLAnchorElement;
+    link.href = termo.url;
+    link.textContent = termo.nome;
+    (definicao.querySelector('span') as HTMLElement).textContent = termo.aliases.join(', ');
+    (definicao.querySelector('p:last-child') as HTMLElement).textContent = termo.descricao;
+    definicao.hidden = false;
+  }
+
   const withBase = (u: string) => (base && !u.startsWith(`${base}/`) ? `${base}${u}` : u);
 
   async function run() {
     const q = input.value.trim();
     list.textContent = '';
+    void mostrarDefinicao(q);
     if (!q) {
       status.textContent = '';
       return;

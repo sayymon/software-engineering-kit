@@ -2,6 +2,7 @@
 id: owasp_top_10_2025
 tipo: padrao
 nome: OWASP Top 10
+glossario: true
 descricao: Referência oficial da edição 2025, usada como mapa de riscos e não como inventário de vulnerabilidades.
 fonte_ids:
   - owasp_top_10_2025

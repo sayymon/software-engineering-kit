@@ -217,6 +217,8 @@ ritos:
     publico: false
   - id: rito_pi_planning
     nome: "PI Planning"
+    glossario: true
+    aliases: ["PI"]
     nivel: programa
     ordem: 2
     seguinte: rito_iteracoes_time
@@ -340,6 +342,8 @@ ritos:
     publico: false
   - id: rito_inspect_adapt
     nome: "Inspect & Adapt"
+    glossario: true
+    aliases: ["I&A"]
     nivel: programa
     ordem: 6
     seguinte: rito_pi_retro

@@ -10,6 +10,7 @@ O build publica, por idioma, arquivos JSON em `/{locale}/api/`, gerados do mesmo
 | `graph` | `graph.json` | 1 | `schema/api/graph.v1.json` | `lib/common/api.ts` | Nenhuma ilha hoje; agentes e o servidor MCP |
 | `catalog` | `catalog.json` | 1 | `schema/api/catalog.v1.json` | `lib/catalog/api.ts` | Ilha do Catálogo |
 | `facets` | `facets.json` | 1 | `schema/api/facets.v1.json` | `lib/catalog/api.ts` | Ilha do Catálogo |
+| `glossario` | `glossario.json` | 1 | `schema/api/glossario.v1.json` | `lib/common/glossario/api.ts` | Busca (bloco "Definição") |
 | `flow` | `flows/<id>.json` | 1 | `schema/api/flow.v1.json` | `lib/flows/api.ts`; `raias`, `decisoes` e `playbooks` seguem `schema/flows.schema.json` | Ilha dos Fluxos |
 | `flow-graph` | `flows/<id>.graph.json` | 1 | `schema/api/flow-graph.v1.json` | `lib/flows/schema/grafo.ts` (Modelo_de_Grafo) | Nenhuma ilha hoje; é o mesmo grafo que gera o Mermaid |
 | `ecossistema` | `ecossistema/index.json` | 1 | `schema/api/ecossistema.v1.json` | `lib/experience/ecosystem/payload.ts` | Ecossistema 3D |
