@@ -5,6 +5,7 @@ import { NAO_VERIFICADO } from '@lib/common/verificacao';
 import type { RevisaoEditorial } from '@lib/common/content/editorial';
 import type { SiteIndex, Page } from '@lib/kit';
 import { parseWikilinks } from '@lib/common/wikilinks';
+import type { Medicao } from '@lib/catalog/schema/medicoes';
 import type { Plano } from '@lib/catalog/schema/planos';
 import type { TabelaRow } from '@lib/catalog/schema/tabela';
 import type { Doc } from '@lib/flows';
@@ -24,6 +25,8 @@ export type Ctx = {
   rowsByRef: Map<string, TabelaRow[]>;
   /** Structured plans by product id (`content/data/precos`). */
   planos: Map<string, Plano[]>;
+  /** Measured latency by model id (`content/data/medicoes`). */
+  medicoes?: Map<string, Medicao[]>;
   /** Link target for a route path (without locale), e.g. `tools/catalog/git`. */
   href: (route: string) => string;
   /** Reviews of the content by item id (`content/data/editorial/lotes`). */

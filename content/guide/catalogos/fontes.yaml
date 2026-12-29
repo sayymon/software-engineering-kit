@@ -1800,3 +1800,25 @@ fontes:
     papel_no_kit: citada
     status_revisao: revisada
     proxima_revisao: 2027-12-29
+  - id: epoch_benchmarks
+    tipo: artigo
+    titulo: "AI Benchmarking"
+    publicador: "Epoch AI"
+    link: https://epoch.ai/benchmarks/use-this-data
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "CC BY 4.0"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-06-27
+  - id: requesty_rankings
+    tipo: artigo
+    titulo: "The State of Production AI: model share, cost and speed"
+    publicador: "Requesty"
+    link: https://www.requesty.ai/rankings
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "CC BY 4.0"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-06-27

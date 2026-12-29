@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FsContentRepository, LOCALES, type Locale } from '@lib/kit';
+import { medicoesPorModelo } from '@lib/catalog/medicoes';
 import type { Plano } from '@lib/catalog/schema/planos';
 import { SiteIndex, planosPorProduto, readData, tabelaRows } from '@lib/kit';
 import type { TabelaRow } from '@lib/catalog/schema/tabela';
@@ -117,6 +118,7 @@ export function ctxFor(locale: Locale): Ctx {
       rowsByCategory,
       rowsByRef,
       planos: planos(),
+      medicoes: medicoesPorModelo(contentRoot),
       revisoes: revisoesPorItem(arquivosDeLotes(contentRoot).map((l) => LoteEditorial.parse(l.conteudo))),
       href: (route: string) => (route ? `${base}/${locale}/${route}/` : `${base}/${locale}/`),
       data,

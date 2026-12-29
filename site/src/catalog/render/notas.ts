@@ -2,6 +2,7 @@
 // Notes of the catalog tipos (tools, categories, use cases, models, fundamentals, stacks, practical guides, licenses, skills).
 // Registered in site/src/notas.ts; the skeleton is site/src/common/render/entity.ts (task 4.5).
 import { classificar } from '@lib/catalog/precos/classificacao-preco';
+import { COMPARAR_SLUG } from './modelos';
 import type { TabelaRow } from '@lib/catalog/schema/tabela';
 import type { Destaque } from '@lib/catalog/schema/destaques';
 import { NAO_VERIFICADO } from '@lib/common/verificacao';
@@ -243,16 +244,17 @@ function casoDeUso(ctx: Ctx, page: Page): Html {
 function benchmark(ctx: Ctx, page: Page): Html {
   const d = page.entity.data;
   const results = Array.isArray(d.resultados) ? (d.resultados as Array<Record<string, string | number>>) : [];
+  const margem = d.margem as { pontos: number } | undefined;
   const rows = results.map((r) => [
     inline(ctx, String(r.modelo)),
-    html`${val(ctx, r.valor, 'valor')}${r.unidade ? html` ${r.unidade}` : null}`,
-    html`${r.origem === NAO_VERIFICADO ? ctx.t('unverified') : String(r.origem)}`,
+    html`${val(ctx, r.valor, 'valor')}${r.unidade ? html` ${r.unidade}` : null}${typeof r.erroPadrao === 'number' ? html` (± ${val(ctx, r.erroPadrao)})` : null}`,
+    html`${r.origem === NAO_VERIFICADO ? ctx.t('unverified') : val(ctx, r.origem, 'origem')}${r.quemMediu ? html`, ${r.quemMediu}` : null}${r.configuracao ? html`<br><small class="muted">${r.configuracao}</small>` : null}`,
     inline(ctx, String(r.fonte)),
     html`${String(r.data)}`,
   ]);
   return html`${facts(ctx, d, CAMPOS.benchmark.facts)}${relations(ctx, d, CAMPOS.benchmark.rels)}${section(
     label(ctx, 'resultados'),
-    table([label(ctx, 'modelo'), label(ctx, 'valor'), label(ctx, 'origem'), label(ctx, 'fonte'), label(ctx, 'data')], rows),
+    html`${margem && html`<p>${ctx.t('benchmark.margem', { n: margem.pontos.toLocaleString(ctx.locale === 'en' ? 'en-US' : 'pt-BR') })} <a href="${ctx.href(COMPARAR_SLUG)}">${ctx.t('cmp.abrir')}</a></p>`}${table([label(ctx, 'modelo'), label(ctx, 'valor'), label(ctx, 'origem'), label(ctx, 'fonte'), label(ctx, 'data')], rows)}`,
   )}`;
 }
 
