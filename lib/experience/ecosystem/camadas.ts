@@ -161,7 +161,7 @@ export const FORMA_DO_TIPO: Record<Tipo, Forma> = {
   ia_no_papel: 'icosaedro',
   etapa_de_selecao: 'cubo',
   certificacao: 'dodecaedro',
-  formacao: 'dodecaedro',
+  formacao: 'cilindro',
   hub: 'anel',
 };
 
