@@ -92,7 +92,8 @@ Ambiente local de containers e Compose para Mac, Windows e Linux.
 - Referência da faixa melhor custo-benefício em [[containers_orquestracao|Containers e orquestração]].
 - Escolha para o melhor equilíbrio entre custo, capacidade e esforço de adoção.
 ### Quando NÃO utilizar
-- Quando o orçamento precisa ser zero ou o requisito é o máximo de recursos corporativos.
+- Em servidor: ele é feito para a máquina de quem desenvolve.
+- Quando a empresa é grande e não quer assinatura: o uso gratuito não vale para ela. Veja [[podman|Podman]].
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** agnostica

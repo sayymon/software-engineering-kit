@@ -78,3 +78,9 @@ conflitos_de_variantes:
   texto: O passo sai, porque a mudança ainda não foi aplicada em produção
   motivo: Só há o que reverter depois de aplicar.
   fontes: [tec_rollback]
+- id: back_e_internacional
+  opcoes: ['camada:back', 'alcance:internacional']
+  passo: feat_spc_t6
+  texto: O protótipo sai, e idioma, moeda e fuso ficam nos requisitos
+  motivo: O serviço não tem tela, mas o formato dos dados continua mudando por país.
+  fontes: [acessibilidade_e_i18n]

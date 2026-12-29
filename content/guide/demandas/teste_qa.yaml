@@ -94,7 +94,7 @@ decisoes:
         categorias_ferramenta: [cf_testes_automatizados]
         rotulo: "Levantar o que não tem teste, por nível da pirâmide"
         papel: qa
-        apoio: [dev]
+        apoio: [dev, engenheiro_de_dados]
         saidas: [mapa_de_cobertura]
         tecnicas:
           - tecnica: tec_piramide_de_testes
@@ -187,6 +187,7 @@ decisoes:
         sem_ferramenta: true
         rotulo: "Definir os casos de entrada de cada teste"
         papel: qa
+        apoio: [engenheiro_de_dados]
         entradas: [estrategia_de_testes]
         saidas: [estrategia_de_testes]
         tecnicas:
@@ -196,6 +197,9 @@ decisoes:
           - tecnica: tec_boundary_value_analysis
             uso: recomendada
             porque: "os defeitos moram nas bordas"
+          - tecnica: tec_mascaramento_de_dados
+            uso: recomendada
+            porque: "a massa fica parecida com a produção sem expor pessoas"
         exemplo: "Descontos de 0%, 1%, 100% e 101% (limites) e as classes: cliente novo, recorrente e inativo."
         status: rascunho
       - id: tqa_est_t2_st4

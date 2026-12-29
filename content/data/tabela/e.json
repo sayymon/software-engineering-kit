@@ -4512,7 +4512,7 @@
     "id": "apache-flink",
     "nome": "Apache Flink",
     "categorias": [
-      "Mensageria e streaming"
+      "Processamento distribuído de dados"
     ],
     "empresa": "Apache Software Foundation",
     "url": "https://flink.apache.org/",
@@ -5492,7 +5492,7 @@
     "id": "dagster",
     "nome": "Dagster",
     "categorias": [
-      "Pipelines e orquestração de dados"
+      "Orquestração de pipelines de dados"
     ],
     "empresa": "Dagster Labs",
     "url": "https://dagster.io/",
@@ -5520,7 +5520,7 @@
     "id": "meltano",
     "nome": "Meltano",
     "categorias": [
-      "Pipelines e orquestração de dados"
+      "Ingestão e integração de dados"
     ],
     "empresa": "Meltano",
     "url": "https://meltano.com/",
@@ -5548,7 +5548,7 @@
     "id": "apache-beam",
     "nome": "Apache Beam",
     "categorias": [
-      "Pipelines e orquestração de dados"
+      "Processamento distribuído de dados"
     ],
     "empresa": "Apache Software Foundation",
     "url": "https://beam.apache.org/",
@@ -5574,7 +5574,7 @@
     "nota": "Modelo unificado de pipelines em batch e streaming.",
     "destaques": [
       {
-        "categoria": "pipelines_orquestracao_dados",
+        "categoria": "processamento_distribuido_dados",
         "nivel": "qualidade-maxima",
         "criterio": "não verificado"
       }
@@ -5584,7 +5584,7 @@
     "id": "fivetran",
     "nome": "Fivetran",
     "categorias": [
-      "Pipelines e orquestração de dados"
+      "Ingestão e integração de dados"
     ],
     "empresa": "Fivetran",
     "url": "https://www.fivetran.com/",
@@ -5607,7 +5607,7 @@
     "nota": "Conectores gerenciados de ELT para warehouses.",
     "destaques": [
       {
-        "categoria": "pipelines_orquestracao_dados",
+        "categoria": "ingestao_integracao_dados",
         "nivel": "qualidade-maxima",
         "criterio": "não verificado"
       }
@@ -5617,7 +5617,7 @@
     "id": "kestra",
     "nome": "Kestra",
     "categorias": [
-      "Pipelines e orquestração de dados"
+      "Orquestração de pipelines de dados"
     ],
     "empresa": "Kestra",
     "url": "https://kestra.io/",
@@ -5645,7 +5645,7 @@
     "id": "great-expectations",
     "nome": "Great Expectations",
     "categorias": [
-      "Pipelines e orquestração de dados"
+      "Qualidade e observabilidade de dados"
     ],
     "empresa": "GX",
     "url": "https://greatexpectations.io/",
@@ -5673,7 +5673,7 @@
     "id": "datahub",
     "nome": "DataHub",
     "categorias": [
-      "Pipelines e orquestração de dados"
+      "Catálogo, metadados e linhagem"
     ],
     "empresa": "Acryl Data",
     "url": "https://datahub.com/",
@@ -5701,7 +5701,7 @@
     "id": "openlineage",
     "nome": "OpenLineage",
     "categorias": [
-      "Pipelines e orquestração de dados"
+      "Catálogo, metadados e linhagem"
     ],
     "empresa": "Linux Foundation",
     "url": "https://openlineage.io/",
@@ -8555,5 +8555,118 @@
       "devops-infra"
     ],
     "nota": "GitOps contínuo para Kubernetes."
+  },
+  {
+    "id": "azure-pipelines",
+    "nome": "Azure Pipelines",
+    "categorias": [
+      "CI-CD e deploy"
+    ],
+    "empresa": "Microsoft",
+    "url": "https://azure.microsoft.com/products/devops/pipelines",
+    "plataformas": [
+      "cloud",
+      "web",
+      "linux",
+      "macos",
+      "windows",
+      "self-hosted"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "freelance",
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "devops-infra"
+    ],
+    "nota": "Integração e entrega contínuas da suíte Azure DevOps, com execução hospedada ou própria."
+  },
+  {
+    "id": "google-cloud-build",
+    "nome": "Google Cloud Build",
+    "categorias": [
+      "CI-CD e deploy"
+    ],
+    "empresa": "Google",
+    "url": "https://cloud.google.com/build",
+    "plataformas": [
+      "cloud",
+      "cli"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "devops-infra"
+    ],
+    "nota": "Builds em contêiner executados no Google Cloud, com cobrança por minuto."
+  },
+  {
+    "id": "teamcity",
+    "nome": "TeamCity",
+    "categorias": [
+      "CI-CD e deploy"
+    ],
+    "empresa": "JetBrains",
+    "url": "https://www.jetbrains.com/teamcity/",
+    "plataformas": [
+      "cloud",
+      "web",
+      "linux",
+      "macos",
+      "windows",
+      "self-hosted"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "devops-infra"
+    ],
+    "nota": "Servidor de integração contínua com edição própria gratuita e versão em nuvem."
+  },
+  {
+    "id": "semaphore-ci",
+    "nome": "Semaphore",
+    "categorias": [
+      "CI-CD e deploy"
+    ],
+    "empresa": "Semaphore",
+    "url": "https://semaphore.io",
+    "plataformas": [
+      "cloud",
+      "web",
+      "linux",
+      "macos",
+      "self-hosted"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "freelance",
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "devops-infra"
+    ],
+    "nota": "Integração e entrega contínuas em nuvem ou em servidor próprio, com cobrança por uso."
   }
 ]

@@ -8,13 +8,6 @@ fonte_ids:
 status: rascunho
 publico: false
 familia: distribuido-arquitetura
-fontes:
-- id: owasp_privacy
-  tipo: artigo
-  titulo: OWASP User Privacy Protection
-  link: https://cheatsheetseries.owasp.org/cheatsheets/User_Privacy_Protection_Cheat_Sheet.html
-  status_revisao: pendente
-  proxima_revisao: '2027-11-30'
 tradeoffs:
   - "Ganha: a maioria dos sistemas deixa de guardar o dado real; paga: um cofre essencial para operar"
   - "Ganha: escopo menor de auditoria; paga: consulta ao cofre quando o dado real é preciso"
@@ -43,3 +36,5 @@ Troque o valor na entrada, restrinja e audite quem pode reverter e mantenha o or
 ## Trade-offs
 - Ganha: menos sistemas com o dado real; paga: um serviço crítico a mais.
 - Ganha: vazamento menos danoso; paga: buscas e integrações mais difíceis.
+
+As outras formas de proteger e o descarte estão em [[privacidade_no_ciclo_de_vida_do_dado|Privacidade no ciclo de vida do dado]].

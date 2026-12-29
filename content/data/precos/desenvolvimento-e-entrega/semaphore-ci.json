@@ -1,0 +1,12 @@
+{
+  "produto": "semaphore-ci",
+  "planos": [
+    {
+      "cobranca": "gratuito",
+      "valorUSD": 0,
+      "fonte": "https://semaphore.io/pricing",
+      "observacao": "US$ 15 de crédito por mês, cerca de 2.000 minutos em Linux com 2 vCPU; o uso acima disso é cobrado",
+      "data": "2026-12-29"
+    }
+  ]
+}

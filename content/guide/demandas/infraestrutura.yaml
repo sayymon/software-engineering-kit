@@ -281,7 +281,7 @@ decisoes:
     entradas: [mudanca_de_infraestrutura, plano_de_mudanca]
     papel: devops
     apoio: [seguranca]
-    consultado: [sre]
+    consultado: [sre, engenheiro_de_dados]
     aprova: arquiteto
     playbook: pb_inf_pla_g2
     indispensavel: "Apagar recurso, dado, rede ou identidade pode não ter volta."
@@ -303,7 +303,7 @@ decisoes:
         categorias_ferramenta: [cf_infraestrutura_como_codigo]
         rotulo: "Testar a restauração do que será apagado ou substituído"
         papel: sre
-        apoio: [devops]
+        apoio: [devops, engenheiro_de_dados]
         entradas: [mudanca_de_infraestrutura, plano_de_mudanca]
         saidas: [plano_de_mudanca]
         tecnicas:

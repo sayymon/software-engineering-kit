@@ -142,13 +142,13 @@ decisoes:
         categorias_ferramenta: [cf_qualidade_estatica_de_codigo, cf_seguranca_de_dependencias]
         rotulo: "Levantar onde a dívida está, no código, na arquitetura e nas dependências"
         papel: dev
-        apoio: [arquiteto]
+        apoio: [arquiteto, engenheiro_de_dados]
         saidas: [mapa_da_divida]
         tecnicas:
           - tecnica: tec_analise_estatica
             uso: recomendada
             porque: "mede complexidade e acoplamento em vez de depender de opinião"
-        exemplo: "O módulo de preços tem 3 classes com mais de 1500 linhas e usa uma biblioteca duas versões atrás."
+        exemplo: "O módulo de preços tem 3 classes com mais de 1500 linhas e usa uma biblioteca duas versões atrás. Nos dados, a tabela de vendas mistura pedido e item, e o pipeline não tem teste nem dono."
         status: rascunho
       - id: dvt_ava_t1_st2
         categorias_ferramenta: [cf_rastreio_de_tarefas]
@@ -193,14 +193,14 @@ decisoes:
         sem_ferramenta: true
         rotulo: "Estimar o tempo perdido por mudança enquanto a dívida existe"
         papel: tech_lead
-        apoio: [pm]
+        apoio: [pm, engenheiro_de_dados]
         entradas: [mapa_da_divida]
         saidas: [custo_da_divida]
         tecnicas:
           - tecnica: tec_tco
             uso: obrigatoria
             porque: "soma o custo recorrente de carregar a dívida"
-        exemplo: "Cerca de 3 dias extras por mudança no módulo de preços, 11 mudanças por trimestre."
+        exemplo: "Cerca de 3 dias extras por mudança no módulo de preços, 11 mudanças por trimestre. Na tabela de vendas, 4 horas por semana conferindo totais à mão."
         status: rascunho
       - id: dvt_ava_t2_st2
         categorias_ferramenta: [cf_rastreio_de_tarefas]

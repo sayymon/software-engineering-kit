@@ -66,7 +66,8 @@ Padrão de infraestrutura como código multicloud com HCL.
 - Referência da faixa melhor custo-benefício em [[infraestrutura_como_codigo|Infraestrutura como código]].
 - Escolha para o melhor equilíbrio entre custo, capacidade e esforço de adoção.
 ### Quando NÃO utilizar
-- Quando o orçamento precisa ser zero ou o requisito é o máximo de recursos corporativos.
+- Quando a política exige licença aberta: a atual tem restrição de uso. Veja [[opentofu|OpenTofu]].
+- Quando o time prefere descrever a infraestrutura numa linguagem de programação.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, cloud
 - **Linguagens:** agnostica

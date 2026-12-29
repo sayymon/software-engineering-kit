@@ -70,7 +70,8 @@ Plataforma de entrega de software com CI, CD, flags e custos.
 - Referência da faixa qualidade máxima em [[ci_cd_deploy|CI-CD e deploy]].
 - Escolha quando a qualidade, a escala ou o suporte máximos justificam o custo.
 ### Quando NÃO utilizar
-- Quando o orçamento é restrito e as faixas mais baratas já resolvem o problema.
+- Quando um pipeline simples resolve: são muitos módulos para configurar e manter.
+- Quando há poucas entregas por mês: o esforço de adoção não se paga.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, self-hosted
 - **Linguagens:** agnostica

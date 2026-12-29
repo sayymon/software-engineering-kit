@@ -72,7 +72,8 @@ Segredos gerenciados na AWS com rotação automática.
 - Referência da faixa qualidade máxima em [[senhas_segredos|Gerenciador de senhas e segredos]].
 - Escolha quando a qualidade, a escala ou o suporte máximos justificam o custo.
 ### Quando NÃO utilizar
-- Quando o orçamento é restrito e as faixas mais baratas já resolvem o problema.
+- Quando quase nada roda na AWS: o acesso depende das permissões da conta.
+- Quando há muitos segredos pouco usados: a cobrança é por segredo guardado, mesmo parado.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cloud, api, cli
 - **Linguagens:** agnostica

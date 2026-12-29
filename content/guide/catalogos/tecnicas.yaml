@@ -1605,18 +1605,25 @@ tecnicas:
     publico: false
     exemplo: O rastro 7f3a mostra o checkout chamando cupons, que espera 3 s pelo saldo e devolve erro 500.
   - id: tec_mascaramento_de_dados
-    nome: Mascaramento de dados pessoais
-    descricao: Substituir dados pessoais e sensíveis por valores fictícios ou parciais antes de copiar, anexar ou usar dados fora de produção.
+    nome: Mascaramento e pseudonimização de dados
+    aliases: ["mascaramento de dados pessoais", "dado sintético"]
+    descricao: Trocar dados pessoais e sensíveis por valores parciais, códigos ou dados fictícios antes de usar fora de produção.
     quando_usar:
     - Anexar estado da base a um bug
     - Reproduzir com dados próximos dos reais
+    - Montar massa de teste ou copiar a base para homologação
+    - Entregar dados para análise ou para treinar um modelo
     quando_evitar:
     - Mascarar justamente o campo que causa o bug (use um valor sintético com o mesmo formato)
     como_aplicar:
     - Identificar os campos pessoais e sensíveis da consulta
-    - Trocar por valores fictícios mantendo formato e tamanho
-    - Conferir que a evidência ainda mostra o problema
-    resultado_esperado: Evidência que reproduz o bug sem expor dados de pessoas.
+    - "Se ninguém precisa do valor, tire o campo"
+    - "Se basta o formato, gere um dado sintético"
+    - "Se basta reconhecer parte do valor, mascare"
+    - "Se é preciso saber que é a mesma pessoa, pseudonimize e guarde a chave em outro lugar"
+    - "Se alguém vai precisar do original, tokenize e restrinja o cofre"
+    - "Confira que o resultado ainda serve ao uso e que os campos juntos não apontam para alguém"
+    resultado_esperado: Dado útil para o trabalho, sem expor pessoas.
     status: rascunho
     publico: false
     exemplo: E-mail vira c***@exemplo.com e o documento vira 000.000.000-00, preservando o pedido e o cupom que causam o erro.

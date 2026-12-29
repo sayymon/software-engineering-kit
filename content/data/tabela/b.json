@@ -1251,7 +1251,7 @@
     "nome": "Databricks",
     "categorias": [
       "Data warehouse e lakehouse",
-      "Pipelines e orquestração de dados"
+      "Processamento distribuído de dados"
     ],
     "empresa": "Databricks Inc",
     "url": "https://www.databricks.com",
@@ -1273,7 +1273,7 @@
     "nota": "Plataforma de lakehouse com Spark, SQL e ML.",
     "destaques": [
       {
-        "categoria": "pipelines_orquestracao_dados",
+        "categoria": "processamento_distribuido_dados",
         "nivel": "qualidade-maxima",
         "criterio": "não verificado"
       },

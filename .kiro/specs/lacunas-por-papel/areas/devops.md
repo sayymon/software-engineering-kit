@@ -75,13 +75,13 @@ Estado em 2026-12-05, segundo `docs/registros/decisoes-do-dono-2026-12-05.md` (s
 
 - [ ] D1. Linha de base: script de leitura que reproduz as contagens desta seção (categorias, duplicatas por URL, porte, linhas de modelo, repositórios) e conferência dos 5 pares de URL. _DO3, DO5, DO6_
 - [ ] D2. Categoria `registro_de_artefatos` e as seis ferramentas, com plano ou motivo, fonte e data; ids travados. _DO1_
-- [ ] D3. Azure Pipelines, Google Cloud Build, TeamCity, Semaphore e Dagger em `ci_cd_deploy`, com plano ou motivo, fonte e data. _DO2_
+- [ ] D3. Azure Pipelines, Google Cloud Build, TeamCity, Semaphore e Dagger em `ci_cd_deploy`, com plano ou motivo, fonte e data. _DO2_ Em 2026-12-29 entraram Azure Pipelines, Google Cloud Build, TeamCity e Semaphore, com preço lido no dia. Falta o Dagger, que espera a decisão 2.
 - [x] D4. Fundir as duas linhas do Drone, renomear `flux-ci-cd-e-depl`, redirecionamentos; check `duplicates` por URL com lista de exceções e caso plantado no `--self-test`. _DO3_
 - [x] D5. Página de categoria e grupos de preço só com quem declara a categoria; conferir no build que `kiro_ide` sai de IaC e que nenhuma categoria perde item declarado. _DO3_
 - [ ] D6. Técnicas `tec_gitops` e `tec_deteccao_de_drift` e a stack `entrega_continua_gitops`, com "Quando NÃO usar" concreto. _DO4_
 - [x] D7. Verificação pós-aplicação, gate de simulação vazia e tarefa de drift na raia comum de operação (decisão 3, lote D19; a infraestrutura e o SRE a chamam), com RACI (DevOps responsável, SRE consultado), entradas, saídas, perguntas e playbook; retorno da validação renomeado; `plano_de_mudanca` com o critério. `npm run guide:expected` e `relatorio:fluxos` conferidos. _DO7_
 - [ ] D8. Critério de repositório escrito no contrato de conteúdo, campos na linha de tabela e conferência dos 47. _DO6_
-- [ ] D9. Aviso de porte e "Quando NÃO utilizar" de modelo; reescrita das notas de CI/CD, IaC, contêineres, registro e segredos. _DO5_
+- [ ] D9. Aviso de porte e "Quando NÃO utilizar" de modelo; reescrita das notas de CI/CD, IaC, contêineres, registro e segredos. _DO5_ Em 2026-12-29: 14 notas ganharam motivos próprios e o check `estilo` recusa a volta do texto de modelo nas cinco categorias. Falta o aviso de porte, que depende da pendência P6 (vocabulário de porte).
 - [ ] D10. `npm run validate`, `npm run test:area -- conteudo` e `npm run test:area -- flows` verdes; painel do fluxo de infraestrutura conferido no navegador. _todos_
 
 D4 e D5 independem das outras. D7 usa a técnica de D6. D9 espera a decisão 5, já respondida em 2026-12-05 (começa pelas categorias de DevOps). Os planos de preço das ferramentas novas seguem as unidades da spec `precos-revisao-dos-mecanismos` se ela entrar antes.

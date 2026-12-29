@@ -179,7 +179,7 @@ Dois deltas que tocam o mesmo item estão em um destes casos:
 4. [x] Modelo de trabalho no papel: os dois sentidos, com um time Scrum informado e com uma demanda sem time. [Exercício](modelo-de-trabalho.md).
 5. [x] Primeira parte da entrega 1: menu lateral e link. [Design](design.md) e [tarefas](tasks.md).
 6. [ ] Segunda parte da entrega 1: variantes, com a feature. [Design](design-variantes.md) e [tarefas](tasks.md) aprovados. As demais demandas repetem a análise depois, começando por bug.
-7. [ ] Design da entrega 2, só com a entrega 1 em uso.
+7. [ ] Entrega 2: [design](design-3d.md) proposto em 2026-12-29, com a entrega 1 em uso. Falta o protótipo e a revisão do dono.
 
 ## Specs ligadas
 

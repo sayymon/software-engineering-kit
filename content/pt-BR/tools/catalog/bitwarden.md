@@ -143,7 +143,8 @@ Gerenciador de senhas open source com plano gratuito.
 - Referência da faixa mais barata em [[senhas_segredos|Gerenciador de senhas e segredos]].
 - Escolha quando o custo precisa ficar o mais baixo possível (gratuito ou código aberto).
 ### Quando NÃO utilizar
-- Quando suporte dedicado, SLA ou recursos corporativos forem requisito.
+- Quando a aplicação precisa receber e trocar segredos sozinha. Use um cofre de aplicação, como o [[hashicorp_vault|HashiCorp Vault]].
+- Quando se escolhe hospedar e ninguém vai cuidar de atualização e backup.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, windows, macos, linux, android, ios, cli, extensao-navegador
 - **Linguagens:** agnostica

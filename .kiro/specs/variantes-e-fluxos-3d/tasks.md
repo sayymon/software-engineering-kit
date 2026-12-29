@@ -61,4 +61,17 @@ Cada demanda aceita os eixos que mudam pelo menos um passo dela e pode ter um ei
 - [x] 26. **Bug** (2026-12-29): os três eixos da feature e o eixo próprio `origem_do_defeito` (em produção ou antes de publicar). Antes de publicar, saem o incidente, a reversão, a janela crítica e o hotfix. As 1.152 combinações chegam ao fim, mantêm os passos protegidos e têm regra para cada encontro. O cálculo passou a aceitar regra quando uma opção tira o passo que a outra usa, e a tela passou a mostrar esse encontro.
 - [x] 27. **Incidente, segurança, migração, dívida técnica, tarefa operacional e infraestrutura** (2026-12-29). Três têm eixo próprio: como o plantão funciona, onde está a falha e o que está migrando. As 5.636 combinações passam no mesmo teste do bug.
 - [x] 27b. **As outras 12 demandas** (2026-12-29). Oito ganharam variantes: teste de QA, descontinuação, spike, documentação, proposta, sustentação, formação de time e apresentação. Cinco têm eixo próprio: quem consome, para quem é o documento, forma de cobrança, onde o time trabalha e formato da apresentação. As 1.350 combinações passam no mesmo teste. Nenhuma pula pergunta sobre lei ou contrato. **Ficaram sem variante** projeto, programa, criação de unidade e mentoria, porque nenhum eixo de hoje muda um passo delas; projeto volta na tarefa 28, com ponto de partida e alcance. Cinco das oito ainda não têm desfecho principal revisado, então o teste confere que nenhum fim se perde.
-- [ ] 28. **Eixos novos** já aprovados: ponto de partida, alcance e os demais de [eixos.md](eixos.md) que mudarem algum passo.
+- [ ] 28. **Eixos novos** já aprovados.
+  - [x] Ponto de partida e alcance, na feature (2026-12-29). As 3.456 combinações chegam ao fim e têm regra para cada encontro. O alcance não preenche `jurisdicao`, que é texto livre.
+  - [ ] Natureza da mudança, dados, segurança e requisitos: as linhas estão em [analise-feature.md](analise-feature.md). Antes, o teste precisa trocar a lista completa de combinações por pares de opções, porque a conta passa de 100 mil.
+
+## Entrega 2: fluxos em 3D
+
+[Design](design-3d.md). O dono revisa o protótipo no navegador antes de publicar.
+
+- [ ] 29. **Posição dos passos** em `lib/flows/graph/percurso.ts`, sem navegador, com teste em todas as demandas.
+- [ ] 30. **Perspectiva `3d`**: cenário em WebGL, cartões em HTML, câmera e volta ao 2D sem WebGL.
+- [ ] 31. **Lente, contexto e variantes** sobre os cartões, com o que sai descendo e apagando.
+- [ ] 32. **Acesso:** teclado, menos movimento, axe e celular.
+- [ ] 33. **Peso:** limites do design conferidos no `smoke`.
+- [ ] 34. **Revisão do dono** no navegador e publicação.

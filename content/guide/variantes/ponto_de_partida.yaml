@@ -1,0 +1,54 @@
+# Eixo de variantes: projeto novo ou existente. Preenche a variável `ponto_de_partida`.
+eixos_de_variante:
+- id: ponto_de_partida
+  nome: Ponto de partida
+  pergunta: O projeto já existe?
+  selecao: uma
+  opcoes:
+  - id: projeto_novo
+    nome: Projeto novo
+    descricao: Ainda não há código nem pessoas usando.
+    preenche:
+      ponto_de_partida: projeto_novo
+    deltas:
+    - complementa: feat_ent_t2
+      item: tecnica
+      texto: Buscar uma base pronta em vez de reuso interno
+      motivo: Não há código próprio para reaproveitar.
+      fontes: [tec_design_docs]
+    - complementa: [feat_spc_t4, feat_spc_t5]
+      item: artefato
+      texto: 'Decisões de fundação: arquitetura, repositório e observabilidade'
+      motivo: São as decisões que custam mais para mudar depois.
+      fontes: [tec_adrs]
+    - complementa: com_set_t1
+      item: artefato
+      texto: Repositório, esteira de entrega e ambientes criados
+      motivo: Nada disso existe ainda.
+      fontes: [configurar_ci_cd]
+    - muda: com_val_t1
+      item: tecnica
+      texto: A primeira suíte de testes entra no lugar da regressão
+      motivo: Não há comportamento anterior para proteger.
+      fontes: [escrever_testes]
+  - id: projeto_existente
+    nome: Projeto existente
+    descricao: O sistema já roda e tem gente usando.
+    preenche:
+      ponto_de_partida: projeto_existente
+    deltas:
+    - complementa: [feat_ent_t2, feat_spc_t4]
+      item: tecnica
+      texto: Ler o código e as decisões atuais antes de desenhar
+      motivo: O desenho precisa caber no que já existe.
+      fontes: [fazer_engenharia_reversa]
+    - complementa: com_val_t1
+      item: tecnica
+      texto: Teste do comportamento atual antes de mudar
+      motivo: Protege o que já funciona.
+      fontes: [tec_teste_regressao]
+    - complementa: com_hml_t1
+      item: tecnica
+      texto: Liberação gradual
+      motivo: Há pessoas usando o sistema.
+      fontes: [tec_deploy_gradual]

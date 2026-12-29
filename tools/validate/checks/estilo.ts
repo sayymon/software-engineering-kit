@@ -13,6 +13,23 @@ const DATAVIEW = /`=\s*this\./;
 /** Pictographs, except typographic symbols that Unicode also classifies as such (copyright, trademark, arrows). */
 const EMOJI = /(?![©®™↔-↪])\p{Extended_Pictographic}|[️‍]/u;
 
+/** Lines written for any tool: alone, they tell the reader nothing about this one (spec lacunas-por-papel, area of DevOps, DO5). */
+const NAO_UTILIZAR_DE_MODELO = [
+  'Quando suporte dedicado, SLA ou recursos corporativos forem requisito.',
+  'Quando o orçamento precisa ser zero ou o requisito é o máximo de recursos corporativos.',
+  'Quando o orçamento é restrito e as faixas mais baratas já resolvem o problema.',
+  'Quando uma opção mais simples da mesma categoria já resolve o problema.',
+];
+/** Categories already rewritten. The list grows as others are (owner decision of 2026-12-05). */
+const COM_MOTIVO_PROPRIO = /\[\[(ci_cd_deploy|infraestrutura_como_codigo|containers_orquestracao|gerenciamento_de_segredos|senhas_segredos)\|/;
+
+/** True when "Quando NÃO utilizar" of a tool of those categories has only lines that fit any tool. */
+export function soTextoDeModelo(nota: string): boolean {
+  if (!/^tipo: ferramenta$/m.test(nota) || !COM_MOTIVO_PROPRIO.test(nota.split(/^---$/m)[1] ?? '')) return false;
+  const linhas = (/### Quando NÃO utilizar\r?\n((?:- .*(?:\r?\n|$))+)/.exec(nota)?.[1] ?? '').split(/\r?\n/).filter(Boolean);
+  return linhas.length > 0 && linhas.every((l) => NAO_UTILIZAR_DE_MODELO.includes(l.slice(2)));
+}
+
 function arquivos(dir: string, out: string[] = []): string[] {
   for (const nome of readdirSync(dir).sort()) {
     const caminho = join(dir, nome);
@@ -24,20 +41,20 @@ function arquivos(dir: string, out: string[] = []): string[] {
 
 export const estilo: Check = {
   name: 'estilo',
-  description: 'no em or en dash, no emoji and no Dataview expression in content/',
+  description: 'no em or en dash, no emoji and no Dataview expression in content/; a DevOps tool says when not to use it in its own terms',
   run(ctx) {
     if (!existsSync(ctx.contentRoot)) return na('no content folder');
     const lista = arquivos(ctx.contentRoot);
     const problemas: string[] = [];
     for (const arquivo of lista) {
-      readFileSync(arquivo, 'utf8')
-        .split('\n')
-        .forEach((linha, i) => {
-          const onde = `${relative(ctx.root, arquivo)}:${i + 1}`;
-          if (TRAVESSAO.test(linha)) problemas.push(`${onde} travessão`);
-          if (EMOJI.test(linha)) problemas.push(`${onde} emoji`);
-          if (DATAVIEW.test(linha)) problemas.push(`${onde} expressão Dataview`);
-        });
+      const texto = readFileSync(arquivo, 'utf8');
+      if (arquivo.endsWith('.md') && soTextoDeModelo(texto)) problemas.push(`${relative(ctx.root, arquivo)} "Quando NÃO utilizar" só tem texto de modelo`);
+      texto.split('\n').forEach((linha, i) => {
+        const onde = `${relative(ctx.root, arquivo)}:${i + 1}`;
+        if (TRAVESSAO.test(linha)) problemas.push(`${onde} travessão`);
+        if (EMOJI.test(linha)) problemas.push(`${onde} emoji`);
+        if (DATAVIEW.test(linha)) problemas.push(`${onde} expressão Dataview`);
+      });
     }
     return problemas.length ? fail(problemas) : ok(`${lista.length} files`);
   },

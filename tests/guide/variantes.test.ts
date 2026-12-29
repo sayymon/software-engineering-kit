@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Variants of the real guide (spec variantes-e-fluxos-3d): every combination of the three axes of the feature, the two cases of the
+// Variants of the real guide (spec variantes-e-fluxos-3d): every combination of the axes of each demand, the two cases of the
 // exercise (modelo-de-trabalho.md), and one planted defect per rule of the validator.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -25,7 +25,7 @@ const respostas = (e: EixoDeVariante): string[][] =>
 
 describe('every combination of the axes of a demand', () => {
   it.each([
-    ['feature', 384, 116, 141],
+    ['feature', 3456, 116, 141],
     ['bug', 1152, 76, 81],
     ['incidente', 1920, 57, 60],
     ['seguranca', 1920, 56, 57],
@@ -67,6 +67,8 @@ describe('every combination of the axes of a demand', () => {
 
 describe('axes of a single demand', () => {
   it.each([
+    ['feature', 'ponto_de_partida'],
+    ['feature', 'alcance'],
     ['bug', 'origem_do_defeito'],
     ['incidente', 'plantao'],
     ['seguranca', 'origem_da_falha'],
@@ -104,7 +106,7 @@ describe('bug', () => {
   });
 });
 
-describe('feature with the three axes', () => {
+describe('feature, axis by axis', () => {
   it.each([
     ['sem agentes', { modo_ia: ['sem_agentes'] }, 19],
     ['assistida', { modo_ia: ['assistida'] }, 11],
@@ -113,6 +115,8 @@ describe('feature with the three axes', () => {
     ['front', { camada: ['front'] }, 1],
     ['back', { camada: ['back'] }, 2],
     ['front e back', { camada: ['front', 'back'] }, 0],
+    ['projeto novo', { ponto_de_partida: ['projeto_novo'] }, 0],
+    ['internacional', { alcance: ['internacional'] }, 0],
   ])('%s drops %#', (_nome, escolha, saem) => {
     expect(rodar(escolha as Escolhas).saem.size).toBe(saem);
   });
@@ -132,6 +136,7 @@ describe('feature with the three axes', () => {
 
   it('fills the variable the guide already has', () => {
     expect(rodar({ ia_produto: ['com_ia'] }).preenchidas).toEqual({ usa_ia: 'sim' });
+    expect(rodar({ ponto_de_partida: ['projeto_novo'] }).preenchidas).toEqual({ ponto_de_partida: 'projeto_novo' });
   });
 });
 

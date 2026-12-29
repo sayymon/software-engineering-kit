@@ -56,7 +56,7 @@ Contrato de dados é o acordo entre quem produz e quem consome. Lakehouse é a p
 ## Qualidade e governança
 - Contrato e teste de qualidade são complementares: um declara, o outro verifica.
 - Linhagem responde de onde veio e quem consome.
-- Classificação e retenção definem acesso e descarte.
+- Classificação e retenção definem acesso e descarte: veja [[privacidade_no_ciclo_de_vida_do_dado|Privacidade no ciclo de vida do dado]].
 - Métrica duplicada em dois lugares vira duas verdades; defina a fonte.
 - Dado pessoal exige minimização, mascaramento e base legal.
 
@@ -68,4 +68,4 @@ Contrato de dados é o acordo entre quem produz e quem consome. Lakehouse é a p
 - Painel que lê camada bruta e cria métrica própria.
 - Retenção infinita por falta de política.
 
-Relacionado: [[change_data_capture|Change data capture]], [[transactional_outbox|Transactional outbox]], [[event_carried_state_transfer|Event-carried state transfer]] e [[consistencia_e_consenso|Consistência e consenso]].
+Relacionado: [[observabilidade_de_dados|Observabilidade de dados]], [[modelagem_dimensional|Modelagem dimensional]], [[change_data_capture|Change data capture]], [[transactional_outbox|Transactional outbox]], [[event_carried_state_transfer|Event-carried state transfer]] e [[consistencia_e_consenso|Consistência e consenso]].
