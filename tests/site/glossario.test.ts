@@ -64,6 +64,12 @@ describe('first mention in the text', () => {
   });
 });
 
+it('leaves a card of a list without links inside its description', () => {
+  const ligador = criarLigador([{ ...termo('sla', 'SLA'), url: '/sla/' }])!;
+  const cartao = '<ul><li class="card-link"><a href="/x/">X</a><span>Tem SLA</span></li></ul>';
+  expect(ligarNoHtml(`${cartao}<p>SLA</p>`, ligador, new Set())).toBe(`${cartao}<p><a class="termo" href="/sla/">SLA</a></p>`);
+});
+
 describe('check of the labels and acronyms', () => {
   const termos = [termo('sla', 'SLA'), termo('raia', 'Raia')];
   it('accepts a label declared in either map', () => {

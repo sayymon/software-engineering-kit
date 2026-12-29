@@ -38,21 +38,9 @@ export function porLetra<T extends Pick<Termo, 'nome'>>(termos: readonly T[], lo
 
 /** One-word names that are jargon. Any other single word ("papel", "decisão", "produção") is common Portuguese, so the text does not link it. */
 const JARGAO = new Set(
-  [
-    'backlog',
-    'blameless',
-    'gate',
-    'hotfix',
-    'playbook',
-    'post-mortem',
-    'postmortem',
-    'rollback',
-    'rollout',
-    'runbook',
-    'staging',
-    'stakeholder',
-    'swimlane',
-  ].map(chaveDeBusca),
+  ['backlog', 'blameless', 'gate', 'hotfix', 'post-mortem', 'postmortem', 'rollback', 'rollout', 'runbook', 'staging', 'stakeholder', 'swimlane'].map(
+    chaveDeBusca,
+  ),
 );
 const SIGLA = /^[A-Z][A-Z0-9/&]{1,5}$|^(?:DoD|DoR|IaC)$/;
 
@@ -97,6 +85,9 @@ export const SEM_LIGACAO: ReadonlySet<string> = new Set(
 
 const VAZIOS = new Set('area base br col embed hr img input link meta source track wbr'.split(' '));
 
+/** A card is one link as a whole, so its description gets no other. */
+const CARTAO = /^<li\b[^>]*\bclass="[^"]*\bcard-link\b/;
+
 /** Links the first mention of each term in the HTML of a page, already escaped by the renderer. Tags and attributes stay as they are. */
 export function ligarNoHtml<T extends Pick<Termo, 'id' | 'url'>>(html: string, ligador: Ligador<T>, ja: Set<string>): string {
   const fechados: string[] = [];
@@ -105,7 +96,7 @@ export function ligarNoHtml<T extends Pick<Termo, 'id' | 'url'>>(html: string, l
     (parte, fim: string | undefined, nome: string | undefined) => {
       const tag = nome?.toLowerCase();
       if (tag) {
-        if (fechados.length > 0 || SEM_LIGACAO.has(tag)) {
+        if (fechados.length > 0 || SEM_LIGACAO.has(tag) || CARTAO.test(parte)) {
           if (fim) {
             const i = fechados.lastIndexOf(tag);
             if (i >= 0) fechados.length = i;
