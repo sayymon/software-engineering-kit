@@ -6,6 +6,7 @@ demandas:
     sigla: inc
     publico: false
     desfecho_principal: inc_orq_e2
+    eixos_aceitos: [plantao, modo_ia, camada, ia_produto]
     # Sem os ramos de SEV3 (que fecham com registro leve) e sem a escalada, que é exceção.
     caminho_evita: [inc_cls_e3, inc_cmd_t1, inc_com_t3, inc_con_t3, inc_pos_t4, inc_orq_c7]
     caminho_observacao: "Vale para SEV1 e SEV2, que exigem post-mortem. Um SEV3 sem recorrência pode fechar com o registro leve."

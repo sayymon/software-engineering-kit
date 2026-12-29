@@ -44,6 +44,16 @@ eixos_de_variante:
       texto: Teste de componente que falha com o defeito
       motivo: O defeito volta quando a tela muda.
       fontes: [tec_teste_regressao]
+    - complementa: dvt_pla_t1
+      item: tecnica
+      texto: Comparação visual das telas antes e depois
+      motivo: O teste de código não percebe uma tela que mudou de aparência.
+      fontes: [tec_teste_regressao]
+    - complementa: inc_mit_t2
+      item: tecnica
+      texto: Conferir a versão que as pessoas recebem, sem o cache
+      motivo: A tela antiga pode continuar guardada no navegador.
+      fontes: [responder_incidente]
   - id: back
     nome: Back
     descricao: Serviço, API ou regra de negócio, sem tela nova.
@@ -70,6 +80,16 @@ eixos_de_variante:
       texto: Teste de contrato
       motivo: A correção pode mudar a resposta que outros consomem.
       fontes: [tec_contract_testing]
+    - complementa: [dvt_pla_t1, mig_ava_t2]
+      item: tecnica
+      texto: Teste de contrato das APIs envolvidas
+      motivo: Quem consome não pode perceber a troca.
+      fontes: [tec_contract_testing]
+    - complementa: inc_mit_t3
+      item: tecnica
+      texto: Seguir o rastro da requisição entre os serviços
+      motivo: A falha pode estar num serviço que este chama.
+      fontes: [tec_logs_e_rastreamento]
   - id: mobile
     nome: Mobile
     descricao: Aplicativo instalado no aparelho da pessoa.
@@ -130,6 +150,26 @@ eixos_de_variante:
       texto: Conferir a adoção da versão corrigida
       motivo: Quem não atualizou continua com o defeito.
       fontes: [criar_app_mobile]
+    - complementa: mig_ava_t1
+      item: artefato
+      texto: Versões instaladas que ainda usam o caminho antigo
+      motivo: Quem não atualiza continua usando o caminho antigo.
+      fontes: [criar_app_mobile]
+    - muda: mig_lim_t1
+      item: passo
+      texto: Só remover quando as versões antigas saírem de uso
+      motivo: Remover antes disso quebra o aplicativo de quem não atualizou.
+      fontes: [criar_app_mobile]
+    - muda: [inc_con_t1, inc_con_t2]
+      item: passo
+      texto: Conter no servidor ou por flag, sem esperar a loja
+      motivo: Uma versão nova passa pela loja e demora.
+      fontes: [tec_feature_flags]
+    - muda: sec_con_t1
+      item: passo
+      texto: Bloquear no servidor e exigir uma versão mínima
+      motivo: A versão instalada continua vulnerável.
+      fontes: [criar_app_mobile]
   - id: dados
     nome: Dados
     descricao: Pipeline, tabela ou relatório que outras áreas consomem.
@@ -174,6 +214,24 @@ eixos_de_variante:
       texto: Teste de qualidade do dado reprocessado
       motivo: O código certo não prova que o dado está certo.
       fontes: [contratos_de_dados_e_lakehouse]
+    - complementa: dvt_pla_t1
+      item: tecnica
+      texto: Comparar a saída antes e depois com os mesmos dados
+      motivo: O código pode estar certo e o número sair diferente.
+      fontes: [contratos_de_dados_e_lakehouse]
+    - complementa: mig_ava_t1
+      item: artefato
+      texto: Volume, qualidade e linhagem do que vai mudar
+      motivo: Dado ruim na origem chega ruim no destino.
+      fontes: [contratos_de_dados_e_lakehouse]
+    - precisa: mig_lim_t2
+      motivo: Só a comparação prova que nada se perdeu.
+      fontes: [migrar_banco_ou_sistema]
+    - complementa: inc_mit_t2
+      item: tecnica
+      texto: Conferir o dado processado durante a falha
+      motivo: O serviço pode voltar e o dado da falha continuar errado.
+      fontes: [contratos_de_dados_e_lakehouse]
   - id: infraestrutura
     nome: Infraestrutura
     descricao: Rede, servidor, nuvem ou esteira, sem mudança no produto.
@@ -204,4 +262,14 @@ eixos_de_variante:
       item: tecnica
       texto: Simular a volta antes de aplicar
       motivo: Um recurso apagado pode não voltar.
+      fontes: [tec_rollback]
+    - complementa: mig_ava_t1
+      item: artefato
+      texto: Diferença entre o ambiente declarado e o real
+      motivo: Um recurso criado à mão não aparece no código.
+      fontes: [tec_platform_engineering]
+    - complementa: inc_mit_t1
+      item: tecnica
+      texto: Levar a mudança feita à mão de volta para o código
+      motivo: A próxima aplicação desfaz o que foi mudado à mão.
       fontes: [tec_rollback]

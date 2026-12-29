@@ -1,0 +1,49 @@
+# Eixo de variantes: o que muda de lugar na migração.
+eixos_de_variante:
+- id: tipo_de_migracao
+  nome: O que está migrando
+  pergunta: O que vai mudar de lugar?
+  selecao: uma
+  opcoes:
+  - id: dados
+    nome: Dados ou banco
+    descricao: Os dados vão para outro banco ou outra estrutura.
+    deltas:
+    - precisa: mig_lim_t2
+      motivo: Só a comparação prova que nada se perdeu.
+      fontes: [migrar_banco_ou_sistema]
+    - complementa: mig_ava_t2
+      item: tecnica
+      texto: Carga inicial, cópia contínua e escrita nos dois lados
+      motivo: O dado novo continua chegando durante a cópia.
+      fontes: [migrar_banco_ou_sistema]
+  - id: versao
+    nome: Versão
+    descricao: A mesma plataforma, numa versão nova. Nenhum dado muda de lugar.
+    deltas:
+    - remove: mig_lim_t2
+      segue_por: mig_lim_g1
+      no_lugar:
+      - artefato: relatorio_de_reconciliacao
+        texto: Os testes e a observação da versão nova em produção
+      motivo: Não há origem e destino para comparar.
+      fontes: [migrar_banco_ou_sistema]
+    - complementa: mig_ava_t1
+      item: artefato
+      texto: Notas da versão, com o que quebra e o que foi retirado
+      motivo: A versão nova pode tirar algo que o sistema usa.
+      fontes: [tec_versionamento_semantico]
+  - id: plataforma
+    nome: Plataforma ou fornecedor
+    descricao: O sistema passa a rodar em outro lugar ou com outro fornecedor.
+    deltas:
+    - complementa: mig_ava_t2
+      item: artefato
+      texto: Custo dos dois ambientes durante a transição
+      motivo: Os dois lados ficam no ar por um tempo.
+      fontes: [tec_tco]
+    - complementa: mig_ava_t1
+      item: artefato
+      texto: Acessos, segredos e regras de rede para recriar
+      motivo: Permissões e segredos não vão junto.
+      fontes: [tec_menor_privilegio]

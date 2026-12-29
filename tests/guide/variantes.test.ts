@@ -27,6 +27,12 @@ describe('every combination of the axes of a demand', () => {
   it.each([
     ['feature', 384, 114, 138],
     ['bug', 1152, 70, 75],
+    ['incidente', 1920, 52, 55],
+    ['seguranca', 1920, 50, 51],
+    ['migracao', 1536, 50, 63],
+    ['divida_tecnica', 128, 47, 59],
+    ['chore', 128, 25, 37],
+    ['infraestrutura', 4, 38, 50],
   ])('%s reaches the outcome, keeps the protected steps and has a rule for every conflict', (id, quantas, menor, maior) => {
     const desfecho = doc.demandas.find((d: D) => d.id === id).desfecho_principal;
     const combinacoes = eixosDe(id).reduce<Record<string, string[]>[]>((acc, e) => acc.flatMap((c) => respostas(e).map((r) => ({ ...c, [e.id]: r }))), [{}]);
@@ -45,6 +51,28 @@ describe('every combination of the axes of a demand', () => {
     expect(problemas).toEqual([]);
     expect(combinacoes).toHaveLength(quantas);
     expect([Math.min(...tamanhos), Math.max(...tamanhos)]).toEqual([menor, maior]);
+  });
+});
+
+describe('axes of a single demand', () => {
+  it.each([
+    ['bug', 'origem_do_defeito'],
+    ['incidente', 'plantao'],
+    ['seguranca', 'origem_da_falha'],
+    ['migracao', 'tipo_de_migracao'],
+  ])('every option of %s:%s changes something the person sees', (demanda, eixo) => {
+    const mudos = eixosDe(demanda)
+      .find((e) => e.id === eixo)!
+      .opcoes.filter((o) => {
+        const r = aplicar(demanda, { [eixo]: [o.id] });
+        return !r.saem.size && !r.complementos.size && !r.mudancas.size;
+      });
+    expect(mudos.map((o) => o.id)).toEqual([]);
+  });
+  it('on-call: one kind of on-call leaves only its own way to take command', () => {
+    const r = aplicar('incidente', { plantao: ['segue_o_sol'] });
+    expect([...r.saem.keys()]).toEqual(['inc_cmd_t2', 'inc_cmd_t3', 'inc_cmd_t4']);
+    expect(r.preenchidas).toEqual({ estrutura_time: 'follow_the_sun', tem_oncall: 'sim' });
   });
 });
 
@@ -107,8 +135,8 @@ describe('planted defects', () => {
     [
       'VARIANTE_SEM_FIM',
       (d) => {
-        // Only the feature: in the bug the same cut also takes out steps that other axes use.
-        delete d.demandas.find((x: D) => x.id === 'bug').eixos_aceitos;
+        // Only the feature: in other demands the same cut also takes out steps that other axes use.
+        for (const x of d.demandas) if (x.id !== 'feature') delete x.eixos_aceitos;
         opcao(d, 'ia_produto', 'sem_ia').deltas.push({ responde: 'com_mon_g1', segue_por: 'com_mon_t2', ...m });
       },
     ],

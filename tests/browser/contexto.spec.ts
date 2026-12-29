@@ -63,7 +63,7 @@ test('"Ver no fluxo" destaca o passo no diagrama', async ({ page }) => {
 });
 
 test('demanda sem regra não tem menu, mas tem "Copiar link"', async ({ page }) => {
-  await page.goto('/pt-BR/flows/incidente/');
+  await page.goto('/pt-BR/flows/mentoria/');
   await pronto(page);
   await expect(page.locator('[data-contexto]')).toHaveCount(0);
   await expect(page.locator('[data-menu-botao]')).toHaveCount(0);

@@ -1,0 +1,56 @@
+# Eixo de variantes: onde está a falha de segurança.
+eixos_de_variante:
+- id: origem_da_falha
+  nome: Onde está a falha
+  pergunta: Em que parte a falha foi achada?
+  selecao: uma
+  opcoes:
+  - id: codigo
+    nome: Código próprio
+    descricao: O time escreveu o trecho vulnerável.
+    deltas:
+    - complementa: sec_div_t5
+      item: tecnica
+      texto: Uma regra de análise estática para o padrão da falha
+      motivo: Quem errou uma vez pode ter repetido o padrão.
+      fontes: [tec_analise_estatica]
+  - id: dependencia
+    nome: Dependência de terceiros
+    descricao: A falha está numa biblioteca ou imagem que o sistema usa.
+    deltas:
+    - complementa: sec_tri_t2
+      item: tecnica
+      texto: Conferir se o sistema alcança o trecho vulnerável
+      motivo: Ter a biblioteca não quer dizer usar o trecho vulnerável.
+      fontes: [auditar_cves_dependencias]
+    - muda: sec_cor_t2
+      item: passo
+      texto: Atualizar a dependência ou conter até sair a correção
+      motivo: A correção vem de quem mantém a biblioteca.
+      fontes: [tec_analise_de_dependencias]
+  - id: segredo
+    nome: Segredo exposto
+    descricao: Uma senha, chave ou token ficou visível.
+    deltas:
+    - responde: sec_tri_g3
+      segue_por: sec_tri_e2
+      motivo: O segredo exposto já é a confirmação.
+      fontes: [proteger_codigo_dependencias_segredos]
+    - responde: sec_con_g1
+      segue_por: sec_con_t1
+      motivo: Um segredo exposto pode ser usado agora.
+      fontes: [proteger_codigo_dependencias_segredos]
+    - muda: sec_con_t1
+      item: passo
+      texto: Trocar o segredo primeiro, e só depois limpar o histórico
+      motivo: Apagar do repositório não tira a cópia de quem já leu.
+      fontes: [tec_varredura_de_segredos]
+  - id: configuracao
+    nome: Configuração
+    descricao: Uma permissão ou um serviço ficou aberto demais.
+    deltas:
+    - muda: sec_cor_t2
+      item: passo
+      texto: Corrigir a configuração no código que a declara
+      motivo: Uma correção feita à mão se perde na próxima aplicação.
+      fontes: [tec_menor_privilegio]

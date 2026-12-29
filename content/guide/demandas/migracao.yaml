@@ -6,6 +6,7 @@ demandas:
     sigla: mig
     publico: false
     desfecho_principal: mig_orq_e1
+    eixos_aceitos: [tipo_de_migracao, modo_ia, camada, ia_produto]
     estrategia_de_branch:
       porque: "A migração sai em duas entregas, expandir e contrair, para sempre existir caminho de volta."
       passos:

@@ -6,6 +6,7 @@ demandas:
     sigla: inf
     publico: false
     desfecho_principal: inf_orq_e1
+    eixos_aceitos: [modo_ia]
     estrategia_de_branch:
       porque: "A mudança de infraestrutura entra como código: o plano é revisado no PR e aplicado a partir da main."
       passos:

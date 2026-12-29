@@ -31,7 +31,7 @@ describe('api/flows/feature.json', () => {
   it('carries the axes of variants and only the conflict rules between them, for the sek-mcp', () => {
     expect(json.variantes?.eixos.map((e) => e.id)).toEqual(['modo_ia', 'camada', 'ia_produto']);
     expect(json.variantes?.conflitos.length).toBeGreaterThan(0);
-    expect(flowJson(ctx, index.byId.get('chore')!)).not.toHaveProperty('variantes');
+    expect(flowJson(ctx, index.byId.get('mentoria')!)).not.toHaveProperty('variantes');
   });
 
   it('declares RACI letters per node exactly as the guide', () => {

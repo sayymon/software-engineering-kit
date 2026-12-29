@@ -6,6 +6,7 @@ demandas:
     sigla: cho
     publico: false
     desfecho_principal: cho_orq_e1
+    eixos_aceitos: [modo_ia, camada]
     estrategia_de_branch:
       porque: "Manutenção de rotina em ramo curto, com PR e verificações automáticas, sem se misturar com feature."
       passos:
