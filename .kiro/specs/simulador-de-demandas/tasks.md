@@ -2,11 +2,26 @@
 
 As tarefas marcadas com **(dono)** dependem de conta, credencial, dinheiro ou julgamento do dono. Cada fase é um ou mais PRs, e cada tarefa de código termina com a área `simulation` passando.
 
-## Fase 0: base
+## Decisões e pré-requisito
 
 - [x] 1. **(dono)** Decidir escopo, lugar do motor, patente, nomes e ordem. Feito em 2026-12-29.
 - [x] 2. **(dono)** Revisar o design e os números do portão 1. Feito em 2026-12-29.
-- [ ] 3. Fechar a segunda parte de `variantes-e-fluxos-3d`. _(decisão 5)_
+- [x] 3. Fechar a segunda parte de `variantes-e-fluxos-3d`. Na `main` pelo PR #301. _(decisão 5)_
+- [x] 3.0 Ensaio manual do fiado da padaria, sem motor. Resultado em [ensaio.md](ensaio.md), feito em 2026-12-29.
+- [x] 3.0.1 O mesmo caso sem o kit, em sessão isolada, e a comparação em [comparacao.md](comparacao.md). Feito em 2026-12-29.
+
+## Primeira entrega: feedback no uso real
+
+Não depende do simulador. Cada tarefa termina com as áreas `mcp` ou `plugin` passando.
+
+- [ ] 3.1 Tipo `step` na `suggest`, opções certas no formulário da issue e teste que confere os tipos contra o formulário. _(R10)_
+- [ ] 3.2 Ferramenta `feedback` com `note`, `list` e `discard`, gravação local e testes. Casos em `mcp/evals/casos.json`, README e `llms.txt`. _(R10)_
+- [ ] 3.3 **(dono)** Release do `sek-mcp` com a ferramenta.
+- [ ] 3.4 Três casos de eval do plugin, e depois a `run-demand` com o feedback e a versão nova do `sek-mcp`. _(R10)_
+- [ ] 3.5 **(dono)** Conduzir com o SEK as fases 0 e 1 desta spec, com o feedback ligado, e decidir o que vira issue. _(R11)_
+
+## Fase 0: base do simulador
+
 - [ ] 4. ADR do simulador, ajuste da D13 em `product.md` e `prd.md`, e contexto `simulation` nas regras de import e em `tests/areas.ts`.
 
 ## Fase 1: núcleo sem modelo
@@ -18,6 +33,11 @@ As tarefas marcadas com **(dono)** dependem de conta, credencial, dinheiro ou ju
 ## Fase 2: piloto
 
 - [ ] 7. `npm run simular`: adaptador do OpenRouter, atores, registro, retomada e tetos de custo. Testes com modelo falso. _(R2, R3, R4, R9)_
+- [ ] 7.1 **(dono)** Confirmar as lacunas do ensaio e as melhorias M1 a M12 de [comparacao.md](comparacao.md), e decidir quais viram issue `lacuna`. Guardar uma cópia do guia de antes das correções.
+- [x] 7.2 Rodar o kit de hoje no mesmo script, corrigir as cinco primeiras melhorias e reexecutar na padaria, com três rodadas por lado. Resultado em [reexecucao.md](reexecucao.md), feito em 2026-12-29.
+- [x] 7.3 Rodar o segundo caso, de um banco digital, com três rodadas por lado. Feito em 2026-12-29: o ganho da padaria não se repetiu. Resultado em [reexecucao.md](reexecucao.md).
+- [x] 7.4 Acrescentar ao levantamento a M13: perguntar por horário, paradas e limites dos sistemas de que a solução depende. Aprovada pelo dono em 2026-12-29.
+- [ ] 7.5 **(dono)** Rodar um terceiro caso, escrito sem olhar a M13, para medir se ela ajuda. Adiado pelo dono em 2026-12-29.
 - [ ] 8. **(dono)** Uma rodada de `padaria` com `feature`. Ler a história inteira, medir o custo e projetar o piloto.
 - [ ] 9. Sistemas `padaria` e `banco_digital`, os seis casos, com os fatos escritos antes de reler o fluxo, e a lista de modelos com preço, fonte e data. _(R1, R3)_
 - [ ] 10. Modos `sem` e `mcp`. _(R3)_
@@ -31,6 +51,7 @@ As tarefas marcadas com **(dono)** dependem de conta, credencial, dinheiro ou ju
 
 - [ ] 16. Corrigir as lacunas aprovadas, uma issue `lacuna` por achado, cada correção com a sua checagem. _(R6)_
 - [ ] 17. Os outros seis sistemas e os casos restantes, em lotes de até oito, com os reservados sorteados. _(R1)_
+- [ ] 17.1 Três casos do passado do SEK, com pedido e fatos confirmados pelo dono, em grupo separado no relatório. _(R11)_
 - [ ] 18. Declarar o `desfecho_principal` nas nove demandas que não têm, com o que as rodadas mostrarem.
 - [ ] 19. **(dono)** Rodar por lote, corrigir e repetir. Comparar antes e depois.
 - [ ] 20. **Portão 2,** só com os casos reservados. Publicar a comparação de modelos.
@@ -56,6 +77,7 @@ As tarefas marcadas com **(dono)** dependem de conta, credencial, dinheiro ou ju
 
 ## O que depende de quê
 
+- As tarefas 3.1 a 3.5 dependem só da 3. A 3.4 espera a release da 3.3, porque a skill só cita ferramenta já publicada.
 - As tarefas 5 e 6 já entregam valor sozinhas: acham defeito de estrutura no guia sem gastar com modelo.
 - A 8 vem antes da 9, para não escrever seis casos num formato que não funciona. Ela usa um caso mínimo.
 - A 12 vem antes da 13, para não gastar com uma medição que não mede.

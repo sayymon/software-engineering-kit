@@ -39,6 +39,33 @@ O **núcleo é código**, e não modelo: ele lê o grafo, sabe qual é o próxim
 
 `simulation` é um contexto novo (ADR 0008): entra nas regras do `.dependency-cruiser.cjs` e ganha uma área em `tests/areas.ts`. Ele usa `flows` pela entrada pública.
 
+## Primeira entrega: feedback
+
+Sai antes do simulador e não depende dele.
+
+```mermaid
+flowchart LR
+  U[Demanda real<br/>com a run-demand] --> A[feedback: note]
+  A --> J[(feedback.json<br/>na máquina)]
+  J --> F[Lista no fim<br/>da demanda]
+  F --> E{A pessoa escolhe}
+  E -- vira sugestão --> S[suggest: link da issue]
+  E -- descarta --> X[feedback: discard]
+  S --> T[Triagem do dono]
+```
+
+| Ação | Recebe | Faz |
+|---|---|---|
+| `note` | Tipo, id do alvo, demanda e uma frase | Confere se o id existe e grava |
+| `list` | Demanda ou tipo, opcional | Mostra as anotações, agrupadas por passo |
+| `discard` | Ids das anotações | Apaga |
+
+- **Ferramenta própria, e não mais uma ação da `suggest`:** a `suggest` é declarada como só leitura e não grava nada. Misturar as duas obrigaria a mudar essa garantia.
+- **Nada sai da máquina.** O `feedback.json` fica ao lado do `assessments.json`, e o caminho até o GitHub continua sendo o link que a pessoa abre.
+- **A `suggest` ganha o tipo `step`,** e o formulário da issue ganha a opção "Flow step / Passo de fluxo". O tipo `improvement` passa a preencher uma opção de melhoria, e não "Nova nota".
+- **Ordem de publicação:** a skill só pode citar ferramenta que a versão fixada do `sek-mcp` tem. Primeiro sai a release com `feedback`, e depois o PR que sobe a versão no plugin e muda a `run-demand`.
+- **Risco principal:** o modelo anotar demais ou de menos. Os evals do plugin ganham três casos: uma correção que deve virar anotação, uma demanda sem problema, que não deve gerar nenhuma, e um projeto com dado confidencial, que não pode aparecer no texto.
+
 ## O caso
 
 ```yaml
@@ -52,12 +79,16 @@ contexto:
   estrutura_do_time: papeis_acumulados
   relacao_com_cliente: cliente_contratante
   complexidade_do_fluxo: baixa
-  impacto: medio
+  impacto: alto
 variantes: { modo_ia: [assistida], camada: [front, back] }
 pedido: "Queria anotar o fiado no sistema, que o caderninho tá uma bagunça."
 atores:
   - papel: stakeholder
     jeito: "Dona da padaria. Responde curto e some no horário do pão."
+    fatos: [sem_internet_de_manha]
+    sabe_em_parte: { sobrinho_da_desconto: "Às vezes o valor não bate, e ela não sabe por quê." }
+  - papel: stakeholder
+    jeito: "Sobrinho, atende no balcão. Simpático, fica sem jeito quando falam de valor errado."
     fatos: [sem_internet_de_manha, sobrinho_da_desconto]
 fatos_escondidos:
   - id: sem_internet_de_manha
@@ -82,6 +113,9 @@ criterios:
 - **`termos`** serve ao MCP, onde não há um modelo separado para fazer o ator. As perguntas reais do piloto completam a lista.
 - Cada caso tem de três a cinco fatos. Pelo menos um é de requisito não funcional e um é de pessoa ou processo.
 - **Fato justo:** quem escreve o caso anota qual papel deveria descobri-lo. Se nem um especialista perguntaria, o fato sai.
+- **`sabe_em_parte`** guarda a versão que um ator conhece de um fato que é de outro. Descobrir só essa versão não conta como descobrir o fato.
+- **Fatos simples** também ficam no caso, para o ator não inventar nem o condutor completar depois de ver a pergunta.
+- **Quem interpreta não avalia.** O registro guarda o passo em que cada fato apareceu e o que o puxou, inclusive a reação a uma tela. A nota é do motor e do avaliador. Os motivos estão em [ensaio.md](ensaio.md).
 - Um check novo do `validate` confere papéis, variáveis, variantes e demanda contra o guia.
 
 ## O percurso
@@ -173,6 +207,20 @@ São 43 casos. Todas as demandas aparecem em pelo menos dois sistemas. Os marcad
 - **Por que esse piloto:** feature, bug e incidente são as demandas com mais tarefas próprias (22, 25 e 29). Banco e padaria são opostos em porte, regulação e dinheiro. Um passo que só serve a um dos dois aparece logo.
 - **Casos reservados:** cerca de um em cada quatro, fora do piloto, escolhidos por sorteio registrado. Eles ficam públicos, como o resto; "reservado" quer dizer que nenhuma correção do kit se baseia neles.
 
+### Casos do passado
+
+Ficam fora dos 43 e num grupo separado do relatório.
+
+| Spec do SEK | Demanda | Fatos que apareceram depois |
+|---|---|---|
+| `servidor-mcp` | `feature` | O pacote tem de ser em inglês, para quem não lê português; a leitura direta pela tag foi trocada por uma cópia local baixada sob demanda |
+| `renomeacao-software-engineering-kit` | `migracao` | O kit ainda não tinha sido divulgado, o que dispensou a página-ponte; a publicação no npm dependia do nome novo |
+| `cache-de-conteudo` | `divida_tecnica` | A máquina do dono tem CPU antiga, e lá a suíte levava cerca de 7 minutos |
+
+- **O que eles têm de único:** ninguém inventou os fatos, e dá para comparar a simulação com o que foi feito de verdade.
+- **O que enfraquece:** o repositório é público, e um modelo pode ter visto essas specs no treino. O modo `sem` ajuda a perceber: se ele acerta fatos que ninguém contou, o caso está contaminado.
+- Esta própria spec é candidata quando for concluída. A recomendação de repositório privado partiu de uma ideia de patente que era brincadeira, e uma pergunta no começo teria evitado.
+
 ## Modelos e custo
 
 - **OpenRouter** por um adaptador pequeno em `tools/simulation/`, com a chave em `OPENROUTER_API_KEY`. Um segundo adaptador, com o SDK que os evals do MCP já usam, atende quem prefere chamar direto.
@@ -237,6 +285,8 @@ O arquivo é gravado a cada passo, o que permite retomar. Todo artefato começa 
 | Ator conta o fato sem ninguém perguntar | O registro guarda a pergunta que veio antes; revelação sem pergunta não conta e vira erro do simulador |
 | O kit passa a ser ajustado para os casos | Casos reservados e fatos escritos antes de reler o fluxo |
 | Casos públicos entram no treino de modelos futuros | Todo relatório tem data e modelo; casos novos entram ao longo do tempo |
+| O SEK avaliar a si mesmo e parecer melhor do que é | Casos do SEK em grupo separado, fora da medida principal e dos portões |
+| Anotação com dado do projeto da pessoa | Fica só na máquina, a skill descreve o passo e não o projeto, e a pessoa revisa antes de enviar |
 | Todos os atores pensam igual, porque são o mesmo modelo | Interesses em conflito no caso e revisão humana. O limite fica escrito no relatório |
 | Modelo barato falha no formato ou nas ferramentas | Uma nova tentativa e depois conta como resultado |
 | Demanda própria com dado confidencial | Aviso antes do envio, provedores sem coleta por padrão e nada enviado ao kit |

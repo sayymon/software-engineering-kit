@@ -1,6 +1,6 @@
 # Requirements: simulador de demandas
 
-Estado: ativa desde 2026-12-29, por ideia do dono, com o design aprovado no mesmo dia (decisões 1 a 9). O código só começa depois da segunda parte de `variantes-e-fluxos-3d`.
+Estado: ativa desde 2026-12-29, por ideia do dono, com o design aprovado no mesmo dia (decisões 1 a 11). O registro de feedback é a primeira entrega. A segunda parte de `variantes-e-fluxos-3d`, que vinha antes, já está na `main`.
 
 ## Ideia do dono
 
@@ -12,6 +12,7 @@ Faltam casos reais no kit. Um módulo recebe uma demanda e simula o trabalho int
 2. **Transformar achado em eval:** cada lacuna corrigida ganha uma checagem que impede a volta dela.
 3. **Entregar o módulo:** simular uma demanda no site e no `sek-mcp`.
 4. **Comparar modelos:** saber com quais modelos, principalmente os baratos, o kit funciona bem.
+5. **Usar o SEK para evoluir o SEK:** o próprio projeto vira caso, e o uso no dia a dia vira feedback.
 
 O PRD já pede a medição em "Como medir a qualidade (pós-entrega)", e o ADR 0005 já trata o agente que executa os fluxos como consumidor da API.
 
@@ -26,6 +27,8 @@ O PRD já pede a medição em "Como medir a qualidade (pós-entrega)", e o ADR 0
 7. **Módulo pago sai daqui** e vai para a spec `monetizacao-e-divulgacao`.
 8. **Comparar modelos entra,** com foco nos mais baratos, pelo OpenRouter, e com o uso do MCP também simulado.
 9. **Design aprovado,** com os números do portão 1: pelo menos 5 achados que o dono não conhecia e 80% de concordância com o avaliador.
+10. **O SEK também é caso,** de dois jeitos: specs já concluídas viram casos do passado, e o trabalho daqui para frente é conduzido com o próprio SEK.
+11. **O registro de feedback é a primeira entrega** depois das variantes, antes do simulador.
 
 ## O problema central: medir o kit, e não o modelo
 
@@ -49,6 +52,12 @@ Medido no guia da branch `feat/variantes-por-deltas`:
 - **O que dá para reaproveitar:** `roleplay` e `guide_demand` do `sek-mcp`, os cálculos de caminho e de variantes em `lib/flows/`, e o jeito de rodar evals de `mcp/evals/` e `plugins/sek/evals/`.
 - **O que falta:** os evals atuais medem se a ferramenta ou a skill certa entra. Nenhum percorre uma demanda até o fim.
 
+### O feedback de hoje
+
+- A `suggest` monta o link de uma issue com o rótulo `via-mcp`, e a pessoa envia com a conta dela. Até 2026-12-29 não há nenhuma issue com esse rótulo.
+- Só o `assess` convida a sugerir. `guide_demand`, `read_flow`, `roleplay` e as skills do plugin não convidam nem anotam.
+- A `suggest` não tem um tipo para "este passo não ajudou", e o tipo `improvement` preenche a issue como "New note / Nova nota".
+
 ### Limites que afetam o desenho
 
 - **O site é estático** (ADR 0002), sem servidor nem segredo. Simulação ao vivo no navegador precisa da conta de quem usa.
@@ -67,6 +76,8 @@ No kit, persona é quem usa o kit, e papel é a função na demanda. Para não m
 | **Modo** | Como o executor recebe o kit: `sem`, `percurso` ou `mcp` |
 | **Rodada** | Uma execução de um caso, num modo e com um modelo, com o registro completo |
 | **Achado** | Uma lacuna possível, com o passo do guia e o trecho da rodada que a mostra |
+| **Caso do passado** | Um caso tirado de uma spec concluída do SEK, em que os fatos escondidos aconteceram de verdade |
+| **Anotação** | Um registro local de que um passo ajudou, faltou, sobrou, confundiu ou estava errado, feito durante o uso real |
 
 ## Escopo
 
@@ -177,6 +188,30 @@ No kit, persona é quem usa o kit, e papel é a função na demanda. Para não m
 - THE simulador SHALL estimar o custo e pedir confirmação antes de rodar o conjunto inteiro.
 - THE `npm test` e a CI SHALL usar modelo falso, sem rede e sem gasto.
 
+### R10. Feedback no uso real
+
+- THE `sek-mcp` SHALL ter uma ferramenta `feedback`, que anota, lista e descarta anotações.
+- THE anotação SHALL guardar: tipo, id do passo, da nota ou da ferramenta, demanda, uma frase, data e versão do kit.
+- THE tipo SHALL ser um destes: ajudou, faltou, sobrou, confundiu ou errado. "Ajudou" entra para não medir só o que incomoda.
+- THE anotação SHALL ficar só na máquina da pessoa, sem telemetria, e SHALL NOT ser enviada sozinha.
+- WHEN a `run-demand` conduz uma demanda, THE skill SHALL avisar uma vez que anota localmente, e SHALL anotar quando a pessoa corrige, pula ou reclama de um passo, sem interromper com perguntas.
+- WHEN a demanda termina ou a pessoa pede, THE skill SHALL mostrar as anotações, e a pessoa SHALL escolher quais viram sugestão.
+- THE anotação escolhida SHALL seguir pela `suggest`, que monta o link. A pessoa revisa o texto e envia.
+- THE texto anotado SHALL falar do passo do kit, sem copiar código, segredo, nome de cliente nem dado pessoal do projeto.
+- THE `suggest` SHALL aceitar um tipo para passo de fluxo, e cada tipo SHALL preencher a opção certa do formulário da issue.
+- WHEN a mesma lacuna vem de uma rodada e de uma anotação, THE relatório SHALL juntar as duas e mostrar as origens.
+
+### R11. O SEK como caso
+
+- THE simulador SHALL ter pelo menos três casos do passado, tirados de specs concluídas do SEK. As candidatas estão no [design](design.md).
+- THE pedido SHALL ser a ideia original, e os fatos escondidos SHALL ser decisões ou descobertas registradas depois, com o link do registro.
+- THE dono SHALL confirmar o pedido e os fatos, porque o registro pode não ter tudo.
+- THE caso do passado SHALL usar só o que já é público no repositório. Ele é a exceção à regra de sistema fictício.
+- THE relatório SHALL mostrar os casos do SEK num grupo separado, e SHALL NOT somá-los à medida principal nem aos portões.
+- THE dono SHALL conduzir com o SEK as próximas demandas do próprio SEK, a começar pelo simulador, com o feedback ligado.
+
+O SEK não pode ser a única prova do SEK: o dono conhece o kit de cor, e o kit seria ajustado ao jeito dele de trabalhar. Por isso os casos fictícios continuam sendo a medida principal.
+
 ## Portões
 
 | Portão | Passa quando | Libera |
@@ -196,6 +231,12 @@ Os números do portão 1 foram aprovados pelo dono em 2026-12-29. São um ponto 
 - Um defeito plantado no guia (uma pergunta-chave retirada) aparece como achado. Sem isso, a medição não é confiável.
 - Nenhuma rodada escreve fora da pasta de saída.
 
+**Feedback**
+
+- Numa demanda real conduzida pela `run-demand`, uma correção da pessoa vira anotação com o id do passo certo.
+- No fim, a pessoa escolhe uma anotação e recebe o link da issue preenchido, sem dado do projeto dela.
+- Com o feedback nunca usado, nada muda nas outras ferramentas.
+
 **Módulo**
 
 - As 20 demandas têm casos que rodam até o fim, e cada lacuna corrigida tem a sua checagem.
@@ -213,7 +254,8 @@ Os números do portão 1 foram aprovados pelo dono em 2026-12-29. São um ponto 
 ## Specs ligadas
 
 - `servidor-mcp`: `roleplay`, `guide_demand` e a regra de empresa fictícia.
-- `plugin-para-agentes`: skills e evals por caso. Uma skill para a simulação pode vir depois.
+- `plugin-para-agentes`: skills e evals por caso. A `run-demand` ganha o feedback, e uma skill para a simulação pode vir depois.
+- `afericao-enriquece-kit`: triagem das sugestões `via-mcp`, que passa a receber também as anotações.
 - `variantes-e-fluxos-3d`: variantes que os casos escolhem.
 - `artefatos-utilizaveis`: modelos de artefato, que os achados de "artefato raso" ajudam a priorizar.
 - `monetizacao-e-divulgacao`: futuro serviço pago de simulação.
