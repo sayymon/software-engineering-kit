@@ -102,3 +102,22 @@ test.describe('celular', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 });
+
+test('o menu não usa :has() num ancestral do desenho: cada peça do Mermaid o reavaliaria', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/pt-BR/flows/feature/#view=raia:feat_ent&persp=mermaid');
+  await expect(page.locator('.flow-corpo')).toHaveAttribute('data-menu', 'coluna');
+  expect(await page.locator('.flow-corpo').evaluate((e) => getComputedStyle(e).display)).toBe('grid');
+  const regras = await page.evaluate(() => {
+    const achadas: string[] = [];
+    const ler = (lista: CSSRuleList) => {
+      for (const r of lista) {
+        if (r instanceof CSSStyleRule && /:has\([^)]*\.contexto/.test(r.selectorText)) achadas.push(r.selectorText);
+        if ('cssRules' in r) ler((r as CSSGroupingRule).cssRules);
+      }
+    };
+    for (const folha of document.styleSheets) ler(folha.cssRules);
+    return achadas;
+  });
+  expect(regras).toEqual([]);
+});
