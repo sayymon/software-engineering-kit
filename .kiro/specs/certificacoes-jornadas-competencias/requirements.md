@@ -1,6 +1,6 @@
 # Requirements Document
 
-Estado: rascunho, planejada: vai acontecer (decisão do dono em 2026-12-07). Antes, pausada em 2026-12-01: nenhuma tarefa começou.
+Estado: concluída em 2026-12-29. O desenho mudou num ponto: a ligação usa o campo `certificacoes`, que jornada e competência já tinham, em vez de dois campos novos na certificação (seção "Como foi entregue" do `tasks.md`).
 
 ## Introduction
 

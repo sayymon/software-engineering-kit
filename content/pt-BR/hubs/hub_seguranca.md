@@ -71,4 +71,5 @@ Ponto de entrada de segurança do kit: cenários de ataque, fundamentos de defes
 - [[autenticacao_identidade|Autenticação e identidade]]
 ## Relacionamentos
 - **Fluxo:** [[seguranca|Segurança]]
+- **Estudo:** [[jornada_seguranca|Segurança do código à resposta]], [[competencia_seguranca|Segurança: meia-vida ~5 anos]]
 - **Mapas:** [[hub_fundamentals|Mapa de Fundamentos de Engenharia]], [[hub_patterns|Mapa de Padrões de Engenharia]]

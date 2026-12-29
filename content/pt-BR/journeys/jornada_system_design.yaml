@@ -14,3 +14,11 @@ etapas:
   - id: foco
     titulo: Foco da jornada
     descricao: "Do requisito à produção, com ramo probabilístico para IA. Pratique cada etapa num projeto impossível: [[estudo_de_tecnologia|como estudar tecnologia sem esquecer]]."
+certificacoes:
+  - "[[aws_certified_solutions_architect_associate_saa_c03|AWS Certified Solutions Architect Associate (SAA-C03)]]"
+  - "[[google_professional_cloud_architect|Google Professional Cloud Architect]]"
+  - "[[microsoft_azure_solutions_architect_expert_az_305|Microsoft Azure Solutions Architect Expert (AZ-305)]]"
+  - "[[isaqb_cpsa_foundation_level|iSAQB CPSA Foundation Level (CPSA-F)]]"
+  - "[[togaf_enterprise_architecture_foundation|TOGAF Enterprise Architecture Foundation]]"
+competencias:
+  - "[[competencia_distribuida|Engenharia Distribuída: meia-vida ~5 anos]]"

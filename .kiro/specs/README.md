@@ -15,7 +15,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [seo-e-indexacao](seo-e-indexacao/) | desde 2026-12-25, a pedido do dono. Separa o item "SEO" da spec `monetizacao-e-divulgacao`, porque a indexação demora e não depende do patrocínio. |
 | [variantes-e-fluxos-3d](variantes-e-fluxos-3d/) | desde 2026-12-27, por ideia do dono (decisões 1 a 25). A primeira parte (menu lateral e link compartilhável) está na main desde 2026-12-28; a segunda (variantes por deltas na feature) foi entregue em 2026-12-29. Faltam as variantes das outras demandas e a visão 3D. |
 
-## Rascunho (17)
+## Rascunho (16)
 
 | Spec | Detalhe |
 |---|---|
@@ -23,7 +23,6 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [afericao-enriquece-kit](afericao-enriquece-kit/) | Aberta em 2026-12-08 pelo dono, depois do teste da ferramenta `assess` do sek-mcp no Claude Code (spec `servidor-mcp`, tarefa 12, PR #232). |
 | [artefatos-utilizaveis](artefatos-utilizaveis/) | Aberta em 2026-12-04 a partir da avaliação holística por papel (`docs/registros/reviews/avaliacao-holistica-por-papel.md`, problema 2 e direção 4 do dono). |
 | [catalogo-tela-inicial-por-grupos](catalogo-tela-inicial-por-grupos/) |  |
-| [certificacoes-jornadas-competencias](certificacoes-jornadas-competencias/) | planejada: vai acontecer (decisão do dono em 2026-12-07). Antes, pausada em 2026-12-01: nenhuma tarefa começou. |
 | [decisor-no-site](decisor-no-site/) | em 2026-12-01, vindo do backlog (checkpoint 3.12 do guia). Já feito: `content/data/matriz.json` saiu e `lib/decisor.ts` lê o bloco do guia; falta a revisão dos pesos e a decisão sobre o HTML. |
 | [estimativa-por-pontos-de-funcao](estimativa-por-pontos-de-funcao/) |  |
 | [glossario-de-engenharia](glossario-de-engenharia/) |  |
@@ -37,7 +36,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [renderizador-de-diagramas](renderizador-de-diagramas/) | em 2026-12-02, decidido pelo dono como direção no ADR 0004. Nenhum código foi escrito. |
 | [sessao-editorial](sessao-editorial/) |  |
 
-## Concluída (38)
+## Concluída (39)
 
 | Spec | Detalhe |
 |---|---|
@@ -50,6 +49,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [cargos-e-carreira](cargos-e-carreira/) | em 2026-12-05 (PRs #155 a #159 e o PR de fechamento). Spec, catálogo de 85 cargos em 11 trilhas, empresas com escada e processo seletivo públicos, roteiro de carreira por trilha e as dez etapas de seleção. Ficam para outras specs: a `jornada_primeiros_passos` (D21, a página da trilha aponta para ela quando existir), o overlay `en` do conteúdo e a revisão das transições de carreira e das etapas por cargo pelo dono, trilha a trilha. Seis decisões do dono tomadas em 2026-12-05 (spec própria, cargo com níveis, empresa declara o cargo, ordem catálogo, empresas, carreira e seleção, cargo como conteúdo de jornadas, competência sem nível novo acima de avançado). Substitui a tarefa 6 da spec `novas-demandas` e recebe os pontos que o registro de decisões de 2026-12-05 da sessão de arquitetura deixou para a "spec de cargos e papéis" (D7, D15, D21 com P3, N1). |
 | [catalogo-visual](catalogo-visual/) | em 2026-11-28 (PR #12, v2.0.0). |
 | [categorias-de-gestao-e-pessoas](categorias-de-gestao-e-pessoas/) | em 2026-12-07 (PRs #172 a #176 e o de fechamento). Ativa desde 2026-12-07, com as decisões C1 a C4 do dono no design. Nasce da tarefa 11 da spec `novas-demandas` (D7): o dono aprovou as quatro famílias de categorias candidatas (apresentações e propostas, projeto e portfólio, pessoas e times, privacidade) e pediu uma spec própria, porque `expandir-catalogo-ferramentas` está concluída. |
+| [certificacoes-jornadas-competencias](certificacoes-jornadas-competencias/) | em 2026-12-29. O desenho mudou num ponto: a ligação usa o campo `certificacoes`, que jornada e competência já tinham, em vez de dois campos novos na certificação (seção "Como foi entregue" do `tasks.md`). |
 | [correcoes-da-avaliacao](correcoes-da-avaliacao/) | em 2026-12-08. 23 defeitos corrigidos (#187 a #215) e o D11 fechado sem PR; o lote catálogo não foi feito: D19, D20, D25 e D26 na dívida DT-30, D27 e D28 na `precos-revisao-dos-mecanismos`. Antes: ativa desde 2026-12-07, revisada com o dono (tarefa 1): ordem dos lotes com fluxos primeiro, ritos de programa na demanda `programa` (D29), lote 0 da `sessao-editorial` feito aqui (D01, D02), D11 fechado e D27 reduzido. Reconferência no `defeitos.md`. |
 | [engenharia-reversa](engenharia-reversa/) | em 2026-11-30 (PR #18). |
 | [estudo-e-projeto-impossivel](estudo-e-projeto-impossivel/) | em 2026-12-10, com as três recomendações do design aprovadas pelo dono. Rascunho do mesmo dia, pedido pelo dono depois de assistir a "Como estudar programação e arquitetura sem esquecer tudo depois!" (canal Renato Augusto, 15/08/2026, 25 min); para revisão do dono. |

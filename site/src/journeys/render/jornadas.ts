@@ -161,17 +161,6 @@ export function renderJourneys(ctx: Ctx): Html {
   });
 
   const citadas = new Map(certificacoes.map((c) => [c.id, citadasPor(ctx, c)]));
-  // Today no journey or competency cites a certification (the explicit relation fields are a future specification):
-  // the page says so instead of inventing links, and the note disappears on its own when the content declares them.
-  const semRelacoes = certificacoes.every((c) => (citadas.get(c.id) ?? []).length === 0);
-  const notaPendencia =
-    semRelacoes &&
-    html`<p class="muted">${tx(
-      ctx,
-      'jornadas.relFuturas',
-      'Nenhuma certificação é citada por uma jornada ou competência hoje: as ligações explícitas entre elas ainda não foram declaradas no conteúdo (relação futura), por isso todas aparecem com o marcador abaixo.',
-      'No certification is cited by a journey or competency today: the explicit links between them are not declared in the content yet (future relation), so all of them show the marker below.',
-    )}</p>`;
   const certHtml = certificacoes.map((c) => {
     const d = c.entity.data;
     const quem = citadas.get(c.id) ?? [];
@@ -253,7 +242,7 @@ export function renderJourneys(ctx: Ctx): Html {
       ctx.t('s.selecao'),
       etapas.length,
       html`<p class="muted">${ctx.t('selecao.lede')}</p><ul class="cards jornadas-cargos">${etapasHtml}</ul>`,
-    )}${iaNoPapel.length > 0 ? secao('ia_no_papel', ctx.t('s.ia_no_papel'), iaNoPapel.length, html`<p class="muted">${ctx.t('ia_no_papel.lede')}</p><ul class="cards jornadas-cargos">${iaNoPapelHtml}</ul>`) : null}${secao('certificacoes', label(ctx, 'certificacoes'), certificacoes.length, html`${notaPendencia}<ul class="cards jornadas-certs">${certHtml}</ul>`)}${formacoes.length > 0 ? secao('formacao', ctx.t('s.formacao'), formacoes.length, html`<p class="muted">${ctx.t('formacao.lede')}</p>${formacaoHtml}`) : null}${section(
+    )}${iaNoPapel.length > 0 ? secao('ia_no_papel', ctx.t('s.ia_no_papel'), iaNoPapel.length, html`<p class="muted">${ctx.t('ia_no_papel.lede')}</p><ul class="cards jornadas-cargos">${iaNoPapelHtml}</ul>`) : null}${secao('certificacoes', label(ctx, 'certificacoes'), certificacoes.length, html`<ul class="cards jornadas-certs">${certHtml}</ul>`)}${formacoes.length > 0 ? secao('formacao', ctx.t('s.formacao'), formacoes.length, html`<p class="muted">${ctx.t('formacao.lede')}</p>${formacaoHtml}`) : null}${section(
       ctx.t('s.investmentRule'),
       rules.length ? html`<ul class="links">${rules}</ul>` : html``,
     )}`,
