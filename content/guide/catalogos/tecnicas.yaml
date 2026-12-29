@@ -597,6 +597,8 @@ tecnicas:
     publico: false
   - id: tec_requisitos_funcionais
     nome: Requisitos Funcionais
+    glossario: true
+    aliases: ["requisito funcional"]
     descricao: 'O que o sistema faz: comportamentos, regras e respostas a eventos.'
     quando_usar:
     - Levantar e classificar requisitos
@@ -612,6 +614,8 @@ tecnicas:
     publico: false
   - id: tec_requisitos_n_o_funcionais
     nome: Requisitos Não Funcionais
+    glossario: true
+    aliases: ["requisito não funcional"]
     descricao: 'Como o sistema se comporta: desempenho, disponibilidade, segurança, custo, acessibilidade, com metas numéricas.'
     quando_usar:
     - Toda feature que vai para produção
@@ -1101,7 +1105,7 @@ tecnicas:
   - id: tec_incident_command
     nome: Incident Command
     glossario: true
-    aliases: ["IC", "comandante do incidente", "war room", "sala de crise"]
+    aliases: ["IC", "comandante do incidente"]
     descricao: 'Papéis claros durante o incidente: comandante (IC), executor, comunicação e anotador. O IC coordena e decide.'
     quando_usar:
     - Incidentes SEV1 e SEV2 com mais de uma pessoa envolvida
@@ -1137,7 +1141,9 @@ tecnicas:
     exemplo: 'SLI: checkouts concluídos com sucesso; SLO: 99,9% em 30 dias.'
   - id: tec_sla
     nome: SLA (acordo de nível de serviço)
-    descricao: Compromisso contratual com o cliente sobre disponibilidade, desempenho ou tempo de resposta, com consequência quando é descumprido (créditos, multa, rescisão). Fica acima do SLO, com margem, e o SLO acima do SLI medido.
+    glossario: true
+    aliases: ["SLA", "acordo de nível de serviço", "service level agreement"]
+    descricao: Promessa em contrato sobre a qualidade do serviço, com consequência se for descumprida (crédito, multa ou rescisão). O SLO interno é mais exigente que ela.
     quando_usar:
     - Serviço com contrato de disponibilidade ou de tempo de resposta com clientes ou parceiros
     - Classificar e comunicar um incidente que ameaça o compromisso contratual
@@ -1461,6 +1467,8 @@ tecnicas:
     exemplo: Versão nova recebe 5%, 25% e 100% do tráfego, com 30 minutos de observação entre as etapas.
   - id: tec_war_room
     nome: War room
+    glossario: true
+    aliases: ["sala de crise"]
     descricao: Canal e chamada dedicados onde as pessoas necessárias trabalham o incidente juntas, com incident commander e anotador.
     quando_usar:
     - SEV1 e incidentes que exigem várias pessoas ao mesmo tempo
@@ -1555,6 +1563,8 @@ tecnicas:
     exemplo: 'Contrato do evento de pedido testado nos dois lados: produtor e consumidor.'
   - id: tec_analise_estatica
     nome: Análise estática
+    glossario: true
+    aliases: ["SAST"]
     descricao: Ferramentas que examinam o código sem executá-lo, para achar padrões de defeito, vulnerabilidade e estilo.
     quando_usar:
     - Classe de bug detectável por padrão
@@ -1829,6 +1839,8 @@ tecnicas:
     exemplo: 500 requisições por segundo por 15 minutos; p95 de 240 ms.
   - id: tec_analise_de_dependencias
     nome: Análise de dependências (SCA)
+    glossario: true
+    aliases: ["SCA"]
     descricao: Verifica vulnerabilidades e licenças das bibliotecas usadas.
     quando_usar:
     - Todo build com dependências externas
@@ -1849,6 +1861,8 @@ tecnicas:
     exemplo: Varredura no histórico da branch não encontrou tokens nem senhas.
   - id: tec_dast
     nome: Teste dinâmico de segurança (DAST)
+    glossario: true
+    aliases: ["DAST"]
     descricao: Ataca a aplicação em execução como um invasor faria.
     quando_usar:
     - Interfaces expostas a clientes ou parceiros

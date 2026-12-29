@@ -2,11 +2,6 @@
 id: sast_dast_sca
 tipo: abordagem
 nome: SAST, DAST e SCA
-glossario: true
-aliases:
-  - "SAST"
-  - "DAST"
-  - "SCA"
 descricao: 'Três análises complementares: do código sem executar, da aplicação em execução e das dependências.'
 exemplo: Cada pull request roda análise estática e de composição; o ambiente de teste recebe análise dinâmica.
 quando_usar:

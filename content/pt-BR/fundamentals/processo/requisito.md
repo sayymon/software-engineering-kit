@@ -3,9 +3,6 @@ id: requisito
 tipo: abordagem
 nome: "Requisito"
 glossario: true
-aliases:
-  - "requisito funcional"
-  - "requisito não funcional"
 descricao: "Uma condição que o sistema precisa cumprir: o que ele faz (funcional) ou como ele se comporta (não funcional)."
 exemplo: "Permitir trocar a senha é um requisito funcional. Responder em menos de um segundo é um requisito não funcional."
 quando_usar:
@@ -33,8 +30,8 @@ tags:
 Um requisito traduz uma necessidade em algo que dá para verificar.
 
 ## Dois tipos
-- **Funcional:** uma ação que o sistema oferece.
-- **Não funcional:** uma qualidade, como segurança, velocidade, disponibilidade ou acessibilidade. Costuma ser esquecido até causar problema.
+- **[[tec_requisitos_funcionais|Funcional]]:** uma ação que o sistema oferece.
+- **[[tec_requisitos_n_o_funcionais|Não funcional]]:** uma qualidade, como segurança, velocidade, disponibilidade ou acessibilidade. Costuma ser esquecido até causar problema.
 
 ## Teste rápido
 Se duas pessoas podem discordar sobre o requisito ter sido cumprido, ele ainda está vago. "Rápido" é vago. "Abre em até dois segundos numa rede móvel" é verificável.

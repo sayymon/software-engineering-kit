@@ -1,10 +1,15 @@
 // SPDX-License-Identifier: MIT
 // Glossary: index of names and aliases, letters, page and API (spec glossario-de-engenharia).
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { loadContent, SiteIndex } from '@lib/kit';
 import { chaveDeBusca, indexar, MAXIMO_DA_DEFINICAO, porLetra } from '@lib/common/glossario';
 import { GlossarioApiSchema } from '@lib/common/glossario/api';
-import { ctxFor } from '../../site/src/common/kit';
+import { makeT } from '../../site/src/common/i18n';
 import { glossarioJson, renderGlossario, TERMOS_DO_KIT } from '../../site/src/common/render/glossario';
+import type { Ctx } from '../../site/src/common/render/util';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
 
 const termo = (id: string, nome: string, aliases: string[] = []) => ({ id, nome, aliases });
 
@@ -27,7 +32,8 @@ describe('index of terms', () => {
 });
 
 describe.each(['pt-BR', 'en'] as const)('glossary of the kit in %s', (locale) => {
-  const ctx = ctxFor(locale);
+  const index = new SiteIndex(locale, loadContent(`${root}content`, locale).entities);
+  const ctx = { locale, base: '', t: makeT(locale), index, href: (r: string) => `/${locale}/${r}/` } as unknown as Ctx;
   const api = glossarioJson(ctx);
   it('follows the contract, with a short definition in every term', () => {
     expect(GlossarioApiSchema.safeParse(api).success).toBe(true);

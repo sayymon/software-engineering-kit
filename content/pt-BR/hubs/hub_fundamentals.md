@@ -69,7 +69,6 @@ Hub dos fundamentos de engenharia do kit: padrões de projeto e de arquitetura, 
 - [[pull_request|Pull request]]
 - [[implantacao|Implantação]]
 - [[ambientes|Ambientes]]
-- [[sla|SLA]]
 - [[metricas_de_incidente|Métricas de incidente]]
 ## Segurança
 - [[seguranca_por_design|Segurança por design]]

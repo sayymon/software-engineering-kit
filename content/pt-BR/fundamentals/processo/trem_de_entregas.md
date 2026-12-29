@@ -42,4 +42,7 @@ A imagem do trem ajuda: ele parte na hora marcada. O que ficou pronto embarca, e
 ## Antes de criar um
 Tente reduzir as dependências. Times que entregam sozinhos precisam de menos coordenação.
 
+## Não confunda
+O trem de entregas é o conjunto de times. [[tec_release_train|Release train]] é a técnica de publicar em data fixa, que um time sozinho também pode usar.
+
 Relacionado: [[backlog|Backlog]] e [[rito|Rito]].
