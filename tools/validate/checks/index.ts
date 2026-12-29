@@ -8,6 +8,7 @@ import { elos } from './elos';
 import { estilo } from './estilo';
 import { caminho } from './caminho';
 import { flows } from './flows';
+import { glossario } from './glossario';
 import { iaNoPapel } from './ia-no-papel';
 import { ids } from './ids';
 import { idsLock } from './ids-lock';
@@ -40,6 +41,7 @@ export const CHECKS: Check[] = [
   licenses,
   estilo,
   publicacao,
+  glossario,
   nivel,
   precos,
   destaques,

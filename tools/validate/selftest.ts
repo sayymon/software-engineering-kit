@@ -146,6 +146,27 @@ const SCENARIOS: Scenario[] = [
     expect: { publicacao: 'ok' },
   },
   {
+    name: 'alias claimed by two glossary terms fails glossario',
+    files: {
+      'content/pt-BR/tools/alfa.md': entity('alfa', 'descricao: Um.\nglossario: true\naliases: [Portão]\n'),
+      'content/pt-BR/tools/beta.md': entity('beta', 'descricao: Dois.\nglossario: true\naliases: [portao]\n'),
+    },
+    expect: { glossario: 'fail' },
+  },
+  {
+    name: 'glossary term that another conceptual note already explains fails glossario',
+    files: {
+      'content/pt-BR/tools/alfa.md': entity('alfa', 'descricao: Um.\nglossario: true\naliases: [SLA]\n'),
+      'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: SLA (acordo)\npublico: false\n---\nTexto limpo.\n',
+    },
+    expect: { glossario: 'fail' },
+  },
+  {
+    name: 'glossary term with a long definition fails glossario',
+    files: { 'content/pt-BR/tools/alfa.md': entity('alfa', `descricao: ${'a'.repeat(161)}\nglossario: true\n`) },
+    expect: { glossario: 'fail' },
+  },
+  {
     name: 'dash and emoji fail estilo',
     files: { 'content/pt-BR/tools/alfa.md': entity('alfa', '', '## \u{1F4DD} Título\nUm \u2014 dois.') },
     expect: { estilo: 'fail' },

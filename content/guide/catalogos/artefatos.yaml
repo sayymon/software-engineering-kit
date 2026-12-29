@@ -1087,6 +1087,8 @@ artefatos:
     status: rascunho
   - id: definition_of_done
     nome: Definition of Done
+    glossario: true
+    aliases: ["DoD"]
     descricao: 'Mínimo para considerar pronto: critérios de aceite, gates de qualidade e segurança, requisitos cobertos por testes'
     exemplo: Critérios atendidos, gates de qualidade e segurança aprovados, requisitos funcionais e não funcionais cobertos por testes
     tipo: documento

@@ -613,6 +613,12 @@
         "nome": {
           "$ref": "#/$defs/Texto"
         },
+        "glossario": {
+          "type": "boolean"
+        },
+        "aliases": {
+          "$ref": "#/$defs/TextoLista"
+        },
         "descricao": {
           "type": "string"
         },
@@ -1314,6 +1320,12 @@
         "nome": {
           "$ref": "#/$defs/Texto"
         },
+        "glossario": {
+          "type": "boolean"
+        },
+        "aliases": {
+          "$ref": "#/$defs/TextoLista"
+        },
         "descricao": {
           "type": "string"
         },
@@ -1412,6 +1424,12 @@
         },
         "nome": {
           "$ref": "#/$defs/Texto"
+        },
+        "glossario": {
+          "type": "boolean"
+        },
+        "aliases": {
+          "$ref": "#/$defs/TextoLista"
         },
         "nivel": {
           "enum": [

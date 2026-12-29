@@ -2,6 +2,7 @@
 demandas:
   - id: divida_tecnica
     nome: Dívida técnica e refatoração
+    glossario: true
     descricao: "Melhorar a estrutura sem mudar o comportamento: avaliar a dívida, planejar a refatoração segura e fechar o ciclo."
     sigla: dvt
     publico: false

@@ -12,7 +12,9 @@ papeis:
     status: rascunho
   - id: stakeholder
     nome: Stakeholder
-    descricao: 'Pessoa ou área fora do time que executa e que pede, aprova ou é afetada pela demanda: liderança, área de negócio, cliente interno ou, em consultoria e freelance, o cliente que contrata.'
+    glossario: true
+    aliases: ["interessado"]
+    descricao: 'Pessoa ou área fora do time que pede, aprova ou é afetada pela demanda: liderança, área de negócio, cliente interno ou o cliente que contrata.'
     responsabilidades:
     - Trazer a necessidade e o resultado esperado
     - Aprovar decisões de escopo, prazo e risco
@@ -145,7 +147,8 @@ papeis:
     status: rascunho
   - id: rte
     nome: Release Train Engineer (RTE)
-    descricao: 'Facilita os ritos de programa (Pre-PI Planning, PI Planning, ART Sync, Inspect & Adapt) e cuida do fluxo, das dependências e dos riscos entre os times de um trem de entrega.'
+    glossario: true
+    descricao: 'Facilita os ritos do programa, como o PI Planning, e cuida do fluxo, das dependências e dos riscos entre os times de um trem de entregas.'
     responsabilidades:
     - Preparar e facilitar o PI Planning
     - Acompanhar dependências e riscos entre times
