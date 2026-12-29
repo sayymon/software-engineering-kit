@@ -184,7 +184,8 @@ export function mudancasDoPasso(l: Leitura, id: string): HTMLElement[] | undefin
       const linha = el(l.doc, 'span', 'mudancas__fontes muted', `${l.t('flow.variantes.fontes')}: `);
       links.forEach((f, i) => {
         const a = el(l.doc, 'a', undefined, f.nome);
-        a.href = `/${f.url.replace(/^\/+/, '')}`; // a source is always a page of this site: never a scheme or another host
+        a.href = '/';
+        a.pathname = f.url; // a source is always a page of this site: the path cannot change the scheme nor the host
         linha.append(...(i ? [', '] : []), a);
       });
       li.append(linha);
