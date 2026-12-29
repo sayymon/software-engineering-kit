@@ -64,6 +64,9 @@ export function montarMenu(menu: HTMLElement, t: Traduzir, win: Window = window)
     const visivel = emColuna ? !recolhido : aberto;
     menu.dataset.forma = emColuna ? 'coluna' : expandido ? 'gaveta' : 'painel';
     menu.hidden = !visivel;
+    // The page follows by attribute: a `:has()` on an ancestor of the drawing is checked again for each piece Mermaid adds, and the
+    // full diagram took three times longer to draw.
+    for (const e of [menu.parentElement, menu.closest<HTMLElement>('main')]) e?.setAttribute('data-menu', visivel ? (menu.dataset.forma ?? '') : 'fechado');
     if (fechar) fechar.hidden = emColuna;
     const rotulo = emColuna && visivel ? t('flow.menu.recolher') : total ? t('flow.menu.configurar.n', { n: total }) : t('flow.menu.configurar');
     for (const b of [barra, flutuante]) {
