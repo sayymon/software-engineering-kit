@@ -1,6 +1,6 @@
 id: nist_ssdf
 tipo: fonte-guia
-source_hash: 88954dc71332fdd758e66a9a5f9bff22f9940387f2ffbe498daa9e4294176596
+source_hash: 2c099411103db7835feecc2419721483237967b29809c4f1270a99ab5784819c
 nome: Secure Software Development Framework (SP 800-218)
 descricao: Set of secure development practices.
 diferencial: Practice reference used in regulation.

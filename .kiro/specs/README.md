@@ -4,7 +4,7 @@
 
 Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 
-## Ativa (9)
+## Ativa (10)
 
 | Spec | Detalhe |
 |---|---|
@@ -14,11 +14,12 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [identidade-visual](identidade-visual/) | desde 2026-12-29, a pedido do dono, para a divulgação do kit. |
 | [plugin-para-agentes](plugin-para-agentes/) | desde 2026-12-26, aprovada pelo dono. As skills `clarify-demand` e `run-demand` existem e passaram num ensaio de uma execução por caso (18 de 18, em 2026-12-27); faltam a rodada completa dos evals pelo dono (tarefas 3 e 11) e a publicação. |
 | [recomendacao-e-selos](recomendacao-e-selos/) | A fase 1 (selos fora da tela) saiu em 2026-12-07; o relatório, os critérios, a lista de revisores e a licença do radar, em 2026-12-29. As tarefas 2.3, 2.4, 3.2, 3.4 e 4.x voltam ao dono. |
+| [referencias-e-concorrentes](referencias-e-concorrentes/) |  |
 | [seo-e-indexacao](seo-e-indexacao/) | desde 2026-12-25, a pedido do dono. Separa o item "SEO" da spec `monetizacao-e-divulgacao`, porque a indexação demora e não depende do patrocínio. |
 | [sessao-editorial](sessao-editorial/) | desde 2026-12-29. O relatório, o critério, a trava e o selo existem. Faltam os lotes de revisão e a limpeza de `publico`. |
 | [variantes-e-fluxos-3d](variantes-e-fluxos-3d/) | desde 2026-12-27, por ideia do dono (decisões 1 a 25). A primeira parte (menu lateral e link compartilhável) está na main desde 2026-12-28; a segunda (variantes por deltas na feature) foi entregue em 2026-12-29. No mesmo dia, bug e mais seis demandas ganharam variantes. Faltam 12 demandas e a visão 3D. |
 
-## Rascunho (13)
+## Rascunho (12)
 
 | Spec | Detalhe |
 |---|---|
@@ -33,7 +34,6 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [monetizacao-e-divulgacao](monetizacao-e-divulgacao/) | planejada para entrar entre as últimas specs, depois de fechadas as demais (decisão do dono em 2026-12-07). Antes, pausada em 2026-12-01: links patrocinados, sistema de patrocínio, SEO, anúncios e o post de divulgação começam depois do sistema de links e patrocínio (decisão do dono). |
 | [notificacoes-do-site](notificacoes-do-site/) | ; ideia do dono registrada em 2026-12-08, ainda sem decisões nem design. |
 | [precos-revisao-dos-mecanismos](precos-revisao-dos-mecanismos/) |  |
-| [referencias-e-concorrentes](referencias-e-concorrentes/) |  |
 | [renderizador-de-diagramas](renderizador-de-diagramas/) | em 2026-12-02, decidido pelo dono como direção no ADR 0004. Nenhum código foi escrito. |
 
 ## Concluída (39)

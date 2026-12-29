@@ -228,7 +228,7 @@ export const FonteGuia = z
     if (f.papel_no_kit === 'comparacao' && !f.diferencial)
       ctx.addIssue({ code: 'custom', path: ['diferencial'], message: 'a comparison says what the reference does better' });
   });
-export const FONTE_GUIA_TRANSLATABLE = [...BASE_TRANSLATABLE, 'diferencial', 'uso_no_kit'] as const;
+export const FONTE_GUIA_TRANSLATABLE = [...BASE_TRANSLATABLE, 'edicao', 'diferencial', 'uso_no_kit'] as const;
 
 export const PadraoGuia = z.strictObject({ ...derived, ...conceitualShape, tipo: z.literal('padrao-guia') });
 

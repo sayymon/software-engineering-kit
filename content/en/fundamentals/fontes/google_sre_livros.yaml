@@ -1,7 +1,7 @@
 id: google_sre_livros
 tipo: fonte-guia
-source_hash: 7c4d35d01d475d3d8aee7ed37ecf0addca5df80b421ad861651e344aed343339
-nome: Site Reliability Engineering e Workbook
+source_hash: ce7198fe91e5ae535fcca6ea11632a20a85267894d89497e4a9f742be8e2ec72
+nome: Site Reliability Engineering and Workbook
 descricao: Books on running reliable services.
 diferencial: Depth on service objectives, error budget, on-call and learning from failures.
 uso_no_kit: Source of the reliability techniques.

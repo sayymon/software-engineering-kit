@@ -4,6 +4,7 @@
     "nome",
     "descricao",
     "body",
+    "edicao",
     "diferencial",
     "uso_no_kit"
   ],
