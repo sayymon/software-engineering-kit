@@ -650,6 +650,13 @@ variaveis:
     exemplo: sim (recompra de 20%)
     tipo: booleano
     status: rascunho
+  - id: decisao_pos_validacao
+    nome: "Decisão depois da validação"
+    descricao: "O que fazer quando a meta não foi atingida: iterar na mesma hipótese, pivotar para outra ou encerrar"
+    exemplo: "iterar (a meta foi parcial e a hipótese se mantém)"
+    tipo: enum
+    valores: [iterar, pivotar, encerrar]
+    status: rascunho
   - id: impacto_da_falha
     nome: Impacto da falha
     descricao: Se a falha ficou só na feature ou impactou vários usuários em produção

@@ -2754,8 +2754,66 @@ tecnicas:
     - Gere soluções para a oportunidade
     - Teste a mais barata
     resultado_esperado: Solução conectada a resultado e oportunidade.
+    fonte_ids: [producttalk_arvore]
     status: rascunho
     publico: false
+  - id: tec_entrevista_com_usuario
+    nome: Entrevista com pessoa usuária
+    descricao: "Conversa com roteiro curto em que quem usa conta o que fez da última vez, para o time entender o problema antes da solução."
+    quando_usar:
+    - "Necessidade que veio de quem usa, ou de alguém falando por essa pessoa"
+    - "Dúvida sobre por que as pessoas fazem o que os números mostram"
+    quando_evitar:
+    - "Perguntar se a pessoa usaria uma ideia: a resposta educada é sim"
+    - "Dúvida sobre facilidade de uso de uma tela pronta (use o teste de usabilidade)"
+    como_aplicar:
+    - "Prepare: escreva o que quer aprender e quem tem essa vivência"
+    - "Roteiro: poucas perguntas abertas sobre a última vez que aconteceu"
+    - "Execute: ouça mais do que fala e peça o exemplo concreto"
+    - "Peça autorização para gravar e guarde só o necessário"
+    - "Sintetize no mesmo dia: fatos, falas e oportunidades"
+    resultado_esperado: "Oportunidades escritas com o fato que as sustenta, prontas para comparar."
+    fonte_ids: [nng_entrevistas, producttalk_descoberta]
+    status: rascunho
+    publico: false
+    exemplo: "Me conte a última vez que comprou de novo do mesmo criador. A pessoa abriu o e-mail antigo para achar o cupom."
+  - id: tec_teste_de_usabilidade
+    nome: Teste de usabilidade
+    descricao: "Observa pessoas tentando fazer uma tarefa real na interface ou no protótipo, para achar onde elas travam."
+    quando_usar:
+    - "Protótipo pronto, antes de escrever o requisito"
+    - "Tela em produção com abandono sem explicação"
+    quando_evitar:
+    - "Descobrir se o problema existe (use a entrevista)"
+    - "Comparar duas versões com número (use um experimento)"
+    como_aplicar:
+    - "Prepare: escolha as tarefas que mais importam e pessoas do público real"
+    - "Roteiro: descreva o objetivo, sem ensinar o caminho"
+    - "Execute: peça para pensar em voz alta e não ajude"
+    - "Anote onde a pessoa parou, voltou ou errou"
+    - "Sintetize: o problema, quantas pessoas tiveram e a gravidade"
+    resultado_esperado: "Lista de problemas por gravidade, com o ajuste de cada um."
+    fonte_ids: [nng_teste_de_usabilidade]
+    status: rascunho
+    publico: false
+    exemplo: "5 pessoas tentam aplicar o cupom no protótipo; 3 procuram o campo depois do pagamento. O campo muda de lugar."
+  - id: tec_criterio_de_parada
+    nome: Critério de parada
+    descricao: "Escreve, antes de lançar, qual resultado leva a seguir, a iterar, a pivotar ou a encerrar."
+    quando_usar:
+    - "Aposta de produto com meta e janela de validação"
+    - "Time que sempre acha um motivo para continuar"
+    quando_evitar:
+    - "Obrigação legal ou contratual, que não se encerra pelo número"
+    como_aplicar:
+    - "Escolha a métrica principal e a janela"
+    - "Escreva o número que confirma, o que pede ajuste e o que encerra"
+    - "Combine com quem paga pela iniciativa"
+    - "No fim da janela, compare e decida; não mude o limiar depois de ver o número"
+    resultado_esperado: "Decisão tomada pelo combinado, e não pelo apego ao que já foi feito."
+    status: rascunho
+    publico: false
+    exemplo: "Recompra de 20% ou mais: segue. De 18,5% a 20%: iterar. Abaixo disso em 4 semanas: rever a hipótese ou encerrar."
   - id: tec_guardrail_metrics
     nome: Métricas de guardrail
     descricao: 'Define indicadores que não podem piorar durante experimento ou liberação, além da métrica principal.'

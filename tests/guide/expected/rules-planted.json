@@ -260,7 +260,7 @@
    "item_id": "prj_exe_t1",
    "message": "ligação de 'prj_exe_t1': `orquestra` entra pelo início da raia orquestradora da filha, não por 'feat_orq_s0'",
    "nivel": "erro",
-   "path": "decisoes[864].ligacoes[0].para"
+   "path": "decisoes[868].ligacoes[0].para"
   }
  ],
  "ORQUESTRADORA twice": [
@@ -336,21 +336,21 @@
    "item_id": "bug_orq_c4",
    "message": "as saídas de 'bug_orq_c4' não casam com os retornos da raia 'com_pub': sobram ['falha_na_publicacao']",
    "nivel": "erro",
-   "path": "decisoes[234].proximo"
+   "path": "decisoes[238].proximo"
   },
   {
    "code": "RETORNOS_INCOMPATIVEIS",
    "item_id": "sec_orq_c4",
    "message": "as saídas de 'sec_orq_c4' não casam com os retornos da raia 'com_pub': sobram ['falha_na_publicacao']",
    "nivel": "erro",
-   "path": "decisoes[448].proximo"
+   "path": "decisoes[452].proximo"
   },
   {
    "code": "RETORNOS_INCOMPATIVEIS",
    "item_id": "dvt_orq_c5",
    "message": "as saídas de 'dvt_orq_c5' não casam com os retornos da raia 'com_pub': sobram ['falha_na_publicacao']",
    "nivel": "erro",
-   "path": "decisoes[505].proximo"
+   "path": "decisoes[509].proximo"
   }
  ],
  "RAIA_SEM_INICIO and ORFA": [

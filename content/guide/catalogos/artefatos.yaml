@@ -547,6 +547,13 @@ artefatos:
     tipo: documento
     subtipo: analise
     status: rascunho
+  - id: prd
+    nome: "Documento de requisitos de produto (PRD)"
+    descricao: "Uma ou duas páginas com o problema, o público, a métrica de sucesso, o que entra e o que fica fora, as hipóteses, os riscos e as perguntas abertas. O caso de negócio diz se vale o dinheiro; o escopo diz só o que entra; os requisitos detalham cada regra. O PRD junta o porquê e o quê num lugar só"
+    exemplo: "Cupom recorrente: quem volta a comprar perde o cupom antigo. Público: 8 mil recorrentes. Meta: recompra de 18% para 20%. Fora: assinaturas. Hipótese: o cupom visível no checkout aumenta a recompra. Pergunta: vale na troca?"
+    tipo: documento
+    subtipo: especificacao
+    status: rascunho
   - id: metricas_de_sucesso
     nome: "Métricas de sucesso"
     descricao: "OKR e KPI que a iniciativa move, com valor atual, meta e prazo"
@@ -1301,6 +1308,13 @@ artefatos:
     exemplo: Meta de 20% de recompra atingida em 4 semanas
     tipo: documento
     subtipo: relatorio
+    status: rascunho
+  - id: decisao_de_produto
+    nome: "Decisão de produto"
+    descricao: "O que foi decidido depois da validação (seguir, iterar, pivotar ou encerrar), o dado que sustenta, o que se aprendeu e o próximo passo"
+    exemplo: "Iterar: recompra foi a 19%, abaixo dos 20%. Quem viu o cupom recomprou; metade não viu. Próximo: mostrar o cupom no carrinho"
+    tipo: documento
+    subtipo: registro
     status: rascunho
   - id: escopo_da_feature
     nome: Escopo da feature
