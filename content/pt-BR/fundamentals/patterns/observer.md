@@ -18,7 +18,7 @@ quando_usar:
 quando_evitar:
   - Dependências simples e diretas
   - Cascatas de notificações difíceis de rastrear e de controlar ordem
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_observer

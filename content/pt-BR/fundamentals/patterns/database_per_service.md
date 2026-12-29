@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Sistemas pequenos com um único time, em que um banco só é mais simples
   - Relatórios que dependem de joins entre domínios sem uma estratégia de dados analíticos
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: ms_db_per_service

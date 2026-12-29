@@ -18,7 +18,7 @@ quando_usar:
 quando_evitar:
   - Domínios ricos com muitas regras, em que Hexagonal ou Clean separam melhor o núcleo
   - Casos em que as camadas viram apenas repasse de chamadas
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: fowler_layering

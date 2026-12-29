@@ -18,7 +18,7 @@ quando_usar:
 quando_evitar:
   - Respostas simples em que a primeira tentativa basta
   - Quando não existe critério objetivo e o modelo reforça os próprios erros
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: arxiv_reflexion

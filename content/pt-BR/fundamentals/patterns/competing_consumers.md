@@ -16,7 +16,7 @@ quando_usar:
 quando_evitar:
   - Fluxos que exigem ordem estrita global das mensagens
   - Mensagens que precisam ser entregues a todos os consumidores (use Publish-Subscribe)
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: azure_competing_consumers

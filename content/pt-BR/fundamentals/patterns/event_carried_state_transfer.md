@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Dados sensíveis que não devem ser copiados entre contextos
   - Estados que mudam com tanta frequência que a replicação custa mais que a consulta
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: fowler_event_driven

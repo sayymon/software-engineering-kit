@@ -18,7 +18,7 @@ quando_usar:
 quando_evitar:
   - Fluxos que exigem resposta imediata e consistência forte
   - Equipes sem observabilidade para rastrear fluxos assíncronos
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: fowler_event_driven

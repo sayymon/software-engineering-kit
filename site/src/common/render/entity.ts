@@ -4,6 +4,7 @@
 import { normalizarTexto } from '@lib/common/texto';
 import { parseWikilinks } from '@lib/common/wikilinks';
 import type { Page } from '@lib/kit';
+import { seloEditorial } from './editorial';
 import { type Html, html, juntar, raw } from './html';
 import { LICENSES_SLUG } from './routes';
 import { type Ctx, anchor, cardList, cardText, dl, ext, groupBy, inline, label, linkList as listaDeLinks, section, sectionTitle, val } from './util';
@@ -154,7 +155,7 @@ function head(ctx: Ctx, page: Page): Html {
   );
   /** Hubs have no layer page of their own: link to the layer they map. */
   const parent = page.layer === 'hubs' ? String(d.camada ?? 'tools') : page.layer;
-  return html`<header class="entity-head"><p class="eyebrow" data-pagefind-ignore><a href="${ctx.href(parent)}">${ctx.t(`layer.${parent}`)}</a> / ${listagemDaNota(ctx, page)}</p><h1>${page.nome}</h1>${
+  return html`<header class="entity-head"><p class="eyebrow" data-pagefind-ignore><a href="${ctx.href(parent)}">${ctx.t(`layer.${parent}`)}</a> / ${listagemDaNota(ctx, page)}</p><h1>${page.nome}</h1>${seloEditorial(ctx, page)}${
     d.descricao ? html`<p class="lede">${inline(ctx, String(d.descricao))}</p>` : null
   }${aliases.length > 0 && html`<p class="muted">${ctx.t('aliases')}: ${aliases.join(', ')}</p>`}${
     tags.length > 0 && html`<ul class="chips" data-pagefind-ignore>${tags.map((tag) => html`<li>${tag}</li>`)}</ul>`

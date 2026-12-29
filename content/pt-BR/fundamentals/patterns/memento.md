@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Estados muito grandes que tornam os snapshots caros
   - Quando o histórico de eventos permite reconstrução (Event Sourcing)
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_memento

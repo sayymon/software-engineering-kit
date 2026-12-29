@@ -20,7 +20,7 @@ quando_usar:
 quando_evitar:
   - Tráfego interno controlado por backpressure, em que o limite duplicaria o mecanismo
   - Quando a causa da sobrecarga é capacidade insuficiente e a ação correta é escalar
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: azure_rate_limiting

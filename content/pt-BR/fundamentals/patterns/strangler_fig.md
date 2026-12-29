@@ -18,7 +18,7 @@ quando_usar:
 quando_evitar:
   - Sistemas pequenos que a reescrita direta resolve
   - Legados sem ponto de interceptação possível (sem proxy ou fachada viável)
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: fowler_strangler

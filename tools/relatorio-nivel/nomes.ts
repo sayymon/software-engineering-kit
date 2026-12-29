@@ -27,34 +27,37 @@ const permite = (origem: string, alvo: string): boolean => {
   return true;
 };
 
-export function nomesSemLink(entidades: LoadedEntity[]): NomeSemLink[] {
+/** Finds, in a text, the names and aliases that identify a single note of the given types. Longest first, so "Spring Boot" wins over "Spring". */
+export function buscadorDeNomes(entidades: LoadedEntity[], tipos: ReadonlySet<string>): (texto: string) => Array<{ nome: string; alvo: LoadedEntity }> {
   const donos = new Map<string, Set<LoadedEntity>>();
   for (const e of entidades) {
-    if (!TIPOS_ALVO.has(e.tipo)) continue;
+    if (!tipos.has(e.tipo)) continue;
     const aliases = Array.isArray(e.data.aliases) ? (e.data.aliases as unknown[]) : [];
     for (const n of [e.data.nome, ...aliases]) {
       if (typeof n !== 'string' || n.length < 4) continue;
       (donos.get(n) ?? donos.set(n, new Set()).get(n)!).add(e);
     }
   }
-  const nomes = [...donos].filter(([, s]) => s.size === 1).map(([n, s]) => [n, [...s][0]] as const);
-  const porNome = new Map(nomes);
+  const porNome = new Map([...donos].filter(([, s]) => s.size === 1).map(([n, s]) => [n, [...s][0]!] as const));
+  if (porNome.size === 0) return () => [];
   const escapar = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  // Longest first, so "Spring Boot" wins over "Spring".
   const re = new RegExp(
-    `(?<![\\p{L}\\p{N}_-])(?:${nomes
-      .map(([n]) => n)
+    `(?<![\\p{L}\\p{N}_-])(?:${[...porNome.keys()]
       .sort((a, b) => b.length - a.length)
       .map(escapar)
       .join('|')})(?![\\p{L}\\p{N}_-])`,
     'gu',
   );
+  return (texto) => [...texto.matchAll(re)].map(([nome]) => ({ nome, alvo: porNome.get(nome)! }));
+}
+
+export function nomesSemLink(entidades: LoadedEntity[]): NomeSemLink[] {
+  const nomesEm = buscadorDeNomes(entidades, TIPOS_ALVO);
   const out: NomeSemLink[] = [];
   for (const e of entidades) {
     if (!TIPOS_ORIGEM.has(e.tipo)) continue;
     const vistos = new Set<string>();
-    for (const [m] of prosa(e.body ?? '').matchAll(re)) {
-      const alvo = porNome.get(m)!;
+    for (const { nome: m, alvo } of nomesEm(prosa(e.body ?? ''))) {
       if (alvo.id === e.id || vistos.has(alvo.id)) continue;
       vistos.add(alvo.id);
       out.push({ origem: e.id, tipo: e.tipo, nome: m, alvo: alvo.id, tipoAlvo: alvo.tipo, permitido: permite(e.tipo, alvo.tipo) });

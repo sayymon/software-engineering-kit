@@ -18,7 +18,7 @@ quando_usar:
 quando_evitar:
   - Tarefas que um agente único resolve bem
   - Quando o custo e a latência de coordenar vários agentes superam o ganho
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: arxiv_autogen

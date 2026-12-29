@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Dados que cabem em um nó com réplicas de leitura
   - Consultas que cruzam muitos shards com frequência
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: azure_sharding

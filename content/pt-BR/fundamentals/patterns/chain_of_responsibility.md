@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Quando um único tratador conhecido existe
   - Quando a ordem confusa dos handlers dificulta o rastreio de falhas
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_chain_of_responsibility

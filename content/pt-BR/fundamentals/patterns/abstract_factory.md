@@ -16,7 +16,7 @@ quando_usar:
 quando_evitar:
   - Quando existe um único produto, e Factory Method basta
   - Quando a família de produtos muda com frequência (cada novo produto altera todas as fábricas)
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_abstract_factory

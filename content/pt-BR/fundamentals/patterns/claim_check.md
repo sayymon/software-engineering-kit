@@ -16,7 +16,7 @@ quando_usar:
 quando_evitar:
   - Mensagens pequenas, em que a indireção só adiciona latência
   - Fluxos sem um armazenamento durável e acessível a todos os consumidores
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: azure_claim_check

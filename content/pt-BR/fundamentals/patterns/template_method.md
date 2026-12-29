@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Quando a composição (Strategy) entrega a mesma flexibilidade com menos acoplamento
   - Hierarquias profundas que ficam frágeis
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_template_method

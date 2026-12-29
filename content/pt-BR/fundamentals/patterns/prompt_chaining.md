@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Tarefas simples que um prompt resolve
   - Fluxos que exigem decisões dinâmicas sobre os passos (use ReAct ou Orchestrator-Workers)
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: anthropic_agents

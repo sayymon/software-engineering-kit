@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Aplicações pequenas ou de curta vida
   - Quando a equipe ainda não domina a separação de camadas e a cerimônia atrasa a entrega
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: martin_clean

@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Critérios vagos, em que o avaliador não dá feedback acionável
   - Casos em que uma geração já atende ao requisito
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: anthropic_agents

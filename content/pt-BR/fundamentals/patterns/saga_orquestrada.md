@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Operações dentro de um único banco, em que uma transação local basta
   - Fluxos simples de dois passos sem necessidade de compensação
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: ms_saga

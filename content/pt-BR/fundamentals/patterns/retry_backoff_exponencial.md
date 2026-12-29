@@ -19,7 +19,7 @@ quando_usar:
 quando_evitar:
   - Erros permanentes (400, 404, validação)
   - Operações não idempotentes sem proteção contra duplicidade
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: azure_retry

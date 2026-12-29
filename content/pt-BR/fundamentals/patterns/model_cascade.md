@@ -19,7 +19,7 @@ quando_usar:
 quando_evitar:
   - Cenários em que toda requisição é difícil
   - Quando a confiança do modelo barato é mal calibrada e não há como validá-la
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: arxiv_frugalgpt

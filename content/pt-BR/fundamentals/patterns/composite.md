@@ -16,7 +16,7 @@ quando_usar:
 quando_evitar:
   - Estruturas planas sem hierarquia
   - Quando as folhas e os compostos têm interfaces muito diferentes
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_composite

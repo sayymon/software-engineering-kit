@@ -18,7 +18,7 @@ quando_usar:
 quando_evitar:
   - Fluxos previsíveis com passos fixos (use Prompt Chaining)
   - Tarefas curtas sem ferramentas
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: arxiv_react

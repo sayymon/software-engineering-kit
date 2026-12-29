@@ -16,7 +16,7 @@ quando_usar:
 quando_evitar:
   - Respostas personalizadas ou dependentes de dados que mudam
   - Domínios em que uma resposta ligeiramente errada tem custo alto
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gptcache_repo

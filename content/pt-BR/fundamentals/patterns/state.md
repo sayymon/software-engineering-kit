@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Poucos estados com transições triviais
   - Quando uma tabela de transições declarativa expressa melhor
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_state

@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Sistemas sem priorização possível, em que o descarte aleatório prejudica clientes de forma injusta
   - Cargas previsíveis atendidas por autoscaling a tempo
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: aws_load_shedding

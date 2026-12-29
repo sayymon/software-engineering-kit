@@ -16,7 +16,7 @@ quando_usar:
   - Base para Retry e Circuit Breaker
 quando_evitar:
   - Operações de longa duração legítimas, que pedem modelo assíncrono em vez de um timeout longo
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: aws_timeouts_retries

@@ -18,7 +18,7 @@ quando_usar:
 quando_evitar:
   - Protótipos internos sem dados sensíveis
   - Quando os filtros geram tantos falsos positivos que bloqueiam o uso legítimo
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: arxiv_nemo_guardrails

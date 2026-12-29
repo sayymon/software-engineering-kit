@@ -16,7 +16,7 @@ quando_usar:
 quando_evitar:
   - Objetos com referências circulares ou recursos externos difíceis de clonar
   - Objetos baratos de criar
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_prototype

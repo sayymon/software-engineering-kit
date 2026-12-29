@@ -18,7 +18,7 @@ quando_usar:
 quando_evitar:
   - Uma única categoria de entrada
   - Quando o roteador erra com frequência e a classificação não pode ser validada
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: anthropic_agents
