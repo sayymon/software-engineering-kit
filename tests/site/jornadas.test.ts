@@ -46,7 +46,7 @@ describe('Area Jornadas_e_Competencias (Requirement 12)', () => {
   it('lists the three groups with the total of each one (Requirement 12.1)', () => {
     expect(ctx.index.ofTipo('jornada')).toHaveLength(7);
     expect(ctx.index.ofTipo('competencia')).toHaveLength(4);
-    expect(ctx.index.ofTipo('certificacao')).toHaveLength(50);
+    expect(ctx.index.ofTipo('certificacao')).toHaveLength(64);
     for (const [secao, total] of [
       ['jornadas', 7],
       ['competencias', 4],
