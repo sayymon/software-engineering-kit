@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: MIT
+// Fluxo em 3D (spec variantes-e-fluxos-3d, design-3d.md): os mesmos passos do 2D, abrir por clique e por teclado, variante, papel,
+// volta ao 2D sem WebGL, download só quando a pessoa escolhe e acessibilidade.
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+
+const FLUXO = '/pt-BR/flows/feature/';
+const palco = (page: Page) => page.locator('[data-flow-stage]');
+const passo = (page: Page, id: string) => page.locator(`.flow-3d [data-id="${id}"]`);
+async function abrir(page: Page, hash: string): Promise<void> {
+  await page.goto(FLUXO + hash);
+  await expect(palco(page)).toHaveAttribute('data-rendered', 'true', { timeout: 60_000 });
+}
+const ids = (page: Page, seletor: string) => page.locator(seletor).evaluateAll((nos) => nos.map((n) => n.getAttribute('data-id')).sort());
+
+test('desenha os mesmos passos do 2D, e o Three.js só chega quando a pessoa escolhe', async ({ page }) => {
+  const pedidos: string[] = [];
+  page.on('request', (r) => pedidos.push(r.url()));
+  await abrir(page, '#view=raia:feat_spc&persp=mermaid');
+  const plano = await ids(page, '.flow-diagrama g.node[data-id]');
+  expect(pedidos.filter((u) => /cena-3d/.test(u))).toEqual([]);
+  await page.locator('#flow-perspectiva').selectOption('3d');
+  await expect(palco(page)).toHaveAttribute('data-perspectiva', '3d');
+  await expect(page.locator('.flow-3d canvas')).toBeVisible();
+  expect(await ids(page, '.flow-3d [data-id]')).toEqual(plano);
+  expect(pedidos.some((u) => /cena-3d/.test(u))).toBe(true);
+  expect(page.url()).toContain('persp=3d');
+});
+
+test('abre o passo por clique e por teclado, e a raia recolhida se expande', async ({ page }) => {
+  await abrir(page, '#view=raia:feat_spc&persp=3d');
+  await passo(page, 'feat_spc_g1').click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await passo(page, 'feat_spc_g3').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await abrir(page, '#view=geral&persp=3d');
+  await passo(page, 'cluster:feat_ent').click();
+  await expect(passo(page, 'feat_ent_t1')).toBeVisible();
+});
+
+test('Tab leva a câmera ao passo que estava fora da tela', async ({ page }) => {
+  await abrir(page, '#view=raia:feat_spc&persp=3d');
+  const ultimo = passo(page, 'feat_spc_t5');
+  await page.keyboard.press('Tab');
+  await ultimo.focus();
+  await expect
+    .poll(async () => {
+      const [a, b] = [await ultimo.boundingBox(), await palco(page).boundingBox()];
+      return !!a && !!b && a.x >= b.x && a.x + a.width <= b.x + b.width;
+    })
+    .toBe(true);
+});
+
+test('arrastar anda pelo fluxo sem abrir o passo', async ({ page }) => {
+  await abrir(page, '#view=raia:feat_spc&persp=3d');
+  await palco(page).evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  const antes = (await passo(page, 'feat_spc_t2').boundingBox())!;
+  await page.mouse.move(antes.x + 20, antes.y + 10);
+  await page.mouse.down();
+  await page.mouse.move(antes.x - 180, antes.y + 10, { steps: 6 });
+  await page.mouse.up();
+  await expect.poll(async () => (await passo(page, 'feat_spc_t2').boundingBox())!.x).toBeLessThan(antes.x - 80);
+  await expect(page.getByRole('dialog')).toBeHidden();
+});
+
+test('variante e papel marcam os cartões', async ({ page }) => {
+  await abrir(page, '#view=raia:feat_spc&persp=3d&var=camada:back&papel=arquiteto');
+  await expect(passo(page, 'feat_spc_t6')).toHaveAttribute('data-fora', /.*/);
+  await expect(passo(page, 'feat_spc_t4')).not.toHaveAttribute('data-fora', /.*/);
+  await expect(page.locator('.flow-3d .flow-selos-texto').first()).toBeVisible();
+});
+
+test('sem WebGL, avisa e mostra o fluxo em 2D', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await abrir(page, '#view=raia:feat_spc&persp=3d');
+  await expect(page.locator('.flow-3d__aviso')).toContainText('2D');
+  await expect(page.locator('.flow-diagrama [data-id="feat_spc_g1"]')).toBeVisible();
+});
+
+test('axe não acha problema com o 3D aberto', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await abrir(page, '#view=raia:feat_spc&persp=3d');
+  const r = await new AxeBuilder({ page }).include('[data-flow-stage]').analyze();
+  expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+});

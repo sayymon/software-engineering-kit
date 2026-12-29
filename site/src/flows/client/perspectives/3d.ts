@@ -1,0 +1,341 @@
+// SPDX-License-Identifier: MIT
+// Perspectiva `3d` (spec variantes-e-fluxos-3d, design-3d.md): each lane is a floor and each step a card standing on it. The card is a
+// HTML element with `data-id` and the role of a button, like the nodes of the svg, so the click, the keyboard, the role lens, the context and the variants act on it as they do on the 2D
+// drawing. three.js (cena-3d.ts) draws only the scenery and is downloaded when somebody chooses this view. Without WebGL the 2D is drawn.
+import { percurso, type Percurso } from '@lib/flows/graph/percurso';
+import type { ModeloDeGrafo, NoDoGrafo } from '@lib/flows/schema/grafo';
+import { menosMovimento } from '../../../common/scripts/movimento';
+import type { EstadoDiagrama, InstanciaRenderizador, Renderizador } from '../contrato';
+import { EVENTO_ZOOM, type DetalheDoZoom } from '../interaction';
+import { el } from '../modal-dom';
+import type { Camera, Cena } from './cena-3d';
+import { renderizadorMermaid } from './mermaid';
+
+export const PERSPECTIVA_3D = '3d';
+const PREFIXO_RAIA = 'raia:';
+const PREFIXO_CLUSTER = 'cluster:';
+const LIMITE_DE_CLIQUE_PX = 3;
+/** How much of the way to the target the camera covers in a frame of 60 per second. */
+const SUAVIDADE = 0.16;
+const INCLINACAO = 0.95;
+/** Half of a card of one or two lines: the step stays on its place whatever hangs under it. */
+const MEIO_DO_PASSO = '-30px';
+/** How far a step that left goes down, in units. */
+const DESCIDA = 0.5;
+
+interface Cartao {
+  id: string;
+  caixa: HTMLElement;
+  botao: HTMLElement;
+  x: number;
+  z: number;
+  desce: number;
+}
+
+export interface Dependencias3d {
+  cena(doc: Document): Promise<Cena>;
+  reserva: Renderizador;
+}
+
+const dependenciasPadrao: Dependencias3d = {
+  cena: async (doc) => (await import('./cena-3d')).criarCena(doc),
+  reserva: renderizadorMermaid,
+};
+
+export function criarRenderizador3d(deps: Dependencias3d = dependenciasPadrao): Renderizador {
+  return {
+    perspectiva: PERSPECTIVA_3D,
+    async montar(container, grafo, estado, opcoes): Promise<InstanciaRenderizador> {
+      const doc = container.ownerDocument;
+      const t = opcoes?.t ?? ((chave: string) => chave);
+      let cena: Cena;
+      try {
+        cena = await deps.cena(doc);
+      } catch {
+        const aviso = el(doc, 'p', 'flow-3d__aviso', t('flow.persp.3d.sem'));
+        aviso.setAttribute('role', 'status');
+        container.appendChild(aviso);
+        const plana = await deps.reserva.montar(container, grafo, estado, opcoes);
+        return {
+          ...plana,
+          destruir() {
+            aviso.remove();
+            plana.destruir();
+          },
+        };
+      }
+      return montarCena(container, grafo, estado, cena, t);
+    },
+  };
+}
+
+function montarCena(
+  container: HTMLElement,
+  grafo: ModeloDeGrafo,
+  inicial: EstadoDiagrama,
+  cena: Cena,
+  t: (chave: string, vars?: Record<string, string | number>) => string,
+): InstanciaRenderizador {
+  const doc = container.ownerDocument;
+  const win = doc.defaultView as Window & typeof globalThis;
+  const raiz = el(doc, 'div', 'flow-3d');
+  raiz.setAttribute('data-perspectiva', PERSPECTIVA_3D);
+  const camada = el(doc, 'div', 'flow-3d__passos');
+  raiz.append(cena.canvas, camada);
+  container.appendChild(raiz);
+
+  const cores = new Map(grafo.raias.map((r) => [r.id, r.cor]));
+  const nomes = new Map(grafo.raias.map((r) => [r.id, r.nome]));
+  const nos = new Map(grafo.nos.map((n) => [n.id, n]));
+  const tarefasDa = (raia: string): number => grafo.nos.filter((n) => n.raia === raia && n.tipo === 'tarefa').length;
+  let atual: Percurso = percurso(grafo, inicial.expandidas);
+  let cartoes: Cartao[] = [];
+  let placas: Array<{ caixa: HTMLElement; x: number; z: number }> = [];
+  let condicoes: Array<{ caixa: HTMLElement; origem: string; x: number; z: number }> = [];
+  let ativo: string | undefined;
+  let estadoAtual = inicial;
+  const camera: Camera = { x: 0, z: 0, zoom: 1, giro: 0, inclinacao: INCLINACAO };
+  const alvo: Camera = { ...camera };
+  let quadro = 0;
+  let antes = 0;
+
+  const posicionar = (caixa: HTMLElement, x: number, z: number, desce: number, topo = '-50%'): void => {
+    const p = cena.projetar(x, z, desce);
+    caixa.style.transform = p.visivel
+      ? `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) scale(${p.escala.toFixed(3)}) translate(-50%, ${topo})`
+      : 'translate(-9999px, 0)';
+    caixa.style.zIndex = String(Math.max(1, 10000 - Math.round(p.profundidade * 20)));
+  };
+  const saiu = (c: Cartao): boolean => c.botao.hasAttribute('data-fora') || c.botao.hasAttribute('data-papel-fora');
+  const desenharQuadro = (agora: number): void => {
+    quadro = 0;
+    const passo = menosMovimento(doc) ? 1 : 1 - (1 - SUAVIDADE) ** Math.min(6, Math.max(1, (agora - antes) / 16.7));
+    antes = agora;
+    let falta = false;
+    const chegar = (de: number, para: number): number => {
+      if (Math.abs(para - de) < 0.002 || passo === 1) return para;
+      falta = true;
+      return de + (para - de) * passo;
+    };
+    for (const k of ['x', 'z', 'zoom', 'giro', 'inclinacao'] as const) camera[k] = chegar(camera[k], alvo[k]);
+    cena.mover(camera);
+    for (const c of cartoes) {
+      c.desce = chegar(c.desce, saiu(c) ? DESCIDA : 0);
+      posicionar(c.caixa, c.x, c.z, c.desce, MEIO_DO_PASSO); // the subtasks hang under the step
+    }
+    for (const p of placas) posicionar(p.caixa, p.x, p.z, 0.45);
+    for (const c of condicoes) {
+      c.caixa.hidden = c.origem !== ativo;
+      if (!c.caixa.hidden) posicionar(c.caixa, c.x, c.z, 0.2);
+    }
+    cena.renderizar();
+    if (falta) pedir();
+  };
+  function pedir(): void {
+    if (!quadro) quadro = win.requestAnimationFrame(desenharQuadro);
+  }
+
+  const ativar = (id: string | undefined): void => {
+    if (id === ativo) return;
+    ativo = id;
+    cena.realcar(id);
+    pedir();
+  };
+  const pintarCenario = (): void => {
+    cena.desenhar(atual, cores, new Set(cartoes.filter(saiu).map((c) => c.id)));
+    cena.realcar(ativo);
+    pedir();
+  };
+
+  const conteudoDoPasso = (no: NoDoGrafo, comSubtarefas: boolean): HTMLElement[] => {
+    const b = el(doc, 'div', 'flow-3d__passo', no.rotulo);
+    b.dataset.tipo = no.tipo;
+    b.dataset.id = no.id;
+    const partes: HTMLElement[] = [b];
+    if (comSubtarefas && no.subtarefas.length) {
+      const ul = el(doc, 'ul', 'flow-3d__subtarefas');
+      for (const s of no.subtarefas) {
+        const li = el(doc, 'li');
+        const bs = el(doc, 'div', 'flow-3d__subtarefa', s.rotulo);
+        bs.dataset.id = s.id;
+        li.append(bs);
+        ul.append(li);
+      }
+      partes.push(ul);
+    }
+    return partes;
+  };
+
+  const desenhar = (e: EstadoDiagrama): void => {
+    const soRaia = e.view.startsWith(PREFIXO_RAIA) ? e.view.slice(PREFIXO_RAIA.length) : undefined;
+    atual = percurso(grafo, { ...e.expandidas, todasSubtarefas: e.subtarefas || e.expandidas.todasSubtarefas }, soRaia);
+    cartoes = atual.lugares.map((l) => {
+      const caixa = el(doc, 'div', 'flow-3d__cartao');
+      caixa.style.setProperty('--raia-cor', cores.get(l.raia) ?? '#888888');
+      const no = nos.get(l.id);
+      if (no) caixa.append(...conteudoDoPasso(no, e.subtarefas || e.expandidas.todasSubtarefas || e.expandidas.subtarefas.has(no.id)));
+      else {
+        const b = el(doc, 'div', 'flow-3d__passo', nomes.get(l.raia) ?? l.raia);
+        b.dataset.tipo = 'raia';
+        b.dataset.id = l.id;
+        const n = tarefasDa(l.raia);
+        if (n) b.append(el(doc, 'small', undefined, t(n === 1 ? 'flow.persp.3d.tarefa' : 'flow.persp.3d.tarefas', { n })));
+        b.setAttribute('aria-expanded', 'false');
+        caixa.append(b);
+      }
+      for (const b of caixa.querySelectorAll<HTMLElement>('[data-id]')) {
+        b.setAttribute('role', 'button');
+        b.tabIndex = 0;
+      }
+      return { id: l.id, caixa, botao: caixa.firstElementChild as HTMLElement, x: l.x, z: l.z, desce: 0 };
+    });
+    placas = atual.plataformas
+      .filter((p) => atual.lugares.some((l) => l.raia === p.raia && !l.id.startsWith(PREFIXO_CLUSTER)))
+      .map((p) => {
+        const caixa = el(doc, 'div', 'flow-3d__placa', nomes.get(p.raia) ?? p.raia);
+        caixa.style.setProperty('--raia-cor', cores.get(p.raia) ?? '#888888');
+        return { caixa, x: p.x - p.largura / 2 + 1, z: p.z - p.profundidade / 2 };
+      });
+    const lugar = new Map(atual.lugares.map((l) => [l.id, l]));
+    condicoes = atual.ligacoes.flatMap((a) => {
+      const de = lugar.get(a.origem);
+      const para = lugar.get(a.destino);
+      if (!a.rotulo || !de || !para) return [];
+      const caixa = el(doc, 'div', 'flow-3d__condicao', a.rotulo);
+      caixa.setAttribute('aria-hidden', 'true');
+      return [{ caixa, origem: a.origem, x: de.x + (para.x - de.x) * 0.55, z: de.z + (para.z - de.z) * 0.55 }];
+    });
+    camada.replaceChildren(...placas.map((p) => p.caixa), ...cartoes.map((c) => c.caixa), ...condicoes.map((c) => c.caixa));
+    for (const [atributo, id] of [
+      ['data-selecionado', e.noSelecionado],
+      ['data-destacado', e.noDestacado],
+    ] as const)
+      if (id) [...camada.querySelectorAll<HTMLElement>('[data-id]')].find((b) => b.dataset.id === id)?.setAttribute(atributo, 'true');
+    // The interaction measures the drawing with these, as it does with the size of the svg.
+    raiz.dataset.cenaLargura = String(Math.round((atual.limites.x1 - atual.limites.x0) * 100));
+    raiz.dataset.cenaAltura = String(Math.round((atual.limites.z1 - atual.limites.z0) * 100 * Math.sin(INCLINACAO)));
+    estadoAtual = e;
+    pintarCenario();
+    if (e.noDestacado) mirar(e.noDestacado);
+  };
+
+  function mirar(id: string): void {
+    const dono = grafo.nos.find((n) => n.id === id || n.subtarefas.some((s) => s.id === id));
+    const l = atual.lugares.find((p) => p.id === id || p.id === dono?.id);
+    if (!l) return;
+    alvo.x = l.x;
+    alvo.z = l.z;
+    pedir();
+  }
+  /** Start of the flow in the top left corner, or the whole drawing in the middle when it fits. */
+  const irAoComeco = (): void => {
+    const { x0, x1, z0, z1 } = atual.limites;
+    const largura = raiz.clientWidth / 100 / alvo.zoom;
+    const fundo = raiz.clientHeight / 100 / alvo.zoom / Math.sin(INCLINACAO);
+    alvo.x = x1 - x0 <= largura ? (x0 + x1) / 2 : x0 + largura * 0.42;
+    alvo.z = z1 - z0 <= fundo ? (z0 + z1) / 2 : z0 + fundo * 0.38;
+    alvo.giro = 0;
+    alvo.inclinacao = INCLINACAO;
+  };
+
+  // --- gestures: a drag walks, Shift or the right button turns ---
+  let gesto: { id: number; x: number; y: number; gira: boolean; andou: boolean } | undefined;
+  const aoApertar = (ev: PointerEvent): void => {
+    if (gesto || (ev.button !== 0 && ev.button !== 2)) return;
+    gesto = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, gira: ev.button === 2 || ev.shiftKey, andou: false };
+  };
+  const aoMover = (ev: PointerEvent): void => {
+    const sobre = (ev.target as Element | null)?.closest?.<HTMLElement>('.flow-3d__passo')?.dataset.id;
+    if (!gesto && ev.pointerType === 'mouse') ativar(sobre);
+    if (!gesto || gesto.id !== ev.pointerId) return;
+    const dx = ev.clientX - gesto.x;
+    const dy = ev.clientY - gesto.y;
+    if (!gesto.andou && Math.hypot(dx, dy) <= LIMITE_DE_CLIQUE_PX) return;
+    Object.assign(gesto, { x: ev.clientX, y: ev.clientY, andou: true });
+    if (gesto.gira) {
+      alvo.giro = Math.max(-1.2, Math.min(1.2, alvo.giro - dx * 0.005));
+      alvo.inclinacao = Math.max(0.5, Math.min(1.4, alvo.inclinacao + dy * 0.004));
+    } else andar(-dx, -dy);
+    pedir();
+  };
+  function andar(dx: number, dy: number): void {
+    const u = 1 / 100 / alvo.zoom;
+    const px = dx * u;
+    const pz = (dy * u) / Math.sin(alvo.inclinacao);
+    const { x0, x1, z0, z1 } = atual.limites;
+    alvo.x = Math.max(x0, Math.min(x1, alvo.x + px * Math.cos(alvo.giro) + pz * Math.sin(alvo.giro)));
+    alvo.z = Math.max(z0, Math.min(z1, alvo.z + pz * Math.cos(alvo.giro) - px * Math.sin(alvo.giro)));
+    pedir();
+  }
+  const aoSoltar = (ev: PointerEvent): void => {
+    if (gesto?.id === ev.pointerId) gesto = undefined;
+  };
+  const semMenu = (ev: Event): void => ev.preventDefault();
+  const aoZoom = (ev: Event): void => {
+    const { zoom, abrir } = (ev as CustomEvent<DetalheDoZoom>).detail;
+    alvo.zoom = zoom;
+    if (abrir) {
+      irAoComeco();
+      Object.assign(camera, alvo); // a new view opens in place: there is nothing to travel from
+      if (estadoAtual.noDestacado) mirar(estadoAtual.noDestacado);
+    }
+    pedir();
+  };
+  const aoFocar = (ev: FocusEvent): void => {
+    const b = (ev.target as Element).closest<HTMLElement>('[data-id]');
+    if (!b || !raiz.contains(b)) return;
+    ativar(b.dataset.id);
+    if (b.matches(':focus-visible')) mirar(b.dataset.id as string);
+    pedir();
+  };
+  const aoTeclar = (ev: KeyboardEvent): void => {
+    if (ev.target !== container || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    const d = ({ ArrowLeft: [-60, 0], ArrowRight: [60, 0], ArrowUp: [0, -60], ArrowDown: [0, 60] } as Record<string, [number, number]>)[ev.key];
+    if (d) andar(...d);
+  };
+  const ouvintes: Array<[string, (ev: never) => void]> = [
+    ['pointerdown', aoApertar],
+    ['pointermove', aoMover],
+    ['pointerup', aoSoltar],
+    ['pointercancel', aoSoltar],
+    ['contextmenu', semMenu],
+    [EVENTO_ZOOM, aoZoom],
+    ['focusin', aoFocar],
+    ['keydown', aoTeclar],
+  ];
+  for (const [tipo, f] of ouvintes) container.addEventListener(tipo, f as unknown as EventListener);
+
+  const medir = (): void => {
+    cena.redimensionar(raiz.clientWidth, raiz.clientHeight);
+    pedir();
+  };
+  const tamanho = new win.ResizeObserver(medir);
+  tamanho.observe(raiz);
+  // The context, the variants and the lens mark the cards after the draw: the scenery follows what left.
+  const marcas = new win.MutationObserver(pintarCenario);
+  marcas.observe(camada, { subtree: true, attributes: true, attributeFilter: ['data-fora', 'data-papel-fora'] });
+
+  medir();
+  desenhar(inicial);
+
+  return {
+    async atualizar(e) {
+      desenhar(e);
+    },
+    focarNo(idNo) {
+      const b = [...camada.querySelectorAll<HTMLElement>('[data-id]')].find((x) => x.dataset.id === idNo);
+      b?.focus({ preventScroll: true });
+      if (b) mirar(idNo);
+    },
+    destruir() {
+      if (quadro) win.cancelAnimationFrame(quadro);
+      tamanho.disconnect();
+      marcas.disconnect();
+      for (const [tipo, f] of ouvintes) container.removeEventListener(tipo, f as unknown as EventListener);
+      cena.destruir();
+      raiz.remove();
+    },
+  };
+}
+
+export const renderizador3d: Renderizador = criarRenderizador3d();

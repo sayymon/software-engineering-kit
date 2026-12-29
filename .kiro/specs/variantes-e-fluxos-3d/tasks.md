@@ -70,9 +70,9 @@ Cada demanda aceita os eixos que mudam pelo menos um passo dela e pode ter um ei
 
 [Design](design-3d.md). O dono revisa o protótipo no navegador antes de publicar.
 
-- [ ] 29. **Posição dos passos** em `lib/flows/graph/percurso.ts`, sem navegador, com teste em todas as demandas.
-- [ ] 30. **Perspectiva `3d`**: cenário em WebGL, cartões em HTML, câmera e volta ao 2D sem WebGL.
-- [ ] 31. **Lente, contexto e variantes** sobre os cartões, com o que sai descendo e apagando.
+- [x] 29. **Posição dos passos** em `lib/flows/graph/percurso.ts`, sem navegador, com teste em todas as demandas.
+- [x] 30. **Perspectiva `3d`**: cenário em WebGL, cartões em HTML, câmera e volta ao 2D sem WebGL.
+- [x] 31. **Lente, contexto e variantes** sobre os cartões, com o que sai descendo e apagando.
 - [ ] 32. **Acesso:** teclado, menos movimento, axe e celular.
 - [ ] 33. **Peso:** limites do design conferidos no `smoke`.
 - [ ] 34. **Revisão do dono** no navegador e publicação.

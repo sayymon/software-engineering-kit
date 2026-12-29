@@ -19,7 +19,7 @@ export function viewInicial(grafo: ModeloDeGrafo): string {
 
 /** Perspective ids the page can render. Must list exactly the keys of `PERSPECTIVAS` (renderer.ts; a test enforces it) and is kept
  *  apart so the state module does not pull any renderer code. Any other `persp` falls back to the default (absent). */
-export const PERSPECTIVAS_CONHECIDAS: readonly string[] = ['mermaid', 'texto'];
+export const PERSPECTIVAS_CONHECIDAS: readonly string[] = ['mermaid', '3d', 'texto'];
 
 export interface EstadoDoFragmento {
   /** Selected node / open playbook (`no`). */

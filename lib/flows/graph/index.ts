@@ -191,4 +191,5 @@ export { comRotulosLegiveis } from './rotulos';
 export { textoAcessivel } from './texto-acessivel';
 export type { NoTexto, RaiaTexto, TransicaoTexto } from './texto-acessivel';
 export { projetar, chaveDoConjunto, lerConjunto, normalizar } from './expansao';
+export { CARTAO, percurso, type Percurso } from './percurso';
 export type { ArestaVisivel, ClusterDeRaia, ConjuntoExpandido, GrafoVisivel } from './expansao';

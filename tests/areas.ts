@@ -53,6 +53,7 @@ export const AREAS_DE_TESTE = {
       'flow-ilha.spec.ts',
       'contexto.spec.ts',
       'plantao.spec.ts',
+      'fluxo-3d.spec.ts',
       'link-da-configuracao.spec.ts',
       'menu-da-demanda.spec.ts',
       'variantes.spec.ts',

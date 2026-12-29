@@ -25,6 +25,13 @@ export const EVENTO_ABRIR_NO = 'flow:abrir-no';
 export const EVENTO_EXPANDIR_RAIA = 'flow:expandir-raia';
 /** The label of an expanded lane was clicked: open the View `raia:<id>` (Requirement 4.3). */
 export const EVENTO_ABRIR_RAIA = 'flow:abrir-raia';
+/** The zoom changed. A Perspectiva without an svg (the 3D one) listens to it and moves its camera. */
+export const EVENTO_ZOOM = 'flow:zoom';
+export interface DetalheDoZoom {
+  zoom: number;
+  /** A view was opened or fitted: go to the start of the drawing. */
+  abrir: boolean;
+}
 const PREFIXO_CLUSTER = 'cluster:';
 /** Perspectives the help text knows: `texto` swaps it. Anything else keeps the diagram help. */
 export const PERSPECTIVA_TEXTO = 'texto';
@@ -126,6 +133,14 @@ export function montarInteracao(palco: HTMLElement, opcoes: OpcoesDeInteracao): 
   const descrevia = palco.getAttribute('aria-describedby');
   palco.setAttribute('aria-describedby', [descrevia, ajuda.id].filter(Boolean).join(' '));
 
+  const avisarZoom = (abrir: boolean): void => {
+    palco.dispatchEvent(new CustomEvent<DetalheDoZoom>(EVENTO_ZOOM, { detail: { zoom, abrir } }));
+  };
+  /** Size of a drawing that is not an svg, at 100%: the 3D scene writes it on its root. */
+  const cena = (): { largura: number; altura: number } | undefined => {
+    const d = palco.querySelector<HTMLElement>('[data-cena-largura]')?.dataset;
+    return d && palco.clientWidth > 0 ? { largura: Number(d.cenaLargura), altura: Number(d.cenaAltura) } : undefined;
+  };
   const mostrarZoom = (): void => {
     reset.textContent = `${Math.round(zoom * 100)}%`;
     menos.disabled = zoom <= ZOOM_MIN;
@@ -146,12 +161,20 @@ export function montarInteracao(palco: HTMLElement, opcoes: OpcoesDeInteracao): 
     zoom = novo;
     aplicarZoom();
     mostrarZoom();
+    avisarZoom(false);
     palco.scrollLeft = cx * palco.scrollWidth - palco.clientWidth / 2;
     palco.scrollTop = cy * palco.scrollHeight - palco.clientHeight / 2;
   };
   mostrarZoom();
 
   const ajustarATela = (): void => {
+    const c = cena();
+    if (c) {
+      zoom = limitar(Math.min(1, palco.clientWidth / c.largura, palco.clientHeight / c.altura) * 0.94);
+      mostrarZoom();
+      avisarZoom(true);
+      return;
+    }
     const svg = [...palco.querySelectorAll<SVGSVGElement>('svg')].find((x) => !x.closest('.flow-erro'));
     // Without layout (a hidden stage, or a test document) there is nothing to measure: the zoom stays as it is.
     if (!svg || !(palco.clientWidth > 0)) return;
@@ -171,6 +194,13 @@ export function montarInteracao(palco: HTMLElement, opcoes: OpcoesDeInteracao): 
   };
 
   const abrirLegivel = (): void => {
+    const c = cena();
+    if (c) {
+      zoom = limitar(Math.max(ZOOM_PISO_LEGIVEL, Math.min(1, (palco.clientWidth / c.largura) * 0.94)));
+      mostrarZoom();
+      avisarZoom(true);
+      return;
+    }
     const svg = [...palco.querySelectorAll<SVGSVGElement>('svg')].find((x) => !x.closest('.flow-erro'));
     if (!svg || !(palco.clientWidth > 0)) return;
     svg.removeAttribute('data-flow-base');
@@ -359,7 +389,7 @@ export function montarInteracao(palco: HTMLElement, opcoes: OpcoesDeInteracao): 
     aplicarPerspectiva(perspectiva: string) {
       const texto = perspectiva === PERSPECTIVA_TEXTO;
       grupoZoom.hidden = texto; // a text flow has no svg to scale
-      ajuda.textContent = t(texto ? 'flow.gestures.help.texto' : 'flow.gestures.help');
+      ajuda.textContent = t(texto ? 'flow.gestures.help.texto' : perspectiva === '3d' ? 'flow.gestures.help.3d' : 'flow.gestures.help');
     },
     destruir() {
       palco.removeEventListener('pointerdown', aoApertar);

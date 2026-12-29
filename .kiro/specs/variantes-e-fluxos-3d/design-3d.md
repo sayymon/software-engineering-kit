@@ -20,7 +20,7 @@ O fluxo vira um percurso: cada raia é uma plataforma, cada passo é um cartão 
 
 | # | Decisão | Alternativa | Por quê |
 |---|---|---|---|
-| 1 | O cartão do passo é um **botão HTML** posicionado pela câmera. O WebGL desenha só o cenário: plataformas, ligações e luz | Texto dentro do WebGL | O texto aparece inteiro e nítido, o teclado e o leitor de tela funcionam, e a lente, o contexto e as variantes agem sem código novo |
+| 1 | O cartão do passo é um **elemento HTML com papel de botão**, posicionado pela câmera. O WebGL desenha só o cenário: plataformas, ligações e luz | Texto dentro do WebGL | O texto aparece inteiro e nítido, o teclado e o leitor de tela funcionam, e a lente, o contexto e as variantes agem sem código novo |
 | 2 | A posição é **calculada, e não simulada**: coluna pela ordem no fluxo, linha pela raia | Simulação de forças | O mesmo passo fica sempre no mesmo lugar, e o cálculo tem teste sem navegador |
 | 3 | O que sai com a variante **desce e apaga**, no mesmo lugar | Refazer o desenho | A pessoa vê o que mudou sem perder a referência, como no 2D |
 | 4 | O 3D é **carregado só quando a pessoa escolhe** | Carregar com a página | Quem fica no 2D não baixa o Three.js |
@@ -30,7 +30,7 @@ O fluxo vira um percurso: cada raia é uma plataforma, cada passo é um cartão 
 ## Câmera
 
 - **Abrir:** a câmera mostra a raia inteira, ou o começo do fluxo na Visão geral.
-- **Andar:** arrastar gira, a roda com Ctrl aproxima, e Tab leva a câmera ao passo focado.
+- **Andar:** arrastar anda, como no 2D. Shift e arrastar (ou o botão direito) gira, a roda com Ctrl aproxima, e Tab leva a câmera ao passo focado.
 - **Menos movimento:** a câmera pula direto, sem animação.
 
 ## Limites de peso e fluidez
@@ -39,7 +39,6 @@ O fluxo vira um percurso: cada raia é uma plataforma, cada passo é um cartão 
 |---|---|
 | JavaScript a mais na página de quem não abre o 3D | 5 kB com gzip |
 | JavaScript ao abrir o 3D | 200 kB com gzip |
-| Cartões visíveis ao mesmo tempo | 150; além disso, a raia longe vira só o nome |
 | Quadros por segundo no celular | 30, medido num aparelho real pelo dono |
 
 A cena só é redesenhada quando algo muda. Parada, ela não gasta bateria.

@@ -201,6 +201,7 @@ html body.palco-demanda .flow-tab--raia[aria-selected='true'] { border-color: va
 html body.palco-demanda .flow-stage { background: #eef1f7; color: #10131c; border-color: rgba(160, 180, 255, 0.35); border-radius: 18px; }
 html body.palco-demanda .flow-app .contexto .mudancas button.mudancas__passo:not(.flow-tab):not(.flow-modal__item) { padding: 0; border: 0; background: none; box-shadow: none; text-align: start; text-decoration: underline; text-underline-offset: 0.2em; font-weight: 600; }
 html body.palco-demanda .flow-app .contexto .contexto__escolhas button { padding: 0.2rem 0.65rem; font-size: 0.85rem; }
+html body.palco-demanda .flow-stage[data-perspectiva="3d"] { padding: 0; background: radial-gradient(120% 90% at 50% 0%, #1b2547, #070a18); }
 /* The light stage is for the drawing; the text perspective keeps the page colours. */
 html body.palco-demanda .flow-stage[data-perspectiva="texto"] { background: var(--color-bg); color: var(--color-text); }
 html body.palco-demanda .flow-stage.flow-stage--expandido { border: 0; border-radius: 0; }
