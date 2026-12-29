@@ -81,7 +81,8 @@ Segredos, PKI e criptografia como serviço, com plano gratuito e HCP.
 - Referência da faixa qualidade máxima em [[senhas_segredos|Gerenciador de senhas e segredos]].
 - Escolha quando a qualidade, a escala ou o suporte máximos justificam o custo.
 ### Quando NÃO utilizar
-- Quando o orçamento é restrito e as faixas mais baratas já resolvem o problema.
+- Quando ninguém pode operar o cofre: abrir, atualizar e fazer backup são trabalho do time.
+- Quando tudo roda numa nuvem só: o cofre do próprio provedor dá menos trabalho.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, api, self-hosted, cloud
 - **Linguagens:** agnostica

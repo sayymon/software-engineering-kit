@@ -94,6 +94,14 @@ const SCENARIOS: Scenario[] = [
     expect: { medicoes: 'fail' },
   },
   {
+    name: 'DevOps tool with only template lines in "Quando NÃO utilizar" fails estilo',
+    files: {
+      'content/pt-BR/tools/alfa.md':
+        '---\nid: alfa\ntipo: ferramenta\ncategorias:\n  - "[[ci_cd_deploy|CI-CD e deploy]]"\n---\n### Quando NÃO utilizar\n- Quando o orçamento é restrito e as faixas mais baratas já resolvem o problema.\n',
+    },
+    expect: { estilo: 'fail' },
+  },
+  {
     name: 'highlight pointing to a note that is not a category fails destaques',
     files: {
       'content/pt-BR/tools/alfa.md': entity('alfa'),

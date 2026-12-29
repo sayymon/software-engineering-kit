@@ -55,7 +55,8 @@ Fork open source do [[terraform|Terraform]] mantido pela [[linux_foundation|Linu
 - Referência da faixa mais barata em [[infraestrutura_como_codigo|Infraestrutura como código]].
 - Escolha quando o custo precisa ficar o mais baixo possível (gratuito ou código aberto).
 ### Quando NÃO utilizar
-- Quando suporte dedicado, SLA ou recursos corporativos forem requisito.
+- Quando o time depende dos recursos do [[hcp_terraform|HCP Terraform]].
+- Quando a empresa exige contrato de suporte com o fabricante: o projeto é da comunidade.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, cloud
 - **Linguagens:** agnostica

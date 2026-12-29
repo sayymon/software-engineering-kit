@@ -138,7 +138,8 @@ Gerenciador de senhas com foco em segurança e times.
 - Referência da faixa melhor custo-benefício em [[senhas_segredos|Gerenciador de senhas e segredos]].
 - Escolha para o melhor equilíbrio entre custo, capacidade e esforço de adoção.
 ### Quando NÃO utilizar
-- Quando o orçamento precisa ser zero ou o requisito é o máximo de recursos corporativos.
+- Quando é preciso hospedar o cofre em servidor próprio. Veja [[bitwarden|Bitwarden]].
+- Quando não pode haver assinatura: não existe plano gratuito permanente.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, windows, macos, linux, android, ios, cli, extensao-navegador
 - **Linguagens:** agnostica

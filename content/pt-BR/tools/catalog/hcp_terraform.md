@@ -64,7 +64,8 @@ Execução remota, estado e governança do [[terraform|Terraform]] como serviço
 - Referência da faixa qualidade máxima em [[infraestrutura_como_codigo|Infraestrutura como código]].
 - Escolha quando a qualidade, a escala ou o suporte máximos justificam o custo.
 ### Quando NÃO utilizar
-- Quando o orçamento é restrito e as faixas mais baratas já resolvem o problema.
+- Quando a política não permite guardar o estado da infraestrutura fora da empresa.
+- Quando há poucos recursos e um time só: um estado remoto com trava já resolve.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, cloud
 - **Linguagens:** agnostica
