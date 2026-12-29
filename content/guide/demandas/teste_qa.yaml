@@ -6,6 +6,7 @@ demandas:
     sigla: tqa
     publico: false
     desfecho_principal: tqa_orq_e1
+    eixos_aceitos: [modo_ia, camada, ia_produto]
     estrategia_de_branch:
       porque: "Os testes novos entram por PR com a suíte verde, como qualquer código do produto."
       passos:

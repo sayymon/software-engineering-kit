@@ -5,6 +5,7 @@ demandas:
     nome: "Proposta de serviço"
     descricao: "Para quem vende o trabalho: entender o pedido, estimar o escopo, definir preço e condições e fechar o acordo."
     sigla: prp
+    eixos_aceitos: [forma_de_cobranca, ia_produto]
     publico: false
     estrategia_de_branch:
       porque: "A proposta é um documento versionado: cada versão enviada ao cliente fica registrada, e a que foi aceita entra na main junto com o acordo."

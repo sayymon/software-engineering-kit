@@ -33,8 +33,19 @@ describe('every combination of the axes of a demand', () => {
     ['divida_tecnica', 128, 47, 59],
     ['chore', 128, 25, 37],
     ['infraestrutura', 4, 38, 50],
+    ['teste_qa', 384, 31, 43],
+    ['descontinuacao', 512, 36, 48],
+    ['spike', 384, 14, 14],
+    ['documentacao', 20, 13, 13],
+    ['proposta', 15, 17, 17],
+    ['sustentacao_de_produto', 15, 16, 16],
+    ['formacao_de_time', 16, 16, 16],
+    ['apresentacao', 4, 20, 20],
   ])('%s reaches the outcome, keeps the protected steps and has a rule for every conflict', (id, quantas, menor, maior) => {
+    // A demand without a reviewed main outcome has to keep every end it had without variants.
     const desfecho = doc.demandas.find((d: D) => d.id === id).desfecho_principal;
+    const fins: string[] = desfecho ? [desfecho] : [...aplicar(id, {}).fins];
+    expect(fins.length).toBeGreaterThan(0);
     const combinacoes = eixosDe(id).reduce<Record<string, string[]>[]>((acc, e) => acc.flatMap((c) => respostas(e).map((r) => ({ ...c, [e.id]: r }))), [{}]);
     const protegidos = doc.decisoes.filter((n: D) => n.indispensavel).map((n: D) => n.id);
     const tamanhos: number[] = [];
@@ -42,7 +53,7 @@ describe('every combination of the axes of a demand', () => {
       const r = aplicar(id, c);
       tamanhos.push(r.ficam.size);
       const falhas = [
-        ...(r.fins.has(desfecho) ? [] : ['sem fim']),
+        ...fins.filter((f) => !r.fins.has(f)).map((f) => `sem ${f}`),
         ...protegidos.filter((p: string) => r.base.has(p) && !r.ficam.has(p)),
         ...r.conflitos.filter((x) => x.regra === undefined).map((x) => `${x.tipo} em ${x.passo}`),
       ];
@@ -60,6 +71,12 @@ describe('axes of a single demand', () => {
     ['incidente', 'plantao'],
     ['seguranca', 'origem_da_falha'],
     ['migracao', 'tipo_de_migracao'],
+    ['descontinuacao', 'quem_consome'],
+    ['documentacao', 'publico_do_documento'],
+    ['proposta', 'forma_de_cobranca'],
+    ['sustentacao_de_produto', 'plantao'],
+    ['formacao_de_time', 'onde_o_time_trabalha'],
+    ['apresentacao', 'formato_da_apresentacao'],
   ])('every option of %s:%s changes something the person sees', (demanda, eixo) => {
     const mudos = eixosDe(demanda)
       .find((e) => e.id === eixo)!

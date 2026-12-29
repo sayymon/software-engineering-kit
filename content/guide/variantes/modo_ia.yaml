@@ -65,6 +65,21 @@ eixos_de_variante:
       texto: O agente lê registros e sugere hipóteses, e a pessoa confirma antes de agir
       motivo: Sob pressão, uma hipótese bem escrita parece certa.
       fontes: [responder_incidente]
+    - complementa: tqa_est_t1
+      item: tecnica
+      texto: O agente lista o que não tem teste, e a pessoa diz o que tem risco
+      motivo: O agente vê o código sem teste, mas não sabe o que dói para o negócio.
+      fontes: [tec_risk_based_testing]
+    - complementa: spk_poc_t1
+      item: tecnica
+      texto: O agente monta a prova, e a pessoa confere se ela responde à pergunta
+      motivo: Um agente faz a prova parecer mais pronta do que está.
+      fontes: [tec_poc]
+    - complementa: doc_esc_t1
+      item: tecnica
+      texto: O agente escreve o rascunho, e quem conhece o assunto confere cada afirmação
+      motivo: O agente escreve bem até o que está errado.
+      fontes: [tec_agente_de_codigo]
   - id: agent_driven
     nome: Agent Driven
     descricao: Os agentes executam as tarefas. As pessoas decidem, revisam e aprovam.
@@ -137,3 +152,33 @@ eixos_de_variante:
       texto: O agente propõe a ação, e uma pessoa aprova antes de mexer em produção
       motivo: Em produção, uma ação errada aumenta o dano.
       fontes: [responder_incidente]
+    - complementa: tqa_est_t2
+      item: artefato
+      texto: Resultado esperado de cada teste, escrito antes por uma pessoa
+      motivo: Um teste escrito a partir do código aprova o próprio defeito.
+      fontes: [tec_criterios_aceitacao]
+    - complementa: dsc_ava_t1
+      item: tecnica
+      texto: O agente levanta os usos no código, e uma pessoa confere quem consome de fora
+      motivo: O agente só enxerga o código a que tem acesso.
+      fontes: [tec_agente_de_codigo]
+    - muda: spk_poc_t1
+      item: passo
+      texto: Agentes constroem mais de uma prova ao mesmo tempo, no mesmo prazo
+      motivo: Com o custo baixo, dá para comparar em vez de apostar.
+      fontes: [tec_poc]
+    - muda: doc_esc_t1
+      item: papel
+      texto: O agente escreve, e quem conhece o assunto responde pelo conteúdo
+      motivo: Muda quem escreve, e não quem responde.
+      fontes: [tec_matriz_de_alocacao]
+    - complementa: ftm_nec_t2
+      item: artefato
+      texto: Quem revisa o trabalho dos agentes e quanto cabe por dia
+      motivo: A revisão vira o gargalo quando os agentes produzem mais.
+      fontes: [tec_matriz_de_alocacao]
+    - complementa: ftm_int_t2
+      item: artefato
+      texto: O que os agentes podem fazer sozinhos e o que pede aprovação
+      motivo: Sem limite combinado, cada pessoa usa os agentes de um jeito.
+      fontes: [tec_menor_privilegio]
