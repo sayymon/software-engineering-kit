@@ -25,3 +25,27 @@ itens:
     detalhe: OWASP Top 10, IAM, segredos
   - nome: Depuração sistemática
     detalhe: Hipótese → teste → conclusão
+niveis:
+  - nivel: fundamental
+    descricao: "Resolve problemas pequenos com código correto e testado."
+    evidencias:
+      - "Escolhe a estrutura de dados e explica o custo da escolha"
+      - "Escreve testes de unidade para o que entrega"
+      - "Descreve o caminho de uma requisição HTTP até o banco"
+  - nivel: intermediario
+    descricao: "Mantém um sistema de porte médio sem deixá-lo mais difícil de mudar."
+    evidencias:
+      - "Modela tabelas e índices para uma consulta lenta e mede o ganho"
+      - "Refatora com testes que protegem o comportamento"
+      - "Acha a causa de um defeito com hipótese, teste e conclusão"
+  - nivel: avancado
+    descricao: "Decide a base técnica de outros times e explica por quê."
+    evidencias:
+      - "Compara alternativas com custo, risco e prazo por escrito"
+      - "Define a estratégia de testes de um sistema"
+      - "Ensina um fundamento a outra pessoa com um caso real"
+certificacoes:
+  - "[[github_foundations_gh_900|GitHub Foundations (GH-900)]]"
+  - "[[istqb_certified_tester_foundation_level_ctfl|ISTQB Certified Tester Foundation Level (CTFL)]]"
+  - "[[istqb_ctal_test_analyst|ISTQB Advanced Level Test Analyst (CTAL-TA)]]"
+  - "[[istqb_ctal_test_automation_engineering|ISTQB Advanced Level Test Automation Engineering (CTAL-TAE)]]"

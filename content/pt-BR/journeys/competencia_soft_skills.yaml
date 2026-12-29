@@ -23,3 +23,31 @@ itens:
     detalhe: Trade-offs, expectativas
   - nome: Pensamento crítico
     detalhe: Questionar, validar, decidir
+niveis:
+  - nivel: fundamental
+    descricao: "Comunica o próprio trabalho com clareza."
+    evidencias:
+      - "Escreve uma descrição de mudança que outra pessoa entende sem perguntar"
+      - "Avisa cedo quando um prazo corre risco"
+      - "Pede e recebe feedback"
+  - nivel: intermediario
+    descricao: "Alinha pessoas de áreas diferentes em torno de uma decisão."
+    evidencias:
+      - "Conduz uma conversa de requisitos e registra o que foi combinado"
+      - "Escreve um documento de decisão que o time usa"
+      - "Negocia escopo mostrando o que se ganha e o que se perde"
+  - nivel: avancado
+    descricao: "Influencia sem autoridade e forma outras pessoas."
+    evidencias:
+      - "Conduz uma mudança que atravessa times"
+      - "Acompanha o crescimento de alguém com meta e prática"
+      - "Resolve um conflito técnico sem impor a solução"
+certificacoes:
+  - "[[crucial_conversations|Crucial Conversations]]"
+  - "[[management_3_0_foundation|Management 3.0 Foundation]]"
+  - "[[prosci_change_practitioner|Prosci Change Practitioner]]"
+  - "[[project_management_professional_pmp|Project Management Professional (PMP)]]"
+  - "[[google_project_management_certificate|Google Project Management Certificate]]"
+  - "[[iiba_certified_business_analysis_professional_cbap|IIBA Certified Business Analysis Professional (CBAP)]]"
+  - "[[iiba_entry_certificate_in_business_analysis_ecba|IIBA Entry Certificate in Business Analysis (ECBA)]]"
+  - "[[ireb_cpre_foundation_level|IREB CPRE Foundation Level]]"

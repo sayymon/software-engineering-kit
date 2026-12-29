@@ -99,7 +99,14 @@ function competencia(ctx: Ctx, page: Page): Html {
       : html``,
   )}${section(
     label(ctx, 'niveis'),
-    niveis.length ? html`<ul class="links">${niveis.map((n) => html`<li><strong>${String(n.nivel)}</strong>: ${String(n.descricao)}</li>`)}</ul>` : html``,
+    niveis.length
+      ? html`<ul class="links">${niveis.map(
+          (n) =>
+            html`<li><strong>${rotuloDeCargo(ctx, 'competencia', n.nivel)}</strong>: ${String(n.descricao)}${
+              Array.isArray(n.evidencias) && n.evidencias.length > 0 && html`<ul>${n.evidencias.map((e) => html`<li>${inline(ctx, String(e))}</li>`)}</ul>`
+            }</li>`,
+        )}</ul>`
+      : html``,
   )}${relations(ctx, d, CAMPOS.competencia.rels)}`;
 }
 
