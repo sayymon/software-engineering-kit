@@ -203,8 +203,9 @@ p.flow-modal__aviso { margin: var(--space-2) 0; padding: var(--space-1) var(--sp
 
 /* Perspectiva "Fluxo em texto": raias em seções, nós clicáveis e transições embaixo de cada nó. */
 /* 3D view (spec variantes-e-fluxos-3d): the canvas is the scenery and the steps are buttons placed over it by perspectives/3d.ts. */
-.flow-3d { position: relative; height: clamp(24rem, 74vh, 54rem); overflow: clip; touch-action: none; }
-.flow-stage--expandido .flow-3d { height: 100%; }
+/* The finger that goes up or down scrolls the page, as anywhere else; only the expanded stage takes every gesture. */
+.flow-3d { position: relative; height: clamp(24rem, 74vh, 54rem); overflow: clip; touch-action: pan-y; }
+.flow-stage--expandido .flow-3d { height: 100%; touch-action: none; }
 .flow-3d > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .flow-3d__passos { position: absolute; inset: 0; }
 .flow-3d__passos > * { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }

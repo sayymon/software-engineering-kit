@@ -109,3 +109,15 @@ test('cada passo e cada etapa mostram quem faz e os artefatos, e o resto da list
   await expect(cartao).toHaveAttribute('data-ativo', '');
   expect(await largura()).toBeGreaterThan(20);
 });
+
+test('no celular, o toque abre o passo e o dedo na vertical rola a página', async ({ browser }) => {
+  const contexto = await browser.newContext({ viewport: { width: 412, height: 839 }, hasTouch: true, isMobile: true });
+  const page = await contexto.newPage();
+  await abrir(page, '#view=raia:feat_spc&persp=3d');
+  const gesto = () => page.locator('.flow-3d').evaluate((e) => getComputedStyle(e).touchAction);
+  expect(await gesto()).toBe('pan-y');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(412);
+  await page.locator('.flow-3d__passo').nth(1).tap();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await contexto.close();
+});
