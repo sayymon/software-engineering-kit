@@ -26,7 +26,7 @@ const CAMPOS: Record<string, string[]> = {
   decisoes: ['id', 'raia', 'tipo', 'condicao', 'proximo', 'estado'],
   raias: ['id', 'nome', 'demanda', 'responsabilidade', 'cor'],
   categorias_ferramenta: ['custo', 'beneficio', 'dependencia_fornecedor'],
-  fontes: ['tipo', 'titulo', 'link', 'status_revisao', 'proxima_revisao'],
+  fontes: ['tipo', 'titulo', 'publicador', 'link', 'consultado_em', 'acesso', 'licenca', 'papel_no_kit', 'status_revisao', 'proxima_revisao'],
 };
 
 let tmp: string;

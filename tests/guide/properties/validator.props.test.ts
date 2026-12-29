@@ -44,9 +44,6 @@ function alvosDeReferencia(doc: D): Alvo[] {
       for (const campo of LISTAS_REF) for (let j = 0; j < (item[campo] ?? []).length; j++) alvos.push(['REF_QUEBRADA', colecao, i, campo, j]);
     });
   }
-  doc.fontes.forEach((f: D, i: number) => {
-    for (let j = 0; j < (f.itens ?? []).length; j++) alvos.push(['REF_QUEBRADA', 'fontes', i, 'itens', j]);
-  });
   return alvos;
 }
 

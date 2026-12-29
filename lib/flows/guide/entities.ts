@@ -406,7 +406,13 @@ export function deriveGuideEntities(files: GuideFile[], kit: KitRef[], contentRo
         data = { ...base, variavel_tipo: i.tipo, ...strip(i, ['id', 'tipo']) };
         break;
       case 'fonte-guia':
-        data = { ...base, fonte_tipo: i.tipo, ...strip(i, ['id', 'tipo']) };
+        // Entity ids: the page of the role `seguranca` is `seguranca_papel`, because a demand has that id.
+        data = {
+          ...base,
+          fonte_tipo: i.tipo,
+          ...strip(i, ['id', 'tipo']),
+          ...(i.papeis ? { papeis: (i.papeis as string[]).map((x) => resolve(x, ['papel']) as string) } : {}),
+        };
         break;
       case 'tipo-de-artefato': {
         const sub = SUBTIPOS[i.tipo] ?? {};
