@@ -64,3 +64,14 @@ Cada demanda aceita os eixos que mudam pelo menos um passo dela e pode ter um ei
 - [ ] 28. **Eixos novos** já aprovados.
   - [x] Ponto de partida e alcance, na feature (2026-12-29). As 3.456 combinações chegam ao fim e têm regra para cada encontro. O alcance não preenche `jurisdicao`, que é texto livre.
   - [ ] Natureza da mudança, dados, segurança e requisitos: as linhas estão em [analise-feature.md](analise-feature.md). Antes, o teste precisa trocar a lista completa de combinações por pares de opções, porque a conta passa de 100 mil.
+
+## Entrega 2: fluxos em 3D
+
+[Design](design-3d.md). O dono revisa o protótipo no navegador antes de publicar.
+
+- [ ] 29. **Posição dos passos** em `lib/flows/graph/percurso.ts`, sem navegador, com teste em todas as demandas.
+- [ ] 30. **Perspectiva `3d`**: cenário em WebGL, cartões em HTML, câmera e volta ao 2D sem WebGL.
+- [ ] 31. **Lente, contexto e variantes** sobre os cartões, com o que sai descendo e apagando.
+- [ ] 32. **Acesso:** teclado, menos movimento, axe e celular.
+- [ ] 33. **Peso:** limites do design conferidos no `smoke`.
+- [ ] 34. **Revisão do dono** no navegador e publicação.
