@@ -2,6 +2,7 @@
   "name": "sek-mcp",
   "version": "0.0.0",
   "description": "Local MCP server for the Software Engineering Kit: search, read notes and demand flows by id, downloading only what the conversation uses.",
+  "mcpName": "io.github.sayymon/sek-mcp",
   "license": "MIT",
   "type": "module",
   "bin": {
