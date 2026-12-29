@@ -96,11 +96,16 @@ export interface Resposta {
   motivo: string;
   origens: string[];
 }
+export interface Razao {
+  motivo: string;
+  origens: string[];
+}
 export interface Conflito {
   passo: string;
   opcoes: string[];
-  /** `resposta`: two options answer the gateway differently. `corte`: one cuts a step the other uses. `papel`: both change who does it. */
-  tipo: 'resposta' | 'corte' | 'papel';
+  /** `resposta`: two options answer the gateway differently. `mantido`: the first removes the step and the others need it, so it stays.
+   *  `corte`: one cuts a step the other uses. `papel`: both change who does it. */
+  tipo: 'resposta' | 'mantido' | 'corte' | 'papel';
   /** Text of the rule that applies, when there is one. */
   regra?: string;
 }
@@ -112,6 +117,10 @@ export interface Resultado {
   fins: Set<string>;
   /** Steps that left, with the options that take them out. */
   saem: Map<string, string[]>;
+  /** Why each step left: the answers and removals that take it out on their own. Without an entry, only the set of choices does. */
+  razoes: Map<string, Razao[]>;
+  /** Where the flow goes instead of each removed step. */
+  desvios: Map<string, string>;
   respostas: Map<string, Resposta>;
   complementos: Map<string, Item[]>;
   mudancas: Map<string, Item[]>;
@@ -261,8 +270,13 @@ export function aplicarVariantes(
 
   const fora = new Map<string, string>();
   const noLugar = new Map<string, string>();
-  for (const { alvo, delta } of ativos) {
-    if (!('remove' in delta) || necessario(alvo)) continue;
+  for (const { alvo, delta, origem } of ativos) {
+    if (!('remove' in delta)) continue;
+    if (necessario(alvo)) {
+      const usam = [...(usadoPor.get(alvo) ?? [])].filter((o) => o !== origem);
+      if (usam.length) conflitos.push({ passo: alvo, tipo: 'mantido', opcoes: [origem, ...usam], regra: 'necessario' });
+      continue;
+    }
     fora.set(alvo, delta.segue_por ?? porId.get(alvo)?.proximo?.[0]?.para ?? '');
     for (const n of delta.no_lugar ?? []) noLugar.set(n.artefato, n.texto);
   }
@@ -274,18 +288,34 @@ export function aplicarVariantes(
   // The options to blame: those that take the step out on their own, or all that answer or remove when only the set does it.
   const cortes = ativos.filter(({ alvo, delta }) => ('responde' in delta && saidas.get(alvo)?.has(delta.segue_por)) || ('remove' in delta && fora.has(alvo)));
   const autores = [...new Set(cortes.map((a) => a.origem))];
-  if (saem.size)
+  const soCom = (escolhidos: readonly Ativo[]): Set<string> =>
+    andar(
+      new Map(escolhidos.flatMap(({ alvo, delta }) => ('responde' in delta ? [[alvo, new Set([delta.segue_por])] as [string, Set<string>]] : []))),
+      new Map(escolhidos.flatMap(({ alvo, delta }) => ('remove' in delta ? [[alvo, fora.get(alvo) ?? ''] as [string, string]] : []))),
+    );
+  const mesmaEscolha = (a: string, b: string): boolean => eixos.some((e) => e.selecao === 'uma' && a.startsWith(`${e.id}:`) && b.startsWith(`${e.id}:`));
+  const razoes = new Map<string, Razao[]>();
+  if (saem.size) {
     for (const autor of autores) {
-      const seus = cortes.filter((a) => a.origem === autor);
-      const sozinho = andar(
-        new Map(seus.flatMap(({ alvo, delta }) => ('responde' in delta ? [[alvo, new Set([delta.segue_por])] as [string, Set<string>]] : []))),
-        new Map(seus.flatMap(({ alvo, delta }) => ('remove' in delta ? [[alvo, fora.get(alvo) ?? ''] as [string, string]] : []))),
-      );
+      const sozinho = soCom(cortes.filter((a) => a.origem === autor));
       for (const [id, origens] of saem) if (!sozinho.has(id)) origens.push(autor);
     }
+    for (const corte of cortes) {
+      const sozinho = soCom([corte]);
+      for (const id of saem.keys()) {
+        if (sozinho.has(id)) continue;
+        const suas = razoes.get(id) ?? [];
+        const igual = suas.find((r) => r.motivo === corte.delta.motivo);
+        if (!igual) suas.push({ motivo: corte.delta.motivo, origens: [corte.origem] });
+        else if (!igual.origens.includes(corte.origem)) igual.origens.push(corte.origem);
+        razoes.set(id, suas);
+      }
+    }
+  }
   for (const [id, origens] of saem) {
     if (!origens.length) origens.push(...autores);
-    const usam = [...(usadoPor.get(id) ?? [])].filter((o) => !origens.includes(o));
+    // Two options of a single choice only meet when a lane has its own: the choice of the lane wins, so there is nothing to decide.
+    const usam = [...(usadoPor.get(id) ?? [])].filter((o) => !origens.includes(o) && !origens.some((c) => mesmaEscolha(c, o)));
     if (usam.length) conflitos.push({ passo: id, tipo: 'corte', opcoes: [...origens, ...usam] });
   }
 
@@ -328,7 +358,7 @@ export function aplicarVariantes(
     );
   }
 
-  return { base, ficam, fins, saem, respostas, complementos, mudancas, noLugar, conflitos, preenchidas };
+  return { base, ficam, fins, saem, razoes, desvios: fora, respostas, complementos, mudancas, noLugar, conflitos, preenchidas };
 }
 
 export interface ContagemDaEtapa {

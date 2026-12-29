@@ -111,7 +111,10 @@ describe('aplicarVariantes', () => {
     expect(r.saem.size).toBe(0);
     expect(r.noLugar.size).toBe(0);
     expect(r.respostas.get('a_g1')).toMatchObject({ segue_por: 'a_t1', origens: ['camada:tela'] });
-    expect(r.conflitos).toEqual([{ passo: 'a_g1', tipo: 'resposta', opcoes: ['camada:tela', 'camada:servico'], regra: 'necessario' }]);
+    expect(r.conflitos).toEqual([
+      { passo: 'a_g1', tipo: 'resposta', opcoes: ['camada:tela', 'camada:servico'], regra: 'necessario' },
+      { passo: 'a_t2', tipo: 'mantido', opcoes: ['camada:tela', 'camada:servico'], regra: 'necessario' },
+    ]);
   });
 
   it('opens the question again when different answers lose nothing', () => {

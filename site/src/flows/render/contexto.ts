@@ -5,6 +5,7 @@ import { gerarGrafo } from '@lib/flows/graph';
 import { type Condicao, PERGUNTAS_DE_CONTEXTO, type Termo } from '@lib/flows/contexto';
 import { type Html, html, juntar } from '../../common/render/html';
 import { type Ctx, anchor } from '../../common/render/util';
+import { camposDosEixos, dadosDasVariantes, eixosDaDemanda, regrasDasVariantes } from './variantes';
 
 type Regra = { quando: Condicao; motivo: string; risco: string; recomendacao: string; fontes: string[] };
 type No = { id: string; rotulo?: string; dispensavel_quando?: Regra[] };
@@ -18,7 +19,8 @@ export function secaoDeContexto(ctx: Ctx, demandaId: string): Html {
   const regras = gerarGrafo(ctx.doc() as Parameters<typeof gerarGrafo>[0], demandaId).nos.flatMap((n) =>
     (porId.get(n.id)?.dispensavel_quando ?? []).map((regra) => ({ id: n.id, rotulo: n.rotulo, regra })),
   );
-  if (!regras.length) return html``;
+  const eixos = eixosDaDemanda(ctx, demandaId);
+  if (!regras.length && !eixos.length) return html``;
   const usadas = new Set(regras.flatMap(({ regra }) => termos(regra).map((t) => t.var)));
   const variaveis = PERGUNTAS_DE_CONTEXTO.filter((id) => usadas.has(id)).flatMap((id) => doc.variaveis.filter((v) => v.id === id));
   const guia = ctx.locale === 'pt-BR' ? html`` : html` lang="pt-BR"`;
@@ -51,15 +53,21 @@ export function secaoDeContexto(ctx: Ctx, demandaId: string): Html {
       'flow.contexto.ver',
     )}</button></details></li>`;
   });
-  return html`<aside class="block contexto" id="flow-menu" data-contexto data-texto-dispensado="${ctx.t('flow.contexto.dispensado')}"><div class="contexto__topo"><h2>${ctx.t(
-    's.contexto',
-  )}</h2><button type="button" data-menu-fechar hidden>${ctx.t('flow.menu.fechar')}</button></div><p role="status" class="contexto__aviso" data-contexto-aviso hidden></p><ul class="contexto__escolhas" data-contexto-escolhas aria-label="${ctx.t(
-    'flow.contexto.escolhas',
-  )}" hidden></ul><div class="contexto__resumo"><p role="status" data-contexto-resumo></p><button type="button" data-contexto-limpar hidden>${ctx.t(
-    'flow.contexto.limpar',
-  )}</button></div><form data-contexto-form hidden>${campos}</form><div data-contexto-aplicaveis hidden><h3>${ctx.t(
+  // The variants come first: they change the flow, and the context then says what is left to skip.
+  const variantes = eixos.length
+    ? html`${dadosDasVariantes(ctx, demandaId, eixos)}${camposDosEixos(ctx, eixos)}<div data-variantes-etapa hidden></div><p role="status" class="contexto__aviso" data-variantes-contradicao hidden></p><section data-mudancas hidden></section>`
+    : html``;
+  const resumo = html`<p role="status" data-contexto-resumo></p>`;
+  const doContexto = html`${eixos.length > 0 && html`<h3 data-contexto-titulo hidden>${ctx.t('flow.variantes.contexto')}</h3>${resumo}`}<form data-contexto-form hidden>${campos}</form><div data-contexto-aplicaveis hidden><h3>${ctx.t(
     'flow.contexto.aplicaveis',
   )}</h3><ul></ul></div><details data-contexto-todas open><summary>${ctx.t('flow.contexto.todas')}</summary><p class="muted">${ctx.t(
     'flow.contexto.intro',
-  )}</p><ul>${itens}</ul></details></aside>`;
+  )}</p><ul>${itens}</ul></details>`;
+  return html`<aside class="block contexto" id="flow-menu" data-contexto data-texto-dispensado="${ctx.t('flow.contexto.dispensado')}"><div class="contexto__topo"><h2>${ctx.t(
+    eixos.length ? 'flow.variantes.titulo' : 's.contexto',
+  )}</h2><button type="button" data-menu-fechar hidden>${ctx.t('flow.menu.fechar')}</button></div><p role="status" class="contexto__aviso" data-contexto-aviso hidden></p><ul class="contexto__escolhas" data-contexto-escolhas aria-label="${ctx.t(
+    'flow.contexto.escolhas',
+  )}" hidden></ul><div class="contexto__resumo">${eixos.length ? html`<p role="status" data-variantes-resumo></p>` : resumo}<button type="button" data-contexto-limpar hidden>${ctx.t(
+    'flow.contexto.limpar',
+  )}</button></div>${variantes}${regras.length > 0 && doContexto}${eixos.length > 0 && regrasDasVariantes(ctx, demandaId, eixos)}</aside>`;
 }

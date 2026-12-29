@@ -31,7 +31,7 @@ Todo id citado precisa existir no catálogo ou na própria demanda. Por exemplo,
 
 ## Criar uma variante
 
-Uma variante diz só o que muda em relação à demanda base. Criar um eixo ou uma opção não exige mexer em código.
+Uma variante diz só o que muda em relação à demanda base. Criar um eixo ou uma opção não exige mexer em código, só no conteúdo e nos nomes da interface.
 
 1. Escreva o eixo em `content/guide/variantes/<eixo>.yaml`. Use `selecao: uma` ou `selecao: varias`.
 2. Em cada opção, liste os `deltas`, sempre com `motivo` e `fontes` (técnica do guia ou nota do kit):
@@ -45,7 +45,8 @@ Uma variante diz só o que muda em relação à demanda base. Criar um eixo ou u
 | `muda` + `item` + `texto` | Troca quem faz (`papel`), quem aprova (`aprova`) ou como se faz |
 
 3. Acrescente o id do eixo em `eixos_aceitos` da demanda.
-4. Rode `npm run validate`. Ele testa cada opção e cada par: o fluxo chega ao fim, nenhum passo indispensável sai e nenhum conflito fica sem regra.
+4. Ponha os nomes do eixo e das opções em `site/src/common/i18n/pt-BR.json` e `en.json`, nas chaves `flow.eixo.<eixo>` e `flow.eixo.<eixo>.<opcao>`. Um teste confere que o português é igual ao guia.
+5. Rode `npm run validate`. Ele testa cada opção e cada par: o fluxo chega ao fim, nenhum passo indispensável sai e nenhum conflito fica sem regra.
 
 O delta aponta para o id do passo. Se o passo é de uma raia comum, a mesma regra vale para toda demanda que aceita o eixo.
 

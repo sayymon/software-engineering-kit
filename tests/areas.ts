@@ -46,6 +46,7 @@ export const AREAS_DE_TESTE = {
       'contexto.spec.ts',
       'link-da-configuracao.spec.ts',
       'menu-da-demanda.spec.ts',
+      'variantes.spec.ts',
       'lente-papel.spec.ts',
       'demanda-troca.spec.ts',
       'diagrama-ids.spec.ts',
