@@ -1,0 +1,8 @@
+---
+// SPDX-License-Identifier: MIT
+// Icons of the site for the browser tab and the phone's home screen (spec identidade-visual). Every page that writes its own document head uses it.
+import { siteBase } from '../kit';
+const base = siteBase();
+---
+<link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+<link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />

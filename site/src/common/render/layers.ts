@@ -274,7 +274,7 @@ export function renderHome(ctx: Ctx): Html {
   )}"><ol>${indicador}</ol></nav>${cena(
     'apresentacao',
     '230vh',
-    html`<div class="hero-marca"><p class="eyebrow">${t('site.tagline')}</p><h1 class="hero-title" id="titulo-apresentacao" data-hero-title><span class="hero-title-text">${t(
+    html`<div class="hero-marca"><img class="marca-simbolo" src="${ctx.base}/favicon.svg" alt="" width="64" height="64"><p class="eyebrow">${t('site.tagline')}</p><h1 class="hero-title" id="titulo-apresentacao" data-hero-title><span class="hero-title-text">${t(
       'site.title',
     )}</span></h1><p class="lede">${t('home.lede')}</p></div><div class="hero-actions"><form class="search-box hero-search" role="search" action="${ctx.href(
       'search',
