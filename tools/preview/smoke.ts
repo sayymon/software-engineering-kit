@@ -107,6 +107,7 @@ function probes(index: SiteIndex): Probe[] {
   };
   const tool = first('ferramenta');
   const pattern = first('padrao');
+  const antipattern = first('antipadrao');
   const algo = first('algoritmo');
   const stack = first('stack');
   const guide = first('guia-pratico', (id) => id === 'criar_site');
@@ -129,6 +130,7 @@ function probes(index: SiteIndex): Probe[] {
     { kind: 'tool', route: tool.route, expect: [`<h1>`, 'data-tipo="ferramenta"'] },
     { kind: 'category', route: category.route, expect: ['data-tipo="categoria"'] },
     { kind: 'pattern', route: pattern.route, expect: ['data-tipo="padrao"'] },
+    { kind: 'antipattern', route: antipattern.route, expect: ['data-tipo="antipadrao"'] },
     { kind: 'algorithm', route: algo.route, expect: ['class="complexity"', '<pre'] },
     { kind: 'stack', route: stack.route, expect: ['class="checklist"'] },
     { kind: 'guide', route: guide.route, expect: ['data-island="mermaid"', 'vendor/mermaid/mermaid.min.js', 'mermaid-source'] },

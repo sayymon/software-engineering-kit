@@ -26,7 +26,7 @@ plataformas:
 linguagens:
   - java
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande

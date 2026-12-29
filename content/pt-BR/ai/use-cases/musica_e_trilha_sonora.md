@@ -16,7 +16,7 @@ criteriosDesempate:
   - lock-in
 criterioPadrao: lock-in
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
 segmentos:

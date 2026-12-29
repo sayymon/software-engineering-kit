@@ -18,25 +18,13 @@ quando_usar:
 quando_evitar:
   - Quando o banco ou o provedor não expõe o log de transações
   - Volumes pequenos em que um job periódico basta
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: ms_log_tailing
     tipo: artigo
     titulo: "Pattern: Transaction log tailing (microservices.io)"
     link: https://microservices.io/patterns/data/transaction-log-tailing.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_patterns_index
-    tipo: artigo
-    titulo: Cloud design patterns (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
@@ -53,6 +41,14 @@ tradeoffs:
 consequencias:
   - Mudanças de esquema precisam de estratégia de compatibilidade nos consumidores
   - O atraso de replicação vira métrica de produção
+sinais:
+  compensa:
+    - "Outro sistema precisa do dado e o de origem não pode ser alterado"
+    - "A cópia noturna já não atende o atraso aceito"
+    - "A comparação entre sistemas acha mudanças perdidas"
+  nao_compensa:
+    - "A cópia diária basta"
+    - "O consumidor precisa da intenção de negócio, e não da linha que mudou"
 padroes:
   - "[[arquitetura_orientada_a_eventos|Arquitetura Orientada a Eventos]]"
   - "[[cqrs|CQRS]]"

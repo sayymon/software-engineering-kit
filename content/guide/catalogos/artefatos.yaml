@@ -6,6 +6,13 @@ artefatos:
     tipo: sinal
     subtipo: alerta
     status: rascunho
+  - id: relatos_agrupados
+    nome: "Relatos agrupados"
+    descricao: "Quantos clientes relataram, desde quando, por quais canais, o que dizem com as palavras deles e dois ou três exemplos com os dados pessoais mascarados"
+    exemplo: "12 clientes desde 14h01, por chat e telefone: a tela fica branca ao pagar. Exemplos nos chamados 311, 314 e 320"
+    tipo: sinal
+    subtipo: alerta
+    status: rascunho
   - id: alerta_triado
     nome: "Alerta triado"
     descricao: "Alerta com a triagem inicial feita"
@@ -166,7 +173,7 @@ artefatos:
     status: rascunho
   - id: quadro_do_programa
     nome: "Quadro do programa"
-    descricao: "Quadro com as entregas de cada time por iteração, as dependências entre times e os marcos do PI"
+    descricao: "Quadro com as entregas de cada time por iteração, os registros de dependência entre times e os marcos do PI"
     exemplo: "11 dependências; a API de cupons do time B é pré-requisito do checkout na iteração 2"
     tipo: diagrama
     subtipo: quadro
@@ -177,6 +184,13 @@ artefatos:
     exemplo: "Atraso da API de cupons: mitigado (ordem das histórias trocada); dona é a tech lead do checkout"
     tipo: documento
     subtipo: analise
+    status: rascunho
+  - id: metricas_de_fluxo
+    nome: "Métricas de fluxo"
+    descricao: "Tempo de entrega, vazão, trabalho em progresso, idade dos itens em andamento e previsibilidade (valor entregue sobre o valor planejado), com a tendência de cada uma"
+    exemplo: "Tempo de entrega de 85% dos itens: 9 dias, eram 12. Vazão: 7 por semana. Em progresso: 11. Item mais velho: 21 dias. Previsibilidade do PI: 82%"
+    tipo: documento
+    subtipo: relatorio
     status: rascunho
   - id: impacto_no_sla
     nome: "Impacto no SLA"
@@ -226,6 +240,13 @@ artefatos:
     exemplo: "A tarefa 3 (API de validação) depende da tarefa 1 (tabela de cupons)"
     tipo: documento
     subtipo: analise
+    status: rascunho
+  - id: dependencia_entre_times
+    nome: "Dependência entre times"
+    descricao: "Um registro por dependência: time que pede, time que entrega, o que é entregue, data de necessidade, dono no time que entrega, estado (pedida, aceita, em andamento, entregue, em risco ou recusada) e o risco ligado a ela. Num programa, mudar a data ou recusar vira risco do PI"
+    exemplo: "Checkout pede a Cupons a API de validação até 12/03. Dono: tech lead de Cupons. Estado: aceita. Risco ligado: atraso da API, mitigado"
+    tipo: documento
+    subtipo: registro
     status: rascunho
   - id: decisoes_bloqueantes
     nome: "Decisões bloqueantes"
@@ -405,11 +426,11 @@ artefatos:
     status: rascunho
   - id: aviso_de_correcao
     nome: "Aviso de correção"
-    descricao: "Mensagem a quem reportou e ao suporte com a causa, a correção e a versão em que saiu"
-    exemplo: "Corrigimos o erro ao aplicar cupom expirado na versão 4.12.1; agora aparece a mensagem de cupom inválido"
+    descricao: "Nota ao suporte com a causa em linguagem simples, a versão em que a correção saiu, como o cliente confirma e se precisa fazer algo"
+    exemplo: "Cupom expirado agora mostra a mensagem de cupom inválido, desde a versão 4.12.1. O cliente só precisa abrir a página de novo"
     tipo: acao
     subtipo: comunicacao
-    destinatarios: [suporte, stakeholder]
+    destinatarios: [suporte]
     status: rascunho
   - id: suite_de_regressao_core
     nome: "Suíte de regressão das funcionalidades core"
@@ -427,7 +448,7 @@ artefatos:
     status: rascunho
   - id: resposta_ao_relator
     nome: "Resposta ao relator"
-    descricao: "Explicação enviada a quem reportou, com a referência ao requisito"
+    descricao: "Mensagem a quem reportou sobre o andamento do relato: recebido, comportamento esperado, já conhecido, virou pedido de melhoria, priorizado, sem previsão, não reproduzido ou corrigido"
     exemplo: "Esse comportamento está previsto no requisito RF-09: o cupom vale só para o primeiro pagamento"
     tipo: acao
     subtipo: comunicacao
@@ -532,6 +553,13 @@ artefatos:
     exemplo: "Retorno de 4% de recompra em 6 meses, custo de 2 sprints, risco baixo"
     tipo: documento
     subtipo: analise
+    status: rascunho
+  - id: prd
+    nome: "Documento de requisitos de produto (PRD)"
+    descricao: "Uma ou duas páginas com o problema, o público, a métrica de sucesso, o que entra e o que fica fora, as hipóteses, os riscos e as perguntas abertas. O caso de negócio diz se vale o dinheiro; o escopo diz só o que entra; os requisitos detalham cada regra. O PRD junta o porquê e o quê num lugar só"
+    exemplo: "Cupom recorrente: quem volta a comprar perde o cupom antigo. Público: 8 mil recorrentes. Meta: recompra de 18% para 20%. Fora: assinaturas. Hipótese: o cupom visível no checkout aumenta a recompra. Pergunta: vale na troca?"
+    tipo: documento
+    subtipo: especificacao
     status: rascunho
   - id: metricas_de_sucesso
     nome: "Métricas de sucesso"
@@ -716,8 +744,8 @@ artefatos:
     status: rascunho
   - id: requisitos_de_ia
     nome: Requisitos de IA
-    descricao: Casos de avaliação, limiar de aceite, custo por chamada, plano B e riscos de alucinação e fornecedor
-    exemplo: Aceite com 90% de sugestões válidas em 50 casos; fallback para regra fixa
+    descricao: Casos de avaliação e limiar de aceite pelo intervalo, custo por chamada, latência, versão fixada do modelo e o que fazer quando ela for aposentada, plano B, conteúdo de fora que o modelo lê, ações que pedem aprovação e riscos de alucinação e fornecedor
+    exemplo: "Aceite quando o limite inferior passa de 90% em 140 casos; resposta em até 2 s em 95% das chamadas; o modelo lê a descrição do produto, escrita por terceiros; cupom acima de 30% pede aprovação; fallback para regra fixa"
     tipo: documento
     subtipo: especificacao
     status: rascunho
@@ -730,8 +758,8 @@ artefatos:
     status: rascunho
   - id: mapa_de_contextos
     nome: Mapa de contextos
-    descricao: Contextos delimitados, donos, linguagem ubíqua e integrações entre eles
-    exemplo: Promoções consome eventos de Pedidos
+    descricao: Contextos delimitados, dono de cada um, tipo de relação e direção entre eles
+    exemplo: Promoções (time de Crescimento) consome eventos de Pedidos (time de Checkout), que é o fornecedor
     tipo: diagrama
     subtipo: contextos
     status: rascunho
@@ -895,10 +923,45 @@ artefatos:
     status: rascunho
   - id: plano_de_testes
     nome: Plano de testes
-    descricao: Critérios de aceite ligados aos testes e à pirâmide
-    exemplo: 14 critérios, 144 testes na pirâmide
+    descricao: "Escopo, abordagem, critérios de entrada e de saída, riscos e ambientes, com cada critério de aceite ligado ao seu teste"
+    exemplo: "Escopo: cupom no checkout. Entrada: PRs integrados e massa pronta. Saída: 14 critérios com teste verde e nenhum defeito alto aberto. Risco: fuso horário. Ambiente: QA"
     tipo: documento
     subtipo: plano
+    status: rascunho
+  - id: charter_de_exploracao
+    nome: "Missão da sessão exploratória"
+    descricao: "Uma frase com o que explorar, com que recursos e para descobrir o quê, mais o tempo fixo da sessão"
+    exemplo: "Explorar o cupom no checkout com datas limite e dois fusos, para descobrir recusas sem motivo; 45 minutos"
+    tipo: documento
+    subtipo: plano
+    status: rascunho
+  - id: notas_de_sessao
+    nome: "Notas da sessão exploratória"
+    descricao: "O que foi coberto, os defeitos, as perguntas, os riscos e o que ficou sem ver"
+    exemplo: "Coberto: validade e fuso. 1 defeito (cupom vence um dia antes no fuso do leste). Pergunta: o cupom vale na troca? Não visto: compra por aplicativo"
+    tipo: documento
+    subtipo: registro
+    status: rascunho
+  - id: massa_de_dados_de_teste
+    nome: "Massa de dados de teste"
+    descricao: "Os dados que os testes usam: de onde vêm, como são criados e apagados, e a prova de que nenhum dado pessoal real entrou"
+    exemplo: "40 compradores fictícios gerados por código, um para cada classe de regra; recriados a cada execução"
+    tipo: documento
+    subtipo: registro
+    status: rascunho
+  - id: registro_de_quarentena
+    nome: "Registro de quarentena de testes"
+    descricao: "Testes instáveis fora da suíte que bloqueia: teste, causa provável, dono e prazo para corrigir ou apagar"
+    exemplo: "Checkout com cupom: falha 1 em 12 por espera fixa; dona: Ana; corrigir ou apagar até 14/03"
+    tipo: documento
+    subtipo: registro
+    status: rascunho
+  - id: relatorio_de_teste
+    nome: "Relatório de teste"
+    descricao: "O que foi testado, o que não foi e por quê, defeitos abertos por severidade, riscos que sobraram e a recomendação de liberar ou não"
+    exemplo: "Cobrança e desconto cobertos; aplicativo não testado por falta de aparelho; 0 defeito alto e 2 baixos; recomendação: liberar"
+    tipo: documento
+    subtipo: relatorio
     status: rascunho
   - id: resultado_dos_testes
     nome: Resultado dos testes da feature
@@ -930,8 +993,8 @@ artefatos:
     status: rascunho
   - id: evals
     nome: "Evals"
-    descricao: "Conjunto de casos, métricas e limiares que avalia um comportamento probabilístico. É o mesmo artefato em dois contextos: a IA aplicada numa feature e os agentes que constroem a entrega"
-    exemplo: "120 casos com resposta esperada, limiar de 90% de acerto, até 2% de alucinação e custo médio abaixo do orçamento"
+    descricao: "Conjunto de casos, métricas e limiares que avalia um comportamento probabilístico. É o mesmo artefato em dois contextos: a IA aplicada numa feature e os agentes que constroem a entrega. Registra o número de casos por tipo, a parte reservada, os casos com instrução plantada, o limiar e a versão do modelo e do prompt"
+    exemplo: "140 casos com resposta esperada, 20 deles com instrução plantada num documento; aceite quando o limite inferior do intervalo passa de 90% de acerto; custo médio abaixo do orçamento"
     tipo: teste
     subtipo: evals
     variantes:
@@ -946,8 +1009,8 @@ artefatos:
     status: rascunho
   - id: resultado_dos_evals
     nome: Resultado dos evals
-    descricao: Qualidade, alucinação, custo e latência medidos
-    exemplo: 92% válidas, zero cupons inventados
+    descricao: Taxa observada com o intervalo de confiança, limiar, alucinação, latência, custo da rodada, versão do modelo e do prompt e data
+    exemplo: "140 casos, 95% válidas (90,0% a 97,6%), limiar de 90%: aceito. Zero cupons inventados, 1,8 s no pior 5%, versão de prompt 14, 12/03"
     tipo: documento
     subtipo: relatorio
     status: rascunho
@@ -971,6 +1034,27 @@ artefatos:
     exemplo: Nenhum achado alto ou crítico; uma dependência média corrigida
     tipo: documento
     subtipo: relatorio
+    status: rascunho
+  - id: modelo_de_ameacas
+    nome: "Modelo de ameaças"
+    descricao: "Escopo, fluxo de dados com as fronteiras de confiança, ameaças por categoria, controle de cada uma, teste que prova o controle, risco que sobrou e data da próxima revisão"
+    exemplo: "Recuperação de senha: 6 ameaças, 6 controles, 5 testes automáticos e 1 item de revisão; risco que sobrou: aviso por e-mail pode demorar; revisão em junho"
+    tipo: documento
+    subtipo: analise
+    status: rascunho
+  - id: politica_de_prazos_de_correcao
+    nome: "Política de prazos de correção"
+    descricao: "Tabela com o prazo máximo de correção por severidade ajustada e quem pode aceitar o risco em cada faixa. O time define os prazos com quem responde pelo negócio"
+    exemplo: "Uma linha por faixa, de crítica a baixa: prazo combinado, quem é avisado quando ele vence e quem aprova uma exceção"
+    tipo: documento
+    subtipo: especificacao
+    status: rascunho
+  - id: aceite_de_risco
+    nome: "Aceite de risco"
+    descricao: "Achado, severidade ajustada, justificativa de negócio, controle que reduz o risco enquanto isso, dono do risco (uma pessoa, não um time), quem aprovou, validade e o que faz reavaliar antes"
+    exemplo: "Falha alta num relatório interno: acesso restrito à rede da empresa como controle; dona do risco: PM de Relatórios; aprovado pelo patrocinador; vale até 30/04"
+    tipo: documento
+    subtipo: registro
     status: rascunho
   - id: relatorio_de_custo
     nome: "Relatório de custo"
@@ -1087,6 +1171,8 @@ artefatos:
     status: rascunho
   - id: definition_of_done
     nome: Definition of Done
+    glossario: true
+    aliases: ["DoD"]
     descricao: 'Mínimo para considerar pronto: critérios de aceite, gates de qualidade e segurança, requisitos cobertos por testes'
     exemplo: Critérios atendidos, gates de qualidade e segurança aprovados, requisitos funcionais e não funcionais cobertos por testes
     tipo: documento
@@ -1230,6 +1316,27 @@ artefatos:
     tipo: documento
     subtipo: relatorio
     status: rascunho
+  - id: verificacao_pos_aplicacao
+    nome: "Verificação pós-aplicação"
+    descricao: "O que foi conferido depois de aplicar a mudança de infraestrutura: simulação sem diferença, recurso saudável, acessos certos e resultado igual ao do plano"
+    exemplo: "Simulação vazia; réplica saudável e com 2 segundos de atraso; só o serviço de pedidos tem acesso; igual ao plano"
+    tipo: documento
+    subtipo: registro
+    status: rascunho
+  - id: registro_de_drift
+    nome: "Registro de drift"
+    descricao: "Diferença achada entre o ambiente e o código, com quem mudou, por quê, a decisão, o dono e o prazo"
+    exemplo: "Regra de rede aberta à mão no incidente de ontem; desfazer; dona: plataforma; prazo: hoje"
+    tipo: documento
+    subtipo: registro
+    status: rascunho
+  - id: decisao_de_produto
+    nome: "Decisão de produto"
+    descricao: "O que foi decidido depois da validação (seguir, iterar, pivotar ou encerrar), o dado que sustenta, o que se aprendeu e o próximo passo"
+    exemplo: "Iterar: recompra foi a 19%, abaixo dos 20%. Quem viu o cupom recomprou; metade não viu. Próximo: mostrar o cupom no carrinho"
+    tipo: documento
+    subtipo: registro
+    status: rascunho
   - id: escopo_da_feature
     nome: Escopo da feature
     descricao: O que entra, a prioridade e o que fica fora do escopo
@@ -1244,3 +1351,11 @@ artefatos:
     tipo: documento
     subtipo: checklist
     status: rascunho
+  - id: politica_de_orcamento_de_erro
+    nome: "Política de orçamento de erro"
+    descricao: "O que o time faz quando a margem de falha do serviço acaba, quem decide e quais mudanças continuam permitidas"
+    exemplo: "Ao esgotar, só correção urgente e de segurança; volta ao normal quando o serviço cumpre o objetivo; o gerente de engenharia decide em caso de discordância"
+    tipo: documento
+    subtipo: guia
+    status: rascunho
+    publico: false

@@ -18,19 +18,13 @@ quando_usar:
 quando_evitar:
   - Dependências simples e diretas
   - Cascatas de notificações difíceis de rastrear e de controlar ordem
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_observer
     tipo: artigo
     titulo: Observer (refactoring.guru)
     link: https://refactoring.guru/design-patterns/observer
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_gof
-    tipo: livro
-    titulo: "Design Patterns: Elements of Reusable Object-Oriented Software (Gamma, Helm, Johnson, Vlissides)"
-    link: https://www.pearson.com/en-us/subject-catalog/p/design-patterns-elements-of-reusable-object-oriented-software/P200000009480
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

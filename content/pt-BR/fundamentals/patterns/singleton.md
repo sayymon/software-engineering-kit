@@ -16,19 +16,13 @@ quando_usar:
 quando_evitar:
   - Quando o estado global dificulta testes e paralelismo
   - Quando uma instância injetada resolve sem acesso global
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_singleton
     tipo: artigo
     titulo: Singleton (refactoring.guru)
     link: https://refactoring.guru/design-patterns/singleton
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_gof
-    tipo: livro
-    titulo: "Design Patterns: Elements of Reusable Object-Oriented Software (Gamma, Helm, Johnson, Vlissides)"
-    link: https://www.pearson.com/en-us/subject-catalog/p/design-patterns-elements-of-reusable-object-oriented-software/P200000009480
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

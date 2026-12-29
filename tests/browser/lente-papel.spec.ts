@@ -209,7 +209,7 @@ test('caminho mínimo: liga sem papel, cruza com o papel na lista, e o Voltar de
   await expect(botao).toHaveAttribute('aria-pressed', 'true');
   await expect(botao).toHaveCSS('background-color', 'rgb(255, 176, 0)');
   await expect(page).toHaveURL(/min=1/);
-  await expect(page.locator('.flow-lente__status')).toHaveText('Caminho mínimo: 20 de 40 tarefas');
+  await expect(page.locator('.flow-lente__status')).toHaveText('Caminho mínimo: 23 de 44 tarefas');
   await expect(page.locator('.flow-lente__nota')).toContainText('Bug corrigido, verificado e fechado');
   await page.goBack();
   await expect(botao).toHaveAttribute('aria-pressed', 'false');

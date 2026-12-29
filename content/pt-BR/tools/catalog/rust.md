@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - rust
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -70,7 +70,7 @@ Linguagem de sistemas com foco em performance e segurança de memória sem colet
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** rust
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

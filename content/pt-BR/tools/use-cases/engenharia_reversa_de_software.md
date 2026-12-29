@@ -15,7 +15,7 @@ criteriosDesempate:
   - lock-in
 criterioPadrao: privacidade-de-dados
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande

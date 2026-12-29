@@ -17,27 +17,8 @@ quando_usar:
 quando_evitar:
   - Fluxos longos com muitas ramificações, em que o caminho fica difícil de seguir
   - Processos que exigem auditoria centralizada do estado
-status: revisado
+status: rascunho
 publico: false
-fontes:
-  - id: ms_saga
-    tipo: artigo
-    titulo: "Pattern: Saga (microservices.io)"
-    link: https://microservices.io/patterns/data/saga.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_saga
-    tipo: artigo
-    titulo: Saga distributed transactions pattern (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/saga
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: fowler_event_driven
-    tipo: artigo
-    titulo: What do you mean by "Event-Driven"? (Martin Fowler)
-    link: https://martinfowler.com/articles/201701-event-driven.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"
@@ -51,6 +32,13 @@ tradeoffs:
 consequencias:
   - Observabilidade com correlation id vira requisito
   - Mudar o fluxo exige alterar vários serviços
+sinais:
+  compensa:
+    - "O processo tem poucos passos e cada serviço sabe o que fazer"
+    - "Os times querem evoluir sem um ponto central"
+  nao_compensa:
+    - "Ninguém consegue dizer em que passo está um pedido"
+    - "Um serviço precisa conhecer eventos de quase todos os outros"
 padroes:
   - "[[arquitetura_orientada_a_eventos|Arquitetura Orientada a Eventos]]"
   - "[[event_sourcing|Event Sourcing]]"
@@ -74,3 +62,4 @@ tags:
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]
+- **Evita:** [[saga_sem_idempotencia|Saga sem idempotência]]

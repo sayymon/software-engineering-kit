@@ -23,12 +23,6 @@ fontes:
     link: https://doi.org/10.1145/258533.258660
     status_revisao: pendente
     proxima_revisao: 2027-12-02
-  - id: ddia
-    tipo: livro
-    titulo: Designing Data-Intensive Applications
-    link: https://dataintensive.net/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
 dataVerificacao: 2026-12-02
 tags:
   - fundamentos

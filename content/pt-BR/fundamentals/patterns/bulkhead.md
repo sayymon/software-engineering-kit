@@ -18,25 +18,13 @@ quando_usar:
 quando_evitar:
   - Sistemas pequenos com uma única dependência
   - Quando o isolamento fragmenta recursos escassos a ponto de desperdiçá-los
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: azure_bulkhead
     tipo: artigo
     titulo: Bulkhead pattern (Azure Architecture Center)
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: aws_reliability
-    tipo: artigo
-    titulo: Reliability pillar (AWS Well-Architected Framework)
-    link: https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
@@ -51,6 +39,13 @@ tradeoffs:
 consequencias:
   - Os limites de cada compartimento precisam de métricas de saturação
   - Combina com Circuit Breaker e Timeout
+sinais:
+  compensa:
+    - "Uma função secundária consome todas as conexões e derruba a principal"
+    - "Clientes ou funções têm importância diferente"
+  nao_compensa:
+    - "Existe uma só dependência"
+    - "A divisão deixaria cada parte pequena demais para o pico"
 padroes:
   - "[[circuit_breaker|Circuit Breaker]]"
   - "[[load_shedding|Load Shedding]]"

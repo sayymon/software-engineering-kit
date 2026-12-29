@@ -1,0 +1,62 @@
+id: jornada_primeiros_passos
+tipo: jornada
+source_hash: 2bcbeabb27cf9958c46af7bbad47335b7da02d9c262165fd53021302ad459c6a
+nome: First steps in software engineering
+descricao: From a working setup to the first delivered demand, in nine steps with exit criteria
+etapas:
+  - id: ambiente
+    titulo: Working environment
+    descricao: Get the editor and version control ready, and understand what each command does.
+    pronto_quando:
+      - I opened a project in the editor, ran it and stopped at a breakpoint
+      - I made three commits whose messages say why
+      - I solved a conflict I created myself
+  - id: codigo
+    titulo: Readable code
+    descricao: Write for whoever reads it later, including you.
+    pronto_quando:
+      - The project formats and lints the code with one command
+      - I renamed and split a function until it needed no comment
+  - id: testes
+    titulo: Tests
+    descricao: Know that it works before someone finds out it does not.
+    pronto_quando:
+      - I have unit tests for a rule, with the common case, the edge and the error
+      - I saw a test fail for the right reason before it passed
+  - id: http
+    titulo: HTTP and APIs
+    descricao: Understand the conversation between the parts of a system.
+    pronto_quando:
+      - I published a small API with well-defined create, read and error responses
+      - I explained what happens when the same request arrives twice
+  - id: dados
+    titulo: Data
+    descricao: Ask the database for what you need, safely.
+    pronto_quando:
+      - I wrote a query with a join and a grouping and checked the total by hand
+      - No query in my project mixes its text with what a person typed
+  - id: depurar
+    titulo: Debugging
+    descricao: Find the cause with method, not luck.
+    pronto_quando:
+      - I reproduced a defect with the smallest possible case
+      - I fixed the cause and left a test that failed before
+  - id: revisao
+    titulo: Reviewed change
+    descricao: Ask for and receive reviews as part of the work.
+    pronto_quando:
+      - I opened a change about one subject, with a description and a test
+      - I answered every review comment
+      - I reviewed another person's change and learned something from it
+  - id: seguranca
+    titulo: Basic security
+    descricao: Avoid the mistakes that happen most often.
+    pronto_quando:
+      - There is no secret in my repository or in its history
+      - I updated a dependency with a known vulnerability
+  - id: demanda
+    titulo: The first demand
+    descricao: Take a fix from report to delivery, following the flow of the kit.
+    pronto_quando:
+      - I fixed a real defect following the flow, with the cause on record
+      - I can tell who decides at each point of the flow

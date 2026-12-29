@@ -30,7 +30,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -75,7 +75,7 @@ Diagramas como código em Markdown, renderizados no [[github|GitHub]] e no [[obs
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, windows, macos, linux
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

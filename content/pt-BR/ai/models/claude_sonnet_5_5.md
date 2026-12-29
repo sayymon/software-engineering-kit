@@ -47,13 +47,11 @@ casosDeUso:
   - "[[revisao_de_codigo|Revisão de código]]"
   - "[[construcao_de_agentes|Construção de agentes]]"
   - "[[geracao_de_conteudo|Geração de conteúdo]]"
-  - "[[construcao_de_agentes|Construção de agentes]]"
   - "[[redacao_e_copywriting|Redação e copywriting]]"
   - "[[contratos_e_documentos_juridicos|Contratos e documentos jurídicos]]"
   - "[[depuracao_e_correcao_de_bugs|Depuração e correção de bugs]]"
   - "[[analise_de_documentos_e_imagens|Análise de documentos e imagens]]"
   - "[[analise_de_sentimento|Análise de sentimento]]"
-  - "[[assistente_de_voz_em_tempo_real|Assistente de voz em tempo real]]"
   - "[[atendimento_e_suporte|Atendimento e suporte]]"
   - "[[automacao_de_desenvolvimento|Automação de desenvolvimento]]"
   - "[[automacao_de_processos|Automação de processos]]"
@@ -89,10 +87,6 @@ destaques:
   - casoDeUso: analise_de_sentimento
     variacao: sentimento-redes-sociais
     nivel: qualidade-maxima
-    criterio: não verificado
-  - casoDeUso: assistente_de_voz_em_tempo_real
-    variacao: voz-tutor-idiomas
-    nivel: custo-beneficio
     criterio: não verificado
   - casoDeUso: atendimento_e_suporte
     variacao: suporte-qualidade-sentimento

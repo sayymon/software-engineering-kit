@@ -158,17 +158,28 @@ Notas e catálogo:
 ## Tarefas
 
 - [ ] T1. Gravar a linha de base com data: `npm run relatorio:fluxos -- --json` para feature, segurança, bug e incidente, contagem de `cf_seguranca_de_codigo` e das 18 ferramentas de `seguranca_codigo`. _S11_. Pronto: números desta seção conferidos ou corrigidos no PR.
-- [ ] T2. Reescrever `threat_modeling.md` e ajustar `tec_modelagem_de_ameacas`. _S4_. Pronto: nota com as quatro perguntas, STRIDE com propriedade violada, três fontes com data; `npm run validate` verde.
-- [ ] T3. Técnicas: criar `tec_requisitos_de_seguranca_verificaveis` e `tec_priorizacao_por_exploracao`; completar `como_aplicar` e `resultado_esperado` de `tec_analise_estatica`, `tec_analise_de_dependencias`, `tec_varredura_de_segredos` e `tec_dast`. _S1, S3, S5_. Pronto: `npm run ids:lock` sem pendência; check `nivel` sem ferramenta nem empresa no texto.
-- [ ] T4. Artefatos `modelo_de_ameacas`, `politica_de_prazos_de_correcao` e `aceite_de_risco`, e variáveis `trata_dados_pessoais` e `dados_pessoais_no_alcance`. Ler a fonte dos prazos e gravar com data, ou marcar "não verificado". _S2, S6, S7, S8_. Pronto: ids travados; os campos de cada artefato entregues à `artefatos-utilizaveis` para o modelo copiável.
-- [ ] T5. Feature: `feat_spc_t2_st5`, `feat_spc_t4_st7`, `trata_dados_pessoais` em `feat_cls_t1`, `porque` de `feat_lev_t3` e `feat_alo_t2_st2`, pergunta-chave do `pb_feat_spc_t4`. _S1, S2_. Pronto: painel da tarefa no navegador mostra a subtarefa com papel, técnica e artefato; `npm run guide:expected` com diff só nos nós tocados.
-- [ ] T6. Raias comuns: `com_set_t1_st2`, `com_set_t1_st4`, `com_exe_t1_st1`, `com_seg_t1`, `com_seg_t2_st4` e os três ramos de `com_seg_g1` com o fim novo e os retornos tratados nas demandas que chamam `com_seg`. _S2, S3, S6, S7_. Pronto: `npm run validate` sem retorno órfão; um exemplo de aceite de risco com validade no playbook.
-- [ ] T7. Segurança: `sec_tri_t2` com S5, raia de privacidade (`com_privacidade`, D26) chamada após a triagem, `sec_div_t1` e `sec_div_g1` reescritos, `classificacao_de_risco` com os campos novos, `tec_cvss` sem o prazo fixo. _S5, S6, S8_. Pronto: o diagrama do fluxo mostra a avaliação antes da contenção; `npm run test:area` de fluxos verde.
-- [ ] T8. Bug e incidente: ligações em `bug_orq_e6` e `inc_tri_t3_st1`, chamada de `com_seg` no bug, raia de dados pessoais e subtarefa de post-mortem no incidente. _S8, S10_. Pronto: `rg "demanda_destino: seguranca" content/guide/demandas` acha bug, chore e incidente; nenhum caminho de correção de bug chega à implantação sem passar por `com_seg`.
+- [x] T2. Reescrever `threat_modeling.md` e ajustar `tec_modelagem_de_ameacas`. _S4_. Pronto: nota com as quatro perguntas, STRIDE com propriedade violada, três fontes com data; `npm run validate` verde.
+- [x] T3. Técnicas: criar `tec_requisitos_de_seguranca_verificaveis` e `tec_priorizacao_por_exploracao`; completar `como_aplicar` e `resultado_esperado` de `tec_analise_estatica`, `tec_analise_de_dependencias`, `tec_varredura_de_segredos` e `tec_dast`. _S1, S3, S5_. Pronto: `npm run ids:lock` sem pendência; check `nivel` sem ferramenta nem empresa no texto.
+- [x] T4. Artefatos `modelo_de_ameacas`, `politica_de_prazos_de_correcao` e `aceite_de_risco`, e variáveis `trata_dados_pessoais` e `dados_pessoais_no_alcance`. Ler a fonte dos prazos e gravar com data, ou marcar "não verificado". _S2, S6, S7, S8_. Pronto: ids travados; os campos de cada artefato entregues à `artefatos-utilizaveis` para o modelo copiável.
+- [x] T5. Feature: `feat_spc_t2_st5`, `feat_spc_t4_st7`, `trata_dados_pessoais` em `feat_cls_t1`, `porque` de `feat_lev_t3` e `feat_alo_t2_st2`, pergunta-chave do `pb_feat_spc_t4`. _S1, S2_. Pronto: painel da tarefa no navegador mostra a subtarefa com papel, técnica e artefato; `npm run guide:expected` com diff só nos nós tocados.
+- [x] T6. Raias comuns: `com_set_t1_st2`, `com_set_t1_st4`, `com_exe_t1_st1`, `com_seg_t1`, `com_seg_t2_st4` e os três ramos de `com_seg_g1` com o fim novo e os retornos tratados nas demandas que chamam `com_seg`. _S2, S3, S6, S7_. Pronto: `npm run validate` sem retorno órfão; um exemplo de aceite de risco com validade no playbook.
+- [x] T7. Segurança: `sec_tri_t2` com S5, raia de privacidade (`com_privacidade`, D26) chamada após a triagem, `sec_div_t1` e `sec_div_g1` reescritos, `classificacao_de_risco` com os campos novos, `tec_cvss` sem o prazo fixo. _S5, S6, S8_. Pronto: o diagrama do fluxo mostra a avaliação antes da contenção; `npm run test:area` de fluxos verde.
+- [x] T8. Bug e incidente: ligações em `bug_orq_e6` e `inc_tri_t3_st1`, chamada de `com_seg` no bug, raia de dados pessoais e subtarefa de post-mortem no incidente. _S8, S10_. Pronto: `rg "demanda_destino: seguranca" content/guide/demandas` acha bug, chore e incidente; nenhum caminho de correção de bug chega à implantação sem passar por `com_seg`.
 - [ ] T9. Categorias: notas novas de S9, `seguranca_codigo` redefinida com redirecionamento, front matter das 18 ferramentas com fonte e data, `cf_*` novos e as 15 referências de `cf_seguranca_de_codigo` revistas. _S9_. Pronto: nenhuma subtarefa de DAST, CVSS ou menor privilégio aponta para `cf_seguranca_de_codigo`; `npm run smoke` sem link quebrado; a contagem por categoria no PR.
 - [ ] T10. Fechamento: `npm run validate`, `npm run test:area` das áreas tocadas, `npm run guide:expected` com o diff explicado no PR e a suíte completa antes do PR. _S11_. Pronto: CI verde e o gate `.appsec/` sem achado.
 
 T5 a T8 dependem de T3 e T4. T9 é independente e pode ir em PR próprio. T6 muda um retorno usado por três demandas e vai antes de T8.
+
+### Notas da execução (2026-12-29)
+
+- A raia se chama `com_prv` ("Avaliação de privacidade"), no padrão curto das outras raias comuns (D26 deixou o id para a spec). A própria raia pergunta se há dados pessoais no alcance, e devolve `nao_aplicavel` quando não há.
+- Quem decide a notificação é a PM, com a recomendação da segurança (D11). O `sec_div_g1`, que tinha a gerência de engenharia, seguiu a mesma regra.
+- `sec_orq_e2` (ataque em andamento) não leva `dados_pessoais_no_alcance`: o fluxo se separa antes da classificação. Quem levanta a variável nesse caso é o incidente, em `inc_cls_t1`.
+- O `com_exe_t1_st1` cita o resultado das análises no exemplo, e não em `entradas`: o relatório nasce depois, em `com_seg_t1`.
+- A nota `threat_modeling` continua em `distribuido-arquitetura`, porque o esquema exige a família e não tem uma de segurança (mesmo motivo da DT-42).
+- A política de prazos nasce em `com_set_t1_st7`, sem número: a página do catálogo de falhas exploradas da CISA recusou leitura automática, e nenhum prazo foi lido em fonte. A decisão 6 segue aberta.
+- A decisão 7 virou a DT-43. A decisão 1 segue aberta: a técnica diz "no nível que o risco pede", sem fixar o nível.
+- T9 espera a decisão 5.
 
 ## Fora do escopo
 

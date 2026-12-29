@@ -17,25 +17,6 @@ quando_evitar:
   - O tamanho varia muito e imprevisivelmente (prefira array dinâmico)
 status: rascunho
 publico: false
-fontes:
-  - id: clrs
-    tipo: livro
-    titulo: Introduction to Algorithms, 4th edition (Cormen, Leiserson, Rivest, Stein), MIT Press
-    link: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: algs4
-    tipo: livro
-    titulo: Algorithms, 4th Edition (Sedgewick e Wayne), booksite de Princeton
-    link: https://algs4.cs.princeton.edu/home/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: java_util
-    tipo: artigo
-    titulo: "Java SE 21 API: pacote java.util (docs.oracle.com)"
-    link: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 familia: linear
 operacoes:
   - nome: acesso por índice

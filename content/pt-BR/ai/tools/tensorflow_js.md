@@ -30,7 +30,7 @@ plataformas:
 linguagens:
   - javascript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande

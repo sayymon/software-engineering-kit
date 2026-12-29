@@ -218,6 +218,7 @@ export function aprendizadoDoPapel(ctx: Ctx, page: Page): Html {
   const estudo: Array<[string, string, Array<{ pagina: Page }>]> = [
     ['jornadas-do-papel', 'papel.estudar.jornadas', doPapel('jornada')],
     ['certificacoes-do-papel', 'papel.estudar.certificacoes', doPapel('certificacao')],
+    ['formacoes-do-papel', 'papel.estudar.formacoes', doPapel('formacao')],
     ['cargos-do-papel', 'papel.estudar.cargos', doPapel('cargo')],
   ];
   return html`${cartoes(ctx, 'tecnicas-do-papel', ctx.t('papel.tecnicas'), comPagina(tecnicas))}${

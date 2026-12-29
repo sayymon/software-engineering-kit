@@ -28,7 +28,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -94,7 +94,7 @@ Apresentações de referência, com [[github_copilot|Copilot]] em planos pagos.
 ## Compatibilidade e Plataformas
 - **Plataformas:** windows, macos, web, android, ios
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Exportação sem marca d'água e recursos de IA variam por plano

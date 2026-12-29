@@ -20,7 +20,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -54,7 +54,7 @@ Base de conhecimento pronta para agentes com mais de 80 skills de DevOps, segura
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, vscode
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** devops-infra, seguranca
 ## Restrições e Especificações
 - confirme o cliente compatível ([[claude_code|Claude Code]], [[github_copilot|Copilot]], [[cursor|Cursor]], Codex ou Kiro) antes de instalar

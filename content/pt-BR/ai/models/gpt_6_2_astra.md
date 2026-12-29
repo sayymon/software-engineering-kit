@@ -41,7 +41,6 @@ casosDeUso:
   - "[[analise_de_documentos_e_imagens|Análise de documentos e imagens]]"
   - "[[pesquisa_aprofundada|Pesquisa aprofundada]]"
   - "[[analise_de_sentimento|Análise de sentimento]]"
-  - "[[assistente_de_voz_em_tempo_real|Assistente de voz em tempo real]]"
   - "[[atendimento_e_suporte|Atendimento e suporte]]"
   - "[[classificacao_e_extracao_em_alto_volume|Classificação e extração em alto volume]]"
   - "[[contratos_e_documentos_juridicos|Contratos e documentos jurídicos]]"
@@ -73,10 +72,6 @@ destaques:
     criterio: não verificado
   - casoDeUso: analise_de_sentimento
     variacao: sentimento-redes-sociais
-    nivel: qualidade-maxima
-    criterio: não verificado
-  - casoDeUso: assistente_de_voz_em_tempo_real
-    variacao: voz-tutor-idiomas
     nivel: qualidade-maxima
     criterio: não verificado
   - casoDeUso: atendimento_e_suporte

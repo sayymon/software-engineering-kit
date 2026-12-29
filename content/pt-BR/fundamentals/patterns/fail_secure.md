@@ -15,6 +15,15 @@ fontes:
   link: https://owasp.org/www-community/Fail_securely
   status_revisao: pendente
   proxima_revisao: '2027-11-30'
+tradeoffs:
+  - "Ganha: erro no controle não vira acesso indevido; paga: a função para quando o controle falha"
+  - "Ganha: comportamento previsível na falha; paga: exige plano para os casos em que parar é perigoso"
+sinais:
+  compensa:
+    - "O controle protege dado sensível, dinheiro ou permissão"
+  nao_compensa:
+    - "Bloquear coloca vidas em risco, como numa saída de emergência"
+    - "A função é secundária e pode seguir com limite menor"
 dataVerificacao: '2026-11-30'
 tags:
 - categoria:defesa

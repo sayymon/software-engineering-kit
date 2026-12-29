@@ -17,15 +17,9 @@ quando_usar:
 quando_evitar:
   - Chamadas locais em memória
   - Operações idempotentes de baixíssima taxa em que o ruído estatístico impede decisões úteis
-status: revisado
+status: rascunho
 publico: false
 fontes:
-  - id: ms_circuit_breaker
-    tipo: artigo
-    titulo: "Pattern: Circuit Breaker (microservices.io)"
-    link: https://microservices.io/patterns/reliability/circuit-breaker.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
   - id: fowler_circuit_breaker
     tipo: artigo
     titulo: CircuitBreaker (Martin Fowler)
@@ -52,6 +46,14 @@ tradeoffs:
 consequencias:
   - Cada estado do circuito vira métrica e alerta
   - Precisa de comportamento de fallback definido para o circuito aberto
+sinais:
+  compensa:
+    - "A lentidão de uma dependência ocupa todas as conexões do serviço"
+    - "A dependência fica fora por minutos, e não por instantes"
+    - "Existe uma resposta alternativa aceitável"
+  nao_compensa:
+    - "A chamada é rara ou acontece em lote noturno"
+    - "Sem a dependência o serviço não tem o que responder"
 padroes:
   - "[[bulkhead|Bulkhead]]"
   - "[[decorator|Decorator (GoF)]]"

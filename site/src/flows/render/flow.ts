@@ -3,9 +3,10 @@
 // responsabilidade, playbooks and the build, buy or subscribe table read from the guide.
 import type { Page } from '@lib/kit';
 import { declaradoNaDemanda } from '@lib/flows/caminho';
+import { rotaDoPlantao, temPlantao } from './plantao';
 import { gerarGrafo, textoAcessivel } from '@lib/flows/graph';
 import { type Html, html, juntar } from '../../common/render/html';
-import { type Ctx, anchor, label, section, dl, val } from '../../common/render/util';
+import { type Ctx, anchor, label, rotulo, section, dl, val } from '../../common/render/util';
 import { gruposDeDemanda } from '../../common/render/areas';
 import { idDoGuiaDoPapel } from '@lib/common/papel';
 import { hierarquia, resumoDasRaias, type DestinoApi } from './api';
@@ -143,6 +144,7 @@ export const CHAVES_DO_CLIENTE = [
   'flow.conflito.resposta',
   'flow.conflito.mantido',
   'flow.conflito.corte',
+  'flow.conflito.corte.regra',
   'flow.conflito.papel',
   'flow.menu.recolher',
   'flow.menu.configurar',
@@ -243,6 +245,11 @@ export const CHAVES_DO_CLIENTE = [
   'flow.modal.raci.A',
   'flow.modal.raci.C',
   'flow.modal.raci.I',
+  'flow.modal.raci.R.dica',
+  'flow.modal.raci.A.dica',
+  'flow.modal.raci.C.dica',
+  'flow.modal.raci.I.dica',
+  'flow.modal.raci.link',
   'flow.mapa.titulo',
   'flow.mapa.dica',
   'flow.mapa.pergunta',
@@ -409,7 +416,8 @@ function ilhaDoDiagrama(ctx: Ctx, page: Page, raias: Item[]): Html {
   ];
   const abaInicial = viewInicial === 'geral' ? 0 : 1 + raias.findIndex((r) => r.id === orquestradora?.id);
   const legenda = LEGENDA.map(
-    (k) => html`<li><span class="flow-legend__icon flow-legend__icon--${k.replace('.', '-')}" aria-hidden="true"></span>${ctx.t(`flow.legend.${k}`)}</li>`,
+    (k) =>
+      html`<li><span class="flow-legend__icon flow-legend__icon--${k.replace('.', '-')}" aria-hidden="true"></span>${rotulo(ctx, `flow.legend.${k}`)}</li>`,
   );
   const textos = Object.fromEntries(CHAVES_DO_CLIENTE.map((k) => [k, ctx.t(k)]));
   return html`<div class="flow-app" data-island="flow" data-flow-id="${page.id}" data-flow-base="${ctx.base}" data-flow-locale="${ctx.locale}" data-flow-i18n="${JSON.stringify(
@@ -445,10 +453,12 @@ export function renderDemand(ctx: Ctx, page: Page): { html: Html; diagrams: numb
   // The page is the diagram (spec fluxo-de-demanda): the text flow, the lanes table, the playbooks, the roles and the matrix
   // left the page, since the task panel shows each step with its roles and the "Texto" perspective reads the flow as text.
   const diagrama = !library && raias.length > 0 ? ilhaDoDiagrama(ctx, page, raias) : null;
-  const corpo = html`${library ? null : chipsDaHierarquia(ctx, page.id)}${dl([
-    [label(ctx, 'sigla'), val(ctx, d.sigla)],
-    [ctx.t('col.nodes'), html`${decisoes.length}`],
-    [ctx.t('col.lanes'), html`${raias.length}`],
-  ])}${section(ctx.t('s.diagrams'), diagrama ? html`<p class="muted">${ctx.t('s.diagrams.hint')}</p>${diagrama}` : html``, 'diagrams')}${iaDosPapeis(ctx, decisoes)}`;
+  const corpo = html`${library ? null : chipsDaHierarquia(ctx, page.id)}${temPlantao(page) && html`<p><a class="glass-btn" href="${ctx.href(rotaDoPlantao(page))}">${ctx.t('plantao.titulo')}</a></p>`}${dl(
+    [
+      [label(ctx, 'sigla'), val(ctx, d.sigla)],
+      [ctx.t('col.nodes'), html`${decisoes.length}`],
+      [ctx.t('col.lanes'), html`${raias.length}`],
+    ],
+  )}${section(ctx.t('s.diagrams'), diagrama ? html`<p class="muted">${ctx.t('s.diagrams.hint')}</p>${diagrama}` : html``, 'diagrams')}${iaDosPapeis(ctx, decisoes)}`;
   return { html: corpo, diagrams: 0, flow: diagrama !== null };
 }

@@ -43,7 +43,6 @@ casosDeUso:
   - "[[aprendizado_de_ml|Aprendizado de ML]]"
   - "[[analise_de_documentos_e_imagens|Análise de documentos e imagens]]"
   - "[[analise_de_sentimento|Análise de sentimento]]"
-  - "[[assistente_de_voz_em_tempo_real|Assistente de voz em tempo real]]"
   - "[[atendimento_e_suporte|Atendimento e suporte]]"
   - "[[classificacao_e_extracao_em_alto_volume|Classificação e extração em alto volume]]"
   - "[[contratos_e_documentos_juridicos|Contratos e documentos jurídicos]]"

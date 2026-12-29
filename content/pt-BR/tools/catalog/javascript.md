@@ -26,7 +26,7 @@ plataformas:
 linguagens:
   - javascript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -83,7 +83,7 @@ O que o runtime dá sem instalar nada:
 ## Compatibilidade e Plataformas
 - **Plataformas:** web (navegadores), linux, macos, windows, cli (Node.js, Deno, Bun)
 - **Linguagens:** javascript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - tipagem dinâmica com coerções históricas que exigem disciplina e lint; sem verificação de tipos em tempo de compilação

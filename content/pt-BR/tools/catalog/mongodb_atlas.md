@@ -23,7 +23,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -60,7 +60,7 @@ destaques:
 ## Compatibilidade e Plataformas
 - **Plataformas:** cloud, self-hosted, linux, cli
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - precoUSD é a tarifa de hora (plano Flex, teto de US$ 30 por mês), não um valor mensal

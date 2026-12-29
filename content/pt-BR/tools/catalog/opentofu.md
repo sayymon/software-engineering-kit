@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -59,7 +59,7 @@ Fork open source do [[terraform|Terraform]] mantido pela [[linux_foundation|Linu
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, cloud
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

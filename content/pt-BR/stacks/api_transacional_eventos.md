@@ -21,12 +21,6 @@ fontes:
     link: https://docs.spring.io/spring-boot/reference/messaging/kafka.html
     status_revisao: revisada
     proxima_revisao: 2027-11-23
-  - id: spring_boot_sql
-    tipo: artigo
-    titulo: SQL Databases (Spring Boot Reference)
-    link: https://docs.spring.io/spring-boot/reference/data/sql.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[banco_relacional|Banco relacional]]"

@@ -21,18 +21,6 @@ fontes:
     link: https://www.rfc-editor.org/rfc/rfc6749.html
     status_revisao: revisada
     proxima_revisao: 2027-11-23
-  - id: aws_idempotent_retries
-    tipo: artigo
-    titulo: Making retries safe with idempotent APIs (Amazon Builders' Library)
-    link: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: openapi_spec
-    tipo: artigo
-    titulo: OpenAPI Specification (OpenAPI Initiative)
-    link: https://spec.openapis.org/oas/latest.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 status: rascunho
 publico: false
 raias:

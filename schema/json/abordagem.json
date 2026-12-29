@@ -41,7 +41,14 @@
               "livro",
               "artigo",
               "curso",
-              "video"
+              "video",
+              "site",
+              "guia",
+              "framework",
+              "norma",
+              "newsletter",
+              "ferramenta",
+              "comparador"
             ]
           },
           "titulo": {
@@ -94,6 +101,9 @@
       "items": {
         "type": "string"
       }
+    },
+    "glossario": {
+      "type": "boolean"
     },
     "dataVerificacao": {
       "type": "string",

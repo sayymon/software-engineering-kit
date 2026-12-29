@@ -15,6 +15,15 @@ fontes:
     link: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
     status_revisao: revisada
     proxima_revisao: 2027-11-28
+tradeoffs:
+  - "Ganha: ataque percebido cedo e investigação possível; paga: volume guardado e cuidado com dado pessoal nos registros"
+  - "Ganha: evidência para auditoria; paga: tempo do time para ajustar alertas"
+sinais:
+  compensa:
+    - "Há login, pagamento ou acesso a dado pessoal"
+    - "O último incidente foi avisado por alguém de fora"
+  nao_compensa:
+    - "Ninguém vai olhar os alertas: comece pelos poucos que pedem ação"
 dataVerificacao: 2026-11-28
 tags:
   - categoria:defesa

@@ -6,6 +6,7 @@ demandas:
     sigla: tqa
     publico: false
     desfecho_principal: tqa_orq_e1
+    eixos_aceitos: [modo_ia, camada, ia_produto]
     estrategia_de_branch:
       porque: "Os testes novos entram por PR com a suíte verde, como qualquer código do produto."
       passos:
@@ -57,6 +58,14 @@ raias:
     cor: '#332288'
     status: rascunho
     publico: false
+  - id: tqa_rel
+    nome: Relatório de teste
+    demanda: teste_qa
+    responsabilidade: Juntar os resultados, dizer o que ficou sem testar e recomendar liberar ou não
+    cor: '#117733'
+    entradas: [plano_de_testes, estrategia_de_testes, resultado_dos_testes, resultado_e2e, notas_de_sessao, registro_de_quarentena]
+    status: rascunho
+    publico: false
 decisoes:
   - id: tqa_est_s0
     raia: tqa_est
@@ -79,7 +88,7 @@ decisoes:
     - para: tqa_est_t2
       condicao: ''
     estado: {}
-    saidas: [mapa_de_cobertura]
+    saidas: [mapa_de_cobertura, notas_de_sessao]
     subtarefas:
       - id: tqa_est_t1_st1
         categorias_ferramenta: [cf_testes_automatizados]
@@ -116,7 +125,22 @@ decisoes:
           - tecnica: tec_mutation_testing
             uso: recomendada
             porque: "troca o código de propósito para ver se algum teste reclama"
+          - tecnica: tec_property_based_testing
+            uso: opcional
+            porque: "outra forma de medir: a regra vale para entradas que ninguém escreveu?"
         exemplo: "A mutação de operadores no cálculo de descontos sobreviveu em 40% dos casos: os testes passam sem checar o valor."
+        status: rascunho
+      - id: tqa_est_t1_st4
+        categorias_ferramenta: [cf_gestao_de_testes]
+        rotulo: "Explorar as áreas que mais falham"
+        papel: qa
+        entradas: [mapa_de_cobertura]
+        saidas: [notas_de_sessao, mapa_de_cobertura]
+        tecnicas:
+        - tecnica: tec_teste_exploratorio
+          uso: obrigatoria
+          porque: "o histórico mostra onde falhou; a exploração mostra onde ainda vai falhar"
+        exemplo: "Uma hora no cálculo de descontos: dois cupons somados passam de 100%. Entra no mapa como lacuna de risco alto."
         status: rascunho
     playbook: pb_tqa_est_t1
     status: rascunho
@@ -130,7 +154,7 @@ decisoes:
     - para: tqa_est_g1
       condicao: ''
     estado: {}
-    saidas: [estrategia_de_testes]
+    saidas: [estrategia_de_testes, plano_de_testes]
     entradas: [mapa_de_cobertura]
     subtarefas:
       - id: tqa_est_t2_st1
@@ -174,6 +198,19 @@ decisoes:
             porque: "os defeitos moram nas bordas"
         exemplo: "Descontos de 0%, 1%, 100% e 101% (limites) e as classes: cliente novo, recorrente e inativo."
         status: rascunho
+      - id: tqa_est_t2_st4
+        categorias_ferramenta: [cf_gestao_de_testes]
+        rotulo: "Combinar os critérios de entrada e de saída"
+        papel: qa
+        apoio: [tech_lead, pm]
+        entradas: [estrategia_de_testes]
+        saidas: [plano_de_testes]
+        tecnicas:
+        - tecnica: tec_risk_based_testing
+          uso: recomendada
+          porque: "o limite de defeitos aceitos muda com o risco da área"
+        exemplo: "Entrada: PRs integrados, massa pronta e ambiente no ar. Saída: lacunas de prioridade 1 cobertas, nenhum defeito alto aberto e até 3 baixos."
+        status: rascunho
     playbook: pb_tqa_est_t2
     status: rascunho
     publico: false
@@ -206,6 +243,12 @@ decisoes:
     estado: {}
     entradas: [mapa_de_cobertura, estrategia_de_testes]
     saidas: [estrategia_de_testes]
+    ligacoes:
+    - demanda_destino: divida_tecnica
+      para: dvt_orq_s0
+      condicao: "a lacuna só fecha mudando o código"
+      tipo: aciona
+      rotulo: "Lacuna de teste abre dívida técnica"
     subtarefas:
       - id: tqa_est_t3_st1
         categorias_ferramenta: [cf_qualidade_estatica_de_codigo]
@@ -245,7 +288,72 @@ decisoes:
     estado: {}
     saidas:
       - estrategia_de_testes
+      - plano_de_testes
     playbook: pb_tqa_est_e1
+    status: rascunho
+    publico: false
+  - id: tqa_rel_s0
+    raia: tqa_rel
+    tipo: inicio
+    proximo:
+    - para: tqa_rel_t1
+      condicao: ''
+    rotulo: Testes executados
+    condicao: ''
+    estado: {}
+    playbook: pb_tqa_rel_s0
+    status: rascunho
+    publico: false
+  - id: tqa_rel_t1
+    raia: tqa_rel
+    tipo: tarefa
+    proximo:
+    - para: tqa_rel_e1
+      condicao: ''
+    entradas: [plano_de_testes, estrategia_de_testes, resultado_dos_testes, resultado_e2e, notas_de_sessao, registro_de_quarentena]
+    saidas: [relatorio_de_teste]
+    subtarefas:
+      - id: tqa_rel_t1_st1
+        categorias_ferramenta: [cf_gestao_de_testes]
+        rotulo: "Juntar o que foi testado e o que não foi"
+        papel: qa
+        entradas: [plano_de_testes, resultado_dos_testes, resultado_e2e, notas_de_sessao]
+        saidas: [relatorio_de_teste]
+        tecnicas:
+        - tecnica: tec_risk_based_testing
+          uso: obrigatoria
+          porque: "o que ficou sem teste só faz sentido ao lado do risco"
+        exemplo: "Cobrança e desconto cobertos; aplicativo sem teste por falta de aparelho."
+        status: rascunho
+      - id: tqa_rel_t1_st2
+        categorias_ferramenta: [cf_gestao_de_testes]
+        rotulo: "Contar os defeitos abertos e recomendar liberar ou não"
+        papel: qa
+        apoio: [tech_lead]
+        entradas: [relatorio_de_teste, plano_de_testes, registro_de_quarentena]
+        saidas: [relatorio_de_teste]
+        tecnicas:
+        - tecnica: tec_ciclo_de_vida_do_defeito
+          uso: recomendada
+          porque: "só conta como resolvido o defeito verificado"
+        exemplo: "0 defeito alto, 2 baixos e 1 teste em quarentena até sexta. Recomendação: liberar."
+        status: rascunho
+    rotulo: "Escrever o relatório de teste"
+    condicao: ''
+    estado: {}
+    playbook: pb_tqa_rel_t1
+    status: rascunho
+    publico: false
+  - id: tqa_rel_e1
+    raia: tqa_rel
+    tipo: fim
+    retorno: relatorio_pronto
+    proximo: []
+    saidas: [relatorio_de_teste]
+    rotulo: Relatório pronto
+    condicao: ''
+    estado: {}
+    playbook: pb_tqa_rel_e1
     status: rascunho
     publico: false
   - id: tqa_orq_s0
@@ -272,6 +380,7 @@ decisoes:
     estado: {}
     saidas:
       - estrategia_de_testes
+      - plano_de_testes
     playbook: pb_tqa_orq_c1
     status: rascunho
     publico: false
@@ -282,12 +391,29 @@ decisoes:
     rotulo: Execução das tarefas
     condicao: ''
     proximo:
-      - para: tqa_orq_c3
+      - para: tqa_orq_g2
         condicao: execucao_integrada
     estado: {}
     entradas:
       - estrategia_de_testes
     playbook: pb_tqa_orq_c2
+    status: rascunho
+    publico: false
+  - id: tqa_orq_g2
+    raia: tqa_orq
+    tipo: bifurcacao
+    rotulo: "Está pronto para testar?"
+    condicao: "Os critérios de entrada do plano de testes foram atendidos?"
+    proximo:
+    - para: tqa_orq_c3
+      condicao: sim
+    - para: tqa_orq_c2
+      condicao: "não, completar o que falta"
+    estado: {}
+    entradas: [plano_de_testes]
+    papel: qa
+    apoio: [dev]
+    playbook: pb_tqa_orq_g2
     status: rascunho
     publico: false
   - id: tqa_orq_c3
@@ -329,11 +455,11 @@ decisoes:
     rotulo: "Testes de performance"
     condicao: ''
     proximo:
-    - para: tqa_orq_g1
+    - para: tqa_orq_c7
       condicao: aprovado
     - para: tqa_orq_c2
       condicao: reprovado
-    - para: tqa_orq_g1
+    - para: tqa_orq_c7
       condicao: nao_aplicavel
     estado: {}
     playbook: pb_tqa_orq_c5
@@ -343,21 +469,40 @@ decisoes:
       risco: "Uma lentidão aparece só em produção."
       recomendacao: "Compare o tempo da suíte e das telas principais antes e depois. Se piorar, faça o teste."
       fontes: [tec_teste_de_carga, tec_risk_based_testing]
-      segue_por: tqa_orq_g1
+      segue_por: tqa_orq_c7
+    status: rascunho
+    publico: false
+  - id: tqa_orq_c7
+    raia: tqa_orq
+    tipo: chamada
+    raia_chamada: tqa_rel
+    rotulo: Relatório de teste
+    condicao: ''
+    proximo:
+    - para: tqa_orq_g1
+      condicao: relatorio_pronto
+    estado: {}
+    entradas: [plano_de_testes, estrategia_de_testes]
+    saidas: [relatorio_de_teste]
+    playbook: pb_tqa_orq_c7
     status: rascunho
     publico: false
   - id: tqa_orq_g1
     raia: tqa_orq
     tipo: bifurcacao
-    rotulo: "As lacunas priorizadas foram cobertas e a suíte segue estável, sem teste instável novo?"
-    condicao: "As lacunas priorizadas foram cobertas e a suíte segue estável, sem teste instável novo?"
+    rotulo: "Os critérios de saída foram atendidos?"
+    condicao: "As lacunas priorizadas foram cobertas, os defeitos abertos estão dentro do limite combinado e a suíte segue estável, sem teste instável novo?"
     proximo:
     - para: tqa_orq_c6
       condicao: sim
     - para: tqa_orq_c2
       condicao: "não, voltar à execução"
     estado: {}
-    entradas: [estrategia_de_testes]
+    entradas: [estrategia_de_testes, plano_de_testes, relatorio_de_teste]
+    tecnicas:
+    - tecnica: tec_quarentena_de_teste_instavel
+      uso: recomendada
+      porque: "teste instável só sai do critério com dono e prazo"
     papel: qa
     apoio: [dev]
     aprova: tech_lead
@@ -449,7 +594,7 @@ playbooks:
     status: rascunho
     publico: false
   - id: pb_tqa_orq_c2
-    exemplo: "Chama a raia Execução por papéis; «Execução integrada e pronta para validar» leva a «Testes automatizados». Por exemplo, Estratégia de testes: Prioridade 1: contrato com o gateway de pagamento; prioridade 2: integração do frete; prioridade 3: E2E do checkout."
+    exemplo: "Chama a raia Execução por papéis; «Execução integrada e pronta para validar» leva a «Está pronto para testar?». Por exemplo, Estratégia de testes: Prioridade 1: contrato com o gateway de pagamento; prioridade 2: integração do frete; prioridade 3: E2E do checkout."
     resumo: Chama a raia Execução das tarefas. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: execucao_integrada'
@@ -470,7 +615,7 @@ playbooks:
     status: rascunho
     publico: false
   - id: pb_tqa_orq_c5
-    exemplo: "Chama a raia Testes de performance; «Metas de performance atendidas» leva a «Review humano»; «Metas de performance não atendidas» leva a «Execução das tarefas»; «Sem requisito de performance» leva a «Review humano»."
+    exemplo: "Chama a raia Testes de performance; «Metas de performance atendidas» leva a «Relatório de teste»; «Metas de performance não atendidas» leva a «Execução das tarefas»; «Sem requisito de performance» leva a «Relatório de teste»."
     resumo: Chama a raia Testes de performance. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: aprovado, reprovado, nao_aplicavel'
@@ -507,8 +652,42 @@ playbooks:
     status: rascunho
     publico: false
   - id: pb_tqa_orq_g1
-    exemplo: "O QA confere a Estratégia de testes, com aprovação do tech lead: «sim» leva a «Review humano»; «não, voltar à execução» leva a «Execução das tarefas». Por exemplo, um teste novo que falha de forma intermitente."
-    resumo: "Passar nos testes não prova que o que a estratégia pediu foi coberto: confira as lacunas priorizadas e a estabilidade da suíte antes do review."
+    exemplo: "O QA confere o Relatório de teste com os critérios de saída do Plano de testes, com aprovação do tech lead: «sim» leva a «Review humano»; «não, voltar à execução» leva a «Execução das tarefas». Por exemplo, um teste novo que falha de forma intermitente."
+    resumo: "O limite de defeitos por severidade foi combinado no plano, antes de testar. Passar nos testes não prova que o que a estratégia pediu foi coberto: confira as lacunas priorizadas e a estabilidade da suíte antes do review."
+    status: rascunho
+    publico: false
+  - id: pb_tqa_orq_g2
+    exemplo: "Falta a massa de dados do cliente inativo: «não, completar o que falta» leva a «Execução das tarefas»."
+    resumo: "Testar o que ainda não está pronto gasta a sessão e gera defeito falso. Confira os critérios de entrada do plano."
+    status: rascunho
+    publico: false
+  - id: pb_tqa_orq_c7
+    exemplo: "Chama a raia Relatório de teste; «Relatório pronto» leva ao gate de saída."
+    resumo: "Chama a raia Relatório de teste. O fluxo segue pelo retorno que a raia devolver."
+    fazer:
+    - 'Retornos possíveis: relatorio_pronto'
+    status: rascunho
+    publico: false
+  - id: pb_tqa_rel_s0
+    exemplo: "Suíte, jornadas e performance rodaram; o próximo passo é escrever o relatório."
+    resumo: "Início da raia Relatório de teste, com os resultados das raias de teste na mão."
+    status: rascunho
+    publico: false
+  - id: pb_tqa_rel_t1
+    exemplo: "Cobrança e desconto cobertos, aplicativo sem teste, 2 defeitos baixos. Recomendação: liberar."
+    resumo: "Objetivo: dizer em uma página o que foi testado, o que não foi, o que está aberto e se dá para liberar."
+    perguntas_chave: [pq_tqa_rel_t1_1, pq_tqa_rel_t1_2]
+    fazer:
+    - "Comece pela recomendação"
+    - "Diga o que ficou sem teste e o risco disso"
+    evitar:
+    - "Relatório que só conta testes executados"
+    tecnicas: [tec_risk_based_testing, tec_ciclo_de_vida_do_defeito]
+    status: rascunho
+    publico: false
+  - id: pb_tqa_rel_e1
+    exemplo: "O relatório vai para o gate de saída com a recomendação de liberar."
+    resumo: "Retorno «Relatório pronto». Quem chamou a raia segue por este retorno."
     status: rascunho
     publico: false
 celulas:
@@ -603,5 +782,19 @@ perguntas:
     registra_em: [estrategia_de_testes]
     texto: "A dívida técnica foi aberta, com o risco justificado em custo de falhas?"
     depende_de: [tqa_est_t3]
+    status: rascunho
+    publico: false
+  - id: pq_tqa_rel_t1_1
+    responde_com: [tec_risk_based_testing]
+    registra_em: [relatorio_de_teste]
+    texto: "O que ficou sem teste, e qual é o risco?"
+    depende_de: [tqa_rel_t1]
+    status: rascunho
+    publico: false
+  - id: pq_tqa_rel_t1_2
+    responde_com: [tec_ciclo_de_vida_do_defeito]
+    registra_em: [relatorio_de_teste]
+    texto: "Quantos defeitos estão abertos, por severidade?"
+    depende_de: [tqa_rel_t1]
     status: rascunho
     publico: false

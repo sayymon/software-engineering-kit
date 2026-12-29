@@ -48,8 +48,9 @@ flowchart LR
   subgraph z_SG_com_val["<b>Testes automatizados e regressão</b>"]
     direction LR
     com_val_s0(["<small><b>com_val_s0</b></small><br/>Execução integrada, testar a feature"])
-    com_val_t1["<small><b>com_val_t1</b></small><br/>Revisar e aprimorar os testes (TDD e pirâmide)<br/><i>▸ 5 subtarefas</i>"]
+    com_val_t1["<small><b>com_val_t1</b></small><br/>Revisar e aprimorar os testes (TDD e pirâmide)<br/><i>▸ 7 subtarefas</i>"]
     com_val_t2["<small><b>com_val_t2</b></small><br/>Executar os testes da feature<br/><i>▸ 2 subtarefas</i>"]
+    com_val_t4["<small><b>com_val_t4</b></small><br/>Explorar a entrega numa sessão com tempo fixo<br/><i>▸ 3 subtarefas</i>"]
     com_val_g1{"<small><b>com_val_g1</b></small><br/>Os testes passaram?"}
     com_val_e1(["<small><b>com_val_e1</b></small><br/>Testes da feature aprovados<br/><i>retorno: testes_aprovados</i>"])
     com_val_e2(["<small><b>com_val_e2</b></small><br/>Testes reprovados depois de 3 tentativas<br/><i>retorno: testes_reprovados</i>"])
@@ -98,9 +99,9 @@ flowchart LR
     com_mon_g1{"<small><b>com_mon_g1</b></small><br/>A entrega causou<br/>incidente ou<br/>degradação?"}
     com_mon_g2{"<small><b>com_mon_g2</b></small><br/>A janela de<br/>validação terminou?"}
     com_mon_t2["<small><b>com_mon_t2</b></small><br/>Acionar o fluxo de incidente<br/><i>▸ 2 subtarefas</i>"]
-    com_mon_t3["<small><b>com_mon_t3</b></small><br/>Registrar o resultado e encerrar a validação<br/><i>▸ 2 subtarefas</i>"]
+    com_mon_t3["<small><b>com_mon_t3</b></small><br/>Registrar o resultado e encerrar a validação<br/><i>▸ 3 subtarefas</i>"]
     com_mon_e2(["<small><b>com_mon_e2</b></small><br/>Incidente acionado pela feature<br/><i>retorno: incidente_acionado</i>"])
-    com_mon_e1(["<small><b>com_mon_e1</b></small><br/>Feature validada em produção<br/><i>retorno: feature_validada</i>"])
+    com_mon_e1(["<small><b>com_mon_e1</b></small><br/>Mudança validada em produção<br/><i>retorno: mudanca_validada</i>"])
   end
   subgraph z_SG_mig_lim["<b>Limpeza pós-migração</b>"]
     direction LR
@@ -136,6 +137,7 @@ flowchart LR
     com_mel_e2(["<small><b>com_mel_e2</b></small><br/>Tarefa assumida por pessoa do papel<br/><i>retorno: assumir_por_pessoa</i>"])
   end
   mig_orq_s0 --> mig_orq_c1
+  mig_orq_c8 -->|"feature_validada"| mig_orq_c9
   mig_ava_s0 --> mig_ava_t1
   mig_ava_t1 --> mig_ava_t2
   mig_ava_t2 --> mig_ava_e1
@@ -153,7 +155,8 @@ flowchart LR
   com_exe_t1 --> com_exe_e1
   com_val_s0 --> com_val_t1
   com_val_t1 --> com_val_t2
-  com_val_t2 --> com_val_g1
+  com_val_t2 --> com_val_t4
+  com_val_t4 --> com_val_g1
   com_val_g1 -->|"sim"| com_val_e1
   com_val_g1 -->|"não e tentativas #lt; 3: corrigir e reforçar"| com_val_t3
   com_val_g1 -->|"não e tentativas #gt;= 3: reprovado"| com_val_e2
@@ -232,7 +235,6 @@ flowchart LR
   com_etg_e2 -.->|"retorno: implantacao_revertida"| mig_orq_c3
   mig_orq_c8 -.->|"chama"| com_mon_s0
   com_mon_e2 -.->|"retorno: incidente_acionado"| mig_orq_e2
-  com_mon_e1 -.->|"retorno: feature_validada"| mig_orq_c9
   mig_orq_c9 -.->|"chama"| mig_lim_s0
   mig_lim_e1 -.->|"retorno: legado_removido"| mig_orq_e1
   com_exe_c1 -.->|"chama"| com_exp_s0
@@ -295,7 +297,7 @@ flowchart LR
   class mig_ava_s0,mig_ava_t1,mig_ava_t2,mig_ava_e1 z_R_1
   class com_pro_s0,com_pro_g1,com_pro_e1,com_pro_t1 z_R_2
   class com_exe_s0,com_exe_g1,com_exe_g2,com_exe_g3,com_exe_t1,com_exe_e1 z_R_3
-  class com_val_s0,com_val_t1,com_val_t2,com_val_g1,com_val_e1,com_val_e2,com_val_t3 z_R_4
+  class com_val_s0,com_val_t1,com_val_t2,com_val_t4,com_val_g1,com_val_e1,com_val_e2,com_val_t3 z_R_4
   class com_prf_s0,com_prf_g1,com_prf_e3,com_prf_t1,com_prf_t2,com_prf_g2,com_prf_e1,com_prf_e2 z_R_5
   class com_hml_s0,com_hml_t1,com_hml_g1,com_hml_t2,com_hml_t3,com_hml_t4,com_hml_t5,com_hml_g2,com_hml_e1,com_hml_e2 z_R_6
   class com_etg_s0,com_etg_g1,com_etg_t1,com_etg_t2,com_etg_t3,com_etg_g2,com_etg_e1,com_etg_t4,com_etg_e2 z_R_7

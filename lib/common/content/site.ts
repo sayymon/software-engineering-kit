@@ -198,6 +198,15 @@ export class SiteIndex {
     return this.pages.filter((p) => p.layer === layer);
   }
 
+  /** References of the catalog that an item cites in `fonte_ids`. An id of the note's own `fontes:` block is not one of them. */
+  fontesCitadas(data: Readonly<Record<string, unknown>>): Page[] {
+    const ids = Array.isArray(data.fonte_ids) ? data.fonte_ids.map(String) : [];
+    return ids.flatMap((id) => {
+      const page = this.byId.get(id);
+      return page?.tipo === 'fonte-guia' ? [page] : [];
+    });
+  }
+
   /** Pages that link to `id` through front matter relations or body wikilinks (hubs excluded). */
   inbound(id: string): Inbound[] {
     if (!this.inboundMap) {
@@ -214,6 +223,7 @@ export class SiteIndex {
       for (const { page, entity } of this.sources()) {
         if (page.tipo === 'hub') continue;
         for (const r of relationTargets(entity.data)) add(r.id, page, r.field);
+        for (const f of this.fontesCitadas(entity.data)) add(f.id, page, 'fonte_ids');
         for (const l of parseWikilinks(entity.body)) add(l.id, page, 'body');
       }
       this.inboundMap = new Map();
@@ -241,6 +251,7 @@ export class SiteIndex {
       };
       for (const { page, entity } of this.sources()) {
         for (const r of relationTargets(entity.data)) push(page.id, r.id, r.field);
+        for (const f of this.fontesCitadas(entity.data)) push(page.id, f.id, 'fonte_ids');
         for (const l of parseWikilinks(entity.body)) push(page.id, l.id, 'body');
       }
       this.edgeList = out;

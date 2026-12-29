@@ -25,7 +25,7 @@ plataformas:
 linguagens:
   - java
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -88,7 +88,7 @@ O que o JDK dá sem instalar nada:
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli (binários OpenJDK oficiais para Linux, macOS e Windows)
 - **Linguagens:** java
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - verbosidade e boilerplate maiores que linguagens modernas, mesmo com records e var

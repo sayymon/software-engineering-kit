@@ -190,6 +190,56 @@ jobs:
           flags=()
           case "$TAG" in *-*) flags+=(--tag next) ;; esac
           npm publish --access public "${flags[@]}"
+  publish-registry:
+    name: publish-registry
+    # The official MCP registry reads `mcpName` from the npm package, so it comes after npm. Nothing waits for this job: a failure
+    # here never holds the site or the package.
+    needs: publish-mcp
+    if: ${{ !contains(github.ref_name, '-') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.28
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Download mcp-publisher and verify its signature
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          base="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" -C mcp mcp-publisher
+      - name: Set the version of the tag and wait for it on npm
+        working-directory: mcp
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          v="${TAG#v}"
+          jq --arg v "$v" '.version = $v | .packages[].version = $v' server.json > server.tmp && mv server.tmp server.json
+          for _ in $(seq 40); do
+            if curl --fail --silent --output /dev/null "https://registry.npmjs.org/sek-mcp/$v"; then exit 0; fi
+            sleep 15
+          done
+          echo "sek-mcp $v did not show up on npm" >&2
+          exit 1
+      - name: Publish to the MCP registry
+        working-directory: mcp
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
   deploy-pages:
     name: deploy-pages
     # After the package: the site only shows the MCP page and the install lines once sek-mcp is on npm.

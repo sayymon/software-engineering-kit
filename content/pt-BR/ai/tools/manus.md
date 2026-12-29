@@ -24,7 +24,7 @@ linguagens:
   - python
   - typescript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -74,7 +74,7 @@ Agente de IA geral que executa tarefas com navegador e código em ambiente na nu
 ## Compatibilidade e Plataformas
 - **Plataformas:** web
 - **Linguagens:** python, typescript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Agentes agem em seu nome, revise permissões, credenciais e ações irreversíveis antes de liberar

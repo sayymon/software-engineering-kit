@@ -25,7 +25,7 @@ plataformas:
 linguagens:
   - sql
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -68,7 +68,7 @@ InfluxDB gerenciado para métricas e IoT.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cloud, self-hosted, linux, api
 - **Linguagens:** sql
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - preço não verificado nas páginas oficiais; confirme antes de contratar

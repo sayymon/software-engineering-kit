@@ -40,7 +40,7 @@ plataformas:
 linguagens:
   - python
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -82,7 +82,7 @@ Workspace open source e persistente da equipe Kiro que coordena agentes entre se
 ## Compatibilidade e Plataformas
 - **Plataformas:** macos, linux, windows, desktop, web, cli, self-hosted
 - **Linguagens:** python
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** desenvolvimento-software
 ## Restrições e Especificações
 - agente padrão depende do [[kiro_cli|Kiro CLI]] instalado e autenticado separadamente

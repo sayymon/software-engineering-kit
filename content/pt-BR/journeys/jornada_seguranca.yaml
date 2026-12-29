@@ -1,0 +1,58 @@
+id: jornada_seguranca
+tipo: jornada
+papeis:
+  - "[[seguranca_papel|Segurança]]"
+  - "[[dev|Dev]]"
+  - "[[devops|DevOps]]"
+nome: Segurança do código à resposta
+descricao: Dos riscos de referência à resposta a incidentes, com prática autorizada no meio
+publico: false
+cargoDestino:
+  cargo: "[[engenheiro_de_appsec|Engenheiro de segurança de aplicações]]"
+  nivel: pleno
+etapas:
+  - id: fundamentos
+    titulo: Fundamentos de referência
+    descricao: "Aprenda a linguagem comum da área: os riscos mais frequentes, as táticas de ataque e os princípios de defesa."
+    itens:
+      - "[[owasp_top_10_2025|OWASP Top 10]]"
+      - "[[mitre_attack|MITRE ATT&CK]]"
+      - "[[defense_in_depth|Defesa em profundidade]]"
+      - "[[least_privilege|Menor privilégio]]"
+  - id: desenho
+    titulo: Desenho seguro
+    descricao: "Modele as ameaças antes de escrever o código e trate toda entrada como não confiável."
+    itens:
+      - "[[threat_modeling|Modelagem de ameaças]]"
+      - "[[input_validation|Validação de entradas]]"
+      - "[[secrets_management|Gestão de segredos]]"
+  - id: verificacao
+    titulo: Verificação na entrega
+    descricao: "Ponha a análise do código, das dependências e dos componentes no caminho da entrega."
+    itens:
+      - "[[sast_dast_sca|SAST, DAST e SCA]]"
+      - "[[sbom_provenance|SBOM e proveniência]]"
+      - "[[seguranca_codigo|Segurança de código]]"
+      - "[[sca_resposta_cve|SCA e resposta a CVE]]"
+      - "[[auditar_cves_dependencias|Como auditar CVEs das dependências]]"
+  - id: pratica
+    titulo: Prática ofensiva autorizada
+    descricao: "Veja o ataque funcionando em laboratório seu ou com autorização por escrito, para saber o que defender."
+    itens:
+      - "[[labs_ctf|Laboratórios e CTF]]"
+      - "[[osint_recon|OSINT e reconhecimento]]"
+      - "[[seguranca_ofensiva|Segurança ofensiva]]"
+  - id: resposta
+    titulo: Resposta a incidentes
+    descricao: "Prepare o registro, a detecção e o plano antes do primeiro incidente, e pratique o plano."
+    itens:
+      - "[[security_logging_monitoring|Logging e monitoramento de segurança]]"
+      - "[[incident_response|Resposta a incidentes]]"
+      - "[[responder_incidente|Como responder a um incidente]]"
+certificacoes:
+  - "[[comptia_security_plus|CompTIA Security+]]"
+  - "[[isc2_csslp|CSSLP]]"
+  - "[[offsec_oscp|OSCP e OSCP+]]"
+  - "[[certified_kubernetes_security_specialist_cks|Certified Kubernetes Security Specialist (CKS)]]"
+competencias:
+  - "[[competencia_seguranca|Segurança: meia-vida ~5 anos]]"

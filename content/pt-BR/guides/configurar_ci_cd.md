@@ -20,12 +20,6 @@ fontes:
     link: https://dora.dev/capabilities/continuous-integration/
     status_revisao: revisada
     proxima_revisao: 2027-11-23
-  - id: dora_cd
-    tipo: artigo
-    titulo: Continuous delivery (DORA Capabilities)
-    link: https://dora.dev/capabilities/continuous-delivery/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 status: rascunho
 publico: false
 raias:

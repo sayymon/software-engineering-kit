@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { loadContent } from '@lib/kit';
 import { SiteIndex } from '@lib/kit';
 import { ANCHOR_TIPOS } from '@lib/flows/guide';
+import { makeT } from '../../site/src/common/i18n';
+import { notaConceitual } from '../../site/src/common/render/entity';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const { entities } = loadContent(`${root}content`, 'pt-BR');
 const index = new SiteIndex('pt-BR', entities);
@@ -34,7 +36,13 @@ describe('guide entities in the site index', () => {
   });
   it('places guide techniques in the fundamentals layer under techniques', () => {
     const t = index.ofTipo('tecnica').filter((p) => p.entity.derived);
-    expect(t.length).toBe(165);
+    expect(t.length).toBe(179);
     for (const p of t) expect(p.route).toBe(`fundamentals/techniques/${p.id}`);
+  });
+  it('shows the checklist of a technique as Markdown that can be pasted', () => {
+    const ctx = { locale: 'pt-BR', index, t: makeT('pt-BR'), href: (r: string) => `/${r}/` };
+    const pagina = (id: string) => String(notaConceitual(ctx as never, index.byId.get(id)!, { facts: [], rels: [] } as never));
+    expect(pagina('tec_hotfix')).toMatch(/Checklist[\s\S]*<pre><code>- \[ \] O defeito é bloqueante/);
+    expect(pagina('tec_rollback')).not.toContain('- [ ]');
   });
 });

@@ -46,11 +46,12 @@ flowchart LR
   subgraph z_SG_com_seg["<b>Testes de segurança</b>"]
     direction LR
     com_seg_s0(["<small><b>com_seg_s0</b></small><br/>Entrega pronta, testar a segurança"])
-    com_seg_t1["<small><b>com_seg_t1</b></small><br/>Analisar o código, as dependências e os segredos<br/><i>▸ 3 subtarefas</i>"]
+    com_seg_t1["<small><b>com_seg_t1</b></small><br/>Consolidar as análises dos PRs e varrer o conjunto<br/><i>▸ 3 subtarefas</i>"]
     com_seg_t2["<small><b>com_seg_t2</b></small><br/>Testar a aplicação em execução<br/><i>▸ 4 subtarefas</i>"]
     com_seg_g1{"<small><b>com_seg_g1</b></small><br/>Sem vulnerabilidade<br/>alta ou crítica?"}
     com_seg_e1(["<small><b>com_seg_e1</b></small><br/>Segurança aprovada<br/><i>retorno: aprovado</i>"])
     com_seg_e2(["<small><b>com_seg_e2</b></small><br/>Vulnerabilidade alta ou crítica aberta<br/><i>retorno: reprovado</i>"])
+    com_seg_e3(["<small><b>com_seg_e3</b></small><br/>Aprovada com risco aceito<br/><i>retorno: aprovado_com_risco_aceito</i>"])
   end
   subgraph z_SG_com_rev["<b>Review humano</b>"]
     direction LR
@@ -79,9 +80,9 @@ flowchart LR
     com_mon_g1{"<small><b>com_mon_g1</b></small><br/>A entrega causou<br/>incidente ou<br/>degradação?"}
     com_mon_g2{"<small><b>com_mon_g2</b></small><br/>A janela de<br/>validação terminou?"}
     com_mon_t2["<small><b>com_mon_t2</b></small><br/>Acionar o fluxo de incidente<br/><i>▸ 2 subtarefas</i>"]
-    com_mon_t3["<small><b>com_mon_t3</b></small><br/>Registrar o resultado e encerrar a validação<br/><i>▸ 2 subtarefas</i>"]
+    com_mon_t3["<small><b>com_mon_t3</b></small><br/>Registrar o resultado e encerrar a validação<br/><i>▸ 3 subtarefas</i>"]
     com_mon_e2(["<small><b>com_mon_e2</b></small><br/>Incidente acionado pela feature<br/><i>retorno: incidente_acionado</i>"])
-    com_mon_e1(["<small><b>com_mon_e1</b></small><br/>Feature validada em produção<br/><i>retorno: feature_validada</i>"])
+    com_mon_e1(["<small><b>com_mon_e1</b></small><br/>Mudança validada em produção<br/><i>retorno: mudanca_validada</i>"])
   end
   subgraph z_SG_com_exp["<b>Execução pelas pessoas por papel</b>"]
     direction LR
@@ -111,6 +112,7 @@ flowchart LR
     com_mel_e2(["<small><b>com_mel_e2</b></small><br/>Tarefa assumida por pessoa do papel<br/><i>retorno: assumir_por_pessoa</i>"])
   end
   inf_orq_s0 --> inf_orq_c1
+  inf_orq_c7 -->|"feature_validada"| inf_orq_e1
   inf_pla_s0 --> inf_pla_t1
   inf_pla_t1 --> inf_pla_t2
   inf_pla_t2 --> inf_pla_e1
@@ -130,7 +132,8 @@ flowchart LR
   com_seg_t1 --> com_seg_t2
   com_seg_t2 --> com_seg_g1
   com_seg_g1 -->|"sim"| com_seg_e1
-  com_seg_g1 -->|"não"| com_seg_e2
+  com_seg_g1 -->|"não, com aceite de risco válido"| com_seg_e3
+  com_seg_g1 -->|"não, sem aceite"| com_seg_e2
   com_rev_s0 --> com_rev_t1
   com_rev_t1 --> com_rev_g1
   com_rev_g1 -->|"sim"| com_rev_e1
@@ -185,7 +188,6 @@ flowchart LR
   com_etg_e2 -.->|"retorno: implantacao_revertida"| inf_orq_c3
   inf_orq_c7 -.->|"chama"| com_mon_s0
   com_mon_e2 -.->|"retorno: incidente_acionado"| inf_orq_e2
-  com_mon_e1 -.->|"retorno: feature_validada"| inf_orq_e1
   com_exe_c1 -.->|"chama"| com_exp_s0
   com_exp_e1 -.->|"retorno: execucao_humana_concluida (com_exe_c1)"| com_exe_g2
   com_exe_c2 -.->|"chama"| com_dea_s0
@@ -196,7 +198,9 @@ flowchart LR
   com_exe_c3 -.->|"chama"| com_mel_s0
   com_mel_e1 -.->|"retorno: agente_ajustado"| com_exe_c2
   com_mel_e2 -.->|"retorno: assumir_por_pessoa"| com_exe_c4
+  z_LIG_com_seg_e3_0{{"<b>Risco vencido volta como demanda</b><br/>demanda: Segurança<br/>nó: sec_orq_s0"}}
   z_LIG_com_mon_t2_0{{"<b>Feature em produção causa incidente</b><br/>demanda: Incidente<br/>nó: inc_orq_s0"}}
+  com_seg_e3 -.->|"aciona"| z_LIG_com_seg_e3_0
   com_mon_t2 -.->|"aciona"| z_LIG_com_mon_t2_0
   classDef z_R_0 fill:#607D8B,stroke:#3A4B53,stroke-width:1px,color:#000000
   classDef z_R_1 fill:#332288,stroke:#1F1452,stroke-width:1px,color:#FFFFFF
@@ -240,7 +244,7 @@ flowchart LR
   class inf_pla_s0,inf_pla_t1,inf_pla_t2,inf_pla_e1 z_R_1
   class com_pro_s0,com_pro_g1,com_pro_e1,com_pro_t1 z_R_2
   class com_exe_s0,com_exe_g1,com_exe_g2,com_exe_g3,com_exe_t1,com_exe_e1 z_R_3
-  class com_seg_s0,com_seg_t1,com_seg_t2,com_seg_g1,com_seg_e1,com_seg_e2 z_R_4
+  class com_seg_s0,com_seg_t1,com_seg_t2,com_seg_g1,com_seg_e1,com_seg_e2,com_seg_e3 z_R_4
   class com_rev_s0,com_rev_t1,com_rev_g1,com_rev_e1,com_rev_e2 z_R_5
   class com_etg_s0,com_etg_g1,com_etg_t1,com_etg_t2,com_etg_t3,com_etg_g2,com_etg_e1,com_etg_t4,com_etg_e2 z_R_6
   class com_mon_s0,com_mon_t1,com_mon_g1,com_mon_g2,com_mon_t2,com_mon_t3,com_mon_e2,com_mon_e1 z_R_7
@@ -248,7 +252,7 @@ flowchart LR
   class com_dea_s0,com_dea_t1,com_dea_t2,com_dea_g1,com_dea_e1,com_dea_e2 z_R_9
   class com_mel_s0,com_mel_t1,com_mel_t2,com_mel_t3,com_mel_g1,com_mel_e1,com_mel_e2 z_R_10
   class com_pro_g1,com_exe_g1,com_exe_g2,com_exe_g3,com_seg_g1,com_rev_g1,com_etg_g1,com_etg_g2,com_mon_g1,com_mon_g2,com_exp_g1,com_dea_g1,com_mel_g1 gw
-  class z_LIG_com_mon_t2_0 ponte
+  class z_LIG_com_seg_e3_0,z_LIG_com_mon_t2_0 ponte
   style z_SG_inf_orq fill:#E7ECEE,stroke:#607D8B,stroke-width:3px,color:#000000
   style z_SG_inf_pla fill:#E0DEED,stroke:#332288,stroke-width:3px,color:#000000
   style z_SG_com_pro fill:#FAF7EB,stroke:#DDCC77,stroke-width:3px,color:#000000

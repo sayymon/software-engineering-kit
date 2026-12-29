@@ -8,7 +8,7 @@ import { papeisDasCategorias, passosPorCategoria } from '@lib/catalog/papeis-der
 import { parseWikilinks } from '@lib/common/wikilinks';
 import { citacoesDoGuia } from '@lib/flows';
 import { loadContent } from '@lib/kit';
-import { medirFluxos, PERGUNTAS_MAX, PERGUNTAS_MIN, somarMedicao, type MedicaoDemanda } from '@lib/flows/medicao';
+import { medirFluxos, passagensSemLigacao, PERGUNTAS_MAX, PERGUNTAS_MIN, somarMedicao, type MedicaoDemanda } from '@lib/flows/medicao';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const guia = loadGuideDoc(join(root, 'content/guide'));
@@ -47,9 +47,10 @@ function correlacao() {
   };
 }
 const papeis = correlacao();
+const passagens = passagensSemLigacao(guia);
 
 if (process.argv.includes('--json')) {
-  console.log(JSON.stringify({ linhas, total, correlacao: papeis }, null, 1));
+  console.log(JSON.stringify({ linhas, total, correlacao: papeis, passagensSemLigacao: passagens }, null, 1));
 } else {
   const col = (v: string | number, n: number) => String(v).padStart(n);
   const tabela = (titulo: string, campos: Array<[string, (m: MedicaoDemanda) => string | number]>) => {
@@ -105,4 +106,6 @@ if (process.argv.includes('--json')) {
   console.log(`  categorias que nenhum passo cita: ${papeis.categorias.semPapel.join(', ')}`);
   console.log(`  casos de uso de engenharia sem papel: ${papeis.casosDeUso.semPapel.join(', ') || 'nenhum'}`);
   console.log('  ferramentas sem papel: lista completa em --json');
+  console.log(`\nPassagens para outra demanda só no texto, sem ligação: ${passagens.length || 'nenhuma'}`);
+  for (const p of passagens) console.log(`  ${p.no} -> ${p.destino}: ${p.texto}`);
 }

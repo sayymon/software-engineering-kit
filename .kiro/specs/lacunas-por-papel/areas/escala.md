@@ -1,5 +1,7 @@
 # Escala (vários times)
 
+Estado: concluída em 2026-12-29. O que mudou em relação ao desenho está em "Como ficou".
+
 Escrita em 2026-12-04 pelo agente RTE. A entrada é a avaliação holística por papel (`docs/registros/reviews/avaliacao-holistica-por-papel.md`: linha "Escala" das lacunas e o defeito dos ritos de programa presos a nós). A área Tech Lead (TL7) tira os ritos de programa de dentro dos nós de feature e de bug. Esta área desenha o que fica no lugar.
 
 ## Problema
@@ -107,17 +109,28 @@ O kit tem sete ritos de programa e quatro artefatos de PI, mas não tem um model
 ## Tarefas
 
 - [x] E-a. Decisões E-1 a E-4 respondidas em 2026-12-05 (D19 e D24). _Requirements E5, E6, E7_ Pronto: decisões registradas nesta seção.
-- [ ] E-b. Artefatos `dependencia_entre_times` e `metricas_de_fluxo` e variável `depende_de_outro_time`. _Requirements E2, E4_ Pronto: `npm run validate` verde e os três ids no catálogo.
-- [ ] E-c. Subtarefa condicional em `feat_alo`, registros de dependência no RACI do PI Planning, do ART Sync e do Pre-PI. _Requirement E2_ Pronto: com `depende_de_outro_time = sim`, a CLI do guia mostra a subtarefa. Com `nao`, `npm run guide:expected` sem diff.
-- [ ] E-d. Entrada `objetivos_do_pi` e pergunta em `feat_ent_g2`, desvio ao backlog do programa e registro do objetivo atendido. _Requirement E3_ Pronto: com `atua_em_programa = sim`, a CLI do guia mostra entrada e pergunta. Com `nao`, sem diff.
-- [ ] E-e. Métricas de fluxo nos ritos de programa e conteúdo de `tec_metricas_dora_e_fluxo`. _Requirement E4_ Pronto: `rito_inspect_adapt` sem `relatorio_de_monitoramento`, os quatro ritos com `tec_metricas_dora_e_fluxo` e a técnica com fonte e data.
-- [ ] E-f. Ritos de reposição e de revisão da entrega do serviço, com fonte lida, e o ajuste de `rito_iteracoes_time`. _Requirements E1, E5_ Pronto: com `cadencia_do_time = fluxo_continuo`, os dois ritos aparecem e `rito_planning` não. `npm test` da área do guia verde.
-- [ ] E-g. Papéis de escala e RACI dos ritos de programa. _Requirement E6_ Pronto: quatro papéis no catálogo e `npm run validate` verde. Como D24 manda `atuacao_de_agente: nao`, nenhum agente novo nasce e `npm run agents:sync` não tem diff.
-- [ ] E-h. Tipos `encaminha` e `depende_de`, as seis passagens convertidas e o aviso no relatório. _Requirement E7_ Pronto: `relatorio:fluxos` sem aviso de passagem em texto e a seta tipada no fluxo do bug, com teste da área de fluxos.
-- [ ] E-i. Ciclo do programa na página de ritos. _Requirement E1_ Pronto: a página mostra os sete ritos em ordem, com a borda de artefatos, e o teste de browser da área confere a ordem.
-- [ ] E-j. Conferência do opcional. _Requirement E8_ Pronto: com as variáveis no inicial, `npm run guide:expected` sem diff em todas as demandas.
+- [x] E-b. Artefatos `dependencia_entre_times` e `metricas_de_fluxo` e variável `depende_de_outro_time`. _Requirements E2, E4_ Pronto: `npm run validate` verde e os três ids no catálogo.
+- [x] E-c. Subtarefa condicional em `feat_alo`, registros de dependência no RACI do PI Planning, do ART Sync e do Pre-PI. _Requirement E2_ Pronto: com `depende_de_outro_time = sim`, a CLI do guia mostra a subtarefa. Com `nao`, `npm run guide:expected` sem diff.
+- [x] E-d. Entrada `objetivos_do_pi` e pergunta em `feat_ent_g2`, desvio ao backlog do programa e registro do objetivo atendido. _Requirement E3_ Pronto: com `atua_em_programa = sim`, a CLI do guia mostra entrada e pergunta. Com `nao`, sem diff.
+- [x] E-e. Métricas de fluxo nos ritos de programa e conteúdo de `tec_metricas_dora_e_fluxo`. _Requirement E4_ Pronto: `rito_inspect_adapt` sem `relatorio_de_monitoramento`, os quatro ritos com `tec_metricas_dora_e_fluxo` e a técnica com fonte e data.
+- [x] E-f. Ritos de reposição e de revisão da entrega do serviço, com fonte lida, e o ajuste de `rito_iteracoes_time`. _Requirements E1, E5_ Pronto: com `cadencia_do_time = fluxo_continuo`, os dois ritos aparecem e `rito_planning` não. `npm test` da área do guia verde.
+- [x] E-g. Papéis de escala e RACI dos ritos de programa. _Requirement E6_ Pronto: quatro papéis no catálogo e `npm run validate` verde. Como D24 manda `atuacao_de_agente: nao`, nenhum agente novo nasce e `npm run agents:sync` não tem diff.
+- [x] E-h. Tipos `encaminha` e `depende_de`, as seis passagens convertidas e o aviso no relatório. _Requirement E7_ Pronto: `relatorio:fluxos` sem aviso de passagem em texto e a seta tipada no fluxo do bug, com teste da área de fluxos.
+- [x] E-i. Ciclo do programa na página de ritos. _Requirement E1_ Pronto: a página mostra os sete ritos em ordem, com a borda de artefatos, e o teste de browser da área confere a ordem.
+- [x] E-j. Conferência do opcional. _Requirement E8_ Pronto: com as variáveis no inicial, `npm run guide:expected` sem diff em todas as demandas.
 
 Ordem: E-b vem antes de E-c, E-d e E-e. E-g vem antes do RACI final de E-f. E-i depende de TL-i.
+
+## Como ficou (2026-12-29)
+
+- **O ciclo já tinha saído dos nós de time.** A demanda `programa` (spec `hierarquia-de-demandas`), criada depois desta área, passou a receber os ritos de programa em `acontece_em`. O ciclo continua nos ritos, como na decisão E-1, e agora abre a página de ritos, em ordem e com a borda de artefatos.
+- **Quem não está em programa não vê nada novo no fluxo.** Por isso a pergunta "a qual objetivo do PI a feature serve?" é uma subtarefa condicional antes do gate `feat_ent_g2`, e não uma entrada do gate, que apareceria para todos. A regra `ENTRADA_SEM_PRODUTOR` passou a aceitar, numa subtarefa condicional, o artefato que sai de um rito com a mesma condição.
+- **Registro do objetivo atendido:** subtarefa condicional `com_mon_t3_st3`, na raia comum de monitoramento.
+- **Ligações:** `encaminha` no bug e na chore (esta o relatório achou, não estava na lista). `depende_de` nos dois pontos da descontinuação que esperam a alternativa, então o tipo fica. O teste abre a dívida técnica e segue, por isso a ligação é `aciona`. Os três pontos do texto dele são o mesmo passo, com uma ligação só.
+- **Métricas de fluxo:** as definições entraram no `como_aplicar`, porque os campos `checklist` e `recomendacao_padrao` de TL1 ainda não existem.
+- **Papel Scrum Master:** a nota tem o id `scrum_master_papel`, porque `scrum_master` já é um cargo.
+- **Fontes:** guia e página de cadências da Kanban University, e o Kanban Guide de maio de 2025, lidos em 2026-12-29. As páginas do SAFe sobre os três papéis recusam leitura automática (403): as descrições são próprias do kit, e a correspondência com o SAFe fica não verificada.
+- **Fora daqui:** o novo id `modelo_de_plantao` (D52) vai com a área de SRE, que mexe no `incidente.yaml`.
 
 ## Decisões para o dono
 

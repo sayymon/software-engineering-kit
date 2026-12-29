@@ -4,6 +4,7 @@ demandas:
     nome: Documentação
     descricao: "Registrar o que outras pessoas precisam saber: planejar, escrever, publicar e divulgar."
     sigla: doc
+    eixos_aceitos: [publico_do_documento, modo_ia]
     publico: false
     estrategia_de_branch:
       porque: "Documentação como código: escrita num ramo e revisada no PR por quem conhece o assunto."

@@ -16,19 +16,13 @@ quando_usar:
 quando_evitar:
   - Quando o volume de objetos é pequeno
   - Quando o estado extrínseco é tão grande que anula o ganho
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_flyweight
     tipo: artigo
     titulo: Flyweight (refactoring.guru)
     link: https://refactoring.guru/design-patterns/flyweight
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_gof
-    tipo: livro
-    titulo: "Design Patterns: Elements of Reusable Object-Oriented Software (Gamma, Helm, Johnson, Vlissides)"
-    link: https://www.pearson.com/en-us/subject-catalog/p/design-patterns-elements-of-reusable-object-oriented-software/P200000009480
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

@@ -1,0 +1,64 @@
+{
+  "title": "api/glossario.json v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "locale": {
+      "type": "string",
+      "enum": [
+        "pt-BR",
+        "en"
+      ]
+    },
+    "termos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nome": {
+            "type": "string",
+            "minLength": 1
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "descricao": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "rascunho",
+              "revisado",
+              "publicado"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "nome",
+          "aliases",
+          "descricao",
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "locale",
+    "termos"
+  ],
+  "additionalProperties": false
+}

@@ -17,25 +17,13 @@ quando_usar:
 quando_evitar:
   - Fluxos de baixo volume, em que o buffer simples basta
   - Cenários em que descartar dados é a política correta (use Load Shedding)
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: reactive_manifesto
     tipo: artigo
     titulo: The Reactive Manifesto
     link: https://www.reactivemanifesto.org/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: aws_load_shedding
-    tipo: artigo
-    titulo: Using load shedding to avoid overload (Amazon Builders' Library)
-    link: https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_competing_consumers
-    tipo: artigo
-    titulo: Competing Consumers pattern (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
@@ -50,6 +38,13 @@ tradeoffs:
 consequencias:
   - Filas e buffers precisam de limite explícito
   - O contrato de streaming (pull ou demanda) deve ser definido de ponta a ponta
+sinais:
+  compensa:
+    - "Quem produz é mais rápido do que quem consome por períodos longos"
+    - "A fila ou a memória cresce até derrubar o processo"
+  nao_compensa:
+    - "O volume é pequeno e o consumo sempre alcança"
+    - "Quem produz não consegue esperar: aí é preciso descartar ou guardar"
 padroes:
   - "[[arquitetura_orientada_a_eventos|Arquitetura Orientada a Eventos]]"
   - "[[cache_aside|Cache-aside]]"

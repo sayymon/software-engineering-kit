@@ -12,6 +12,7 @@ import type { LetrasRaci } from '../render/api';
 import type { FatosDaPagina, FluxoJson } from './loader';
 import { botaoItem, el, juntar, limpar, linkCanonico, lista, meta, secao, secaoDeDestinos } from './modal-dom';
 import { resolverNo, TIPO_NO, type ContextoDoModal, type ItemDoModal } from './modal';
+import { letraRaci } from './termos';
 
 export interface FontesDoItem {
   /** Facts of a Pagina_Canonica (description, example, variable type). Absent: the detail shows what the API has. */
@@ -119,12 +120,7 @@ function detalheDoPapel(doc: Document, ctx: ContextoDoModal, f: FluxoJson, item:
   const letras = new Map(nos.map((n) => [n.id, letrasDe(n.raci, item.id)]));
   const marcas = (id: string): Node => {
     const grupo = el(doc, 'span', 'flow-modal__papel');
-    for (const l of letras.get(id) ?? []) {
-      const marca = el(doc, 'abbr', 'flow-modal__raci', l);
-      marca.dataset.raci = l;
-      marca.title = ctx.t(`flow.modal.raci.${l}`);
-      grupo.append(marca, ' ');
-    }
+    for (const l of letras.get(id) ?? []) grupo.append(...letraRaci(doc, ctx, l), ' ');
     return grupo;
   };
   return juntar(

@@ -25,7 +25,7 @@ plataformas:
 linguagens:
   - swift
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -69,7 +69,7 @@ Framework declarativo de UI da [[apple|Apple]].
 ## Compatibilidade e Plataformas
 - **Plataformas:** android, ios, macos, cli
 - **Linguagens:** swift
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

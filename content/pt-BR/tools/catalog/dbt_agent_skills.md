@@ -20,7 +20,7 @@ plataformas:
 linguagens:
   - sql
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -60,7 +60,7 @@ Coleção curada de skills para agentes trabalharem com projetos dbt.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, vscode
 - **Linguagens:** sql
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** dados-analytics
 ## Restrições e Especificações
 - confirme o cliente compatível ([[claude_code|Claude Code]], [[github_copilot|Copilot]], [[cursor|Cursor]], Codex ou Kiro) antes de instalar

@@ -79,4 +79,6 @@ Métrica de produto responde se o comportamento mudou e se isso importa para o r
 - Retenção medida só no primeiro dia.
 - Funil sem etapa de valor.
 
+Para escolher: [[metrica_norte_e_guardrail|Métrica norte e métricas de proteção]] e [[resultado_e_entrega|Resultado contra entrega]]. Para decidir depois: [[ciclo_de_vida_da_feature|Ciclo de vida da funcionalidade]].
+
 Relacionado: [[teoria_de_testes|Teoria de testes]], [[plataforma_e_devex|Plataforma e experiência de desenvolvimento]] e [[acessibilidade_e_i18n|Acessibilidade e internacionalização]].

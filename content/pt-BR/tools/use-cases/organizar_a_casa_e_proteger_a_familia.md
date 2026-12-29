@@ -3,7 +3,7 @@ id: organizar_a_casa_e_proteger_a_familia
 tipo: caso-de-uso
 nome: Organizar a casa e proteger as contas da família
 aliases:
-  - casa-e-familia-pessoa-fisica
+  - casa-e-familia-freelance
   - Casa e família (pessoa física)
 descricao: Automatizar a casa, guardar fotos e documentos da família e proteger as contas de todos com ferramentas de uso doméstico.
 funcionalidadesNecessarias:
@@ -24,7 +24,7 @@ criteriosDesempate:
   - lock-in
 criterioPadrao: lock-in
 porte:
-  - pessoa-fisica
+  - freelance
 segmentos:
   - geral
 nicho: casa conectada e arquivo da família

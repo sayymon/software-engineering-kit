@@ -6,6 +6,24 @@ Prioridade: **alta** atrapalha o trabalho diário ou pode esconder defeito; **m�
 
 ## Abertas
 
+### DT-44 · Aviso ao cliente não tem destinatário próprio
+- **Prioridade:** baixa
+- **Observado em:** 2026-12-29, área de suporte da spec `lacunas-por-papel`
+- **Evidência:** `destinatarios` em `schema/flows.schema.json` só aceita papéis. `resposta_ao_relator` vai para o cliente, mas registra `[suporte]`, que é quem envia.
+- **Proposta:** um campo para público externo (cliente, autoridade), usado também pela notificação formal do incidente.
+
+### DT-43 · Manutenção e migração não passam pelos testes de segurança
+- **Prioridade:** média
+- **Observado em:** 2026-12-29, área de segurança da spec `lacunas-por-papel`
+- **Evidência:** `content/guide/demandas/chore.yaml` e `migracao.yaml` não chamam a raia `com_seg`. Atualizar dependência é uma manutenção típica, e a análise de dependências só aparece no pipeline preparado em outra demanda. Feature, bug, infraestrutura e segurança já chamam a raia.
+- **Proposta:** decisão 7 de `areas/seguranca.md`: chamar `com_seg` nas duas demandas, ou só a parte de código, dependências e segredos na manutenção.
+
+### DT-42 · Ameaças gravadas como padrão
+- **Prioridade:** média
+- **Observado em:** 2026-12-29, área de arquitetura da spec `lacunas-por-papel`
+- **Evidência:** 24 notas com `tipo: padrao` e `familia: distribuido-arquitetura` são ameaças ou listas de risco (`worm`, `injection`, `owasp_top_10_2025` e outras em `content/pt-BR/fundamentals/patterns`). Elas não têm problema, `tradeoffs` nem `sinais`, então nunca cumprem o critério editorial de padrão, e o critério não pode cobrar `sinais` da família.
+- **Proposta:** dar a elas um tipo próprio (`ameaca`) ou uma família separada, na área de segurança da mesma spec, e então cobrar `tradeoffs` e `sinais` de todo padrão de arquitetura.
+
 ### DT-40 · O dependency-cruiser não aceita o TypeScript 7.0
 - **Prioridade:** média
 - **Observado em:** 2026-12-24

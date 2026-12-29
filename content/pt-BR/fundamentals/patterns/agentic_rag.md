@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Perguntas simples em que o RAG direto basta
   - Cenários com orçamento de latência e custo apertado
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: arxiv_agentic_rag
@@ -30,12 +30,6 @@ fontes:
     tipo: artigo
     titulo: "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection (Asai et al.)"
     link: https://arxiv.org/abs/2310.11511
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: anthropic_agents
-    tipo: artigo
-    titulo: Building effective agents (Anthropic)
-    link: https://www.anthropic.com/research/building-effective-agents
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

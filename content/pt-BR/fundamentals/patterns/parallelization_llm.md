@@ -17,21 +17,8 @@ quando_usar:
 quando_evitar:
   - Etapas que dependem do resultado anterior
   - Limites de taxa do provedor que impedem a concorrência
-status: revisado
+status: rascunho
 publico: false
-fontes:
-  - id: anthropic_agents
-    tipo: artigo
-    titulo: Building effective agents (Anthropic)
-    link: https://www.anthropic.com/research/building-effective-agents
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: gcp_agentic_patterns
-    tipo: artigo
-    titulo: Choose a design pattern for your agentic AI system (Google Cloud Architecture Center)
-    link: https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[orquestracao_llm|Orquestração de LLM]]"
   - "[[framework_agentes|Framework de agentes]]"

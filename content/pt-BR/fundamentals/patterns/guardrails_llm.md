@@ -18,25 +18,13 @@ quando_usar:
 quando_evitar:
   - Protótipos internos sem dados sensíveis
   - Quando os filtros geram tantos falsos positivos que bloqueiam o uso legítimo
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: arxiv_nemo_guardrails
     tipo: artigo
     titulo: "NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications (Rebedea et al.)"
     link: https://arxiv.org/abs/2310.10501
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: anthropic_agents
-    tipo: artigo
-    titulo: Building effective agents (Anthropic)
-    link: https://www.anthropic.com/research/building-effective-agents
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: gcp_agentic_patterns
-    tipo: artigo
-    titulo: Choose a design pattern for your agentic AI system (Google Cloud Architecture Center)
-    link: https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

@@ -1,0 +1,7 @@
+id: martin_fowler_site
+tipo: fonte-guia
+source_hash: 4feb4b30cab31fb1f8aa42c6413df8c7a76c13022d53c8b8123e00750a5b24ac
+nome: martinfowler.com
+descricao: Articles on architecture, refactoring, delivery and testing.
+diferencial: Says clearly when not to use each idea.
+uso_no_kit: Source of several notes on patterns and delivery.

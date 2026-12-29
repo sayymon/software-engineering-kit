@@ -37,7 +37,7 @@ linguagens:
   - sql
   - python
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -76,7 +76,7 @@ Suíte de escritório de código aberto com texto, planilha e apresentação.
 ## Compatibilidade e Plataformas
 - **Plataformas:** windows, macos, linux
 - **Linguagens:** sql, python
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Envio de dados sensíveis a serviços de IA exige revisão da política de privacidade do plano

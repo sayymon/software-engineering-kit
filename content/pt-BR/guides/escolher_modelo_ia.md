@@ -21,18 +21,6 @@ fontes:
     link: https://platform.claude.com/docs/en/about-claude/models/choosing-a-model
     status_revisao: revisada
     proxima_revisao: 2027-11-23
-  - id: anthropic_define_success_evals
-    tipo: artigo
-    titulo: Define success criteria and build evaluations (Claude Platform Docs)
-    link: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: anthropic_prompt_caching
-    tipo: artigo
-    titulo: Prompt caching (Claude Platform Docs)
-    link: https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 status: rascunho
 publico: false
 raias:
@@ -203,7 +191,7 @@ nos:
     retorno: api_de_topo
     saida:
       tipo: comprar
-      justificativa: Para raciocínio com dados não sensíveis e qualidade máxima, a API paga por token dá acesso ao modelo com melhor pontuação verificada nos benchmarks de raciocínio, e os campos precoSaidaUSD e contextoTokens mostram o custo por tarefa.
+      justificativa: Para raciocínio com dados não sensíveis e qualidade máxima, a API paga por token dá acesso ao modelo com melhor resultado independente em raciocínio, e a comparação de modelos separa esse resultado do que o fornecedor declara. Os campos precoSaidaUSD e contextoTokens mostram o custo por tarefa.
       eixos:
         - prazo_entrega
         - lock_in
@@ -246,7 +234,7 @@ nos:
     retorno: codigo_agentico
     saida:
       tipo: assinar
-      justificativa: Em programação agêntica a escolha segue o melhor resultado verificado em benchmarks de código, como Terminal-Bench 2.0, entre modelos com disponibilidade assinatura, e a assinatura entrega valor no mesmo dia.
+      justificativa: Em programação agêntica a escolha parte do melhor resultado em benchmarks de código, com preferência para o independente, entre modelos com disponibilidade assinatura, e a assinatura entrega valor no mesmo dia.
       eixos:
         - prazo_entrega
         - orcamento

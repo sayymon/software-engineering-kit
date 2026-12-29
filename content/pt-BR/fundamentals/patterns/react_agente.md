@@ -18,19 +18,13 @@ quando_usar:
 quando_evitar:
   - Fluxos previsíveis com passos fixos (use Prompt Chaining)
   - Tarefas curtas sem ferramentas
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: arxiv_react
     tipo: artigo
     titulo: "ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al.)"
     link: https://arxiv.org/abs/2210.03629
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: anthropic_agents
-    tipo: artigo
-    titulo: Building effective agents (Anthropic)
-    link: https://www.anthropic.com/research/building-effective-agents
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

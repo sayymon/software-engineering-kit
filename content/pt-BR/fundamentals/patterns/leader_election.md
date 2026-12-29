@@ -17,25 +17,13 @@ quando_usar:
 quando_evitar:
   - Tarefas idempotentes e paralelizáveis, em que um coordenador só adiciona risco
   - Casos em que uma fila com consumidor único resolve
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: azure_leader_election
     tipo: artigo
     titulo: Leader Election pattern (Azure Architecture Center)
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/leader-election
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_patterns_index
-    tipo: artigo
-    titulo: Cloud design patterns (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: aws_reliability
-    tipo: artigo
-    titulo: Reliability pillar (AWS Well-Architected Framework)
-    link: https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
@@ -50,6 +38,13 @@ tradeoffs:
 consequencias:
   - Split brain exige fencing tokens e leases com expiração
   - Clocks e partições de rede devem ser considerados no desenho
+sinais:
+  compensa:
+    - "Uma tarefa agendada roda em dobro quando há mais de uma instância"
+    - "Só uma instância pode escrever ou coordenar por vez"
+  nao_compensa:
+    - "O trabalho pode ser dividido por chave ou por fila"
+    - "Rodar em dobro não causa efeito"
 padroes:
   - "[[competing_consumers|Competing Consumers]]"
   - "[[failover|Estratégias de failover]]"

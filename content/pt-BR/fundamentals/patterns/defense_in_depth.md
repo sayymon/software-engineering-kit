@@ -15,6 +15,16 @@ fontes:
   link: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html
   status_revisao: pendente
   proxima_revisao: '2027-11-30'
+tradeoffs:
+  - "Ganha: a falha de um controle não expõe o sistema inteiro; paga: mais controles para configurar e manter"
+  - "Ganha: mais chance de detectar o ataque no caminho; paga: investigação mais trabalhosa, com registros em vários pontos"
+sinais:
+  compensa:
+    - "O sistema guarda dinheiro, dado pessoal ou segredo"
+    - "Hoje um único controle separa a internet do dado"
+  nao_compensa:
+    - "As camadas repetem o mesmo controle no mesmo ponto"
+    - "Ninguém acompanha os alertas das camadas que já existem"
 dataVerificacao: '2026-11-30'
 tags:
 - categoria:defesa

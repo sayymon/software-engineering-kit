@@ -22,7 +22,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -58,7 +58,7 @@ Opera recursos do [[kubernetes|Kubernetes]] e OpenShift por MCP.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, api, cloud
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** devops-infra
 ## Restrições e Especificações
 - requer cliente compatível com MCP

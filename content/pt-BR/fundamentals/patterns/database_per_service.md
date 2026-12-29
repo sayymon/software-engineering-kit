@@ -17,25 +17,13 @@ quando_usar:
 quando_evitar:
   - Sistemas pequenos com um único time, em que um banco só é mais simples
   - Relatórios que dependem de joins entre domínios sem uma estratégia de dados analíticos
-status: revisado
+status: rascunho
 publico: false
 fontes:
-  - id: ms_db_per_service
-    tipo: artigo
-    titulo: "Pattern: Database per service (microservices.io)"
-    link: https://microservices.io/patterns/data/database-per-service.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
   - id: aws_pg_db_per_service
     tipo: artigo
     titulo: Database-per-service pattern (AWS Prescriptive Guidance)
     link: https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/database-per-service.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: fowler_microservices
-    tipo: artigo
-    titulo: Microservices (Martin Fowler e James Lewis)
-    link: https://martinfowler.com/articles/microservices.html
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
@@ -51,6 +39,14 @@ tradeoffs:
 consequencias:
   - Consultas entre serviços viram composição de APIs, CQRS ou replicação por eventos
   - Consistência entre serviços usa Saga e Outbox
+sinais:
+  compensa:
+    - "Mudar uma tabela exige combinar com outros times"
+    - "A consulta de um serviço deixa outro lento"
+    - "Os serviços já são publicados em separado"
+  nao_compensa:
+    - "As operações mais comuns precisam alterar os dois lados juntos"
+    - "Relatórios que cruzam tudo são o uso principal e não há onde montá-los"
 padroes:
   - "[[cache_aside|Cache-aside]]"
   - "[[change_data_capture|Change Data Capture]]"

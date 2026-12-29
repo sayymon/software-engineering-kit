@@ -1,12 +1,30 @@
 // SPDX-License-Identifier: MIT
 // Entity pages: the note skeleton (header, body, anchored items, inbound links, side index) and the middle of the note
 // chosen by tipo. Each context registers a strategy per tipo it owns; site/src/notas.ts joins them (ADR 0008, task 4.5).
+import { ligarNoHtml } from '@lib/common/glossario';
 import { normalizarTexto } from '@lib/common/texto';
 import { parseWikilinks } from '@lib/common/wikilinks';
 import type { Page } from '@lib/kit';
+import { seloEditorial } from './editorial';
 import { type Html, html, juntar, raw } from './html';
 import { LICENSES_SLUG } from './routes';
-import { type Ctx, anchor, cardList, cardText, dl, ext, groupBy, inline, label, linkList as listaDeLinks, section, sectionTitle, val } from './util';
+import {
+  type Ctx,
+  anchor,
+  cardList,
+  cardText,
+  dl,
+  ext,
+  groupBy,
+  inline,
+  label,
+  linkList as listaDeLinks,
+  rotulo,
+  rotuloDoCampo,
+  section,
+  sectionTitle,
+  val,
+} from './util';
 
 /** Inside a full note every list of links is a grid of cards. */
 export const linkList = (ctx: Ctx, values: unknown): Html => listaDeLinks(ctx, values, true);
@@ -154,7 +172,7 @@ function head(ctx: Ctx, page: Page): Html {
   );
   /** Hubs have no layer page of their own: link to the layer they map. */
   const parent = page.layer === 'hubs' ? String(d.camada ?? 'tools') : page.layer;
-  return html`<header class="entity-head"><p class="eyebrow" data-pagefind-ignore><a href="${ctx.href(parent)}">${ctx.t(`layer.${parent}`)}</a> / ${listagemDaNota(ctx, page)}</p><h1>${page.nome}</h1>${
+  return html`<header class="entity-head"><p class="eyebrow" data-pagefind-ignore><a href="${ctx.href(parent)}">${ctx.t(`layer.${parent}`)}</a> / ${listagemDaNota(ctx, page)}</p><h1>${page.nome}</h1>${seloEditorial(ctx, page)}${
     d.descricao ? html`<p class="lede">${inline(ctx, String(d.descricao))}</p>` : null
   }${aliases.length > 0 && html`<p class="muted">${ctx.t('aliases')}: ${aliases.join(', ')}</p>`}${
     tags.length > 0 && html`<ul class="chips" data-pagefind-ignore>${tags.map((tag) => html`<li>${tag}</li>`)}</ul>`
@@ -162,11 +180,11 @@ function head(ctx: Ctx, page: Page): Html {
 }
 
 export function facts(ctx: Ctx, d: Record<string, unknown>, keys: string[]): Html {
-  return dl(keys.map((k) => [label(ctx, k), val(ctx, d[k], k)] as [string, Html]));
+  return dl(keys.map((k) => [rotuloDoCampo(ctx, k), val(ctx, d[k], k)] as [Html, Html]));
 }
 
 export function relations(ctx: Ctx, d: Record<string, unknown>, keys: string[]): Html {
-  return juntar(keys.map((k) => section(label(ctx, k), linkList(ctx, d[k]), 'rel')));
+  return juntar(keys.map((k) => section(rotuloDoCampo(ctx, k), linkList(ctx, d[k]), 'rel')));
 }
 
 export function conceitual(ctx: Ctx, d: Record<string, unknown>): Html {
@@ -248,7 +266,7 @@ function anchored(ctx: Ctx, page: Page, tipos: NotasPorTipo): Html {
       const relacoes = Array.isArray(e.data.relacoes) && e.data.relacoes.length > 0;
       return html`<li id="${e.id}"><strong>${String(e.data.nome ?? e.id)}</strong>${facts(ctx, e.data, spec.facts)}${relacoes && linkList(ctx, e.data.relacoes)}</li>`;
     });
-    return html`<h3>${ctx.t(`tipo.${tipo}`)} <span class="count">${list.length}</span></h3><ul class="anchored">${lis}</ul>`;
+    return html`<h3>${rotulo(ctx, `tipo.${tipo}`)} <span class="count">${list.length}</span></h3><ul class="anchored">${lis}</ul>`;
   });
   return section(ctx.t('s.anchored'), juntar(inner), 'anchored');
 }
@@ -349,10 +367,12 @@ function inbound(ctx: Ctx, page: Page): Html {
 
 function fontes(ctx: Ctx, d: Record<string, unknown>): Html {
   const list = Array.isArray(d.fontes) ? (d.fontes as Array<Record<string, string>>) : [];
-  if (list.length === 0) return html``;
+  const doCatalogo = ctx.index.fontesCitadas(d);
+  if (list.length === 0 && doCatalogo.length === 0) return html``;
+  const tipoDaFonte = (tipo: unknown) => ctx.t(`v.fonte_tipo.${tipo}`);
   return section(
     ctx.t('s.sources'),
-    html`<ul class="cards link-cards">${list.map((f) => html`<li class="card-link">${ext(f.link as string, f.titulo)}<span class="muted">${f.tipo}</span></li>`)}</ul>`,
+    html`<ul class="cards link-cards">${doCatalogo.map((p) => html`<li class="card-link">${anchor(ctx, p)}<span class="muted">${tipoDaFonte(p.entity.data.fonte_tipo)}</span></li>`)}${list.map((f) => html`<li class="card-link">${ext(f.link as string, f.titulo)}<span class="muted">${tipoDaFonte(f.tipo)}</span></li>`)}</ul>`,
   );
 }
 
@@ -360,12 +380,23 @@ export function licenseNotice(ctx: Ctx): Html {
   return html`<aside class="notice" role="note"><strong>${ctx.t('license.notice')}</strong> ${ctx.t('license.notice.text')}</aside>`;
 }
 
+/** Table a note carries, such as the severity matrix: shown on its page and wherever it is applied. The region takes focus, so the keyboard can scroll it. */
+export function matrizDaNota(d: Record<string, unknown>): Html | null {
+  const m = d.matriz as { colunas: string[]; linhas: string[][] } | undefined;
+  if (!m) return null;
+  return html`<div class="table-wrap" role="region" aria-label="${String(d.nome)}" tabindex="0"><table><thead><tr>${m.colunas.map((c) => html`<th scope="col">${c}</th>`)}</tr></thead><tbody>${m.linhas.map(
+    ([nome, ...celulas]) => html`<tr><th scope="row">${nome}</th>${celulas.map((c) => html`<td>${c}</td>`)}</tr>`,
+  )}</tbody></table></div>`;
+}
+
 /** Middle of a conceptual note (technique, approach, strategy, requirement): facts, example, when to use and how to apply. */
 export function notaConceitual(ctx: Ctx, page: Page, campos: Campos): Html {
   const d = page.entity.data;
-  return html`${facts(ctx, d, campos.facts)}${conceitual(ctx, d)}${section(label(ctx, 'como_aplicar'), val(ctx, d.como_aplicar))}${
+  // Plain Markdown, so the list can be pasted in a pull request or a ticket.
+  const itens = Array.isArray(d.checklist) ? (d.checklist as string[]) : [];
+  return html`${facts(ctx, d, campos.facts)}${conceitual(ctx, d)}${d.matriz ? section(label(ctx, 'matriz'), matrizDaNota(d) ?? html``) : null}${section(label(ctx, 'como_aplicar'), val(ctx, d.como_aplicar))}${
     d.resultado_esperado ? section(label(ctx, 'resultado_esperado'), html`<p>${inline(ctx, String(d.resultado_esperado))}</p>`) : null
-  }`;
+  }${itens.length ? section(label(ctx, 'checklist'), html`<pre><code>${itens.map((i) => `- [ ] ${i}`).join('\n')}</code></pre>`) : null}`;
 }
 
 export function renderEntity(ctx: Ctx, page: Page, notas: Notas): Rendered {
@@ -378,10 +409,11 @@ export function renderEntity(ctx: Ctx, page: Page, notas: Notas): Rendered {
   const soCorpo = estrategia?.soCorpo === true;
   const prose = body(ctx, page);
   const diagrams = (meio.diagrams ?? 0) + prose.__html.split('data-island="mermaid"').length - 1;
-  const corpo = html`<div class="entity-body">${meio.html}${
-    // A demand page ends with "Referenciado por" only (spec fluxo-de-demanda): its Nós, Subtarefas and questions open in the panel.
-    !soCorpo && anchored(ctx, page, notas.tipos)
-  }${prose}${fontes(ctx, page.entity.data)}${skills(ctx, page)}${estrategia?.depoisDasSkills?.(ctx, page)}${inbound(ctx, page)}${notas.secoesFinais.map((secao) => secao(ctx, page))}</div>`;
+  // A demand page ends with "Referenciado por" only (spec fluxo-de-demanda): its Nós, Subtarefas and questions open in the panel.
+  const texto = html`${meio.html}${!soCorpo && anchored(ctx, page, notas.tipos)}${prose}`;
+  // The same HTML, escaped by the renderer: ligarNoHtml only wraps words of the text in links to the glossary.
+  const comTermos = ctx.ligador ? raw(ligarNoHtml(texto.__html, ctx.ligador, new Set([page.id])), 'markdown') : texto;
+  const corpo = html`<div class="entity-body">${comTermos}${fontes(ctx, page.entity.data)}${skills(ctx, page)}${estrategia?.depoisDasSkills?.(ctx, page)}${inbound(ctx, page)}${notas.secoesFinais.map((secao) => secao(ctx, page))}</div>`;
   const pagina = html`${head(ctx, page)}${corpo}${!soCorpo && indiceDaNota(ctx, corpo)}`;
   return { html: pagina.__html, diagrams, flow: meio.flow ?? false };
 }

@@ -3,10 +3,12 @@
 demandas:
   - id: spike
     nome: "Spike e prova de conceito"
+    glossario: true
     descricao: "Uma dúvida que precisa de experimento antes da decisão: fixar a pergunta e o prazo, experimentar e recomendar."
     sigla: spk
     publico: false
     desfecho_principal: spk_orq_e1
+    eixos_aceitos: [modo_ia, camada, ia_produto]
     # Sem isto o trajeto mais curto seria o de quem já tem a resposta, sem experimento.
     caminho_passa_por: [spk_orq_c2]
     caminho_observacao: "Descartar a abordagem com evidência também é um bom resultado."

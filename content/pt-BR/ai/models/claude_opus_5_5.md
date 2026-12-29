@@ -46,7 +46,6 @@ casosDeUso:
   - "[[pesquisa_aprofundada|Pesquisa aprofundada]]"
   - "[[refatoracao_de_codigo|Refatoração de código]]"
   - "[[analise_de_sentimento|Análise de sentimento]]"
-  - "[[assistente_de_voz_em_tempo_real|Assistente de voz em tempo real]]"
   - "[[avaliacao_de_prompts|Avaliação de prompts]]"
   - "[[classificacao_e_extracao_em_alto_volume|Classificação e extração em alto volume]]"
   - "[[contratos_e_documentos_juridicos|Contratos e documentos jurídicos]]"
@@ -89,10 +88,6 @@ destaques:
     criterio: não verificado
   - casoDeUso: analise_de_sentimento
     variacao: sentimento-atendimento
-    nivel: qualidade-maxima
-    criterio: não verificado
-  - casoDeUso: assistente_de_voz_em_tempo_real
-    variacao: voz-tutor-idiomas
     nivel: qualidade-maxima
     criterio: não verificado
   - casoDeUso: classificacao_e_extracao_em_alto_volume

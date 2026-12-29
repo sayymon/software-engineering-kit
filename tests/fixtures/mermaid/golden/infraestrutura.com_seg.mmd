@@ -6,17 +6,19 @@ flowchart LR
   subgraph z_SG_com_seg["<b>Testes de segurança</b>"]
     direction LR
     com_seg_s0(["<small><b>com_seg_s0</b></small><br/>Entrega pronta, testar a segurança"])
-    com_seg_t1["<small><b>com_seg_t1</b></small><br/>Analisar o código, as dependências e os segredos<br/><i>▸ 3 subtarefas</i>"]
+    com_seg_t1["<small><b>com_seg_t1</b></small><br/>Consolidar as análises dos PRs e varrer o conjunto<br/><i>▸ 3 subtarefas</i>"]
     com_seg_t2["<small><b>com_seg_t2</b></small><br/>Testar a aplicação em execução<br/><i>▸ 4 subtarefas</i>"]
     com_seg_g1{"<small><b>com_seg_g1</b></small><br/>Sem vulnerabilidade<br/>alta ou crítica?"}
     com_seg_e1(["<small><b>com_seg_e1</b></small><br/>Segurança aprovada<br/><i>retorno: aprovado</i>"])
     com_seg_e2(["<small><b>com_seg_e2</b></small><br/>Vulnerabilidade alta ou crítica aberta<br/><i>retorno: reprovado</i>"])
+    com_seg_e3(["<small><b>com_seg_e3</b></small><br/>Aprovada com risco aceito<br/><i>retorno: aprovado_com_risco_aceito</i>"])
   end
   com_seg_s0 --> com_seg_t1
   com_seg_t1 --> com_seg_t2
   com_seg_t2 --> com_seg_g1
   com_seg_g1 -->|"sim"| com_seg_e1
-  com_seg_g1 -->|"não"| com_seg_e2
+  com_seg_g1 -->|"não, com aceite de risco válido"| com_seg_e3
+  com_seg_g1 -->|"não, sem aceite"| com_seg_e2
   classDef z_R_0 fill:#607D8B,stroke:#3A4B53,stroke-width:1px,color:#000000
   classDef z_R_1 fill:#332288,stroke:#1F1452,stroke-width:1px,color:#FFFFFF
   classDef z_R_2 fill:#DDCC77,stroke:#857A47,stroke-width:1px,color:#000000
@@ -35,6 +37,6 @@ flowchart LR
   class z_LEG_s,z_LEG_t,z_LEG_g,z_LEG_e leg
   class z_LEG_c legc
   style z_LEG fill:#FAFAFA,stroke:#999999,stroke-width:1px
-  class com_seg_s0,com_seg_t1,com_seg_t2,com_seg_g1,com_seg_e1,com_seg_e2 z_R_4
+  class com_seg_s0,com_seg_t1,com_seg_t2,com_seg_g1,com_seg_e1,com_seg_e2,com_seg_e3 z_R_4
   class com_seg_g1 gw
   style z_SG_com_seg fill:#FCEBE0,stroke:#EE7733,stroke-width:3px,color:#000000

@@ -3,7 +3,10 @@
   "x-translatable": [
     "nome",
     "descricao",
-    "body"
+    "body",
+    "edicao",
+    "diferencial",
+    "uso_no_kit"
   ],
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
@@ -38,7 +41,14 @@
               "livro",
               "artigo",
               "curso",
-              "video"
+              "video",
+              "site",
+              "guia",
+              "framework",
+              "norma",
+              "newsletter",
+              "ferramenta",
+              "comparador"
             ]
           },
           "titulo": {
@@ -92,6 +102,9 @@
         "type": "string"
       }
     },
+    "glossario": {
+      "type": "boolean"
+    },
     "dataVerificacao": {
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
@@ -129,14 +142,79 @@
         "livro",
         "artigo",
         "curso",
-        "video"
+        "video",
+        "site",
+        "guia",
+        "framework",
+        "norma",
+        "newsletter",
+        "ferramenta",
+        "comparador"
       ]
     },
     "titulo": {
       "type": "string",
       "minLength": 1
     },
+    "publicador": {
+      "type": "string",
+      "minLength": 1
+    },
     "link": {
+      "type": "string",
+      "pattern": "^https:\\/\\/\\S+$"
+    },
+    "consultado_em": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "edicao": {
+      "type": "string",
+      "minLength": 1
+    },
+    "acesso": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "livre",
+            "pago",
+            "misto"
+          ]
+        },
+        {
+          "type": "string",
+          "const": "não verificado"
+        }
+      ]
+    },
+    "licenca": {
+      "type": "string",
+      "minLength": 1
+    },
+    "papel_no_kit": {
+      "type": "string",
+      "enum": [
+        "citada",
+        "comparacao"
+      ]
+    },
+    "papeis": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+      }
+    },
+    "ferramenta": {
+      "type": "string",
+      "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
+    },
+    "diferencial": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uso_no_kit": {
       "type": "string",
       "minLength": 1
     },
@@ -149,14 +227,8 @@
       ]
     },
     "proxima_revisao": {
-      "type": "string"
-    },
-    "itens": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
-      }
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
     }
   },
   "required": [
@@ -165,7 +237,12 @@
     "tipo",
     "fonte_tipo",
     "titulo",
+    "publicador",
     "link",
+    "consultado_em",
+    "acesso",
+    "licenca",
+    "papel_no_kit",
     "status_revisao",
     "proxima_revisao"
   ],

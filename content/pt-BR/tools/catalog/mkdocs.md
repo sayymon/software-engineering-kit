@@ -26,7 +26,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -68,7 +68,7 @@ Gerador de site de documentação a partir de arquivos Markdown, com navegação
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, web, linux, macos, windows
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, desenvolvimento-software
 ## Restrições e Especificações
 - Estrutura de navegação e padrão de página precisam de dono

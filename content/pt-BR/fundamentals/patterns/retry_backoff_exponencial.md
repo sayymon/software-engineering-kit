@@ -19,25 +19,13 @@ quando_usar:
 quando_evitar:
   - Erros permanentes (400, 404, validação)
   - Operações não idempotentes sem proteção contra duplicidade
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: azure_retry
     tipo: artigo
     titulo: Retry pattern (Azure Architecture Center)
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/retry
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: aws_timeouts_retries
-    tipo: artigo
-    titulo: Timeouts, retries and backoff with jitter (Amazon Builders' Library)
-    link: https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: aws_reliability
-    tipo: artigo
-    titulo: Reliability pillar (AWS Well-Architected Framework)
-    link: https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
@@ -53,6 +41,14 @@ tradeoffs:
 consequencias:
   - Retries em várias camadas se multiplicam, e por isso um orçamento de retry por requisição é necessário
   - O número máximo de tentativas deve caber no timeout total
+sinais:
+  compensa:
+    - "As falhas somem sozinhas em segundos"
+    - "A operação pode ser repetida sem efeito em dobro"
+  nao_compensa:
+    - "O erro é de regra ou de permissão, e vai se repetir"
+    - "Quem chamou já desistiu antes da segunda tentativa"
+    - "A dependência está sobrecarregada, e repetir piora"
 padroes:
   - "[[circuit_breaker|Circuit Breaker]]"
   - "[[dead_letter_queue|DLQ]]"

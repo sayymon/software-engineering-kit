@@ -5,6 +5,7 @@ demandas:
     nome: "Apresentação de projeto ou tecnologia"
     descricao: "Convencer ou informar um público: definir objetivo, montar a narrativa e o material, ensaiar, apresentar e colher retorno."
     sigla: apr
+    eixos_aceitos: [formato_da_apresentacao]
     publico: false
     estrategia_de_branch:
       porque: "O roteiro e o material vivem versionados: cada ensaio gera uma versão, e a que foi apresentada entra na main com o registro das decisões."

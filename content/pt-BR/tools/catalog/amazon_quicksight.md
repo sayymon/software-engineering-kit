@@ -27,7 +27,7 @@ plataformas:
 linguagens:
   - sql
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -83,7 +83,7 @@ BI serverless da AWS com cobrança por usuário.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, self-hosted, windows
 - **Linguagens:** sql
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - precoUSD é a tarifa de leitor/mês, não um valor mensal

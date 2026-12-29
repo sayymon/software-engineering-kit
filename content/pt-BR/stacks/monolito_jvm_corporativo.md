@@ -19,12 +19,6 @@ quando_evitar:
 status: rascunho
 publico: false
 fontes:
-  - id: spring_boot_sql
-    tipo: artigo
-    titulo: SQL Databases (Spring Boot Reference)
-    link: https://docs.spring.io/spring-boot/reference/data/sql.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-27
   - id: maven_welcome
     tipo: artigo
     titulo: Welcome to Apache Maven (Apache Maven Project)

@@ -32,7 +32,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -105,7 +105,7 @@ Editor de vídeo com legendas automáticas, modelos e efeitos de IA.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, android, ios, windows, macos
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Exportação em alta resolução e recursos de IA variam por plano

@@ -33,7 +33,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -73,7 +73,7 @@ Service mesh com mTLS, roteamento, retry, timeout e circuit breaking sem alterar
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, cli, self-hosted
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** devops-infra
 ## Restrições e Especificações
 - sem restrições relevantes registradas

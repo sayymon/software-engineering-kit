@@ -1,0 +1,7 @@
+id: dbt_best_practices
+tipo: fonte-guia
+source_hash: a696feeb384f23fdfc01421b8cf50c83be6d1a75aed9d8350c9d4a9cce811115
+nome: dbt, best practices
+descricao: Structure and style guides for data transformation projects.
+diferencial: Concrete project convention.
+uso_no_kit: Cite only in a concrete practical guide.

@@ -27,8 +27,10 @@ Software Engineering Kit (repositório `software-engineering-kit`) é o guia de 
 npm ci
 npm run validate     # valida conteúdo e esquemas
 npm run relatorio:nivel  # referências fora do nível e nomes sem link
+npm run relatorio:destaques # destaques com e sem critério, por alvo, nível, dono e categoria mais usada nos fluxos (-- --json)
+npm run relatorio:editorial # o que falta para cada nota sair de rascunho e o que revisar primeiro (-- --lote <n> ou --json)
 npm run relatorio:fluxos # completude dos fluxos de demanda por demanda: objetivo, perguntas-chave, subtarefas, RACI, artefatos, categorias de ferramenta e gates (-- --json)
-npm run relatorio:precos # cobertura de preço por segmento e prioridade de pesquisa (-- --ligar liga os permitidos; --seco só conta)
+npm run relatorio:precos # cobertura de preço por segmento e prioridade de pesquisa (-- --ligar liga os permitidos; --seco só conta; -- --mecanismos mede unidade, comparação e completude, com --json)
 npm run relatorio:i18n   # o que as páginas en mostram em português: notas sem overlay, textos do guia e chaves de interface (-- --json)
 npm test             # Vitest (KIT_TEST_TIMEOUT=<ms> estende o limite de 30 s numa máquina lenta)
 npm run build        # gera o site
@@ -51,6 +53,7 @@ npm run precos:fila      # fila semanal de produtos para ler na página oficial 
 npm run precos:relatorio-auto  # junta importação, sinais, fila e propostas no Markdown do PR em private/
 npm run precos:frescor    # relatório de idade dos planos por segmento
 npm run precos:organizar  # move os arquivos de content/data/precos para o lugar que o layout manda
+npm run fontes:links     # abre o link de cada referência de content/guide/catalogos/fontes.yaml e grava private/fontes-links.md (-- --gravar troca só o que mudou de endereço em definitivo)
 npm run mcp:local    # prepara o sek-mcp para testar no cliente antes da publicação (cache local, sem rede) e mostra o comando claude mcp add
 npm run mcp:variantes  # copia o cálculo das variantes (lib/flows/variantes.ts) para o sek-mcp; um teste falha se a cópia ficar velha
 npm run mcp:eval     # eval das descrições do sek-mcp com um modelo Claude, só na máquina do dono (credencial do ambiente; -- --seco só conta tokens)

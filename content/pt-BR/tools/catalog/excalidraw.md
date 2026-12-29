@@ -32,7 +32,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -89,7 +89,7 @@ Quadro branco colaborativo com traço de desenho à mão.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, windows, macos, linux
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

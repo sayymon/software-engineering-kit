@@ -501,18 +501,20 @@ function gerarDoc(g: Draw): D {
     return cat;
   });
 
-  const citaveis = [...demIds, ...reqIds, ...decisoes.map((d) => d.id as string), ...pbIds, ...Object.values(concIds).flat(), ...catIds];
   const fontes: D[] = fonIds.map((fid) => {
     const f: D = {
       id: fid,
-      tipo: pick(g, ['curso', 'artigo', 'livro']),
+      tipo: pick(g, ['curso', 'artigo', 'livro', 'site', 'norma']),
       titulo: texto(g),
+      publicador: texto(g),
       link: `https://exemplo.com/${g(fc.stringMatching(/^[a-z0-9]{1,8}$/))}`,
       status_revisao: pick(g, ['pendente', 'em_revisao', 'revisada']),
       proxima_revisao: g(isoDay),
+      consultado_em: g(isoDay),
+      acesso: pick(g, ['livre', 'pago', 'misto', 'não verificado']),
+      licenca: texto(g),
+      papel_no_kit: pick(g, ['citada', 'comparacao']),
     };
-    const itens = subset(g, citaveis);
-    if (itens.length) f.itens = itens;
     opt(g, f, 'publico', fc.boolean());
     return f;
   });
@@ -662,7 +664,7 @@ const CAMPOS_OBRIGATORIOS: Record<string, string[]> = {
   padroes: ['id', 'nome'],
   estrategias: ['id', 'nome'],
   categorias_ferramenta: ['id', 'nome', 'custo', 'beneficio', 'dependencia_fornecedor'],
-  fontes: ['id', 'tipo', 'titulo', 'link', 'status_revisao', 'proxima_revisao'],
+  fontes: ['id', 'tipo', 'titulo', 'publicador', 'link', 'consultado_em', 'acesso', 'licenca', 'papel_no_kit', 'status_revisao', 'proxima_revisao'],
 };
 const TOPO_OBRIGATORIOS = [
   'versao',

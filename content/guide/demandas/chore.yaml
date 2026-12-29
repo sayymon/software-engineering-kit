@@ -6,6 +6,7 @@ demandas:
     sigla: cho
     publico: false
     desfecho_principal: cho_orq_e1
+    eixos_aceitos: [modo_ia, camada]
     estrategia_de_branch:
       porque: "Manutenção de rotina em ramo curto, com PR e verificações automáticas, sem se misturar com feature."
       passos:
@@ -121,6 +122,20 @@ decisoes:
             porque: "a lista de sinais evita enquadrar mudança de comportamento como rotina"
         exemplo: "A 4.5 muda o formato de data devolvido por uma função usada em relatório: vira migração, não chore."
         status: rascunho
+      - id: cho_ent_t1_st5
+        rotulo: "Comparar a versão nova com a atual nos mesmos casos"
+        papel: engenheiro_de_ia
+        apoio: [qa]
+        categorias_ferramenta: [cf_evals_de_ia]
+        quando: {todos: [{var: muda_modelo_ou_prompt, igual: sim}]}
+        porque: "modelo ou prompt novo pode melhorar a média e piorar casos que já funcionavam"
+        saidas: [resultado_dos_evals]
+        tecnicas:
+        - tecnica: tec_evals
+          uso: obrigatoria
+          porque: "a comparação caso a caso no conjunto reservado mostra se a perda cabe na tolerância escrita"
+        exemplo: "Em 140 casos, a versão nova acerta 6 que a atual errava e erra 2 que ela acertava. O intervalo da diferença fica dentro da tolerância de 2 pontos de perda: a troca segue."
+        status: rascunho
     playbook: pb_cho_ent_t1
     status: rascunho
     publico: false
@@ -174,6 +189,12 @@ decisoes:
     condicao: ''
     proximo: []
     estado: {}
+    ligacoes:
+    - demanda_destino: feature
+      para: feat_orq_s0
+      condicao: "a tarefa muda o comportamento para quem usa"
+      tipo: encaminha
+      rotulo: "Tarefa segue como feature"
     saidas:
       - descricao_da_tarefa
     playbook: pb_cho_ent_e2

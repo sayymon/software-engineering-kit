@@ -95,8 +95,8 @@ describe('grafo real da feature', () => {
   });
 
   it('has the real counts', () => {
-    // The spec text says 224 nodes and 25 lanes; the real guide yields 219 and 26 (lanes include library lanes).
-    expect(g.nos).toHaveLength(219);
+    // The spec text says 224 nodes and 25 lanes; the real guide yields 225 and 26 (lanes include library lanes).
+    expect(g.nos).toHaveLength(225);
     expect(g.raias).toHaveLength(26);
   });
 

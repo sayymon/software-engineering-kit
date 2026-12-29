@@ -14,6 +14,11 @@ const BLOCKLIST = '# test blocklist\nacme-internal\nre:tok_[0-9]{4}\n';
 const entity = (id: string, extra = '', body = 'Texto limpo.') =>
   `---\nid: ${id}\ntipo: funcionalidade\nnome: Funcionalidade ${id}\npublico: false\n${extra}---\n${body}\n`;
 
+/** A use case that requires audio in, and a model that only takes text (check `coerencia`). `extra` goes right after the modalities. */
+const CASO_DE_VOZ =
+  '---\nid: voz\ntipo: caso-de-uso\nnome: Voz\nnivel: caso\npublico: false\nmodalidadesExigidas:\n  entrada:\n    - audio\n---\nTexto limpo.\n';
+const modeloDeTexto = (extra: string) => `---\nid: m1\ntipo: modelo\nnome: M1\npublico: false\nmodalidadesEntrada:\n  - texto\n${extra}---\nTexto limpo.\n`;
+
 function root(files: Files): string {
   const dir = mkdtempSync(join(tmpdir(), 'kit-selftest-'));
   const all: Files = { 'config/public-terms.txt': BLOCKLIST, ...files };
@@ -71,6 +76,24 @@ const SCENARIOS: Scenario[] = [
     expect: { precos: 'fail' },
   },
   {
+    name: 'measured latency of a note that is not a model fails medicoes',
+    files: {
+      'content/pt-BR/tools/alfa.md': entity('alfa'),
+      'content/data/medicoes/alfa.yaml':
+        'modelo: alfa\nmedicoes:\n- provedor: varios\n  ttftMs: 500\n  percentil: p50\n  metodo: x\n  quemMediu: X\n  licenca: CC BY 4.0\n  fonte: https://x.dev/p\n  data: 2026-11-21\n',
+    },
+    expect: { medicoes: 'fail' },
+  },
+  {
+    name: 'measured latency without a number fails medicoes',
+    files: {
+      'content/pt-BR/tools/alfa.md': entity('alfa'),
+      'content/data/medicoes/m.yaml':
+        'modelo: m\nmedicoes:\n- provedor: varios\n  # sem número\n  percentil: p50\n  metodo: x\n  quemMediu: X\n  licenca: CC BY 4.0\n  fonte: https://x.dev/p\n  data: 2026-11-21\n',
+    },
+    expect: { medicoes: 'fail' },
+  },
+  {
     name: 'highlight pointing to a note that is not a category fails destaques',
     files: {
       'content/pt-BR/tools/alfa.md': entity('alfa'),
@@ -103,6 +126,15 @@ const SCENARIOS: Scenario[] = [
     expect: { destaques: 'fail' },
   },
   {
+    name: 'criterion of quality without independent evidence fails destaques',
+    files: {
+      'content/pt-BR/tools/alfa.md': entity('alfa'),
+      'content/data/recomendacao/criterios.yaml':
+        'criterios:\n- id: cr_x\n  nome: X\n  nivel: qualidade-maxima\n  tipos: [ferramenta]\n  regra: Regra.\n  desempate: Desempate.\n  evidencias_minimas:\n  - {tipo: documentacao-oficial, quantidade: 1, independente: false}\n  validade_dias: 90\n  papel_padrao: dev\n',
+    },
+    expect: { destaques: 'fail' },
+  },
+  {
     name: 'abstract note linking to a tool fails nivel',
     files: {
       'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\npublico: false\n---\nVeja [[ferr]].\n',
@@ -117,6 +149,58 @@ const SCENARIOS: Scenario[] = [
       'content/pt-BR/tools/ferr.md': '---\nid: ferr\ntipo: ferramenta\nnome: Ferr\npublico: false\n---\nVeja [[pat]].\n',
     },
     expect: { nivel: 'ok' },
+  },
+  {
+    name: 'note outside rascunho without a review batch fails publicacao',
+    files: { 'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\npublico: false\nstatus: publicado\n---\nTexto limpo.\n' },
+    expect: { publicacao: 'fail' },
+  },
+  {
+    name: 'batch that keeps an item in rascunho without the reason fails publicacao',
+    files: {
+      'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\npublico: false\n---\nTexto limpo.\n',
+      'content/data/editorial/lotes/01-x.yaml': 'lote: 1\nnome: x\ndata: 2026-12-10\npapel: arquiteto\nitens:\n- {id: pat, estado: rascunho}\n',
+    },
+    expect: { publicacao: 'fail' },
+  },
+  {
+    name: 'draft without a batch passes publicacao',
+    files: { 'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\npublico: false\n---\nTexto limpo.\n' },
+    expect: { publicacao: 'ok' },
+  },
+  {
+    name: 'alias claimed by two glossary terms fails glossario',
+    files: {
+      'content/pt-BR/tools/alfa.md': entity('alfa', 'descricao: Um.\nglossario: true\naliases: [Portão]\n'),
+      'content/pt-BR/tools/beta.md': entity('beta', 'descricao: Dois.\nglossario: true\naliases: [portao]\n'),
+    },
+    expect: { glossario: 'fail' },
+  },
+  {
+    name: 'glossary term that another conceptual note already explains fails glossario',
+    files: {
+      'content/pt-BR/tools/alfa.md': entity('alfa', 'descricao: Um.\nglossario: true\naliases: [SLA]\n'),
+      'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: SLA (acordo)\npublico: false\n---\nTexto limpo.\n',
+    },
+    expect: { glossario: 'fail' },
+  },
+  {
+    name: 'label with a term that nobody declared fails glossario',
+    files: {
+      'content/pt-BR/tools/alfa.md': entity('alfa', 'descricao: Um.\nglossario: true\naliases: [SLA]\n'),
+      'site/src/common/i18n/pt-BR.json': '{ "x.rotulo": "SLA" }',
+    },
+    expect: { glossario: 'fail' },
+  },
+  {
+    name: 'glossary term with a long definition fails glossario',
+    files: { 'content/pt-BR/tools/alfa.md': entity('alfa', `descricao: ${'a'.repeat(161)}\nglossario: true\n`) },
+    expect: { glossario: 'fail' },
+  },
+  {
+    name: 'fonte_ids outside the note and the catalog fails fontes',
+    files: { 'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\npublico: false\nfonte_ids: [sumiu]\n---\nTexto limpo.\n' },
+    expect: { fontes: 'fail' },
   },
   {
     name: 'dash and emoji fail estilo',
@@ -206,6 +290,32 @@ const SCENARIOS: Scenario[] = [
       'content/pt-BR/tools/beta.md': entity('beta').replace('Funcionalidade beta', 'mesmo titulo'),
     },
     expect: { duplicates: 'fail' },
+  },
+  {
+    name: 'a list that repeats a link fails coerencia',
+    files: {
+      'content/pt-BR/tools/alfa.md': entity('alfa', 'relacoes:\n  - "[[beta|Beta]]"\n  - "[[beta|Outro nome]]"\n'),
+      'content/pt-BR/tools/beta.md': entity('beta'),
+    },
+    expect: { coerencia: 'fail' },
+  },
+  {
+    name: 'a model that declares a use case without the modality it requires fails coerencia',
+    files: { 'content/pt-BR/tools/voz.md': CASO_DE_VOZ, 'content/pt-BR/tools/m1.md': modeloDeTexto('casosDeUso:\n  - "[[voz|Voz]]"\n') },
+    expect: { coerencia: 'fail' },
+  },
+  {
+    name: 'a highlight of a model for a use case it cannot serve fails coerencia',
+    files: { 'content/pt-BR/tools/voz.md': CASO_DE_VOZ, 'content/pt-BR/tools/m1.md': modeloDeTexto('destaques:\n  - casoDeUso: voz\n') },
+    expect: { coerencia: 'fail' },
+  },
+  {
+    name: 'a model with the required modality passes coerencia',
+    files: {
+      'content/pt-BR/tools/voz.md': CASO_DE_VOZ,
+      'content/pt-BR/tools/m1.md': modeloDeTexto('  - audio\ncasosDeUso:\n  - "[[voz|Voz]]"\n'),
+    },
+    expect: { coerencia: 'ok' },
   },
   {
     name: 'two table rows with the same url (scheme, www and trailing slash aside) fail duplicates',

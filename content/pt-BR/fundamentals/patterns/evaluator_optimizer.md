@@ -17,27 +17,8 @@ quando_usar:
 quando_evitar:
   - Critérios vagos, em que o avaliador não dá feedback acionável
   - Casos em que uma geração já atende ao requisito
-status: revisado
+status: rascunho
 publico: false
-fontes:
-  - id: anthropic_agents
-    tipo: artigo
-    titulo: Building effective agents (Anthropic)
-    link: https://www.anthropic.com/research/building-effective-agents
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: arxiv_llm_judge
-    tipo: artigo
-    titulo: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (Zheng et al.)
-    link: https://arxiv.org/abs/2306.05685
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: arxiv_reflexion
-    tipo: artigo
-    titulo: "Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al.)"
-    link: https://arxiv.org/abs/2303.11366
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[evals_observabilidade|Evals e observabilidade]]"
   - "[[framework_agentes|Framework de agentes]]"

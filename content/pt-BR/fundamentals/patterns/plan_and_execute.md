@@ -18,25 +18,13 @@ quando_usar:
 quando_evitar:
   - Tarefas curtas ou muito exploratórias, em que o plano muda a cada observação
   - Cenários com passos totalmente fixos (um workflow simples basta)
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: arxiv_plan_solve
     tipo: artigo
     titulo: Plan-and-Solve Prompting (Wang et al.)
     link: https://arxiv.org/abs/2305.04091
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: anthropic_agents
-    tipo: artigo
-    titulo: Building effective agents (Anthropic)
-    link: https://www.anthropic.com/research/building-effective-agents
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: gcp_agentic_patterns
-    tipo: artigo
-    titulo: Choose a design pattern for your agentic AI system (Google Cloud Architecture Center)
-    link: https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

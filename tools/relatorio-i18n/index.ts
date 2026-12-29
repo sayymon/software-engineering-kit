@@ -41,7 +41,7 @@ if (process.argv.includes('--json')) console.log(JSON.stringify(resultado, null,
 else {
   console.log(`Notas sem overlay en: ${resultado.notas.semOverlay} de ${resultado.notas.total} (a página en mostra o pt-BR com lang="pt-BR")`);
   for (const [t, n] of Object.entries(resultado.notas.porTipo)) console.log(`  ${String(n).padStart(6)}  ${t}`);
-  console.log(`Textos do guia sem tradução: ${textosDoGuia} (o guia não tem overlay en; os fluxos em en marcam esses textos com lang="pt-BR")`);
+  console.log(`Textos do guia sem tradução: ${textosDoGuia} (só as referências têm overlay en; os fluxos em en marcam esses textos com lang="pt-BR")`);
   console.log(
     `Chaves de interface sem tradução em en.json: ${chavesSemTraducao.length}${chavesSemTraducao.length ? ` (${chavesSemTraducao.slice(0, 10).join(', ')})` : ''}`,
   );

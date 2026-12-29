@@ -2,6 +2,9 @@
 id: sbom_provenance
 tipo: abordagem
 nome: SBOM e proveniência
+glossario: true
+aliases:
+  - "SBOM"
 descricao: Inventário dos componentes de um artefato e evidência de como e onde ele foi construído.
 exemplo: Quando uma falha é publicada, o time consulta os inventários e sabe em minutos quais artefatos contêm o componente.
 quando_usar:

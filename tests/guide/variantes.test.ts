@@ -11,10 +11,11 @@ import { root, type D } from './support/expected';
 
 const doc = loadGuideDoc(guideDir(`${root}content`)) as D;
 const schema = JSON.parse(readFileSync(`${root}schema/flows.schema.json`, 'utf8'));
-const feature = doc.demandas.find((d: D) => d.id === 'feature');
-const eixos: EixoDeVariante[] = feature.eixos_aceitos.map((id: string) => doc.eixos_de_variante.find((e: D) => e.id === id));
-const rodar = (demanda: Escolhas) =>
-  aplicarVariantes(doc as unknown as FluxoBase, 'feature', eixos, doc.conflitos_de_variantes as RegraDeConflito[], { demanda });
+const eixosDe = (demanda: string): EixoDeVariante[] =>
+  doc.demandas.find((d: D) => d.id === demanda).eixos_aceitos.map((id: string) => doc.eixos_de_variante.find((e: D) => e.id === id));
+const aplicar = (id: string, demanda: Escolhas) =>
+  aplicarVariantes(doc as unknown as FluxoBase, id, eixosDe(id), doc.conflitos_de_variantes as RegraDeConflito[], { demanda });
+const rodar = (demanda: Escolhas) => aplicar('feature', demanda);
 
 /** Every way to answer an axis, no answer included. */
 const respostas = (e: EixoDeVariante): string[][] =>
@@ -22,27 +23,88 @@ const respostas = (e: EixoDeVariante): string[][] =>
     ? [[], ...e.opcoes.map((o) => [o.id])]
     : Array.from({ length: 2 ** e.opcoes.length }, (_, b) => e.opcoes.filter((_o, i) => (b >> i) & 1).map((o) => o.id));
 
-describe('feature with the three axes', () => {
-  const combinacoes = eixos.reduce<Record<string, string[]>[]>((acc, e) => acc.flatMap((c) => respostas(e).map((r) => ({ ...c, [e.id]: r }))), [{}]);
-
-  it('every combination reaches the outcome, keeps the protected steps and has a rule for every conflict', () => {
+describe('every combination of the axes of a demand', () => {
+  it.each([
+    ['feature', 384, 116, 140],
+    ['bug', 1152, 76, 81],
+    ['incidente', 1920, 57, 60],
+    ['seguranca', 1920, 56, 57],
+    ['migracao', 1536, 51, 64],
+    ['divida_tecnica', 128, 48, 60],
+    ['chore', 128, 26, 38],
+    ['infraestrutura', 4, 48, 60],
+    ['teste_qa', 384, 35, 47],
+    ['descontinuacao', 512, 37, 49],
+    ['spike', 384, 14, 14],
+    ['documentacao', 20, 13, 13],
+    ['proposta', 15, 17, 17],
+    ['sustentacao_de_produto', 15, 20, 20],
+    ['formacao_de_time', 16, 16, 16],
+    ['apresentacao', 4, 20, 20],
+  ])('%s reaches the outcome, keeps the protected steps and has a rule for every conflict', (id, quantas, menor, maior) => {
+    // A demand without a reviewed main outcome has to keep every end it had without variants.
+    const desfecho = doc.demandas.find((d: D) => d.id === id).desfecho_principal;
+    const fins: string[] = desfecho ? [desfecho] : [...aplicar(id, {}).fins];
+    expect(fins.length).toBeGreaterThan(0);
+    const combinacoes = eixosDe(id).reduce<Record<string, string[]>[]>((acc, e) => acc.flatMap((c) => respostas(e).map((r) => ({ ...c, [e.id]: r }))), [{}]);
     const protegidos = doc.decisoes.filter((n: D) => n.indispensavel).map((n: D) => n.id);
     const tamanhos: number[] = [];
     const problemas = combinacoes.flatMap((c) => {
-      const r = rodar(c);
+      const r = aplicar(id, c);
       tamanhos.push(r.ficam.size);
       const falhas = [
-        ...(r.fins.has(feature.desfecho_principal) ? [] : ['sem fim']),
-        ...protegidos.filter((id: string) => r.base.has(id) && !r.ficam.has(id)),
+        ...fins.filter((f) => !r.fins.has(f)).map((f) => `sem ${f}`),
+        ...protegidos.filter((p: string) => r.base.has(p) && !r.ficam.has(p)),
         ...r.conflitos.filter((x) => x.regra === undefined).map((x) => `${x.tipo} em ${x.passo}`),
       ];
       return falhas.map((f) => `${JSON.stringify(c)}: ${f}`);
     });
     expect(problemas).toEqual([]);
-    expect(combinacoes).toHaveLength(384);
-    expect([Math.min(...tamanhos), Math.max(...tamanhos)]).toEqual([114, 138]);
+    expect(combinacoes).toHaveLength(quantas);
+    expect([Math.min(...tamanhos), Math.max(...tamanhos)]).toEqual([menor, maior]);
   });
+});
 
+describe('axes of a single demand', () => {
+  it.each([
+    ['bug', 'origem_do_defeito'],
+    ['incidente', 'plantao'],
+    ['seguranca', 'origem_da_falha'],
+    ['migracao', 'tipo_de_migracao'],
+    ['descontinuacao', 'quem_consome'],
+    ['documentacao', 'publico_do_documento'],
+    ['proposta', 'forma_de_cobranca'],
+    ['sustentacao_de_produto', 'plantao'],
+    ['formacao_de_time', 'onde_o_time_trabalha'],
+    ['apresentacao', 'formato_da_apresentacao'],
+  ])('every option of %s:%s changes something the person sees', (demanda, eixo) => {
+    const mudos = eixosDe(demanda)
+      .find((e) => e.id === eixo)!
+      .opcoes.filter((o) => {
+        const r = aplicar(demanda, { [eixo]: [o.id] });
+        return !r.saem.size && !r.complementos.size && !r.mudancas.size;
+      });
+    expect(mudos.map((o) => o.id)).toEqual([]);
+  });
+  it('on-call: one kind of on-call leaves only its own way to take command', () => {
+    const r = aplicar('incidente', { plantao: ['segue_o_sol'] });
+    expect([...r.saem.keys()]).toEqual(['inc_cmd_t2', 'inc_cmd_t3', 'inc_cmd_t4']);
+    expect(r.preenchidas).toEqual({ modelo_de_plantao: 'follow_the_sun', tem_oncall: 'sim' });
+  });
+});
+
+describe('bug', () => {
+  it('found before release: no incident, no revert and no hotfix, even on mobile', () => {
+    const r = aplicar('bug', { origem_do_defeito: ['antes_de_publicar'], camada: ['mobile'] });
+    expect([...r.saem.keys()].sort()).toEqual(['bug_tri_g4', 'bug_tri_t3', 'bug_tri_t5', 'bug_tri_t6', 'bug_tri_t9']);
+    expect(r.conflitos.map((c) => [c.passo, c.regra])).toEqual([
+      ['bug_tri_t9', 'antes_de_publicar_e_volta_no_mobile'],
+      ['bug_tri_t6', 'antes_de_publicar_e_hotfix_no_mobile'],
+    ]);
+  });
+});
+
+describe('feature with the three axes', () => {
   it.each([
     ['sem agentes', { modo_ia: ['sem_agentes'] }, 19],
     ['assistida', { modo_ia: ['assistida'] }, 11],
@@ -55,17 +117,17 @@ describe('feature with the three axes', () => {
     expect(rodar(escolha as Escolhas).saem.size).toBe(saem);
   });
 
-  it('case 1 of the exercise: 123 steps, with the count per lane', () => {
+  it('case 1 of the exercise: 125 steps, with the count per lane', () => {
     const r = rodar({ modo_ia: ['assistida'], camada: ['back', 'mobile'], ia_produto: ['sem_ia'] });
-    expect(r.ficam.size).toBe(123);
+    expect(r.ficam.size).toBe(125);
     const c = contarVariantes(doc as unknown as FluxoBase, r);
     expect(c.get('feat_spc')).toEqual({ mais: 2, menos: 1, mudam: 0 });
     expect(c.get('com_exe')).toEqual({ mais: 1, menos: 4, mudam: 0 });
     expect(c.get('com_etg')).toEqual({ mais: 0, menos: 0, mudam: 2 });
   });
 
-  it('case 2 of the exercise: 127 steps', () => {
-    expect(rodar({ modo_ia: ['assistida'], camada: ['front', 'back'], ia_produto: ['com_ia'] }).ficam.size).toBe(127);
+  it('case 2 of the exercise: 129 steps', () => {
+    expect(rodar({ modo_ia: ['assistida'], camada: ['front', 'back'], ia_produto: ['com_ia'] }).ficam.size).toBe(129);
   });
 
   it('fills the variable the guide already has', () => {
@@ -87,7 +149,14 @@ describe('planted defects', () => {
     ['VARIANTE_OPERACAO', (d) => opcao(d, 'camada', 'back').deltas.push({ responde: 'feat_spc_t4', segue_por: 'feat_spc_t5', ...m })],
     ['VARIANTE_SEM_SAIDA', (d) => (opcao(d, 'camada', 'back').deltas[0].segue_por = 'feat_spc_t4')],
     ['VARIANTE_DE_INDISPENSAVEL', (d) => (d.decisoes.find((n: D) => n.id === 'com_evl_t1').indispensavel = 'Protege.')],
-    ['VARIANTE_SEM_FIM', (d) => opcao(d, 'ia_produto', 'sem_ia').deltas.push({ responde: 'com_mon_g1', segue_por: 'com_mon_t2', ...m })],
+    [
+      'VARIANTE_SEM_FIM',
+      (d) => {
+        // Only the feature: in other demands the same cut also takes out steps that other axes use.
+        for (const x of d.demandas) if (x.id !== 'feature') delete x.eixos_aceitos;
+        opcao(d, 'ia_produto', 'sem_ia').deltas.push({ responde: 'com_mon_g1', segue_por: 'com_mon_t2', ...m });
+      },
+    ],
     ['VARIANTE_ARTEFATO_SEM_ORIGEM', (d) => delete opcao(d, 'camada', 'front').deltas.find((x: D) => x.remove).no_lugar],
     ['VARIANTE_CONFLITO_SEM_REGRA', (d) => d.conflitos_de_variantes.pop()],
     ['VARIANTE_CONFLITO_SEM_REGRA', (d) => opcao(d, 'modo_ia', 'agent_driven').deltas.push({ precisa: 'com_evl_t1', ...m })],

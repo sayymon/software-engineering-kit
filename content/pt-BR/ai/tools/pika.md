@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -66,7 +66,7 @@ Plataforma de vídeo, imagem e áudio por IA que reúne modelos próprios e de t
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, ios
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, midia-criadores
 ## Restrições e Especificações
 - Plano gratuito não tem crédito mensal; compre crédito para gerar

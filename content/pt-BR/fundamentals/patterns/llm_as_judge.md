@@ -17,21 +17,8 @@ quando_usar:
 quando_evitar:
   - Tarefas com resposta objetiva verificável por código (teste automatizado é melhor)
   - Decisões de alto risco sem validação por humanos
-status: revisado
+status: rascunho
 publico: false
-fontes:
-  - id: arxiv_llm_judge
-    tipo: artigo
-    titulo: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (Zheng et al.)
-    link: https://arxiv.org/abs/2306.05685
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: anthropic_agents
-    tipo: artigo
-    titulo: Building effective agents (Anthropic)
-    link: https://www.anthropic.com/research/building-effective-agents
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[evals_observabilidade|Evals e observabilidade]]"
 familia: ia

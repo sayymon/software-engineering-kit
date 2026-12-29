@@ -23,7 +23,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
 segmentos:
   - geral
@@ -54,7 +54,7 @@ Abertura, declaração anual e emissão de DAS do MEI, gratuitos.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena
+- **Porte:** freelance, pequena
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

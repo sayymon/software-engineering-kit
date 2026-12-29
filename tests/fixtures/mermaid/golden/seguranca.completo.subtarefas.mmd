@@ -75,6 +75,8 @@ flowchart LR
       com_val_t1["<small><b>com_val_t1</b></small><br/>Revisar e aprimorar os testes (TDD e pirâmide)"]
       com_val_t1_st1("<small><b>com_val_t1_st1</b></small><br/>Conferir que cada critério de aceite tem teste<br/><i>QA</i>")
       com_val_t1_st2("<small><b>com_val_t1_st2</b></small><br/>Equilibrar a pirâmide: unitários, integração e contrato<br/><i>QA</i>")
+      com_val_t1_st7("<small><b>com_val_t1_st7</b></small><br/>Escolher os casos de entrada de cada teste<br/><i>QA</i>")
+      com_val_t1_st6("<small><b>com_val_t1_st6</b></small><br/>Preparar a massa de dados e o ambiente de teste<br/><i>QA</i>")
       com_val_t1_st3("<small><b>com_val_t1_st3</b></small><br/>◆ Fixar a linha de base do comportamento atual<br/><i>QA</i>")
       com_val_t1_st4("<small><b>com_val_t1_st4</b></small><br/>◆ Confirmar que o teste que reproduzia o defeito agora passa<br/><i>Dev</i>")
       com_val_t1_st5("<small><b>com_val_t1_st5</b></small><br/>Rodar a regressão das funcionalidades core<br/><i>QA</i>")
@@ -84,6 +86,13 @@ flowchart LR
       com_val_t2["<small><b>com_val_t2</b></small><br/>Executar os testes da feature"]
       com_val_t2_st1("<small><b>com_val_t2_st1</b></small><br/>Rodar a suíte no pipeline<br/><i>Dev</i>")
       com_val_t2_st2("<small><b>com_val_t2_st2</b></small><br/>Registrar as falhas com evidência<br/><i>QA</i>")
+    end
+    subgraph z_TS_com_val_t4["<b>Explorar a entrega numa sessão com tempo fixo</b>"]
+      direction LR
+      com_val_t4["<small><b>com_val_t4</b></small><br/>Explorar a entrega numa sessão com tempo fixo"]
+      com_val_t4_st1("<small><b>com_val_t4_st1</b></small><br/>Escrever a missão e o tempo da sessão<br/><i>QA</i>")
+      com_val_t4_st2("<small><b>com_val_t4_st2</b></small><br/>Explorar e anotar o que foi visto<br/><i>QA</i>")
+      com_val_t4_st3("<small><b>com_val_t4_st3</b></small><br/>Registrar os defeitos e transformar o que vale em teste<br/><i>QA</i>")
     end
     com_val_g1{"<small><b>com_val_g1</b></small><br/>Os testes passaram?"}
     com_val_e1(["<small><b>com_val_e1</b></small><br/>Testes da feature aprovados<br/><i>retorno: testes_aprovados</i>"])
@@ -98,12 +107,12 @@ flowchart LR
   subgraph z_SG_com_seg["<b>Testes de segurança</b>"]
     direction LR
     com_seg_s0(["<small><b>com_seg_s0</b></small><br/>Entrega pronta, testar a segurança"])
-    subgraph z_TS_com_seg_t1["<b>Analisar o código, as dependências e os segredos</b>"]
+    subgraph z_TS_com_seg_t1["<b>Consolidar as análises dos PRs e varrer o conjunto</b>"]
       direction LR
-      com_seg_t1["<small><b>com_seg_t1</b></small><br/>Analisar o código, as dependências e os segredos"]
-      com_seg_t1_st1("<small><b>com_seg_t1_st1</b></small><br/>Rodar a análise estática de segurança<br/><i>Segurança</i>")
-      com_seg_t1_st2("<small><b>com_seg_t1_st2</b></small><br/>Verificar vulnerabilidades e licenças das dependências<br/><i>Segurança</i>")
-      com_seg_t1_st3("<small><b>com_seg_t1_st3</b></small><br/>Procurar segredos no código e na configuração<br/><i>Segurança</i>")
+      com_seg_t1["<small><b>com_seg_t1</b></small><br/>Consolidar as análises dos PRs e varrer o conjunto"]
+      com_seg_t1_st1("<small><b>com_seg_t1_st1</b></small><br/>Consolidar a análise estática de segurança dos PRs<br/><i>Segurança</i>")
+      com_seg_t1_st2("<small><b>com_seg_t1_st2</b></small><br/>Conferir vulnerabilidades, licenças e a lista de componentes da entrega<br/><i>Segurança</i>")
+      com_seg_t1_st3("<small><b>com_seg_t1_st3</b></small><br/>Procurar segredos na configuração e no histórico inteiro<br/><i>Segurança</i>")
     end
     subgraph z_TS_com_seg_t2["<b>Testar a aplicação em execução</b>"]
       direction LR
@@ -111,11 +120,12 @@ flowchart LR
       com_seg_t2_st1("<small><b>com_seg_t2_st1</b></small><br/>◆ Testar dinamicamente as interfaces expostas<br/><i>Segurança</i>")
       com_seg_t2_st2("<small><b>com_seg_t2_st2</b></small><br/>Revisar autorização e dados sensíveis<br/><i>Segurança</i>")
       com_seg_t2_st3("<small><b>com_seg_t2_st3</b></small><br/>◆ Testar injeção de prompt e vazamento pelo modelo<br/><i>Segurança</i>")
-      com_seg_t2_st4("<small><b>com_seg_t2_st4</b></small><br/>◆ Modelar as ameaças e testar a intrusão<br/><i>Segurança</i>")
+      com_seg_t2_st4("<small><b>com_seg_t2_st4</b></small><br/>◆ Verificar o modelo de ameaças e testar a intrusão<br/><i>Segurança</i>")
     end
     com_seg_g1{"<small><b>com_seg_g1</b></small><br/>Sem vulnerabilidade<br/>alta ou crítica?"}
     com_seg_e1(["<small><b>com_seg_e1</b></small><br/>Segurança aprovada<br/><i>retorno: aprovado</i>"])
     com_seg_e2(["<small><b>com_seg_e2</b></small><br/>Vulnerabilidade alta ou crítica aberta<br/><i>retorno: reprovado</i>"])
+    com_seg_e3(["<small><b>com_seg_e3</b></small><br/>Aprovada com risco aceito<br/><i>retorno: aprovado_com_risco_aceito</i>"])
   end
   subgraph z_SG_com_rev["<b>Review humano</b>"]
     direction LR
@@ -183,9 +193,10 @@ flowchart LR
       com_mon_t3["<small><b>com_mon_t3</b></small><br/>Registrar o resultado e encerrar a validação"]
       com_mon_t3_st1("<small><b>com_mon_t3_st1</b></small><br/>Registrar o resultado contra as metas de sucesso<br/><i>PM</i>")
       com_mon_t3_st2("<small><b>com_mon_t3_st2</b></small><br/>Remover a feature flag e o código temporário<br/><i>Dev</i>")
+      com_mon_t3_st3("<small><b>com_mon_t3_st3</b></small><br/>◆ Registrar qual objetivo do PI a entrega atendeu<br/><i>PM</i>")
     end
     com_mon_e2(["<small><b>com_mon_e2</b></small><br/>Incidente acionado pela feature<br/><i>retorno: incidente_acionado</i>"])
-    com_mon_e1(["<small><b>com_mon_e1</b></small><br/>Feature validada em produção<br/><i>retorno: feature_validada</i>"])
+    com_mon_e1(["<small><b>com_mon_e1</b></small><br/>Mudança validada em produção<br/><i>retorno: mudanca_validada</i>"])
   end
   subgraph z_SG_sec_div["<b>Conformidade e divulgação</b>"]
     direction LR
@@ -203,11 +214,16 @@ flowchart LR
   com_pub_t2_st2 --> com_pub_t2_st3
   com_val_t1 --> com_val_t1_st1
   com_val_t1_st1 --> com_val_t1_st2
-  com_val_t1_st2 --> com_val_t1_st3
+  com_val_t1_st2 --> com_val_t1_st7
+  com_val_t1_st7 --> com_val_t1_st6
+  com_val_t1_st6 --> com_val_t1_st3
   com_val_t1_st3 --> com_val_t1_st4
   com_val_t1_st4 --> com_val_t1_st5
   com_val_t2 --> com_val_t2_st1
   com_val_t2_st1 --> com_val_t2_st2
+  com_val_t4 --> com_val_t4_st1
+  com_val_t4_st1 --> com_val_t4_st2
+  com_val_t4_st2 --> com_val_t4_st3
   com_val_t3 --> com_val_t3_st1
   com_val_t3_st1 --> com_val_t3_st2
   com_seg_t1 --> com_seg_t1_st1
@@ -235,7 +251,9 @@ flowchart LR
   com_mon_t2_st1 --> com_mon_t2_st2
   com_mon_t3 --> com_mon_t3_st1
   com_mon_t3_st1 --> com_mon_t3_st2
+  com_mon_t3_st2 --> com_mon_t3_st3
   sec_orq_s0 --> sec_orq_c1
+  sec_orq_c9 -->|"feature_validada"| sec_orq_c10
   sec_tri_s0 --> sec_tri_t1
   sec_tri_t1 --> sec_tri_g1
   sec_tri_g1 -->|"sim, exploração ativa"| sec_tri_e1
@@ -257,7 +275,8 @@ flowchart LR
   com_pub_g1 -->|"não"| com_pub_e2
   com_val_s0 --> com_val_t1
   com_val_t1_st5 --> com_val_t2
-  com_val_t2_st2 --> com_val_g1
+  com_val_t2_st2 --> com_val_t4
+  com_val_t4_st3 --> com_val_g1
   com_val_g1 -->|"sim"| com_val_e1
   com_val_g1 -->|"não e tentativas #lt; 3: corrigir e reforçar"| com_val_t3
   com_val_g1 -->|"não e tentativas #gt;= 3: reprovado"| com_val_e2
@@ -266,7 +285,8 @@ flowchart LR
   com_seg_t1_st3 --> com_seg_t2
   com_seg_t2_st4 --> com_seg_g1
   com_seg_g1 -->|"sim"| com_seg_e1
-  com_seg_g1 -->|"não"| com_seg_e2
+  com_seg_g1 -->|"não, com aceite de risco válido"| com_seg_e3
+  com_seg_g1 -->|"não, sem aceite"| com_seg_e2
   com_rev_s0 --> com_rev_t1
   com_rev_t1_st3 --> com_rev_g1
   com_rev_g1 -->|"sim"| com_rev_e1
@@ -287,7 +307,7 @@ flowchart LR
   com_mon_g2 -->|"sim, com as metas avaliadas"| com_mon_t3
   com_mon_g2 -->|"não, continuar observando"| com_mon_t1
   com_mon_t2_st2 --> com_mon_e2
-  com_mon_t3_st2 --> com_mon_e1
+  com_mon_t3_st3 --> com_mon_e1
   sec_div_s0 --> sec_div_t1
   sec_div_t1 --> sec_div_g1
   sec_div_g1 -->|"sim, notificar"| sec_div_t2
@@ -320,12 +340,13 @@ flowchart LR
   com_etg_e2 -.->|"retorno: implantacao_revertida"| sec_orq_c3
   sec_orq_c9 -.->|"chama"| com_mon_s0
   com_mon_e2 -.->|"retorno: incidente_acionado"| sec_orq_e4
-  com_mon_e1 -.->|"retorno: feature_validada"| sec_orq_c10
   sec_orq_c10 -.->|"chama"| sec_div_s0
   sec_div_e1 -.->|"retorno: divulgado"| sec_orq_e1
   z_LIG_sec_orq_e2_0{{"<b>Ataque vira incidente</b><br/>demanda: Incidente<br/>nó: inc_orq_s0"}}
+  z_LIG_com_seg_e3_0{{"<b>Risco vencido volta como demanda</b><br/>demanda: Segurança<br/>nó: sec_orq_s0"}}
   z_LIG_com_mon_t2_0{{"<b>Feature em produção causa incidente</b><br/>demanda: Incidente<br/>nó: inc_orq_s0"}}
   sec_orq_e2 -.->|"aciona"| z_LIG_sec_orq_e2_0
+  com_seg_e3 -.->|"aciona"| z_LIG_com_seg_e3_0
   com_mon_t2_st2 -.->|"aciona"| z_LIG_com_mon_t2_0
   classDef z_R_0 fill:#607D8B,stroke:#3A4B53,stroke-width:1px,color:#000000
   classDef z_R_1 fill:#332288,stroke:#1F1452,stroke-width:1px,color:#FFFFFF
@@ -384,8 +405,8 @@ flowchart LR
   class sec_con_s0,sec_con_g1,sec_con_e2,sec_con_t1,sec_con_e1 z_R_2
   class sec_cor_s0,sec_cor_t1,sec_cor_t2,sec_cor_e1 z_R_3
   class com_pub_s0,com_pub_t1,com_pub_t2,com_pub_g1,com_pub_e1,com_pub_e2 z_R_4
-  class com_val_s0,com_val_t1,com_val_t2,com_val_g1,com_val_e1,com_val_e2,com_val_t3 z_R_5
-  class com_seg_s0,com_seg_t1,com_seg_t2,com_seg_g1,com_seg_e1,com_seg_e2 z_R_6
+  class com_val_s0,com_val_t1,com_val_t2,com_val_t4,com_val_g1,com_val_e1,com_val_e2,com_val_t3 z_R_5
+  class com_seg_s0,com_seg_t1,com_seg_t2,com_seg_g1,com_seg_e1,com_seg_e2,com_seg_e3 z_R_6
   class com_rev_s0,com_rev_t1,com_rev_g1,com_rev_e1,com_rev_e2 z_R_7
   class com_etg_s0,com_etg_g1,com_etg_t1,com_etg_t2,com_etg_t3,com_etg_g2,com_etg_e1,com_etg_t4,com_etg_e2 z_R_8
   class com_mon_s0,com_mon_t1,com_mon_g1,com_mon_g2,com_mon_t2,com_mon_t3,com_mon_e2,com_mon_e1 z_R_9
@@ -394,15 +415,15 @@ flowchart LR
   class com_val_t1_st3,com_val_t1_st4 z_SC_5
   class com_seg_t2_st1,com_seg_t2_st3,com_seg_t2_st4 z_SC_6
   class com_etg_t3_st4 z_SC_8
-  class com_mon_t1_st3 z_SC_9
+  class com_mon_t1_st3,com_mon_t3_st3 z_SC_9
   class com_pub_t1_st1,com_pub_t1_st2,com_pub_t2_st1,com_pub_t2_st2 z_S_4
-  class com_val_t1_st1,com_val_t1_st2,com_val_t1_st5,com_val_t2_st1,com_val_t2_st2,com_val_t3_st1,com_val_t3_st2 z_S_5
+  class com_val_t1_st1,com_val_t1_st2,com_val_t1_st7,com_val_t1_st6,com_val_t1_st5,com_val_t2_st1,com_val_t2_st2,com_val_t4_st1,com_val_t4_st2,com_val_t4_st3,com_val_t3_st1,com_val_t3_st2 z_S_5
   class com_seg_t1_st1,com_seg_t1_st2,com_seg_t1_st3,com_seg_t2_st2 z_S_6
   class com_rev_t1_st1,com_rev_t1_st2,com_rev_t1_st3 z_S_7
   class com_etg_t2_st1,com_etg_t2_st2,com_etg_t3_st1,com_etg_t3_st2,com_etg_t3_st3,com_etg_t4_st1,com_etg_t4_st2 z_S_8
   class com_mon_t1_st1,com_mon_t1_st2,com_mon_t2_st1,com_mon_t2_st2,com_mon_t3_st1,com_mon_t3_st2 z_S_9
   class sec_tri_g1,sec_tri_g2,sec_con_g1,com_pub_g1,com_val_g1,com_seg_g1,com_rev_g1,com_etg_g1,com_etg_g2,com_mon_g1,com_mon_g2,sec_div_g1 gw
-  class z_LIG_sec_orq_e2_0,z_LIG_com_mon_t2_0 ponte
+  class z_LIG_sec_orq_e2_0,z_LIG_com_seg_e3_0,z_LIG_com_mon_t2_0 ponte
   style z_SG_sec_orq fill:#E7ECEE,stroke:#607D8B,stroke-width:3px,color:#000000
   style z_SG_sec_tri fill:#E0DEED,stroke:#332288,stroke-width:3px,color:#000000
   style z_SG_sec_con fill:#DBEBE0,stroke:#117733,stroke-width:3px,color:#000000
@@ -418,6 +439,7 @@ flowchart LR
   style z_TS_com_pub_t2 fill:#FBFCF3,stroke:#838F24,stroke-width:1.5px,stroke-dasharray:5 3,color:#000000
   style z_TS_com_val_t1 fill:#FCF5F0,stroke:#954200,stroke-width:1.5px,stroke-dasharray:5 3,color:#000000
   style z_TS_com_val_t2 fill:#FCF5F0,stroke:#954200,stroke-width:1.5px,stroke-dasharray:5 3,color:#000000
+  style z_TS_com_val_t4 fill:#FCF5F0,stroke:#954200,stroke-width:1.5px,stroke-dasharray:5 3,color:#000000
   style z_TS_com_val_t3 fill:#FCF5F0,stroke:#954200,stroke-width:1.5px,stroke-dasharray:5 3,color:#000000
   style z_TS_com_seg_t1 fill:#FEF7F3,stroke:#A75324,stroke-width:1.5px,stroke-dasharray:5 3,color:#000000
   style z_TS_com_seg_t2 fill:#FEF7F3,stroke:#A75324,stroke-width:1.5px,stroke-dasharray:5 3,color:#000000

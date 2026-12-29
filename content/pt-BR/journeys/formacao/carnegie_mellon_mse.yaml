@@ -1,0 +1,19 @@
+id: carnegie_mellon_mse
+tipo: formacao
+nome: "Master of Software Engineering (Carnegie Mellon)"
+descricao: "Mestrado profissional em engenharia de software, com projeto de estúdio patrocinado pela indústria."
+publico: false
+nivel: mestrado
+instituicao: "[[carnegie_mellon|Carnegie Mellon University]]"
+pais: US
+modalidade: [presencial]
+idioma: [en]
+duracao: "16 meses em tempo integral; 20 meses na opção com estágio"
+cargaHoraria: "não verificado"
+preRequisitos: "não verificado"
+oQueEstuda: "Princípios de engenharia de software, com projeto de dois semestres para um cliente da indústria"
+paraQuem: "Quem quer se dedicar em tempo integral à engenharia de software"
+website: https://mse.s3d.cmu.edu/
+status: ativa
+dataVerificacao: 2026-12-29
+observacoes: "Exige residência em Pittsburgh. A universidade também oferece o Master of Science in Software Engineering, on-line e em tempo parcial, em 2 a 3 anos, com pelo menos um ano de experiência."

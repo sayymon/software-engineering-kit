@@ -1,0 +1,4 @@
+id: arxiv_llm_judge
+tipo: fonte-guia
+source_hash: 2730e25d058f4ead3c05cddd4e30640782156a3222a4eeafe4c5f4ef01823848
+nome: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (Zheng et al.)

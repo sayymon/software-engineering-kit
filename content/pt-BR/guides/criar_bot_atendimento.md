@@ -11,21 +11,8 @@ quando_usar:
 quando_evitar:
   - Quando o volume de atendimentos é pequeno e uma página de perguntas frequentes resolve.
 fonte_ids:
-  - anthropic_building_effective_agents
+  - anthropic_agents
   - owasp_llm_top10
-fontes:
-  - id: anthropic_building_effective_agents
-    tipo: artigo
-    titulo: Building effective agents (Anthropic)
-    link: https://www.anthropic.com/engineering/building-effective-agents
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: owasp_llm_top10
-    tipo: artigo
-    titulo: OWASP Top 10 for Large Language Model Applications
-    link: https://owasp.org/www-project-top-10-for-large-language-model-applications/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 status: rascunho
 publico: false
 raias:

@@ -1,0 +1,4 @@
+id: aws_idempotent_retries
+tipo: fonte-guia
+source_hash: 10ad2a971aabd2b673ab1d70d316e8d6197ff871ed84dc9cf9a4591353f33639
+nome: Making retries safe with idempotent APIs (Amazon Builders' Library)

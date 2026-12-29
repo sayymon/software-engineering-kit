@@ -1,6 +1,6 @@
 # Requirements: recomendação e selos
 
-Estado: rascunho.
+Estado: ativa. A fase 1 (selos fora da tela) saiu em 2026-12-07; o relatório, os critérios, a lista de revisores e a licença do radar, em 2026-12-29. As tarefas 2.3, 2.4, 3.2, 3.4 e 4.x voltam ao dono.
 
 Aberta em 2026-12-05 a partir de D18 e D28 (`docs/registros/decisoes-do-dono-2026-12-05.md`) e da proposta de escopo em `docs/registros/visao-selos-e-superadas-2026-12-05.md`. Assume o escopo da spec `criterios-de-recomendacao`, que fica como insumo histórico (medições, tabela de critérios por tipo, opções 1 a 6). Paga a DT-13 (`docs/registros/dividas-tecnicas.md`).
 
@@ -115,7 +115,7 @@ A D18 cita o radar de tecnologia da ThoughtWorks. Na spec ele é chamado de "rad
 ### 6. Fonte externa
 - THE spec SHALL definir fonte externa de opinião como publicação de terceiros que classifica o que é adotado e o que não é, com método declarado e data.
 - THE uso SHALL ser uma destas formas, a decidir (decisão 5): (a) sinal no relatório, sem aparecer na tela; (b) evidência `independente` que sustenta um critério; (c) anel exibido.
-- THE licença e os termos de uso de cada fonte SHALL ser lidos antes de qualquer cópia de classificação. Licença e forma de uso do radar de tecnologia externo: NÃO VERIFICADOS.
+- THE licença e os termos de uso de cada fonte SHALL ser lidos antes de qualquer cópia de classificação. Radar de tecnologia externo, lido em 2026-12-29: todos os direitos reservados, então o uso é só link e sinal (`docs/registros/pesquisas/licenca-do-radar-externo.md`).
 - THE citação SHALL trazer fonte, edição e data de leitura. Classificação de fonte externa SHALL NOT ser copiada em massa para o dado do kit enquanto a licença não estiver verificada.
 - THE radar externo SHALL NOT ser a única evidência de um selo (a fonte pode divergir do critério do kit e mudar de edição).
 

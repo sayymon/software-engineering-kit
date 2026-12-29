@@ -241,6 +241,21 @@
           "uniqueItems": true,
           "description": "Nós que o caminho mínimo não usa, quando um ramo equivalente não combina com o resto do trajeto (ex.: os ramos de SEV3 num caminho com post-mortem)."
         },
+        "modo_plantao": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Lista curta, por fase, para quem está com o incidente nas mãos. Só ids: o texto vem dos nós.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["fase"],
+            "properties": {
+              "fase": { "type": "string", "description": "Chamada da raia orquestradora." },
+              "itens": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true },
+              "um_de": { "type": "array", "items": { "type": "string" }, "minItems": 2, "uniqueItems": true, "description": "Tarefas em que só uma vale, conforme a severidade ou o modelo de plantão." }
+            }
+          }
+        },
         "caminho_observacao": {
           "type": "string",
           "description": "Aviso curto mostrado junto do caminho mínimo: quando ele vale ou o que mais conta como bom resultado."
@@ -613,6 +628,12 @@
         "nome": {
           "$ref": "#/$defs/Texto"
         },
+        "glossario": {
+          "type": "boolean"
+        },
+        "aliases": {
+          "$ref": "#/$defs/TextoLista"
+        },
         "descricao": {
           "type": "string"
         },
@@ -665,6 +686,9 @@
         "destinatarios": {
           "$ref": "#/$defs/IdLista",
           "description": "Papéis que recebem a comunicação: stakeholders, outros times, suporte. Obrigatório na prática para o tipo comunicacao."
+        },
+        "fonte_ids": {
+          "$ref": "#/$defs/IdLista"
         }
       }
     },
@@ -935,7 +959,7 @@
       ]
     },
     "Ligacao": {
-      "description": "aciona: o fluxo de origem dispara o de destino. alimenta: a saída do fluxo de origem gera entrada do outro. orquestra: o projeto ou o programa aciona a demanda filha e trata os retornos listados em `espera`.",
+      "description": "aciona: o fluxo de origem dispara o de destino. alimenta: a saída do fluxo de origem gera entrada do outro. encaminha: a demanda de origem termina e a de destino assume. depende_de: o nó de origem espera uma saída da demanda de destino. orquestra: o projeto ou o programa aciona a demanda filha e trata os retornos listados em `espera`.",
       "type": "object",
       "required": [
         "demanda_destino",
@@ -957,6 +981,8 @@
           "enum": [
             "aciona",
             "alimenta",
+            "encaminha",
+            "depende_de",
             "orquestra"
           ],
           "default": "aciona"
@@ -1160,7 +1186,12 @@
         "id",
         "tipo",
         "titulo",
+        "publicador",
         "link",
+        "consultado_em",
+        "acesso",
+        "licenca",
+        "papel_no_kit",
         "status_revisao",
         "proxima_revisao"
       ],
@@ -1171,16 +1202,66 @@
         },
         "tipo": {
           "enum": [
-            "curso",
-            "artigo",
             "livro",
-            "video"
+            "artigo",
+            "curso",
+            "video",
+            "site",
+            "guia",
+            "framework",
+            "norma",
+            "newsletter",
+            "ferramenta",
+            "comparador"
           ]
         },
         "titulo": {
           "$ref": "#/$defs/Texto"
         },
+        "publicador": {
+          "$ref": "#/$defs/Texto"
+        },
         "link": {
+          "$ref": "#/$defs/Texto"
+        },
+        "consultado_em": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "edicao": {
+          "$ref": "#/$defs/Texto"
+        },
+        "acesso": {
+          "enum": [
+            "livre",
+            "pago",
+            "misto",
+            "não verificado"
+          ]
+        },
+        "licenca": {
+          "$ref": "#/$defs/Texto"
+        },
+        "papel_no_kit": {
+          "enum": [
+            "citada",
+            "comparacao"
+          ]
+        },
+        "papeis": {
+          "$ref": "#/$defs/IdLista"
+        },
+        "ferramenta": {
+          "$ref": "#/$defs/Texto"
+        },
+        "descricao": {
+          "type": "string"
+        },
+        "diferencial": {
+          "$ref": "#/$defs/Texto"
+        },
+        "uso_no_kit": {
           "$ref": "#/$defs/Texto"
         },
         "status_revisao": {
@@ -1194,9 +1275,6 @@
           "type": "string",
           "format": "date",
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
-        },
-        "itens": {
-          "$ref": "#/$defs/IdLista"
         },
         "publico": {
           "$ref": "#/$defs/Publico"
@@ -1314,6 +1392,12 @@
         "nome": {
           "$ref": "#/$defs/Texto"
         },
+        "glossario": {
+          "type": "boolean"
+        },
+        "aliases": {
+          "$ref": "#/$defs/TextoLista"
+        },
         "descricao": {
           "type": "string"
         },
@@ -1413,6 +1497,12 @@
         "nome": {
           "$ref": "#/$defs/Texto"
         },
+        "glossario": {
+          "type": "boolean"
+        },
+        "aliases": {
+          "$ref": "#/$defs/TextoLista"
+        },
         "nivel": {
           "enum": [
             "time",
@@ -1490,6 +1580,9 @@
         },
         "publico": {
           "$ref": "#/$defs/Publico"
+        },
+        "fonte_ids": {
+          "$ref": "#/$defs/IdLista"
         }
       }
     },

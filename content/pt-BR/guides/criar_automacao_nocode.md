@@ -20,12 +20,6 @@ fontes:
     link: https://docs.n8n.io/
     status_revisao: revisada
     proxima_revisao: 2027-11-23
-  - id: aws_idempotent_retries
-    tipo: artigo
-    titulo: Making retries safe with idempotent APIs (Amazon Builders' Library)
-    link: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 status: rascunho
 publico: false
 raias:

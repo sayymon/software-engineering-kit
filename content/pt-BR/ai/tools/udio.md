@@ -25,7 +25,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -65,7 +65,7 @@ Serviço de geração de música por IA a partir de texto, com biblioteca de voz
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, ios
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Todos os planos são de uso pessoal e não comercial, sem download de áudio

@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -67,7 +67,7 @@ Editor 3D colaborativo no navegador com geração 3D e textura por IA, animaçã
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, macos, windows
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, desenvolvimento-software
 ## Restrições e Especificações
 - Geração 3D e textura por IA não entram no plano gratuito

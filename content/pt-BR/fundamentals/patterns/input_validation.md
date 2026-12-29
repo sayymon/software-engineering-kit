@@ -8,13 +8,15 @@ fonte_ids:
 status: rascunho
 publico: false
 familia: distribuido-arquitetura
-fontes:
-  - id: owasp_secure_coding
-    tipo: artigo
-    titulo: OWASP Secure Coding Practices Quick Reference Guide
-    link: https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-28
+tradeoffs:
+  - "Ganha: entrada malformada para na borda; paga: regras para manter junto com cada contrato"
+  - "Ganha: menos caso estranho dentro da regra de negócio; paga: rejeição de entrada legítima quando a regra é estreita"
+sinais:
+  compensa:
+    - "O dado vem de fora: usuário, arquivo, mensagem ou outro sistema"
+    - "Erros de formato chegam até o banco"
+  nao_compensa:
+    - "A validação seria usada no lugar de consulta parametrizada ou de escape na saída"
 dataVerificacao: 2026-11-28
 tags:
   - categoria:defesa

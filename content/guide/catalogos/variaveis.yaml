@@ -91,7 +91,7 @@ variaveis:
     exemplo: "sim (falta decidir a regra de acúmulo de cupons)"
     tipo: booleano
     status: rascunho
-  - id: estrutura_time
+  - id: modelo_de_plantao
     nome: "Modelo de plantão"
     descricao: "Modelo de plantão e comando do time dono do serviço"
     exemplo: "you_build_you_run"
@@ -371,6 +371,14 @@ variaveis:
     status: rascunho
 
   # RASCUNHO: revisão humana. Variáveis de classificação da feature (tarefa 2.24).
+  # Evento do trabalho, não contexto (decisão D33 do dono, 2026-12-05): independente de `usa_ia`.
+  - id: muda_modelo_ou_prompt
+    nome: "Muda modelo ou prompt"
+    descricao: "A demanda troca o modelo, a versão dele, o prompt ou o índice de busca que já está em uso"
+    exemplo: "sim (o prompt do assistente de cupons passa da versão 13 para a 14)"
+    tipo: booleano
+    inicial: nao
+    status: rascunho
   - id: origem_da_demanda
     nome: "Origem da demanda"
     descricao: "De onde vem a feature"
@@ -396,6 +404,19 @@ variaveis:
     nome: "Exige segurança reforçada"
     descricao: "A entrega mexe em autenticação, autorização, dados sensíveis ou corrige uma vulnerabilidade, e pede modelagem de ameaças e teste de intrusão"
     exemplo: "sim (troca o fluxo de recuperação de senha)"
+    tipo: booleano
+    status: rascunho
+  - id: trata_dados_pessoais
+    nome: "Trata dados pessoais"
+    descricao: "A entrega lê, grava ou envia dado que identifica uma pessoa"
+    exemplo: "sim (o histórico de compras é ligado ao comprador)"
+    tipo: booleano
+    inicial: nao
+    status: rascunho
+  - id: dados_pessoais_no_alcance
+    nome: "Dados pessoais no alcance"
+    descricao: "A falha, o ataque ou o incidente alcança um lugar onde há dados pessoais, mesmo que ainda não se saiba se foram expostos"
+    exemplo: "sim (o serviço afetado lê nome e e-mail dos clientes)"
     tipo: booleano
     status: rascunho
   - id: altera_comportamento_existente
@@ -431,6 +452,13 @@ variaveis:
     nome: "Atua em programa"
     descricao: "O time faz parte de um programa com vários times que planejam juntos em incrementos (trem de entrega no SAFe)"
     exemplo: "sim (5 times no trem de pagamentos, PI de 10 semanas)"
+    tipo: booleano
+    inicial: nao
+    status: rascunho
+  - id: depende_de_outro_time
+    nome: "Depende de outro time"
+    descricao: "A entrega precisa de algo que outro time faz, com ou sem programa"
+    exemplo: "sim (a API de cupons é do time de Promoções)"
     tipo: booleano
     inicial: nao
     status: rascunho
@@ -621,6 +649,27 @@ variaveis:
     descricao: As metas de sucesso foram atingidas na janela de validação
     exemplo: sim (recompra de 20%)
     tipo: booleano
+    status: rascunho
+  - id: origem_da_deteccao
+    nome: "Origem da detecção"
+    descricao: "Como a falha foi percebida: pelo alerta da monitoria, por relatos de clientes ou pelos dois"
+    exemplo: "relatos (12 clientes avisaram antes do alerta)"
+    tipo: enum
+    valores: [alerta, relatos, ambos]
+    status: rascunho
+  - id: fase_do_comunicado
+    nome: "Fase do comunicado"
+    descricao: "Em que ponto está o aviso ao cliente: investigando, identificado, monitorando ou resolvido"
+    exemplo: "identificado (a causa é conhecida e a correção está sendo aplicada)"
+    tipo: enum
+    valores: [investigando, identificado, monitorando, resolvido]
+    status: rascunho
+  - id: decisao_pos_validacao
+    nome: "Decisão depois da validação"
+    descricao: "O que fazer quando a meta não foi atingida: iterar na mesma hipótese, pivotar para outra ou encerrar"
+    exemplo: "iterar (a meta foi parcial e a hipótese se mantém)"
+    tipo: enum
+    valores: [iterar, pivotar, encerrar]
     status: rascunho
   - id: impacto_da_falha
     nome: Impacto da falha

@@ -63,6 +63,38 @@ ritos:
     exemplo: "Objetivo: comprador recorrente paga em um clique; 34 pontos para 40 de capacidade, com folga para o plantão."
     status: rascunho
     publico: false
+  - id: rito_reposicao
+    nome: "Reposição do quadro"
+    nivel: time
+    ordem: 2
+    seguinte: rito_daily
+    objetivo: "Escolher os próximos itens que o time se compromete a entregar, pela capacidade livre e pela urgência de cada um."
+    cadencia: "Semanal, ou quando a fila de itens prontos fica curta"
+    duracao: "Até 30 minutos"
+    acontece_em: [feat_orq_c6, com_set_t3]
+    quando: {todos: [{var: cadencia_do_time, igual: fluxo_continuo}]}
+    papel: pm
+    apoio: [tech_lead]
+    consultado: [dev, qa]
+    informado: [stakeholder]
+    premissas:
+    - "O limite de trabalho em andamento está definido e visível"
+    - "Os itens candidatos já atendem à Definition of Ready"
+    comportamentos_esperados:
+    - "Puxar só o que cabe na capacidade livre"
+    - "Dar a cada item uma classe de serviço, com a regra de prazo dela"
+    - "Dizer o que fica de fora e por quê"
+    evitar:
+    - "Encher o quadro para ninguém ficar parado"
+    - "Tratar tudo como urgente"
+    entradas: [historias_refinadas, metricas_de_fluxo]
+    saidas: [lista_de_tarefas]
+    tecnicas: [tec_wip_limits, tec_classes_de_servi_o]
+    perguntas: [pq_rito_reposicao_1, pq_rito_reposicao_2]
+    exemplo: "Há duas vagas no quadro: entram o ajuste fiscal, com data fixa, e o cupom por e-mail. O relatório novo espera a próxima vaga."
+    fonte_ids: [kanban_guide, kanban_cadences]
+    status: rascunho
+    publico: false
   - id: rito_daily
     nome: "Daily Scrum"
     nivel: time
@@ -153,18 +185,49 @@ ritos:
     exemplo: "Demo do pagamento em um clique para a área comercial; aceite registrado e um ajuste no texto do botão."
     status: rascunho
     publico: false
+  - id: rito_revisao_da_entrega
+    nome: "Revisão da entrega do serviço"
+    nivel: time
+    ordem: 5
+    seguinte: rito_retrospectiva
+    objetivo: "Ver se o serviço do time atende a quem pede, com as métricas de fluxo, os itens que envelhecem e as regras do quadro."
+    cadencia: "A cada duas semanas"
+    duracao: "30 a 60 minutos"
+    acontece_em: [com_hml_t5, com_hml_g2]
+    quando: {todos: [{var: cadencia_do_time, igual: fluxo_continuo}]}
+    papel: tech_lead
+    apoio: [pm]
+    consultado: [dev, qa, suporte]
+    informado: [stakeholder]
+    premissas:
+    - "As métricas de fluxo saem sozinhas da ferramenta do quadro"
+    - "O prazo esperado de cada tipo de item foi combinado com quem pede"
+    comportamentos_esperados:
+    - "Começar pelos itens mais velhos ainda abertos"
+    - "Comparar o prazo real com o prazo combinado"
+    - "Mudar uma regra do quadro por vez e ver o efeito na revisão seguinte"
+    evitar:
+    - "Usar os números para comparar pessoas ou times"
+    - "Olhar só a média, que esconde os itens parados"
+    entradas: [metricas_de_fluxo, impedimentos]
+    saidas: [metricas_de_fluxo, acoes_de_melhoria]
+    tecnicas: [tec_metricas_dora_e_fluxo, tec_wip_limits, tec_classes_de_servi_o]
+    perguntas: [pq_rito_revisao_da_entrega_1, pq_rito_revisao_da_entrega_2]
+    exemplo: "85% dos itens saem em 9 dias, dentro dos 10 combinados. Um item está aberto há 21 dias por falta de ambiente: vira ação com dono."
+    fonte_ids: [kanban_guide, kanban_cadences]
+    status: rascunho
+    publico: false
   - id: rito_retrospectiva
     nome: "Sprint/Iteration Retrospective"
     nivel: time
     ordem: 6
     seguinte: rito_refinamento
-    objetivo: "Inspecionar como o time trabalhou e escolher poucas ações de melhoria para a próxima iteração."
-    cadencia: "No fim de cada iteração, depois da review"
+    objetivo: "Inspecionar como o time trabalhou e escolher poucas ações de melhoria para o próximo ciclo."
+    cadencia: "No fim de cada iteração, depois da review; em fluxo contínuo, numa data fixa do mês"
     duracao: "Até 1 hora e 30 minutos"
     acontece_em: [com_mon_g2]
-    quando: {todos: [{var: cadencia_do_time, igual: iteracoes}]}
     papel: gerente_de_engenharia
-    apoio: [tech_lead]
+    apoio: [tech_lead, scrum_master]
     consultado: [dev, qa, pm]
     premissas:
     - "Ambiente seguro: o que é dito fica no time"
@@ -196,7 +259,7 @@ ritos:
     papel: rte
     apoio: [pm]
     aprova: stakeholder
-    consultado: [arquiteto, tech_lead]
+    consultado: [arquiteto_do_programa, tech_lead]
     informado: [gerente_de_engenharia]
     premissas:
     - "As features candidatas têm problema, métrica e estimativa grosseira"
@@ -209,7 +272,7 @@ ritos:
     - "Chegar ao PI Planning com o backlog desordenado"
     - "Prometer mais do que a capacidade somada"
     entradas: [registro_da_necessidade, metricas_de_sucesso, card_do_epico]
-    saidas: [backlog_do_programa, roadmap]
+    saidas: [backlog_do_programa, roadmap, dependencia_entre_times]
     tecnicas: [tec_wsjf, tec_roadmap]
     perguntas: [pq_rito_pre_pi_1, pq_rito_pre_pi_2, pq_rito_pre_pi_3]
     exemplo: "Backlog do programa com 14 features ordenadas por custo do atraso; 3 dependências com o time de pagamentos já mapeadas."
@@ -217,6 +280,8 @@ ritos:
     publico: false
   - id: rito_pi_planning
     nome: "PI Planning"
+    glossario: true
+    aliases: ["PI"]
     nivel: programa
     ordem: 2
     seguinte: rito_iteracoes_time
@@ -227,22 +292,22 @@ ritos:
     quando: {todos: [{var: atua_em_programa, igual: sim}]}
     papel: rte
     apoio: [pm, tech_lead]
-    aprova: stakeholder
-    consultado: [arquiteto, times_dependentes]
+    aprova: dono_de_negocio_do_programa
+    consultado: [arquiteto_do_programa, times_dependentes]
     informado: [gerente_de_engenharia]
     premissas:
     - "O backlog do programa está priorizado"
     - "Visão de negócio e de arquitetura apresentadas no início"
     comportamentos_esperados:
     - "Cada time sai com objetivos do PI e o valor de negócio de cada um"
-    - "Dependências entre times ficam visíveis no quadro do programa"
+    - "Cada dependência entre times tem dono, data e estado, e aparece no quadro do programa"
     - "Riscos são tratados pelo ROAM (resolvido, assumido, mitigado ou aceito)"
     - "O programa vota a confiança no plano"
     evitar:
     - "Plano feito pelos gestores e entregue aos times"
     - "Esconder dependências para o plano parecer viável"
-    entradas: [backlog_do_programa, roadmap]
-    saidas: [objetivos_do_pi, quadro_do_programa, riscos_do_pi, cronograma_gantt]
+    entradas: [backlog_do_programa, roadmap, dependencia_entre_times]
+    saidas: [objetivos_do_pi, quadro_do_programa, dependencia_entre_times, riscos_do_pi, cronograma_gantt]
     tecnicas: [tec_wsjf, tec_roam, tec_planning_poker, tec_gantt]
     perguntas: [pq_rito_pi_planning_1, pq_rito_pi_planning_2, pq_rito_pi_planning_3, pq_rito_pi_planning_4]
     exemplo: "PI de 10 semanas: 5 times, 23 objetivos, 11 dependências no quadro e confiança média de 4."
@@ -253,22 +318,23 @@ ritos:
     nivel: programa
     ordem: 3
     seguinte: rito_art_sync
-    objetivo: "Executar o PI em iterações: cada time roda os próprios ritos de time rumo aos objetivos do PI."
+    objetivo: "Executar o PI: cada time trabalha na sua cadência, em iterações ou em fluxo contínuo, rumo aos objetivos do PI."
     cadencia: "A cada iteração do PI"
     duracao: "Duração da iteração"
     acontece_em: [prg_aco_t1]
     quando: {todos: [{var: atua_em_programa, igual: sim}]}
     papel: tech_lead
+    apoio: [scrum_master]
     consultado: [pm]
     informado: [rte]
     premissas:
     - "Os objetivos do PI de cada time estão visíveis"
-    - "Os ritos de time seguem a mesma cadência no programa"
+    - "Os times se encontram nas bordas do PI: no planejamento e na demonstração integrada"
     comportamentos_esperados:
     - "Cada iteração aproxima um objetivo do PI"
     - "Desvio do plano vira assunto do ART Sync"
     evitar:
-    - "Times em cadências diferentes dentro do mesmo programa"
+    - "Exigir a mesma cadência de todos os times quando basta sincronizar nas bordas do PI"
     entradas: [objetivos_do_pi]
     saidas: [entrega_integrada]
     tecnicas: [tec_scrum_guide]
@@ -296,13 +362,13 @@ ritos:
     comportamentos_esperados:
     - "Tratar só o que cruza times"
     - "Decidir dono e prazo para cada impedimento do programa"
-    - "Atualizar os riscos do PI"
+    - "Atualizar o estado de cada dependência e os riscos do PI"
     evitar:
     - "Repetir a daily de cada time"
     - "Discutir detalhe técnico de um time só"
-    entradas: [quadro_do_programa, impedimentos]
-    saidas: [quadro_do_programa, riscos_do_pi]
-    tecnicas: [tec_roam]
+    entradas: [quadro_do_programa, dependencia_entre_times, impedimentos, metricas_de_fluxo]
+    saidas: [quadro_do_programa, dependencia_entre_times, riscos_do_pi]
+    tecnicas: [tec_roam, tec_metricas_dora_e_fluxo]
     perguntas: [pq_rito_art_sync_1, pq_rito_art_sync_2, pq_rito_art_sync_3]
     exemplo: "ART Sync: a API de cupons atrasou uma semana; o time de checkout reordena e o risco passa de aceito para mitigado."
     status: rascunho
@@ -318,8 +384,8 @@ ritos:
     acontece_em: [prg_aco_t2]
     quando: {todos: [{var: atua_em_programa, igual: sim}]}
     papel: pm
-    apoio: [rte, arquiteto]
-    aprova: stakeholder
+    apoio: [rte, arquiteto_do_programa, time_de_sistema]
+    aprova: dono_de_negocio_do_programa
     consultado: [suporte]
     informado: [times_dependentes]
     premissas:
@@ -340,6 +406,8 @@ ritos:
     publico: false
   - id: rito_inspect_adapt
     nome: "Inspect & Adapt"
+    glossario: true
+    aliases: ["I&A"]
     nivel: programa
     ordem: 6
     seguinte: rito_pi_retro
@@ -350,7 +418,7 @@ ritos:
     quando: {todos: [{var: atua_em_programa, igual: sim}]}
     papel: rte
     aprova: gerente_de_engenharia
-    consultado: [pm, tech_lead, arquiteto]
+    consultado: [pm, tech_lead, arquiteto_do_programa, dono_de_negocio_do_programa]
     informado: [stakeholder]
     premissas:
     - "As métricas do PI estão levantadas antes do encontro"
@@ -362,9 +430,9 @@ ritos:
     evitar:
     - "Virar apresentação de resultados sem análise"
     - "Escolher problemas que ninguém pode resolver"
-    entradas: [objetivos_do_pi, riscos_do_pi, relatorio_de_monitoramento]
+    entradas: [objetivos_do_pi, riscos_do_pi, metricas_de_fluxo]
     saidas: [acoes_de_melhoria, grafico_de_pareto]
-    tecnicas: [tec_x5_whys, tec_pareto, tec_ishikawa]
+    tecnicas: [tec_metricas_dora_e_fluxo, tec_x5_whys, tec_pareto, tec_ishikawa]
     perguntas: [pq_rito_inspect_adapt_1, pq_rito_inspect_adapt_2, pq_rito_inspect_adapt_3]
     exemplo: "I&A: 82% do valor; maior problema é a espera por ambientes; ação de ambientes efêmeros entra no próximo PI."
     status: rascunho
@@ -380,6 +448,7 @@ ritos:
     acontece_em: [prg_aco_t2]
     quando: {todos: [{var: atua_em_programa, igual: sim}]}
     papel: rte
+    apoio: [scrum_master]
     consultado: [tech_lead, pm]
     informado: [gerente_de_engenharia]
     premissas:
@@ -391,9 +460,9 @@ ritos:
     evitar:
     - "Repetir as retrospectivas dos times"
     - "Ações sem dono"
-    entradas: [acoes_de_melhoria, grafico_de_pareto]
+    entradas: [acoes_de_melhoria, grafico_de_pareto, metricas_de_fluxo]
     saidas: [acoes_de_melhoria]
-    tecnicas: [tec_retrospectiva]
+    tecnicas: [tec_retrospectiva, tec_metricas_dora_e_fluxo]
     perguntas: [pq_rito_pi_retro_1, pq_rito_pi_retro_2]
     exemplo: "Ação: o quadro do programa passa a ser atualizado na véspera do ART Sync; dono é o RTE."
     status: rascunho
@@ -571,6 +640,26 @@ perguntas:
   - id: pq_rito_retrospectiva_3
     texto: "Quais são as até três ações e quem cuida de cada uma?"
     depende_de: [rito_retrospectiva, tec_retrospectiva]
+    status: rascunho
+    publico: false
+  - id: pq_rito_reposicao_1
+    texto: "Quantas vagas o limite de trabalho em andamento deixa abertas agora?"
+    depende_de: [rito_reposicao, tec_wip_limits]
+    status: rascunho
+    publico: false
+  - id: pq_rito_reposicao_2
+    texto: "Qual item perde mais valor se esperar a próxima reposição?"
+    depende_de: [rito_reposicao, tec_classes_de_servi_o]
+    status: rascunho
+    publico: false
+  - id: pq_rito_revisao_da_entrega_1
+    texto: "Qual item está aberto há mais tempo, e o que o segura?"
+    depende_de: [rito_revisao_da_entrega, tec_metricas_dora_e_fluxo]
+    status: rascunho
+    publico: false
+  - id: pq_rito_revisao_da_entrega_2
+    texto: "O prazo real está dentro do que foi combinado com quem pede?"
+    depende_de: [rito_revisao_da_entrega]
     status: rascunho
     publico: false
   - id: pq_rito_pre_pi_1

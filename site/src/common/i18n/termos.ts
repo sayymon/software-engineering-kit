@@ -1,0 +1,61 @@
+// SPDX-License-Identifier: MIT
+// Labels of the interface that carry a term of the glossary (spec glossario-de-engenharia, Requirement 4). The `glossario` check keeps
+// the list true: a label with a term is either in TERMOS or in SEM_TERMO, with the reason.
+
+/** Key of the label -> id of the term. `kit:<id>` is a word of the kit, explained at the end of the glossary page. */
+export const TERMOS: Readonly<Record<string, string>> = {
+  'f.artefato_tipo': 'artefato_de_trabalho',
+  'f.artefatos': 'artefato_de_trabalho',
+  'f.atuacao_de_agente': 'kit:atuacao_de_agente',
+  'f.papel': 'papel_no_time',
+  'f.papeis': 'papel_no_time',
+  'f.playbooks': 'playbook',
+  'f.raias': 'raia',
+  'f.tecnicas': 'tecnica_de_trabalho',
+  'f.variavel_tipo': 'variavel_do_fluxo',
+  'tipo.artefato': 'artefato_de_trabalho',
+  'tipo.decisao': 'decisao_do_fluxo',
+  'tipo.demanda': 'demanda_de_trabalho',
+  'tipo.papel': 'papel_no_time',
+  'tipo.playbook': 'playbook',
+  'tipo.raia': 'raia',
+  'tipo.requisito': 'requisito',
+  'tipo.rito': 'rito',
+  'tipo.subtarefa': 'tarefa_do_fluxo',
+  'tipo.tarefa': 'tarefa_do_fluxo',
+  'tipo.tecnica': 'tecnica_de_trabalho',
+  'tipo.tipo-de-artefato': 'artefato_de_trabalho',
+  'tipo.variavel': 'variavel_do_fluxo',
+  'flow.legend.tarefa': 'tarefa_do_fluxo',
+  'flow.legend.bifurcacao': 'decisao_do_fluxo',
+  'flow.legend.subtarefa': 'tarefa_do_fluxo',
+  'flow.legend.subtarefa.cond': 'tarefa_do_fluxo',
+  'flow.modal.raci.link': 'matriz_raci',
+};
+
+/** Labels that contain a term and stay as text, with the reason. A key that ends in `.` covers every label under it. */
+export const SEM_TERMO: Readonly<Record<string, string>> = {
+  'comece.termo.': 'cartão que já leva à lista de cada termo',
+  'home.flows.cap.': 'frase do cartão, que já é um link',
+  'flow.modal.': 'nome de botão ou tipo do item no painel, que liga o texto com api/glossario.json',
+  'flow.eixo.': 'opção de um seletor',
+  'flow.variantes.item.': 'tipo do item na lista de mudanças',
+  'v.artefato_tipo.': 'valor de campo, ligado à nota do tipo de artefato',
+  'v.subtipo.': 'valor de campo, ligado à nota do tipo de artefato',
+  'mcp.ferramenta.': 'descrição de ferramenta do servidor',
+  'facet.': 'título de filtro da busca',
+  'node.': 'tipo do passo ao lado do nome, na versão sem JavaScript',
+  'ia_no_papel.intro.1': 'texto de abertura',
+  'guia.q.contribuir': 'resposta do guia de uso',
+  'som.ambiente': 'opção de som, sem relação com o termo',
+  'col.lane': 'cabeçalho de tabela que o navegador ordena',
+  'f.lancamento': 'data de lançamento do produto, sem relação com implantação',
+  'flow.demand.label': 'rótulo de seletor',
+  'flow.raias.abrir': 'nome de botão',
+  'flow.mapa.pergunta': 'título de um ramo do mapa da tarefa',
+  'flow.sub.contagem.um': 'nome de botão',
+  'flow.lente.escolhido': 'aviso para leitor de tela',
+  'flow.diagrama.ishikawa': 'nome de um tipo de diagrama',
+  'catalog.role.label': 'rótulo de seletor',
+  'cargo.escopo.tarefa': 'tamanho do escopo de um cargo, sem relação com o termo',
+};

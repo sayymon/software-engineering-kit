@@ -45,6 +45,19 @@ test('filtro por emissor reduz os resultados', async ({ page }) => {
   expect(erros).toEqual([]);
 });
 
+test('filtros de formação: nível e país ficam no endereço', async ({ page }) => {
+  const erros = await abrir(page);
+  const cursos = page.locator('[data-jornadas-secao="formacao"] [data-jornadas-item]:not([hidden])');
+  const total = await cursos.count();
+  await page.getByRole('button', { name: 'Filtros', exact: true }).click();
+  await page.getByLabel('Nível da formação').selectOption('mestrado');
+  await page.getByLabel('País da formação').selectOption('US');
+  await expect(page).toHaveURL(/#nivel=mestrado&pais=US$/);
+  expect(await cursos.count()).toBeGreaterThan(0);
+  expect(await cursos.count()).toBeLessThan(total);
+  expect(erros).toEqual([]);
+});
+
 test('estado no hash: abrir URL com busca preserva o filtro', async ({ page }) => {
   const erros = await abrir(page, '/pt-BR/journeys/#q=teste');
   await expect(page.locator('#jornadas-busca')).toHaveValue('teste');

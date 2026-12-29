@@ -50,7 +50,7 @@ linguagens:
   - python
   - javascript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande

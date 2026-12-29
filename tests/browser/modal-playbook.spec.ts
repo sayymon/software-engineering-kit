@@ -90,7 +90,7 @@ test.describe('conteúdo por tipo de Nó', () => {
     await expect(secao(page, 'saidas').locator('[data-tipo-dado="variavel"]').first()).toContainText('variável');
     await expect(dialogo(page).locator('button[data-flow-item="tecnica"]').first()).toBeVisible();
     const papel = secao(page, 'papeis').locator('li', { hasText: 'PM' }).first();
-    await expect(papel.locator('abbr[data-raci="R"]')).toHaveText('R');
+    await expect(papel.locator('button[data-raci="R"]')).toHaveText('R');
     expect(erros).toEqual([]);
   });
 
@@ -223,7 +223,7 @@ test.describe('histórico, voltar e links canônicos', () => {
     await clicarNo(page, 'feat_ent_t1');
     await empilhar(page, secao(page, 'papeis').locator('button[data-flow-item="papel"]', { hasText: 'PM' }).first());
     await expect(titulo(page)).toHaveText('PM');
-    await expect(secao(page, 'atua-em').locator('abbr[data-raci]').first()).toBeVisible();
+    await expect(secao(page, 'atua-em').locator('button[data-raci]').first()).toBeVisible();
     await expect(secao(page, 'atua-em').locator('button[data-id="feat_ent_t1"]')).toBeVisible();
     await expect(dialogo(page).locator('[data-flow-conteudo] > a.flow-modal__pagina')).toHaveAttribute('href', /\/pt-BR\/flows\/papeis\/pm\/$/);
   });

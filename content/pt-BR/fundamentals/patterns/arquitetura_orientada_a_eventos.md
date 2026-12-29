@@ -18,27 +18,8 @@ quando_usar:
 quando_evitar:
   - Fluxos que exigem resposta imediata e consistência forte
   - Equipes sem observabilidade para rastrear fluxos assíncronos
-status: revisado
+status: rascunho
 publico: false
-fontes:
-  - id: fowler_event_driven
-    tipo: artigo
-    titulo: What do you mean by "Event-Driven"? (Martin Fowler)
-    link: https://martinfowler.com/articles/201701-event-driven.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_patterns_index
-    tipo: artigo
-    titulo: Cloud design patterns (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"
@@ -53,6 +34,14 @@ tradeoffs:
 consequencias:
   - Esquemas de evento viram contratos públicos e pedem schema registry
   - Correlation id e tracing distribuído passam a ser obrigatórios
+sinais:
+  compensa:
+    - "Várias áreas reagem ao mesmo fato em tempos diferentes"
+    - "A resposta ao usuário espera trabalho que poderia vir depois"
+    - "Um serviço fora do ar não deveria parar os outros"
+  nao_compensa:
+    - "O usuário precisa do resultado final na mesma tela"
+    - "O time ainda não consegue seguir um pedido de ponta a ponta no monitoramento"
 padroes:
   - "[[backpressure|Backpressure]]"
   - "[[change_data_capture|Change Data Capture]]"

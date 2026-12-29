@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Um único tipo de cliente
   - Quando as diferenças entre clientes são pequenas e um gateway único as cobre
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: newman_bff
@@ -30,12 +30,6 @@ fontes:
     tipo: artigo
     titulo: Backends for Frontends pattern (Azure Architecture Center)
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: ms_api_gateway
-    tipo: artigo
-    titulo: "Pattern: API Gateway / Backends for Frontends (microservices.io)"
-    link: https://microservices.io/patterns/apigateway.html
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
@@ -52,6 +46,14 @@ tradeoffs:
 consequencias:
   - Regras de negócio permanecem nos serviços de domínio
   - Cada BFF pertence ao time da sua experiência
+sinais:
+  compensa:
+    - "O celular baixa dados que só a tela grande usa"
+    - "Times de tela esperam mudança na mesma API"
+    - "Uma tela faz muitas chamadas para montar um conteúdo"
+  nao_compensa:
+    - "Existe um só tipo de cliente"
+    - "Os clientes pedem quase o mesmo dado"
 padroes:
   - "[[anti_corruption_layer|Anti-Corruption Layer]]"
   - "[[api_gateway|API Gateway (padrão)]]"

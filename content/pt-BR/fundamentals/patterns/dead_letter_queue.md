@@ -18,25 +18,13 @@ quando_usar:
 quando_evitar:
   - Dados descartáveis em que a falha pode ser ignorada
   - Quando ninguém monitora nem reprocessa a DLQ, o que a transforma em lixeira silenciosa
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: eip_dlq
     tipo: artigo
     titulo: Dead Letter Channel (Enterprise Integration Patterns)
     link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_eip
-    tipo: livro
-    titulo: Enterprise Integration Patterns (Gregor Hohpe e Bobby Woolf)
-    link: https://www.enterpriseintegrationpatterns.com/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: aws_reliability
-    tipo: artigo
-    titulo: Reliability pillar (AWS Well-Architected Framework)
-    link: https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
@@ -51,6 +39,13 @@ tradeoffs:
 consequencias:
   - Alarme sobre profundidade da DLQ passa a ser obrigatório
   - Redrive precisa de política para não repetir a falha
+sinais:
+  compensa:
+    - "Uma mensagem com defeito trava as seguintes"
+    - "O time precisa examinar e reenviar o que falhou"
+  nao_compensa:
+    - "Ninguém vai olhar a fila de falhas"
+    - "A ordem é obrigatória e pular uma mensagem quebra as próximas"
 padroes:
   - "[[circuit_breaker|Circuit Breaker]]"
   - "[[competing_consumers|Competing Consumers]]"

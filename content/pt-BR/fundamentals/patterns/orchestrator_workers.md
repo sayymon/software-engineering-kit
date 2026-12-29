@@ -17,27 +17,8 @@ quando_usar:
 quando_evitar:
   - Subtarefas fixas e conhecidas (use Parallelization ou Prompt Chaining)
   - Tarefas pequenas em que a coordenação custa mais que o trabalho
-status: revisado
+status: rascunho
 publico: false
-fontes:
-  - id: anthropic_agents
-    tipo: artigo
-    titulo: Building effective agents (Anthropic)
-    link: https://www.anthropic.com/research/building-effective-agents
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_ai_agent_patterns
-    tipo: artigo
-    titulo: AI agent orchestration patterns (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: gcp_agentic_patterns
-    tipo: artigo
-    titulo: Choose a design pattern for your agentic AI system (Google Cloud Architecture Center)
-    link: https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[framework_agentes|Framework de agentes]]"
   - "[[orquestracao_llm|Orquestração de LLM]]"

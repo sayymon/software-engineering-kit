@@ -131,7 +131,7 @@ beforeAll(async () => {
           ],
           linear: [{ billing: 'assinatura', usd: 10, unit: 'usuario-mes', source: 'https://linear.example/pricing', date: '2026-11-21' }],
         },
-        toolSizes: { plane: ['pessoa-fisica', 'pequena'], jira: ['media', 'grande'], linear: ['pessoa-fisica', 'pequena', 'media'] },
+        toolSizes: { plane: ['freelance', 'pequena'], jira: ['media', 'grande'], linear: ['pessoa-fisica', 'pequena', 'media'] },
       },
     },
   ]);

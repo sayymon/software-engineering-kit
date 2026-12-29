@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - CRUD simples, em que o modelo único resolve
   - Equipes sem maturidade para lidar com consistência eventual entre os lados
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: ms_cqrs
@@ -53,6 +53,15 @@ tradeoffs:
 consequencias:
   - A UI precisa tolerar leitura defasada após um comando
   - A projeção precisa de reconstrução e de monitoramento de atraso
+sinais:
+  compensa:
+    - "Leitura e escrita precisam de formatos muito diferentes"
+    - "A leitura é muito maior que a escrita e disputa o mesmo banco"
+    - "O negócio aceita ver a mudança com um pequeno atraso"
+  nao_compensa:
+    - "A tela mostra quase o mesmo que foi gravado"
+    - "Uma réplica ou uma visão do banco já resolve"
+    - "O usuário precisa ver na hora o que acabou de salvar"
 padroes:
   - "[[arquitetura_orientada_a_eventos|Arquitetura Orientada a Eventos]]"
   - "[[change_data_capture|Change Data Capture]]"

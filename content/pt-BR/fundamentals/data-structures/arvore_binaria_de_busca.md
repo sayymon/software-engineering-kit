@@ -17,25 +17,6 @@ quando_evitar:
   - Latência no pior caso é crítica (prefira AVL ou rubro-negra)
 status: rascunho
 publico: false
-fontes:
-  - id: clrs
-    tipo: livro
-    titulo: Introduction to Algorithms, 4th edition (Cormen, Leiserson, Rivest, Stein), MIT Press
-    link: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: algs4_search
-    tipo: artigo
-    titulo: "Algorithms 4e, capítulo 3: Searching (Princeton)"
-    link: https://algs4.cs.princeton.edu/30searching/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: java_util
-    tipo: artigo
-    titulo: "Java SE 21 API: pacote java.util (docs.oracle.com)"
-    link: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 familia: arvore
 operacoes:
   - nome: busca

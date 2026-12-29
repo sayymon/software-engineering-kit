@@ -27,7 +27,7 @@ plataformas:
 linguagens:
   - javascript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -71,7 +71,7 @@ Auditor de página que mede performance, acessibilidade, boas práticas e SEO, c
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, cli, linux, macos, windows
 - **Linguagens:** javascript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, desenvolvimento-software
 ## Restrições e Especificações
 - Condição de rede e dispositivo mudam o resultado; fixe o cenário

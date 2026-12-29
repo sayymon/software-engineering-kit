@@ -18,25 +18,13 @@ quando_usar:
 quando_evitar:
   - Respostas conversacionais abertas para pessoas
   - Quando restringir demais o formato prejudica o raciocínio (use um campo de raciocínio antes do resultado)
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: openai_structured
     tipo: artigo
     titulo: Structured Outputs (documentação OpenAI)
     link: https://developers.openai.com/api/docs/guides/structured-outputs
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: claude_tool_use
-    tipo: artigo
-    titulo: Tool use with Claude (documentação Anthropic)
-    link: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: anthropic_agents
-    tipo: artigo
-    titulo: Building effective agents (Anthropic)
-    link: https://www.anthropic.com/research/building-effective-agents
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

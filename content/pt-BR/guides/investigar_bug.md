@@ -11,14 +11,7 @@ quando_usar:
 quando_evitar:
   - Quando o sistema está fora do ar e o primeiro objetivo é restaurar o serviço (veja o guia de resposta a incidentes).
 fonte_ids:
-  - sre_troubleshooting
-fontes:
-  - id: sre_troubleshooting
-    tipo: artigo
-    titulo: Troubleshooting Methodology (Google SRE Book)
-    link: https://sre.google/sre-book/effective-troubleshooting/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
+  - sre_book_troubleshooting
 status: rascunho
 publico: false
 raias:
@@ -292,6 +285,7 @@ perguntasDecisao:
     eixo: time_maturidade
 objetivo: Chegar à causa raiz de um defeito com evidências, corrigi-la na origem e deixar um teste que impede a volta do problema, com a abordagem de ferramental (assinar ou construir) que atende ao controle de dados e ao prazo.
 preRequisitos:
+  - "Conhecer o ciclo de hipótese e experimento: [[depuracao_sistematica|Depuração sistemática]]."
   - Relato do sintoma com data, ambiente, versão e exemplo de entrada.
   - Acesso a logs, métricas e ao código da versão afetada.
   - Um ambiente onde o problema pode ser reproduzido sem afetar pessoas usuárias.
@@ -398,6 +392,9 @@ tags:
   - guia-pratico
 ---
 # Como investigar e corrigir um bug
+
+## Se é a primeira vez
+Sem logs nem ambiente separado, o caminho é: escreva o que aconteceu e o que devia acontecer, reproduza na sua máquina com o menor caso, siga o dado até ele ficar errado, corrija e guarde o teste. As raias abaixo servem quando há um sistema em produção. Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
 
 ## Relacionamentos
 - **Hub:** [[hub_guides|Mapa de Guias Práticos]], [[hub_stacks|Mapa de Stacks de Engenharia]], [[hub_tools|Mapa de Ferramentas de Engenharia]] e [[hub_patterns|Mapa de Padrões de Engenharia]]

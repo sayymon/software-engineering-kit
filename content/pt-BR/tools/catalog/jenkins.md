@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -61,7 +61,7 @@ Servidor de automação open source self-hosted para CI/CD, com mais de 2.300 pl
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, self-hosted
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - servidor self-hosted gerenciado pela própria equipe, com instalação, upgrades e manutenção de plugins sob responsabilidade do time

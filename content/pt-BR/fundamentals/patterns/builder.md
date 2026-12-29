@@ -16,19 +16,13 @@ quando_usar:
 quando_evitar:
   - Objetos simples com poucos parâmetros
   - Linguagens com argumentos nomeados e valores padrão, que já resolvem o problema
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_builder
     tipo: artigo
     titulo: Builder (refactoring.guru)
     link: https://refactoring.guru/design-patterns/builder
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_gof
-    tipo: livro
-    titulo: "Design Patterns: Elements of Reusable Object-Oriented Software (Gamma, Helm, Johnson, Vlissides)"
-    link: https://www.pearson.com/en-us/subject-catalog/p/design-patterns-elements-of-reusable-object-oriented-software/P200000009480
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
