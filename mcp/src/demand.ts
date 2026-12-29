@@ -5,6 +5,7 @@
 import type { Guide, Manifest } from './format.js';
 import { type Lookup, normalize, siteUrl } from './index-search.js';
 import { CONTEXT_FIELDS, type Profile } from './profile.js';
+import { type AppliedVariants, applyVariants, listVariants } from './variants.js';
 
 type Ref = { id?: string; nome?: string; url?: string; uso?: string; tipo?: string };
 type Condition = { var: string; igual?: string | number; diferente?: string | number; em?: (string | number)[]; maior_ou_igual?: number };
@@ -83,12 +84,17 @@ export function matchDemand(flows: Record<string, Record<string, unknown>>, text
 const STOP = new Set(['projeto', 'produto', 'tecnologia', 'servico', 'unidade', 'time', 'tarefa', 'project', 'product', 'service']);
 
 /** The profile plus what belongs to the demand and is never saved: how complex it is and how much harm it can do. */
-export type Context = Profile & { complexity?: string; impact?: string };
+export type Context = Profile & {
+  complexity?: string;
+  impact?: string /** Variables the variants fill, by the name the flows use. */;
+  filled?: Record<string, string>;
+};
 
 /** Value of a context variable in the profile, by the name the flows use. */
 function profileValue(profile: Context, variable: string): string | undefined {
   if (variable === 'complexidade_do_fluxo') return profile.complexity;
   if (variable === 'impacto') return profile.impact;
+  if (profile.filled?.[variable]) return profile.filled[variable];
   const field = (Object.entries(CONTEXT_FIELDS).find(([, v]) => v === variable) ?? [])[0] as keyof Profile | undefined;
   const value = field ? profile[field] : undefined;
   return typeof value === 'string' ? value : undefined;
@@ -123,15 +129,55 @@ const describe = (when: When | undefined) =>
     )
     .join(' and ');
 
-export type DemandGuide = { text: string; demand: string; steps: number; tips: number; missing: string[]; skipped: string[] };
+export type DemandGuide = {
+  text: string;
+  demand: string;
+  steps: number;
+  tips: number;
+  missing: string[];
+  skipped: string[];
+  variants: string[];
+  removed: string[];
+};
 
-export function guideDemand(raw: Record<string, unknown>, l: Lookup, guide: Guide, profile: Context): DemandGuide {
+/** Roles after the variants: who does the step is replaced, in it and in its subtasks, and so is who approves it. */
+function withRoles(n: Node, applied: AppliedVariants | undefined): Node {
+  const changes = applied?.result.mudancas.get(n.id) ?? [];
+  const does = changes.flatMap((c) => c.papel ?? []);
+  const approves = changes.flatMap((c) => c.aprova ?? []);
+  if (!does.length && !approves.length) return n;
+  const before = new Set(n.raci?.R);
+  const swap = (r: Raci | undefined): Raci | undefined =>
+    r?.R && does.length ? { ...r, R: [...new Set(r.R.flatMap((p) => (before.has(p) ? does : [p])))] } : r;
+  return {
+    ...n,
+    raci: { ...n.raci, ...(does.length ? { R: does } : {}), ...(approves.length ? { A: approves } : {}) },
+    subtarefas: n.subtarefas?.map((s) => ({ ...s, raci: swap(s.raci) })),
+  };
+}
+
+export function guideDemand(
+  raw: Record<string, unknown>,
+  l: Lookup,
+  guide: Guide,
+  context: Context,
+  choices: readonly string[] = [],
+  common?: Record<string, unknown>,
+): DemandGuide {
   const flow = raw as unknown as Flow;
   const manifest: Manifest = l.manifest;
   const roleName = new Map(arr<Ref>(flow.papeis).map((p) => [p.id, p.nome ?? p.id]));
   const roleAgent = new Map(guide.roles.map((r) => [r.id, r.agent]));
-  const nodes = new Map(arr<Node>(flow.nos).map((n) => [n.id, n]));
-  const steps = arr<Step>(flow.decisoes).filter((s) => s.tipo !== 'inicio' && s.tipo !== 'fim');
+  const sourceLink = (id: string): string => {
+    const item = l.byId.get(id);
+    return item ? `[${item.name}](${siteUrl(manifest, item.url)})` : id;
+  };
+  const applied = applyVariants(raw, common, choices, sourceLink);
+  const profile: Context = applied ? { ...context, filled: applied.result.preenchidas } : context;
+  const removed = new Set(applied?.result.saem.keys());
+  const nodes = new Map(arr<Node>(flow.nos).map((n) => [n.id, withRoles(n, applied)]));
+  // What the variants took out is not a step to do nor one to skip: its own section lists it.
+  const steps = arr<Step>(flow.decisoes).filter((s) => s.tipo !== 'inicio' && s.tipo !== 'fim' && !removed.has(s.id));
   const lanes = arr<Lane>(flow.raias);
   const link = (ref: Ref) => {
     const name = ref.nome ?? (ref.id ? flow.dados?.[ref.id]?.nome : undefined) ?? ref.id ?? '';
@@ -157,6 +203,15 @@ export function guideDemand(raw: Record<string, unknown>, l: Lookup, guide: Guid
       (missing.length ? ` Missing: ${missing.join(', ')}; ask the user or save them with the profile tool for a sharper guide.` : ''),
     '',
   );
+
+  if (applied) out.push(`Variants applied: ${applied.chosen.join(', ')}.`, '');
+  const available = listVariants(raw);
+  const unknown = applied?.ignored ?? choices;
+  if (unknown.length)
+    out.push(
+      `Variants ignored (not in this demand, or a second option where only one fits): ${unknown.join(', ')}.${available.length ? '' : ' This demand has no variants.'}`,
+      '',
+    );
 
   // Steps of the role first, with the contextual decisions resolved by the profile.
   const skipRule = (s: Step) => arr<SkipRule>(s.dispensavel_quando).find((rule) => evaluate(rule.quando, profile) === true);
@@ -212,6 +267,15 @@ export function guideDemand(raw: Record<string, unknown>, l: Lookup, guide: Guid
   const otherLanes = lanes.filter((x) => !listed.some((s) => s.raia === x.id));
   if (otherLanes.length) out.push('', `Other lanes: ${otherLanes.map((x) => `${x.nome} (${x.id})`).join(', ')}.`);
 
+  if (applied) out.push('', '## What your variants change', 'Tell the user what left and why before following the shorter flow.', ...applied.lines);
+  if (available.length && (!applied || unknown.length))
+    out.push(
+      '',
+      '## Variants of this demand',
+      'They change the flow. Ask the user which ones describe this work, never assume, and call again with `variants`.',
+      ...available,
+    );
+
   // Nothing disappears silently: every step the context skips is listed with its risk and what to do instead.
   if (skipped.length) {
     out.push('', '## Steps your context can skip', 'A recommendation of the kit for this context; the team decides. Tell the user each risk before skipping.');
@@ -224,10 +288,7 @@ export function guideDemand(raw: Record<string, unknown>, l: Lookup, guide: Guid
       );
       const next = steps.find((x) => x.id === rule.segue_por);
       if (next) out.push(`  - Continue at: ${next.rotulo ?? next.id}`);
-      const sources = arr<string>(rule.fontes).map((id) => {
-        const item = l.byId.get(id);
-        return item ? `[${item.name}](${siteUrl(manifest, item.url)})` : id;
-      });
+      const sources = arr<string>(rule.fontes).map(sourceLink);
       if (sources.length) out.push(`  - Source: ${sources.join(', ')}`);
     }
   }
@@ -281,5 +342,14 @@ export function guideDemand(raw: Record<string, unknown>, l: Lookup, guide: Guid
     );
   if (tips.length) out.push(...tips);
   else out.push('- No economy data in the kit for these steps; say so, and do not estimate.');
-  return { text: out.join('\n').trim(), demand: flow.id, steps: listed.length, tips: tips.length, missing, skipped: skipped.map(({ s }) => s.id) };
+  return {
+    text: out.join('\n').trim(),
+    demand: flow.id,
+    steps: listed.length,
+    tips: tips.length,
+    missing,
+    skipped: skipped.map(({ s }) => s.id),
+    variants: applied?.chosen ?? [],
+    removed: [...removed],
+  };
 }

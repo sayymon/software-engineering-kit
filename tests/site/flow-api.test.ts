@@ -13,13 +13,25 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const { entities } = loadContent(`${root}content`, 'pt-BR');
 const index = new SiteIndex('pt-BR', entities);
 const doc = loadGuideDoc(guideDir(`${root}content`));
-const ctx = { locale: 'pt-BR', index, doc: () => doc, href: (r: string) => `/${r}/` } as unknown as Ctx;
+const ctx = {
+  locale: 'pt-BR',
+  index,
+  doc: () => doc,
+  href: (r: string) => `/${r}/`,
+  t: Object.assign((chave: string) => chave, { has: () => false }),
+} as unknown as Ctx;
 const json = flowJson(ctx, index.byId.get('feature')!);
 
 describe('api/flows/feature.json', () => {
   it('keeps the existing fields', () => {
     for (const k of ['id', 'tipo', 'locale', 'nome', 'sigla', 'biblioteca', 'raias', 'decisoes', 'playbooks', 'diagrams']) expect(json).toHaveProperty(k);
     expect(Object.keys(json.diagrams)).toEqual(['visao', 'completo']);
+  });
+
+  it('carries the axes of variants and only the conflict rules between them, for the sek-mcp', () => {
+    expect(json.variantes?.eixos.map((e) => e.id)).toEqual(['modo_ia', 'camada', 'ia_produto']);
+    expect(json.variantes?.conflitos.length).toBeGreaterThan(0);
+    expect(flowJson(ctx, index.byId.get('bug')!)).not.toHaveProperty('variantes');
   });
 
   it('declares RACI letters per node exactly as the guide', () => {

@@ -25,6 +25,7 @@
     "relatorio:precos": "tsx tools/relatorio-precos/index.ts",
     "relatorio:i18n": "tsx tools/relatorio-i18n/index.ts",
     "mcp:conteudo": "tsx tools/mcp/index.ts",
+    "mcp:variantes": "tsx tools/mcp/variantes.ts",
     "mcp:local": "tsx tools/mcp/local.ts",
     "mcp:eval": "tsx mcp/evals/rodar.ts",
     "plugin:eval": "tsx tools/plugin/eval.ts",

@@ -34,13 +34,13 @@ Segue o [design](design-variantes.md). Cada tarefa termina com a área afetada p
 - [x] 14. **Cálculo** em `lib/flows/variantes.ts`, com testes sobre um fluxo pequeno: gate respondido, remoção, necessidade, conflito, etapa chamada e ordem de escolha.
 - [x] 15. **Regras do `validate`,** com um defeito plantado para cada uma: id inexistente, saída inválida, indispensável removido, artefato sem origem e conflito sem regra.
 - [x] 16. **Conteúdo dos três eixos** para a feature, com fonte em todas as regras. Testes das 384 combinações e dos dois casos do exercício. Tamanho medido: 10 KB a mais em 763 KB (1,3%).
-- [ ] 17. **Menu e endereço:** eixos no menu, chave `var`, link e troca de demanda. Rótulos dos eixos e das opções também em inglês.
-- [ ] 18. **Contagem e diagrama:** +N, −N, ponto de mudança, passo e etapa apagados, sem refazer o desenho.
-- [ ] 19. **O que mudou:** lista na etapa aberta, complementos por variante no passo aberto e regras em texto sem JavaScript.
-- [ ] 20. **Conflitos na tela:** marca, explicação e decisão da pessoa, guardada no endereço.
-- [ ] 21. **Lente por papel e caminho mínimo** sobre o fluxo resultante.
-- [ ] 22. **Variante só numa etapa.**
-- [ ] 23. **sek-mcp:** campo `variants`, cópia do cálculo com teste de igualdade e README.
+- [x] 17. **Menu e endereço:** eixos no menu, chave `var`, link e troca de demanda. Rótulos dos eixos e das opções também em inglês.
+- [x] 18. **Contagem e diagrama:** +N, −N, ponto de mudança, passo e etapa apagados, sem refazer o desenho.
+- [x] 19. **O que mudou:** lista na etapa aberta, complementos por variante no passo aberto e regras em texto sem JavaScript.
+- [x] 20. **Conflitos na tela:** marca e explicação no passo e na lista. A decisão da pessoa, guardada no endereço, fica para quando um eixo tiver um conflito sem regra: nos três eixos, todos têm.
+- [x] 21. **Lente por papel e caminho mínimo** sobre o fluxo resultante.
+- [x] 22. **Variante só numa etapa.**
+- [x] 23. **sek-mcp:** campo `variants`, cópia do cálculo com teste de igualdade e README. As raias comuns já chegam no pacote pelo `comum.json`; o JSON da demanda ganha só os eixos.
 - [ ] 24. **Conferência visual** com o dono no preview local: os dois casos do exercício, um conflito, celular, tela expandida e escala de 175%.
 - [ ] 25. **Fechamento:** suíte completa, `validate`, build, smoke e PR.
 

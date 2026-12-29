@@ -122,6 +122,7 @@ As regras ficam em `content/guide/variantes/conflitos.yaml`. O `validate` compar
 ### 5. Artefato que fica sem origem
 
 - **Gate respondido:** não exige nada, porque aquele caminho já existia na demanda base.
+- **Só o cálculo sabe o motivo de cada saída:** o resultado traz também a razão de cada passo que saiu, o passo que ficou porque outra opção precisa dele e o caminho que substitui cada passo removido.
 - **`remove`:** exige dizer o que entra no lugar de cada artefato que alguém ainda usa. Nos três eixos, o caso é o de Front: sem a modelagem, o design usa o mapa de contextos que o serviço já tem.
 - O `validate` calcula isso para cada opção e cada par.
 
@@ -137,6 +138,8 @@ As regras ficam em `content/guide/variantes/conflitos.yaml`. O `validate` compar
 ### 7. Tela
 
 - **Menu:** os eixos entram entre "Sua configuração" e "Contexto". Eixo de uma opção usa lista, e eixo de várias usa caixas de marcar.
+- **Forma do menu na página:** o menu escreve `data-menu` no corpo da tela e no `main`. Um `:has()` num ancestral do desenho é reavaliado a cada peça que o Mermaid insere: o diagrama completo com subtarefas passou de 16 s para 49 s na máquina de teste. Um teste de navegador impede a volta.
+- **Título:** o menu passa a se chamar "Sua configuração" na demanda que tem eixos.
 - **"Mais eixos"** só aparece quando houver um quarto eixo.
 - **Diagrama:** o passo que saiu fica apagado e com a borda pontilhada, no mesmo lugar. Como os deltas não criam passos, o desenho não é refeito, e zoom e posição continuam.
 - **Etapa aberta:** uma lista "O que mudou aqui", com cada passo, a mudança, a variante e o motivo.
@@ -148,6 +151,7 @@ As regras ficam em `content/guide/variantes/conflitos.yaml`. O `validate` compar
 ### 8. Variante só numa etapa
 
 - Com uma etapa aberta, cada eixo ganha "Só nesta etapa". A opção escolhida vale no lugar da opção geral, apenas para os deltas dos passos daquela etapa.
+- **A escolha da etapa vence a geral.** Num eixo de opção única, isso não é conflito: com "Sem agentes" só na execução, a etapa dos agentes deixa de ser chamada.
 - **Uma raia comum chamada em mais de um ponto** conta como uma etapa só, porque a página já a mostra assim.
 - As variáveis preenchidas continuam valendo para a demanda toda e vêm da opção geral.
 
@@ -189,6 +193,8 @@ As regras ficam em `content/guide/variantes/conflitos.yaml`. O `validate` compar
 | `site/src/flows/render/` | Eixos no menu, dados na página e regras em texto |
 | `site/src/flows/client/configuracao.ts`, `state.ts` | Chave `var` |
 | `site/src/flows/client/contexto.ts`, `contagem.ts` | Seleção, +N, −N e o que mudou |
+| `site/src/flows/client/fluxo-com-variantes.ts` (novo) | Liga o cálculo ao grafo que a página já baixa, à lente e ao caminho mínimo |
+| `site/src/flows/client/eixos.ts`, `mudancas.ts` (novos) | Campos dos eixos e a lista do que mudou |
 | `site/src/flows/client/modal*.ts` | Complementos e conflitos no passo aberto |
 | `mcp/src/` | Campo `variants` e a cópia do cálculo |
 | `site/src/common/i18n/` | Rótulos nos dois idiomas. Motivos e textos dos deltas seguem o resto do guia, que aparece em português na página em inglês |

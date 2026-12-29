@@ -52,6 +52,7 @@ npm run precos:relatorio-auto  # junta importação, sinais, fila e propostas no
 npm run precos:frescor    # relatório de idade dos planos por segmento
 npm run precos:organizar  # move os arquivos de content/data/precos para o lugar que o layout manda
 npm run mcp:local    # prepara o sek-mcp para testar no cliente antes da publicação (cache local, sem rede) e mostra o comando claude mcp add
+npm run mcp:variantes  # copia o cálculo das variantes (lib/flows/variantes.ts) para o sek-mcp; um teste falha se a cópia ficar velha
 npm run mcp:eval     # eval das descrições do sek-mcp com um modelo Claude, só na máquina do dono (credencial do ambiente; -- --seco só conta tokens)
 npm run plugin:eval  # eval das skills do plugin sek com o Claude Code, só na máquina do dono (casos em plugins/sek/evals)
 npm run agents:sync  # regenera os agentes a partir de .agents/
