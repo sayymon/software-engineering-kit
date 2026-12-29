@@ -7085,7 +7085,7 @@
    "item_id": "dvt_ava_t1_st1",
    "message": "'dvt_ava_t1_st1' referencia id inexistente 'engenheiro_de_dados' (esperado em papeis)",
    "nivel": "erro",
-   "path": "decisoes[500].subtarefas[0].apoio[1]"
+   "path": "decisoes[501].subtarefas[0].apoio[1]"
   },
   {
    "code": "REF_QUEBRADA",
@@ -7120,7 +7120,7 @@
    "item_id": "dvt_ava_t2_st1",
    "message": "'dvt_ava_t2_st1' referencia id inexistente 'engenheiro_de_dados' (esperado em papeis)",
    "nivel": "erro",
-   "path": "decisoes[501].subtarefas[0].apoio[1]"
+   "path": "decisoes[502].subtarefas[0].apoio[1]"
   },
   {
    "code": "REF_QUEBRADA",
@@ -7505,7 +7505,7 @@
    "item_id": "inf_pla_g2",
    "message": "'inf_pla_g2' referencia id inexistente 'engenheiro_de_dados' (esperado em papeis)",
    "nivel": "erro",
-   "path": "decisoes[536].consultado[1]"
+   "path": "decisoes[537].consultado[1]"
   },
   {
    "code": "REF_QUEBRADA",
@@ -7526,7 +7526,7 @@
    "item_id": "inf_pla_t3_st1",
    "message": "'inf_pla_t3_st1' referencia id inexistente 'engenheiro_de_dados' (esperado em papeis)",
    "nivel": "erro",
-   "path": "decisoes[537].subtarefas[0].apoio[1]"
+   "path": "decisoes[538].subtarefas[0].apoio[1]"
   },
   {
    "code": "REF_QUEBRADA",
@@ -7645,7 +7645,7 @@
    "item_id": "tqa_est_t1_st1",
    "message": "'tqa_est_t1_st1' referencia id inexistente 'engenheiro_de_dados' (esperado em papeis)",
    "nivel": "erro",
-   "path": "decisoes[560].subtarefas[0].apoio[1]"
+   "path": "decisoes[561].subtarefas[0].apoio[1]"
   },
   {
    "code": "REF_QUEBRADA",
@@ -7722,7 +7722,7 @@
    "item_id": "tqa_est_t2_st3",
    "message": "'tqa_est_t2_st3' referencia id inexistente 'engenheiro_de_dados' (esperado em papeis)",
    "nivel": "erro",
-   "path": "decisoes[561].subtarefas[2].apoio[0]"
+   "path": "decisoes[562].subtarefas[2].apoio[0]"
   },
   {
    "code": "REF_QUEBRADA",
