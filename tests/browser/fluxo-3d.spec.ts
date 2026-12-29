@@ -22,7 +22,7 @@ test('desenha os mesmos passos do 2D, e o Three.js só chega quando a pessoa esc
   await page.locator('#flow-perspectiva').selectOption('3d');
   await expect(palco(page)).toHaveAttribute('data-perspectiva', '3d');
   await expect(page.locator('.flow-3d canvas')).toBeVisible();
-  expect(await ids(page, '.flow-3d [data-id]')).toEqual(plano);
+  await expect.poll(() => ids(page, '.flow-3d [data-id]')).toEqual(plano); // the cards come after the canvas, with the roles and the artifacts
   expect(pedidos.some((u) => /cena-3d/.test(u))).toBe(true);
   expect(page.url()).toContain('persp=3d');
 });
@@ -87,4 +87,25 @@ test('axe não acha problema com o 3D aberto', async ({ page }) => {
   await abrir(page, '#view=raia:feat_spc&persp=3d');
   const r = await new AxeBuilder({ page }).include('[data-flow-stage]').analyze();
   expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+});
+
+test('cada passo e cada etapa mostram quem faz e os artefatos, e o resto da lista abre no passo ativo', async ({ page }) => {
+  await abrir(page, '#persp=3d');
+  const etapa = page
+    .locator('.flow-3d__cartao')
+    .filter({ has: page.locator('.flow-3d__papeis') })
+    .first();
+  await expect(etapa.locator('.flow-3d__papeis li').first()).not.toBeEmpty();
+  await expect(page.locator('.flow-3d__sai li').first()).not.toBeEmpty();
+  await abrir(page, '#view=raia:feat_spc&persp=3d');
+  const cartao = page
+    .locator('.flow-3d__cartao')
+    .filter({ has: page.locator('.flow-3d__dados .flow-3d__mais') })
+    .first();
+  const resto = cartao.locator('.flow-3d__dados .flow-3d__resto').first();
+  const largura = async (): Promise<number> => (await resto.boundingBox())?.width ?? 0;
+  expect(await largura()).toBeLessThan(3);
+  await cartao.locator('.flow-3d__passo').focus();
+  await expect(cartao).toHaveAttribute('data-ativo', '');
+  expect(await largura()).toBeGreaterThan(20);
 });

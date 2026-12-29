@@ -17,6 +17,8 @@ import { montarContexto } from './contexto';
 import { criarCopiarLink } from './copiar-link';
 import { CORES, montarLente, soDoCaminho } from './lente';
 import { htmlDosPassos } from './passos';
+import { detalhesDoFluxo, type Detalhes } from './perspectives/detalhes-3d';
+import { PERSPECTIVA_3D } from './perspectives/3d';
 import { carregarFatos, carregarFluxo, carregarGrafo, type FatosDaPagina, type FluxoJson } from './loader';
 import { planejarDestaque } from './destaque';
 import { EVENTO_ABRIR_RAIA, EVENTO_EXPANDIR_RAIA, montarInteracao, PERSPECTIVA_TEXTO } from './interaction';
@@ -301,6 +303,10 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
     passos.hidden = true;
     passos.setAttribute('aria-label', t('flow.passos.titulo'));
     palco.before(passos);
+    const detalhes = async (): Promise<Detalhes> => {
+      const fluxo = await (deps.carregarFluxo ?? carregarFluxo)(raiz.dataset.flowId ?? '', base);
+      return detalhesDoFluxo(grafo, contexto.ajustar(fluxo, false), contexto.ajustar(fluxo, true));
+    };
     const desenharPassos = async (papel: string, min: boolean, meu: number): Promise<void> => {
       palco.hidden = true;
       passos.hidden = false;
@@ -379,7 +385,7 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       if (!instancia || perspectiva !== escolhida) {
         instancia?.destruir();
         perspectiva = escolhida;
-        const nova = await perspectivaDe(escolhida).montar(palco, grafo, diagrama, { t, mostrarAlternativaTextual });
+        const nova = await perspectivaDe(escolhida).montar(palco, grafo, diagrama, { t, mostrarAlternativaTextual, detalhes });
         if (!vivo) return nova.destruir();
         instancia = nova;
       } else {
@@ -586,7 +592,8 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       alternarMin: () => {
         const estado = empurrar({ min: lerDaUrl(grafo, win).min ? undefined : true });
         voltar.atualizar(historico.podeVoltar);
-        if (estado.vista && estado.papel) void desenhar(estado);
+        // The 3D view writes the roles and the artifacts of each step, so it is drawn again; the camera stays where it is.
+        if ((estado.vista && estado.papel) || perspectiva === PERSPECTIVA_3D) void desenhar(estado);
         else void lente.aplicar(lerSelecao(estado.papel), estado.min);
       },
     });

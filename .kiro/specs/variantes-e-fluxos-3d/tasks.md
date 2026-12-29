@@ -75,4 +75,5 @@ Cada demanda aceita os eixos que mudam pelo menos um passo dela e pode ter um ei
 - [x] 31. **Lente, contexto e variantes** sobre os cartões, com o que sai descendo e apagando.
 - [ ] 32. **Acesso:** teclado, menos movimento, axe e celular.
 - [ ] 33. **Peso:** limites do design conferidos no `smoke`.
-- [ ] 34. **Revisão do dono** no navegador e publicação.
+- [ ] 34. **Revisão do dono** no navegador e publicação. Primeira revisão em 2026-12-29: o dono gostou e pediu os papéis e os artefatos (tarefa 35).
+- [x] 35. **Papéis e artefatos** em cada passo e em cada etapa da Visão geral, com teste sem e com navegador.

@@ -27,6 +27,14 @@ O fluxo vira um percurso: cada raia é uma plataforma, cada passo é um cartão 
 | 5 | Sem WebGL, a página volta ao 2D com um aviso | Tela vazia | Ninguém perde o conteúdo |
 | 6 | O 2D continua sendo o padrão (a confirmar) | Abrir em 3D | O dono decidiu que o 3D fica ao lado |
 
+## Papéis e artefatos (pedido do dono em 2026-12-29)
+
+- **Papéis:** cada pessoa que faz ou aprova o passo é um bonequinho em pé atrás do cartão. A cor é do papel, e o nome aparece na legenda. Desenha até 5; o resto entra na conta.
+- **Artefatos:** embaixo do cartão, "Entra" à esquerda e "Sai" à direita, com os 2 primeiros nomes. O passo sob o mouse ou com foco mostra a lista inteira.
+- **Visão geral:** a etapa mostra quem atua nela, o que vem de fora dela e o que ela entrega. O passo que chama uma etapa mostra o mesmo.
+- **Variantes:** a troca de papel aparece no passo, e o que saiu do fluxo não conta para a etapa.
+- **Fora:** as variáveis do fluxo não aparecem, porque não são documentos.
+
 ## Câmera
 
 - **Abrir:** a câmera mostra a raia inteira, ou o começo do fluxo na Visão geral.
@@ -52,5 +60,5 @@ A cena só é redesenhada quando algo muda. Parada, ela não gasta bateria.
 
 ## Fora desta entrega
 
-- Som, avatar e realidade virtual.
+- Som, avatar de quem usa o site e realidade virtual.
 - O decisor em 3D.

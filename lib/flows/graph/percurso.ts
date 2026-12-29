@@ -6,8 +6,8 @@ import type { ModeloDeGrafo } from '../schema/grafo';
 import { projetar, type ArestaVisivel, type ConjuntoExpandido } from './expansao';
 
 /** Size of a card, in units. The height is the tallest a card may get before it touches the one behind. */
-export const CARTAO = { largura: 2, altura: 1.1 } as const;
-const PASSO_X = 2.7;
+export const CARTAO = { largura: 2.4, altura: 1.1 } as const;
+const PASSO_X = 3.2;
 const PASSO_Z = 2.1;
 /** Extra depth per subtask listed under a card. */
 const SUBTAREFA_Z = 0.72;
@@ -25,6 +25,12 @@ export interface Lugar {
 }
 
 /** Floor of a lane: center and size. */
+export interface Folga {
+  /** Extra depth behind the card (who works on it) and in front of it (its artifacts), in units. */
+  atras: number;
+  frente: number;
+}
+
 export interface Plataforma {
   raia: string;
   x: number;
@@ -55,16 +61,24 @@ function colunas(ids: readonly string[], ligacoes: ReadonlyArray<{ origem: strin
   return coluna;
 }
 
-/** Places of what the view draws. With `soRaia`, only that lane. */
-export function percurso(grafo: ModeloDeGrafo, conjunto: ConjuntoExpandido, soRaia?: string): Percurso {
+const SEM_FOLGA: Folga = { atras: 0, frente: 0 };
+
+/** Places of what the view draws. With `soRaia`, only that lane. `folgas` opens room around the cards that carry more than the label. */
+export function percurso(grafo: ModeloDeGrafo, conjunto: ConjuntoExpandido, soRaia?: string, folgas?: ReadonlyMap<string, Folga>): Percurso {
+  const folga = (id: string): Folga => folgas?.get(id) ?? SEM_FOLGA;
   const visivel = projetar(grafo, soRaia ? { ...conjunto, raias: new Set([soRaia]) } : conjunto);
   const raias = [...grafo.raias].sort((a, b) => a.ordem - b.ordem).filter((r) => !soRaia || r.id === soRaia);
   const lugares: Lugar[] = [];
   const plataformas: Plataforma[] = [];
   let z = 0;
   let naFila = 0;
+  // Collapsed lanes of a row share the depth of the one that needs more.
+  const recolhidas = raias.map((r) => folga(`cluster:${r.id}`));
+  const atrasDaFila = Math.max(0, ...recolhidas.map((f) => f.atras));
+  const frenteDaFila = Math.max(0, ...recolhidas.map((f) => f.frente));
+  const fundoDaFila = CARTAO.altura + MARGEM * 2 + atrasDaFila + frenteDaFila;
   const fecharFila = (): void => {
-    if (naFila) z += CARTAO.altura + MARGEM * 2 + ENTRE_RAIAS;
+    if (naFila) z += fundoDaFila + ENTRE_RAIAS;
     naFila = 0;
   };
   for (const raia of raias) {
@@ -72,8 +86,8 @@ export function percurso(grafo: ModeloDeGrafo, conjunto: ConjuntoExpandido, soRa
     if (!nos.length) {
       if (!visivel.clusters.some((c) => c.raia === raia.id && c.totais.nos > 0)) continue;
       const x = naFila * (CARTAO.largura + MARGEM * 2 + 0.5);
-      const profundidade = CARTAO.altura + MARGEM * 2;
-      lugares.push({ id: `cluster:${raia.id}`, raia: raia.id, x, z: z + profundidade / 2 });
+      const profundidade = fundoDaFila;
+      lugares.push({ id: `cluster:${raia.id}`, raia: raia.id, x, z: z + MARGEM + atrasDaFila + CARTAO.altura / 2 });
       plataformas.push({ raia: raia.id, x, z: z + profundidade / 2, largura: CARTAO.largura + MARGEM * 2, profundidade });
       if (++naFila === RAIAS_POR_FILA) fecharFila();
       continue;
@@ -86,12 +100,12 @@ export function percurso(grafo: ModeloDeGrafo, conjunto: ConjuntoExpandido, soRa
     );
     const porColuna = new Map<number, typeof nos>();
     for (const n of nos) porColuna.set(coluna.get(n.id) ?? 0, [...(porColuna.get(coluna.get(n.id) ?? 0) ?? []), n]);
-    const altura = (n: (typeof nos)[number]): number => PASSO_Z + n.subtarefas.length * SUBTAREFA_Z;
+    const altura = (n: (typeof nos)[number]): number => PASSO_Z + folga(n.id).atras + folga(n.id).frente + n.subtarefas.length * SUBTAREFA_Z;
     const fundo = Math.max(...[...porColuna.values()].map((c) => c.reduce((s, n) => s + altura(n), 0)));
     for (const [c, daColuna] of porColuna) {
       let topo = z + MARGEM + (fundo - daColuna.reduce((s, n) => s + altura(n), 0)) / 2;
       for (const n of daColuna) {
-        lugares.push({ id: n.id, raia: raia.id, x: c * PASSO_X, z: topo + PASSO_Z / 2 });
+        lugares.push({ id: n.id, raia: raia.id, x: c * PASSO_X, z: topo + folga(n.id).atras + PASSO_Z / 2 });
         topo += altura(n);
       }
     }

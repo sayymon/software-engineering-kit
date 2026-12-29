@@ -208,7 +208,22 @@ p.flow-modal__aviso { margin: var(--space-2) 0; padding: var(--space-1) var(--sp
 .flow-3d > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .flow-3d__passos { position: absolute; inset: 0; }
 .flow-3d__passos > * { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
-.flow-3d__cartao { width: 200px; }
+.flow-3d__cartao { width: 240px; }
+.flow-3d .flow-3d__papeis, .flow-3d .flow-3d__dados ul { margin: 0; padding: 0; list-style: none; }
+.flow-3d .flow-3d__papeis { position: absolute; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.5rem; width: max-content; max-width: 280px; padding: 0.1rem 0.55rem; font: 600 12px/1.35 var(--font-sans, system-ui, sans-serif); color: #eef1ff; background: rgba(12, 16, 34, 0.92); border-radius: 9px; }
+.flow-3d .flow-3d__papeis li:not(.flow-3d__mais)::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.3em; border-radius: 50%; background: var(--papel-cor); }
+.flow-3d .flow-3d__dados { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 5px; font: 12px/15px var(--font-sans, system-ui, sans-serif); color: #eef1ff; }
+.flow-3d .flow-3d__sai { grid-column: 2; }
+.flow-3d .flow-3d__dados span { font-weight: 700; }
+.flow-3d .flow-3d__entra span::before { content: "\2192\00a0"; }
+.flow-3d .flow-3d__sai span::after { content: "\00a0\2192"; }
+.flow-3d .flow-3d__sai { text-align: right; }
+.flow-3d .flow-3d__dados li { margin-top: 3px; padding: 3px 6px; overflow-wrap: anywhere; text-align: left; color: #10131c; background: #fffdf4; border-left: 4px solid #4c8df5; border-radius: 2px 9px 2px 2px; }
+.flow-3d .flow-3d__sai li { border-left-color: #1f9d63; }
+.flow-3d .flow-3d__dados .flow-3d__mais { display: inline-block; padding: 0 6px; }
+.flow-3d .flow-3d__cartao:not([data-ativo]) .flow-3d__resto { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.flow-3d .flow-3d__cartao[data-ativo] .flow-3d__mais { display: none; }
+.flow-3d .flow-3d__passo:is([data-fora], [data-papel-fora]) ~ * { opacity: 0.45; }
 .flow-3d .flow-3d__passo { display: grid; align-content: center; box-sizing: border-box; width: 100%; min-height: 56px; padding: 0.5rem 0.65rem; font: 600 14px/1.25 var(--font-sans, system-ui, sans-serif); text-align: center; color: #10131c; background: #fff; border: 2px solid var(--raia-cor); border-radius: 10px; box-shadow: 0 8px 18px rgba(4, 8, 24, 0.45); transition: opacity 0.3s; }
 .flow-3d .flow-3d__passo:hover { background: #e8eefc; }
 .flow-3d .flow-3d__passo[data-tipo="bifurcacao"] { border-style: dashed; background: #fff6dc; }

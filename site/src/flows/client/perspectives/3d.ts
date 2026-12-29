@@ -2,13 +2,14 @@
 // Perspectiva `3d` (spec variantes-e-fluxos-3d, design-3d.md): each lane is a floor and each step a card standing on it. The card is a
 // HTML element with `data-id` and the role of a button, like the nodes of the svg, so the click, the keyboard, the role lens, the context and the variants act on it as they do on the 2D
 // drawing. three.js (cena-3d.ts) draws only the scenery and is downloaded when somebody chooses this view. Without WebGL the 2D is drawn.
-import { percurso, type Percurso } from '@lib/flows/graph/percurso';
+import { percurso, type Folga, type Percurso } from '@lib/flows/graph/percurso';
 import type { ModeloDeGrafo, NoDoGrafo } from '@lib/flows/schema/grafo';
 import { menosMovimento } from '../../../common/scripts/movimento';
-import type { EstadoDiagrama, InstanciaRenderizador, Renderizador } from '../contrato';
+import type { EstadoDiagrama, InstanciaRenderizador, OpcoesDeMontagem, Renderizador } from '../contrato';
 import { EVENTO_ZOOM, type DetalheDoZoom } from '../interaction';
 import { el } from '../modal-dom';
-import type { Camera, Cena } from './cena-3d';
+import type { Camera, Cena, Figura } from './cena-3d';
+import type { DetalheDoPasso, Detalhes } from './detalhes-3d';
 import { renderizadorMermaid } from './mermaid';
 
 export const PERSPECTIVA_3D = '3d';
@@ -22,6 +23,29 @@ const INCLINACAO = 0.95;
 const MEIO_DO_PASSO = '-30px';
 /** How far a step that left goes down, in units. */
 const DESCIDA = 0.5;
+/** People drawn behind a card, names under them and artifacts per column; the rest is counted, and appears on the active step. */
+const MAX_FIGURAS = 5;
+const MAX_NOMES = 2;
+const MAX_ARTEFATOS = 2;
+const ENTRE_FIGURAS = 0.48;
+const ATRAS_DO_CARTAO = 1.45;
+const FOLGA_DAS_FIGURAS = 1.05;
+/** Size of an artifact in the column, for the room kept in front of the card. */
+const LETRAS_POR_LINHA = 15;
+const LINHA_PX = 15;
+
+/** Room the card needs besides itself, from what it writes. */
+export function folgaDe(d: DetalheDoPasso | undefined): Folga {
+  if (!d) return { atras: 0, frente: 0 };
+  const coluna = (nomes: readonly string[]): number =>
+    nomes.length
+      ? 20 +
+        nomes.slice(0, MAX_ARTEFATOS).reduce((s, n) => s + 11 + Math.ceil(n.length / LETRAS_POR_LINHA) * LINHA_PX, 0) +
+        (nomes.length > MAX_ARTEFATOS ? 18 : 0)
+      : 0;
+  const px = Math.max(coluna(d.entradas), coluna(d.saidas));
+  return { atras: d.papeis.length ? FOLGA_DAS_FIGURAS : 0, frente: px ? px / 100 / Math.sin(INCLINACAO) : 0 };
+}
 
 interface Cartao {
   id: string;
@@ -64,7 +88,9 @@ export function criarRenderizador3d(deps: Dependencias3d = dependenciasPadrao): 
           },
         };
       }
-      return montarCena(container, grafo, estado, cena, t);
+      const instancia = montarCena(container, grafo, cena, t, opcoes?.detalhes);
+      await instancia.atualizar(estado);
+      return instancia;
     },
   };
 }
@@ -72,9 +98,9 @@ export function criarRenderizador3d(deps: Dependencias3d = dependenciasPadrao): 
 function montarCena(
   container: HTMLElement,
   grafo: ModeloDeGrafo,
-  inicial: EstadoDiagrama,
   cena: Cena,
   t: (chave: string, vars?: Record<string, string | number>) => string,
+  lerDetalhes: OpcoesDeMontagem['detalhes'],
 ): InstanciaRenderizador {
   const doc = container.ownerDocument;
   const win = doc.defaultView as Window & typeof globalThis;
@@ -88,12 +114,15 @@ function montarCena(
   const nomes = new Map(grafo.raias.map((r) => [r.id, r.nome]));
   const nos = new Map(grafo.nos.map((n) => [n.id, n]));
   const tarefasDa = (raia: string): number => grafo.nos.filter((n) => n.raia === raia && n.tipo === 'tarefa').length;
-  let atual: Percurso = percurso(grafo, inicial.expandidas);
+  let detalhes: Detalhes | undefined;
+  let atual: Percurso = { lugares: [], plataformas: [], ligacoes: [], limites: { x0: 0, x1: 0, z0: 0, z1: 0 } };
   let cartoes: Cartao[] = [];
   let placas: Array<{ caixa: HTMLElement; x: number; z: number }> = [];
   let condicoes: Array<{ caixa: HTMLElement; origem: string; x: number; z: number }> = [];
   let ativo: string | undefined;
-  let estadoAtual = inicial;
+  let estadoAtual: EstadoDiagrama | undefined;
+  let pedido = 0;
+  let vivo = true;
   const camera: Camera = { x: 0, z: 0, zoom: 1, giro: 0, inclinacao: INCLINACAO };
   const alvo: Camera = { ...camera };
   let quadro = 0;
@@ -104,7 +133,7 @@ function montarCena(
     caixa.style.transform = p.visivel
       ? `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) scale(${p.escala.toFixed(3)}) translate(-50%, ${topo})`
       : 'translate(-9999px, 0)';
-    caixa.style.zIndex = String(Math.max(1, 10000 - Math.round(p.profundidade * 20)));
+    caixa.style.zIndex = String(Math.max(1, 10000 - Math.round(p.profundidade * 20)) + (caixa.hasAttribute('data-ativo') ? 10000 : 0));
   };
   const saiu = (c: Cartao): boolean => c.botao.hasAttribute('data-fora') || c.botao.hasAttribute('data-papel-fora');
   const desenharQuadro = (agora: number): void => {
@@ -138,13 +167,66 @@ function montarCena(
   const ativar = (id: string | undefined): void => {
     if (id === ativo) return;
     ativo = id;
+    for (const c of cartoes) c.caixa.toggleAttribute('data-ativo', c.id === id);
     cena.realcar(id);
     pedir();
   };
   const pintarCenario = (): void => {
-    cena.desenhar(atual, cores, new Set(cartoes.filter(saiu).map((c) => c.id)));
+    const fora = new Set(cartoes.filter(saiu).map((c) => c.id));
+    const figuras = atual.lugares.flatMap((l): Figura[] => {
+      const papeis = (detalhes?.get(l.id)?.papeis ?? []).slice(0, MAX_FIGURAS);
+      return papeis.map((p, i) => ({
+        x: l.x + (i - (papeis.length - 1) / 2) * ENTRE_FIGURAS,
+        z: l.z - ATRAS_DO_CARTAO,
+        cor: p.cor,
+        apagada: fora.has(l.id),
+      }));
+    });
+    cena.desenhar(atual, cores, fora, figuras);
     cena.realcar(ativo);
     pedir();
+  };
+
+  /** The names past `maximo` stay in the page for screen readers, and show up on the active step. */
+  const listar = (lista: HTMLElement, nomes: readonly HTMLElement[], maximo: number): void => {
+    nomes.forEach((n, i) => {
+      if (i >= maximo) n.classList.add('flow-3d__resto');
+    });
+    lista.append(...nomes);
+    if (nomes.length <= maximo) return;
+    const mais = el(doc, 'li', 'flow-3d__mais', `+${nomes.length - maximo}`);
+    mais.setAttribute('aria-hidden', 'true');
+    lista.append(mais);
+  };
+  const quemFaz = (d: DetalheDoPasso): HTMLElement => {
+    const ul = el(doc, 'ul', 'flow-3d__papeis');
+    ul.setAttribute('aria-label', t('flow.persp.3d.papeis'));
+    const nomes = d.papeis.map((p) => {
+      const li = el(doc, 'li', undefined, p.nome);
+      li.style.setProperty('--papel-cor', p.cor);
+      return li;
+    });
+    listar(ul, nomes, MAX_NOMES);
+    return ul;
+  };
+  const artefatos = (d: DetalheDoPasso): HTMLElement => {
+    const dados = el(doc, 'div', 'flow-3d__dados');
+    for (const [lado, nomes] of [
+      ['entra', d.entradas],
+      ['sai', d.saidas],
+    ] as const) {
+      if (!nomes.length) continue;
+      const coluna = el(doc, 'div', `flow-3d__${lado}`);
+      const ul = el(doc, 'ul');
+      listar(
+        ul,
+        nomes.map((n) => el(doc, 'li', undefined, n)),
+        MAX_ARTEFATOS,
+      );
+      coluna.append(el(doc, 'span', undefined, t(`flow.persp.3d.${lado}`)), ul);
+      dados.append(coluna);
+    }
+    return dados;
   };
 
   const conteudoDoPasso = (no: NoDoGrafo, comSubtarefas: boolean): HTMLElement[] => {
@@ -168,7 +250,9 @@ function montarCena(
 
   const desenhar = (e: EstadoDiagrama): void => {
     const soRaia = e.view.startsWith(PREFIXO_RAIA) ? e.view.slice(PREFIXO_RAIA.length) : undefined;
-    atual = percurso(grafo, { ...e.expandidas, todasSubtarefas: e.subtarefas || e.expandidas.todasSubtarefas }, soRaia);
+    const folgas = detalhes && new Map([...detalhes].map(([id, d]) => [id, folgaDe(d)]));
+    atual = percurso(grafo, { ...e.expandidas, todasSubtarefas: e.subtarefas || e.expandidas.todasSubtarefas }, soRaia, folgas);
+    ativo = undefined;
     cartoes = atual.lugares.map((l) => {
       const caixa = el(doc, 'div', 'flow-3d__cartao');
       caixa.style.setProperty('--raia-cor', cores.get(l.raia) ?? '#888888');
@@ -183,6 +267,10 @@ function montarCena(
         b.setAttribute('aria-expanded', 'false');
         caixa.append(b);
       }
+      const d = detalhes?.get(l.id);
+      const passoDaCaixa = caixa.firstElementChild as HTMLElement;
+      if (d && (d.entradas.length || d.saidas.length)) passoDaCaixa.after(artefatos(d));
+      if (d?.papeis.length) passoDaCaixa.after(quemFaz(d));
       for (const b of caixa.querySelectorAll<HTMLElement>('[data-id]')) {
         b.setAttribute('role', 'button');
         b.tabIndex = 0;
@@ -277,7 +365,7 @@ function montarCena(
     if (abrir) {
       irAoComeco();
       Object.assign(camera, alvo); // a new view opens in place: there is nothing to travel from
-      if (estadoAtual.noDestacado) mirar(estadoAtual.noDestacado);
+      if (estadoAtual?.noDestacado) mirar(estadoAtual.noDestacado);
     }
     pedir();
   };
@@ -316,10 +404,13 @@ function montarCena(
   marcas.observe(camada, { subtree: true, attributes: true, attributeFilter: ['data-fora', 'data-papel-fora'] });
 
   medir();
-  desenhar(inicial);
 
   return {
     async atualizar(e) {
+      const meu = ++pedido;
+      const lidos = await lerDetalhes?.().catch(() => undefined);
+      if (!vivo || meu !== pedido) return;
+      detalhes = lidos;
       desenhar(e);
     },
     focarNo(idNo) {
@@ -328,6 +419,7 @@ function montarCena(
       if (b) mirar(idNo);
     },
     destruir() {
+      vivo = false;
       if (quadro) win.cancelAnimationFrame(quadro);
       tamanho.disconnect();
       marcas.disconnect();
