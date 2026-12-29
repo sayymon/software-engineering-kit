@@ -211,7 +211,7 @@ p.flow-modal__aviso { margin: var(--space-2) 0; padding: var(--space-1) var(--sp
 .flow-3d__cartao { width: 240px; }
 .flow-3d .flow-3d__papeis, .flow-3d .flow-3d__dados ul { margin: 0; padding: 0; list-style: none; }
 .flow-3d .flow-3d__papeis { position: absolute; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.5rem; width: max-content; max-width: 280px; padding: 0.1rem 0.55rem; font: 600 12px/1.35 var(--font-sans, system-ui, sans-serif); color: #eef1ff; background: rgba(12, 16, 34, 0.92); border-radius: 9px; }
-.flow-3d .flow-3d__papeis li:not(.flow-3d__mais)::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.3em; border-radius: 50%; background: var(--papel-cor); }
+.flow-3d .flow-3d__papeis li:not(:first-child)::before { content: "·"; margin-right: 0.5rem; }
 .flow-3d .flow-3d__dados { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 5px; font: 12px/15px var(--font-sans, system-ui, sans-serif); color: #eef1ff; }
 .flow-3d .flow-3d__sai { grid-column: 2; }
 .flow-3d .flow-3d__dados span { font-weight: 700; }

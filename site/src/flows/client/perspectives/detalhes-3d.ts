@@ -4,30 +4,13 @@
 import type { ModeloDeGrafo } from '@lib/flows/schema/grafo';
 import type { FluxoJson } from '../loader';
 
-export interface PapelDoPasso {
-  id: string;
-  nome: string;
-  cor: string;
-}
 export interface DetalheDoPasso {
-  papeis: PapelDoPasso[];
+  /** Names of who does and who approves. */
+  papeis: string[];
   entradas: string[];
   saidas: string[];
 }
 export type Detalhes = ReadonlyMap<string, DetalheDoPasso>;
-
-/** Neighbours in the list of the guide get distant hues. The tone alternates too, because there are more roles than clear hues. The name is always written, so the color never says anything alone. */
-const corDoPapel = (posicao: number): string => {
-  const matiz = (posicao * 137.5) % 360;
-  const tom = [0.62, 0.42, 0.76][posicao % 3] as number;
-  const canal = (n: number): string => {
-    const k = (n + matiz / 30) % 12;
-    return Math.round(255 * (tom - 0.75 * Math.min(tom, 1 - tom) * Math.max(-1, Math.min(k - 3, 9 - k, 1))))
-      .toString(16)
-      .padStart(2, '0');
-  };
-  return `#${canal(0)}${canal(8)}${canal(4)}`;
-};
 
 type No = FluxoJson['nos'][number];
 const unicos = (ids: readonly string[]): string[] => [...new Set(ids)];
@@ -37,7 +20,7 @@ const unicos = (ids: readonly string[]): string[] => [...new Set(ids)];
  * that calls a lane shows the ones of that lane. `queFica` is the flow without the steps the variants took out: only it counts for lanes.
  */
 export function detalhesDoFluxo(grafo: ModeloDeGrafo, fluxo: FluxoJson, queFica: FluxoJson = fluxo): Detalhes {
-  const papeis = new Map(fluxo.papeis.map((p, i) => [p.id, { id: p.id, nome: p.nome, cor: corDoPapel(i) }]));
+  const papeis = new Map(fluxo.papeis.map((p) => [p.id, p.nome]));
   const quemFaz = (n: No): string[] => [...n.raci.R, ...n.raci.A];
   const artefatos = (refs: No['entradas']): string[] => refs.filter((r) => r.tipo === 'artefato').map((r) => r.id);
   const montar = (quem: readonly string[], entradas: readonly string[], saidas: readonly string[]): DetalheDoPasso => ({

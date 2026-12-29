@@ -5,20 +5,16 @@
 import {
   AmbientLight,
   BoxGeometry,
-  CapsuleGeometry,
   Color,
   ConeGeometry,
   DirectionalLight,
   Group,
-  InstancedMesh,
-  Matrix4,
   Mesh,
   MeshBasicMaterial,
   MeshLambertMaterial,
   PerspectiveCamera,
   QuadraticBezierCurve3,
   Scene,
-  SphereGeometry,
   TubeGeometry,
   Vector3,
   WebGLRenderer,
@@ -33,14 +29,6 @@ const ABERTURA = 38;
 const ALTURA_DO_CARTAO = 0.6;
 const COR_LIGACAO = 0x8fa3d8;
 const COR_CHAMADA = 0xe0b060;
-
-/** A little person standing on the floor. */
-export interface Figura {
-  x: number;
-  z: number;
-  cor: string;
-  apagada: boolean;
-}
 
 export interface Camera {
   /** Point of the floor in the middle of the screen. */
@@ -63,7 +51,7 @@ export interface NaTela {
 
 export interface Cena {
   canvas: HTMLCanvasElement;
-  desenhar(percurso: Percurso, cores: ReadonlyMap<string, string>, fora: ReadonlySet<string>, figuras: readonly Figura[]): void;
+  desenhar(percurso: Percurso, cores: ReadonlyMap<string, string>, fora: ReadonlySet<string>): void;
   /** Brings forward the links of a step. The calls between lanes are many, so they stay faint until then. */
   realcar(id: string | undefined): void;
   redimensionar(largura: number, altura: number): void;
@@ -89,15 +77,12 @@ export function criarCena(doc: Document): Cena {
   let geometrias: BufferGeometry[] = [];
   let materiais: Material[] = [];
   let ligacoes: Array<{ origem: string; destino: string; apagada: boolean; repouso: Material; realce: Material; malhas: Mesh[] }> = [];
-  let povo: InstancedMesh[] = [];
   let largura = 1;
   let altura = 1;
   const v = new Vector3();
 
   const limpar = (): void => {
     conteudo.clear();
-    for (const p of povo) p.dispose();
-    povo = [];
     for (const g of geometrias) g.dispose();
     for (const m of materiais) m.dispose();
     geometrias = [];
@@ -105,40 +90,10 @@ export function criarCena(doc: Document): Cena {
     ligacoes = [];
   };
 
-  /** One draw call per part of the body, however many people there are. */
-  const povoar = (figuras: readonly Figura[]): void => {
-    if (!figuras.length) return;
-    const partes: Array<{ geometria: BufferGeometry; x: number; y: number; clara: number }> = [
-      { geometria: new CapsuleGeometry(0.065, 0.2, 3, 8), x: -0.075, y: 0.165, clara: -0.35 },
-      { geometria: new CapsuleGeometry(0.065, 0.2, 3, 8), x: 0.075, y: 0.165, clara: -0.35 },
-      { geometria: new CapsuleGeometry(0.145, 0.2, 4, 12), x: 0, y: 0.5, clara: 0 },
-      { geometria: new CapsuleGeometry(0.05, 0.22, 3, 8), x: -0.2, y: 0.5, clara: -0.12 },
-      { geometria: new CapsuleGeometry(0.05, 0.22, 3, 8), x: 0.2, y: 0.5, clara: -0.12 },
-      { geometria: new SphereGeometry(0.15, 16, 12), x: 0, y: 0.88, clara: 0.55 },
-    ];
-    const material = new MeshLambertMaterial();
-    materiais.push(material);
-    const lugar = new Matrix4();
-    const branco = new Color('#ffffff');
-    const escuro = new Color('#1a2036');
-    for (const p of partes) {
-      const malha = new InstancedMesh(p.geometria, material, figuras.length);
-      figuras.forEach((f, i) => {
-        malha.setMatrixAt(i, lugar.makeTranslation(f.x + p.x, p.y, f.z));
-        const cor = new Color(f.cor).lerp(p.clara < 0 ? escuro : branco, Math.abs(p.clara));
-        malha.setColorAt(i, f.apagada ? cor.lerp(escuro, 0.7) : cor);
-      });
-      geometrias.push(p.geometria);
-      povo.push(malha);
-      conteudo.add(malha);
-    }
-  };
-
   return {
     canvas,
-    desenhar(percurso, cores, fora, figuras) {
+    desenhar(percurso, cores, fora) {
       limpar();
-      povoar(figuras);
       for (const p of percurso.plataformas) {
         const apagada = percurso.lugares.filter((l) => l.raia === p.raia).every((l) => fora.has(l.id));
         const cor = new Color(cores.get(p.raia) ?? '#cccccc').multiplyScalar(0.55);

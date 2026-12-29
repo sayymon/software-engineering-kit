@@ -29,7 +29,7 @@ O fluxo vira um percurso: cada raia é uma plataforma, cada passo é um cartão 
 
 ## Papéis e artefatos (pedido do dono em 2026-12-29)
 
-- **Papéis:** cada pessoa que faz ou aprova o passo é um bonequinho em pé atrás do cartão. A cor é do papel, e o nome aparece na legenda. Desenha até 5; o resto entra na conta.
+- **Papéis:** quem faz e quem aprova o passo aparece pelo nome, acima do cartão, com até 2 nomes e a contagem do resto. Os papéis chegaram a ser bonequinhos 3D, e o dono pediu para tirar no mesmo dia: cobriam os nomes.
 - **Artefatos:** embaixo do cartão, "Entra" à esquerda e "Sai" à direita, com os 2 primeiros nomes. O passo sob o mouse ou com foco mostra a lista inteira.
 - **Visão geral:** a etapa mostra quem atua nela, o que vem de fora dela e o que ela entrega. O passo que chama uma etapa mostra o mesmo.
 - **Variantes:** a troca de papel aparece no passo, e o que saiu do fluxo não conta para a etapa.

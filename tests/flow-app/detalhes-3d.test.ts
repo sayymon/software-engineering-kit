@@ -20,8 +20,7 @@ const fluxo = {
   ],
 } as unknown as FluxoJson;
 const nomes = (d: ReturnType<typeof detalhesDoFluxo>, id: string) => {
-  const x = d.get(id)!;
-  return { papeis: x.papeis.map((p) => p.nome), entradas: x.entradas, saidas: x.saidas };
+  return d.get(id)!;
 };
 
 describe('detalhesDoFluxo', () => {
@@ -38,13 +37,6 @@ describe('detalhesDoFluxo', () => {
     const d = detalhesDoFluxo(grafo, fluxo, { ...fluxo, nos: fluxo.nos.filter((n) => n.id !== 't1') });
     expect(nomes(d, 't1').papeis).toEqual(['PM', 'DEV']);
     expect(nomes(d, 'cluster:esp')).toEqual({ papeis: ['DEV'], entradas: ['Spec'], saidas: ['Plano'] });
-  });
-  it('each role has its own color', () => {
-    const cores = detalhesDoFluxo(grafo, fluxo)
-      .get('t1')!
-      .papeis.map((p) => p.cor);
-    expect(new Set(cores).size).toBe(2);
-    for (const c of cores) expect(c).toMatch(/^#[0-9a-f]{6}$/);
   });
   it('only what is written takes room', () => {
     expect(folgaDe(undefined)).toEqual({ atras: 0, frente: 0 });

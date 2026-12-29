@@ -8,7 +8,7 @@ import { menosMovimento } from '../../../common/scripts/movimento';
 import type { EstadoDiagrama, InstanciaRenderizador, OpcoesDeMontagem, Renderizador } from '../contrato';
 import { EVENTO_ZOOM, type DetalheDoZoom } from '../interaction';
 import { el } from '../modal-dom';
-import type { Camera, Cena, Figura } from './cena-3d';
+import type { Camera, Cena } from './cena-3d';
 import type { DetalheDoPasso, Detalhes } from './detalhes-3d';
 import { renderizadorMermaid } from './mermaid';
 
@@ -23,13 +23,11 @@ const INCLINACAO = 0.95;
 const MEIO_DO_PASSO = '-30px';
 /** How far a step that left goes down, in units. */
 const DESCIDA = 0.5;
-/** People drawn behind a card, names under them and artifacts per column; the rest is counted, and appears on the active step. */
-const MAX_FIGURAS = 5;
+/** Roles above a card and artifacts per column; the rest is counted, and appears on the active step. */
 const MAX_NOMES = 2;
 const MAX_ARTEFATOS = 2;
-const ENTRE_FIGURAS = 0.48;
-const ATRAS_DO_CARTAO = 1.45;
-const FOLGA_DAS_FIGURAS = 1.05;
+/** Room for the names of the roles, above the card. */
+const FOLGA_DOS_PAPEIS = 0.15;
 /** Size of an artifact in the column, for the room kept in front of the card. */
 const LETRAS_POR_LINHA = 15;
 const LINHA_PX = 15;
@@ -44,7 +42,7 @@ export function folgaDe(d: DetalheDoPasso | undefined): Folga {
         (nomes.length > MAX_ARTEFATOS ? 18 : 0)
       : 0;
   const px = Math.max(coluna(d.entradas), coluna(d.saidas));
-  return { atras: d.papeis.length ? FOLGA_DAS_FIGURAS : 0, frente: px ? px / 100 / Math.sin(INCLINACAO) : 0 };
+  return { atras: d.papeis.length ? FOLGA_DOS_PAPEIS : 0, frente: px ? px / 100 / Math.sin(INCLINACAO) : 0 };
 }
 
 interface Cartao {
@@ -173,16 +171,7 @@ function montarCena(
   };
   const pintarCenario = (): void => {
     const fora = new Set(cartoes.filter(saiu).map((c) => c.id));
-    const figuras = atual.lugares.flatMap((l): Figura[] => {
-      const papeis = (detalhes?.get(l.id)?.papeis ?? []).slice(0, MAX_FIGURAS);
-      return papeis.map((p, i) => ({
-        x: l.x + (i - (papeis.length - 1) / 2) * ENTRE_FIGURAS,
-        z: l.z - ATRAS_DO_CARTAO,
-        cor: p.cor,
-        apagada: fora.has(l.id),
-      }));
-    });
-    cena.desenhar(atual, cores, fora, figuras);
+    cena.desenhar(atual, cores, fora);
     cena.realcar(ativo);
     pedir();
   };
@@ -201,11 +190,7 @@ function montarCena(
   const quemFaz = (d: DetalheDoPasso): HTMLElement => {
     const ul = el(doc, 'ul', 'flow-3d__papeis');
     ul.setAttribute('aria-label', t('flow.persp.3d.papeis'));
-    const nomes = d.papeis.map((p) => {
-      const li = el(doc, 'li', undefined, p.nome);
-      li.style.setProperty('--papel-cor', p.cor);
-      return li;
-    });
+    const nomes = d.papeis.map((nome) => el(doc, 'li', undefined, nome));
     listar(ul, nomes, MAX_NOMES);
     return ul;
   };
