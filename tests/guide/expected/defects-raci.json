@@ -4577,23 +4577,30 @@
   {
    "code": "REF_QUEBRADA",
    "item_id": "bug_tri_g5",
-   "message": "'bug_tri_g5' referencia id inexistente 'pm' (esperado em papeis)",
+   "message": "'bug_tri_g5' referencia id inexistente 'tech_lead' (esperado em papeis)",
    "nivel": "erro",
    "path": "decisoes[279].papel"
   },
   {
    "code": "REF_QUEBRADA",
    "item_id": "bug_tri_g5",
-   "message": "'bug_tri_g5' referencia id inexistente 'tech_lead' (esperado em papeis)",
+   "message": "'bug_tri_g5' referencia id inexistente 'dev' (esperado em papeis)",
    "nivel": "erro",
    "path": "decisoes[279].apoio[0]"
   },
   {
    "code": "REF_QUEBRADA",
    "item_id": "bug_tri_g5",
-   "message": "'bug_tri_g5' referencia id inexistente 'suporte' (esperado em papeis)",
+   "message": "'bug_tri_g5' referencia id inexistente 'pm' (esperado em papeis)",
    "nivel": "erro",
    "path": "decisoes[279].consultado[0]"
+  },
+  {
+   "code": "REF_QUEBRADA",
+   "item_id": "bug_tri_g5",
+   "message": "'bug_tri_g5' referencia id inexistente 'suporte' (esperado em papeis)",
+   "nivel": "erro",
+   "path": "decisoes[279].consultado[1]"
   },
   {
    "code": "REF_QUEBRADA",

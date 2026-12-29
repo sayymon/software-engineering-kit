@@ -1332,12 +1332,15 @@ decisoes:
     entradas: [avaliacao_de_impacto, severidade_bug]
     saidas: [prioridade]
     tecnicas:
+      - tecnica: tec_hotfix
+        uso: obrigatoria
+        porque: "o critério do hotfix está escrito, e quem decide só confere"
       - tecnica: tec_matriz_severidade
         uso: recomendada
         porque: "hotfix só para o que o critério classifica como bloqueante ou de alto impacto"
-    papel: pm
-    apoio: [tech_lead]
-    consultado: [suporte]
+    papel: tech_lead
+    apoio: [dev]
+    consultado: [pm, suporte]
     playbook: pb_bug_tri_g5
     layout:
       coluna: 7
@@ -2791,6 +2794,8 @@ playbooks:
     - Transformar todo bug em hotfix
     fazer:
     - 'Hotfix: bloqueio de fluxo crítico, perda de dados, falha de segurança'
+    - Responde o tech lead ou a pessoa desenvolvedora do ticket de origem. A PM diz o impacto no negócio
+    - 'Com pressa também vale: escopo mínimo, teste que reproduz, revisão de uma pessoa e a correção na linha principal'
     - 'Backlog: demais casos, com prazo conforme a classe de serviço'
     - A janela crítica já foi avaliada na bifurcação anterior (hotfix antecipado ou adiamento com paliativo)
     id: pb_bug_tri_g5

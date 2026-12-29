@@ -137,11 +137,21 @@ tecnicas:
     publico: false
     descricao: Agente de IA que lê o repositório, executa comandos e propõe código, testes e documentação, numa IDE ou no terminal.
     quando_usar:
-    - Tarefas verificáveis por testes, com spec e contexto do projeto
-    - Refatorações e testes repetitivos
+    - Tarefa que a matriz de alocação apontou para o agente ou como híbrida
     quando_evitar:
     - Decisões de arquitetura, segurança ou negociação sem uma pessoa do papel
     exemplo: O agente implementa o endpoint de validação com 12 testes a partir da spec e abre o PR para revisão.
+    como_aplicar:
+    - "Decida se a tarefa vai para o agente pela matriz de alocação"
+    - "Entregue a spec, o critério de aceite e as regras do repositório"
+    - "Peça um PR pequeno, com o teste junto"
+    - "Revise como revisaria o de uma pessoa"
+    - "Se errou duas vezes na mesma coisa, melhore o contexto em vez de repetir o pedido"
+    resultado_esperado: "Mudança pequena, testada e revisada por uma pessoa."
+    checklist:
+    - "A tarefa passou no critério da matriz de alocação?"
+    - "O agente tem a spec, os testes e as regras do repositório?"
+    - "Uma pessoa revisa tudo o que ele entrega?"
   - id: tec_definition_of_ready
     nome: Definition of Ready
     glossario: true
@@ -152,13 +162,20 @@ tecnicas:
     quando_evitar:
     - Investigação exploratória sem resultado definido
     exemplo: 'História pronta: critério de aceite em exemplos, estimativa fechada, dependência do evento confirmada.'
-    como_aplicar:
-    - Combine os critérios com o time
-    - Confira cada história antes de puxar
-    - Devolva ao refinamento o que não atende
-    resultado_esperado: Checklist de prontidão por história.
     status: rascunho
     publico: false
+    como_aplicar:
+    - "Combine de três a cinco critérios com o time"
+    - "Confira cada item antes de puxar"
+    - "Devolva ao refinamento o que falta, dizendo o quê"
+    - "Se o item é urgente e falta pouco, comece e resolva a falta no primeiro dia"
+    - "Reveja os critérios quando virarem portão burocrático"
+    resultado_esperado: "Item que o time começa sem parar no segundo dia para perguntar."
+    checklist:
+    - "Há critério de aceite com exemplo?"
+    - "A dependência foi confirmada com quem entrega?"
+    - "Cabe numa iteração?"
+    - "O maior risco é conhecido?"
   - id: tec_demo_driven_development
     nome: Demo-driven development
     descricao: Desenvolver a partir da demonstração que se quer fazer ao final, para manter o foco no valor visível.
@@ -1287,10 +1304,25 @@ tecnicas:
     - Falhas recorrentes
     quando_evitar:
     - Usar como ferramenta de avaliação de desempenho individual
-    fonte_ids: [google_sre_livros]
     status: rascunho
     publico: false
     exemplo: 'Post-mortem do checkout: linha do tempo, causas, o que funcionou e 4 ações corretivas, sem culpados.'
+    como_aplicar:
+    - "Escreva em poucos dias, com a memória fresca"
+    - "Monte a linha do tempo com os fatos registrados durante o incidente"
+    - "Pergunte o que fez a decisão parecer certa naquela hora"
+    - "Separe o que disparou, o que piorou e o que demorou a ser visto"
+    - "Registre o que funcionou"
+    - "Feche com poucas ações, cada uma com dono e prazo"
+    - "Peça a leitura de quem não participou e publique para os outros times"
+    resultado_esperado: "Aprendizado que outro time consegue usar, e ações que mudam o sistema."
+    fonte_ids: [google_sre_livros, sre_book_postmortem]
+    checklist:
+    - "A linha do tempo tem hora e fonte de cada fato?"
+    - "O texto fala de sistema e processo, e não de culpa?"
+    - "Está escrito o que funcionou?"
+    - "Cada ação tem dono e prazo?"
+    - "Alguém de fora do incidente leu?"
   - id: tec_retrospectiva
     nome: Retrospectiva estruturada
     descricao: Encontro com formato definido (o que manter, o que melhorar, o que experimentar) para o time escolher poucas ações de melhoria e medir se funcionaram.
@@ -1344,6 +1376,19 @@ tecnicas:
     status: rascunho
     publico: false
     exemplo: 'Ação: teste de carga obrigatório para mudanças no checkout; dono: SRE; prazo: 2 semanas.'
+    como_aplicar:
+    - "Para cada causa, pergunte o que a impediria e o que a mostraria mais cedo"
+    - "Prefira mudança no sistema a aviso ou treinamento"
+    - "Escolha poucas e ordene pelo risco que tiram"
+    - "Dê dono, prazo e critério de pronto a cada uma"
+    - "Ponha no backlog e acompanhe até fechar"
+    resultado_esperado: "Poucas ações concluídas, em vez de muitas esquecidas."
+    fonte_ids: [sre_book_postmortem]
+    checklist:
+    - "A ação muda o sistema, em vez de pedir mais atenção?"
+    - "Tem uma pessoa dona e um prazo?"
+    - "Está escrito como saber que ficou pronta?"
+    - "Está no backlog do time, e não só no documento?"
   - id: tec_oncall_rotation
     nome: Escala de on-call
     glossario: true
@@ -1599,10 +1644,24 @@ tecnicas:
     - Toda correção
     quando_evitar:
     - Revisão apenas formal, sem leitura real
-    fonte_ids: [eng_practices_code_review]
     status: rascunho
     publico: false
     exemplo: Revisão por uma pessoa do papel antes do merge, com comentários classificados.
+    como_aplicar:
+    - "Peça a revisão a quem conhece aquela parte do código"
+    - "Mantenha a mudança pequena: cerca de 100 linhas costuma ser razoável, e 1.000 costuma ser demais"
+    - "Dê a primeira resposta em até um dia útil, mesmo que só para dizer quando vai ler"
+    - "Leia pelo roteiro de perspectivas da revisão de PR e confira o checklist do time"
+    - "Peça uma segunda pessoa quando mexer em segurança, dinheiro, dados pessoais ou contrato com outro time"
+    - "Se a conversa passar de duas idas e voltas, fale ao vivo e registre a conclusão"
+    resultado_esperado: "Mudança entendida por pelo menos duas pessoas antes de entrar."
+    fonte_ids: [eng_practices_code_review, eng_practices_velocidade, eng_practices_mudanca_pequena]
+    checklist:
+    - "A mudança tem um assunto só?"
+    - "Quem revisou entendeu o porquê sem perguntar?"
+    - "Há teste para o que mudou?"
+    - "Todo comentário bloqueante foi resolvido?"
+    - "Quem aprovou não escreveu a mudança?"
   - id: tec_preparar_pull_request
     nome: Preparar o pull request
     descricao: O trabalho de quem abre a mudança para que a revisão seja rápida e útil.
@@ -1622,6 +1681,11 @@ tecnicas:
     status: rascunho
     publico: false
     exemplo: Um PR de 120 linhas corrige o cálculo do cupom, traz o teste que falhava antes e explica em três frases a causa e como conferir.
+    checklist:
+    - "A mudança trata um assunto só?"
+    - "A descrição diz por quê, o que mudou e como conferir?"
+    - "O teste está junto?"
+    - "Li o meu próprio diff inteiro?"
   - id: tec_hotfix
     nome: Hotfix
     glossario: true
@@ -1634,6 +1698,20 @@ tecnicas:
     status: rascunho
     publico: false
     exemplo: Branch hotfix a partir da versão em produção, só com a correção do cupom, implantada no mesmo dia.
+    como_aplicar:
+    - "Confirme o critério: fluxo crítico parado, dado perdido ou corrompido, ou falha de segurança"
+    - "Veja antes se desligar um sinalizador ou voltar a versão resolve mais rápido"
+    - "Parta do que está em produção e mude só o necessário"
+    - "Escreva o teste que falha com o defeito"
+    - "Peça a revisão de uma pessoa, mesmo com pressa"
+    - "Leve a mesma correção para a linha principal no mesmo dia"
+    resultado_esperado: "Problema resolvido em produção sem abrir outro, e correção que não se perde na próxima versão."
+    checklist:
+    - "O defeito é bloqueante, perde dados ou abre falha de segurança?"
+    - "Há teste que reproduz o defeito?"
+    - "O escopo tem só a correção?"
+    - "Uma pessoa revisou?"
+    - "A correção também entrou na linha principal?"
   - id: tec_deploy_gradual
     nome: Deploy gradual
     glossario: true
@@ -1780,6 +1858,18 @@ tecnicas:
     status: rascunho
     publico: false
     exemplo: 'Checklist de PR: escopo, testes, segurança, performance, observabilidade, rollback e documentação.'
+    como_aplicar:
+    - "Comece com poucos itens, os que mais escapam no seu time"
+    - "A cada defeito que passou pela revisão, escreva a regra que o teria pego"
+    - "Se a regra puder virar lint ou teste, automatize e tire da lista"
+    - "Tire o item que ninguém mais usa"
+    - "Para saber o que olhar em cada área, use o roteiro da revisão de PR, sem copiar para cá"
+    resultado_esperado: "Lista curta que evita repetir o mesmo defeito."
+    checklist:
+    - "Cada item veio de um defeito real ou de uma regra do time?"
+    - "A lista cabe em uma tela?"
+    - "O que a máquina já confere saiu da lista?"
+    - "A lista foi revista nos últimos três meses?"
   - id: tec_criterios_aceitacao
     nome: Critérios de aceitação
     glossario: true
@@ -1927,6 +2017,21 @@ tecnicas:
     status: rascunho
     publico: false
     exemplo: 'Endpoint verificável por testes: agente Dev. Decisão de contrato com Pagamentos: Arquiteto pessoa.'
+    como_aplicar:
+    - "Passe as seis perguntas do checklist em cada tarefa"
+    - "Tudo sim: o agente executa"
+    - "Algum não, mas a parte mecânica se separa: híbrida, a pessoa decide e o agente executa"
+    - "Na dúvida, a pessoa executa"
+    - "Anote o porquê ao lado de cada tarefa"
+    - "Quando uma delegação der errado, veja qual pergunta foi respondida errado e ajuste"
+    resultado_esperado: "Plano de alocação com o motivo de cada escolha."
+    checklist:
+    - "Dá para conferir o resultado com teste ou checagem objetiva?"
+    - "A spec, o critério de aceite e as regras do repositório bastam para fazer?"
+    - "Cabe num PR e volta atrás sem dano?"
+    - "Está livre de decisão de negócio, de contrato com outro time e de arquitetura difícil de reverter?"
+    - "Está longe de segredo, dinheiro, dado pessoal e produção?"
+    - "Um erro apareceria na revisão?"
   - id: tec_mapa_de_interessados
     nome: Mapa de interessados
     descricao: Lista quem pede, usa, decide, opera e é afetado, com o interesse e a influência de cada um.
@@ -2030,6 +2135,19 @@ tecnicas:
     status: rascunho
     publico: false
     exemplo: Feature branch curta, integrada à principal com a flag desligada.
+    como_aplicar:
+    - "Comece pelo desenvolvimento em tronco: branch curta, integrada todo dia"
+    - "Proteja a linha principal com teste automático e revisão"
+    - "Esconda o trabalho incompleto com sinalizador"
+    - "Use branch de versão só quando mantém versões em paralelo ou quando ainda não há teste confiável"
+    - "Escreva a regra no repositório, com o que fazer em correção urgente"
+    resultado_esperado: "Todo mundo sabe de onde sair e para onde voltar, sem semana de integração."
+    fonte_ids: [dora_trunk, tbd_branches_curtas]
+    checklist:
+    - "As branches vivem no máximo dois dias?"
+    - "A linha principal pode ir para produção a qualquer hora?"
+    - "O trabalho incompleto está atrás de um sinalizador?"
+    - "Se há branch de versão, está escrito por quê e até quando?"
   - id: tec_piramide_de_testes
     nome: Pirâmide de testes
     descricao: Muitos testes unitários rápidos, menos de integração e contrato, poucos de ponta a ponta.
@@ -2225,6 +2343,18 @@ tecnicas:
     status: rascunho
     publico: false
     exemplo: '[Bloqueante, nível 1] O endpoint aceita o id do comprador no corpo sem validar o token: risco de IDOR.'
+    como_aplicar:
+    - "Antes do código: entenda o problema, o escopo e as evidências"
+    - "Escolha as perspectivas que a mudança toca; correção e testes entram sempre"
+    - "Leia uma perspectiva por vez, para não misturar assuntos"
+    - "Comente com a gravidade, o risco e uma alternativa"
+    - "Faça a segunda passada só nos pontos alterados e confirme os bloqueantes"
+    resultado_esperado: "Comentários que a pessoa consegue resolver sem adivinhar."
+    checklist:
+    - "Li o problema e a descrição antes do código?"
+    - "Passei por cada perspectiva que a mudança toca?"
+    - "Cada comentário diz a gravidade e uma alternativa?"
+    - "Conferi de novo só o que mudou depois dos comentários?"
   - id: tec_piramide_de_revisao_de_pr
     nome: Pirâmide de revisão de PR
     descricao: 'Prioriza a revisão pelo impacto: funcionalidade e implementação na base, depois testabilidade e cobertura, legibilidade e manutenibilidade, e estilo no topo.'

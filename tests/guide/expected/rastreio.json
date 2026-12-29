@@ -30330,14 +30330,6 @@
      "tecnica": "",
      "uso": "",
      "variante": ""
-    },
-    {
-     "dono": "bug_cor_t2_st3",
-     "origem": "subtarefa",
-     "quando": "quando prioridade = backlog",
-     "tecnica": "",
-     "uso": "",
-     "variante": ""
     }
    ],
    "relacao_com_cliente": [
@@ -30422,15 +30414,7 @@
     {
      "dono": "inc_mit_t1_st4",
      "origem": "subtarefa",
-     "quando": "quando tem_ambiente_de_dr = sim ou severidade = sev1",
-     "tecnica": "",
-     "uso": "",
-     "variante": ""
-    },
-    {
-     "dono": "inc_mit_t1_st5",
-     "origem": "subtarefa",
-     "quando": "quando severidade em [sev1, sev2]",
+     "quando": "quando tem_ambiente_de_dr = sim e severidade = sev1",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -30474,7 +30458,7 @@
     {
      "dono": "inc_mit_t1_st4",
      "origem": "subtarefa",
-     "quando": "quando tem_ambiente_de_dr = sim ou severidade = sev1",
+     "quando": "quando tem_ambiente_de_dr = sim e severidade = sev1",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -30545,6 +30529,14 @@
     }
    ],
    "tem_runbook": [
+    {
+     "dono": "inc_mit_t1_st1",
+     "origem": "subtarefa",
+     "quando": "quando tem_runbook = sim",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
     {
      "dono": "inc_mit_t1_st2",
      "origem": "subtarefa",
@@ -40286,6 +40278,16 @@
      "variante": "Plano de negócio"
     }
    ],
+   "origem_da_deteccao": [
+    {
+     "dono": "inc_tri_t1_st4",
+     "origem": "subtarefa",
+     "quando": "quando origem_da_deteccao em [relatos, ambos]",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    }
+   ],
    "porte": [
     {
      "dono": "bug_ent_t2",
@@ -40425,6 +40427,16 @@
      "dono": "spk_rec_t2",
      "origem": "contexto",
      "quando": "quando porte em [freelance, startup] e complexidade_do_fluxo = baixa e impacto = baixo e relacao_com_cliente != cliente_contratante",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    }
+   ],
+   "reproduzido": [
+    {
+     "dono": "bug_cor_t1_st2",
+     "origem": "subtarefa",
+     "quando": "quando reproduzido = sim",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -40756,10 +40768,12 @@
    "muda_modelo_ou_prompt",
    "nivel_de_incerteza",
    "origem_da_demanda",
+   "origem_da_deteccao",
    "porte",
    "precisa_de_experimento",
    "prioridade",
    "relacao_com_cliente",
+   "reproduzido",
    "risco_de_liberacao",
    "severidade",
    "severidade_mudou",
@@ -50485,14 +50499,6 @@
     }
    ],
    "reproduzido": [
-    {
-     "dono": "bug_cor_t1_st2",
-     "origem": "subtarefa",
-     "quando": "quando reproduzido = sim",
-     "tecnica": "",
-     "uso": "",
-     "variante": ""
-    },
     {
      "dono": "bug_rep_t1_st5",
      "origem": "subtarefa",
@@ -60557,16 +60563,6 @@
      "variante": ""
     }
    ],
-   "reproduzido": [
-    {
-     "dono": "bug_cor_t1_st2",
-     "origem": "subtarefa",
-     "quando": "quando reproduzido = sim",
-     "tecnica": "",
-     "uso": "",
-     "variante": ""
-    }
-   ],
    "risco_de_liberacao": [
     {
      "dono": "com_etg_t2_st1",
@@ -60932,7 +60928,6 @@
    "precisa_de_experimento",
    "prioridade",
    "relacao_com_cliente",
-   "reproduzido",
    "risco_de_liberacao",
    "severidade",
    "severidade_mudou",
@@ -70599,14 +70594,6 @@
     }
    ],
    "reproduzido": [
-    {
-     "dono": "bug_cor_t1_st2",
-     "origem": "subtarefa",
-     "quando": "quando reproduzido = sim",
-     "tecnica": "",
-     "uso": "",
-     "variante": ""
-    },
     {
      "dono": "bug_rep_t1_st5",
      "origem": "subtarefa",
@@ -82335,7 +82322,9 @@
    "grafico_de_pareto": [],
    "guia_de_migracao": [],
    "ha_dados_disponiveis": [],
-   "handoff_confirmado": [],
+   "handoff_confirmado": [
+    "consumidor"
+   ],
    "handoff_de_turno": [],
    "hipoteses_de_causa": [],
    "historias_refinadas": [],
@@ -90219,16 +90208,6 @@
      "variante": ""
     }
    ],
-   "handoff_confirmado": [
-    {
-     "dono": "inc_com_t1_st4",
-     "origem": "subtarefa",
-     "quando": "quando handoff_confirmado = sim",
-     "tecnica": "",
-     "uso": "",
-     "variante": ""
-    }
-   ],
    "impacto": [
     {
      "dono": "apr_ens_g1",
@@ -90839,6 +90818,14 @@
    ],
    "severidade_mudou": [
     {
+     "dono": "inc_com_t1_st3",
+     "origem": "subtarefa",
+     "quando": "quando severidade_mudou = sim",
+     "tecnica": "",
+     "uso": "",
+     "variante": ""
+    },
+    {
      "dono": "inc_com_t2_st2",
      "origem": "subtarefa",
      "quando": "quando severidade_mudou = sim",
@@ -90946,14 +90933,6 @@
      "dono": "inc_mit_t1_st1",
      "origem": "subtarefa",
      "quando": "quando tem_runbook = sim",
-     "tecnica": "",
-     "uso": "",
-     "variante": ""
-    },
-    {
-     "dono": "inc_mit_t1_st2",
-     "origem": "subtarefa",
-     "quando": "quando tem_runbook = nao",
      "tecnica": "",
      "uso": "",
      "variante": ""
@@ -91147,7 +91126,6 @@
    "existe_processo_atual",
    "expoe_interface_externa",
    "ha_dados_disponiveis",
-   "handoff_confirmado",
    "impacto",
    "janela_critica",
    "mitigacao_paliativa",

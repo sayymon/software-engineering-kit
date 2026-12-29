@@ -164,6 +164,14 @@
     "resultado_esperado": {
       "type": "string"
     },
+    "checklist": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
     "perspectivas": {},
     "formato_de_comentario": {},
     "boas_praticas": {},
