@@ -149,7 +149,7 @@
    "item_id": "pq_com_pub_s0_1",
    "message": "id 'pq_com_pub_s0_1' duplicado em perguntas",
    "nivel": "erro",
-   "path": "perguntas[778].id"
+   "path": "perguntas[783].id"
   }
  ],
  "perguntas.depende_de": [

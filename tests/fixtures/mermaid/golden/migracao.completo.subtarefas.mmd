@@ -28,8 +28,6 @@ flowchart LR
   subgraph z_SG_com_pro["<b>Prontidão (Definition of Ready)</b>"]
     direction LR
     com_pro_s0(["<small><b>com_pro_s0</b></small><br/>Escopo definido, checar a prontidão"])
-    com_pro_g1{"<small><b>com_pro_g1</b></small><br/>Definition of Ready?"}
-    com_pro_e1(["<small><b>com_pro_e1</b></small><br/>Pronto para iniciar<br/><i>retorno: pronto_para_iniciar</i>"])
     subgraph z_TS_com_pro_t1["<b>Refinar com o time até a Definition of Ready</b>"]
       direction LR
       com_pro_t1["<small><b>com_pro_t1</b></small><br/>Refinar com o time até a Definition of Ready"]
@@ -37,6 +35,8 @@ flowchart LR
       com_pro_t1_st2("<small><b>com_pro_t1_st2</b></small><br/>Fatiar o que não cabe numa iteração<br/><i>PM</i>")
       com_pro_t1_st3("<small><b>com_pro_t1_st3</b></small><br/>Estimar e confirmar as dependências<br/><i>Tech Lead</i>")
     end
+    com_pro_g1{"<small><b>com_pro_g1</b></small><br/>Definition of Ready?"}
+    com_pro_e1(["<small><b>com_pro_e1</b></small><br/>Pronto para iniciar<br/><i>retorno: pronto_para_iniciar</i>"])
   end
   subgraph z_SG_com_exe["<b>Execução por papéis</b>"]
     direction LR
@@ -327,10 +327,10 @@ flowchart LR
   mig_ava_s0 --> mig_ava_t1
   mig_ava_t1 --> mig_ava_t2
   mig_ava_t2 --> mig_ava_e1
-  com_pro_s0 --> com_pro_g1
+  com_pro_s0 --> com_pro_t1
+  com_pro_t1_st3 --> com_pro_g1
   com_pro_g1 -->|"não"| com_pro_t1
   com_pro_g1 -->|"sim"| com_pro_e1
-  com_pro_t1_st3 --> com_pro_g1
   com_exe_s0 --> com_exe_g1
   com_exe_g1 -->|"sim"| com_exe_c1
   com_exe_g1 -->|"não"| com_exe_g2
@@ -498,7 +498,7 @@ flowchart LR
   class com_exe_c3 z_C_3_12
   class mig_orq_s0,mig_orq_e2,mig_orq_e1 z_R_0
   class mig_ava_s0,mig_ava_t1,mig_ava_t2,mig_ava_e1 z_R_1
-  class com_pro_s0,com_pro_g1,com_pro_e1,com_pro_t1 z_R_2
+  class com_pro_s0,com_pro_t1,com_pro_g1,com_pro_e1 z_R_2
   class com_exe_s0,com_exe_g1,com_exe_g2,com_exe_g3,com_exe_t1,com_exe_e1 z_R_3
   class com_val_s0,com_val_t1,com_val_t2,com_val_t4,com_val_g1,com_val_e1,com_val_e2,com_val_t3 z_R_4
   class com_prf_s0,com_prf_g1,com_prf_e3,com_prf_t1,com_prf_t2,com_prf_g2,com_prf_e1,com_prf_e2 z_R_5

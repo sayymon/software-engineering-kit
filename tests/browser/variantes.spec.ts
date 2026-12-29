@@ -22,7 +22,7 @@ test.describe('tela larga', () => {
       .evaluate((s) => s.setAttribute('data-marca-do-teste', ''));
     await menu(page).getByRole('combobox', { name: 'Modo de trabalho com IA' }).selectOption('sem_agentes');
     await expect(page).toHaveURL(/var=modo_ia:sem_agentes/);
-    await expect(menu(page).locator('[data-variantes-resumo]')).toHaveText('121 de 140 passos ficam no fluxo.');
+    await expect(menu(page).locator('[data-variantes-resumo]')).toHaveText('122 de 141 passos ficam no fluxo.');
     await expect(page.locator('[data-flow-stage] g[data-fora]').first()).toBeVisible();
     await expect(page.locator('[data-flow-stage] g.flow-contagem--variante').first()).toBeVisible();
     await expect(page.locator('svg[data-marca-do-teste]')).toHaveCount(1);

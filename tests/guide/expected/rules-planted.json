@@ -230,14 +230,14 @@
    "item_id": "pq_com_set_t1_1",
    "message": "'pq_com_set_t1_1' referencia id inexistente 'com_set_t1' (esperado em decisoes, subtarefas, tecnicas ou ritos)",
    "nivel": "erro",
-   "path": "perguntas[71].depende_de[0]"
+   "path": "perguntas[72].depende_de[0]"
   },
   {
    "code": "REF_QUEBRADA",
    "item_id": "pq_com_set_t1_2",
    "message": "'pq_com_set_t1_2' referencia id inexistente 'com_set_t1' (esperado em decisoes, subtarefas, tecnicas ou ritos)",
    "nivel": "erro",
-   "path": "perguntas[72].depende_de[0]"
+   "path": "perguntas[73].depende_de[0]"
   }
  ],
  "ORQUESTRADORA none": [
@@ -260,7 +260,7 @@
    "item_id": "prj_exe_t1",
    "message": "ligação de 'prj_exe_t1': `orquestra` entra pelo início da raia orquestradora da filha, não por 'feat_orq_s0'",
    "nivel": "erro",
-   "path": "decisoes[886].ligacoes[0].para"
+   "path": "decisoes[887].ligacoes[0].para"
   }
  ],
  "ORQUESTRADORA twice": [
@@ -336,21 +336,21 @@
    "item_id": "bug_orq_c4",
    "message": "as saídas de 'bug_orq_c4' não casam com os retornos da raia 'com_pub': sobram ['falha_na_publicacao']",
    "nivel": "erro",
-   "path": "decisoes[244].proximo"
+   "path": "decisoes[245].proximo"
   },
   {
    "code": "RETORNOS_INCOMPATIVEIS",
    "item_id": "sec_orq_c4",
    "message": "as saídas de 'sec_orq_c4' não casam com os retornos da raia 'com_pub': sobram ['falha_na_publicacao']",
    "nivel": "erro",
-   "path": "decisoes[459].proximo"
+   "path": "decisoes[460].proximo"
   },
   {
    "code": "RETORNOS_INCOMPATIVEIS",
    "item_id": "dvt_orq_c5",
    "message": "as saídas de 'dvt_orq_c5' não casam com os retornos da raia 'com_pub': sobram ['falha_na_publicacao']",
    "nivel": "erro",
-   "path": "decisoes[516].proximo"
+   "path": "decisoes[517].proximo"
   }
  ],
  "RAIA_SEM_INICIO and ORFA": [
