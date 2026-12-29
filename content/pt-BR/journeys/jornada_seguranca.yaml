@@ -52,7 +52,9 @@ etapas:
 certificacoes:
   - "[[comptia_security_plus|CompTIA Security+]]"
   - "[[isc2_csslp|CSSLP]]"
+  - "[[ine_ejpt|eJPT (Junior Penetration Tester)]]"
   - "[[offsec_oscp|OSCP e OSCP+]]"
+  - "[[giac_gcih|GIAC Certified Incident Handler (GCIH)]]"
   - "[[certified_kubernetes_security_specialist_cks|Certified Kubernetes Security Specialist (CKS)]]"
 competencias:
   - "[[competencia_seguranca|Segurança: meia-vida ~5 anos]]"

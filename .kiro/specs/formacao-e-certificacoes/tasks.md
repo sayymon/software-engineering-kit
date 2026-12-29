@@ -10,6 +10,7 @@
   - Segundo corte em 2026-12-29: CSSLP, CCSP, CISM, CISA, CIPT, OSCP, AWS DevOps Engineer, AWS Data Engineer, Google Cloud DevOps Engineer, Google Data Engineer, CDMP, CTAL-TA, CTAL-TAE e CT-DAT.
   - Fora do corte: a AZ-400, que a Microsoft aposenta em 2027-02-01; a FinOps Certified Practitioner e a de Java da Oracle, cujas páginas recusam leitura automática; as do Python Institute e da IAAP (CPACC e WAS), cujas páginas não abriram ou vieram vazias. Falta lê-las no navegador.
   - Vieram da `certificacoes-jornadas-competencias` em 2026-12-29: CEH, eJPT, GIAC GCIH, GIAC GWEB, AWS Security Specialty e AZ-500.
+  - Terceiro corte em 2026-12-29: eJPT, GCIH, GWEB e AWS Security Specialty. A AZ-500 não entra: a Microsoft a aposentou em 31 de agosto de 2026. A página do CEH recusa leitura automática.
 - [ ] 5. Lote de especializações no Brasil. _Requirements 2, 3_
   - Primeiro corte em 2026-12-29: USP/Esalq, PUC-SP, CESAR School e FIAP. PUC Minas e Insper não abriram para leitura automática.
 - [ ] 6. Lote de graduações. _Requirements 2, 3_
