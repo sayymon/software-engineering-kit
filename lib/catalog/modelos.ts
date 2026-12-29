@@ -2,7 +2,7 @@
 // One row per AI model, for the comparison page and `api/ai/modelos.json` (spec lacunas-por-papel, area of AI, IA1 and IA6).
 // Pure: both outputs come from here, so they cannot drift apart. A missing value is null, never zero.
 import { parseWikilinks } from '../common/wikilinks';
-import type { SiteIndex } from '../kit';
+import type { SiteIndex } from '../common/content/site';
 import type { ModeloComparado } from './api';
 import type { Medicao } from './schema/medicoes';
 
