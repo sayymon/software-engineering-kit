@@ -41,8 +41,8 @@ Segue o [design](design-variantes.md). Cada tarefa termina com a área afetada p
 - [x] 21. **Lente por papel e caminho mínimo** sobre o fluxo resultante.
 - [x] 22. **Variante só numa etapa.**
 - [x] 23. **sek-mcp:** campo `variants`, cópia do cálculo com teste de igualdade e README. As raias comuns já chegam no pacote pelo `comum.json`; o JSON da demanda ganha só os eixos.
-- [ ] 24. **Conferência visual** com o dono no preview local: os dois casos do exercício, um conflito, celular, tela expandida e escala de 175%.
-- [ ] 25. **Fechamento:** suíte completa, `validate`, build, smoke e PR.
+- [x] 24. **Conferência visual** com o dono no preview local: os dois casos do exercício, um conflito, celular, tela expandida e escala de 175%.
+- [x] 25. **Fechamento:** suíte completa, `validate`, build, smoke e PR.
 
 ### Depende de quê
 

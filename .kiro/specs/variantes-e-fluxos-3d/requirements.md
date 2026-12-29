@@ -1,6 +1,6 @@
 # Requirements: variantes de demanda por deltas e fluxos imersivos em 3D
 
-Estado: ativa desde 2026-12-27, por ideia do dono (decisões 1 a 25). A primeira parte (menu lateral e link compartilhável) está na main desde 2026-12-28; a segunda (variantes por deltas) tem design aprovado e está em implementação.
+Estado: ativa desde 2026-12-27, por ideia do dono (decisões 1 a 25). A primeira parte (menu lateral e link compartilhável) está na main desde 2026-12-28; a segunda (variantes por deltas na feature) foi entregue em 2026-12-29. Faltam as variantes das outras demandas e a visão 3D.
 
 ## Ideia do dono
 
