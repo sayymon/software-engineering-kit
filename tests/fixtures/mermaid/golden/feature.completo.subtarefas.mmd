@@ -88,8 +88,8 @@ flowchart LR
       feat_lev_t1_st5("<small><b>feat_lev_t1_st5</b></small><br/>◆ Entender o trabalho que o usuário quer realizar<br/><i>PM</i>")
       feat_lev_t1_st6("<small><b>feat_lev_t1_st6</b></small><br/>◆ Observar o trabalho real onde ele acontece<br/><i>Designer</i>")
       feat_lev_t1_st7("<small><b>feat_lev_t1_st7</b></small><br/>◆ Validar as percepções com dados<br/><i>Engenharia de dados</i>")
+      feat_lev_t1_st8("<small><b>feat_lev_t1_st8</b></small><br/>Mostrar um esboço cedo e observar a reação<br/><i>Designer</i>")
     end
-    feat_lev_g1{"<small><b>feat_lev_g1</b></small><br/>Requisitos claros e<br/>completos?"}
     subgraph z_TS_feat_lev_t2["<b>Enriquecer: INVEST, 3 Amigos, BDD e DoD</b>"]
       direction LR
       feat_lev_t2["<small><b>feat_lev_t2</b></small><br/>Enriquecer: INVEST, 3 Amigos, BDD e DoD"]
@@ -98,6 +98,7 @@ flowchart LR
       feat_lev_t2_st3("<small><b>feat_lev_t2_st3</b></small><br/>Escrever os critérios de aceite como exemplos<br/><i>QA</i>")
       feat_lev_t2_st4("<small><b>feat_lev_t2_st4</b></small><br/>Definir a Definition of Done mínima<br/><i>Tech Lead</i>")
     end
+    feat_lev_g1{"<small><b>feat_lev_g1</b></small><br/>Requisitos claros e<br/>completos?"}
     subgraph z_TS_feat_lev_t3["<b>Registrar os cards e o contrato de pronto</b>"]
       direction LR
       feat_lev_t3["<small><b>feat_lev_t3</b></small><br/>Registrar os cards e o contrato de pronto"]
@@ -171,6 +172,7 @@ flowchart LR
       feat_spc_t3_st2("<small><b>feat_spc_t3_st2</b></small><br/>Delimitar os contextos e a linguagem ubíqua<br/><i>Arquiteto de Software</i>")
       feat_spc_t3_st3("<small><b>feat_spc_t3_st3</b></small><br/>Mapear módulos e integrações entre contextos<br/><i>Arquiteto de Software</i>")
     end
+    feat_spc_g4{"<small><b>feat_spc_g4</b></small><br/>O protótipo passou<br/>no teste com quem<br/>usa?"}
     subgraph z_TS_feat_spc_t4["<b>Desenhar a arquitetura no design.md</b>"]
       direction LR
       feat_spc_t4["<small><b>feat_spc_t4</b></small><br/>Desenhar a arquitetura no design.md"]
@@ -577,6 +579,7 @@ flowchart LR
       com_lib_t1["<small><b>com_lib_t1</b></small><br/>Comunicar os stakeholders"]
       com_lib_t1_st1("<small><b>com_lib_t1_st1</b></small><br/>Avisar interessados, suporte e times dependentes<br/><i>PM</i>")
       com_lib_t1_st2("<small><b>com_lib_t1_st2</b></small><br/>Publicar as notas de versão e a documentação de uso<br/><i>Tech Lead</i>")
+      com_lib_t1_st3("<small><b>com_lib_t1_st3</b></small><br/>◆ Trocar o processo antigo pelo novo<br/><i>PM</i>")
     end
     com_lib_g1{"<small><b>com_lib_g1</b></small><br/>Há liberação por<br/>tipo de usuário ou<br/>região?"}
     com_lib_e1(["<small><b>com_lib_e1</b></small><br/>Liberada e comunicada<br/><i>retorno: liberado</i>"])
@@ -645,8 +648,6 @@ flowchart LR
   subgraph z_SG_com_pro["<b>Prontidão (Definition of Ready)</b>"]
     direction LR
     com_pro_s0(["<small><b>com_pro_s0</b></small><br/>Escopo definido, checar a prontidão"])
-    com_pro_g1{"<small><b>com_pro_g1</b></small><br/>Definition of Ready?"}
-    com_pro_e1(["<small><b>com_pro_e1</b></small><br/>Pronto para iniciar<br/><i>retorno: pronto_para_iniciar</i>"])
     subgraph z_TS_com_pro_t1["<b>Refinar com o time até a Definition of Ready</b>"]
       direction LR
       com_pro_t1["<small><b>com_pro_t1</b></small><br/>Refinar com o time até a Definition of Ready"]
@@ -654,6 +655,8 @@ flowchart LR
       com_pro_t1_st2("<small><b>com_pro_t1_st2</b></small><br/>Fatiar o que não cabe numa iteração<br/><i>PM</i>")
       com_pro_t1_st3("<small><b>com_pro_t1_st3</b></small><br/>Estimar e confirmar as dependências<br/><i>Tech Lead</i>")
     end
+    com_pro_g1{"<small><b>com_pro_g1</b></small><br/>Definition of Ready?"}
+    com_pro_e1(["<small><b>com_pro_e1</b></small><br/>Pronto para iniciar<br/><i>retorno: pronto_para_iniciar</i>"])
   end
   subgraph z_SG_com_frn["<b>Fornecedor e contratação</b>"]
     direction LR
@@ -733,6 +736,7 @@ flowchart LR
   feat_lev_t1_st4 --> feat_lev_t1_st5
   feat_lev_t1_st5 --> feat_lev_t1_st6
   feat_lev_t1_st6 --> feat_lev_t1_st7
+  feat_lev_t1_st7 --> feat_lev_t1_st8
   feat_lev_t2 --> feat_lev_t2_st1
   feat_lev_t2_st1 --> feat_lev_t2_st2
   feat_lev_t2_st2 --> feat_lev_t2_st3
@@ -891,6 +895,7 @@ flowchart LR
   com_etg_t4_st1 --> com_etg_t4_st2
   com_lib_t1 --> com_lib_t1_st1
   com_lib_t1_st1 --> com_lib_t1_st2
+  com_lib_t1_st2 --> com_lib_t1_st3
   com_lib_t2 --> com_lib_t2_st1
   com_lib_t2_st1 --> com_lib_t2_st2
   com_lib_t2_st2 --> com_lib_t2_st3
@@ -939,10 +944,10 @@ flowchart LR
   feat_ent_g3 -->|"não"| feat_ent_t4
   feat_ent_t4_st2 --> feat_ent_e1
   feat_lev_s0 --> feat_lev_t1
-  feat_lev_t1_st7 --> feat_lev_g1
+  feat_lev_t1_st8 --> feat_lev_t2
+  feat_lev_t2_st4 --> feat_lev_g1
   feat_lev_g1 -->|"não"| feat_lev_t2
   feat_lev_g1 -->|"sim"| feat_lev_t3
-  feat_lev_t2_st4 --> feat_lev_g1
   feat_lev_t3_st2 --> feat_lev_e1
   feat_cls_s0 --> feat_cls_t1
   feat_cls_t1_st6 --> feat_cls_g1
@@ -956,12 +961,15 @@ flowchart LR
   feat_spc_g3 -->|"não"| feat_spc_t2
   feat_spc_t1_st4 --> feat_spc_g3
   feat_spc_t2_st4 --> feat_spc_t3
-  feat_spc_t6_st3 --> feat_spc_t2
+  feat_spc_t6_st3 --> feat_spc_g4
   feat_spc_t3_st3 --> feat_spc_t4
+  feat_spc_g4 -->|"sim"| feat_spc_t2
+  feat_spc_g4 -->|"não, ajustar e testar de novo"| feat_spc_t6
   feat_spc_t4_st6 --> feat_spc_t5
   feat_spc_t5_st3 --> feat_spc_g2
   feat_spc_g2 -->|"sim"| feat_spc_e1
   feat_spc_g2 -->|"não, rever o design"| feat_spc_t4
+  feat_spc_g2 -->|"não, rever os requisitos"| feat_spc_t2
   feat_alo_s0 --> feat_alo_t1
   feat_alo_t1_st5 --> feat_alo_t2
   feat_alo_t2_st3 --> feat_alo_t3
@@ -1064,7 +1072,7 @@ flowchart LR
   com_etg_g2 -->|"não"| com_etg_t4
   com_etg_t4_st2 --> com_etg_e2
   com_lib_s0 --> com_lib_t1
-  com_lib_t1_st2 --> com_lib_g1
+  com_lib_t1_st3 --> com_lib_g1
   com_lib_g1 -->|"sim"| com_lib_t2
   com_lib_g1 -->|"não"| com_lib_e1
   com_lib_t2_st3 --> com_lib_e1
@@ -1085,10 +1093,10 @@ flowchart LR
   com_dcs_g2 -->|"construir"| com_dcs_e1
   com_dcs_g2 -->|"comprar"| com_dcs_e2
   com_dcs_g2 -->|"assinar"| com_dcs_e3
-  com_pro_s0 --> com_pro_g1
+  com_pro_s0 --> com_pro_t1
+  com_pro_t1_st3 --> com_pro_g1
   com_pro_g1 -->|"não"| com_pro_t1
   com_pro_g1 -->|"sim"| com_pro_e1
-  com_pro_t1_st3 --> com_pro_g1
   com_frn_s0 --> com_frn_t1
   com_frn_t1_st3 --> com_frn_g1
   com_frn_g1 -->|"sim"| com_frn_t2
@@ -1263,6 +1271,7 @@ flowchart LR
   classDef z_SC_14 fill:#F7C2A3,stroke:#8F471F,stroke-width:2px,color:#000000,font-size:12px,stroke-dasharray:4 3
   classDef z_SC_16 fill:#D1C28C,stroke:#5C4700,stroke-width:2px,color:#000000,font-size:12px,stroke-dasharray:4 3
   classDef z_SC_17 fill:#D1D1A3,stroke:#5C5C1F,stroke-width:2px,color:#000000,font-size:12px,stroke-dasharray:4 3
+  classDef z_SC_18 fill:#F7C9BA,stroke:#8F523D,stroke-width:2px,color:#000000,font-size:12px,stroke-dasharray:4 3
   classDef z_SC_19 fill:#C2D9F0,stroke:#476685,stroke-width:2px,color:#000000,font-size:12px,stroke-dasharray:4 3
   classDef z_SC_25 fill:#BAD1E8,stroke:#3D5C7A,stroke-width:2px,color:#000000,font-size:12px,stroke-dasharray:4 3
   classDef z_C_0_1 fill:#332288,stroke:#607D8B,stroke-width:4px,color:#FFFFFF
@@ -1327,9 +1336,9 @@ flowchart LR
   class com_exe_c3 z_C_7_25
   class feat_orq_s0,feat_orq_e2,feat_orq_e3,feat_orq_e4,feat_orq_e5,feat_orq_g1,feat_orq_e1,feat_orq_e6,feat_orq_e7,feat_orq_e8 z_R_0
   class feat_ent_s0,feat_ent_t1,feat_ent_t2,feat_ent_g1,feat_ent_e2,feat_ent_t3,feat_ent_g2,feat_ent_e3,feat_ent_g3,feat_ent_e4,feat_ent_t4,feat_ent_e1 z_R_1
-  class feat_lev_s0,feat_lev_t1,feat_lev_g1,feat_lev_t2,feat_lev_t3,feat_lev_e1 z_R_2
+  class feat_lev_s0,feat_lev_t1,feat_lev_t2,feat_lev_g1,feat_lev_t3,feat_lev_e1 z_R_2
   class feat_cls_s0,feat_cls_t1,feat_cls_g1,feat_cls_t2,feat_cls_e2,feat_cls_e1 z_R_3
-  class feat_spc_s0,feat_spc_g1,feat_spc_g3,feat_spc_t1,feat_spc_t2,feat_spc_t6,feat_spc_t3,feat_spc_t4,feat_spc_t5,feat_spc_g2,feat_spc_e1 z_R_4
+  class feat_spc_s0,feat_spc_g1,feat_spc_g3,feat_spc_t1,feat_spc_t2,feat_spc_t6,feat_spc_t3,feat_spc_g4,feat_spc_t4,feat_spc_t5,feat_spc_g2,feat_spc_e1 z_R_4
   class feat_alo_s0,feat_alo_t1,feat_alo_t2,feat_alo_t3,feat_alo_e1 z_R_5
   class com_set_s0,com_set_t1,com_set_t2,com_set_t3,com_set_g1,com_set_t4,com_set_t8,com_set_t5,com_set_e1,com_set_g2,com_set_t6,com_set_t7,com_set_g3 z_R_6
   class com_exe_s0,com_exe_g1,com_exe_g2,com_exe_g3,com_exe_t1,com_exe_e1 z_R_7
@@ -1346,7 +1355,7 @@ flowchart LR
   class com_lib_s0,com_lib_t1,com_lib_g1,com_lib_e1,com_lib_t2 z_R_18
   class com_mon_s0,com_mon_t1,com_mon_g1,com_mon_g2,com_mon_t2,com_mon_t3,com_mon_e2,com_mon_e1 z_R_19
   class com_dcs_s0,com_dcs_t1,com_dcs_g1,com_dcs_e4,com_dcs_t2,com_dcs_t3,com_dcs_g2,com_dcs_e1,com_dcs_e2,com_dcs_e3 z_R_20
-  class com_pro_s0,com_pro_g1,com_pro_e1,com_pro_t1 z_R_21
+  class com_pro_s0,com_pro_t1,com_pro_g1,com_pro_e1 z_R_21
   class com_frn_s0,com_frn_t1,com_frn_g1,com_frn_e2,com_frn_t2,com_frn_e1 z_R_22
   class com_exp_s0,com_exp_t1,com_exp_g1,com_exp_e1,com_exp_t2 z_R_23
   class com_dea_s0,com_dea_t1,com_dea_t2,com_dea_g1,com_dea_e1,com_dea_e2 z_R_24
@@ -1365,10 +1374,11 @@ flowchart LR
   class com_seg_t2_st1,com_seg_t2_st3,com_seg_t2_st4 z_SC_14
   class com_hml_t1_st2,com_hml_t1_st3,com_hml_t3_st4 z_SC_16
   class com_etg_t3_st4 z_SC_17
+  class com_lib_t1_st3 z_SC_18
   class com_mon_t1_st3,com_mon_t3_st3 z_SC_19
   class com_mel_t2_st1,com_mel_t2_st2,com_mel_t2_st3 z_SC_25
   class feat_ent_t1_st1,feat_ent_t1_st2,feat_ent_t1_st3,feat_ent_t2_st1,feat_ent_t2_st2,feat_ent_t3_st1,feat_ent_t3_st5,feat_ent_t4_st1,feat_ent_t4_st2 z_S_1
-  class feat_lev_t1_st1,feat_lev_t2_st1,feat_lev_t2_st2,feat_lev_t2_st3,feat_lev_t2_st4,feat_lev_t3_st3,feat_lev_t3_st1,feat_lev_t3_st2 z_S_2
+  class feat_lev_t1_st1,feat_lev_t1_st8,feat_lev_t2_st1,feat_lev_t2_st2,feat_lev_t2_st3,feat_lev_t2_st4,feat_lev_t3_st3,feat_lev_t3_st1,feat_lev_t3_st2 z_S_2
   class feat_cls_t1_st1,feat_cls_t1_st2,feat_cls_t1_st3,feat_cls_t1_st4,feat_cls_t1_st5,feat_cls_t2_st1,feat_cls_t2_st2,feat_cls_t2_st3 z_S_3
   class feat_spc_t1_st1,feat_spc_t1_st2,feat_spc_t1_st3,feat_spc_t1_st4,feat_spc_t2_st1,feat_spc_t2_st2,feat_spc_t2_st5,feat_spc_t2_st4,feat_spc_t6_st1,feat_spc_t6_st2,feat_spc_t6_st4,feat_spc_t6_st3,feat_spc_t3_st2,feat_spc_t3_st3,feat_spc_t4_st1,feat_spc_t4_st2,feat_spc_t4_st3,feat_spc_t4_st4,feat_spc_t4_st5,feat_spc_t4_st6,feat_spc_t5_st1,feat_spc_t5_st2,feat_spc_t5_st3 z_S_4
   class feat_alo_t1_st1,feat_alo_t1_st2,feat_alo_t1_st3,feat_alo_t1_st4,feat_alo_t2_st1,feat_alo_t2_st2,feat_alo_t2_st3,feat_alo_t3_st1,feat_alo_t3_st2,feat_alo_t3_st3 z_S_5
@@ -1390,7 +1400,7 @@ flowchart LR
   class com_pro_t1_st1,com_pro_t1_st2,com_pro_t1_st3 z_S_21
   class com_frn_t1_st1,com_frn_t1_st2,com_frn_t1_st3 z_S_22
   class com_mel_t1_st1,com_mel_t1_st2,com_mel_t2_st4,com_mel_t3_st1 z_S_25
-  class feat_orq_g1,feat_ent_g1,feat_ent_g2,feat_ent_g3,feat_lev_g1,feat_cls_g1,feat_spc_g1,feat_spc_g3,feat_spc_g2,com_set_g1,com_set_g2,com_set_g3,com_exe_g1,com_exe_g2,com_exe_g3,com_pub_g1,com_val_g1,feat_ite_g1,feat_ite_g2,com_e2e_g1,com_e2e_g2,com_evl_g1,com_evl_g2,com_prf_g1,com_prf_g2,com_seg_g1,com_rev_g1,com_hml_g1,com_hml_g2,com_etg_g1,com_etg_g2,com_lib_g1,com_mon_g1,com_mon_g2,com_dcs_g1,com_dcs_g2,com_pro_g1,com_frn_g1,com_exp_g1,com_dea_g1,com_mel_g1 gw
+  class feat_orq_g1,feat_ent_g1,feat_ent_g2,feat_ent_g3,feat_lev_g1,feat_cls_g1,feat_spc_g1,feat_spc_g3,feat_spc_g4,feat_spc_g2,com_set_g1,com_set_g2,com_set_g3,com_exe_g1,com_exe_g2,com_exe_g3,com_pub_g1,com_val_g1,feat_ite_g1,feat_ite_g2,com_e2e_g1,com_e2e_g2,com_evl_g1,com_evl_g2,com_prf_g1,com_prf_g2,com_seg_g1,com_rev_g1,com_hml_g1,com_hml_g2,com_etg_g1,com_etg_g2,com_lib_g1,com_mon_g1,com_mon_g2,com_dcs_g1,com_dcs_g2,com_pro_g1,com_frn_g1,com_exp_g1,com_dea_g1,com_mel_g1 gw
   class z_LIG_feat_orq_e4_0,z_LIG_feat_orq_e8_0,z_LIG_feat_ite_t3_0,z_LIG_feat_ite_t4_0,z_LIG_com_seg_e3_0,z_LIG_com_mon_t2_0 ponte
   style z_SG_feat_orq fill:#E7ECEE,stroke:#607D8B,stroke-width:3px,color:#000000
   style z_SG_feat_ent fill:#E0DEED,stroke:#332288,stroke-width:3px,color:#000000
