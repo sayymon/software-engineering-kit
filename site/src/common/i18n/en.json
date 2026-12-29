@@ -1833,5 +1833,14 @@
   "f.ferramenta": "Tool",
   "fonte.comparacao": "Comparison reference",
   "fonte.comparacao.nota": "The kit compares itself with it but does not use it as a content source.",
-  "section.fundamentals.fontes": "References"
+  "section.fundamentals.fontes": "References",
+  "f.sintomas": "Symptoms",
+  "f.causas": "Causes",
+  "f.corrigidoPor": "Patterns that fix it",
+  "f.sinais": "Signs to decide",
+  "sinais.compensa": "It pays off when",
+  "sinais.nao_compensa": "It does not pay off yet when",
+  "antipadrao.saida": "How to get out",
+  "tipo.antipadrao": "Antipattern",
+  "section.fundamentals.antipatterns": "Antipatterns"
 }

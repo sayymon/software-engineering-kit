@@ -39,6 +39,14 @@ tradeoffs:
 consequencias:
   - Consultas entre serviços viram composição de APIs, CQRS ou replicação por eventos
   - Consistência entre serviços usa Saga e Outbox
+sinais:
+  compensa:
+    - "Mudar uma tabela exige combinar com outros times"
+    - "A consulta de um serviço deixa outro lento"
+    - "Os serviços já são publicados em separado"
+  nao_compensa:
+    - "As operações mais comuns precisam alterar os dois lados juntos"
+    - "Relatórios que cruzam tudo são o uso principal e não há onde montá-los"
 padroes:
   - "[[cache_aside|Cache-aside]]"
   - "[[change_data_capture|Change Data Capture]]"

@@ -46,6 +46,14 @@ tradeoffs:
 consequencias:
   - Regras de negócio permanecem nos serviços de domínio
   - Cada BFF pertence ao time da sua experiência
+sinais:
+  compensa:
+    - "O celular baixa dados que só a tela grande usa"
+    - "Times de tela esperam mudança na mesma API"
+    - "Uma tela faz muitas chamadas para montar um conteúdo"
+  nao_compensa:
+    - "Existe um só tipo de cliente"
+    - "Os clientes pedem quase o mesmo dado"
 padroes:
   - "[[anti_corruption_layer|Anti-Corruption Layer]]"
   - "[[api_gateway|API Gateway (padrão)]]"

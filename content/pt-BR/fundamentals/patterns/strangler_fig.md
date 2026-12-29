@@ -46,6 +46,14 @@ tradeoffs:
 consequencias:
   - Precisa de um roteador ou proxy na frente do legado
   - Sem data para desligar o legado, a migração nunca termina
+sinais:
+  compensa:
+    - "O legado precisa continuar no ar durante a troca"
+    - "Dá para desviar uma rota ou função por vez"
+    - "A reescrita de uma vez já foi tentada ou levaria meses sem entrega"
+  nao_compensa:
+    - "O sistema é pequeno e cabe numa troca só"
+    - "Não há como interceptar as chamadas ao legado"
 padroes:
   - "[[anti_corruption_layer|Anti-Corruption Layer]]"
   - "[[api_gateway|API Gateway (padrão)]]"

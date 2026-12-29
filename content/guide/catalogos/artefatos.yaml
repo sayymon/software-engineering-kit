@@ -730,8 +730,8 @@ artefatos:
     status: rascunho
   - id: mapa_de_contextos
     nome: Mapa de contextos
-    descricao: Contextos delimitados, donos, linguagem ubíqua e integrações entre eles
-    exemplo: Promoções consome eventos de Pedidos
+    descricao: Contextos delimitados, dono de cada um, tipo de relação e direção entre eles
+    exemplo: Promoções (time de Crescimento) consome eventos de Pedidos (time de Checkout), que é o fornecedor
     tipo: diagrama
     subtipo: contextos
     status: rascunho

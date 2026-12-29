@@ -6,6 +6,12 @@ Prioridade: **alta** atrapalha o trabalho diário ou pode esconder defeito; **m�
 
 ## Abertas
 
+### DT-42 · Ameaças gravadas como padrão
+- **Prioridade:** média
+- **Observado em:** 2026-12-29, área de arquitetura da spec `lacunas-por-papel`
+- **Evidência:** 24 notas com `tipo: padrao` e `familia: distribuido-arquitetura` são ameaças ou listas de risco (`worm`, `injection`, `owasp_top_10_2025` e outras em `content/pt-BR/fundamentals/patterns`). Elas não têm problema, `tradeoffs` nem `sinais`, então nunca cumprem o critério editorial de padrão, e o critério não pode cobrar `sinais` da família.
+- **Proposta:** dar a elas um tipo próprio (`ameaca`) ou uma família separada, na área de segurança da mesma spec, e então cobrar `tradeoffs` e `sinais` de todo padrão de arquitetura.
+
 ### DT-40 · O dependency-cruiser não aceita o TypeScript 7.0
 - **Prioridade:** média
 - **Observado em:** 2026-12-24

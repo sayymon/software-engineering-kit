@@ -38,6 +38,13 @@ tradeoffs:
 consequencias:
   - Filas e buffers precisam de limite explícito
   - O contrato de streaming (pull ou demanda) deve ser definido de ponta a ponta
+sinais:
+  compensa:
+    - "Quem produz é mais rápido do que quem consome por períodos longos"
+    - "A fila ou a memória cresce até derrubar o processo"
+  nao_compensa:
+    - "O volume é pequeno e o consumo sempre alcança"
+    - "Quem produz não consegue esperar: aí é preciso descartar ou guardar"
 padroes:
   - "[[arquitetura_orientada_a_eventos|Arquitetura Orientada a Eventos]]"
   - "[[cache_aside|Cache-aside]]"

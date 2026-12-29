@@ -38,6 +38,13 @@ tradeoffs:
 consequencias:
   - Expiração do objeto antes do consumo causa falhas
   - Permissões de leitura precisam cobrir todos os consumidores
+sinais:
+  compensa:
+    - "O conteúdo passa do tamanho aceito pela mensageria"
+    - "Mensagens grandes atrasam as pequenas"
+  nao_compensa:
+    - "As mensagens cabem com folga no limite"
+    - "O armazenamento externo seria mais um ponto de falha sem ganho"
 padroes:
   - "[[competing_consumers|Competing Consumers]]"
   - "[[event_carried_state_transfer|Event-Carried State Transfer]]"

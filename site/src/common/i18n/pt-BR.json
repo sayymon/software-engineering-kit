@@ -1833,5 +1833,14 @@
   "f.ferramenta": "Ferramenta",
   "fonte.comparacao": "Referência de comparação",
   "fonte.comparacao.nota": "O kit se compara com ela, mas não a usa como fonte de conteúdo.",
-  "section.fundamentals.fontes": "Referências"
+  "section.fundamentals.fontes": "Referências",
+  "f.sintomas": "Sintomas",
+  "f.causas": "Causas",
+  "f.corrigidoPor": "Padrões que corrigem",
+  "f.sinais": "Sinais para decidir",
+  "sinais.compensa": "Já compensa quando",
+  "sinais.nao_compensa": "Ainda não compensa quando",
+  "antipadrao.saida": "Como sair",
+  "tipo.antipadrao": "Antipadrão",
+  "section.fundamentals.antipatterns": "Antipadrões"
 }

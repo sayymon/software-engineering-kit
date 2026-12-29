@@ -39,6 +39,13 @@ tradeoffs:
 consequencias:
   - Alarme sobre profundidade da DLQ passa a ser obrigatório
   - Redrive precisa de política para não repetir a falha
+sinais:
+  compensa:
+    - "Uma mensagem com defeito trava as seguintes"
+    - "O time precisa examinar e reenviar o que falhou"
+  nao_compensa:
+    - "Ninguém vai olhar a fila de falhas"
+    - "A ordem é obrigatória e pular uma mensagem quebra as próximas"
 padroes:
   - "[[circuit_breaker|Circuit Breaker]]"
   - "[[competing_consumers|Competing Consumers]]"

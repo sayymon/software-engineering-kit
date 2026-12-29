@@ -39,6 +39,13 @@ tradeoffs:
 consequencias:
   - O ciclo de vida do sidecar precisa acompanhar o do serviço
   - Atualizar o sidecar significa reiniciar os pods
+sinais:
+  compensa:
+    - "A mesma função de apoio é necessária em serviços de linguagens diferentes"
+    - "Ela precisa mudar sem publicar o serviço"
+  nao_compensa:
+    - "Todos os serviços usam a mesma linguagem, e uma biblioteca basta"
+    - "O consumo extra por instância pesa no custo"
 padroes:
   - "[[anti_corruption_layer|Anti-Corruption Layer]]"
   - "[[circuit_breaker|Circuit Breaker]]"

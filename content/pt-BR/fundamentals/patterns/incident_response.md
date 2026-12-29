@@ -15,6 +15,15 @@ fontes:
     link: https://www.nist.gov/cyberframework
     status_revisao: revisada
     proxima_revisao: 2027-11-28
+tradeoffs:
+  - "Ganha: contenção mais rápida e papéis claros; paga: treino e escala mantidos em dia"
+  - "Ganha: aprendizado registrado; paga: tempo do time depois do incidente"
+sinais:
+  compensa:
+    - "O sistema tem usuários fora da empresa"
+    - "No último incidente ninguém sabia quem decidia"
+  nao_compensa:
+    - "O plano seria escrito e nunca ensaiado"
 dataVerificacao: 2026-11-28
 tags:
   - categoria:defesa

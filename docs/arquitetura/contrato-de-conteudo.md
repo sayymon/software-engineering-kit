@@ -10,8 +10,10 @@
 
 ## Entity
 
-Every entity has `id`, `tipo` and `nome`. The `tipo` values: `ferramenta`, `categoria`, `caso-de-uso`, `empresa`, `modelo`, `benchmark`, `funcionalidade`, `padrao`, `algoritmo`, `estrutura-de-dados`, `stack`, `guia-pratico`, `certificacao`, `licenca`, `hub`, `demanda`, `jornada`, `competencia`, `cargo`, `etapa_de_selecao`, `tecnica`, `abordagem`, `estrategia`, `requisito`, `skill`, plus the tipos derived from the guide listed under Guide source.
+Every entity has `id`, `tipo` and `nome`. The `tipo` values: `ferramenta`, `categoria`, `caso-de-uso`, `empresa`, `modelo`, `benchmark`, `funcionalidade`, `padrao`, `antipadrao`, `algoritmo`, `estrutura-de-dados`, `stack`, `guia-pratico`, `certificacao`, `licenca`, `hub`, `demanda`, `jornada`, `competencia`, `cargo`, `etapa_de_selecao`, `tecnica`, `abordagem`, `estrategia`, `requisito`, `skill`, plus the tipos derived from the guide listed under Guide source.
 
+- `antipadrao`: `descricao`, `exemplo`, `sintomas` (2 or more), `causas`, `consequencias`, `saida` (2 or more steps) and `corrigidoPor`, the `[[id]]` of the notes that fix it. The fixing note shows the antipattern under "Referenciado por". Abstract level: no tool, company or version.
+- `padrao.sinais`: `{ compensa, nao_compensa }`, what can be observed when the pattern pays off and when it does not yet. A number needs a source of the note; without one the sign is qualitative.
 - `id`: lowercase ascii snake_case, regex `^[a-z][a-z0-9]*(_[a-z0-9]+)*$`, unique across all types.
 - `publico`: boolean. Kept as in the source (all `false` in Wave A).
 - `status`: editorial state `rascunho | revisado | publicado` on conceptual types. `modelo` and `certificacao` keep their own lifecycle `status` values.

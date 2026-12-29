@@ -8,6 +8,15 @@ fonte_ids:
 status: rascunho
 publico: false
 familia: distribuido-arquitetura
+tradeoffs:
+  - "Ganha: risco discutido antes de o código existir; paga: horas de pessoas experientes"
+  - "Ganha: controles escolhidos pelo risco real; paga: o modelo envelhece e precisa ser revisto"
+sinais:
+  compensa:
+    - "A mudança cria entrada nova, integração ou dado sensível"
+    - "A arquitetura mudou desde a última análise"
+  nao_compensa:
+    - "Ajuste visual ou texto, sem novo fluxo de dado"
 dataVerificacao: 2026-11-28
 tags:
   - categoria:defesa

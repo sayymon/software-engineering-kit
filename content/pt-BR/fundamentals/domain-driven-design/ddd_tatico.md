@@ -29,7 +29,7 @@ tags:
   - dominio
 ---
 # DDD tático
-DDD estratégico decide fronteiras e linguagem; DDD tático decide como representar a regra dentro de uma fronteira. O objetivo é deixar a regra explícita, proteger invariantes e reduzir o acoplamento com banco e framework.
+[[ddd_estrategico|DDD estratégico]] decide fronteiras e linguagem; DDD tático decide como representar a regra dentro de uma fronteira. O objetivo é deixar a regra explícita, proteger invariantes e reduzir o acoplamento com banco e framework.
 
 ## Blocos
 - Entidade: tem identidade e ciclo de vida; dois objetos com os mesmos atributos podem ser diferentes.

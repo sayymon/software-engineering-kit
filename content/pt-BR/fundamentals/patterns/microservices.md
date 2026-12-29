@@ -32,6 +32,16 @@ tradeoffs:
 consequencias:
   - Exige DevOps, tracing distribuído e contratos de API versionados
   - Dados e transações entre serviços pedem Saga, Outbox e Database per Service
+sinais:
+  compensa:
+    - "Um time espera outro para publicar, com frequência"
+    - "Partes do sistema precisam de escala muito diferente"
+    - "As fronteiras já estão estáveis há meses dentro do sistema atual"
+    - "Há publicação automática e monitoramento prontos"
+  nao_compensa:
+    - "Um só time cuida de tudo"
+    - "A fronteira entre as partes ainda muda"
+    - "Publicar um serviço hoje ainda exige passos manuais"
 padroes:
   - "[[api_gateway|API Gateway (padrão)]]"
   - "[[arquitetura_em_camadas|Arquitetura em Camadas]]"

@@ -40,6 +40,14 @@ tradeoffs:
 consequencias:
   - O gateway precisa de alta disponibilidade e deploy independente
   - Um gateway por tipo de cliente leva ao padrão Backend for Frontend
+sinais:
+  compensa:
+    - "Cada serviço repete autenticação, limite e registro"
+    - "Os aplicativos conhecem o endereço de vários serviços"
+    - "A rota precisa mudar sem mexer no aplicativo"
+  nao_compensa:
+    - "Existe um só serviço por trás"
+    - "O ponto de entrada passaria a guardar regra de negócio"
 padroes:
   - "[[backend_for_frontend|Backend for Frontend]]"
   - "[[microservices|Microservices]]"

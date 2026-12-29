@@ -34,6 +34,14 @@ tradeoffs:
 consequencias:
   - Esquemas de evento viram contratos públicos e pedem schema registry
   - Correlation id e tracing distribuído passam a ser obrigatórios
+sinais:
+  compensa:
+    - "Várias áreas reagem ao mesmo fato em tempos diferentes"
+    - "A resposta ao usuário espera trabalho que poderia vir depois"
+    - "Um serviço fora do ar não deveria parar os outros"
+  nao_compensa:
+    - "O usuário precisa do resultado final na mesma tela"
+    - "O time ainda não consegue seguir um pedido de ponta a ponta no monitoramento"
 padroes:
   - "[[backpressure|Backpressure]]"
   - "[[change_data_capture|Change Data Capture]]"

@@ -32,6 +32,13 @@ tradeoffs:
 consequencias:
   - Os DTOs de fronteira entre círculos adicionam código de conversão
   - O limite entre caso de uso e adaptador precisa de disciplina da equipe
+sinais:
+  compensa:
+    - "A regra de negócio é rica e vai durar mais que o framework"
+    - "Várias entradas usam os mesmos casos de uso"
+  nao_compensa:
+    - "O sistema é de cadastro simples"
+    - "Cada campo novo exige alterar cinco arquivos que só copiam dados"
 padroes:
   - "[[arquitetura_em_camadas|Arquitetura em Camadas]]"
   - "[[arquitetura_hexagonal|Arquitetura Hexagonal]]"

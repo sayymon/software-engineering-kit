@@ -3,7 +3,16 @@
 import type { Registro } from '../../common/schema';
 import { CONCEITUAL_ONLY_TRANSLATABLE } from '../../common/schema/conceitual';
 import { Abordagem } from './abordagem';
-import { ALGORITMO_TRANSLATABLE, Algoritmo, ESTRUTURA_TRANSLATABLE, EstruturaDeDados, PADRAO_TRANSLATABLE, Padrao } from './fundamentals';
+import {
+  ANTIPADRAO_TRANSLATABLE,
+  Antipadrao,
+  ALGORITMO_TRANSLATABLE,
+  Algoritmo,
+  ESTRUTURA_TRANSLATABLE,
+  EstruturaDeDados,
+  PADRAO_TRANSLATABLE,
+  Padrao,
+} from './fundamentals';
 import { GUIA_PRATICO_TRANSLATABLE, GuiaPratico } from './guides';
 import { HUB_TRANSLATABLE, Hub } from './hub';
 import { LICENCA_TRANSLATABLE, Licenca } from './licenca';
@@ -47,6 +56,7 @@ export const TIPOS_CATALOG = {
   benchmark: { schema: Benchmark, translatable: BENCHMARK_TRANSLATABLE },
   funcionalidade: { schema: Funcionalidade, translatable: FUNCIONALIDADE_TRANSLATABLE },
   padrao: { schema: Padrao, translatable: PADRAO_TRANSLATABLE },
+  antipadrao: { schema: Antipadrao, translatable: ANTIPADRAO_TRANSLATABLE },
   algoritmo: { schema: Algoritmo, translatable: ALGORITMO_TRANSLATABLE },
   'estrutura-de-dados': { schema: EstruturaDeDados, translatable: ESTRUTURA_TRANSLATABLE },
   stack: { schema: Stack, translatable: STACK_TRANSLATABLE },

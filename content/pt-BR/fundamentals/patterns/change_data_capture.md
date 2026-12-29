@@ -41,6 +41,14 @@ tradeoffs:
 consequencias:
   - Mudanças de esquema precisam de estratégia de compatibilidade nos consumidores
   - O atraso de replicação vira métrica de produção
+sinais:
+  compensa:
+    - "Outro sistema precisa do dado e o de origem não pode ser alterado"
+    - "A cópia noturna já não atende o atraso aceito"
+    - "A comparação entre sistemas acha mudanças perdidas"
+  nao_compensa:
+    - "A cópia diária basta"
+    - "O consumidor precisa da intenção de negócio, e não da linha que mudou"
 padroes:
   - "[[arquitetura_orientada_a_eventos|Arquitetura Orientada a Eventos]]"
   - "[[cqrs|CQRS]]"

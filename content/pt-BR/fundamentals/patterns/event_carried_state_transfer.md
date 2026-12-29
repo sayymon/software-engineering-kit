@@ -31,6 +31,13 @@ tradeoffs:
 consequencias:
   - Cada consumidor precisa tratar eventos fora de ordem e duplicados
   - Mudança de esquema do evento afeta todas as cópias
+sinais:
+  compensa:
+    - "O consumidor chama a origem a cada evento para buscar detalhes"
+    - "A origem fora do ar para o consumidor"
+  nao_compensa:
+    - "O dado muda muito e a cópia vive velha"
+    - "O dado é sensível e não deveria ser espalhado"
 padroes:
   - "[[arquitetura_orientada_a_eventos|Arquitetura Orientada a Eventos]]"
   - "[[claim_check|Claim Check]]"

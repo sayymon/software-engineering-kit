@@ -32,6 +32,13 @@ tradeoffs:
 consequencias:
   - Os clientes precisam tratar 503 e 429 com retry com jitter
   - Métricas de descarte entram nos SLOs
+sinais:
+  compensa:
+    - "No pico, todos os pedidos ficam lentos em vez de alguns serem recusados"
+    - "Dá para separar pedidos essenciais dos adiáveis"
+  nao_compensa:
+    - "Aumentar a capacidade automaticamente acompanha o pico"
+    - "Todo pedido tem a mesma importância e nenhum pode ser recusado"
 padroes:
   - "[[backpressure|Backpressure]]"
   - "[[bulkhead|Bulkhead]]"

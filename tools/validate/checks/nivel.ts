@@ -8,6 +8,7 @@ import { fail, ok, type Check } from '../types';
 
 export const TIPOS_ABSTRATOS: ReadonlySet<string> = new Set([
   'padrao',
+  'antipadrao',
   'abordagem',
   'estrategia',
   'algoritmo',

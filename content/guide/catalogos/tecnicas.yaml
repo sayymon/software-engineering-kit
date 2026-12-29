@@ -1786,6 +1786,13 @@ tecnicas:
     status: rascunho
     publico: false
     exemplo: Contextos Promoções e Pedidos, cada um com dono, integrados por eventos.
+    como_aplicar:
+    - Reúna quem conhece o negócio e liste os eventos importantes, na ordem em que acontecem
+    - Anote as palavras que mudam de significado entre as áreas; é ali que passa uma fronteira
+    - 'Classifique cada parte em núcleo, de suporte ou genérica, os [[ddd_estrategico|tipos de subdomínio]]'
+    - Dê a cada contexto um dono e um glossário curto
+    - Desenhe o mapa com o tipo de relação e a direção entre os contextos
+    resultado_esperado: Mapa de contextos com donos e tipos de relação, e uma linguagem combinada por contexto.
   - id: tec_modelo_c4
     nome: Modelo C4
     descricao: 'Diagramas de arquitetura em níveis: contexto, contêineres, componentes e código.'

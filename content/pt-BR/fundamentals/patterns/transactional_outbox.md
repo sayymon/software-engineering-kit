@@ -46,6 +46,14 @@ tradeoffs:
 consequencias:
   - Os consumidores recebem eventos duplicados em falhas e precisam de Idempotent Consumer
   - A tabela outbox exige limpeza e monitoramento de atraso do relay
+sinais:
+  compensa:
+    - "Perder um evento gera correção manual"
+    - "O serviço grava no banco e publica na mesma operação"
+    - "Já apareceram registros sem o evento correspondente"
+  nao_compensa:
+    - "Ninguém consome o evento para decidir algo"
+    - "O consumidor pode ler o dado direto da fonte quando precisar"
 padroes:
   - "[[change_data_capture|Change Data Capture]]"
   - "[[inbox_idempotent_consumer|Idempotência]]"
@@ -69,3 +77,4 @@ tags:
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]
+- **Evita:** [[escrita_dupla|Escrita dupla sem outbox]]

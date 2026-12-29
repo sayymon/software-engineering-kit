@@ -7,7 +7,7 @@ import { SEM_TERMO, TERMOS } from '../../../site/src/common/i18n/termos';
 import { fail, ok, type Check, type Context } from '../types';
 
 /** Types that explain a concept. A flow step, an artifact or a skill may share the word of a term without being its definition. */
-const CONCEITUAIS = new Set(['tecnica', 'abordagem', 'requisito', 'estrategia', 'padrao']);
+const CONCEITUAIS = new Set(['tecnica', 'abordagem', 'requisito', 'estrategia', 'padrao', 'antipadrao']);
 
 /** "SLA (acordo de nível de serviço)" answers for the whole name and for each side of the parentheses. */
 const grafias = (nome: string): string[] => [nome, ...nome.split(/[()]/)].map(chaveDeBusca).filter(Boolean);

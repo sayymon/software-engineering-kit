@@ -51,6 +51,15 @@ tradeoffs:
 consequencias:
   - Snapshots são necessários para streams longos
   - Corrigir erros significa gravar eventos compensatórios, sem editar o passado
+sinais:
+  compensa:
+    - "O negócio pergunta como se chegou a um valor, e não só qual é"
+    - "A auditoria exige cada mudança com autor e momento"
+    - "É preciso refazer o estado de uma data passada"
+  nao_compensa:
+    - "Uma tabela de histórico atende a auditoria"
+    - "O formato dos eventos ainda muda toda semana"
+    - "O time nunca operou leitura com atraso"
 padroes:
   - "[[arquitetura_orientada_a_eventos|Arquitetura Orientada a Eventos]]"
   - "[[change_data_capture|Change Data Capture]]"

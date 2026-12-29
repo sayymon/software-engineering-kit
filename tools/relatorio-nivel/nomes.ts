@@ -7,7 +7,7 @@ import { criarLigador, ligarPrimeiraMencao } from '@lib/common/glossario';
 import { parseWikilinks } from '@lib/common/wikilinks';
 import { TIPOS_ABSTRATOS } from '../validate/checks/nivel';
 
-const TIPOS_ALVO = new Set(['ferramenta', 'modelo', 'empresa', 'categoria', 'padrao', 'abordagem']);
+const TIPOS_ALVO = new Set(['ferramenta', 'modelo', 'empresa', 'categoria', 'padrao', 'antipadrao', 'abordagem']);
 const TIPOS_ORIGEM = new Set([...TIPOS_ABSTRATOS, 'guia-pratico', 'ferramenta', 'modelo', 'stack']);
 
 export type NomeSemLink = { origem: string; tipo: string; nome: string; alvo: string; tipoAlvo: string; permitido: boolean };

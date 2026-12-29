@@ -22,7 +22,14 @@ export const AREAS_DE_TESTE = {
   },
   catalog: {
     descricao: 'Contexto catalog: ilha do Catálogo, facetas, API do catálogo e decisor',
-    unit: ['tests/catalog-app/', 'tests/facets/', 'tests/catalog/', 'tests/site/catalog-api.test.ts', 'tests/decisor.test.ts'],
+    unit: [
+      'tests/catalog-app/',
+      'tests/facets/',
+      'tests/catalog/',
+      'tests/site/antipadroes.test.ts',
+      'tests/site/catalog-api.test.ts',
+      'tests/decisor.test.ts',
+    ],
     browser: ['catalogo-area.spec.ts', 'atalho.spec.ts'],
   },
   flows: {

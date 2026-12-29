@@ -33,6 +33,14 @@ tradeoffs:
 consequencias:
   - Regras de dependência devem ser verificadas automaticamente (ArchUnit)
   - Mapear objetos entre camadas é custo recorrente
+sinais:
+  compensa:
+    - "Testar a regra exige subir banco ou rede"
+    - "A mesma regra é usada por tela, fila e rotina agendada"
+    - "A troca de uma tecnologia da borda é provável"
+  nao_compensa:
+    - "Quase não há regra entre a entrada e o banco"
+    - "Cada interface tem uma só implementação e nenhum teste usa outra"
 padroes:
   - "[[adapter|Adapter (GoF)]]"
   - "[[anti_corruption_layer|Anti-Corruption Layer]]"

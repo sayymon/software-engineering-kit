@@ -30,6 +30,13 @@ tradeoffs:
 consequencias:
   - A ordem por chave exige partições ou grupos de mensagens
   - Mensagens venenosas precisam de DLQ
+sinais:
+  compensa:
+    - "A fila cresce no pico e demora a esvaziar"
+    - "Cada mensagem pode ser tratada sozinha"
+  nao_compensa:
+    - "A ordem entre as mensagens importa"
+    - "O gargalo é o banco por trás, e mais consumidores pioram"
 padroes:
   - "[[backpressure|Backpressure]]"
   - "[[claim_check|Claim Check]]"
