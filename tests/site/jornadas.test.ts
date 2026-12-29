@@ -3,6 +3,7 @@
 // their totals, the etapas of each jornada in the declared order (wikilinks become links), the meia-vida, the
 // orientação de estudo and the itens of each competência, and the certifications with custo and validade each
 // followed by its Fonte_e_Data (or the Marcador_Nao_Verificado) and the "sem jornada" marker.
+import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { loadGuideDoc } from '@lib/flows/guide';
@@ -20,6 +21,8 @@ import { makeT } from '../../site/src/common/i18n';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const content = `${root}content`;
+/** One note per file: the total comes from the folder, so a new lot of certifications does not touch this test. */
+const certificacoes = readdirSync(`${content}/pt-BR/certifications`).filter((f) => f.endsWith('.md')).length;
 const ctxOf = (locale: 'pt-BR' | 'en'): Ctx => {
   const index = new SiteIndex(locale, loadContent(content, locale).entities);
   return {
@@ -46,11 +49,11 @@ describe('Area Jornadas_e_Competencias (Requirement 12)', () => {
   it('lists the three groups with the total of each one (Requirement 12.1)', () => {
     expect(ctx.index.ofTipo('jornada')).toHaveLength(7);
     expect(ctx.index.ofTipo('competencia')).toHaveLength(4);
-    expect(ctx.index.ofTipo('certificacao')).toHaveLength(50);
+    expect(ctx.index.ofTipo('certificacao')).toHaveLength(certificacoes);
     for (const [secao, total] of [
       ['jornadas', 7],
       ['competencias', 4],
-      ['certificacoes', 50],
+      ['certificacoes', certificacoes],
     ] as const) {
       expect(html).toContain(`data-jornadas-secao="${secao}" data-jornadas-total="${total}"`);
     }
@@ -82,9 +85,9 @@ describe('Area Jornadas_e_Competencias (Requirement 12)', () => {
 
   it('marks every certification not cited by a jornada or competência with "sem jornada" (Requirement 12.8)', () => {
     const certificados = [...html.matchAll(/<li data-jornadas-item data-tipo="certificacao"[^>]*>/g)];
-    expect(certificados).toHaveLength(50);
+    expect(certificados).toHaveLength(certificacoes);
     // The explicit relations are a future specification: today every certification carries the marker.
-    expect(html.match(/class="badge">sem jornada</g)).toHaveLength(50);
+    expect(html.match(/class="badge">sem jornada</g)).toHaveLength(certificacoes);
     expect(html).not.toContain('Citada por');
     expect(html).toContain('relação futura');
   });
@@ -112,7 +115,7 @@ describe('Area Jornadas_e_Competencias (Requirement 12)', () => {
   it('carries the searchable text and the counts the island reads, in both locales', () => {
     for (const locale of ['pt-BR', 'en'] as const) {
       const page = String(renderJourneys(ctxOf(locale)));
-      expect((page.match(/data-jornadas-item /g) ?? []).length, locale).toBe(172);
+      expect((page.match(/data-jornadas-item /g) ?? []).length, locale).toBe(122 + certificacoes);
       expect((page.match(/data-jornadas-count/g) ?? []).length, locale).toBe(6);
       // Normalized: no accents, lower case.
       expect(page).toContain('data-q="aws certified cloud practitioner (clf-c02)');
