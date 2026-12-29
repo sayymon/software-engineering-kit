@@ -135,8 +135,8 @@ describe('planted defects', () => {
     [
       'VARIANTE_SEM_FIM',
       (d) => {
-        // Only the feature: in the bug the same cut also takes out steps that other axes use.
-        delete d.demandas.find((x: D) => x.id === 'bug').eixos_aceitos;
+        // Only the feature: in other demands the same cut also takes out steps that other axes use.
+        for (const x of d.demandas) if (x.id !== 'feature') delete x.eixos_aceitos;
         opcao(d, 'ia_produto', 'sem_ia').deltas.push({ responde: 'com_mon_g1', segue_por: 'com_mon_t2', ...m });
       },
     ],
