@@ -1,0 +1,23 @@
+{
+  "produto": "xray-test-management",
+  "planos": [
+    {
+      "nome": "Nuvem, até 10 usuários",
+      "cobranca": "assinatura",
+      "valorUSD": 10,
+      "unidade": "mes",
+      "observacao": "valor de tabela da loja da Atlassian; exige o Jira, cobrado à parte",
+      "fonte": "https://marketplace.atlassian.com/rest/2/addons/com.xpandit.plugins.xray/pricing/cloud/live",
+      "data": "2026-12-29"
+    },
+    {
+      "nome": "Nuvem, até 100 usuários",
+      "cobranca": "assinatura",
+      "valorUSD": 7.28,
+      "unidade": "usuario-mes",
+      "observacao": "o valor por usuário cai nas faixas maiores",
+      "fonte": "https://marketplace.atlassian.com/rest/2/addons/com.xpandit.plugins.xray/pricing/cloud/live",
+      "data": "2026-12-29"
+    }
+  ]
+}

@@ -18,6 +18,7 @@ Ponto de entrada para quem planeja a carreira: as jornadas dão a ordem do estud
 - [[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]
 - [[jornada_metodologia|Escolhendo a metodologia]]
 - [[jornada_primeiro_projeto_freelance|Primeiro projeto como freelance]]
+- [[jornada_qualidade|Qualidade do primeiro teste ao relatório]]
 - [[jornada_requisitos|Do problema ao requisito pronto]]
 - [[jornada_seguranca|Segurança do código à resposta]]
 - [[jornada_staff|De executor a referência]]

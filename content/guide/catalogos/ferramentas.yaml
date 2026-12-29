@@ -48,6 +48,24 @@ categorias_ferramenta:
     dependencia_fornecedor: baixo
     status: rascunho
     publico: false
+  - id: cf_gestao_de_testes
+    nome: Gestão e relatório de testes
+    categoria_catalogo: gestao_de_testes
+    descricao: "Guarda casos de teste, execuções e defeitos, e mostra o resultado em relatório legível. O backlog de tarefas do time fica em outra categoria."
+    custo: medio
+    beneficio: medio
+    dependencia_fornecedor: medio
+    status: rascunho
+    publico: false
+  - id: cf_teste_em_dispositivo_movel
+    nome: Teste em dispositivo móvel
+    categoria_catalogo: teste_movel
+    descricao: "Testa aplicativos em aparelhos reais, emuladores e simuladores, por toque, gesto e tela."
+    custo: medio
+    beneficio: medio
+    dependencia_fornecedor: medio
+    status: rascunho
+    publico: false
   - id: cf_evals_de_ia
     nome: Evals de IA
     categoria_catalogo: evals_observabilidade

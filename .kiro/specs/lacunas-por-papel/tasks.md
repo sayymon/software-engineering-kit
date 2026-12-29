@@ -7,7 +7,7 @@
 - [ ] 2. Tech Lead: tarefas de [areas/tech-lead.md](areas/tech-lead.md). _Requirement 1_
 - [ ] 3. Arquitetura: tarefas de [areas/arquitetura.md](areas/arquitetura.md). _Requirement 1_
 - [ ] 4. PM: tarefas de [areas/pm.md](areas/pm.md). _Requirement 1_
-- [ ] 5. QA: tarefas de [areas/qa.md](areas/qa.md). _Requirement 1_
+- [x] 5. QA: tarefas de [areas/qa.md](areas/qa.md). _Requirement 1_
 - [ ] 6. Segurança: tarefas de [areas/seguranca.md](areas/seguranca.md). _Requirement 1_
 - [ ] 7. SRE e infraestrutura: tarefas de [areas/sre.md](areas/sre.md). _Requirement 1_
 - [ ] 8. Suporte: tarefas de [areas/suporte.md](areas/suporte.md). _Requirement 1_

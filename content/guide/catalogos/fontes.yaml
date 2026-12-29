@@ -1635,3 +1635,25 @@ fontes:
     papel_no_kit: citada
     status_revisao: revisada
     proxima_revisao: 2027-12-29
+  - id: fowler_testes_nao_deterministicos
+    tipo: artigo
+    titulo: "Eradicating Non-Determinism in Tests"
+    publicador: "Martin Fowler"
+    link: https://martinfowler.com/articles/nonDeterminism.html
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: google_testes_instaveis
+    tipo: artigo
+    titulo: "Flaky Tests at Google and How We Mitigate Them"
+    publicador: "Google Testing Blog"
+    link: https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29

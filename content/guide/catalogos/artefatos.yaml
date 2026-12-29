@@ -909,10 +909,45 @@ artefatos:
     status: rascunho
   - id: plano_de_testes
     nome: Plano de testes
-    descricao: Critérios de aceite ligados aos testes e à pirâmide
-    exemplo: 14 critérios, 144 testes na pirâmide
+    descricao: "Escopo, abordagem, critérios de entrada e de saída, riscos e ambientes, com cada critério de aceite ligado ao seu teste"
+    exemplo: "Escopo: cupom no checkout. Entrada: PRs integrados e massa pronta. Saída: 14 critérios com teste verde e nenhum defeito alto aberto. Risco: fuso horário. Ambiente: QA"
     tipo: documento
     subtipo: plano
+    status: rascunho
+  - id: charter_de_exploracao
+    nome: "Missão da sessão exploratória"
+    descricao: "Uma frase com o que explorar, com que recursos e para descobrir o quê, mais o tempo fixo da sessão"
+    exemplo: "Explorar o cupom no checkout com datas limite e dois fusos, para descobrir recusas sem motivo; 45 minutos"
+    tipo: documento
+    subtipo: plano
+    status: rascunho
+  - id: notas_de_sessao
+    nome: "Notas da sessão exploratória"
+    descricao: "O que foi coberto, os defeitos, as perguntas, os riscos e o que ficou sem ver"
+    exemplo: "Coberto: validade e fuso. 1 defeito (cupom vence um dia antes no fuso do leste). Pergunta: o cupom vale na troca? Não visto: compra por aplicativo"
+    tipo: documento
+    subtipo: registro
+    status: rascunho
+  - id: massa_de_dados_de_teste
+    nome: "Massa de dados de teste"
+    descricao: "Os dados que os testes usam: de onde vêm, como são criados e apagados, e a prova de que nenhum dado pessoal real entrou"
+    exemplo: "40 compradores fictícios gerados por código, um para cada classe de regra; recriados a cada execução"
+    tipo: documento
+    subtipo: registro
+    status: rascunho
+  - id: registro_de_quarentena
+    nome: "Registro de quarentena de testes"
+    descricao: "Testes instáveis fora da suíte que bloqueia: teste, causa provável, dono e prazo para corrigir ou apagar"
+    exemplo: "Checkout com cupom: falha 1 em 12 por espera fixa; dona: Ana; corrigir ou apagar até 14/03"
+    tipo: documento
+    subtipo: registro
+    status: rascunho
+  - id: relatorio_de_teste
+    nome: "Relatório de teste"
+    descricao: "O que foi testado, o que não foi e por quê, defeitos abertos por severidade, riscos que sobraram e a recomendação de liberar ou não"
+    exemplo: "Cobrança e desconto cobertos; aplicativo não testado por falta de aparelho; 0 defeito alto e 2 baixos; recomendação: liberar"
+    tipo: documento
+    subtipo: relatorio
     status: rascunho
   - id: resultado_dos_testes
     nome: Resultado dos testes da feature

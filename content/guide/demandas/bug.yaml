@@ -2012,6 +2012,9 @@ decisoes:
         entradas: [causa_raiz, verificacao_em_producao]
         saidas: [relato_do_bug]
         tecnicas:
+          - tecnica: tec_ciclo_de_vida_do_defeito
+            uso: recomendada
+            porque: "o defeito só fecha depois de verificado por outra pessoa"
           - tecnica: tec_checklist_revisao
             uso: recomendada
             porque: "confere se o ticket tem causa, correção, versão e link"

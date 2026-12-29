@@ -23,7 +23,7 @@
    "item_id": "feat_ent_t3_st6",
    "message": "a entrada 'objetivos_do_pi' de 'feat_ent_t3_st6' não está nas `entradas` da tarefa 'feat_ent_t3' nem nas `saidas` de uma subtarefa anterior",
    "nivel": "aviso",
-   "path": "decisoes[179].subtarefas[5].entradas[0]"
+   "path": "decisoes[180].subtarefas[5].entradas[0]"
   }
  ],
  "ITEM_SEM_USO em artefato": [
@@ -32,7 +32,7 @@
    "item_id": "art_sem_uso",
    "message": "'art_sem_uso' não é referenciado por nenhum nó, subtarefa, raia, estado ou condição (some da aba Catálogo)",
    "nivel": "aviso",
-   "path": "artefatos[265]"
+   "path": "artefatos[270]"
   }
  ],
  "ITEM_SEM_USO em variável": [
@@ -57,7 +57,7 @@
    "item_id": "art_lacuna_saida",
    "message": "'art_lacuna_saida' está sem consumidor: declare quem produz e quem consome (entradas, saídas, condição ou destinatários)",
    "nivel": "aviso",
-   "path": "artefatos[265]"
+   "path": "artefatos[270]"
   }
  ],
  "LACUNA_DE_DADOS sem produtor": [
@@ -73,7 +73,7 @@
    "item_id": "art_lacuna",
    "message": "'art_lacuna' está sem produtor: declare quem produz e quem consome (entradas, saídas, condição ou destinatários)",
    "nivel": "aviso",
-   "path": "artefatos[265]"
+   "path": "artefatos[270]"
   }
  ],
  "SAIDA_NAO_ENTREGUE": [

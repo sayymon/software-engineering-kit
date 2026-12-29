@@ -1132,17 +1132,79 @@ tecnicas:
     descricao: Sessão curta e com objetivo em que a pessoa testa, aprende e decide o próximo teste ao mesmo tempo, procurando variações que a suíte não cobre.
     quando_usar:
     - Validar uma correção e procurar a mesma causa em cenários vizinhos
+    - Depois da suíte verde, para achar o que o roteiro não previu
+    - Antes de automatizar uma jornada nova
     quando_evitar:
     - Substituir o teste automatizado do defeito
     como_aplicar:
-    - Definir a missão da sessão (ex. cupons com datas limite)
+    - Definir a missão da sessão (ex. cupons com datas limite) e o tempo fixo
     - Variar dados, perfis e ordem dos passos
     - Registrar o que foi testado e o que foi encontrado
     resultado_esperado: Lista dos cenários explorados, com os achados virando teste automatizado quando valem.
+    fonte_ids: [istqb_ctfl]
     status: rascunho
     publico: false
     exemplo: Sessão de 30 minutos com cupons vencendo hoje, ontem e amanhã, em dois fusos; nenhum achado novo.
   # RASCUNHO: revisão humana. Técnicas novas dos fluxos bug_ e inc_.
+  - id: tec_dados_de_teste
+    nome: Dados de teste
+    descricao: "Decide de onde vem o dado que o teste usa e garante que cada teste comece do mesmo estado, sem dado pessoal real."
+    quando_usar:
+    - "Teste que depende de cadastro, histórico ou volume"
+    - "Ambiente de teste dividido por mais de uma pessoa"
+    quando_evitar:
+    - "Copiar a base de produção porque é mais rápido"
+    como_aplicar:
+    - "Prefira o dado criado pelo próprio teste e apagado no fim"
+    - "Gere dado fictício quando precisar de volume"
+    - "Use parte da produção só mascarada, pela técnica [[tec_mascaramento_de_dados|Mascaramento de dados pessoais]]"
+    - "Tenha pelo menos um registro para cada classe e limite da regra"
+    resultado_esperado: "Teste que dá o mesmo resultado em qualquer ordem e em qualquer máquina, sem expor ninguém."
+    fonte_ids: [fowler_testes_nao_deterministicos]
+    status: rascunho
+    publico: false
+    exemplo: "Cada teste de cupom cria o seu comprador fictício com 0, 1 ou 2 compras e o apaga no fim."
+  - id: tec_quarentena_de_teste_instavel
+    nome: Quarentena de teste instável
+    glossario: true
+    aliases: ["teste instável"]
+    descricao: "Tira da suíte que bloqueia o teste que ora passa, ora falha com o mesmo código, com dono e prazo para corrigir ou apagar."
+    quando_usar:
+    - "O mesmo código passa e falha sem nenhuma mudança"
+    - "O time já reexecuta a suíte por hábito, até ficar verde"
+    quando_evitar:
+    - "Falha que se repete sempre: é defeito, não instabilidade"
+    - "Quarentena sem prazo, que vira esquecimento"
+    como_aplicar:
+    - "Confirme a instabilidade: reexecute e olhe o histórico do teste"
+    - "Mova o teste para fora da suíte que bloqueia, mas continue rodando"
+    - "Registre a causa provável, o dono e o prazo"
+    - "Limite quantos testes podem ficar em quarentena ao mesmo tempo"
+    - "No prazo, escolha: corrigir agora ou apagar. Não renove em silêncio"
+    resultado_esperado: "Suíte em que vermelho quer dizer defeito, e quarentena pequena que esvazia."
+    fonte_ids: [fowler_testes_nao_deterministicos, google_testes_instaveis]
+    status: rascunho
+    publico: false
+    exemplo: "O teste do checkout falhava 1 em 12 por espera fixa. Foi para a quarentena na segunda e voltou na quinta, esperando pelo elemento."
+  - id: tec_ciclo_de_vida_do_defeito
+    nome: Ciclo de vida do defeito
+    descricao: "Os estados por que um defeito passa, com quem muda cada um: novo, triado, em correção, corrigido, verificado, fechado e, se voltar, reaberto."
+    quando_usar:
+    - "Mais de uma pessoa registra, corrige ou verifica defeitos"
+    - "Defeito fechado que volta sem ninguém notar"
+    quando_evitar:
+    - "Criar estado que ninguém consulta"
+    como_aplicar:
+    - "Novo: quem achou registra com evidência"
+    - "Triado: tem severidade, prioridade e dono, ou foi recusado com o motivo"
+    - "Em correção e corrigido: quem corrige liga o PR e o teste"
+    - "Verificado: outra pessoa confirma, no ambiente certo"
+    - "Fechado: quem reportou foi avisado. Reaberto: voltou, e a causa é analisada de novo"
+    resultado_esperado: "Qualquer pessoa olha o defeito e sabe o que falta e com quem está."
+    fonte_ids: [istqb_ctfl]
+    status: rascunho
+    publico: false
+    exemplo: "O defeito do cupom foi corrigido na terça, mas só fechou na quarta, quando a QA confirmou em homologação e o suporte avisou o cliente."
   - id: tec_incident_command
     nome: Incident Command
     glossario: true
