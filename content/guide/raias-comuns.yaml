@@ -95,6 +95,8 @@ raias:
     publico: false
     entradas:
     - entrega_integrada
+    - ambiente_de_qa
+    - ambiente_efemero
     - criterios_de_aceite
     - requirements_md
     - tem_integracao
@@ -115,6 +117,7 @@ raias:
     - tem_requisito_de_acessibilidade
     - ambiente_de_staging
     - ambiente_de_qa
+    - massa_de_dados_de_teste
     status: rascunho
     publico: false
   - id: com_evl
@@ -1848,8 +1851,11 @@ decisoes:
     - corrige_defeito
     - teste_que_reproduz
     - contrato_de_api
+    - ambiente_de_qa
+    - ambiente_efemero
     saidas:
     - plano_de_testes
+    - massa_de_dados_de_teste
     - testes_de_unidade
     - testes_de_integracao
     - suite_de_regressao_core
@@ -1896,6 +1902,47 @@ decisoes:
             igual: sim
         porque: integração com outro contexto precisa de contrato verificável
       exemplo: 120 unitários, 18 de integração e 6 de contrato; nenhum teste depende da ordem de execução.
+      status: rascunho
+    - id: com_val_t1_st7
+      categorias_ferramenta: [cf_testes_automatizados]
+      rotulo: Escolher os casos de entrada de cada teste
+      papel: qa
+      apoio: [dev]
+      entradas: [criterios_de_aceite, plano_de_testes]
+      saidas: [plano_de_testes]
+      tecnicas:
+      - tecnica: tec_equivalence_partitioning
+        uso: obrigatoria
+        porque: um caso por classe de entrada evita teste repetido
+      - tecnica: tec_boundary_value_analysis
+        uso: obrigatoria
+        porque: os defeitos moram nas bordas
+      - tecnica: tec_pairwise_testing
+        uso: recomendada
+        porque: com muitas combinações de configuração, cobre todos os pares sem testar todas
+      - tecnica: tec_property_based_testing
+        uso: recomendada
+        porque: regra que vale para qualquer entrada é testada com entradas que ninguém pensou
+      - tecnica: tec_fuzzing
+        uso: opcional
+        porque: quando a entrada vem de fora, dado malformado não pode derrubar o serviço
+      exemplo: "Cupom: 0, 1 e 2 compras; vence hoje, ontem e amanhã. Propriedade: o desconto nunca passa do total, para qualquer carrinho."
+      status: rascunho
+    - id: com_val_t1_st6
+      categorias_ferramenta: [cf_testes_automatizados]
+      rotulo: Preparar a massa de dados e o ambiente de teste
+      papel: qa
+      apoio: [dev, engenheiro_de_dados]
+      entradas: [plano_de_testes, ambiente_de_qa, ambiente_efemero]
+      saidas: [massa_de_dados_de_teste]
+      tecnicas:
+      - tecnica: tec_dados_de_teste
+        uso: obrigatoria
+        porque: teste que divide dado com outro falha sem motivo
+      - tecnica: tec_mascaramento_de_dados
+        uso: recomendada
+        porque: dado pessoal de produção só entra mascarado
+      exemplo: "40 compradores fictícios criados por código no ambiente do PR e apagados no fim; nenhum dado real."
       status: rascunho
     - id: com_val_t1_st3
       categorias_ferramenta: [cf_testes_automatizados]
@@ -1968,7 +2015,7 @@ decisoes:
     rotulo: Executar os testes da feature
     condicao: ''
     proximo:
-    - para: com_val_g1
+    - para: com_val_t4
       condicao: ''
     estado: {}
     entradas:
@@ -1978,6 +2025,7 @@ decisoes:
     - entrega_integrada
     - suite_de_regressao_core
     - testes_de_contrato
+    - massa_de_dados_de_teste
     saidas:
     - resultado_dos_testes
     - tentativas_iteracao
@@ -1991,7 +2039,7 @@ decisoes:
       exemplo: 'Pipeline verde em 6 minutos: unitários, integração, contrato, lint e typecheck.'
       status: rascunho
     - id: com_val_t2_st2
-      categorias_ferramenta: [cf_rastreio_de_tarefas]
+      categorias_ferramenta: [cf_gestao_de_testes, cf_rastreio_de_tarefas]
       rotulo: Registrar as falhas com evidência
       papel: qa
       entradas:
@@ -1999,6 +2047,10 @@ decisoes:
       saidas:
       - resultado_dos_testes
       - tentativas_iteracao
+      tecnicas:
+      - tecnica: tec_ciclo_de_vida_do_defeito
+        uso: recomendada
+        porque: cada falha tem um estado e um dono até ser verificada
       exemplo: 'Falha no contrato: campo motivo ausente na recusa; segunda tentativa registrada.'
       status: rascunho
     playbook: pb_com_val_t2
@@ -2008,6 +2060,76 @@ decisoes:
       porque: "responde à pergunta-chave: O pipeline roda em minutos"
     layout:
       coluna: 2
+    status: rascunho
+    publico: true
+  - id: com_val_t4
+    raia: com_val
+    tipo: tarefa
+    categorias_ferramenta:
+    - cf_gestao_de_testes
+    - cf_rastreio_de_tarefas
+    guias_praticos:
+    - escrever_testes
+    rotulo: Explorar a entrega numa sessão com tempo fixo
+    condicao: ''
+    proximo:
+    - para: com_val_g1
+      condicao: ''
+    estado: {}
+    entradas:
+    - entrega_integrada
+    - resultado_dos_testes
+    - massa_de_dados_de_teste
+    saidas:
+    - charter_de_exploracao
+    - notas_de_sessao
+    - relato_do_bug
+    - resultado_dos_testes
+    subtarefas:
+    - id: com_val_t4_st1
+      categorias_ferramenta: [cf_gestao_de_testes]
+      rotulo: Escrever a missão e o tempo da sessão
+      papel: qa
+      apoio: [pm]
+      entradas: [entrega_integrada, resultado_dos_testes]
+      saidas: [charter_de_exploracao]
+      tecnicas:
+      - tecnica: tec_teste_exploratorio
+        uso: obrigatoria
+        porque: sem missão, a sessão vira clicar por aí
+      - tecnica: tec_risk_based_testing
+        uso: recomendada
+        porque: a missão mira onde a falha custa mais
+      exemplo: "Explorar o cupom com datas limite e dois fusos, para descobrir recusas sem motivo; 45 minutos."
+      status: rascunho
+    - id: com_val_t4_st2
+      categorias_ferramenta: [cf_gestao_de_testes]
+      rotulo: Explorar e anotar o que foi visto
+      papel: qa
+      entradas: [charter_de_exploracao, massa_de_dados_de_teste]
+      saidas: [notas_de_sessao]
+      tecnicas:
+      - tecnica: tec_teste_exploratorio
+        uso: obrigatoria
+        porque: cada achado decide o próximo teste
+      exemplo: "Em 45 minutos: validade e fuso cobertos, 1 defeito, 1 pergunta para a PM; compra pelo aplicativo ficou sem ver."
+      status: rascunho
+    - id: com_val_t4_st3
+      categorias_ferramenta: [cf_rastreio_de_tarefas]
+      rotulo: Registrar os defeitos e transformar o que vale em teste
+      papel: qa
+      apoio: [dev]
+      entradas: [notas_de_sessao]
+      saidas: [relato_do_bug, resultado_dos_testes]
+      tecnicas:
+      - tecnica: tec_ciclo_de_vida_do_defeito
+        uso: recomendada
+        porque: defeito sem registro volta na próxima entrega
+      exemplo: "Defeito do fuso é desta entrega e reprova o gate; o desalinhamento antigo do botão vira bug no backlog."
+      status: rascunho
+    playbook: pb_com_val_t4
+    layout:
+      coluna: 3
     status: rascunho
     publico: true
   - id: com_val_g1
@@ -2027,10 +2149,11 @@ decisoes:
     entradas:
     - resultado_dos_testes
     - tentativas_iteracao
+    - notas_de_sessao
     papel: qa
     playbook: pb_com_val_g1
     layout:
-      coluna: 3
+      coluna: 4
     indispensavel: "Sem teste passando, ninguém sabe se a entrega funciona."
     status: rascunho
     publico: false
@@ -2084,7 +2207,7 @@ decisoes:
       uso: recomendada
       porque: "responde à pergunta-chave: O teste novo falha antes da correção"
     layout:
-      coluna: 4
+      coluna: 5
     status: rascunho
     publico: true
   - id: com_val_e1
@@ -2099,7 +2222,7 @@ decisoes:
     - resultado_dos_testes
     playbook: pb_com_val_e1
     layout:
-      coluna: 5
+      coluna: 6
     status: rascunho
     publico: false
   - id: com_val_e2
@@ -2114,7 +2237,7 @@ decisoes:
     - resultado_dos_testes
     playbook: pb_com_val_e2
     layout:
-      coluna: 5
+      coluna: 6
     status: rascunho
     publico: false
   - id: com_e2e_s0
@@ -2171,6 +2294,7 @@ decisoes:
     - entrega_integrada
     - tem_requisito_de_acessibilidade
     saidas:
+    - notas_de_sessao
     - jornadas_criticas
     - testes_e2e
     subtarefas:
@@ -2184,15 +2308,31 @@ decisoes:
       - jornadas_criticas
       exemplo: 'Jornadas: compra recorrente com cupom e compra com cupom recusado.'
       status: rascunho
+    - id: com_e2e_t1_st5
+      categorias_ferramenta: [cf_gestao_de_testes]
+      rotulo: Explorar a jornada antes de automatizar
+      papel: qa
+      entradas: [jornadas_criticas, entrega_integrada]
+      saidas: [notas_de_sessao]
+      tecnicas:
+      - tecnica: tec_teste_exploratorio
+        uso: obrigatoria
+        porque: automatizar uma jornada que ninguém percorreu fixa o caminho errado
+      exemplo: "20 minutos no checkout: voltar uma tela apaga o cupom. O caso entra nos cenários automatizados."
+      status: rascunho
     - id: com_e2e_t1_st2
       categorias_ferramenta: [cf_testes_automatizados]
       rotulo: Escrever os cenários de ponta a ponta
       papel: qa
       entradas:
       - jornadas_criticas
+      - notas_de_sessao
       saidas:
       - testes_e2e
       tecnicas:
+      - tecnica: tec_pairwise_testing
+        uso: recomendada
+        porque: navegador, aparelho e idioma dão combinações demais; os pares bastam
       - tecnica: tec_bdd_gherkin
         uso: recomendada
         porque: cenários em linguagem do negócio deixam a jornada legível
@@ -2259,11 +2399,30 @@ decisoes:
     - testes_e2e
     - ambiente_de_staging
     - ambiente_de_qa
+    - massa_de_dados_de_teste
     saidas:
     - resultado_e2e
+    - registro_de_quarentena
+    - massa_de_dados_de_teste
     subtarefas:
+    - id: com_e2e_t2_st3
+      categorias_ferramenta: [cf_testes_automatizados]
+      rotulo: Preparar a massa de dados das jornadas
+      papel: qa
+      apoio: [dev]
+      entradas: [testes_e2e, ambiente_de_qa, massa_de_dados_de_teste]
+      saidas: [massa_de_dados_de_teste]
+      tecnicas:
+      - tecnica: tec_dados_de_teste
+        uso: obrigatoria
+        porque: jornada que depende do dado da anterior falha em cadeia
+      - tecnica: tec_mascaramento_de_dados
+        uso: recomendada
+        porque: dado pessoal de produção só entra mascarado
+      exemplo: "Cada jornada cria o seu comprador e o apaga; as 6 rodam em qualquer ordem."
+      status: rascunho
     - id: com_e2e_t2_st1
-      categorias_ferramenta: [cf_testes_automatizados, cf_integracao_e_entrega_continuas]
+      categorias_ferramenta: [cf_testes_automatizados, cf_integracao_e_entrega_continuas, cf_teste_em_dispositivo_movel]
       rotulo: Rodar os cenários no ambiente integrado
       papel: qa
       saidas:
@@ -2280,7 +2439,12 @@ decisoes:
       - resultado_e2e
       saidas:
       - resultado_e2e
-      exemplo: Falha intermitente por espera fixa trocada por espera do elemento; cenário estável.
+      - registro_de_quarentena
+      tecnicas:
+      - tecnica: tec_quarentena_de_teste_instavel
+        uso: obrigatoria
+        porque: o teste instável sai do caminho com dono e prazo, em vez de ser reexecutado até passar
+      exemplo: Falha intermitente por espera fixa trocada por espera do elemento; cenário estável. O que não deu para corrigir na hora foi para a quarentena, com dono e prazo de uma semana.
       status: rascunho
     playbook: pb_com_e2e_t2
     layout:
@@ -5621,6 +5785,18 @@ playbooks:
     perguntas_chave: [pq_com_val_t2_1]
     status: rascunho
     publico: true
+  - id: pb_com_val_t4
+    exemplo: "Sessão de 45 minutos sobre cupom e fuso: 1 defeito desta entrega, 1 bug antigo para o backlog e 1 pergunta para a PM."
+    resumo: 'Os testes provam o que alguém previu. A sessão procura o que ninguém previu, com missão, tempo fixo e notas.'
+    perguntas_chave: [pq_com_val_t4_1, pq_com_val_t4_2]
+    fazer:
+    - "Com a suíte vermelha, pule a sessão e siga para o gate: corrija primeiro"
+    - "Escreva também o que não deu tempo de ver"
+    - "Defeito desta entrega reprova o gate; defeito antigo vira bug no backlog"
+    evitar:
+    - "Repetir na mão o que a suíte já cobre"
+    status: rascunho
+    publico: true
   - id: pb_com_val_g1
     resumo: 'Até 3 tentativas com TDD: a falha vira teste antes da correção. Na terceira, a raia devolve «Testes reprovados depois de 3 tentativas» para a análise da causa.'
     perguntas_chave: [pq_com_val_g1_1]
@@ -5668,6 +5844,11 @@ playbooks:
   - id: pb_com_e2e_t2
     exemplo: "2 jornadas, 6 cenários, todos verdes em homologação. Falha intermitente por espera fixa trocada por espera do elemento; cenário estável."
     resumo: Executar os testes E2E em ambiente integrado. Poucos testes de ponta a ponta, só das jornadas críticas, para a suíte continuar rápida e confiável.
+    fazer:
+    - "No prazo da quarentena, escolha: corrigir agora ou apagar o teste"
+    evitar:
+    - "Reexecutar até ficar verde"
+    - "Renovar o prazo da quarentena em silêncio"
     status: rascunho
     publico: true
   - id: pb_com_e2e_g2
@@ -6918,6 +7099,20 @@ perguntas:
     registra_em: [resultado_dos_testes]
     texto: "O pipeline roda em minutos?"
     depende_de: [com_val_t2]
+    status: rascunho
+    publico: true
+  - id: pq_com_val_t4_1
+    responde_com: [tec_teste_exploratorio]
+    registra_em: [charter_de_exploracao]
+    texto: "O que esta sessão quer descobrir, e em quanto tempo?"
+    depende_de: [com_val_t4]
+    status: rascunho
+    publico: true
+  - id: pq_com_val_t4_2
+    responde_com: [tec_teste_exploratorio]
+    registra_em: [notas_de_sessao]
+    texto: "O que ficou sem ver, e qual é o risco disso?"
+    depende_de: [com_val_t4]
     status: rascunho
     publico: true
   - id: pq_com_val_g1_1

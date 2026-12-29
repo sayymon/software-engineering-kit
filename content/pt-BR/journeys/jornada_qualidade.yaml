@@ -1,0 +1,66 @@
+id: jornada_qualidade
+tipo: jornada
+papeis:
+  - "[[qa|QA]]"
+  - "[[dev|Dev]]"
+nome: Qualidade do primeiro teste ao relatório
+descricao: Dos fundamentos de teste à recomendação de liberar, passando por automação, exploração e teste de IA
+publico: false
+cargoDestino:
+  cargo: "[[analista_de_testes|Analista de testes]]"
+  nivel: pleno
+etapas:
+  - id: fundamentos
+    titulo: Fundamentos de teste
+    descricao: "Entenda o que cada nível de teste prova e como escolher poucos casos que valem por muitos."
+    itens:
+      - "[[teoria_de_testes|Teoria de testes]]"
+      - "[[tec_piramide_de_testes|Pirâmide de testes]]"
+      - "[[tec_testing_trophy|Troféu de testes]]"
+      - "[[tec_equivalence_partitioning|Partição de equivalência]]"
+      - "[[tec_boundary_value_analysis|Análise de valor limite]]"
+  - id: automacao
+    titulo: Automação
+    descricao: "Automatize da base para o topo: unidade, contrato entre sistemas e poucas jornadas completas."
+    itens:
+      - "[[escrever_testes|Como escrever testes]]"
+      - "[[tec_tdd|TDD]]"
+      - "[[tec_contract_testing|Teste de contrato]]"
+      - "[[frameworks_testes|Frameworks de teste]]"
+      - "[[tec_dados_de_teste|Dados de teste]]"
+  - id: exploracao
+    titulo: Exploração
+    descricao: "Procure o que ninguém previu, com missão, tempo fixo e notas."
+    itens:
+      - "[[tec_teste_exploratorio|Teste exploratório]]"
+      - "[[charter_de_exploracao|Missão da sessão exploratória]]"
+      - "[[notas_de_sessao|Notas da sessão exploratória]]"
+  - id: gestao
+    titulo: Gestão de teste
+    descricao: "Combine antes o que entra e o que libera, acompanhe cada defeito e escreva a recomendação."
+    itens:
+      - "[[tec_risk_based_testing|Teste baseado em risco]]"
+      - "[[plano_de_testes|Plano de testes]]"
+      - "[[tec_ciclo_de_vida_do_defeito|Ciclo de vida do defeito]]"
+      - "[[relatorio_de_teste|Relatório de teste]]"
+      - "[[gestao_de_testes|Ferramentas de gestão e relatório de testes]]"
+  - id: continua
+    titulo: Qualidade contínua
+    descricao: "Mantenha a suíte confiável: sem teste instável e com testes que falham quando a regra muda."
+    itens:
+      - "[[tec_quarentena_de_teste_instavel|Quarentena de teste instável]]"
+      - "[[tec_mutation_testing|Teste de mutação]]"
+      - "[[tec_property_based_testing|Teste baseado em propriedades]]"
+  - id: ia
+    titulo: Teste de IA
+    descricao: "Avalie um sistema que não responde sempre igual e teste os ataques próprios dele."
+    itens:
+      - "[[tec_evals|Evals]]"
+      - "[[avaliar_modelo_ou_prompt|Como avaliar um modelo ou um prompt]]"
+      - "[[prompt_injection|Injeção de prompt]]"
+certificacoes:
+  - "[[istqb_certified_tester_foundation_level_ctfl|ISTQB CTFL]]"
+  - "[[istqb_ctal_test_analyst|ISTQB CTAL Test Analyst]]"
+  - "[[istqb_ctal_test_automation_engineering|ISTQB CTAL Test Automation Engineering]]"
+competencias:
+  - "[[competencia_fundamentos|Fundamentos]]"

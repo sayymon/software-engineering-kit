@@ -1132,17 +1132,79 @@ tecnicas:
     descricao: Sessão curta e com objetivo em que a pessoa testa, aprende e decide o próximo teste ao mesmo tempo, procurando variações que a suíte não cobre.
     quando_usar:
     - Validar uma correção e procurar a mesma causa em cenários vizinhos
+    - Depois da suíte verde, para achar o que o roteiro não previu
+    - Antes de automatizar uma jornada nova
     quando_evitar:
     - Substituir o teste automatizado do defeito
     como_aplicar:
-    - Definir a missão da sessão (ex. cupons com datas limite)
+    - Definir a missão da sessão (ex. cupons com datas limite) e o tempo fixo
     - Variar dados, perfis e ordem dos passos
     - Registrar o que foi testado e o que foi encontrado
     resultado_esperado: Lista dos cenários explorados, com os achados virando teste automatizado quando valem.
+    fonte_ids: [istqb_ctfl]
     status: rascunho
     publico: false
     exemplo: Sessão de 30 minutos com cupons vencendo hoje, ontem e amanhã, em dois fusos; nenhum achado novo.
   # RASCUNHO: revisão humana. Técnicas novas dos fluxos bug_ e inc_.
+  - id: tec_dados_de_teste
+    nome: Dados de teste
+    descricao: "Decide de onde vem o dado que o teste usa e garante que cada teste comece do mesmo estado, sem dado pessoal real."
+    quando_usar:
+    - "Teste que depende de cadastro, histórico ou volume"
+    - "Ambiente de teste dividido por mais de uma pessoa"
+    quando_evitar:
+    - "Copiar a base de produção porque é mais rápido"
+    como_aplicar:
+    - "Prefira o dado criado pelo próprio teste e apagado no fim"
+    - "Gere dado fictício quando precisar de volume"
+    - "Use parte da produção só mascarada, pela técnica [[tec_mascaramento_de_dados|Mascaramento de dados pessoais]]"
+    - "Tenha pelo menos um registro para cada classe e limite da regra"
+    resultado_esperado: "Teste que dá o mesmo resultado em qualquer ordem e em qualquer máquina, sem expor ninguém."
+    fonte_ids: [fowler_testes_nao_deterministicos]
+    status: rascunho
+    publico: false
+    exemplo: "Cada teste de cupom cria o seu comprador fictício com 0, 1 ou 2 compras e o apaga no fim."
+  - id: tec_quarentena_de_teste_instavel
+    nome: Quarentena de teste instável
+    glossario: true
+    aliases: ["teste instável"]
+    descricao: "Tira da suíte que bloqueia o teste que ora passa, ora falha com o mesmo código, com dono e prazo para corrigir ou apagar."
+    quando_usar:
+    - "O mesmo código passa e falha sem nenhuma mudança"
+    - "O time já reexecuta a suíte por hábito, até ficar verde"
+    quando_evitar:
+    - "Falha que se repete sempre: é defeito, não instabilidade"
+    - "Quarentena sem prazo, que vira esquecimento"
+    como_aplicar:
+    - "Confirme a instabilidade: reexecute e olhe o histórico do teste"
+    - "Mova o teste para fora da suíte que bloqueia, mas continue rodando"
+    - "Registre a causa provável, o dono e o prazo"
+    - "Limite quantos testes podem ficar em quarentena ao mesmo tempo"
+    - "No prazo, escolha: corrigir agora ou apagar. Não renove em silêncio"
+    resultado_esperado: "Suíte em que vermelho quer dizer defeito, e quarentena pequena que esvazia."
+    fonte_ids: [fowler_testes_nao_deterministicos, google_testes_instaveis]
+    status: rascunho
+    publico: false
+    exemplo: "O teste do checkout falhava 1 em 12 por espera fixa. Foi para a quarentena na segunda e voltou na quinta, esperando pelo elemento."
+  - id: tec_ciclo_de_vida_do_defeito
+    nome: Ciclo de vida do defeito
+    descricao: "Os estados por que um defeito passa, com quem muda cada um: novo, triado, em correção, corrigido, verificado, fechado e, se voltar, reaberto."
+    quando_usar:
+    - "Mais de uma pessoa registra, corrige ou verifica defeitos"
+    - "Defeito fechado que volta sem ninguém notar"
+    quando_evitar:
+    - "Criar estado que ninguém consulta"
+    como_aplicar:
+    - "Novo: quem achou registra com evidência"
+    - "Triado: tem severidade, prioridade e dono, ou foi recusado com o motivo"
+    - "Em correção e corrigido: quem corrige liga o PR e o teste"
+    - "Verificado: outra pessoa confirma, no ambiente certo"
+    - "Fechado: quem reportou foi avisado. Reaberto: voltou, e a causa é analisada de novo"
+    resultado_esperado: "Qualquer pessoa olha o defeito e sabe o que falta e com quem está."
+    fonte_ids: [istqb_ctfl]
+    status: rascunho
+    publico: false
+    exemplo: "O defeito do cupom foi corrigido na terça, mas só fechou na quarta, quando a QA confirmou em homologação e o suporte avisou o cliente."
   - id: tec_incident_command
     nome: Incident Command
     glossario: true
@@ -1311,11 +1373,43 @@ tecnicas:
     descricao: 'Mensagens padronizadas por severidade: impacto, estado atual e próxima atualização.'
     quando_usar:
     - Qualquer incidente com público afetado
+    - Serviço que voltou, mas ainda está em observação
     quando_evitar:
     - Mensagens técnicas demais para o negócio
+    como_aplicar:
+    - "Separe os públicos: a PM fala com a liderança e os times, e o suporte fala com o cliente"
+    - "Investigando: diga o efeito que a pessoa sente e que o time está vendo"
+    - "Identificado: diga o que está sendo feito, sem prometer hora"
+    - "Monitorando: diga que voltou e que segue em observação"
+    - "Resolvido: diga quanto durou, quem foi afetado e se é preciso fazer algo"
+    - "Mantenha a cadência da severidade (30 minutos no SEV1, 60 no SEV2) e diga a hora da próxima mensagem"
+    - "Não diga causa que ainda é palpite, nome de culpado, detalhe de infraestrutura nem dado pessoal"
+    resultado_esperado: "Cliente que sabe o que está acontecendo sem precisar perguntar."
+    fonte_ids: [atlassian_incident_handbook, pagerduty_incident_response]
     status: rascunho
     publico: false
     exemplo: 'Atualização a cada 30 minutos no SEV1: impacto, o que está sendo feito e a próxima atualização.'
+  - id: tec_coleta_de_relato
+    nome: Coleta de relato com o cliente
+    descricao: "Perguntas simples para entender o que aconteceu com o cliente, sem termo técnico e sem pedir dado que não se deve pedir."
+    quando_usar:
+    - "Cliente relata que algo não funciona"
+    - "Faltam dados para reproduzir o problema"
+    quando_evitar:
+    - "Suspeita de invasão ou de dados expostos: acione a segurança na hora, sem pedir prova"
+    como_aplicar:
+    - "O que você estava tentando fazer, e o que esperava que acontecesse? (resultado esperado do relato)"
+    - "O que aconteceu? Se apareceu mensagem, copie o texto ou mande uma foto da tela (resultado observado)"
+    - "Quando foi, mesmo que aproximado? Em qual aparelho e navegador, se souber? (ambiente do bug)"
+    - "Acontece toda vez ou só às vezes? Consegue repetir agora? (passos)"
+    - "Outras pessoas também têm o problema? Conseguiu terminar de outro jeito? Isso impede você de trabalhar, vender ou pagar? (impacto)"
+    - "Qual o número do pedido, do protocolo ou da conta afetada? (como achar o caso)"
+    - "Nunca peça senha, código de verificação nem número completo de cartão ou documento. Registre dado pessoal mascarado"
+    - "Versão exata, flags e logs quem busca é o time, não o cliente"
+    resultado_esperado: "Relato que o time consegue reproduzir sem voltar a perguntar."
+    status: rascunho
+    publico: false
+    exemplo: "Ao tocar em pagar, a tela fica branca. Desde ontem à noite, no celular, toda vez. Pelo computador funcionou. Pedido 98213."
   - id: tec_matriz_severidade
     nome: Matriz de severidade
     glossario: true
@@ -1538,6 +1632,14 @@ tecnicas:
     quando_evitar:
     - Incidentes sem impacto visível
     - Publicar detalhes técnicos que confundem o cliente
+    como_aplicar:
+    - "Liste as partes que o cliente reconhece, como entrar, pagar e receber, e não os nomes dos serviços"
+    - "Dê a cada parte um estado: funcionando, lento, com falha em parte ou fora do ar"
+    - "Hospede a página fora da infraestrutura que ela acompanha, para não cair junto"
+    - "Deixe a pessoa assinar os avisos"
+    - "Use a mesma fase e a mesma cadência do comunicado do incidente"
+    resultado_esperado: "Menos chamados repetidos durante o incidente, porque a resposta está num lugar só."
+    fonte_ids: [atlassian_incident_handbook]
     status: rascunho
     publico: false
     exemplo: 'Página de status atualizada: lentidão no checkout, causa em investigação, próxima atualização em 30 minutos.'
@@ -2692,8 +2794,66 @@ tecnicas:
     - Gere soluções para a oportunidade
     - Teste a mais barata
     resultado_esperado: Solução conectada a resultado e oportunidade.
+    fonte_ids: [producttalk_arvore]
     status: rascunho
     publico: false
+  - id: tec_entrevista_com_usuario
+    nome: Entrevista com pessoa usuária
+    descricao: "Conversa com roteiro curto em que quem usa conta o que fez da última vez, para o time entender o problema antes da solução."
+    quando_usar:
+    - "Necessidade que veio de quem usa, ou de alguém falando por essa pessoa"
+    - "Dúvida sobre por que as pessoas fazem o que os números mostram"
+    quando_evitar:
+    - "Perguntar se a pessoa usaria uma ideia: a resposta educada é sim"
+    - "Dúvida sobre facilidade de uso de uma tela pronta (use o teste de usabilidade)"
+    como_aplicar:
+    - "Prepare: escreva o que quer aprender e quem tem essa vivência"
+    - "Roteiro: poucas perguntas abertas sobre a última vez que aconteceu"
+    - "Execute: ouça mais do que fala e peça o exemplo concreto"
+    - "Peça autorização para gravar e guarde só o necessário"
+    - "Sintetize no mesmo dia: fatos, falas e oportunidades"
+    resultado_esperado: "Oportunidades escritas com o fato que as sustenta, prontas para comparar."
+    fonte_ids: [nng_entrevistas, producttalk_descoberta]
+    status: rascunho
+    publico: false
+    exemplo: "Me conte a última vez que comprou de novo do mesmo criador. A pessoa abriu o e-mail antigo para achar o cupom."
+  - id: tec_teste_de_usabilidade
+    nome: Teste de usabilidade
+    descricao: "Observa pessoas tentando fazer uma tarefa real na interface ou no protótipo, para achar onde elas travam."
+    quando_usar:
+    - "Protótipo pronto, antes de escrever o requisito"
+    - "Tela em produção com abandono sem explicação"
+    quando_evitar:
+    - "Descobrir se o problema existe (use a entrevista)"
+    - "Comparar duas versões com número (use um experimento)"
+    como_aplicar:
+    - "Prepare: escolha as tarefas que mais importam e pessoas do público real"
+    - "Roteiro: descreva o objetivo, sem ensinar o caminho"
+    - "Execute: peça para pensar em voz alta e não ajude"
+    - "Anote onde a pessoa parou, voltou ou errou"
+    - "Sintetize: o problema, quantas pessoas tiveram e a gravidade"
+    resultado_esperado: "Lista de problemas por gravidade, com o ajuste de cada um."
+    fonte_ids: [nng_teste_de_usabilidade]
+    status: rascunho
+    publico: false
+    exemplo: "5 pessoas tentam aplicar o cupom no protótipo; 3 procuram o campo depois do pagamento. O campo muda de lugar."
+  - id: tec_criterio_de_parada
+    nome: Critério de parada
+    descricao: "Escreve, antes de lançar, qual resultado leva a seguir, a iterar, a pivotar ou a encerrar."
+    quando_usar:
+    - "Aposta de produto com meta e janela de validação"
+    - "Time que sempre acha um motivo para continuar"
+    quando_evitar:
+    - "Obrigação legal ou contratual, que não se encerra pelo número"
+    como_aplicar:
+    - "Escolha a métrica principal e a janela"
+    - "Escreva o número que confirma, o que pede ajuste e o que encerra"
+    - "Combine com quem paga pela iniciativa"
+    - "No fim da janela, compare e decida; não mude o limiar depois de ver o número"
+    resultado_esperado: "Decisão tomada pelo combinado, e não pelo apego ao que já foi feito."
+    status: rascunho
+    publico: false
+    exemplo: "Recompra de 20% ou mais: segue. De 18,5% a 20%: iterar. Abaixo disso em 4 semanas: rever a hipótese ou encerrar."
   - id: tec_guardrail_metrics
     nome: Métricas de guardrail
     descricao: 'Define indicadores que não podem piorar durante experimento ou liberação, além da métrica principal.'

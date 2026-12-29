@@ -145,19 +145,25 @@ Conferido no conteúdo em 2026-12-04:
 
 ## Tarefas
 
-- [ ] U.1 Variáveis `origem_da_deteccao` e `fase_do_comunicado` e artefato `relatos_agrupados`. Pronto quando `npm run validate` passa e as variáveis aparecem no `estado` de `inc_orq_s0`. _Requirements U1, U3_
-- [ ] U.2 Técnica `tec_coleta_de_relato` com as perguntas, o que nunca pedir e o mapa para os campos do relato, citada em `bug_rep_t1_st1` e `bug_rep_t2_st2`. A descrição de `bug_rep_t1_st1` fica sem "flags ativas". Pronto quando o check `nivel` passa e a técnica aparece no painel das duas subtarefas. _Requirement U7_
-- [ ] U.3 Triagem do incidente por relatos: subtarefa do suporte em `inc_tri_t1`, entradas, rótulo de `inc_tri_s0`, playbooks de `inc_tri_t1` e `inc_tri_g1` e ligação `aciona` em `bug_rep_t1`. Pronto quando o diagrama do bug mostra a ligação para o incidente, o painel de `inc_tri_t1` mostra o suporte como responsável e `npm run guide:expected` foi revisado. _Requirement U1_
-- [ ] U.4 Comunicado ao cliente por severidade em `inc_com_t1`, `inc_com_t2` e `inc_com_t3`, rótulo interno em `inc_com_t1_st2` e duas subtarefas em `inc_enc_t2`. Pronto quando o suporte é responsável em quatro passos do incidente a mais do que hoje e o `relatorio:fluxos` não perde nada. _Requirement U2_
-- [ ] U.5 Fases identificado e monitorando em `inc_mit_t1` e `inc_mit_t2`, com a volta de fase prevista no playbook de `inc_mit_g2`. Pronto quando as quatro fases aparecem em ordem num percurso SEV1 do diagrama. _Requirement U3_
-- [ ] U.6 `como_aplicar`, `resultado_esperado`, `quando_usar` e fontes de `tec_comunicacao_incidente` e `tec_status_page`, e as duas técnicas entregues ao lote da `sessao-editorial`. Pronto quando as duas cumprem as regras automáticas da `sessao-editorial`. _Requirement U4_
-- [ ] U.7 Avisos do bug: variantes de `resposta_ao_relator`, subtarefa de recebimento em `bug_rep_t1`, `bug_rep_t3` com playbook e subtarefa em `bug_tri_t4`. Pronto quando os três avisos aparecem no painel e `bug_rep_g2` "não" passa por `bug_rep_t3`. _Requirement U5_
-- [ ] U.8 Fechamento do bug: `bug_ent_t6_st2` com o dev e o suporte informado, subtarefa nova do suporte, `aviso_de_correcao` ajustado e `pb_bug_ent_t6` sem "reporter". Feito junto com a tarefa 7.4 de `correcoes-da-avaliacao` para não haver duas mudanças no mesmo nó. Pronto quando o check de D30 (rótulo que avisa o próprio responsável) passa. _Requirement U6_
-- [ ] U.9 Categoria `cf_suporte_e_atendimento` em `bug_rep_t2_st2` e nas subtarefas novas. Pronto quando nenhuma subtarefa com `papel: suporte` que fala com cliente usa `cf_comunicacao_da_equipe`. _Requirement U9_
-- [ ] U.10 Nota "bug, incidente ou pedido de melhoria" com a tabela, os sinais de incidente e os links para `bug_tri_g1`, `bug_tri_g2`, `bug_tri_g7`, `inc_tri_g1` e `tec_coleta_de_relato`, com `npm run ids:lock`. Pronto quando a página existe e cada linha leva ao nó certo. _Requirement U8_
-- [ ] U.11 `npm run validate`, `npm run test:area -- flows`, `npm run guide:expected` revisado e a suíte completa antes do PR. _Requirement U10_
+- [x] U.1 Variáveis `origem_da_deteccao` e `fase_do_comunicado` e artefato `relatos_agrupados`. Pronto quando `npm run validate` passa e as variáveis aparecem no `estado` de `inc_orq_s0`. _Requirements U1, U3_
+- [x] U.2 Técnica `tec_coleta_de_relato` com as perguntas, o que nunca pedir e o mapa para os campos do relato, citada em `bug_rep_t1_st1` e `bug_rep_t2_st2`. A descrição de `bug_rep_t1_st1` fica sem "flags ativas". Pronto quando o check `nivel` passa e a técnica aparece no painel das duas subtarefas. _Requirement U7_
+- [x] U.3 Triagem do incidente por relatos: subtarefa do suporte em `inc_tri_t1`, entradas, rótulo de `inc_tri_s0`, playbooks de `inc_tri_t1` e `inc_tri_g1` e ligação `aciona` em `bug_rep_t1`. Pronto quando o diagrama do bug mostra a ligação para o incidente, o painel de `inc_tri_t1` mostra o suporte como responsável e `npm run guide:expected` foi revisado. _Requirement U1_
+- [x] U.4 Comunicado ao cliente por severidade em `inc_com_t1`, `inc_com_t2` e `inc_com_t3`, rótulo interno em `inc_com_t1_st2` e duas subtarefas em `inc_enc_t2`. Pronto quando o suporte é responsável em quatro passos do incidente a mais do que hoje e o `relatorio:fluxos` não perde nada. _Requirement U2_
+- [x] U.5 Fases identificado e monitorando em `inc_mit_t1` e `inc_mit_t2`, com a volta de fase prevista no playbook de `inc_mit_g2`. Pronto quando as quatro fases aparecem em ordem num percurso SEV1 do diagrama. _Requirement U3_
+- [x] U.6 `como_aplicar`, `resultado_esperado`, `quando_usar` e fontes de `tec_comunicacao_incidente` e `tec_status_page`, e as duas técnicas entregues ao lote da `sessao-editorial`. Pronto quando as duas cumprem as regras automáticas da `sessao-editorial`. _Requirement U4_
+- [x] U.7 Avisos do bug: variantes de `resposta_ao_relator`, subtarefa de recebimento em `bug_rep_t1`, `bug_rep_t3` com playbook e subtarefa em `bug_tri_t4`. Pronto quando os três avisos aparecem no painel e `bug_rep_g2` "não" passa por `bug_rep_t3`. _Requirement U5_
+- [x] U.8 Fechamento do bug: `bug_ent_t6_st2` com o dev e o suporte informado, subtarefa nova do suporte, `aviso_de_correcao` ajustado e `pb_bug_ent_t6` sem "reporter". Feito junto com a tarefa 7.4 de `correcoes-da-avaliacao` para não haver duas mudanças no mesmo nó. Pronto quando o check de D30 (rótulo que avisa o próprio responsável) passa. _Requirement U6_
+- [x] U.9 Categoria `cf_suporte_e_atendimento` em `bug_rep_t2_st2` e nas subtarefas novas. Pronto quando nenhuma subtarefa com `papel: suporte` que fala com cliente usa `cf_comunicacao_da_equipe`. _Requirement U9_
+- [x] U.10 Nota "bug, incidente ou pedido de melhoria" com a tabela, os sinais de incidente e os links para `bug_tri_g1`, `bug_tri_g2`, `bug_tri_g7`, `inc_tri_g1` e `tec_coleta_de_relato`, com `npm run ids:lock`. Pronto quando a página existe e cada linha leva ao nó certo. _Requirement U8_
+- [x] U.11 `npm run validate`, `npm run test:area -- flows`, `npm run guide:expected` revisado e a suíte completa antes do PR. _Requirement U10_
 
 U.1 vem antes de U.3, U.4 e U.5. U.2 vem antes de U.3 e U.10. U.8 espera a decisão 2, já respondida em 2026-12-05 (D9, duas subtarefas). U.6 pode ir em paralelo.
+
+## Notas da execução (2026-12-29)
+
+- Subtarefa não tem campo `aprova`. A aprovação da PM no SEV1 (D10) virou uma subtarefa própria (`inc_com_t1_st6`), entre escrever e publicar. No freelance ela sai, porque não há terceiro para aprovar.
+- `resposta_ao_relator` lista os tipos de mensagem na descrição. `variantes` pede condição por variável, e o tipo de mensagem depende do passo.
+- As técnicas de comunicação seguem em rascunho até o lote da `sessao-editorial`.
 
 ## Decisões para o dono
 

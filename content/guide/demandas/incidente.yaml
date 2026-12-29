@@ -74,7 +74,7 @@ raias:
     demanda: incidente
     responsabilidade: Confirmar se o alerta tem impacto real no cliente
     cor: '#0072B2'
-    entradas: [alerta_de_falha]
+    entradas: [alerta_de_falha, origem_da_deteccao]
     status: rascunho
     publico: false
   - id: inc_cls
@@ -179,6 +179,7 @@ raias:
     - registro_da_mitigacao
     - linha_do_tempo_do_incidente
     - comunicado_do_incidente
+    - fase_do_comunicado
     - notificacao_formal_do_incidente
   - id: inc_pos
     nome: Aprendizado pós-incidente
@@ -205,8 +206,9 @@ decisoes:
       condicao: ''
     estado:
       tentativas_mitigacao: 0
+      origem_da_deteccao: alerta|relatos|ambos
       tem_slo: sim|nao
-    saidas: [alerta_de_falha, tem_slo, estrutura_time, tem_oncall, tem_sla]
+    saidas: [alerta_de_falha, origem_da_deteccao, tem_slo, estrutura_time, tem_oncall, tem_sla]
     playbook: pb_inc_orq_s0
     layout:
       coluna: 0
@@ -224,8 +226,8 @@ decisoes:
     - para: inc_orq_e1
       condicao: alarme_falso
     estado: {}
-    entradas: [alerta_de_falha]
-    saidas: [alerta_triado, impacto_confirmado, linha_do_tempo_do_incidente, sinais_do_alerta, tem_runbook]
+    entradas: [alerta_de_falha, origem_da_deteccao]
+    saidas: [alerta_triado, impacto_confirmado, linha_do_tempo_do_incidente, sinais_do_alerta, tem_runbook, relatos_agrupados]
     playbook: pb_inc_orq_c1
     layout:
       coluna: 1
@@ -300,7 +302,7 @@ decisoes:
       condicao: comunicado
     estado: {}
     entradas: [severidade, papeis_do_incidente]
-    saidas: [comunicado_do_incidente]
+    saidas: [comunicado_do_incidente, fase_do_comunicado]
     playbook: pb_inc_orq_c4
     layout:
       coluna: 4
@@ -336,7 +338,7 @@ decisoes:
       condicao: tentativas_esgotadas
     estado: {}
     entradas: [sinais_do_alerta, acao_de_contencao, contencao, tem_runbook]
-    saidas: [registro_da_mitigacao, verificacao_de_estabilidade, servico_restaurado]
+    saidas: [registro_da_mitigacao, verificacao_de_estabilidade, servico_restaurado, fase_do_comunicado, comunicado_do_incidente]
     playbook: pb_inc_orq_c6
     layout:
       coluna: 6
@@ -388,7 +390,7 @@ decisoes:
     - para: inc_orq_c10
       condicao: encerrado
     estado: {}
-    entradas: [verificacao_de_estabilidade, registro_da_mitigacao, linha_do_tempo_do_incidente]
+    entradas: [verificacao_de_estabilidade, registro_da_mitigacao, linha_do_tempo_do_incidente, fase_do_comunicado, comunicado_do_incidente]
     saidas: [comunicado_de_resolucao, relato_do_bug, linha_do_tempo_do_incidente]
     playbook: pb_inc_orq_c9
     layout:
@@ -446,7 +448,7 @@ decisoes:
   - id: inc_tri_s0
     raia: inc_tri
     tipo: inicio
-    rotulo: Alerta recebido para triagem
+    rotulo: Alerta ou relatos recebidos para triagem
     condicao: ''
     proximo:
     - para: inc_tri_t1
@@ -467,9 +469,23 @@ decisoes:
       condicao: ''
     estado:
       tem_runbook: sim|nao
-    entradas: [alerta_de_falha]
-    saidas: [linha_do_tempo_do_incidente, sinais_do_alerta, alerta_triado, tem_runbook]
+    entradas: [alerta_de_falha, origem_da_deteccao]
+    saidas: [relatos_agrupados, linha_do_tempo_do_incidente, sinais_do_alerta, alerta_triado, tem_runbook]
     subtarefas:
+      - id: inc_tri_t1_st4
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Juntar os relatos parecidos e acionar o plantão"
+        papel: suporte
+        quando: {todos: [{var: origem_da_deteccao, em: [relatos, ambos]}]}
+        porque: "o cliente às vezes avisa antes do alerta"
+        entradas: [origem_da_deteccao]
+        saidas: [relatos_agrupados]
+        tecnicas:
+          - tecnica: tec_coleta_de_relato
+            uso: obrigatoria
+            porque: "as mesmas perguntas a todos mostram se é o mesmo problema"
+        exemplo: "12 clientes desde 14h01 dizem que a tela fica branca ao pagar; plantão acionado às 14h05."
+        status: rascunho
       - id: inc_tri_t1_st1
         categorias_ferramenta: [cf_observabilidade]
         rotulo: "Reconhecer o alerta e abrir a linha do tempo"
@@ -487,7 +503,7 @@ decisoes:
         rotulo: "Coletar os sinais: métricas, logs e mudanças recentes"
         papel: sre
         apoio: [dev]
-        entradas: [alerta_de_falha]
+        entradas: [alerta_de_falha, relatos_agrupados]
         saidas: [sinais_do_alerta]
         tecnicas:
           - tecnica: tec_telemetria_padronizada
@@ -496,7 +512,7 @@ decisoes:
           - tecnica: tec_logs_e_rastreamento
             uso: recomendada
             porque: "o rastro mostra onde a requisição falha"
-        exemplo: "Erro 500 do checkout em 12% desde 14h00; deploy da 4.12 às 13h55."
+        exemplo: "Primeiro relato às 14h01: a busca começa às 13h50. Erro 500 do checkout em 12% desde 14h00; deploy da 4.12 às 13h55."
         status: rascunho
       - id: inc_tri_t1_st3
         categorias_ferramenta: [cf_base_de_conhecimento]
@@ -527,7 +543,7 @@ decisoes:
       condicao: "não, alarme falso ou sem impacto"
     estado:
       impacto_confirmado: "sim|nao"
-    entradas: [sinais_do_alerta, alerta_triado]
+    entradas: [sinais_do_alerta, alerta_triado, relatos_agrupados]
     saidas: [impacto_confirmado]
     papel: sre
     consultado: [suporte]
@@ -1503,7 +1519,7 @@ decisoes:
     estado:
       severidade: sev1
     entradas: [papeis_do_incidente, severidade, turno_ativo, handoff_de_turno]
-    saidas: [comunicado_do_incidente]
+    saidas: [comunicado_do_incidente, fase_do_comunicado]
     subtarefas:
       - id: inc_com_t1_st1
         categorias_ferramenta: [cf_comunicacao_da_equipe]
@@ -1519,7 +1535,7 @@ decisoes:
         status: rascunho
       - id: inc_com_t1_st2
         categorias_ferramenta: [cf_comunicacao_da_equipe]
-        rotulo: "Publicar o comunicado a cada 30 minutos"
+        rotulo: "Publicar o comunicado interno a cada 30 minutos"
         papel: pm
         apoio: [suporte]
         entradas: [papeis_do_incidente, severidade]
@@ -1535,9 +1551,6 @@ decisoes:
           - tecnica: tec_comunicacao_incidente
             uso: obrigatoria
             porque: "cadência fixa reduz perguntas paralelas ao time"
-          - tecnica: tec_status_page
-            uso: recomendada
-            porque: "clientes e suporte veem a mesma informação"
         exemplo: "14h30: 12% dos pagamentos com cartão falham; rollback em andamento; próxima atualização às 15h."
         status: rascunho
       - id: inc_com_t1_st3
@@ -1566,6 +1579,45 @@ decisoes:
         saidas: [comunicado_do_incidente]
         exemplo: "18h: o comando passa para Lisboa; IC agora é o SRE de plantão de lá."
         status: rascunho
+      - id: inc_com_t1_st5
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Escrever o comunicado ao cliente"
+        papel: suporte
+        consultado: [sre]
+        entradas: [severidade, papeis_do_incidente]
+        saidas: [comunicado_do_incidente, fase_do_comunicado]
+        tecnicas:
+          - tecnica: tec_comunicacao_incidente
+            uso: obrigatoria
+            porque: "a fase e a hora da próxima mensagem evitam que o cliente precise perguntar"
+        exemplo: "Investigando: parte dos pagamentos com cartão está falhando. Estamos vendo agora. Próxima atualização às 14h30."
+        status: rascunho
+      - id: inc_com_t1_st6
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Aprovar o comunicado ao cliente"
+        papel: pm
+        quando: {todos: [{var: porte, em: [startup, pequena, media, grande]}]}
+        porque: "no SEV1 o risco de imagem pede um segundo olhar"
+        entradas: [comunicado_do_incidente]
+        saidas: [comunicado_do_incidente]
+        tecnicas:
+          - tecnica: tec_comunicacao_incidente
+            uso: obrigatoria
+            porque: "a fase e a hora da próxima mensagem evitam que o cliente precise perguntar"
+        exemplo: "A PM troca o nome do serviço pelo efeito que o cliente sente e aprova em 3 minutos."
+        status: rascunho
+      - id: inc_com_t1_st7
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Publicar na página de status e responder os chamados abertos"
+        papel: suporte
+        entradas: [comunicado_do_incidente]
+        saidas: [comunicado_do_incidente]
+        tecnicas:
+          - tecnica: tec_status_page
+            uso: obrigatoria
+            porque: "o cliente acha a resposta num lugar só, sem abrir chamado"
+        exemplo: "Página atualizada às 14h12 e 12 chamados respondidos com o mesmo texto e o link."
+        status: rascunho
     playbook: pb_inc_com_t1
     layout:
       coluna: 2
@@ -1582,7 +1634,7 @@ decisoes:
     estado:
       severidade: sev2
     entradas: [papeis_do_incidente, severidade]
-    saidas: [comunicado_do_incidente]
+    saidas: [comunicado_do_incidente, fase_do_comunicado]
     subtarefas:
       - id: inc_com_t2_st1
         categorias_ferramenta: [cf_comunicacao_da_equipe]
@@ -1610,6 +1662,22 @@ decisoes:
         saidas: [comunicado_do_incidente]
         exemplo: "Atualização: o incidente desceu para SEV2 depois do rollback."
         status: rascunho
+      - id: inc_com_t2_st3
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Publicar o comunicado ao cliente na página de status e responder os chamados abertos"
+        papel: suporte
+        consultado: [sre]
+        entradas: [severidade, papeis_do_incidente]
+        saidas: [comunicado_do_incidente, fase_do_comunicado]
+        tecnicas:
+          - tecnica: tec_comunicacao_incidente
+            uso: obrigatoria
+            porque: "a fase e a hora da próxima mensagem evitam que o cliente precise perguntar"
+          - tecnica: tec_status_page
+            uso: recomendada
+            porque: "o cliente acha a resposta num lugar só, sem abrir chamado"
+        exemplo: "Investigando: o relatório de vendas está lento. Próxima atualização às 16h."
+        status: rascunho
     playbook: pb_inc_com_t2
     layout:
       coluna: 2
@@ -1626,7 +1694,7 @@ decisoes:
     estado:
       severidade: sev3
     entradas: [papeis_do_incidente]
-    saidas: [comunicado_do_incidente]
+    saidas: [comunicado_do_incidente, fase_do_comunicado]
     subtarefas:
       - id: inc_com_t3_st1
         categorias_ferramenta: [cf_rastreio_de_tarefas]
@@ -1639,6 +1707,19 @@ decisoes:
             uso: recomendada
             porque: "o aviso diz o que houve, o efeito e o próximo passo"
         exemplo: "Ticket SEV3 atribuído ao dono do serviço de relatórios, com a linha do tempo."
+        status: rascunho
+      - id: inc_com_t3_st2
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Responder os clientes que relataram"
+        papel: suporte
+        consultado: [sre]
+        entradas: [papeis_do_incidente]
+        saidas: [comunicado_do_incidente, fase_do_comunicado]
+        tecnicas:
+          - tecnica: tec_comunicacao_incidente
+            uso: recomendada
+            porque: "poucos afetados pedem resposta direta, sem página de status"
+        exemplo: "Aos 2 clientes que avisaram: o filtro do relatório está com erro, e avisamos quando voltar."
         status: rascunho
     playbook: pb_inc_com_t3
     layout:
@@ -1933,7 +2014,7 @@ decisoes:
       severidade: sev1|sev2|sev3
       tentativas_mitigacao: 0  # contador inteiro, inicia em 0; lido aqui; cada execução de mitigação é uma tentativa e o limite é 3
     entradas: [sinais_do_alerta, acao_de_contencao, contencao, tem_runbook, linha_do_tempo_do_incidente, ambiente_de_dr]
-    saidas: [registro_da_mitigacao, servico_restaurado, linha_do_tempo_do_incidente]
+    saidas: [registro_da_mitigacao, servico_restaurado, linha_do_tempo_do_incidente, fase_do_comunicado, comunicado_do_incidente]
     subtarefas:
       - id: inc_mit_t1_st1
         categorias_ferramenta: [cf_base_de_conhecimento]
@@ -1990,6 +2071,21 @@ decisoes:
             uso: obrigatoria
             porque: "o failover segue o runbook testado e já planeja a volta"
         exemplo: "Região principal fora do ar; failover para a secundária em 12 minutos."
+        status: rascunho
+      - id: inc_mit_t1_st5
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Avisar o cliente de que a causa foi identificada"
+        papel: suporte
+        consultado: [sre]
+        quando: {todos: [{var: severidade, em: [sev1, sev2]}]}
+        porque: "o cliente do SEV1 e do SEV2 acompanha cada fase"
+        entradas: [registro_da_mitigacao]
+        saidas: [comunicado_do_incidente, fase_do_comunicado]
+        tecnicas:
+          - tecnica: tec_comunicacao_incidente
+            uso: obrigatoria
+            porque: "a fase e a hora da próxima mensagem evitam que o cliente precise perguntar"
+        exemplo: "Identificado: achamos a causa das falhas no pagamento e estamos aplicando a correção."
         status: rascunho
     playbook: pb_inc_mit_t1
     layout:
@@ -2050,7 +2146,7 @@ decisoes:
     estado:
       servico_restaurado: sim
     entradas: [registro_da_mitigacao, sinais_do_alerta]
-    saidas: [verificacao_de_estabilidade, servico_restaurado]
+    saidas: [verificacao_de_estabilidade, servico_restaurado, fase_do_comunicado, comunicado_do_incidente]
     subtarefas:
       - id: inc_mit_t2_st1
         categorias_ferramenta: [cf_observabilidade]
@@ -2075,6 +2171,21 @@ decisoes:
             uso: obrigatoria
             porque: "a mesma métrica antes e depois mostra se ficou estável"
         exemplo: "30 minutos estáveis antes de declarar a mitigação concluída."
+        status: rascunho
+      - id: inc_mit_t2_st3
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Avisar o cliente de que o serviço voltou e segue em observação"
+        papel: suporte
+        consultado: [sre]
+        quando: {todos: [{var: severidade, em: [sev1, sev2]}]}
+        porque: "dizer que voltou evita novas tentativas às cegas"
+        entradas: [verificacao_de_estabilidade]
+        saidas: [comunicado_do_incidente, fase_do_comunicado]
+        tecnicas:
+          - tecnica: tec_comunicacao_incidente
+            uso: obrigatoria
+            porque: "a fase e a hora da próxima mensagem evitam que o cliente precise perguntar"
+        exemplo: "Monitorando: os pagamentos voltaram às 14h40. Seguimos de olho pelos próximos 30 minutos."
         status: rascunho
     playbook: pb_inc_mit_t2
     layout:
@@ -2338,14 +2449,13 @@ decisoes:
       condicao: ''
     estado:
       severidade: sev1|sev2|sev3
-    entradas: [linha_do_tempo_do_incidente, comunicado_do_incidente, relato_do_bug]
+    entradas: [linha_do_tempo_do_incidente, comunicado_do_incidente, relato_do_bug, fase_do_comunicado]
     saidas: [comunicado_de_resolucao]
     subtarefas:
       - id: inc_enc_t2_st1
         categorias_ferramenta: [cf_comunicacao_da_equipe]
-        rotulo: "Comunicar a resolução e o próximo passo"
+        rotulo: "Comunicar a resolução à liderança e aos times"
         papel: pm
-        apoio: [suporte]
         entradas: [linha_do_tempo_do_incidente, comunicado_do_incidente]
         saidas: [comunicado_de_resolucao]
         tecnicas:
@@ -2353,6 +2463,19 @@ decisoes:
             uso: obrigatoria
             porque: "o mesmo canal que avisou do problema avisa da resolução"
         exemplo: "Resolvido às 14h40, 38 minutos de falha em 12% dos pagamentos; correção definitiva segue como bug."
+        status: rascunho
+      - id: inc_enc_t2_st2
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Avisar o cliente de que foi resolvido"
+        papel: suporte
+        consultado: [sre]
+        entradas: [fase_do_comunicado, comunicado_do_incidente]
+        saidas: [comunicado_de_resolucao]
+        tecnicas:
+          - tecnica: tec_comunicacao_incidente
+            uso: obrigatoria
+            porque: "a fase e a hora da próxima mensagem evitam que o cliente precise perguntar"
+        exemplo: "Resolvido: entre 14h02 e 14h40, parte dos pagamentos falhou. Se o seu foi um deles, é só tentar de novo."
         status: rascunho
     playbook: pb_inc_enc_t2
     layout:
@@ -2772,19 +2895,22 @@ playbooks:
     fazer:
     - "Olhe os indicadores de saúde (erros, latência, disponibilidade) e compare com o normal"
     - "Cheque mudanças recentes: deploys, flags, migrações"
+    - "Junte os relatos de clientes e use a hora do primeiro para saber onde olhar"
     - "Procure o runbook do serviço e siga o primeiro passo"
     evitar:
     - "Descartar o alerta sem checar o impacto real"
     - "Investigar a causa antes de medir o impacto"
-    tecnicas: [tec_runbook, tec_slo_sli]
+    tecnicas: [tec_runbook, tec_slo_sli, tec_coleta_de_relato]
     status: rascunho
     publico: false
   - evitar:
+    - Descartar relatos em volume porque o painel está verde
     - Silenciar alerta sem registrar o motivo
     - Ignorar alerta recorrente "porque sempre é falso"
     fazer:
     - Se não houve impacto, registre o alerta e ajuste o limiar ou a regra
     - Na dúvida com sinais conflitantes, trate como incidente e reavalie em 10 minutos
+    - Com relatos e sem falha nos painéis, devolva ao suporte o motivo antes de fechar
     id: pb_inc_tri_g1
     exemplo: "Os painéis mostram 12% de erro no pagamento e reclamações no suporte: impacto real confirmado, então segue como incidente."
     publico: false
@@ -3133,7 +3259,7 @@ playbooks:
     - "Abra a war room (canal e chamada) e nomeie o incident commander"
     - "Avise execs e suporte de imediato"
     - "Com janela_critica = sim, antecipe o primeiro comunicado"
-    - "Publique na status page e atualize a cada 30 minutos, mesmo sem novidade"
+    - "O suporte publica na página de status a cada 30 minutos, mesmo sem novidade, com o ok da PM"
     - "Cada mensagem traz: impacto, estado atual, próxima atualização"
     - "Separe o papel de comunicação do papel de quem corrige"
     - "Passo completo: SEV1: abrir war room, nomear incident commander e comunicar execs, clientes e status page a cada 30 minutos"
@@ -3151,6 +3277,7 @@ playbooks:
     fazer:
     - "Avise suporte e stakeholders afetados"
     - "Com janela_critica = sim, antecipe o aviso e considere a cadência de SEV1"
+    - "O suporte publica o aviso ao cliente, com os fatos confirmados pelo IC"
     - "Atualize a cada 60 minutos no canal combinado"
     - "Escale para o fluxo de SEV1 se o impacto crescer"
     evitar:
@@ -3165,6 +3292,7 @@ playbooks:
     perguntas_chave: [pq_inc_com_t3_1, pq_inc_com_t3_2]
     fazer:
     - "Avise o dono do serviço e o suporte, se houver cliente afetado"
+    - "O suporte responde direto a quem relatou"
     - "Registre a comunicação no ticket"
     evitar:
     - "Abrir sala de crise"
@@ -3319,6 +3447,7 @@ playbooks:
     resumo: Gate de estabilidade. Se voltou a degradar, retome a mitigação e mantenha a comunicação ativa.
     fazer:
     - Defina a janela de observação por severidade (por exemplo, 30 a 60 minutos para SEV1)
+    - Se voltou a degradar, o aviso ao cliente volta para a fase «identificado» e diz isso com clareza
     - 'Se voltou a degradar, conta como tentativa de mitigação: incremente tentativas_mitigacao'
     - Com tentativas_mitigacao < 3, volte à mitigação; com 3 ou mais, escalada obrigatória
     - 'Critério da saída «não, voltou a degradar e tentativas < 3»: não, voltou a degradar e tentativas_mitigacao < 3: nova mitigação'

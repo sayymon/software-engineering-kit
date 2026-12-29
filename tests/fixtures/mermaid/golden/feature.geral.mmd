@@ -3,18 +3,18 @@ flowchart LR
     direction LR
     z_LEG_cl["<b>raia</b>: recolhida<br/>cor da raia, com contagens"] ~~~ z_LEG_t["<b>t</b>: tarefa"] ~~~ z_LEG_g{"<b>g</b>: gateway"} ~~~ z_LEG_c[["<b>c</b>: chamada de outra raia<br/>cor da raia chamada,<br/>borda da raia que chama"]] ~~~ z_LEG_e(["<b>e</b>: fim ou retorno"]) ~~~ z_LEG_st("<b>st</b>: subtarefa") ~~~ z_LEG_sc("<b>◆ st</b>: subtarefa condicional<br/>borda tracejada")
   end
-  z_CL_feat_orq["<b>Orquestração da feature</b><br/>0 tarefas, 0 gateways, 0 subtarefas"]
+  z_CL_feat_orq["<b>Orquestração da feature</b><br/>0 tarefas, 1 gateway, 0 subtarefas"]
   z_CL_feat_ent["<b>Entendimento da necessidade e contexto</b><br/>4 tarefas, 3 gateways, 13 subtarefas"]
-  z_CL_feat_lev["<b>Levantamento e enriquecimento de requisitos</b><br/>3 tarefas, 1 gateway, 13 subtarefas"]
+  z_CL_feat_lev["<b>Levantamento e enriquecimento de requisitos</b><br/>3 tarefas, 1 gateway, 14 subtarefas"]
   z_CL_feat_cls["<b>Classificação, escopo, fornecimento e prontidão</b><br/>2 tarefas, 1 gateway, 9 subtarefas"]
-  z_CL_feat_spc["<b>Especificação (SDD): requirements e design</b><br/>6 tarefas, 3 gateways, 25 subtarefas"]
+  z_CL_feat_spc["<b>Especificação (SDD): requirements e design</b><br/>6 tarefas, 3 gateways, 26 subtarefas"]
   z_CL_feat_alo["<b>Decomposição e mapeamento de tarefas</b><br/>3 tarefas, 0 gateways, 12 subtarefas"]
   z_CL_com_set["<b>Preparação para execução (setup)</b><br/>8 tarefas, 3 gateways, 25 subtarefas"]
   z_CL_com_exe["<b>Execução por papéis</b><br/>1 tarefa, 3 gateways, 5 subtarefas"]
   z_CL_com_pub["<b>Publicação em ambiente de testes</b><br/>2 tarefas, 1 gateway, 5 subtarefas"]
-  z_CL_com_val["<b>Testes automatizados e regressão</b><br/>3 tarefas, 1 gateway, 9 subtarefas"]
+  z_CL_com_val["<b>Testes automatizados e regressão</b><br/>4 tarefas, 1 gateway, 14 subtarefas"]
   z_CL_feat_ite["<b>Análise da reprovação e iteração</b><br/>4 tarefas, 2 gateways, 7 subtarefas"]
-  z_CL_com_e2e["<b>Testes de ponta a ponta (E2E)</b><br/>2 tarefas, 2 gateways, 6 subtarefas"]
+  z_CL_com_e2e["<b>Testes de ponta a ponta (E2E)</b><br/>2 tarefas, 2 gateways, 8 subtarefas"]
   z_CL_com_evl["<b>Avaliação de IA (evals)</b><br/>2 tarefas, 2 gateways, 5 subtarefas"]
   z_CL_com_prf["<b>Testes de performance</b><br/>2 tarefas, 2 gateways, 4 subtarefas"]
   z_CL_com_seg["<b>Testes de segurança</b><br/>2 tarefas, 1 gateway, 7 subtarefas"]

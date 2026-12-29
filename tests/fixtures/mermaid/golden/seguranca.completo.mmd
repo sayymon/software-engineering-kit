@@ -59,8 +59,9 @@ flowchart LR
   subgraph z_SG_com_val["<b>Testes automatizados e regressão</b>"]
     direction LR
     com_val_s0(["<small><b>com_val_s0</b></small><br/>Execução integrada, testar a feature"])
-    com_val_t1["<small><b>com_val_t1</b></small><br/>Revisar e aprimorar os testes (TDD e pirâmide)<br/><i>▸ 5 subtarefas</i>"]
+    com_val_t1["<small><b>com_val_t1</b></small><br/>Revisar e aprimorar os testes (TDD e pirâmide)<br/><i>▸ 7 subtarefas</i>"]
     com_val_t2["<small><b>com_val_t2</b></small><br/>Executar os testes da feature<br/><i>▸ 2 subtarefas</i>"]
+    com_val_t4["<small><b>com_val_t4</b></small><br/>Explorar a entrega numa sessão com tempo fixo<br/><i>▸ 3 subtarefas</i>"]
     com_val_g1{"<small><b>com_val_g1</b></small><br/>Os testes passaram?"}
     com_val_e1(["<small><b>com_val_e1</b></small><br/>Testes da feature aprovados<br/><i>retorno: testes_aprovados</i>"])
     com_val_e2(["<small><b>com_val_e2</b></small><br/>Testes reprovados depois de 3 tentativas<br/><i>retorno: testes_reprovados</i>"])
@@ -138,7 +139,8 @@ flowchart LR
   com_pub_g1 -->|"não"| com_pub_e2
   com_val_s0 --> com_val_t1
   com_val_t1 --> com_val_t2
-  com_val_t2 --> com_val_g1
+  com_val_t2 --> com_val_t4
+  com_val_t4 --> com_val_g1
   com_val_g1 -->|"sim"| com_val_e1
   com_val_g1 -->|"não e tentativas #lt; 3: corrigir e reforçar"| com_val_t3
   com_val_g1 -->|"não e tentativas #gt;= 3: reprovado"| com_val_e2
@@ -254,7 +256,7 @@ flowchart LR
   class sec_con_s0,sec_con_g1,sec_con_e2,sec_con_t1,sec_con_e1 z_R_2
   class sec_cor_s0,sec_cor_t1,sec_cor_t2,sec_cor_e1 z_R_3
   class com_pub_s0,com_pub_t1,com_pub_t2,com_pub_g1,com_pub_e1,com_pub_e2 z_R_4
-  class com_val_s0,com_val_t1,com_val_t2,com_val_g1,com_val_e1,com_val_e2,com_val_t3 z_R_5
+  class com_val_s0,com_val_t1,com_val_t2,com_val_t4,com_val_g1,com_val_e1,com_val_e2,com_val_t3 z_R_5
   class com_seg_s0,com_seg_t1,com_seg_t2,com_seg_g1,com_seg_e1,com_seg_e2,com_seg_e3 z_R_6
   class com_rev_s0,com_rev_t1,com_rev_g1,com_rev_e1,com_rev_e2 z_R_7
   class com_etg_s0,com_etg_g1,com_etg_t1,com_etg_t2,com_etg_t3,com_etg_g2,com_etg_e1,com_etg_t4,com_etg_e2 z_R_8

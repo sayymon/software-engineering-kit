@@ -174,7 +174,7 @@
    "item_id": "feat_orq_c6",
    "message": "'feat_orq_c6' referencia id inexistente 'com_set' (esperado em raias)",
    "nivel": "erro",
-   "path": "decisoes[156].raia_chamada"
+   "path": "decisoes[157].raia_chamada"
   },
   {
    "code": "SUBTAREFA_ID_PADRAO",
@@ -260,7 +260,7 @@
    "item_id": "prj_exe_t1",
    "message": "ligação de 'prj_exe_t1': `orquestra` entra pelo início da raia orquestradora da filha, não por 'feat_orq_s0'",
    "nivel": "erro",
-   "path": "decisoes[858].ligacoes[0].para"
+   "path": "decisoes[869].ligacoes[0].para"
   }
  ],
  "ORQUESTRADORA twice": [
@@ -322,35 +322,35 @@
    "item_id": "com_pub_e2",
    "message": "o retorno 'publicado' do fim 'com_pub_e2' repete o de 'com_pub_e1' na raia 'com_pub'; os retornos de uma raia são únicos",
    "nivel": "erro",
-   "path": "decisoes[107].retorno"
+   "path": "decisoes[108].retorno"
   },
   {
    "code": "RETORNOS_INCOMPATIVEIS",
    "item_id": "feat_orq_c8",
    "message": "as saídas de 'feat_orq_c8' não casam com os retornos da raia 'com_pub': sobram ['falha_na_publicacao']",
    "nivel": "erro",
-   "path": "decisoes[158].proximo"
+   "path": "decisoes[159].proximo"
   },
   {
    "code": "RETORNOS_INCOMPATIVEIS",
    "item_id": "bug_orq_c4",
    "message": "as saídas de 'bug_orq_c4' não casam com os retornos da raia 'com_pub': sobram ['falha_na_publicacao']",
    "nivel": "erro",
-   "path": "decisoes[233].proximo"
+   "path": "decisoes[238].proximo"
   },
   {
    "code": "RETORNOS_INCOMPATIVEIS",
    "item_id": "sec_orq_c4",
    "message": "as saídas de 'sec_orq_c4' não casam com os retornos da raia 'com_pub': sobram ['falha_na_publicacao']",
    "nivel": "erro",
-   "path": "decisoes[447].proximo"
+   "path": "decisoes[453].proximo"
   },
   {
    "code": "RETORNOS_INCOMPATIVEIS",
    "item_id": "dvt_orq_c5",
    "message": "as saídas de 'dvt_orq_c5' não casam com os retornos da raia 'com_pub': sobram ['falha_na_publicacao']",
    "nivel": "erro",
-   "path": "decisoes[504].proximo"
+   "path": "decisoes[510].proximo"
   }
  ],
  "RAIA_SEM_INICIO and ORFA": [

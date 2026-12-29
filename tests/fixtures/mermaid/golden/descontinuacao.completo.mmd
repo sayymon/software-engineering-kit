@@ -47,8 +47,9 @@ flowchart LR
   subgraph z_SG_com_val["<b>Testes automatizados e regressão</b>"]
     direction LR
     com_val_s0(["<small><b>com_val_s0</b></small><br/>Execução integrada, testar a feature"])
-    com_val_t1["<small><b>com_val_t1</b></small><br/>Revisar e aprimorar os testes (TDD e pirâmide)<br/><i>▸ 5 subtarefas</i>"]
+    com_val_t1["<small><b>com_val_t1</b></small><br/>Revisar e aprimorar os testes (TDD e pirâmide)<br/><i>▸ 7 subtarefas</i>"]
     com_val_t2["<small><b>com_val_t2</b></small><br/>Executar os testes da feature<br/><i>▸ 2 subtarefas</i>"]
+    com_val_t4["<small><b>com_val_t4</b></small><br/>Explorar a entrega numa sessão com tempo fixo<br/><i>▸ 3 subtarefas</i>"]
     com_val_g1{"<small><b>com_val_g1</b></small><br/>Os testes passaram?"}
     com_val_e1(["<small><b>com_val_e1</b></small><br/>Testes da feature aprovados<br/><i>retorno: testes_aprovados</i>"])
     com_val_e2(["<small><b>com_val_e2</b></small><br/>Testes reprovados depois de 3 tentativas<br/><i>retorno: testes_reprovados</i>"])
@@ -122,7 +123,8 @@ flowchart LR
   com_exe_t1 --> com_exe_e1
   com_val_s0 --> com_val_t1
   com_val_t1 --> com_val_t2
-  com_val_t2 --> com_val_g1
+  com_val_t2 --> com_val_t4
+  com_val_t4 --> com_val_g1
   com_val_g1 -->|"sim"| com_val_e1
   com_val_g1 -->|"não e tentativas #lt; 3: corrigir e reforçar"| com_val_t3
   com_val_g1 -->|"não e tentativas #gt;= 3: reprovado"| com_val_e2
@@ -227,7 +229,7 @@ flowchart LR
   class dsc_ava_s0,dsc_ava_t1,dsc_ava_g1,dsc_ava_e1,dsc_ava_e2 z_R_1
   class dsc_avi_s0,dsc_avi_t1,dsc_avi_t2,dsc_avi_e1 z_R_2
   class com_exe_s0,com_exe_g1,com_exe_g2,com_exe_g3,com_exe_t1,com_exe_e1 z_R_3
-  class com_val_s0,com_val_t1,com_val_t2,com_val_g1,com_val_e1,com_val_e2,com_val_t3 z_R_4
+  class com_val_s0,com_val_t1,com_val_t2,com_val_t4,com_val_g1,com_val_e1,com_val_e2,com_val_t3 z_R_4
   class com_etg_s0,com_etg_g1,com_etg_t1,com_etg_t2,com_etg_t3,com_etg_g2,com_etg_e1,com_etg_t4,com_etg_e2 z_R_5
   class com_mon_s0,com_mon_t1,com_mon_g1,com_mon_g2,com_mon_t2,com_mon_t3,com_mon_e2,com_mon_e1 z_R_6
   class com_exp_s0,com_exp_t1,com_exp_g1,com_exp_e1,com_exp_t2 z_R_7

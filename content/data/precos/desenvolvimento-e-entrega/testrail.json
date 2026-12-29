@@ -1,0 +1,32 @@
+{
+  "produto": "testrail",
+  "planos": [
+    {
+      "nome": "Essentials",
+      "cobranca": "assinatura",
+      "valorUSD": 22,
+      "unidade": "usuario-mes",
+      "observacao": "no plano anual; só na nuvem",
+      "fonte": "https://www.testrail.com/pricing/",
+      "data": "2026-12-29"
+    },
+    {
+      "nome": "Professional",
+      "cobranca": "assinatura",
+      "valorUSD": 39,
+      "unidade": "usuario-mes",
+      "observacao": "no plano anual",
+      "fonte": "https://www.testrail.com/pricing/",
+      "data": "2026-12-29"
+    },
+    {
+      "nome": "Enterprise",
+      "cobranca": "assinatura",
+      "valorUSD": 78,
+      "unidade": "usuario-mes",
+      "observacao": "só no plano anual",
+      "fonte": "https://www.testrail.com/pricing/",
+      "data": "2026-12-29"
+    }
+  ]
+}

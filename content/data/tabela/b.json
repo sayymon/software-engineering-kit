@@ -5771,12 +5771,6 @@
         "criterio": "não verificado"
       },
       {
-        "casoDeUso": "gestao_de_redes_sociais",
-        "variacao": "analise-desempenho",
-        "nivel": "qualidade-maxima",
-        "criterio": "não verificado"
-      },
-      {
         "casoDeUso": "marketing_e_anuncios",
         "variacao": "mkt-analytics-atribuicao",
         "nivel": "qualidade-maxima",
@@ -5784,9 +5778,154 @@
       }
     ],
     "casosDeUso": [
-      "gestao_de_redes_sociais",
       "marketing_e_anuncios"
     ]
+  },
+  {
+    "id": "hotjar",
+    "nome": "Hotjar",
+    "categorias": [
+      "Analytics de produto"
+    ],
+    "empresa": "Contentsquare",
+    "url": "https://www.hotjar.com",
+    "plataformas": [
+      "web"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "freelance",
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "geral"
+    ],
+    "nota": "Mapa de calor e gravação de sessão. O site agora leva aos planos da Contentsquare."
+  },
+  {
+    "id": "dovetail",
+    "nome": "Dovetail",
+    "categorias": [
+      "Pesquisa com usuário e teste de usabilidade"
+    ],
+    "empresa": "Dovetail",
+    "url": "https://dovetail.com",
+    "plataformas": [
+      "web"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "geral"
+    ],
+    "nota": "Repositório de pesquisa com usuário, com transcrição e busca nos achados."
+  },
+  {
+    "id": "maze",
+    "nome": "Maze",
+    "categorias": [
+      "Pesquisa com usuário e teste de usabilidade"
+    ],
+    "empresa": "Maze",
+    "url": "https://maze.co",
+    "plataformas": [
+      "web"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "freelance",
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "geral"
+    ],
+    "nota": "Teste de protótipo e de usabilidade, questionário e entrevista, com recrutamento."
+  },
+  {
+    "id": "productboard",
+    "nome": "Productboard",
+    "categorias": [
+      "Gestão de produto e roadmap"
+    ],
+    "empresa": "Productboard",
+    "url": "https://www.productboard.com",
+    "plataformas": [
+      "web"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "geral"
+    ],
+    "nota": "Junta o retorno de clientes, prioriza e mostra o roadmap. Cobra por quem edita."
+  },
+  {
+    "id": "jira-product-discovery",
+    "nome": "Jira Product Discovery",
+    "categorias": [
+      "Gestão de produto e roadmap"
+    ],
+    "empresa": "Atlassian",
+    "url": "https://www.atlassian.com/software/jira/product-discovery",
+    "plataformas": [
+      "web"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "freelance",
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "geral"
+    ],
+    "nota": "Ideias, priorização e roadmap ligados ao Jira. Cobra por quem cria; quem só contribui não paga."
+  },
+  {
+    "id": "pendo",
+    "nome": "Pendo",
+    "categorias": [
+      "Adoção dentro do produto"
+    ],
+    "empresa": "Pendo.io",
+    "url": "https://www.pendo.io",
+    "plataformas": [
+      "web"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "geral"
+    ],
+    "nota": "Guias e pesquisas dentro do produto, com análise de uso. Cobra por pessoas ativas no mês."
   },
   {
     "id": "heap",

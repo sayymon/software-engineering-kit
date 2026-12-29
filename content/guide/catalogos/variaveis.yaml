@@ -650,6 +650,27 @@ variaveis:
     exemplo: sim (recompra de 20%)
     tipo: booleano
     status: rascunho
+  - id: origem_da_deteccao
+    nome: "Origem da detecção"
+    descricao: "Como a falha foi percebida: pelo alerta da monitoria, por relatos de clientes ou pelos dois"
+    exemplo: "relatos (12 clientes avisaram antes do alerta)"
+    tipo: enum
+    valores: [alerta, relatos, ambos]
+    status: rascunho
+  - id: fase_do_comunicado
+    nome: "Fase do comunicado"
+    descricao: "Em que ponto está o aviso ao cliente: investigando, identificado, monitorando ou resolvido"
+    exemplo: "identificado (a causa é conhecida e a correção está sendo aplicada)"
+    tipo: enum
+    valores: [investigando, identificado, monitorando, resolvido]
+    status: rascunho
+  - id: decisao_pos_validacao
+    nome: "Decisão depois da validação"
+    descricao: "O que fazer quando a meta não foi atingida: iterar na mesma hipótese, pivotar para outra ou encerrar"
+    exemplo: "iterar (a meta foi parcial e a hipótese se mantém)"
+    tipo: enum
+    valores: [iterar, pivotar, encerrar]
+    status: rascunho
   - id: impacto_da_falha
     nome: Impacto da falha
     descricao: Se a falha ficou só na feature ou impactou vários usuários em produção

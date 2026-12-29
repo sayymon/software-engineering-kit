@@ -6,6 +6,13 @@ artefatos:
     tipo: sinal
     subtipo: alerta
     status: rascunho
+  - id: relatos_agrupados
+    nome: "Relatos agrupados"
+    descricao: "Quantos clientes relataram, desde quando, por quais canais, o que dizem com as palavras deles e dois ou três exemplos com os dados pessoais mascarados"
+    exemplo: "12 clientes desde 14h01, por chat e telefone: a tela fica branca ao pagar. Exemplos nos chamados 311, 314 e 320"
+    tipo: sinal
+    subtipo: alerta
+    status: rascunho
   - id: alerta_triado
     nome: "Alerta triado"
     descricao: "Alerta com a triagem inicial feita"
@@ -419,11 +426,11 @@ artefatos:
     status: rascunho
   - id: aviso_de_correcao
     nome: "Aviso de correção"
-    descricao: "Mensagem a quem reportou e ao suporte com a causa, a correção e a versão em que saiu"
-    exemplo: "Corrigimos o erro ao aplicar cupom expirado na versão 4.12.1; agora aparece a mensagem de cupom inválido"
+    descricao: "Nota ao suporte com a causa em linguagem simples, a versão em que a correção saiu, como o cliente confirma e se precisa fazer algo"
+    exemplo: "Cupom expirado agora mostra a mensagem de cupom inválido, desde a versão 4.12.1. O cliente só precisa abrir a página de novo"
     tipo: acao
     subtipo: comunicacao
-    destinatarios: [suporte, stakeholder]
+    destinatarios: [suporte]
     status: rascunho
   - id: suite_de_regressao_core
     nome: "Suíte de regressão das funcionalidades core"
@@ -441,7 +448,7 @@ artefatos:
     status: rascunho
   - id: resposta_ao_relator
     nome: "Resposta ao relator"
-    descricao: "Explicação enviada a quem reportou, com a referência ao requisito"
+    descricao: "Mensagem a quem reportou sobre o andamento do relato: recebido, comportamento esperado, já conhecido, virou pedido de melhoria, priorizado, sem previsão, não reproduzido ou corrigido"
     exemplo: "Esse comportamento está previsto no requisito RF-09: o cupom vale só para o primeiro pagamento"
     tipo: acao
     subtipo: comunicacao
@@ -546,6 +553,13 @@ artefatos:
     exemplo: "Retorno de 4% de recompra em 6 meses, custo de 2 sprints, risco baixo"
     tipo: documento
     subtipo: analise
+    status: rascunho
+  - id: prd
+    nome: "Documento de requisitos de produto (PRD)"
+    descricao: "Uma ou duas páginas com o problema, o público, a métrica de sucesso, o que entra e o que fica fora, as hipóteses, os riscos e as perguntas abertas. O caso de negócio diz se vale o dinheiro; o escopo diz só o que entra; os requisitos detalham cada regra. O PRD junta o porquê e o quê num lugar só"
+    exemplo: "Cupom recorrente: quem volta a comprar perde o cupom antigo. Público: 8 mil recorrentes. Meta: recompra de 18% para 20%. Fora: assinaturas. Hipótese: o cupom visível no checkout aumenta a recompra. Pergunta: vale na troca?"
+    tipo: documento
+    subtipo: especificacao
     status: rascunho
   - id: metricas_de_sucesso
     nome: "Métricas de sucesso"
@@ -909,10 +923,45 @@ artefatos:
     status: rascunho
   - id: plano_de_testes
     nome: Plano de testes
-    descricao: Critérios de aceite ligados aos testes e à pirâmide
-    exemplo: 14 critérios, 144 testes na pirâmide
+    descricao: "Escopo, abordagem, critérios de entrada e de saída, riscos e ambientes, com cada critério de aceite ligado ao seu teste"
+    exemplo: "Escopo: cupom no checkout. Entrada: PRs integrados e massa pronta. Saída: 14 critérios com teste verde e nenhum defeito alto aberto. Risco: fuso horário. Ambiente: QA"
     tipo: documento
     subtipo: plano
+    status: rascunho
+  - id: charter_de_exploracao
+    nome: "Missão da sessão exploratória"
+    descricao: "Uma frase com o que explorar, com que recursos e para descobrir o quê, mais o tempo fixo da sessão"
+    exemplo: "Explorar o cupom no checkout com datas limite e dois fusos, para descobrir recusas sem motivo; 45 minutos"
+    tipo: documento
+    subtipo: plano
+    status: rascunho
+  - id: notas_de_sessao
+    nome: "Notas da sessão exploratória"
+    descricao: "O que foi coberto, os defeitos, as perguntas, os riscos e o que ficou sem ver"
+    exemplo: "Coberto: validade e fuso. 1 defeito (cupom vence um dia antes no fuso do leste). Pergunta: o cupom vale na troca? Não visto: compra por aplicativo"
+    tipo: documento
+    subtipo: registro
+    status: rascunho
+  - id: massa_de_dados_de_teste
+    nome: "Massa de dados de teste"
+    descricao: "Os dados que os testes usam: de onde vêm, como são criados e apagados, e a prova de que nenhum dado pessoal real entrou"
+    exemplo: "40 compradores fictícios gerados por código, um para cada classe de regra; recriados a cada execução"
+    tipo: documento
+    subtipo: registro
+    status: rascunho
+  - id: registro_de_quarentena
+    nome: "Registro de quarentena de testes"
+    descricao: "Testes instáveis fora da suíte que bloqueia: teste, causa provável, dono e prazo para corrigir ou apagar"
+    exemplo: "Checkout com cupom: falha 1 em 12 por espera fixa; dona: Ana; corrigir ou apagar até 14/03"
+    tipo: documento
+    subtipo: registro
+    status: rascunho
+  - id: relatorio_de_teste
+    nome: "Relatório de teste"
+    descricao: "O que foi testado, o que não foi e por quê, defeitos abertos por severidade, riscos que sobraram e a recomendação de liberar ou não"
+    exemplo: "Cobrança e desconto cobertos; aplicativo não testado por falta de aparelho; 0 defeito alto e 2 baixos; recomendação: liberar"
+    tipo: documento
+    subtipo: relatorio
     status: rascunho
   - id: resultado_dos_testes
     nome: Resultado dos testes da feature
@@ -1266,6 +1315,13 @@ artefatos:
     exemplo: Meta de 20% de recompra atingida em 4 semanas
     tipo: documento
     subtipo: relatorio
+    status: rascunho
+  - id: decisao_de_produto
+    nome: "Decisão de produto"
+    descricao: "O que foi decidido depois da validação (seguir, iterar, pivotar ou encerrar), o dado que sustenta, o que se aprendeu e o próximo passo"
+    exemplo: "Iterar: recompra foi a 19%, abaixo dos 20%. Quem viu o cupom recomprou; metade não viu. Próximo: mostrar o cupom no carrinho"
+    tipo: documento
+    subtipo: registro
     status: rascunho
   - id: escopo_da_feature
     nome: Escopo da feature

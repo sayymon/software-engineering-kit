@@ -6,6 +6,12 @@ Prioridade: **alta** atrapalha o trabalho diário ou pode esconder defeito; **m�
 
 ## Abertas
 
+### DT-44 · Aviso ao cliente não tem destinatário próprio
+- **Prioridade:** baixa
+- **Observado em:** 2026-12-29, área de suporte da spec `lacunas-por-papel`
+- **Evidência:** `destinatarios` em `schema/flows.schema.json` só aceita papéis. `resposta_ao_relator` vai para o cliente, mas registra `[suporte]`, que é quem envia.
+- **Proposta:** um campo para público externo (cliente, autoridade), usado também pela notificação formal do incidente.
+
 ### DT-43 · Manutenção e migração não passam pelos testes de segurança
 - **Prioridade:** média
 - **Observado em:** 2026-12-29, área de segurança da spec `lacunas-por-papel`

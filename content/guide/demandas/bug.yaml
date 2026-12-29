@@ -450,11 +450,18 @@ decisoes:
     proximo:
     - para: bug_rep_g1
       condicao: ''
+    ligacoes:
+    - demanda_destino: incidente
+      para: inc_orq_s0
+      condicao: "vários clientes relatam o mesmo problema ao mesmo tempo (o time define quantos)"
+      tipo: aciona
+      rotulo: "Relatos em volume abrem o incidente"
     estado:
       reproduzido: sim|nao
     entradas:
     - relato_do_bug
     saidas:
+    - resposta_ao_relator
     - ambiente_do_bug
     - logs_do_bug
     - estado_dos_dados
@@ -464,10 +471,20 @@ decisoes:
     - reproduzido
     - queries_de_dados
     subtarefas:
+    - id: bug_rep_t1_st6
+      categorias_ferramenta: [cf_suporte_e_atendimento]
+      rotulo: Confirmar a quem reportou que o relato chegou
+      papel: suporte
+      entradas:
+      - relato_do_bug
+      saidas:
+      - resposta_ao_relator
+      exemplo: Recebemos seu aviso sobre a tela branca no pagamento. O protocolo é 311 e avisamos até amanhã.
+      status: rascunho
     - id: bug_rep_t1_st1
       categorias_ferramenta: [cf_rastreio_de_tarefas]
       rotulo: Reunir o contexto do relato
-      descricao: Versão, dispositivo, navegador, conta, flags ativas e horário em que o bug aconteceu
+      descricao: "O que o cliente sabe dizer: o que tentou fazer, o que apareceu, quando, em qual aparelho e qual a conta"
       papel: suporte
       apoio:
       - qa
@@ -475,11 +492,16 @@ decisoes:
       - relato_do_bug
       saidas:
       - ambiente_do_bug
-      exemplo: Versão 4.12.0, iPhone 13, conta comprador_recorrente_02, flag de cupom ligada, 14h32.
+      tecnicas:
+      - tecnica: tec_coleta_de_relato
+        uso: obrigatoria
+        porque: perguntas simples trazem o que falta para reproduzir sem confundir o cliente
+      exemplo: Tela branca ao pagar pelo celular, ontem às 14h32, conta comprador_recorrente_02.
       status: rascunho
     - id: bug_rep_t1_st2
       categorias_ferramenta: [cf_observabilidade]
       rotulo: Coletar logs, rastros e métricas do horário do erro
+      descricao: Inclui o que só o time vê, como a versão exata e as flags ativas
       papel: dev
       apoio:
       - sre
@@ -601,11 +623,15 @@ decisoes:
         exemplo: "Rastros de pagamentos e cupons nas 2 horas anteriores; 4 erros parecidos em outras contas."
         status: rascunho
       - id: bug_rep_t2_st2
-        categorias_ferramenta: [cf_comunicacao_da_equipe]
-        rotulo: "Pedir ao relator gravação de tela ou dados adicionais"
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Pedir a quem reportou uma gravação de tela ou mais detalhes"
         papel: suporte
         entradas: [relato_do_bug]
         saidas: [registro_visual_do_bug]
+        tecnicas:
+          - tecnica: tec_coleta_de_relato
+            uso: obrigatoria
+            porque: "pede só o que falta e nunca senha nem documento"
         exemplo: "O comprador enviou a gravação; o erro só aparece com o cupom aplicado depois do frete."
         status: rascunho
       - id: bug_rep_t2_st3
@@ -634,7 +660,7 @@ decisoes:
     proximo:
     - para: bug_rep_e1
       condicao: sim
-    - para: bug_rep_e2
+    - para: bug_rep_t3
       condicao: "não"
     estado:
       reproduzido: "sim|nao"
@@ -647,6 +673,36 @@ decisoes:
     publico: false
     layout:
       coluna: 4
+  - id: bug_rep_t3
+    raia: bug_rep
+    tipo: tarefa
+    rotulo: "Avisar quem reportou que não foi possível reproduzir"
+    condicao: ''
+    proximo:
+    - para: bug_rep_e2
+      condicao: ''
+    estado: {}
+    entradas: [relato_do_bug, logs_do_bug]
+    saidas: [resposta_ao_relator]
+    categorias_ferramenta: [cf_suporte_e_atendimento]
+    subtarefas:
+      - id: bug_rep_t3_st1
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Dizer o que foi tentado e como reabrir"
+        papel: suporte
+        entradas: [relato_do_bug, logs_do_bug]
+        saidas: [resposta_ao_relator]
+        tecnicas:
+          - tecnica: tec_coleta_de_relato
+            uso: recomendada
+            porque: "mostra quais detalhes ajudam se o problema voltar"
+        exemplo: "Tentamos no mesmo aparelho e navegador e não aconteceu. Se voltar, responda aqui com a hora e uma foto da tela."
+        status: rascunho
+    playbook: pb_bug_rep_t3
+    layout:
+      coluna: 5
+    status: rascunho
+    publico: false
   - id: bug_rep_e1
     raia: bug_rep
     tipo: fim
@@ -682,7 +738,7 @@ decisoes:
     - logs_do_bug
     playbook: pb_bug_rep_e2
     layout:
-      coluna: 5
+      coluna: 6
     status: rascunho
     publico: false
   # ---- raia bug_tri: Triagem e classificação ----
@@ -1016,7 +1072,7 @@ decisoes:
       severidade_bug: "bloqueante|alta|media|baixa"
       prioridade: "hotfix|backlog"
     entradas: [relato_do_bug, passos_de_reproducao, potencial_incidente, logs_do_bug, ambiente_do_bug]
-    saidas: [avaliacao_de_impacto, severidade_bug, prioridade, muda_jornada, justificativa_da_severidade]
+    saidas: [avaliacao_de_impacto, severidade_bug, prioridade, muda_jornada, justificativa_da_severidade, resposta_ao_relator]
     subtarefas:
       - id: bug_tri_t4_st1
         categorias_ferramenta: [cf_analise_de_uso_do_produto]
@@ -1056,6 +1112,18 @@ decisoes:
             uso: recomendada
             porque: "a classe de serviço define o prazo de tratamento"
         consultado: [suporte]
+        status: rascunho
+      - id: bug_tri_t4_st4
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Avisar quem reportou da prioridade, ou de que não há previsão"
+        papel: suporte
+        entradas: [prioridade, severidade_bug, avaliacao_de_impacto]
+        saidas: [resposta_ao_relator]
+        tecnicas:
+          - tecnica: tec_mapa_de_interessados
+            uso: recomendada
+            porque: "lista todos que relataram, inclusive nos chamados duplicados"
+        exemplo: "Vamos corrigir nesta quinzena. Enquanto isso, a compra pelo computador funciona."
         status: rascunho
     playbook: pb_bug_tri_t4
     layout:
@@ -2003,7 +2071,7 @@ decisoes:
       condicao: ''
     estado: {}
     entradas: [verificacao_em_producao, causa_raiz]
-    saidas: [relato_do_bug, aviso_de_correcao]
+    saidas: [relato_do_bug, aviso_de_correcao, resposta_ao_relator]
     subtarefas:
       - id: bug_ent_t6_st1
         categorias_ferramenta: [cf_rastreio_de_tarefas]
@@ -2012,6 +2080,9 @@ decisoes:
         entradas: [causa_raiz, verificacao_em_producao]
         saidas: [relato_do_bug]
         tecnicas:
+          - tecnica: tec_ciclo_de_vida_do_defeito
+            uso: recomendada
+            porque: "o defeito só fecha depois de verificado por outra pessoa"
           - tecnica: tec_checklist_revisao
             uso: recomendada
             porque: "confere se o ticket tem causa, correção, versão e link"
@@ -2019,8 +2090,9 @@ decisoes:
         status: rascunho
       - id: bug_ent_t6_st2
         categorias_ferramenta: [cf_comunicacao_da_equipe]
-        rotulo: "Passar ao suporte a nota de correção"
+        rotulo: "Passar ao suporte o que foi corrigido e o que dizer ao cliente"
         papel: dev
+        informado: [suporte]
         entradas: [relato_do_bug]
         saidas: [aviso_de_correcao]
         tecnicas:
@@ -2030,11 +2102,11 @@ decisoes:
         exemplo: "Nota ao suporte: o cupom expirado agora mostra a mensagem de cupom inválido, corrigido na versão 4.12.1."
         status: rascunho
       - id: bug_ent_t6_st3
-        categorias_ferramenta: [cf_comunicacao_da_equipe]
+        categorias_ferramenta: [cf_suporte_e_atendimento]
         rotulo: "Avisar quem reportou, incluindo os relatos duplicados"
         papel: suporte
         entradas: [aviso_de_correcao, relato_do_bug]
-        saidas: [aviso_de_correcao]
+        saidas: [resposta_ao_relator]
         tecnicas:
           - tecnica: tec_mapa_de_interessados
             uso: recomendada
@@ -2534,6 +2606,18 @@ playbooks:
     publico: false
     resumo: Reproduzir é a porta de entrada do fluxo.
     status: rascunho
+  - id: pb_bug_rep_t3
+    exemplo: "Tentamos no mesmo aparelho e navegador e não aconteceu. Se voltar, responda aqui com a hora e uma foto da tela."
+    resumo: "Fechar em silêncio faz a pessoa achar que ninguém olhou. Diga o que foi tentado e deixe a porta aberta."
+    perguntas_chave: [pq_bug_rep_t3_1]
+    fazer:
+    - "Conte o que o time tentou, sem termo técnico"
+    - "Diga como reabrir e o que anotar se voltar"
+    evitar:
+    - "Dizer que o problema não existe"
+    tecnicas: [tec_coleta_de_relato]
+    status: rascunho
+    publico: false
   - id: pb_bug_rep_t2
     exemplo: "O time pede ao relator o horário exato, o identificador da compra e a versão do aplicativo, e acha o rastro nos registros do mesmo minuto."
     resumo: "Objetivo: reunir novas evidências e tentar reproduzir uma segunda e última vez antes de fechar por falta de reprodução. Peça logs, horário, identificador da operação, versão e dados. Procure o rastro nos registros de produção."
@@ -2887,7 +2971,7 @@ playbooks:
     status: rascunho
   - id: pb_bug_ent_t6
     exemplo: "Ticket fechado com a causa raiz, o link do PR e a versão 4.12.1. Nota ao suporte com a correção; o suporte avisa o comprador e os relatos duplicados: corrigido na versão 4.12.1."
-    resumo: "Objetivo: fechar o ciclo com quem reportou e deixar o rastro: causa, correção, versão e link do PR. Feche o ciclo com o reporter e deixe o rastro: causa, correção e link do PR."
+    resumo: "Objetivo: fechar o ciclo com quem reportou e deixar o rastro: causa, correção, versão e link do PR."
     perguntas_chave: [pq_bug_ent_t6_1, pq_bug_ent_t6_2]
     fazer:
     - "Atualize o ticket com causa, correção e versão"
@@ -3195,6 +3279,13 @@ perguntas:
     registra_em: [passos_de_reproducao]
     texto: "Quais passos, dados e ambiente levam à falha?"
     depende_de: [bug_rep_t1]
+    status: rascunho
+    publico: false
+  - id: pq_bug_rep_t3_1
+    responde_com: [tec_coleta_de_relato]
+    registra_em: [resposta_ao_relator]
+    texto: "Quem reportou sabe o que fazer se o problema voltar?"
+    depende_de: [bug_rep_t3]
     status: rascunho
     publico: false
   - id: pq_bug_rep_t1_2

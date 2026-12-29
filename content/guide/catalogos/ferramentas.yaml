@@ -48,6 +48,24 @@ categorias_ferramenta:
     dependencia_fornecedor: baixo
     status: rascunho
     publico: false
+  - id: cf_gestao_de_testes
+    nome: Gestão e relatório de testes
+    categoria_catalogo: gestao_de_testes
+    descricao: "Guarda casos de teste, execuções e defeitos, e mostra o resultado em relatório legível. O backlog de tarefas do time fica em outra categoria."
+    custo: medio
+    beneficio: medio
+    dependencia_fornecedor: medio
+    status: rascunho
+    publico: false
+  - id: cf_teste_em_dispositivo_movel
+    nome: Teste em dispositivo móvel
+    categoria_catalogo: teste_movel
+    descricao: "Testa aplicativos em aparelhos reais, emuladores e simuladores, por toque, gesto e tela."
+    custo: medio
+    beneficio: medio
+    dependencia_fornecedor: medio
+    status: rascunho
+    publico: false
   - id: cf_evals_de_ia
     nome: Evals de IA
     categoria_catalogo: evals_observabilidade
@@ -88,6 +106,33 @@ categorias_ferramenta:
     nome: Análise de uso do produto
     categoria_catalogo: analytics_de_produto
     descricao: Mede como as pessoas usam o produto, em funis, retenção e eventos, para validar se a feature entrega o resultado esperado.
+    custo: medio
+    beneficio: medio
+    dependencia_fornecedor: medio
+    status: rascunho
+    publico: false
+  - id: cf_pesquisa_com_usuario
+    nome: Pesquisa com usuário e teste de usabilidade
+    categoria_catalogo: pesquisa_com_usuario
+    descricao: "Recruta pessoas, conduz entrevistas e testes de protótipo, e guarda os achados para o time consultar depois."
+    custo: medio
+    beneficio: medio
+    dependencia_fornecedor: medio
+    status: rascunho
+    publico: false
+  - id: cf_gestao_de_produto
+    nome: Gestão de produto e roadmap
+    categoria_catalogo: gestao_de_produto
+    descricao: "Junta ideias e pedidos, prioriza com evidência e mostra o roadmap. O acompanhamento das tarefas fica em outra categoria."
+    custo: medio
+    beneficio: medio
+    dependencia_fornecedor: medio
+    status: rascunho
+    publico: false
+  - id: cf_adocao_no_produto
+    nome: Adoção dentro do produto
+    categoria_catalogo: adocao_no_produto
+    descricao: "Mostra guias, avisos e pesquisas dentro do produto para ajudar a pessoa a usar o que existe e ouvir o que falta."
     custo: medio
     beneficio: medio
     dependencia_fornecedor: medio
