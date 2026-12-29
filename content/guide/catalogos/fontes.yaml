@@ -1723,3 +1723,80 @@ fontes:
     papel_no_kit: citada
     status_revisao: revisada
     proxima_revisao: 2027-12-29
+  - id: opengitops
+    tipo: artigo
+    titulo: "OpenGitOps: principles"
+    publicador: "OpenGitOps"
+    link: https://opengitops.dev/
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: hashicorp_drift
+    tipo: artigo
+    titulo: "Manage resource drift"
+    publicador: "HashiCorp"
+    link: https://developer.hashicorp.com/terraform/tutorials/state/resource-drift
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: eng_practices_velocidade
+    tipo: artigo
+    titulo: "Speed of Code Reviews"
+    publicador: "Google"
+    link: https://google.github.io/eng-practices/review/reviewer/speed.html
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: eng_practices_mudanca_pequena
+    tipo: artigo
+    titulo: "Small CLs"
+    publicador: "Google"
+    link: https://google.github.io/eng-practices/review/developer/small-cls.html
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: dora_trunk
+    tipo: artigo
+    titulo: "Trunk-based development"
+    publicador: "DORA"
+    link: https://dora.dev/capabilities/trunk-based-development/
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: tbd_branches_curtas
+    tipo: artigo
+    titulo: "Short-Lived Feature Branches"
+    publicador: "Trunk Based Development"
+    link: https://trunkbaseddevelopment.com/short-lived-feature-branches/
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: sre_book_postmortem
+    tipo: artigo
+    titulo: "Postmortem Culture: Learning from Failure"
+    publicador: "Google"
+    link: https://sre.google/sre-book/postmortem-culture/
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29

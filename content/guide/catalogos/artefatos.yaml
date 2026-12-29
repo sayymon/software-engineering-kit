@@ -1316,6 +1316,20 @@ artefatos:
     tipo: documento
     subtipo: relatorio
     status: rascunho
+  - id: verificacao_pos_aplicacao
+    nome: "Verificação pós-aplicação"
+    descricao: "O que foi conferido depois de aplicar a mudança de infraestrutura: simulação sem diferença, recurso saudável, acessos certos e resultado igual ao do plano"
+    exemplo: "Simulação vazia; réplica saudável e com 2 segundos de atraso; só o serviço de pedidos tem acesso; igual ao plano"
+    tipo: documento
+    subtipo: registro
+    status: rascunho
+  - id: registro_de_drift
+    nome: "Registro de drift"
+    descricao: "Diferença achada entre o ambiente e o código, com quem mudou, por quê, a decisão, o dono e o prazo"
+    exemplo: "Regra de rede aberta à mão no incidente de ontem; desfazer; dona: plataforma; prazo: hoje"
+    tipo: documento
+    subtipo: registro
+    status: rascunho
   - id: decisao_de_produto
     nome: "Decisão de produto"
     descricao: "O que foi decidido depois da validação (seguir, iterar, pivotar ou encerrar), o dado que sustenta, o que se aprendeu e o próximo passo"

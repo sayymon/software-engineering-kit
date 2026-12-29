@@ -1332,12 +1332,15 @@ decisoes:
     entradas: [avaliacao_de_impacto, severidade_bug]
     saidas: [prioridade]
     tecnicas:
+      - tecnica: tec_hotfix
+        uso: obrigatoria
+        porque: "o critério do hotfix está escrito, e quem decide só confere"
       - tecnica: tec_matriz_severidade
         uso: recomendada
         porque: "hotfix só para o que o critério classifica como bloqueante ou de alto impacto"
-    papel: pm
-    apoio: [tech_lead]
-    consultado: [suporte]
+    papel: tech_lead
+    apoio: [dev]
+    consultado: [pm, suporte]
     playbook: pb_bug_tri_g5
     layout:
       coluna: 7
@@ -2051,7 +2054,7 @@ decisoes:
     condicao: ''
     proximo:
     - para: bug_ent_t6
-      condicao: feature_validada
+      condicao: mudanca_validada
     - para: bug_ent_e2
       condicao: incidente_acionado
     estado: {}
@@ -2791,6 +2794,8 @@ playbooks:
     - Transformar todo bug em hotfix
     fazer:
     - 'Hotfix: bloqueio de fluxo crítico, perda de dados, falha de segurança'
+    - Responde o tech lead ou a pessoa desenvolvedora do ticket de origem. A PM diz o impacto no negócio
+    - 'Com pressa também vale: escopo mínimo, teste que reproduz, revisão de uma pessoa e a correção na linha principal'
     - 'Backlog: demais casos, com prazo conforme a classe de serviço'
     - A janela crítica já foi avaliada na bifurcação anterior (hotfix antecipado ou adiamento com paliativo)
     id: pb_bug_tri_g5
@@ -3119,11 +3124,11 @@ playbooks:
     status: rascunho
     publico: false
   - id: pb_bug_ent_c3
-    exemplo: "Chama a raia Validação em produção e monitoramento; «Feature validada em produção» leva a «Fechar o bug e avisar quem reportou»; «Incidente acionado pela feature» leva a «Volta para a correção». Por exemplo, Verificação em produção: Zero erros 500 no checkout com cupom nas 24 h seguintes; cenário do relato repetido com sucesso."
+    exemplo: "Chama a raia Validação em produção e monitoramento; «Mudança validada em produção» leva a «Fechar o bug e avisar quem reportou»; «Incidente acionado pela feature» leva a «Volta para a correção». Por exemplo, Verificação em produção: Zero erros 500 no checkout com cupom nas 24 h seguintes; cenário do relato repetido com sucesso."
     resumo: 'Chama a raia comum Validação em produção e monitoramento: confirma que a correção não degradou nada. Se a correção causar incidente, a raia aciona o fluxo de incidente e o bug volta para a correção.'
     perguntas_chave: [pq_bug_ent_c3_1]
     fazer:
-    - 'Retornos possíveis: feature_validada, incidente_acionado'
+    - 'Retornos possíveis: mudanca_validada, incidente_acionado'
     status: rascunho
     publico: false
   - id: pb_bug_pre_t1

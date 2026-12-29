@@ -147,7 +147,7 @@ decisoes:
   rotulo: Operação
   condicao: ''
   proximo:
-  - para: sus_orq_c3
+  - para: sus_orq_c5
     condicao: slo_cumprido
   - para: sus_orq_c4
     condicao: slo_violado
@@ -155,6 +155,23 @@ decisoes:
   entradas:
   - pacote_de_passagem
   playbook: pb_sus_orq_c2
+  status: rascunho
+  publico: false
+- id: sus_orq_c5
+  raia: sus_orq
+  tipo: chamada
+  raia_chamada: com_drf
+  rotulo: Vigiar a diferença entre o código e o ambiente
+  condicao: ''
+  proximo:
+  - para: sus_orq_c3
+    condicao: ambiente_igual_ao_codigo
+  - para: sus_orq_c3
+    condicao: diferenca_tratada
+  estado: {}
+  saidas:
+  - registro_de_drift
+  playbook: pb_sus_orq_c5
   status: rascunho
   publico: false
 - id: sus_orq_c3
@@ -974,6 +991,11 @@ playbooks:
   publico: false
 - id: pb_sus_orq_c2
   resumo: Operar e medir o período. SLO cumprido segue para a evolução; SLO violado de forma recorrente leva à revisão do ciclo de vida.
+  status: rascunho
+  publico: false
+- id: pb_sus_orq_c5
+  exemplo: "A rodada da semana achou uma permissão dada à mão; ela saiu no mesmo dia."
+  resumo: Chama a raia comum de drift, como rotina de cada período de operação.
   status: rascunho
   publico: false
 - id: pb_sus_orq_c3

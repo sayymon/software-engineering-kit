@@ -174,7 +174,7 @@
    "item_id": "feat_orq_c6",
    "message": "'feat_orq_c6' referencia id inexistente 'com_set' (esperado em raias)",
    "nivel": "erro",
-   "path": "decisoes[157].raia_chamada"
+   "path": "decisoes[163].raia_chamada"
   },
   {
    "code": "SUBTAREFA_ID_PADRAO",
@@ -246,21 +246,21 @@
    "item_id": "feature",
    "message": "a demanda 'feature' tem raias, mas nenhuma é `orquestradora`; o esperado é exatamente 1",
    "nivel": "erro",
-   "path": "raias[20]"
+   "path": "raias[21]"
   },
   {
    "code": "RAIA_ORFA",
    "item_id": "feat_orq",
    "message": "a raia 'feat_orq' não é orquestradora e nenhuma raia a chama",
    "nivel": "erro",
-   "path": "raias[20]"
+   "path": "raias[21]"
   },
   {
    "code": "LIGACAO_INCONSISTENTE",
    "item_id": "prj_exe_t1",
    "message": "ligação de 'prj_exe_t1': `orquestra` entra pelo início da raia orquestradora da filha, não por 'feat_orq_s0'",
    "nivel": "erro",
-   "path": "decisoes[869].ligacoes[0].para"
+   "path": "decisoes[884].ligacoes[0].para"
   }
  ],
  "ORQUESTRADORA twice": [
@@ -269,42 +269,42 @@
    "item_id": "feat_ent",
    "message": "a demanda 'feature' tem 7 raias orquestradoras; o esperado é exatamente 1",
    "nivel": "erro",
-   "path": "raias[21].orquestradora"
+   "path": "raias[22].orquestradora"
   },
   {
    "code": "ORQUESTRADORA",
    "item_id": "feat_lev",
    "message": "a demanda 'feature' tem 7 raias orquestradoras; o esperado é exatamente 1",
    "nivel": "erro",
-   "path": "raias[22].orquestradora"
+   "path": "raias[23].orquestradora"
   },
   {
    "code": "ORQUESTRADORA",
    "item_id": "feat_cls",
    "message": "a demanda 'feature' tem 7 raias orquestradoras; o esperado é exatamente 1",
    "nivel": "erro",
-   "path": "raias[23].orquestradora"
+   "path": "raias[24].orquestradora"
   },
   {
    "code": "ORQUESTRADORA",
    "item_id": "feat_spc",
    "message": "a demanda 'feature' tem 7 raias orquestradoras; o esperado é exatamente 1",
    "nivel": "erro",
-   "path": "raias[24].orquestradora"
+   "path": "raias[25].orquestradora"
   },
   {
    "code": "ORQUESTRADORA",
    "item_id": "feat_alo",
    "message": "a demanda 'feature' tem 7 raias orquestradoras; o esperado é exatamente 1",
    "nivel": "erro",
-   "path": "raias[25].orquestradora"
+   "path": "raias[26].orquestradora"
   },
   {
    "code": "ORQUESTRADORA",
    "item_id": "feat_ite",
    "message": "a demanda 'feature' tem 7 raias orquestradoras; o esperado é exatamente 1",
    "nivel": "erro",
-   "path": "raias[26].orquestradora"
+   "path": "raias[27].orquestradora"
   }
  ],
  "PESOS": [
@@ -322,35 +322,35 @@
    "item_id": "com_pub_e2",
    "message": "o retorno 'publicado' do fim 'com_pub_e2' repete o de 'com_pub_e1' na raia 'com_pub'; os retornos de uma raia são únicos",
    "nivel": "erro",
-   "path": "decisoes[108].retorno"
+   "path": "decisoes[114].retorno"
   },
   {
    "code": "RETORNOS_INCOMPATIVEIS",
    "item_id": "feat_orq_c8",
    "message": "as saídas de 'feat_orq_c8' não casam com os retornos da raia 'com_pub': sobram ['falha_na_publicacao']",
    "nivel": "erro",
-   "path": "decisoes[159].proximo"
+   "path": "decisoes[165].proximo"
   },
   {
    "code": "RETORNOS_INCOMPATIVEIS",
    "item_id": "bug_orq_c4",
    "message": "as saídas de 'bug_orq_c4' não casam com os retornos da raia 'com_pub': sobram ['falha_na_publicacao']",
    "nivel": "erro",
-   "path": "decisoes[238].proximo"
+   "path": "decisoes[244].proximo"
   },
   {
    "code": "RETORNOS_INCOMPATIVEIS",
    "item_id": "sec_orq_c4",
    "message": "as saídas de 'sec_orq_c4' não casam com os retornos da raia 'com_pub': sobram ['falha_na_publicacao']",
    "nivel": "erro",
-   "path": "decisoes[453].proximo"
+   "path": "decisoes[459].proximo"
   },
   {
    "code": "RETORNOS_INCOMPATIVEIS",
    "item_id": "dvt_orq_c5",
    "message": "as saídas de 'dvt_orq_c5' não casam com os retornos da raia 'com_pub': sobram ['falha_na_publicacao']",
    "nivel": "erro",
-   "path": "decisoes[510].proximo"
+   "path": "decisoes[516].proximo"
   }
  ],
  "RAIA_SEM_INICIO and ORFA": [

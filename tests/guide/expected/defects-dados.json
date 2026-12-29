@@ -86,7 +86,7 @@
    "item_id": "com_hml_g2",
    "message": "'com_hml_g2' repete a mesma condição em `por_contexto`",
    "nivel": "erro",
-   "path": "decisoes[100].por_contexto[3].quando"
+   "path": "decisoes[106].por_contexto[3].quando"
   }
  ],
  "CONTEXTO_FORA_DE_GATEWAY": [
@@ -111,7 +111,7 @@
    "item_id": "com_hml_g2",
    "message": "o gateway 'com_hml_g2' varia por 'estrutura_do_time', mas não lê essa variável nas `entradas`",
    "nivel": "erro",
-   "path": "decisoes[100].entradas"
+   "path": "decisoes[106].entradas"
   }
  ],
  "CONTEXTO_VARIAVEL_NAO_CONTEXTUAL": [
@@ -120,7 +120,7 @@
    "item_id": "com_hml_g2",
    "message": "'com_hml_g2': 'alocacao' não é variável de contexto (`contexto: true`) e não pode variar o gateway",
    "nivel": "erro",
-   "path": "decisoes[100].por_contexto[0].quando.todos[0].var"
+   "path": "decisoes[106].por_contexto[0].quando.todos[0].var"
   }
  ],
  "DISPENSA_DE_INDISPENSAVEL no próprio passo": [
@@ -129,7 +129,7 @@
    "item_id": "inf_pla_g4",
    "message": "'inf_pla_g4' não pode ser dispensado: 'inf_pla_g4' é indispensável",
    "nivel": "erro",
-   "path": "decisoes[531].dispensavel_quando"
+   "path": "decisoes[537].dispensavel_quando"
   }
  ],
  "DISPENSA_DE_INDISPENSAVEL pela raia chamada": [
@@ -138,7 +138,7 @@
    "item_id": "feat_orq_c15",
    "message": "'feat_orq_c15' não pode ser dispensado: 'com_hml_g1' é indispensável",
    "nivel": "erro",
-   "path": "decisoes[166].dispensavel_quando"
+   "path": "decisoes[172].dispensavel_quando"
   }
  ],
  "DISPENSA_DE_PROTECAO": [
@@ -147,7 +147,7 @@
    "item_id": "inf_pla_g4",
    "message": "'inf_pla_g4' é decidido ou aprovado por segurança, privacidade ou jurídico e não pode ser dispensado",
    "nivel": "erro",
-   "path": "decisoes[531].dispensavel_quando"
+   "path": "decisoes[537].dispensavel_quando"
   }
  ],
  "DISPENSA_SEM_SAIDA": [
@@ -156,7 +156,7 @@
    "item_id": "inf_pla_g4",
    "message": "'inf_pla_g4' dispensado precisa seguir por uma das suas saídas: inf_pla_e1, inf_pla_t1",
    "nivel": "erro",
-   "path": "decisoes[531].dispensavel_quando[0].segue_por"
+   "path": "decisoes[537].dispensavel_quando[0].segue_por"
   }
  ],
  "DISPENSA_VARIAVEL_NAO_CONTEXTUAL": [
@@ -165,7 +165,7 @@
    "item_id": "inf_pla_g4",
    "message": "'inf_pla_g4': 'alocacao' não é variável de contexto (`contexto: true`)",
    "nivel": "erro",
-   "path": "decisoes[531].dispensavel_quando[0].quando.todos[0].var"
+   "path": "decisoes[537].dispensavel_quando[0].quando.todos[0].var"
   }
  ],
  "SUBTAREFA_EM_NAO_TAREFA": [

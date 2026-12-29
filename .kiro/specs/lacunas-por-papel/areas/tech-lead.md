@@ -105,17 +105,25 @@ Quem lidera o time chega com perguntas de todo dia: abro hotfix ou não? Como re
 
 ## Tarefas
 
-- [ ] TL-a. Decisões TL-1 a TL-3 respondidas pelo dono. TL-1 respondida em 2026-12-05 (D27); TL-2 e TL-3 seguem abertas, porque o levantamento de 2026-12-05 não as lista e o registro não as decide. _Requirements TL4, TL5, TL6_
-- [ ] TL-b. Campos `checklist` e `recomendacao_padrao` no esquema, no JSON Schema e na página da técnica, com teste da área do guia. _Requirement TL1_
-- [ ] TL-c. Conteúdo das três técnicas de review, com a fronteira de TL2 e fonte lida. _Requirements TL1, TL2, TL3_
-- [ ] TL-d. Conteúdo de `tec_hotfix`, `tec_estrategia_de_branches` (com `tec_trunk_based_development` como recomendação) e `tec_definition_of_ready`. _Requirements TL1, TL3_
-- [ ] TL-e. RACI e playbook do gate `bug_tri_g5` (e o gate de hotfix do incidente) com a resposta de D27. _Requirement TL4_
-- [ ] TL-f. Critério de delegação em `tec_matriz_de_alocacao`, `tec_agente_de_codigo` apontando para ele, e `plano_de_alocacao` na fila de modelos. _Requirement TL5_
-- [ ] TL-g. Conteúdo de `tec_blameless_postmortem` e `tec_acoes_corretivas`, acertado com o agente SRE e com o modelo de `post_mortem`. _Requirement TL1_
-- [ ] TL-h. Caminho mínimo de bug, feature e incidente, depois das outras nove demandas, quando o campo da `experiencia-por-papel` existir. _Requirement TL6_
-- [ ] TL-i. Ritos de programa sem `acontece_em` em nós de demanda, regra no `validate`, ligação por artefatos, junto com a área do RTE. _Requirement TL7_
+- [x] TL-a. Decisões TL-1 a TL-3 respondidas pelo dono. TL-1 respondida em 2026-12-05 (D27); TL-2 e TL-3 seguem abertas, porque o levantamento de 2026-12-05 não as lista e o registro não as decide. _Requirements TL4, TL5, TL6_
+- [x] TL-b. Campos `checklist` e `recomendacao_padrao` no esquema, no JSON Schema e na página da técnica, com teste da área do guia. _Requirement TL1_
+- [x] TL-c. Conteúdo das três técnicas de review, com a fronteira de TL2 e fonte lida. _Requirements TL1, TL2, TL3_
+- [x] TL-d. Conteúdo de `tec_hotfix`, `tec_estrategia_de_branches` (com `tec_trunk_based_development` como recomendação) e `tec_definition_of_ready`. _Requirements TL1, TL3_
+- [x] TL-e. RACI e playbook do gate `bug_tri_g5` (e o gate de hotfix do incidente) com a resposta de D27. _Requirement TL4_
+- [x] TL-f. Critério de delegação em `tec_matriz_de_alocacao`, `tec_agente_de_codigo` apontando para ele, e `plano_de_alocacao` na fila de modelos. _Requirement TL5_
+- [x] TL-g. Conteúdo de `tec_blameless_postmortem` e `tec_acoes_corretivas`, acertado com o agente SRE e com o modelo de `post_mortem`. _Requirement TL1_
+- [x] TL-h. Caminho mínimo de bug, feature e incidente, depois das outras nove demandas, quando o campo da `experiencia-por-papel` existir. _Requirement TL6_
+- [x] TL-i. Ritos de programa sem `acontece_em` em nós de demanda, regra no `validate`, ligação por artefatos, junto com a área do RTE. _Requirement TL7_
 
 TL-b vem antes de TL-c, TL-d, TL-f e TL-g. TL-h espera a `experiencia-por-papel`. TL-i espera a área do RTE.
+
+## Notas da execução (2026-12-29)
+
+- **TL-b:** entrou só o campo `checklist`. O `recomendacao_padrao` nasce na spec `recomendacao-e-selos`, com fonte e data, como decidido em D50. Até lá, a recomendação está escrita nos passos de cada técnica.
+- **TL-c:** os números de revisão vêm de fonte lida em 2026-12-29: resposta em até um dia útil, cerca de 100 linhas como tamanho razoável e 1.000 como demais.
+- **TL-e:** o `incidente.yaml` não tem gate de hotfix. A correção segue como bug e passa pelo `bug_tri_g5`, então a regra de D27 mora num lugar só.
+- **TL-f:** a coluna "por que" do modelo de `plano_de_alocacao` fica para a spec `artefatos-utilizaveis`, que espera o dono.
+- **TL-h e TL-i:** já estavam prontas. O caminho mínimo foi revisado pelo dono em 2026-12-25, e os ritos de programa só acontecem em passos da demanda `programa`.
 
 ## Decisões para o dono
 

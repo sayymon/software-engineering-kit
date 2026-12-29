@@ -106,7 +106,7 @@ flowchart LR
     com_mon_t2["<small><b>com_mon_t2</b></small><br/>Acionar o fluxo de incidente<br/><i>▸ 2 subtarefas</i>"]
     com_mon_t3["<small><b>com_mon_t3</b></small><br/>Registrar o resultado e encerrar a validação<br/><i>▸ 3 subtarefas</i>"]
     com_mon_e2(["<small><b>com_mon_e2</b></small><br/>Incidente acionado pela feature<br/><i>retorno: incidente_acionado</i>"])
-    com_mon_e1(["<small><b>com_mon_e1</b></small><br/>Feature validada em produção<br/><i>retorno: feature_validada</i>"])
+    com_mon_e1(["<small><b>com_mon_e1</b></small><br/>Mudança validada em produção<br/><i>retorno: mudanca_validada</i>"])
   end
   subgraph z_SG_sec_div["<b>Conformidade e divulgação</b>"]
     direction LR
@@ -118,6 +118,7 @@ flowchart LR
     sec_div_e1(["<small><b>sec_div_e1</b></small><br/>Divulgado<br/><i>retorno: divulgado</i>"])
   end
   sec_orq_s0 --> sec_orq_c1
+  sec_orq_c9 -->|"feature_validada"| sec_orq_c10
   sec_tri_s0 --> sec_tri_t1
   sec_tri_t1 --> sec_tri_g1
   sec_tri_g1 -->|"sim, exploração ativa"| sec_tri_e1
@@ -204,7 +205,6 @@ flowchart LR
   com_etg_e2 -.->|"retorno: implantacao_revertida"| sec_orq_c3
   sec_orq_c9 -.->|"chama"| com_mon_s0
   com_mon_e2 -.->|"retorno: incidente_acionado"| sec_orq_e4
-  com_mon_e1 -.->|"retorno: feature_validada"| sec_orq_c10
   sec_orq_c10 -.->|"chama"| sec_div_s0
   sec_div_e1 -.->|"retorno: divulgado"| sec_orq_e1
   z_LIG_sec_orq_e2_0{{"<b>Ataque vira incidente</b><br/>demanda: Incidente<br/>nó: inc_orq_s0"}}

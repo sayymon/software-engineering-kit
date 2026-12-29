@@ -144,7 +144,7 @@ flowchart LR
       com_mon_t3_st3("<small><b>com_mon_t3_st3</b></small><br/>◆ Registrar qual objetivo do PI a entrega atendeu<br/><i>PM</i>")
     end
     com_mon_e2(["<small><b>com_mon_e2</b></small><br/>Incidente acionado pela feature<br/><i>retorno: incidente_acionado</i>"])
-    com_mon_e1(["<small><b>com_mon_e1</b></small><br/>Feature validada em produção<br/><i>retorno: feature_validada</i>"])
+    com_mon_e1(["<small><b>com_mon_e1</b></small><br/>Mudança validada em produção<br/><i>retorno: mudanca_validada</i>"])
   end
   subgraph z_SG_com_exp["<b>Execução pelas pessoas por papel</b>"]
     direction LR
@@ -232,6 +232,7 @@ flowchart LR
   com_mel_t2_st3 --> com_mel_t2_st4
   com_mel_t3 --> com_mel_t3_st1
   dsc_orq_s0 --> dsc_orq_c1
+  dsc_orq_c6 -->|"feature_validada"| dsc_orq_e1
   dsc_ava_s0 --> dsc_ava_t1
   dsc_ava_t1 --> dsc_ava_g1
   dsc_ava_g1 -->|"sim"| dsc_ava_e1
@@ -303,7 +304,6 @@ flowchart LR
   com_etg_e2 -.->|"retorno: implantacao_revertida"| dsc_orq_c3
   dsc_orq_c6 -.->|"chama"| com_mon_s0
   com_mon_e2 -.->|"retorno: incidente_acionado"| dsc_orq_e3
-  com_mon_e1 -.->|"retorno: feature_validada"| dsc_orq_e1
   com_exe_c1 -.->|"chama"| com_exp_s0
   com_exp_e1 -.->|"retorno: execucao_humana_concluida (com_exe_c1)"| com_exe_g2
   com_exe_c2 -.->|"chama"| com_dea_s0

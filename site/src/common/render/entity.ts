@@ -383,9 +383,11 @@ export function licenseNotice(ctx: Ctx): Html {
 /** Middle of a conceptual note (technique, approach, strategy, requirement): facts, example, when to use and how to apply. */
 export function notaConceitual(ctx: Ctx, page: Page, campos: Campos): Html {
   const d = page.entity.data;
+  // Plain Markdown, so the list can be pasted in a pull request or a ticket.
+  const itens = Array.isArray(d.checklist) ? (d.checklist as string[]) : [];
   return html`${facts(ctx, d, campos.facts)}${conceitual(ctx, d)}${section(label(ctx, 'como_aplicar'), val(ctx, d.como_aplicar))}${
     d.resultado_esperado ? section(label(ctx, 'resultado_esperado'), html`<p>${inline(ctx, String(d.resultado_esperado))}</p>`) : null
-  }`;
+  }${itens.length ? section(label(ctx, 'checklist'), html`<pre><code>${itens.map((i) => `- [ ] ${i}`).join('\n')}</code></pre>`) : null}`;
 }
 
 export function renderEntity(ctx: Ctx, page: Page, notas: Notas): Rendered {

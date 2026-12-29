@@ -5,7 +5,7 @@
    "item_id": "alerta_de_falha",
    "message": "id 'alerta_de_falha' duplicado: já existe em artefatos[0]; artefatos e variáveis dividem o mesmo espaço de ids",
    "nivel": "erro",
-   "path": "artefatos[273].id"
+   "path": "artefatos[275].id"
   }
  ],
  "artefatos.destinatarios": [
@@ -68,7 +68,7 @@
    "item_id": "com_hml_g2",
    "message": "'com_hml_g2' referencia id inexistente 'id_inexistente_xyz' (esperado em papeis)",
    "nivel": "erro",
-   "path": "decisoes[100].por_contexto[0].apoio[0]"
+   "path": "decisoes[106].por_contexto[0].apoio[0]"
   }
  ],
  "decisoes.por_contexto.aprova": [
@@ -77,7 +77,7 @@
    "item_id": "com_hml_g2",
    "message": "'com_hml_g2' referencia id inexistente 'id_inexistente_xyz' (esperado em papeis)",
    "nivel": "erro",
-   "path": "decisoes[100].por_contexto[0].aprova"
+   "path": "decisoes[106].por_contexto[0].aprova"
   }
  ],
  "decisoes.saidas": [
@@ -113,7 +113,7 @@
    "item_id": "fonte_plantada",
    "message": "'fonte_plantada' referencia id inexistente 'id_inexistente_xyz' (esperado em papeis)",
    "nivel": "erro",
-   "path": "fontes[135].papeis[0]"
+   "path": "fontes[142].papeis[0]"
   }
  ],
  "ligacoes.demanda_destino": [
@@ -149,7 +149,7 @@
    "item_id": "pq_com_pub_s0_1",
    "message": "id 'pq_com_pub_s0_1' duplicado em perguntas",
    "nivel": "erro",
-   "path": "perguntas[772].id"
+   "path": "perguntas[777].id"
   }
  ],
  "perguntas.depende_de": [

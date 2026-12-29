@@ -145,7 +145,7 @@ flowchart LR
     com_mon_t2["<small><b>com_mon_t2</b></small><br/>Acionar o fluxo de incidente<br/><i>▸ 2 subtarefas</i>"]
     com_mon_t3["<small><b>com_mon_t3</b></small><br/>Registrar o resultado e encerrar a validação<br/><i>▸ 3 subtarefas</i>"]
     com_mon_e2(["<small><b>com_mon_e2</b></small><br/>Incidente acionado pela feature<br/><i>retorno: incidente_acionado</i>"])
-    com_mon_e1(["<small><b>com_mon_e1</b></small><br/>Feature validada em produção<br/><i>retorno: feature_validada</i>"])
+    com_mon_e1(["<small><b>com_mon_e1</b></small><br/>Mudança validada em produção<br/><i>retorno: mudanca_validada</i>"])
   end
   bug_orq_s0 --> bug_orq_c1
   bug_orq_g1 -->|"sim: hotfix segue direto para a validação e entrega"| bug_orq_c7
@@ -193,6 +193,7 @@ flowchart LR
   bug_ent_t5 --> bug_ent_g2
   bug_ent_g2 -->|"sim"| bug_ent_c3
   bug_ent_g2 -->|"não, reabrir o isolamento da causa"| bug_ent_e2
+  bug_ent_c3 -->|"feature_validada"| bug_ent_t6
   bug_ent_t6 --> bug_ent_e1
   com_val_s0 --> com_val_t1
   com_val_t1 --> com_val_t2
@@ -276,7 +277,6 @@ flowchart LR
   com_etg_e2 -.->|"retorno: implantacao_revertida"| bug_ent_e2
   bug_ent_c3 -.->|"chama"| com_mon_s0
   com_mon_e2 -.->|"retorno: incidente_acionado"| bug_ent_e2
-  com_mon_e1 -.->|"retorno: feature_validada"| bug_ent_t6
   z_LIG_bug_tri_t3_0{{"<b>Bug vira potencial incidente</b><br/>demanda: Incidente<br/>nó: inc_orq_s0"}}
   z_LIG_com_mon_t2_0{{"<b>Feature em produção causa incidente</b><br/>demanda: Incidente<br/>nó: inc_orq_s0"}}
   bug_tri_t3 -.->|"aciona"| z_LIG_bug_tri_t3_0

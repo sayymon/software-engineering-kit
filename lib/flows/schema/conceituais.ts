@@ -12,6 +12,8 @@ export const Tecnica = z.strictObject({
   /** Guide technique fields kept 1:1 (free text lists and structures). */
   como_aplicar: z.array(z.string()).optional(),
   resultado_esperado: z.string().optional(),
+  /** Yes or no questions to check before calling it done (spec lacunas-por-papel, TL1). */
+  checklist: z.array(text).min(1).optional(),
   perspectivas: z.unknown().optional(),
   formato_de_comentario: z.unknown().optional(),
   boas_praticas: z.unknown().optional(),

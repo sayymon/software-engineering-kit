@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { agruparPorPreco, classificar, compararPreco } from '@lib/catalog/precos/classificacao-preco';
 import { Plano as PlanoSchema, type Plano } from '@lib/catalog/schema/planos';
+import { itensDaCategoria } from '../../site/src/catalog/render/preco';
 
 const base = { fonte: 'https://exemplo.dev/precos', data: '2026-11-30' };
 const pago = (valorUSD: number, unidade: Plano['unidade'], cobranca: Plano['cobranca'] = 'assinatura'): Plano => ({ cobranca, valorUSD, unidade, ...base });
@@ -62,5 +63,19 @@ describe('classificacao por preco', () => {
     expect(ok.success).toBe(true);
     expect(PlanoSchema.safeParse({ ...gratis, inclui: [{ chave: 'requisicoes' }] }).success).toBe(false);
     expect(PlanoSchema.safeParse({ ...gratis, inclui: [] }).success).toBe(false);
+  });
+});
+
+describe('itens da categoria (spec lacunas-por-papel, DO3)', () => {
+  it('lista quem declara a categoria, e não quem só cita no corpo', () => {
+    const nota = (id: string, categorias: string[]) => ({ page: { id, tipo: 'ferramenta', nome: id, route: `tools/catalog/${id}`, entity: { data: { categorias } } } });
+    const ctx = {
+      locale: 'pt-BR',
+      href: (r: string) => `/${r}/`,
+      index: { inbound: () => [nota('declara', ['[[iac|IaC]]']), nota('so_cita', ['[[ide_ia|IDE]]'])] },
+      rowsByCategory: new Map([['IaC', [{ id: 'linha', nome: 'Linha' }]]]),
+    };
+    const refs = itensDaCategoria(ctx as never, { id: 'iac' } as never, ['IaC']).map((i) => i.item.ref);
+    expect(refs).toEqual(['[[declara]]', 'tabela:linha']);
   });
 });

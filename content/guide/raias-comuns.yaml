@@ -171,6 +171,13 @@ raias:
     - porte
     status: rascunho
     publico: false
+  - id: com_drf
+    nome: Diferença entre o código e o ambiente (drift)
+    demanda: comum
+    responsabilidade: Achar cedo o que mudou no ambiente por fora do código e decidir o que fazer
+    cor: '#44BB99'
+    status: rascunho
+    publico: false
   - id: com_rev
     nome: Review humano
     demanda: comum
@@ -3379,6 +3386,153 @@ decisoes:
       coluna: 2
     status: rascunho
     publico: false
+  - id: com_drf_s0
+    raia: com_drf
+    tipo: inicio
+    rotulo: "Hora de comparar o ambiente com o código"
+    condicao: ''
+    proximo:
+    - para: com_drf_t1
+      condicao: ""
+    estado: {}
+    playbook: pb_com_drf_s0
+    layout:
+      coluna: 0
+    status: rascunho
+    publico: false
+  - id: com_drf_t1
+    raia: com_drf
+    tipo: tarefa
+    rotulo: "Simular em agenda fixa e avisar quando houver diferença"
+    condicao: ''
+    proximo:
+    - para: com_drf_g1
+      condicao: ""
+    estado: {}
+    saidas: [registro_de_drift]
+    categorias_ferramenta: [cf_infraestrutura_como_codigo, cf_observabilidade]
+    subtarefas:
+      - id: com_drf_t1_st1
+        categorias_ferramenta: [cf_infraestrutura_como_codigo]
+        rotulo: "Agendar a simulação e o aviso ao dono"
+        papel: devops
+        consultado: [sre]
+        saidas: [registro_de_drift]
+        tecnicas:
+          - tecnica: tec_deteccao_de_drift
+            uso: obrigatoria
+            porque: "sem agenda, a diferença só aparece na próxima mudança"
+        exemplo: "Simulação todo dia às 6h em produção; diferença avisa o canal da plataforma."
+        status: rascunho
+      - id: com_drf_t1_st2
+        categorias_ferramenta: [cf_observabilidade]
+        rotulo: "Ler o resultado e separar o que muda por desenho"
+        papel: devops
+        consultado: [sre]
+        entradas: [registro_de_drift]
+        saidas: [registro_de_drift]
+        tecnicas:
+          - tecnica: tec_deteccao_de_drift
+            uso: obrigatoria
+            porque: "ruído na lista ensina o time a ignorar o aviso"
+        exemplo: "O número de réplicas varia sozinho e sai da comparação; a regra de rede fica."
+        status: rascunho
+    playbook: pb_com_drf_t1
+    layout:
+      coluna: 1
+    status: rascunho
+    publico: false
+  - id: com_drf_g1
+    raia: com_drf
+    tipo: bifurcacao
+    rotulo: "O ambiente está igual ao código?"
+    condicao: "O ambiente está igual ao código?"
+    proximo:
+    - para: com_drf_e1
+      condicao: "sim"
+    - para: com_drf_t2
+      condicao: "não"
+    estado: {}
+    entradas: [registro_de_drift]
+    papel: devops
+    consultado: [sre]
+    playbook: pb_com_drf_g1
+    layout:
+      coluna: 2
+    status: rascunho
+    publico: false
+  - id: com_drf_t2
+    raia: com_drf
+    tipo: tarefa
+    rotulo: "Decidir o que fazer com a diferença"
+    condicao: ''
+    proximo:
+    - para: com_drf_e2
+      condicao: ""
+    estado: {}
+    entradas: [registro_de_drift]
+    saidas: [registro_de_drift]
+    categorias_ferramenta: [cf_infraestrutura_como_codigo, cf_rastreio_de_tarefas]
+    subtarefas:
+      - id: com_drf_t2_st1
+        categorias_ferramenta: [cf_rastreio_de_tarefas]
+        rotulo: "Descobrir quem mudou e por quê"
+        papel: devops
+        apoio: [sre]
+        entradas: [registro_de_drift]
+        saidas: [registro_de_drift]
+        tecnicas:
+          - tecnica: tec_linha_do_tempo
+            uso: recomendada
+            porque: "a hora da mudança costuma bater com um incidente ou com um pedido urgente"
+        exemplo: "Regra aberta às 22h10, durante o incidente, para dar acesso ao fornecedor."
+        status: rascunho
+      - id: com_drf_t2_st2
+        categorias_ferramenta: [cf_infraestrutura_como_codigo]
+        rotulo: "Trazer a mudança para o código ou desfazer, com dono e prazo"
+        papel: devops
+        consultado: [sre, seguranca]
+        entradas: [registro_de_drift]
+        saidas: [registro_de_drift]
+        tecnicas:
+          - tecnica: tec_deteccao_de_drift
+            uso: obrigatoria
+            porque: "a nova simulação vazia fecha o caso"
+        exemplo: "Regra fechada por pull request no mesmo dia; a simulação seguinte fica vazia."
+        status: rascunho
+    playbook: pb_com_drf_t2
+    layout:
+      coluna: 3
+    status: rascunho
+    publico: false
+  - id: com_drf_e1
+    raia: com_drf
+    tipo: fim
+    rotulo: "Ambiente igual ao código"
+    condicao: ''
+    proximo: []
+    estado: {}
+    retorno: ambiente_igual_ao_codigo
+    saidas: [registro_de_drift]
+    playbook: pb_com_drf_e1
+    layout:
+      coluna: 4
+    status: rascunho
+    publico: false
+  - id: com_drf_e2
+    raia: com_drf
+    tipo: fim
+    rotulo: "Diferença tratada"
+    condicao: ''
+    proximo: []
+    estado: {}
+    retorno: diferenca_tratada
+    saidas: [registro_de_drift]
+    playbook: pb_com_drf_e2
+    layout:
+      coluna: 4
+    status: rascunho
+    publico: false
   - id: com_rev_s0
     raia: com_rev
     tipo: inicio
@@ -4833,8 +4987,8 @@ decisoes:
   - id: com_mon_e1
     raia: com_mon
     tipo: fim
-    retorno: feature_validada
-    rotulo: Feature validada em produção
+    retorno: mudanca_validada
+    rotulo: Mudança validada em produção
     condicao: ''
     proximo: []
     estado: {}
@@ -5634,8 +5788,8 @@ playbooks:
     - Deixar feature flag para sempre no código
     exemplo: Meta de 20% atingida; flag e caminho antigo removidos.
   - id: pb_com_mon_e1
-    exemplo: "A raia Validação em produção e monitoramento devolve «Feature validada em produção» entregando Resultado da validação em produção; em Validação em produção e monitoramento (feat_orq_c18), o fluxo segue para «Feature validada em produção». Por exemplo, Resultado da validação em produção: Meta de 20% de recompra atingida em 4 semanas."
-    resumo: 'Retorno «Feature validada em produção».'
+    exemplo: "A raia Validação em produção e monitoramento devolve «Mudança validada em produção» entregando Resultado da validação em produção; em Validação em produção e monitoramento (feat_orq_c18), o fluxo segue para «Mudança validada em produção». Por exemplo, Resultado da validação em produção: Meta de 20% de recompra atingida em 4 semanas."
+    resumo: 'Retorno «Mudança validada em produção».'
     perguntas_chave: [pq_com_mon_e1_1]
     status: rascunho
     publico: true
@@ -6061,6 +6215,50 @@ playbooks:
   - id: pb_com_prv_e1
     exemplo: "Autoridade e titulares avisados, com o protocolo guardado."
     resumo: "A avaliação fica aberta: se a correção mostrar mais dados expostos, ela é atualizada."
+    status: rascunho
+    publico: false
+  - id: pb_com_drf_s0
+    exemplo: "São 6h e a simulação de produção começa."
+    resumo: "Início da raia. Ela é rotina de quem opera, e também roda quando um recurso novo entra."
+    status: rascunho
+    publico: false
+  - id: pb_com_drf_t1
+    exemplo: "Todo dia às 6h; hoje a lista tem uma regra de rede."
+    resumo: "Mudança feita à mão some da memória, mas fica no ambiente. Uma simulação por dia mostra isso cedo."
+    perguntas_chave: [pq_com_drf_t1_1]
+    fazer:
+    - "Dê um dono a cada ambiente"
+    - "Tire da comparação só o que muda por desenho"
+    evitar:
+    - "Deixar o aviso ir para um canal que ninguém lê"
+    tecnicas: [tec_deteccao_de_drift]
+    status: rascunho
+    publico: false
+  - id: pb_com_drf_g1
+    exemplo: "Um item na lista: segue para a decisão."
+    resumo: "Lista vazia encerra a rodada. Qualquer item pede decisão."
+    status: rascunho
+    publico: false
+  - id: pb_com_drf_t2
+    exemplo: "A regra era só para o incidente: desfazer hoje."
+    resumo: "Só há dois caminhos: a mudança vira código ou é desfeita. Deixar como está não é opção."
+    perguntas_chave: [pq_com_drf_t2_1]
+    fazer:
+    - "Anote dono e prazo"
+    - "Simule de novo no fim"
+    evitar:
+    - "Aplicar o código por cima sem saber por que alguém mudou"
+    tecnicas: [tec_deteccao_de_drift, tec_linha_do_tempo]
+    status: rascunho
+    publico: false
+  - id: pb_com_drf_e1
+    exemplo: "Rodada de hoje sem diferença."
+    resumo: "Nada mudou por fora do código."
+    status: rascunho
+    publico: false
+  - id: pb_com_drf_e2
+    exemplo: "Regra fechada e simulação vazia."
+    resumo: "A diferença virou código ou foi desfeita."
     status: rascunho
     publico: false
   - id: pb_com_prv_e2
@@ -7285,6 +7483,20 @@ perguntas:
     registra_em: [notificacao_regulatoria]
     texto: "O envio foi dentro do prazo, e o protocolo está guardado?"
     depende_de: [com_prv_t2]
+    status: rascunho
+    publico: false
+  - id: pq_com_drf_t1_1
+    responde_com: [tec_deteccao_de_drift]
+    registra_em: [registro_de_drift]
+    texto: "Quem recebe o aviso e em quanto tempo olha?"
+    depende_de: [com_drf_t1]
+    status: rascunho
+    publico: false
+  - id: pq_com_drf_t2_1
+    responde_com: [tec_deteccao_de_drift]
+    registra_em: [registro_de_drift]
+    texto: "A mudança feita por fora ainda é necessária?"
+    depende_de: [com_drf_t2]
     status: rascunho
     publico: false
   - id: pq_com_seg_e1_1

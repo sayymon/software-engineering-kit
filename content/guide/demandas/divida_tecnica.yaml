@@ -620,7 +620,7 @@ decisoes:
     condicao: ''
     proximo:
     - para: dvt_orq_c10
-      condicao: feature_validada
+      condicao: mudanca_validada
     - para: dvt_orq_e3
       condicao: incidente_acionado
     estado: {}
@@ -916,10 +916,10 @@ playbooks:
     status: rascunho
     publico: false
   - id: pb_dvt_orq_c9
-    exemplo: "Chama a raia Validação em produção e monitoramento; «Feature validada em produção» leva a «Dívida paga e ganho medido»; «Incidente acionado pela feature» leva a «Incidente acionado em produção»."
+    exemplo: "Chama a raia Validação em produção e monitoramento; «Mudança validada em produção» leva a «Dívida paga e ganho medido»; «Incidente acionado pela feature» leva a «Incidente acionado em produção»."
     resumo: Chama a raia Validação em produção e monitoramento. O fluxo segue pelo retorno que a raia devolver.
     fazer:
-      - 'Retornos possíveis: feature_validada, incidente_acionado'
+      - 'Retornos possíveis: mudanca_validada, incidente_acionado'
     status: rascunho
     publico: false
   - id: pb_dvt_orq_e1
