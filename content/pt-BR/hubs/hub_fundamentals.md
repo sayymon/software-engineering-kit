@@ -38,6 +38,7 @@ Hub dos fundamentos de engenharia do kit: padrões de projeto e de arquitetura, 
 - [[teoria_de_filas|Teoria de filas]]
 - [[green_software|Green software]]
 - [[metricas_de_produto|Métricas de produto]]
+- [[bug_incidente_ou_melhoria|Bug, incidente ou pedido de melhoria]]
 - [[descoberta_continua|Descoberta contínua]]
 - [[descoberta_e_entrega|Descoberta e entrega em duas trilhas]]
 - [[resultado_e_entrega|Resultado contra entrega]]

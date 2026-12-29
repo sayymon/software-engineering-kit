@@ -1373,11 +1373,43 @@ tecnicas:
     descricao: 'Mensagens padronizadas por severidade: impacto, estado atual e próxima atualização.'
     quando_usar:
     - Qualquer incidente com público afetado
+    - Serviço que voltou, mas ainda está em observação
     quando_evitar:
     - Mensagens técnicas demais para o negócio
+    como_aplicar:
+    - "Separe os públicos: a PM fala com a liderança e os times, e o suporte fala com o cliente"
+    - "Investigando: diga o efeito que a pessoa sente e que o time está vendo"
+    - "Identificado: diga o que está sendo feito, sem prometer hora"
+    - "Monitorando: diga que voltou e que segue em observação"
+    - "Resolvido: diga quanto durou, quem foi afetado e se é preciso fazer algo"
+    - "Mantenha a cadência da severidade (30 minutos no SEV1, 60 no SEV2) e diga a hora da próxima mensagem"
+    - "Não diga causa que ainda é palpite, nome de culpado, detalhe de infraestrutura nem dado pessoal"
+    resultado_esperado: "Cliente que sabe o que está acontecendo sem precisar perguntar."
+    fonte_ids: [atlassian_incident_handbook, pagerduty_incident_response]
     status: rascunho
     publico: false
     exemplo: 'Atualização a cada 30 minutos no SEV1: impacto, o que está sendo feito e a próxima atualização.'
+  - id: tec_coleta_de_relato
+    nome: Coleta de relato com o cliente
+    descricao: "Perguntas simples para entender o que aconteceu com o cliente, sem termo técnico e sem pedir dado que não se deve pedir."
+    quando_usar:
+    - "Cliente relata que algo não funciona"
+    - "Faltam dados para reproduzir o problema"
+    quando_evitar:
+    - "Suspeita de invasão ou de dados expostos: acione a segurança na hora, sem pedir prova"
+    como_aplicar:
+    - "O que você estava tentando fazer, e o que esperava que acontecesse? (resultado esperado do relato)"
+    - "O que aconteceu? Se apareceu mensagem, copie o texto ou mande uma foto da tela (resultado observado)"
+    - "Quando foi, mesmo que aproximado? Em qual aparelho e navegador, se souber? (ambiente do bug)"
+    - "Acontece toda vez ou só às vezes? Consegue repetir agora? (passos)"
+    - "Outras pessoas também têm o problema? Conseguiu terminar de outro jeito? Isso impede você de trabalhar, vender ou pagar? (impacto)"
+    - "Qual o número do pedido, do protocolo ou da conta afetada? (como achar o caso)"
+    - "Nunca peça senha, código de verificação nem número completo de cartão ou documento. Registre dado pessoal mascarado"
+    - "Versão exata, flags e logs quem busca é o time, não o cliente"
+    resultado_esperado: "Relato que o time consegue reproduzir sem voltar a perguntar."
+    status: rascunho
+    publico: false
+    exemplo: "Ao tocar em pagar, a tela fica branca. Desde ontem à noite, no celular, toda vez. Pelo computador funcionou. Pedido 98213."
   - id: tec_matriz_severidade
     nome: Matriz de severidade
     glossario: true
@@ -1600,6 +1632,14 @@ tecnicas:
     quando_evitar:
     - Incidentes sem impacto visível
     - Publicar detalhes técnicos que confundem o cliente
+    como_aplicar:
+    - "Liste as partes que o cliente reconhece, como entrar, pagar e receber, e não os nomes dos serviços"
+    - "Dê a cada parte um estado: funcionando, lento, com falha em parte ou fora do ar"
+    - "Hospede a página fora da infraestrutura que ela acompanha, para não cair junto"
+    - "Deixe a pessoa assinar os avisos"
+    - "Use a mesma fase e a mesma cadência do comunicado do incidente"
+    resultado_esperado: "Menos chamados repetidos durante o incidente, porque a resposta está num lugar só."
+    fonte_ids: [atlassian_incident_handbook]
     status: rascunho
     publico: false
     exemplo: 'Página de status atualizada: lentidão no checkout, causa em investigação, próxima atualização em 30 minutos.'

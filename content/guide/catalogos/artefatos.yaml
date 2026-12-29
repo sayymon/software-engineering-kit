@@ -6,6 +6,13 @@ artefatos:
     tipo: sinal
     subtipo: alerta
     status: rascunho
+  - id: relatos_agrupados
+    nome: "Relatos agrupados"
+    descricao: "Quantos clientes relataram, desde quando, por quais canais, o que dizem com as palavras deles e dois ou três exemplos com os dados pessoais mascarados"
+    exemplo: "12 clientes desde 14h01, por chat e telefone: a tela fica branca ao pagar. Exemplos nos chamados 311, 314 e 320"
+    tipo: sinal
+    subtipo: alerta
+    status: rascunho
   - id: alerta_triado
     nome: "Alerta triado"
     descricao: "Alerta com a triagem inicial feita"
@@ -419,11 +426,11 @@ artefatos:
     status: rascunho
   - id: aviso_de_correcao
     nome: "Aviso de correção"
-    descricao: "Mensagem a quem reportou e ao suporte com a causa, a correção e a versão em que saiu"
-    exemplo: "Corrigimos o erro ao aplicar cupom expirado na versão 4.12.1; agora aparece a mensagem de cupom inválido"
+    descricao: "Nota ao suporte com a causa em linguagem simples, a versão em que a correção saiu, como o cliente confirma e se precisa fazer algo"
+    exemplo: "Cupom expirado agora mostra a mensagem de cupom inválido, desde a versão 4.12.1. O cliente só precisa abrir a página de novo"
     tipo: acao
     subtipo: comunicacao
-    destinatarios: [suporte, stakeholder]
+    destinatarios: [suporte]
     status: rascunho
   - id: suite_de_regressao_core
     nome: "Suíte de regressão das funcionalidades core"
@@ -441,7 +448,7 @@ artefatos:
     status: rascunho
   - id: resposta_ao_relator
     nome: "Resposta ao relator"
-    descricao: "Explicação enviada a quem reportou, com a referência ao requisito"
+    descricao: "Mensagem a quem reportou sobre o andamento do relato: recebido, comportamento esperado, já conhecido, virou pedido de melhoria, priorizado, sem previsão, não reproduzido ou corrigido"
     exemplo: "Esse comportamento está previsto no requisito RF-09: o cupom vale só para o primeiro pagamento"
     tipo: acao
     subtipo: comunicacao
