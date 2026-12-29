@@ -1,0 +1,12 @@
+{
+  "produto": "google-cloud-build",
+  "planos": [
+    {
+      "cobranca": "gratuito",
+      "valorUSD": 0,
+      "fonte": "https://cloud.google.com/build/pricing",
+      "observacao": "2.500 minutos por mês na máquina e2-standard-2; o preço do minuto extra varia com a máquina e não foi verificado",
+      "data": "2026-12-29"
+    }
+  ]
+}

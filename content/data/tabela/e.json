@@ -8555,5 +8555,118 @@
       "devops-infra"
     ],
     "nota": "GitOps contínuo para Kubernetes."
+  },
+  {
+    "id": "azure-pipelines",
+    "nome": "Azure Pipelines",
+    "categorias": [
+      "CI-CD e deploy"
+    ],
+    "empresa": "Microsoft",
+    "url": "https://azure.microsoft.com/products/devops/pipelines",
+    "plataformas": [
+      "cloud",
+      "web",
+      "linux",
+      "macos",
+      "windows",
+      "self-hosted"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "freelance",
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "devops-infra"
+    ],
+    "nota": "Integração e entrega contínuas da suíte Azure DevOps, com execução hospedada ou própria."
+  },
+  {
+    "id": "google-cloud-build",
+    "nome": "Google Cloud Build",
+    "categorias": [
+      "CI-CD e deploy"
+    ],
+    "empresa": "Google",
+    "url": "https://cloud.google.com/build",
+    "plataformas": [
+      "cloud",
+      "cli"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "devops-infra"
+    ],
+    "nota": "Builds em contêiner executados no Google Cloud, com cobrança por minuto."
+  },
+  {
+    "id": "teamcity",
+    "nome": "TeamCity",
+    "categorias": [
+      "CI-CD e deploy"
+    ],
+    "empresa": "JetBrains",
+    "url": "https://www.jetbrains.com/teamcity/",
+    "plataformas": [
+      "cloud",
+      "web",
+      "linux",
+      "macos",
+      "windows",
+      "self-hosted"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "devops-infra"
+    ],
+    "nota": "Servidor de integração contínua com edição própria gratuita e versão em nuvem."
+  },
+  {
+    "id": "semaphore-ci",
+    "nome": "Semaphore",
+    "categorias": [
+      "CI-CD e deploy"
+    ],
+    "empresa": "Semaphore",
+    "url": "https://semaphore.io",
+    "plataformas": [
+      "cloud",
+      "web",
+      "linux",
+      "macos",
+      "self-hosted"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "freelance",
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "devops-infra"
+    ],
+    "nota": "Integração e entrega contínuas em nuvem ou em servidor próprio, com cobrança por uso."
   }
 ]

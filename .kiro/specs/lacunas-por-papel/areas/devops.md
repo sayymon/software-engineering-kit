@@ -75,7 +75,7 @@ Estado em 2026-12-05, segundo `docs/registros/decisoes-do-dono-2026-12-05.md` (s
 
 - [ ] D1. Linha de base: script de leitura que reproduz as contagens desta seção (categorias, duplicatas por URL, porte, linhas de modelo, repositórios) e conferência dos 5 pares de URL. _DO3, DO5, DO6_
 - [ ] D2. Categoria `registro_de_artefatos` e as seis ferramentas, com plano ou motivo, fonte e data; ids travados. _DO1_
-- [ ] D3. Azure Pipelines, Google Cloud Build, TeamCity, Semaphore e Dagger em `ci_cd_deploy`, com plano ou motivo, fonte e data. _DO2_
+- [ ] D3. Azure Pipelines, Google Cloud Build, TeamCity, Semaphore e Dagger em `ci_cd_deploy`, com plano ou motivo, fonte e data. _DO2_ Em 2026-12-29 entraram Azure Pipelines, Google Cloud Build, TeamCity e Semaphore, com preço lido no dia. Falta o Dagger, que espera a decisão 2.
 - [x] D4. Fundir as duas linhas do Drone, renomear `flux-ci-cd-e-depl`, redirecionamentos; check `duplicates` por URL com lista de exceções e caso plantado no `--self-test`. _DO3_
 - [x] D5. Página de categoria e grupos de preço só com quem declara a categoria; conferir no build que `kiro_ide` sai de IaC e que nenhuma categoria perde item declarado. _DO3_
 - [ ] D6. Técnicas `tec_gitops` e `tec_deteccao_de_drift` e a stack `entrega_continua_gitops`, com "Quando NÃO usar" concreto. _DO4_

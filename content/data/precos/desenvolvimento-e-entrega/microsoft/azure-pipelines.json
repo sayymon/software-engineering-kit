@@ -1,0 +1,21 @@
+{
+  "produto": "azure-pipelines",
+  "planos": [
+    {
+      "cobranca": "gratuito",
+      "valorUSD": 0,
+      "fonte": "https://azure.microsoft.com/en-us/pricing/details/devops/azure-devops-services/",
+      "observacao": "1 execução paralela hospedada com 1.800 minutos por mês e 1 própria sem limite de minutos",
+      "data": "2026-12-29"
+    },
+    {
+      "cobranca": "assinatura",
+      "valorUSD": 40,
+      "unidade": "mes",
+      "aPartirDe": true,
+      "fonte": "https://azure.microsoft.com/en-us/pricing/details/devops/azure-devops-services/",
+      "observacao": "por execução paralela hospedada extra; a própria extra custa US$ 15",
+      "data": "2026-12-29"
+    }
+  ]
+}
