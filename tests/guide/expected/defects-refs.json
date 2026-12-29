@@ -113,7 +113,7 @@
    "item_id": "fonte_plantada",
    "message": "'fonte_plantada' referencia id inexistente 'id_inexistente_xyz' (esperado em papeis)",
    "nivel": "erro",
-   "path": "fontes[124].papeis[0]"
+   "path": "fontes[125].papeis[0]"
   }
  ],
  "ligacoes.demanda_destino": [
@@ -149,7 +149,7 @@
    "item_id": "pq_com_pub_s0_1",
    "message": "id 'pq_com_pub_s0_1' duplicado em perguntas",
    "nivel": "erro",
-   "path": "perguntas[756].id"
+   "path": "perguntas[759].id"
   }
  ],
  "perguntas.depende_de": [

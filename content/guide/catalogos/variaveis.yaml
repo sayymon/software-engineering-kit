@@ -371,6 +371,14 @@ variaveis:
     status: rascunho
 
   # RASCUNHO: revisão humana. Variáveis de classificação da feature (tarefa 2.24).
+  # Evento do trabalho, não contexto (decisão D33 do dono, 2026-12-05): independente de `usa_ia`.
+  - id: muda_modelo_ou_prompt
+    nome: "Muda modelo ou prompt"
+    descricao: "A demanda troca o modelo, a versão dele, o prompt ou o índice de busca que já está em uso"
+    exemplo: "sim (o prompt do assistente de cupons passa da versão 13 para a 14)"
+    tipo: booleano
+    inicial: nao
+    status: rascunho
   - id: origem_da_demanda
     nome: "Origem da demanda"
     descricao: "De onde vem a feature"

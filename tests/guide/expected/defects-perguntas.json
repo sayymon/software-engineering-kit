@@ -1232,6 +1232,20 @@
   },
   {
    "code": "REF_QUEBRADA",
+   "item_id": "com_evl_t2_st3",
+   "message": "'com_evl_t2_st3' referencia id inexistente 'engenheiro_de_ia' (esperado em papeis)",
+   "nivel": "erro",
+   "path": "decisoes[59].subtarefas[2].papel"
+  },
+  {
+   "code": "REF_QUEBRADA",
+   "item_id": "com_evl_t2_st3",
+   "message": "'com_evl_t2_st3' referencia id inexistente 'qa' (esperado em papeis)",
+   "nivel": "erro",
+   "path": "decisoes[59].subtarefas[2].apoio[0]"
+  },
+  {
+   "code": "REF_QUEBRADA",
    "item_id": "com_evl_g2",
    "message": "'com_evl_g2' referencia id inexistente 'engenheiro_de_ia' (esperado em papeis)",
    "nivel": "erro",
@@ -2979,6 +2993,20 @@
    "message": "'feat_spc_t1_st3' referencia id inexistente 'seguranca' (esperado em papeis)",
    "nivel": "erro",
    "path": "decisoes[195].subtarefas[2].apoio[0]"
+  },
+  {
+   "code": "REF_QUEBRADA",
+   "item_id": "feat_spc_t1_st4",
+   "message": "'feat_spc_t1_st4' referencia id inexistente 'seguranca' (esperado em papeis)",
+   "nivel": "erro",
+   "path": "decisoes[195].subtarefas[3].papel"
+  },
+  {
+   "code": "REF_QUEBRADA",
+   "item_id": "feat_spc_t1_st4",
+   "message": "'feat_spc_t1_st4' referencia id inexistente 'engenheiro_de_ia' (esperado em papeis)",
+   "nivel": "erro",
+   "path": "decisoes[195].subtarefas[3].apoio[0]"
   },
   {
    "code": "REF_QUEBRADA",
@@ -5520,6 +5548,20 @@
    "message": "'cho_ent_t1_st4' referencia id inexistente 'arquiteto' (esperado em papeis)",
    "nivel": "erro",
    "path": "decisoes[380].subtarefas[3].consultado[0]"
+  },
+  {
+   "code": "REF_QUEBRADA",
+   "item_id": "cho_ent_t1_st5",
+   "message": "'cho_ent_t1_st5' referencia id inexistente 'engenheiro_de_ia' (esperado em papeis)",
+   "nivel": "erro",
+   "path": "decisoes[380].subtarefas[4].papel"
+  },
+  {
+   "code": "REF_QUEBRADA",
+   "item_id": "cho_ent_t1_st5",
+   "message": "'cho_ent_t1_st5' referencia id inexistente 'qa' (esperado em papeis)",
+   "nivel": "erro",
+   "path": "decisoes[380].subtarefas[4].apoio[0]"
   },
   {
    "code": "REF_QUEBRADA",

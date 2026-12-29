@@ -730,8 +730,8 @@ artefatos:
     status: rascunho
   - id: requisitos_de_ia
     nome: Requisitos de IA
-    descricao: Casos de avaliação, limiar de aceite, custo por chamada, plano B e riscos de alucinação e fornecedor
-    exemplo: Aceite com 90% de sugestões válidas em 50 casos; fallback para regra fixa
+    descricao: Casos de avaliação e limiar de aceite pelo intervalo, custo por chamada, latência, versão fixada do modelo e o que fazer quando ela for aposentada, plano B, conteúdo de fora que o modelo lê, ações que pedem aprovação e riscos de alucinação e fornecedor
+    exemplo: "Aceite quando o limite inferior passa de 90% em 140 casos; resposta em até 2 s em 95% das chamadas; o modelo lê a descrição do produto, escrita por terceiros; cupom acima de 30% pede aprovação; fallback para regra fixa"
     tipo: documento
     subtipo: especificacao
     status: rascunho
@@ -944,8 +944,8 @@ artefatos:
     status: rascunho
   - id: evals
     nome: "Evals"
-    descricao: "Conjunto de casos, métricas e limiares que avalia um comportamento probabilístico. É o mesmo artefato em dois contextos: a IA aplicada numa feature e os agentes que constroem a entrega"
-    exemplo: "120 casos com resposta esperada, limiar de 90% de acerto, até 2% de alucinação e custo médio abaixo do orçamento"
+    descricao: "Conjunto de casos, métricas e limiares que avalia um comportamento probabilístico. É o mesmo artefato em dois contextos: a IA aplicada numa feature e os agentes que constroem a entrega. Registra o número de casos por tipo, a parte reservada, os casos com instrução plantada, o limiar e a versão do modelo e do prompt"
+    exemplo: "140 casos com resposta esperada, 20 deles com instrução plantada num documento; aceite quando o limite inferior do intervalo passa de 90% de acerto; custo médio abaixo do orçamento"
     tipo: teste
     subtipo: evals
     variantes:
@@ -960,8 +960,8 @@ artefatos:
     status: rascunho
   - id: resultado_dos_evals
     nome: Resultado dos evals
-    descricao: Qualidade, alucinação, custo e latência medidos
-    exemplo: 92% válidas, zero cupons inventados
+    descricao: Taxa observada com o intervalo de confiança, limiar, alucinação, latência, custo da rodada, versão do modelo e do prompt e data
+    exemplo: "140 casos, 95% válidas (90,0% a 97,6%), limiar de 90%: aceito. Zero cupons inventados, 1,8 s no pior 5%, versão de prompt 14, 12/03"
     tipo: documento
     subtipo: relatorio
     status: rascunho

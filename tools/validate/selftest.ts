@@ -14,6 +14,11 @@ const BLOCKLIST = '# test blocklist\nacme-internal\nre:tok_[0-9]{4}\n';
 const entity = (id: string, extra = '', body = 'Texto limpo.') =>
   `---\nid: ${id}\ntipo: funcionalidade\nnome: Funcionalidade ${id}\npublico: false\n${extra}---\n${body}\n`;
 
+/** A use case that requires audio in, and a model that only takes text (check `coerencia`). `extra` goes right after the modalities. */
+const CASO_DE_VOZ =
+  '---\nid: voz\ntipo: caso-de-uso\nnome: Voz\nnivel: caso\npublico: false\nmodalidadesExigidas:\n  entrada:\n    - audio\n---\nTexto limpo.\n';
+const modeloDeTexto = (extra: string) => `---\nid: m1\ntipo: modelo\nnome: M1\npublico: false\nmodalidadesEntrada:\n  - texto\n${extra}---\nTexto limpo.\n`;
+
 function root(files: Files): string {
   const dir = mkdtempSync(join(tmpdir(), 'kit-selftest-'));
   const all: Files = { 'config/public-terms.txt': BLOCKLIST, ...files };
@@ -267,6 +272,32 @@ const SCENARIOS: Scenario[] = [
       'content/pt-BR/tools/beta.md': entity('beta').replace('Funcionalidade beta', 'mesmo titulo'),
     },
     expect: { duplicates: 'fail' },
+  },
+  {
+    name: 'a list that repeats a link fails coerencia',
+    files: {
+      'content/pt-BR/tools/alfa.md': entity('alfa', 'relacoes:\n  - "[[beta|Beta]]"\n  - "[[beta|Outro nome]]"\n'),
+      'content/pt-BR/tools/beta.md': entity('beta'),
+    },
+    expect: { coerencia: 'fail' },
+  },
+  {
+    name: 'a model that declares a use case without the modality it requires fails coerencia',
+    files: { 'content/pt-BR/tools/voz.md': CASO_DE_VOZ, 'content/pt-BR/tools/m1.md': modeloDeTexto('casosDeUso:\n  - "[[voz|Voz]]"\n') },
+    expect: { coerencia: 'fail' },
+  },
+  {
+    name: 'a highlight of a model for a use case it cannot serve fails coerencia',
+    files: { 'content/pt-BR/tools/voz.md': CASO_DE_VOZ, 'content/pt-BR/tools/m1.md': modeloDeTexto('destaques:\n  - casoDeUso: voz\n') },
+    expect: { coerencia: 'fail' },
+  },
+  {
+    name: 'a model with the required modality passes coerencia',
+    files: {
+      'content/pt-BR/tools/voz.md': CASO_DE_VOZ,
+      'content/pt-BR/tools/m1.md': modeloDeTexto('  - audio\ncasosDeUso:\n  - "[[voz|Voz]]"\n'),
+    },
+    expect: { coerencia: 'ok' },
   },
   {
     name: 'two table rows with the same url (scheme, www and trailing slash aside) fail duplicates',

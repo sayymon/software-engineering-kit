@@ -1805,21 +1805,21 @@ decisoes:
       - id: feat_spc_t1_st1
         rotulo: "Definir os casos de avaliação e o limiar de aceite"
         papel: qa
-        categorias_ferramenta: [cf_testes_automatizados]
+        categorias_ferramenta: [cf_evals_de_ia]
         apoio: [pm]
         saidas: [requisitos_de_ia]
         tecnicas:
           - tecnica: tec_evals
             uso: obrigatoria
             porque: "saída probabilística pede casos de avaliação no lugar de asserts exatos"
-        exemplo: "50 casos de sugestão de cupom, 10 de borda; aceite quando 90% das sugestões forem válidas."
+        exemplo: "140 casos de sugestão de cupom, 20 de borda; aceite quando o limite inferior do intervalo passar de 90% de sugestões válidas."
         status: rascunho
       - id: feat_spc_t1_st2
-        rotulo: "Definir o orçamento de custo por chamada e o plano B"
+        rotulo: "Definir o teto de custo e de tempo de resposta, a versão do modelo e o plano B"
         papel: arquiteto
         categorias_ferramenta: [cf_documentacao_e_diagramas]
         saidas: [requisitos_de_ia]
-        exemplo: "Teto de custo por chamada e regra fixa de fallback se o modelo cair ou passar do teto."
+        exemplo: "Teto de custo por chamada, resposta em até 2 s em 95% das chamadas, versão do modelo fixada pelo id com data e regra fixa de fallback se ele cair ou for aposentado."
         status: rascunho
       - id: feat_spc_t1_st3
         rotulo: "Mapear alucinação e dependência de fornecedor do modelo"
@@ -1829,7 +1829,19 @@ decisoes:
         saidas: [requisitos_de_ia]
         exemplo: "Risco: sugerir cupom inexistente. Mitigação: validar contra o catálogo antes de exibir."
         status: rascunho
-    categorias_ferramenta: [cf_testes_automatizados, cf_documentacao_e_diagramas]
+      - id: feat_spc_t1_st4
+        rotulo: "Listar o conteúdo de fora que o modelo lê e as ações que pedem aprovação"
+        papel: seguranca
+        categorias_ferramenta: [cf_documentacao_e_diagramas]
+        apoio: [engenheiro_de_ia]
+        saidas: [requisitos_de_ia]
+        tecnicas:
+          - tecnica: tec_teste_de_injecao_de_prompt
+            uso: recomendada
+            porque: "cada canal de fora é um lugar onde a instrução maliciosa pode estar escondida"
+        exemplo: "O modelo lê a descrição do produto, escrita por terceiros. Gerar cupom acima de 30% pede aprovação de uma pessoa."
+        status: rascunho
+    categorias_ferramenta: [cf_evals_de_ia, cf_documentacao_e_diagramas]
     tecnicas:
     - tecnica: tec_rate_limiting
       uso: recomendada
@@ -2406,7 +2418,7 @@ decisoes:
         exemplo: "A tela de aplicação depende do endpoint, que depende do modelo de dados. As tarefas de teste dependem de todas as outras."
         status: rascunho
       - id: feat_alo_t1_st4
-        exemplo: "Como o recurso sugere cupons por IA, entram 3 tarefas extras: avaliação com 50 casos, teto de custo por chamada e fallback para regra fixa se o modelo cair."
+        exemplo: "Como o recurso sugere cupons por IA, entram 3 tarefas extras: avaliação com 140 casos, teto de custo por chamada e fallback para regra fixa se o modelo cair."
         rotulo: "Incluir tarefas de evals, custo e plano B (se usa IA)"
         papel: arquiteto
         categorias_ferramenta: [cf_observabilidade]
@@ -3218,8 +3230,8 @@ playbooks:
     publico: true
   - id: pb_feat_spc_t1
     resumo: "Objetivo: especificar os requisitos de IA: avaliação, custo por chamada e plano B. Com IA, a spec precisa de critérios de avaliação (evals), orçamento de custo por chamada, plano B e riscos de alucinação e de dependência de fornecedor do modelo."
-    exemplo: "Aceite com 90% de sugestões válidas em 50 casos; teto de custo por chamada; fallback para regra fixa."
-    perguntas_chave: [pq_feat_spc_t1_1, pq_feat_spc_t1_2, pq_feat_spc_t1_3]
+    exemplo: "Aceite quando o limite inferior passa de 90% em 140 casos; teto de custo por chamada; fallback para regra fixa."
+    perguntas_chave: [pq_feat_spc_t1_1, pq_feat_spc_t1_2, pq_feat_spc_t1_3, pq_feat_spc_t1_4, pq_feat_spc_t1_5]
     fazer:
     - "Defina os casos de avaliação e o limiar de aceite"
     - "Registre o custo por chamada e por tarefa"
@@ -3667,12 +3679,12 @@ celulas:
     publico: false
   - demanda: feature
     requisito: probabilistico_ia
-    perguntas_chave: []
-    tecnicas: []
+    perguntas_chave: [pq_feat_spc_t1_1, pq_feat_spc_t1_2, pq_feat_spc_t1_4, pq_feat_spc_t1_5, pq_com_evl_t2_ia1]
+    tecnicas: [tec_evals, tec_teste_de_injecao_de_prompt, tec_observabilidade_de_llm]
     abordagens: []
     padroes: []
     estrategias: []
-    categorias_ferramenta: []
+    categorias_ferramenta: [cf_evals_de_ia]
     publico: false
 perguntas:
   - id: pq_feat_orq_s0_1
@@ -4108,6 +4120,20 @@ perguntas:
     responde_com: [tec_degradacao_controlada]
     registra_em: [requisitos_de_ia]
     texto: "Qual o plano B se o modelo ou o fornecedor ficar indisponível?"
+    depende_de: [feat_spc_t1]
+    status: rascunho
+    publico: true
+  - id: pq_feat_spc_t1_4
+    responde_com: [tec_teste_de_injecao_de_prompt]
+    registra_em: [requisitos_de_ia]
+    texto: "Que conteúdo o modelo lê que o time não controla: página, documento, e-mail, resultado de ferramenta ou memória?"
+    depende_de: [feat_spc_t1]
+    status: rascunho
+    publico: true
+  - id: pq_feat_spc_t1_5
+    responde_com: [tec_teste_de_injecao_de_prompt]
+    registra_em: [requisitos_de_ia]
+    texto: "Quais ações o modelo dispara e quais delas pedem a aprovação de uma pessoa?"
     depende_de: [feat_spc_t1]
     status: rascunho
     publico: true

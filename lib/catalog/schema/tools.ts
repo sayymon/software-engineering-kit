@@ -71,6 +71,8 @@ export const CasoDeUso = z.strictObject({
   macro: wikilink.or(z.literal('')).optional(),
   funcionalidadesNecessarias: wikilinks.optional(),
   categorias: wikilinks.optional(),
+  /** What a model must take in or give back to serve this use case. A model that declares the use case without it fails `coerencia`. */
+  modalidadesExigidas: z.strictObject({ entrada: vocab.optional(), saida: vocab.optional() }).optional(),
   criteriosDesempate: vocab.optional(),
   criterioPadrao: z.enum(['custo', 'privacidade-de-dados', 'lock-in']).optional(),
   porte: portes.optional(),

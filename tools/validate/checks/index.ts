@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 import type { Check } from '../types';
 import { atributos } from './atributos';
+import { coerencia } from './coerencia';
 import { deps } from './deps';
 import { destaques } from './destaques';
 import { duplicates } from './duplicates';
@@ -38,6 +39,7 @@ export const CHECKS: Check[] = [
   skills,
   atributos,
   duplicates,
+  coerencia,
   terms,
   licenses,
   estilo,

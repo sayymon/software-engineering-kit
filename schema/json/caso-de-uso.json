@@ -158,6 +158,24 @@
         "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
       }
     },
+    "modalidadesExigidas": {
+      "type": "object",
+      "properties": {
+        "entrada": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "saida": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "criteriosDesempate": {
       "type": "array",
       "items": {
