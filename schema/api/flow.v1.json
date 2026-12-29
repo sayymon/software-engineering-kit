@@ -102,6 +102,28 @@
         "$ref": "https://sayymon.github.io/software-engineering-kit/schema/flows.schema.json#/$defs/Playbook"
       }
     },
+    "variantes": {
+      "type": "object",
+      "properties": {
+        "eixos": {
+          "type": "array",
+          "items": {
+            "$ref": "https://sayymon.github.io/software-engineering-kit/schema/flows.schema.json#/$defs/EixoDeVariante"
+          }
+        },
+        "conflitos": {
+          "type": "array",
+          "items": {
+            "$ref": "https://sayymon.github.io/software-engineering-kit/schema/flows.schema.json#/$defs/ConflitoDeVariantes"
+          }
+        }
+      },
+      "required": [
+        "eixos",
+        "conflitos"
+      ],
+      "additionalProperties": false
+    },
     "fallback": {
       "type": "boolean"
     },

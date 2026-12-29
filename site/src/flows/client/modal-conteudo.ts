@@ -27,6 +27,8 @@ export interface OpcoesDoConteudo {
   carregarFatos?(url: string): Promise<FatosDaPagina>;
   /** Roles chosen in the lens, in order: their line in the roles section is marked. */
   papeisDaLente?(): readonly string[];
+  /** What the chosen variants change in a step. Undefined when they do not touch it. */
+  mudancasDoPasso?(id: string): { sai: boolean; blocos: Node[] } | undefined;
 }
 
 const LETRAS = ['R', 'A', 'C', 'I'] as const;
@@ -341,7 +343,7 @@ function navegacao(
   return nav;
 }
 
-function conteudoDoNo(doc: Document, ctx: ContextoDoModal, f: FluxoJson, no: NoDoGrafo): Node[] {
+function conteudoDoNo(doc: Document, ctx: ContextoDoModal, f: FluxoJson, no: NoDoGrafo, mudancas?: { sai: boolean; blocos: Node[] }): Node[] {
   const decisao = f.decisoes.find((d) => d.id === no.id);
   const idDoPlaybook = decisao?.playbook ?? f.comuns?.decisoes.find((d) => d.id === no.id)?.playbook;
   const pb = idDoPlaybook ? [...f.playbooks, ...(f.comuns?.playbooks ?? [])].find((p) => p.id === idDoPlaybook) : undefined;
@@ -356,7 +358,9 @@ function conteudoDoNo(doc: Document, ctx: ContextoDoModal, f: FluxoJson, no: NoD
     passosVizinhos(doc, ctx, no),
     ...(gateway ? conteudoDoGateway(doc, ctx, f, no, decisao) : []),
     conteudoDaChamada(doc, ctx, no),
-    dispensa(doc, ctx, api),
+    // A step the variants took out is not a step the context can skip.
+    mudancas ? secao(doc, ctx.t('flow.variantes.no_passo'), 'variantes', ...mudancas.blocos) : undefined,
+    mudancas?.sai ? undefined : dispensa(doc, ctx, api),
     pb?.resumo ? secao(doc, ctx.t('flow.modal.resumo'), 'resumo', el(doc, 'p', undefined, limpar(pb.resumo))) : undefined,
     // Who takes part comes right after the summary (spec fluxo-de-demanda): the roles with their RACI letter.
     gateway ? undefined : api ? papeisComLetra(doc, ctx, f, api.raci) : undefined,
@@ -445,7 +449,12 @@ export function criarRenderizadorDeConteudo(opcoes: OpcoesDoConteudo): Renderiza
           }
           if (item.tipo === TIPO_NO) {
             const achado = resolverNo(ctx.grafo, item.id);
-            if (achado) nos.push(...(achado.subtarefa ? conteudoDaSubtarefa(doc, ctx, f, achado.no, achado.subtarefa) : conteudoDoNo(doc, ctx, f, achado.no)));
+            if (achado)
+              nos.push(
+                ...(achado.subtarefa
+                  ? conteudoDaSubtarefa(doc, ctx, f, achado.no, achado.subtarefa)
+                  : conteudoDoNo(doc, ctx, f, achado.no, opcoes.mudancasDoPasso?.(achado.no.id))),
+              );
           } else {
             nos.push(...detalheDoItem(doc, ctx, f, item, { carregarFatos: opcoes.carregarFatos }));
           }

@@ -1,0 +1,22 @@
+# O que vale quando duas opções mudam quem faz o mesmo passo. O validador exige uma regra para cada encontro.
+conflitos_de_variantes:
+- id: agentes_e_dados
+  opcoes: ['modo_ia:agent_driven', 'camada:dados']
+  passo: com_exp_t1
+  texto: Os agentes executam, e engenharia de dados revisa
+  papel: engenheiro_de_dados
+  motivo: O agente escreve, mas quem conhece o dado responde pela revisão.
+  fontes: [tec_matriz_de_alocacao]
+- id: agentes_e_infraestrutura
+  opcoes: ['modo_ia:agent_driven', 'camada:infraestrutura']
+  passo: com_exp_t1
+  texto: Os agentes executam, e DevOps revisa
+  papel: devops
+  motivo: O agente escreve, mas quem conhece o ambiente responde pela revisão.
+  fontes: [tec_matriz_de_alocacao]
+- id: dados_e_infraestrutura
+  opcoes: ['camada:dados', 'camada:infraestrutura']
+  passo: com_exp_t1
+  texto: Engenharia de dados e DevOps respondem cada um pela sua parte
+  motivo: São duas competências diferentes na mesma demanda.
+  fontes: [tec_matriz_de_alocacao]

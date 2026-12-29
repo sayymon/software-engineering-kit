@@ -12,7 +12,7 @@ import type { ModeloDeGrafo } from '@lib/flows/schema/grafo';
 import { foraDoCaminho } from '@lib/flows/caminho';
 import { lerSelecao, passosDosPapeis } from '@lib/flows/papel';
 import { EVENTO_PAPEIS, guardarPapel, lerPapel } from '../../common/scripts/preferencias';
-import { contextoQueSegue, linkDaConfiguracao } from './configuracao';
+import { contextoQueSegue, linkDaConfiguracao, variantesQueSeguem } from './configuracao';
 import { montarContexto } from './contexto';
 import { criarCopiarLink } from './copiar-link';
 import { CORES, montarLente, soDoCaminho } from './lente';
@@ -130,9 +130,9 @@ export function marcarAba(raiz: ParentNode, view: string): void {
   for (const r of raiz.querySelectorAll<HTMLElement>('[data-raia-resumo]')) r.hidden = r.dataset.raiaResumo !== raia;
 }
 
-/** True when two fragments differ only in the answers of the context menu: the marks change and the drawing stays. */
+/** True when two fragments differ only in the choices of the menu: the marks change and the drawing stays. */
 export function soMudouOContexto(antes: string, depois: string, grafo: ModeloDeGrafo): boolean {
-  const semCtx = (hash: string): string => serializarEstado({ ...lerEstado(hash, grafo), ctx: undefined });
+  const semCtx = (hash: string): string => serializarEstado({ ...lerEstado(hash, grafo), ctx: undefined, var: undefined });
   return antes !== depois && semCtx(antes) === semCtx(depois);
 }
 
@@ -201,9 +201,12 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
 
     const base = `${raiz.dataset.flowBase ?? ''}/${raiz.dataset.flowLocale ?? ''}`;
     let grafo: ModeloDeGrafo;
+    /** As the guide writes it: the variants and the minimum path compare the raw returns. */
+    let doGuia: ModeloDeGrafo;
     try {
       // D03: edge labels from the guide, not ids (the graph JSON keeps the ids for the contract and the parity).
-      grafo = comRotulosLegiveis(await deps.carregarGrafo(raiz.dataset.flowId ?? '', base));
+      doGuia = await deps.carregarGrafo(raiz.dataset.flowId ?? '', base);
+      grafo = comRotulosLegiveis(doGuia);
     } catch {
       mostrarErro(raiz, t, 'flow.error.graph');
       return;
@@ -302,7 +305,7 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       const ids = lerSelecao(papel);
       let fluxo: Awaited<ReturnType<typeof carregarFluxo>>;
       try {
-        fluxo = await (deps.carregarFluxo ?? carregarFluxo)(raiz.dataset.flowId ?? '', base);
+        fluxo = contexto.ajustar(await (deps.carregarFluxo ?? carregarFluxo)(raiz.dataset.flowId ?? '', base), true);
       } catch {
         passos.textContent = t('flow.error.graph');
         return;
@@ -341,6 +344,7 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       destaqueAgendado = undefined;
       const meu = ++desenho;
       const view = viewDe(grafo, estado);
+      contexto.verEtapa(view.startsWith('raia:') ? view.slice('raia:'.length) : undefined);
       seletorPersp.permitirPassos(Boolean(estado.papel));
       if (estado.vista && estado.papel) seletorPersp.atualizar(OPCAO_PASSOS);
       raiz.toggleAttribute('data-lista', Boolean(estado.vista && estado.papel));
@@ -427,7 +431,8 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       recuar: () => win.history.back(),
       focoReserva: () => palco,
       renderizar: criarRenderizadorDeConteudo({
-        carregar: () => (deps.carregarFluxo ?? carregarFluxo)(raiz.dataset.flowId ?? '', base),
+        carregar: async () => contexto.ajustar(await (deps.carregarFluxo ?? carregarFluxo)(raiz.dataset.flowId ?? '', base), false),
+        mudancasDoPasso: (id) => contexto.mudancasDoPasso(id),
         carregarFatos: (url) => (deps.carregarFatos ?? carregarFatos)(url),
         papeisDaLente: () => lerSelecao(lerDaUrl(grafo, win).papel),
       }),
@@ -564,7 +569,7 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       palco,
       grafo,
       t,
-      carregar: () => (deps.carregarFluxo ?? carregarFluxo)(raiz.dataset.flowId ?? '', base),
+      carregar: async () => contexto.ajustar(await (deps.carregarFluxo ?? carregarFluxo)(raiz.dataset.flowId ?? '', base), true),
       verTudo: () => {
         guardarPapel('', win);
         atualizarEstado(grafo, { min: undefined }, 'replace', win);
@@ -583,11 +588,12 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
     if (menu) toolbar?.append(menu.botoes.barra);
     const contexto = montarContexto(secaoDoMenu, raiz, palco, grafo, {
       t,
-      ler: () => lerDaUrl(grafo, win).ctx,
-      gravar: (ctx, modo) => {
-        if (modo === 'push') empurrar({ ctx });
+      doGuia,
+      ler: () => lerDaUrl(grafo, win),
+      gravar: (escolhas, modo) => {
+        if (modo === 'push') empurrar(escolhas);
         else {
-          atualizarEstado(grafo, { ctx }, 'replace', win);
+          atualizarEstado(grafo, escolhas, 'replace', win);
           historico.substituir(win.location.hash);
         }
         voltar.atualizar(historico.podeVoltar);
@@ -599,6 +605,12 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
         else destacar(id);
       },
       aoMudar: (n) => menu?.contar(n),
+      // The steps of a role and the minimum path depend on what is left of the flow.
+      aoMudarFluxo: () => {
+        const estado = lerDaUrl(grafo, win);
+        if (estado.vista && estado.papel) void desenhar(estado);
+        else void lente.aplicar(lerSelecao(estado.papel), estado.min);
+      },
     });
     const trocarPapel = (papel: string): void => {
       const antes = lerDaUrl(grafo, win);
@@ -684,7 +696,9 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       }
       const papel = /[#&]papel=([^&]+)/.exec(win.location.hash)?.[1];
       const ctx = contextoQueSegue(/[#&]ctx=([^&]+)/.exec(win.location.hash)?.[1]);
-      const fragmento = [papel && `papel=${papel}`, ctx && `ctx=${ctx}`].filter(Boolean).join('&');
+      const eixos = [...artigo.querySelectorAll<HTMLElement>('[data-eixos-form] [data-eixo]')].map((e) => e.dataset.eixo ?? '');
+      const variantes = variantesQueSeguem(/[#&]var=([^&]+)/.exec(win.location.hash)?.[1], eixos);
+      const fragmento = [papel && `papel=${papel}`, variantes && `var=${variantes}`, ctx && `ctx=${ctx}`].filter(Boolean).join('&');
       if (empilhar) win.history.pushState(null, '', fragmento ? `${destino}#${fragmento}` : destino);
       const raiz = artigo.querySelector<HTMLElement>('[data-island="flow"]');
       if (raiz) await montar(raiz);

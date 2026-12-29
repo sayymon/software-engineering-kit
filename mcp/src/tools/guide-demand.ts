@@ -9,6 +9,7 @@ import { LOCALES } from '../format.js';
 import { lookup } from '../index-search.js';
 import { checkProfile, type Profile, type ProfileStore } from '../profile.js';
 import type { StarHint } from '../star-hint.js';
+import { VARIANT } from '../variants.js';
 import { failure, success } from './result.js';
 
 const Value = z.string().regex(/^[a-z0-9_-]{1,60}$/);
@@ -18,7 +19,8 @@ export const GUIDE_DEMAND_DESCRIPTION =
   "with the Software Engineering Kit, for the user's profile: the steps of their role first, the contextual decisions " +
   'resolved by company size and team structure, techniques and artifacts of each step, what an agent can do or what ' +
   'needs a person, and economy and optimization tips, each with its source and date. Uses the saved profile (profile ' +
-  'tool); pass role, size, team or actor to override it for this call. demand takes an id or the words of the user.';
+  'tool); pass role, size, team or actor to override it for this call. demand takes an id or the words of the user. ' +
+  'variants (how the team works with AI, the layer that changes, AI in the product) change the steps; the first call lists the ones of the demand.';
 
 export function registerGuideDemand(server: McpServer, content: Content, profiles: ProfileStore, star: StarHint): void {
   server.registerTool(
@@ -33,6 +35,13 @@ export function registerGuideDemand(server: McpServer, content: Content, profile
         team: Value.optional().describe('Team structure (uma_pessoa, papeis_acumulados, papel_por_pessoa, pessoas_com_agentes, agentes_com_revisao).'),
         complexity: z.enum(['baixa', 'media', 'alta']).optional().describe('How complex this demand is; it belongs to the demand and is never saved.'),
         impact: z.enum(['baixo', 'medio', 'alto']).optional().describe('How much harm a failure of this demand can do; ask the user, never assume.'),
+        variants: z
+          .array(z.string().regex(VARIANT))
+          .max(30)
+          .optional()
+          .describe(
+            'Variants of the demand as axis:option (modo_ia:sem_agentes, camada:back); lane@axis:option for one lane only. Ask the user, never assume.',
+          ),
         actor: z.enum(['person', 'agent']).optional().describe('Who does the work: a person or an agent; default: the saved profile, else person.'),
         locale: z.enum(LOCALES).default('en').describe('Content language: pt-BR or en.'),
       },
@@ -61,7 +70,7 @@ export function registerGuideDemand(server: McpServer, content: Content, profile
             { demand: null },
           );
         const raw = flows.flows[match.id] as Record<string, unknown>;
-        const g = guideDemand(raw, lookup(manifest), guide, profile);
+        const g = guideDemand(raw, lookup(manifest), guide, profile, args.variants, flows.flows.comum);
         const note = match.alternatives.length
           ? `Matched "${args.demand}" to ${match.id}; confirm with the user. Other candidates: ${match.alternatives.join(', ')}.\n\n`
           : '';

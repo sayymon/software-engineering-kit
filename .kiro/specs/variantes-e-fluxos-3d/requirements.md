@@ -1,6 +1,6 @@
 # Requirements: variantes de demanda por deltas e fluxos imersivos em 3D
 
-Estado: ativa desde 2026-12-27, por ideia do dono (decisões 1 a 21). A primeira parte (menu lateral e link compartilhável) está implementada e segue para PR; a segunda (variantes por deltas) espera design próprio.
+Estado: ativa desde 2026-12-27, por ideia do dono (decisões 1 a 25). A primeira parte (menu lateral e link compartilhável) está na main desde 2026-12-28; a segunda (variantes por deltas na feature) foi entregue em 2026-12-29. Faltam as variantes das outras demandas e a visão 3D.
 
 ## Ideia do dono
 
@@ -35,6 +35,10 @@ Duas mudanças que se completam, nesta ordem:
 19. **Natureza da mudança vira eixo:** função nova, melhoria ou experimento.
 20. **A opção do eixo preenche a variável que já existe.** As condições do guia continuam iguais, e o passo que hoje define a variável passa a confirmar.
 21. **Entrega em partes:** primeiro o menu lateral e o link, com o contexto que já está no ar; depois as variantes.
+22. **Etapa que só mudou** mostra um ponto no lugar do número (2026-12-28).
+23. **"Assistida por IA" tira 11 passos:** toda a execução autônoma e a melhoria de agentes. A preparação dos agentes fica (2026-12-28).
+24. **Dados com Infraestrutura:** cada área executa a sua parte. **Dados com Mobile:** as duas formas de reverter se somam (2026-12-28).
+25. **O modelo de trabalho vem depois dos outros eixos** (2026-12-28).
 
 ## Eixos das variantes
 
@@ -172,9 +176,9 @@ Dois deltas que tocam o mesmo item estão em um destes casos:
 1. [x] Análise ampla da feature: [analise-feature.md](analise-feature.md).
 2. [x] Revisão da análise pelo dono: eixos iniciais e conflitos.
 3. [x] Revisão do protótipo da tela pelo dono (aprovado) e [levantamento das variáveis](levantamento-variaveis.md).
-4. [ ] Modelo de trabalho no papel: os dois sentidos, com um time Scrum informado e com uma demanda sem time.
+4. [x] Modelo de trabalho no papel: os dois sentidos, com um time Scrum informado e com uma demanda sem time. [Exercício](modelo-de-trabalho.md).
 5. [x] Primeira parte da entrega 1: menu lateral e link. [Design](design.md) e [tarefas](tasks.md).
-6. [ ] Segunda parte da entrega 1: design e tarefas das variantes, com a feature. As demais demandas repetem a análise depois, começando por bug.
+6. [ ] Segunda parte da entrega 1: variantes, com a feature. [Design](design-variantes.md) e [tarefas](tasks.md) aprovados. As demais demandas repetem a análise depois, começando por bug.
 7. [ ] Design da entrega 2, só com a entrega 1 em uso.
 
 ## Specs ligadas

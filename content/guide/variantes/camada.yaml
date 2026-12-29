@@ -1,0 +1,132 @@
+# Eixo de variantes: camada ou plataforma. Aceita várias opções na mesma demanda (por exemplo, back e mobile).
+eixos_de_variante:
+- id: camada
+  nome: Camada ou plataforma
+  pergunta: Onde a mudança acontece?
+  selecao: varias
+  opcoes:
+  - id: front
+    nome: Front
+    descricao: Tela ou componente que a pessoa usuária vê no navegador.
+    deltas:
+    - responde: feat_spc_g3
+      segue_por: feat_spc_t6
+      motivo: A mudança é na interface.
+      fontes: [tec_prototipacao]
+    - responde: com_e2e_g1
+      segue_por: com_e2e_t1
+      motivo: Mudar a tela afeta a jornada de quem usa.
+      fontes: [tec_prototipacao]
+    - complementa: feat_spc_t6
+      item: artefato
+      texto: 'Estados da tela: vazio, carregando, erro e sucesso'
+      motivo: São os estados que costumam faltar.
+      fontes: [tec_prototipacao]
+    - remove: feat_spc_t3
+      segue_por: feat_spc_t4
+      no_lugar:
+      - artefato: mapa_de_contextos
+        texto: O mapa de contextos que o serviço já tem
+      motivo: A regra de negócio fica no serviço e não muda.
+      fontes: [tec_ddd_estrategico]
+    - complementa: [com_val_t1, com_e2e_t1]
+      item: tecnica
+      texto: Teste de componente e de acessibilidade
+      motivo: O risco está no uso da tela.
+      fontes: [tec_teste_de_acessibilidade]
+  - id: back
+    nome: Back
+    descricao: Serviço, API ou regra de negócio, sem tela nova.
+    deltas:
+    - responde: feat_spc_g3
+      segue_por: feat_spc_t2
+      motivo: A interface não muda.
+      fontes: [tec_design_docs]
+    - precisa: feat_spc_t3
+      motivo: A regra de negócio muda no serviço.
+      fontes: [tec_ddd_estrategico]
+    - complementa: [feat_spc_t4, com_val_t1]
+      item: artefato
+      texto: Contrato de API e teste de contrato
+      motivo: Quem consome depende do contrato.
+      fontes: [tec_contract_testing]
+  - id: mobile
+    nome: Mobile
+    descricao: Aplicativo instalado no aparelho da pessoa.
+    deltas:
+    - responde: feat_spc_g3
+      segue_por: feat_spc_t6
+      motivo: A mudança é na interface.
+      fontes: [criar_app_mobile]
+    - precisa: feat_spc_t6
+      motivo: A tela do aplicativo precisa de protótipo.
+      fontes: [criar_app_mobile]
+    - responde: com_e2e_g1
+      segue_por: com_e2e_t1
+      motivo: Mudar a tela afeta a jornada de quem usa.
+      fontes: [criar_app_mobile]
+    - complementa: feat_spc_t4
+      item: tecnica
+      texto: Uso sem rede, versões antigas e permissões do aparelho
+      motivo: O aplicativo convive com versões que não atualizam.
+      fontes: [criar_app_mobile]
+    - complementa: com_e2e_t2
+      item: ferramenta
+      texto: Teste em aparelhos reais ou em nuvem de aparelhos
+      motivo: Tela, sistema e memória variam.
+      fontes: [criar_app_mobile]
+    - muda: [com_etg_t2, com_lib_t2]
+      item: passo
+      texto: A entrega passa pela loja, com revisão e liberação por fases
+      motivo: Quem publica depende do prazo da loja.
+      fontes: [criar_app_mobile]
+    - muda: com_etg_t4
+      item: tecnica
+      texto: Desligar por flag, porque a versão instalada não volta
+      motivo: Não dá para desinstalar do aparelho das pessoas.
+      fontes: [tec_feature_flags]
+    - complementa: com_seg_t2
+      item: tecnica
+      texto: Riscos próprios do aplicativo, como dado guardado no aparelho
+      motivo: O aparelho não é um ambiente confiável.
+      fontes: [owasp_mobile_top_10_2024]
+  - id: dados
+    nome: Dados
+    descricao: Pipeline, tabela ou relatório que outras áreas consomem.
+    deltas:
+    - complementa: [feat_spc_t3, feat_spc_t4]
+      item: artefato
+      texto: Contrato de dados, origem e linhagem
+      motivo: Quem consome precisa confiar no dado.
+      fontes: [tec_contrato_de_dados]
+    - muda: com_exp_t1
+      item: papel
+      texto: Engenharia de dados executa
+      papel: engenheiro_de_dados
+      motivo: A competência é outra.
+      fontes: [criar_pipeline_dados]
+    - complementa: com_val_t1
+      item: tecnica
+      texto: Teste de qualidade do dado e reprocessamento
+      motivo: O erro aparece no dado, e não no código.
+      fontes: [contratos_de_dados_e_lakehouse]
+    - muda: com_etg_t4
+      item: tecnica
+      texto: Corrigir o dado já gravado, além de voltar o código
+      motivo: O dado errado continua lá depois que o código volta.
+      fontes: [contratos_de_dados_e_lakehouse]
+  - id: infraestrutura
+    nome: Infraestrutura
+    descricao: Rede, servidor, nuvem ou esteira, sem mudança no produto.
+    deltas:
+    - complementa: [feat_spc_t4, com_etg_t2]
+      item: artefato
+      texto: Simulação da mudança e caminho de volta
+      motivo: Um recurso apagado pode não voltar.
+      fontes: [tec_rollback]
+    - muda: com_exp_t1
+      item: papel
+      texto: DevOps executa
+      papel: devops
+      motivo: A competência é outra.
+      fontes: [tec_platform_engineering]

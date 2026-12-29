@@ -6,6 +6,7 @@ demandas:
     sigla: feat
     publico: false
     desfecho_principal: feat_orq_e1
+    eixos_aceitos: [modo_ia, camada, ia_produto]
     estrategia_de_branch:
       porque: "A feature cresce num ramo curto a partir da main, passa por PR com review e testes e entra por squash; a release marca a versão."
       passos:

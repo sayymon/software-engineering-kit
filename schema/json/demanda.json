@@ -282,6 +282,12 @@
     "caminho_observacao": {
       "type": "string"
     },
+    "eixos_aceitos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "nivel": {
       "type": "string",
       "enum": [
