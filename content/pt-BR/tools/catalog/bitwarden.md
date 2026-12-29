@@ -47,7 +47,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -147,7 +147,7 @@ Gerenciador de senhas open source com plano gratuito.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, windows, macos, linux, android, ios, cli, extensao-navegador
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

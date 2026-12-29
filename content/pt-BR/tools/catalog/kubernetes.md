@@ -38,7 +38,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -96,7 +96,7 @@ Orquestrador padrão de containers em produção.
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

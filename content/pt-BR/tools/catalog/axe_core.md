@@ -27,7 +27,7 @@ plataformas:
 linguagens:
   - javascript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -70,7 +70,7 @@ Motor de acessibilidade que verifica regras automatizáveis em páginas e compon
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, cli, linux, macos, windows
 - **Linguagens:** javascript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, desenvolvimento-software
 ## Restrições e Especificações
 - Só verifica o que é automatizável; contexto e intenção exigem pessoa

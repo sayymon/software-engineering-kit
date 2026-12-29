@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -57,7 +57,7 @@ Armazenamento compatível com S3 sem taxa de saída de dados.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cloud, api, web, cli
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - precoUSD é a tarifa de GB por mês (armazenamento padrão), não um valor mensal

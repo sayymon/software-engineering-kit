@@ -28,7 +28,7 @@ plataformas:
 linguagens:
   - python
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -68,7 +68,7 @@ Biblioteca [[python|Python]] de código aberto que deixa agentes de IA controlar
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, api, cloud
 - **Linguagens:** python
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Agentes agem em seu nome, revise permissões, credenciais e ações irreversíveis antes de liberar

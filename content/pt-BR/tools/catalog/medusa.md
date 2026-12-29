@@ -29,7 +29,7 @@ linguagens:
   - typescript
   - javascript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -64,7 +64,7 @@ Plataforma de e-commerce headless open source em Node.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, self-hosted, android, ios
 - **Linguagens:** typescript, javascript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** varejo-ecommerce
 ## Restrições e Especificações
 - sem restrições relevantes registradas

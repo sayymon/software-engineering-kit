@@ -27,7 +27,7 @@ linguagens:
   - javascript
   - typescript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -79,7 +79,7 @@ PaaS focado em frontend, [[nextjs|Next.js]] e funções na borda.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, cli, cloud, self-hosted
 - **Linguagens:** javascript, typescript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

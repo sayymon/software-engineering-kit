@@ -22,7 +22,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -75,7 +75,7 @@ Sistema Android embarcado no carro, com Google Maps e Play Store.
 ## Compatibilidade e Plataformas
 - **Plataformas:** carro
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Compatibilidade depende da marca, do modelo e do ano do carro

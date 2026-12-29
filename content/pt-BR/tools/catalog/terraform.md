@@ -23,7 +23,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -70,7 +70,7 @@ Padrão de infraestrutura como código multicloud com HCL.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, cloud
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - licença Business Source License: código disponível, mas fora da definição de código aberto da OSI

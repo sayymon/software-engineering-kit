@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -57,7 +57,7 @@ Substitui apps de fabricantes de relógios e pulseiras, sem nuvem, no Android.
 ## Compatibilidade e Plataformas
 - **Plataformas:** wearable, android
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Preço do aparelho e assinaturas de serviço são cobrados à parte, compatibilidade varia por celular

@@ -22,7 +22,7 @@ plataformas:
 linguagens:
   - javascript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -66,7 +66,7 @@ Navegador na nuvem com Stagehand controlado por MCP.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, api
 - **Linguagens:** javascript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** desenvolvimento-software
 ## Restrições e Especificações
 - requer cliente compatível com MCP

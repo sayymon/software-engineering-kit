@@ -1,6 +1,6 @@
 # Requirements: passos e gates por contexto
 
-Estado: ativa (regras e medição final entregues em todas as demandas; falta a tarefa 9). Aberta em 2026-12-09 pelo dono, depois da `guide_demand` do sek-mcp (spec `servidor-mcp`, tarefa 10, PR #234).
+Estado: concluída em 2026-12-29 (regras em todas as demandas, medição final e vocabulário único de porte). O checklist por nível foi para `certificacoes-jornadas-competencias` e o selo de curadoria para `sessao-editorial`. Aberta em 2026-12-09 pelo dono, depois da `guide_demand` do sek-mcp (spec `servidor-mcp`, tarefa 10, PR #234).
 
 ## Objetivo
 

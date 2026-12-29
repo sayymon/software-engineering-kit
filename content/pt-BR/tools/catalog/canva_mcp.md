@@ -21,7 +21,7 @@ plataformas:
 linguagens:
   - typescript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -60,7 +60,7 @@ Cria e edita designs do [[canva|Canva]] por MCP.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, api, web
 - **Linguagens:** typescript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** design-criativo
 ## Restrições e Especificações
 - requer cliente compatível com MCP

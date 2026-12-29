@@ -34,7 +34,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -76,7 +76,7 @@ Agente de código da OpenAI que roda no terminal, lê o repositório, edita arqu
 ## Compatibilidade e Plataformas
 - **Plataformas:** macos, linux, windows, cli
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - O software é aberto, mas o modelo não é: o custo e a cota vêm do plano da OpenAI

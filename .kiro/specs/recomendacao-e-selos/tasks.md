@@ -28,4 +28,4 @@
 ### Fase 4: volta à tela
 - [ ] 4.1 Interruptor lê a lista de categorias liberadas; teste do requisito 9 (a, b, c, d). _Requirement 9_
 - [ ] 4.2 Definir a meta global com o dono (decisão 6) e religar por categoria, começando pelas do lote piloto. _Requirement 9_
-- [ ] 4.3 Marcar `criterios-de-recomendacao` como superada e atualizar o índice (`npm run specs`, na entrega). _Requirement 7_
+- [x] 4.3 Marcar `criterios-de-recomendacao` como superada e atualizar o índice. _Requirement 7_ Feito em 2026-12-29.

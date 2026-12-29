@@ -28,7 +28,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -67,7 +67,7 @@ Políticas gerenciadas de conteúdo, tópicos negados, filtros de dados sensíve
 ## Compatibilidade e Plataformas
 - **Plataformas:** api, cloud
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** seguranca, desenvolvimento-software
 ## Restrições e Especificações
 - sem restrições relevantes registradas

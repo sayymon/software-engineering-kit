@@ -21,7 +21,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -58,7 +58,7 @@ Distribuição de aplicativos em sandbox para qualquer distribuição Linux.
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Disponibilidade varia por distribuição, confira o pacote da sua distro

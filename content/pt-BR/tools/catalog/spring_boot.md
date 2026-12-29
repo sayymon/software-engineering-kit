@@ -46,7 +46,7 @@ linguagens:
   - java
   - kotlin
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -91,7 +91,7 @@ Padrão de fato para serviços [[java|Java]] com configuração automática.
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** java, kotlin
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

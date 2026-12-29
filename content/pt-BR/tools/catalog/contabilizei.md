@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
 segmentos:
   - servicos-profissionais
@@ -67,7 +67,7 @@ Contabilidade online para pequenas empresas e MEIs.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, api
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena
+- **Porte:** freelance, pequena
 - **Segmentos:** servicos-profissionais
 ## Restrições e Especificações
 - preço não verificado nas páginas oficiais; confirme antes de contratar

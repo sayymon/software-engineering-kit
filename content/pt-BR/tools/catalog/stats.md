@@ -21,7 +21,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -56,7 +56,7 @@ Monitor de CPU, memória, disco e rede na barra de menus do macOS.
 ## Compatibilidade e Plataformas
 - **Plataformas:** macos
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Requer macOS, confira a versão mínima de cada aplicativo

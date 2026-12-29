@@ -3,6 +3,7 @@ import { NAO_VERIFICADO } from '../../common/verificacao';
 import { z } from 'zod';
 import { BASE_TRANSLATABLE, baseShape, httpsUrl, isoDate, numberOrUnverified, text, wikilink, wikilinks } from '../../common/schema/common';
 import { Destaques } from './destaques';
+import { portes } from './porte';
 
 const vocab = z.array(z.string());
 const kebab = z.string().regex(/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/);
@@ -27,7 +28,7 @@ export const Ferramenta = z.strictObject({
   modeloContratacao: vocab.optional(),
   plataformas: vocab.optional(),
   linguagens: vocab.optional(),
-  porte: vocab.optional(),
+  porte: portes.optional(),
   segmentos: vocab.optional(),
   restricoes: vocab.optional(),
   /** SPDX ids of the licenses confirmed from an official source (see the `licenca` notes). Empty when unknown. */
@@ -72,7 +73,7 @@ export const CasoDeUso = z.strictObject({
   categorias: wikilinks.optional(),
   criteriosDesempate: vocab.optional(),
   criterioPadrao: z.enum(['custo', 'privacidade-de-dados', 'lock-in']).optional(),
-  porte: vocab.optional(),
+  porte: portes.optional(),
   segmentos: vocab.optional(),
   nicho: z.string().optional(),
   variacoes: z.array(variacao).optional(),

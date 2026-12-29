@@ -19,7 +19,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
 segmentos:
   - geral
@@ -54,7 +54,7 @@ destaques:
 ## Compatibilidade e Plataformas
 - **Plataformas:** web
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena
+- **Porte:** freelance, pequena
 - **Segmentos:** geral
 ## Alternativas
 - CookieConsent (livre, MIT, só o banner)

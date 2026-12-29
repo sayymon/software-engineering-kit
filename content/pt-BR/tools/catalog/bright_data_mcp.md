@@ -23,7 +23,7 @@ plataformas:
 linguagens:
   - javascript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -67,7 +67,7 @@ Acesso web com proxies e desbloqueio por MCP.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, api
 - **Linguagens:** javascript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** pesquisa-conhecimento
 ## Restrições e Especificações
 - requer cliente compatível com MCP

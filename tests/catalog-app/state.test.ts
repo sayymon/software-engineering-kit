@@ -120,3 +120,12 @@ describe('escreverEstado / atualizarEstado', () => {
     expect(lerDaUrl(modelo, window)).toEqual({ facetas: { tipo: ['ferramenta'] } });
   });
 });
+
+describe('valores de porte que mudaram de nome', () => {
+  const modelo = { campoDeTipo: 'tipo', facetas: [{ campo: 'porte', valores: ['freelance', 'pequena', 'media', 'grande'] }] };
+  it('um link salvo com o nome antigo, ou com startup, continua filtrando', () => {
+    expect(lerEstado('#porte=pessoa-fisica,grande', modelo).facetas).toEqual({ porte: ['freelance', 'grande'] });
+    expect(lerEstado('#porte=startup', modelo).facetas).toEqual({ porte: ['pequena'] });
+    expect(lerEstado('#porte=startup,pequena', modelo).facetas).toEqual({ porte: ['pequena'] });
+  });
+});

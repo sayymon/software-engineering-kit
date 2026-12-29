@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -78,7 +78,7 @@ CI/CD embutido no [[github|GitHub]], com minutos gratuitos e marketplace de aç�
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, self-hosted
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - plano gratuito verificado; consumo acima do incluído é cobrado (plano gratuito com minutos incluídos; excedente cobrado por minuto)

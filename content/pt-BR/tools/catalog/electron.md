@@ -25,7 +25,7 @@ linguagens:
   - javascript
   - typescript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -66,7 +66,7 @@ Apps desktop multiplataforma com [[javascript|JavaScript]], HTML e CSS embutindo
 ## Compatibilidade e Plataformas
 - **Plataformas:** windows, macos, linux, desktop
 - **Linguagens:** javascript, typescript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - app embute Chromium e Node.js: binário e consumo de memória tipicamente maiores que toolkits nativos

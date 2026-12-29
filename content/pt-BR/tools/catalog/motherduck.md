@@ -26,7 +26,7 @@ plataformas:
 linguagens:
   - sql
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -78,7 +78,7 @@ DuckDB na nuvem para análise colaborativa.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cloud, web, cli
 - **Linguagens:** sql
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - plano gratuito verificado; consumo acima do incluído é cobrado (plano Lite gratuito; Business a US$ 250 por organização/mês)

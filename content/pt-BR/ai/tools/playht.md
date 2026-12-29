@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -69,7 +69,7 @@ Serviço de síntese de voz e clonagem por IA, com editor, API e vozes em vário
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, api
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, midia-criadores, desenvolvimento-software
 ## Restrições e Especificações
 - Plano gratuito tem limite mensal e não acumula

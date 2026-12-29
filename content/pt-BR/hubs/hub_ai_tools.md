@@ -49,7 +49,7 @@ Onde a ferramenta roda ou como se acessa: `web`, `android`, `ios`, `windows`, `m
 
 ### Porte (`porte`)
 
-`pessoa-fisica`, `pequena`, `media`, `grande`.
+`freelance`, `pequena`, `media`, `grande`. São os mesmos valores do porte no contexto das demandas. A startup entra em `pequena`, porque as fontes não separam as duas.
 
 ### Segmentos (`segmentos`)
 

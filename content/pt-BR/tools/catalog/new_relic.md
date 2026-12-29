@@ -28,7 +28,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -92,7 +92,7 @@ Observabilidade com cobrança por dados ingeridos e por usuário.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, self-hosted, cloud
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - plano gratuito verificado; consumo acima do incluído é cobrado (plano gratuito com 100 GB de ingestão/mês; excedente US$ 0,40 por GB)

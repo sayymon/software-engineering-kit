@@ -20,7 +20,7 @@ plataformas:
 linguagens:
   - python
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -55,7 +55,7 @@ Coleção de prompts prontos para papéis e tarefas.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, cli
 - **Linguagens:** python
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

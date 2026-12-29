@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - java
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -67,7 +67,7 @@ Databind JSON onipresente na JVM: streaming, data binding de POJOs e módulos pa
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** java
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Desserialização polimórfica (default typing) permite instanciar classes arbitrárias do classpath, vetor de ataque de gadgets; restringir com whitelist de subtipos (validador de tipos polimórficos) e manter o databind atualizado.

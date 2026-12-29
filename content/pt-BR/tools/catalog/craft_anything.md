@@ -28,7 +28,7 @@ plataformas:
 linguagens:
   - rust
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande

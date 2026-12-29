@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - php
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -57,7 +57,7 @@ tags:
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, self-hosted
 - **Linguagens:** php
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** marketing-agencias
 ## Restrições e Especificações
 - sem restrições relevantes registradas

@@ -33,7 +33,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -75,7 +75,7 @@ Agente de código do Google para o terminal, hoje mantido para fluxos empresaria
 ## Compatibilidade e Plataformas
 - **Plataformas:** macos, linux, windows, cli
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - O README declara a ferramenta como enterprise-only e não otimizada para a geração Gemini 4 ou posterior

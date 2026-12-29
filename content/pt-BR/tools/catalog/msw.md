@@ -28,7 +28,7 @@ linguagens:
   - javascript
   - typescript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -71,7 +71,7 @@ Biblioteca que intercepta requisições no navegador e no Node para simular resp
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, cli, linux, macos, windows
 - **Linguagens:** javascript, typescript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, desenvolvimento-software
 ## Restrições e Especificações
 - O mock vive no cliente; não prova o comportamento do servidor

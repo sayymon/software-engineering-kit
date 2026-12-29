@@ -29,7 +29,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
 segmentos:
@@ -61,7 +61,7 @@ Gateway e carteira digital líder na América Latina, cobrança por transação.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, api
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media
+- **Porte:** freelance, pequena, media
 - **Segmentos:** varejo-ecommerce
 ## Restrições e Especificações
 - preço não verificado nas páginas oficiais; confirme antes de contratar

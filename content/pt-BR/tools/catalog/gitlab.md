@@ -28,7 +28,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -73,7 +73,7 @@ Plataforma DevSecOps que reúne hospedagem Git, gestão de projeto, CI/CD embuti
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, self-hosted, cli
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - plano Free do GitLab.com limitado a 5 usuários por top-level group privado e 400 compute-minutes por mês

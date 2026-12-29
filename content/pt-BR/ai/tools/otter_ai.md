@@ -30,7 +30,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -98,7 +98,7 @@ Transcrição e resumo de reuniões em tempo real.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, android, ios
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Gravar reuniões exige consentimento dos participantes e conformidade com a LGPD ou o GDPR

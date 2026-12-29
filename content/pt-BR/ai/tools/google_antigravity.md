@@ -33,7 +33,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -78,7 +78,7 @@ Plataforma de desenvolvimento orientada a agentes do Google, com aplicativo, IDE
 ## Compatibilidade e Plataformas
 - **Plataformas:** macos, linux, windows, cli, web
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - O preço dos planos não foi verificado em 2026-12-02; confirme antes de contratar

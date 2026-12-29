@@ -26,7 +26,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -69,7 +69,7 @@ Framework C++ multiplataforma para desktop, mobile e embarcados, sob licença du
 ## Compatibilidade e Plataformas
 - **Plataformas:** windows, macos, linux, android, ios, desktop
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - licença comercial com preço não verificado nas páginas oficiais; confirme antes de contratar

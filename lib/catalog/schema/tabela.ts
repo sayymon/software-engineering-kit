@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 import { z } from 'zod';
 import { Destaques } from './destaques';
+import { portes } from './porte';
 
 /** Row of the tool tables (tools without an atomic note). Keeps the source row contract 1:1. */
 const rowId = z.string().regex(/^[a-z0-9][a-z0-9_.-]*$/, 'row id must be lowercase ascii');
@@ -19,7 +20,7 @@ export const TabelaRow = z.strictObject({
   url: z.string().optional(),
   plataformas: stringList,
   linguagens: stringList,
-  porte: stringList,
+  porte: portes,
   segmentos: stringList,
   nota: z.string().optional(),
 });

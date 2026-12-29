@@ -23,7 +23,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -67,7 +67,7 @@ Motor de jogos e experiências 3D e 2D de código aberto, com editor leve, cena,
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, desenvolvimento-software, design-criativo
 ## Restrições e Especificações
 - Motor gratuito e MIT; plugin e serviço externo seguem contrato próprio

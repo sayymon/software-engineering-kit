@@ -4,19 +4,18 @@
 
 Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 
-## Ativa (7)
+## Ativa (6)
 
 | Spec | Detalhe |
 |---|---|
 | [autoavaliacao-com-ia-local](autoavaliacao-com-ia-local/) | ; em 2026-12-08, depois de quatro protótipos, a direção passou a ser conversa guiada com classificador por similaridade, sem modelo gerativo. |
 | [formacao-e-certificacoes](formacao-e-certificacoes/) | desde 2026-12-08, aprovada pelo dono. Levantamento em `docs/registros/pesquisas/formacao-e-certificacoes.md`. |
 | [identidade-visual](identidade-visual/) | desde 2026-12-29, a pedido do dono, para a divulgação do kit. |
-| [passos-por-contexto](passos-por-contexto/) | (regras e medição final entregues em todas as demandas; falta a tarefa 9). Aberta em 2026-12-09 pelo dono, depois da `guide_demand` do sek-mcp (spec `servidor-mcp`, tarefa 10, PR #234). |
 | [plugin-para-agentes](plugin-para-agentes/) | desde 2026-12-26, aprovada pelo dono. As skills `clarify-demand` e `run-demand` existem e passaram num ensaio de uma execução por caso (18 de 18, em 2026-12-27); faltam a rodada completa dos evals pelo dono (tarefas 3 e 11) e a publicação. |
 | [seo-e-indexacao](seo-e-indexacao/) | desde 2026-12-25, a pedido do dono. Separa o item "SEO" da spec `monetizacao-e-divulgacao`, porque a indexação demora e não depende do patrocínio. |
 | [variantes-e-fluxos-3d](variantes-e-fluxos-3d/) | desde 2026-12-27, por ideia do dono (decisões 1 a 25). A primeira parte (menu lateral e link compartilhável) está na main desde 2026-12-28; a segunda (variantes por deltas na feature) foi entregue em 2026-12-29. Faltam as variantes das outras demandas e a visão 3D. |
 
-## Rascunho (19)
+## Rascunho (17)
 
 | Spec | Detalhe |
 |---|---|
@@ -25,7 +24,6 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [artefatos-utilizaveis](artefatos-utilizaveis/) | Aberta em 2026-12-04 a partir da avaliação holística por papel (`docs/registros/reviews/avaliacao-holistica-por-papel.md`, problema 2 e direção 4 do dono). |
 | [catalogo-tela-inicial-por-grupos](catalogo-tela-inicial-por-grupos/) |  |
 | [certificacoes-jornadas-competencias](certificacoes-jornadas-competencias/) | planejada: vai acontecer (decisão do dono em 2026-12-07). Antes, pausada em 2026-12-01: nenhuma tarefa começou. |
-| [criterios-de-recomendacao](criterios-de-recomendacao/) |  |
 | [decisor-no-site](decisor-no-site/) | em 2026-12-01, vindo do backlog (checkpoint 3.12 do guia). Já feito: `content/data/matriz.json` saiu e `lib/decisor.ts` lê o bloco do guia; falta a revisão dos pesos e a decisão sobre o HTML. |
 | [estimativa-por-pontos-de-funcao](estimativa-por-pontos-de-funcao/) |  |
 | [glossario-de-engenharia](glossario-de-engenharia/) |  |
@@ -33,14 +31,13 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [lacunas-por-papel](lacunas-por-papel/) | Aberta em 2026-12-04 a partir da avaliação por papel (`docs/registros/reviews/avaliacao-holistica-por-papel.md`), para revisão do dono. |
 | [monetizacao-e-divulgacao](monetizacao-e-divulgacao/) | planejada para entrar entre as últimas specs, depois de fechadas as demais (decisão do dono em 2026-12-07). Antes, pausada em 2026-12-01: links patrocinados, sistema de patrocínio, SEO, anúncios e o post de divulgação começam depois do sistema de links e patrocínio (decisão do dono). |
 | [notificacoes-do-site](notificacoes-do-site/) | ; ideia do dono registrada em 2026-12-08, ainda sem decisões nem design. |
-| [precos-e-planos](precos-e-planos/) | para revisão. Nenhum código foi escrito. |
 | [precos-revisao-dos-mecanismos](precos-revisao-dos-mecanismos/) |  |
 | [recomendacao-e-selos](recomendacao-e-selos/) |  |
 | [referencias-e-concorrentes](referencias-e-concorrentes/) |  |
 | [renderizador-de-diagramas](renderizador-de-diagramas/) | em 2026-12-02, decidido pelo dono como direção no ADR 0004. Nenhum código foi escrito. |
 | [sessao-editorial](sessao-editorial/) |  |
 
-## Concluída (37)
+## Concluída (38)
 
 | Spec | Detalhe |
 |---|---|
@@ -70,6 +67,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [novas-demandas](novas-demandas/) | em 2026-12-07 (demandas de proposta a criação de unidade, jornada de freelance e spec filha `categorias-de-gestao-e-pessoas`). Ativa desde 2026-12-05, quando o dono aprovou as candidatas `formacao_de_time`, `criacao_de_unidade` e `sustentacao_de_produto` e a tabela de gates de projeto e programa. Rascunho de 2026-12-04, revisado com o dono no mesmo dia (papéis mentor e mentorado aprovados, conceito de cargo, projeto e programa como demandas orquestradoras). Nenhum conteúdo do guia foi escrito. Nasce da pergunta do dono sobre incluir no kit freelance, startup, consultoria, mentoria e apresentação de projeto ou tecnologia, depois de fechada a spec `fluxos-e-casos-de-uso` (as 12 demandas hoje têm o mesmo molde). |
 | [nucleo-do-engenheiro](nucleo-do-engenheiro/) | em 2026-11-28 (PR #12, v2.0.0). |
 | [palco-nas-paginas](palco-nas-paginas/) | em 2026-11-29 (PR #17). |
+| [passos-por-contexto](passos-por-contexto/) | em 2026-12-29 (regras em todas as demandas, medição final e vocabulário único de porte). O checklist por nível foi para `certificacoes-jornadas-competencias` e o selo de curadoria para `sessao-editorial`. Aberta em 2026-12-09 pelo dono, depois da `guide_demand` do sek-mcp (spec `servidor-mcp`, tarefa 10, PR #234). |
 | [porte-guia-typescript](porte-guia-typescript/) | em 2026-11-25 (PR #8). |
 | [precos-automatizados](precos-automatizados/) | em 2026-12-13 (ativa desde 2026-12-02, aprovada pelo dono, decisões no design). Nasce da dívida DT-21 e do fecho da spec `precos-refinados`. |
 | [precos-refinados](precos-refinados/) | em 2026-12-02 (PRs #50 a #65). Segue na spec precos-automatizados. |
@@ -82,8 +80,10 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [telas-largas](telas-largas/) | em 2026-12-01 (PR #25, v2.2.0). Aprovada em 2026-11-30 com tipografia fluida, som gerado + rádio e as três melhorias visuais. |
 | [testes-por-area](testes-por-area/) | em 2026-11-29 (PR #17). |
 
-## Superada (1)
+## Superada (3)
 
 | Spec | Detalhe |
 |---|---|
 | [conteudo-das-demandas](conteudo-das-demandas/) | em 2026-12-03 por `fluxos-e-casos-de-uso` (as 9 demandas novas são a Frente A de lá). |
+| [criterios-de-recomendacao](criterios-de-recomendacao/) | em 2026-12-29 por `recomendacao-e-selos`, que assumiu o escopo (D18, D28). As medições e as opções daqui ficam como insumo. |
+| [precos-e-planos](precos-e-planos/) | em 2026-12-29 por `precos-refinados` e `precos-automatizados`, que entregaram os planos por produto e o relatório de frescor. O que falta segue em `precos-revisao-dos-mecanismos`. |
