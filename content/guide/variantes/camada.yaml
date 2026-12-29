@@ -54,6 +54,21 @@ eixos_de_variante:
       texto: Conferir a versão que as pessoas recebem, sem o cache
       motivo: A tela antiga pode continuar guardada no navegador.
       fontes: [responder_incidente]
+    - complementa: tqa_est_t1
+      item: tecnica
+      texto: Navegadores, tamanhos de tela e acessibilidade sem teste
+      motivo: O teste de código não percebe uma tela que ninguém consegue usar.
+      fontes: [tec_teste_de_acessibilidade]
+    - complementa: dsc_avi_t1
+      item: artefato
+      texto: Aviso na própria tela, com o caminho novo
+      motivo: Quem usa a tela não lê o aviso técnico.
+      fontes: [tec_comunicacao_incidente]
+    - complementa: spk_poc_t2
+      item: tecnica
+      texto: Teste da prova com pessoas que vão usar a tela
+      motivo: Quem construiu a tela não percebe onde ela confunde.
+      fontes: [tec_prototipacao]
   - id: back
     nome: Back
     descricao: Serviço, API ou regra de negócio, sem tela nova.
@@ -89,6 +104,21 @@ eixos_de_variante:
       item: tecnica
       texto: Seguir o rastro da requisição entre os serviços
       motivo: A falha pode estar num serviço que este chama.
+      fontes: [tec_logs_e_rastreamento]
+    - complementa: spk_poc_t2
+      item: tecnica
+      texto: Medição com vários acessos ao mesmo tempo
+      motivo: Funcionar uma vez não mostra como fica com muita gente.
+      fontes: [tec_teste_de_carga]
+    - complementa: tqa_est_t2
+      item: tecnica
+      texto: Teste de contrato das APIs que outros consomem
+      motivo: O teste de cada lado passa mesmo quando o contrato quebra.
+      fontes: [tec_contract_testing]
+    - complementa: dsc_avi_t2
+      item: tecnica
+      texto: Chamadas ao caminho antigo, por consumidor
+      motivo: O registro de acesso mostra quem ainda chama.
       fontes: [tec_logs_e_rastreamento]
   - id: mobile
     nome: Mobile
@@ -170,6 +200,21 @@ eixos_de_variante:
       texto: Bloquear no servidor e exigir uma versão mínima
       motivo: A versão instalada continua vulnerável.
       fontes: [criar_app_mobile]
+    - complementa: spk_poc_t2
+      item: tecnica
+      texto: Medição num aparelho simples, com rede ruim
+      motivo: O emulador esconde demora, memória e bateria.
+      fontes: [criar_app_mobile]
+    - complementa: tqa_est_t1
+      item: artefato
+      texto: Aparelhos e versões de sistema que os clientes usam
+      motivo: O emulador esconde falha de aparelho, de rede e de bateria.
+      fontes: [criar_app_mobile]
+    - complementa: dsc_avi_t2
+      item: artefato
+      texto: Versões instaladas que ainda usam o que vai sair
+      motivo: Quem não atualiza continua usando o caminho antigo.
+      fontes: [criar_app_mobile]
   - id: dados
     nome: Dados
     descricao: Pipeline, tabela ou relatório que outras áreas consomem.
@@ -232,6 +277,21 @@ eixos_de_variante:
       texto: Conferir o dado processado durante a falha
       motivo: O serviço pode voltar e o dado da falha continuar errado.
       fontes: [contratos_de_dados_e_lakehouse]
+    - complementa: tqa_est_t2
+      item: tecnica
+      texto: 'Teste de qualidade do dado: volume, formato e valores esperados'
+      motivo: O código pode estar certo e o número sair errado.
+      fontes: [tec_contrato_de_dados]
+    - complementa: dsc_ava_t1
+      item: artefato
+      texto: Relatórios e cargas que leem este dado
+      motivo: Um relatório quebra sem que ninguém chame a API.
+      fontes: [tec_data_lineage]
+    - complementa: spk_poc_t2
+      item: artefato
+      texto: Medição com volume parecido com o de produção
+      motivo: Com poucos dados, quase toda solução parece rápida.
+      fontes: [criar_pipeline_dados]
   - id: infraestrutura
     nome: Infraestrutura
     descricao: Rede, servidor, nuvem ou esteira, sem mudança no produto.
@@ -273,3 +333,18 @@ eixos_de_variante:
       texto: Levar a mudança feita à mão de volta para o código
       motivo: A próxima aplicação desfaz o que foi mudado à mão.
       fontes: [tec_rollback]
+    - complementa: tqa_est_t2
+      item: tecnica
+      texto: Teste de falha do ambiente e de volta da cópia de segurança
+      motivo: O código pode estar certo e o ambiente falhar.
+      fontes: [tec_failover_dr]
+    - complementa: dsc_avi_t2
+      item: artefato
+      texto: Lista de recursos, acessos e endereços que saem junto
+      motivo: Recurso esquecido continua custando e continua exposto.
+      fontes: [tec_gestao_de_superficie_de_ataque]
+    - complementa: spk_poc_t2
+      item: artefato
+      texto: Custo por mês na escala esperada
+      motivo: O custo só aparece quando o uso cresce.
+      fontes: [tec_tco]

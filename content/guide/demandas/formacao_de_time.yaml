@@ -5,6 +5,7 @@ demandas:
   nome: Formação de time
   descricao: "Montar um time: entender a necessidade, definir a composição, integrar as pessoas e estabilizar o trabalho."
   sigla: ftm
+  eixos_aceitos: [onde_o_time_trabalha, modo_ia]
   publico: false
   estrategia_de_branch:
     porque: 'A formação de time não tem código próprio: a carta do time, o plano de composição e os acordos de trabalho vivem versionados no espaço do time, e cada revisão da carta é uma versão.'

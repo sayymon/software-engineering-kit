@@ -1,0 +1,53 @@
+# Eixo de variantes: para quem é o documento.
+eixos_de_variante:
+- id: publico_do_documento
+  nome: Para quem é o documento
+  pergunta: Quem vai ler?
+  selecao: uma
+  opcoes:
+  - id: time
+    nome: O próprio time
+    descricao: Quem trabalha no mesmo código ou processo.
+    deltas:
+    - complementa: doc_pla_t1
+      item: artefato
+      texto: 'Lugar do documento: junto do código que ele explica'
+      motivo: Longe do código, o documento envelhece sem ninguém ver.
+      fontes: [tec_design_docs]
+  - id: outros_times
+    nome: Outros times
+    descricao: Quem consome o que o time faz.
+    deltas:
+    - complementa: doc_esc_t1
+      item: artefato
+      texto: Primeiro uso em poucos minutos, com exemplo que funciona
+      motivo: Quem é de fora não conhece as siglas do time.
+      fontes: [tec_platform_engineering]
+  - id: clientes
+    nome: Clientes
+    descricao: Quem usa o produto.
+    deltas:
+    - complementa: doc_esc_t1
+      item: tecnica
+      texto: Títulos com a tarefa da pessoa
+      motivo: O cliente procura pelo que quer fazer, e não pelo nome da função.
+      fontes: [tec_jobs_to_be_done]
+    - complementa: doc_pub_t1
+      item: artefato
+      texto: Aviso ao suporte e forma de o leitor dizer se resolveu
+      motivo: O suporte recebe a pergunta que a página não respondeu.
+      fontes: [tec_comunicacao_incidente]
+  - id: agentes
+    nome: Agentes de IA
+    descricao: Um agente lê o documento para trabalhar.
+    deltas:
+    - complementa: doc_esc_t1
+      item: artefato
+      texto: Instruções curtas, com comandos exatos e o que não fazer
+      motivo: O agente segue o que está escrito, até o que está velho.
+      fontes: [configurar_code_agents]
+    - muda: doc_esc_t2
+      item: passo
+      texto: Pedir a um agente a tarefa que o documento explica e conferir o resultado
+      motivo: Só a execução mostra se a instrução basta.
+      fontes: [tec_evals]

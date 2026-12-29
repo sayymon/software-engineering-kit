@@ -89,6 +89,41 @@ eixos_de_variante:
       texto: Voltar a versão do prompt ou do modelo, ou seguir sem IA
       motivo: O modelo pode ser a causa e estar fora do seu controle.
       fontes: [guardrails_llm]
+    - complementa: tqa_est_t2
+      item: tecnica
+      texto: Avaliação com casos fixos e nota mínima, além do teste comum
+      motivo: A mesma pergunta pode ter respostas diferentes.
+      fontes: [tec_evals]
+    - complementa: spk_def_t1
+      item: artefato
+      texto: Casos de avaliação e nota mínima antes de começar
+      motivo: Uma demonstração boa não prova que acerta sempre.
+      fontes: [tec_evals]
+    - complementa: spk_poc_t2
+      item: artefato
+      texto: Acerto, custo por uso e tempo de resposta de cada opção
+      motivo: Qualidade, custo e demora mudam juntos.
+      fontes: [escolher_modelo_ia]
+    - complementa: prp_esc_t3
+      item: artefato
+      texto: Custo do modelo por uso e o que acontece quando ele mudar
+      motivo: O fornecedor muda o preço e aposenta modelos.
+      fontes: [controlar_custo_de_llm]
+    - complementa: prp_aco_t2
+      item: artefato
+      texto: Taxa de acerto combinada e quem confere a resposta
+      motivo: O modelo erra às vezes, e o cliente precisa saber antes.
+      fontes: [tec_evals]
+    - complementa: sus_ope_t2
+      item: artefato
+      texto: Qualidade das respostas e custo do modelo no período
+      motivo: A resposta pode piorar sem nenhum erro técnico.
+      fontes: [tec_observabilidade_de_llm]
+    - complementa: sus_evo_t1
+      item: artefato
+      texto: Troca de modelo com data, antes do prazo do fornecedor
+      motivo: O fornecedor aposenta o modelo em uso.
+      fontes: [escolher_modelo_ia]
   - id: sem_ia
     nome: Sem IA
     descricao: A entrega segue só regras definidas no código.

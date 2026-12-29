@@ -16,6 +16,11 @@ eixos_de_variante:
       segue_por: inc_cmd_t2
       motivo: Já existe escala, e o plantão assume o comando.
       fontes: [tec_oncall_rotation]
+    - complementa: sus_pas_t2
+      item: artefato
+      texto: Roteiro de resposta para cada alerta, testado por quem vai atender
+      motivo: Quem atende não construiu o produto.
+      fontes: [tec_runbook]
   - id: dono_do_servico
     nome: Quem constrói também opera
     descricao: O time do serviço atende, sem escala formal.
@@ -31,6 +36,11 @@ eixos_de_variante:
       item: rito
       texto: Rever o rodízio e a carga de quem atendeu
       motivo: Sem escala, o cansaço recai sempre nas mesmas pessoas.
+      fontes: [tec_oncall_rotation]
+    - complementa: sus_evo_t2
+      item: artefato
+      texto: Horas de plantão descontadas da capacidade do time
+      motivo: O plantão consome o tempo de quem evolui o produto.
       fontes: [tec_oncall_rotation]
   - id: horario_comercial
     nome: Time pequeno, em horário comercial
@@ -48,6 +58,11 @@ eixos_de_variante:
       texto: Hora em que a falha começou, e não só a do primeiro aviso
       motivo: A falha pode ter começado horas antes.
       fontes: [tec_alertas]
+    - complementa: sus_pas_t2
+      item: artefato
+      texto: Horário de atendimento escrito no nível de serviço
+      motivo: O cliente espera atendimento que não existe à noite.
+      fontes: [tec_sla]
   - id: segue_o_sol
     nome: Segue o sol
     descricao: Times em fusos diferentes se revezam.
@@ -62,5 +77,10 @@ eixos_de_variante:
     - complementa: inc_mit_t3
       item: artefato
       texto: Resumo do que foi tentado, para a troca de turno
+      motivo: Quem assume não viu o que já foi tentado.
+      fontes: [tec_handoff_de_turno]
+    - complementa: sus_ope_t1
+      item: artefato
+      texto: Passagem de turno com o que está aberto
       motivo: Quem assume não viu o que já foi tentado.
       fontes: [tec_handoff_de_turno]

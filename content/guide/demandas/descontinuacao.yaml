@@ -6,6 +6,7 @@ demandas:
     sigla: dsc
     publico: false
     desfecho_principal: dsc_orq_e1
+    eixos_aceitos: [quem_consome, modo_ia, camada]
     estrategia_de_branch:
       porque: "Primeiro o aviso numa versão, depois a remoção numa versão maior, quando o prazo de transição acaba."
       passos:

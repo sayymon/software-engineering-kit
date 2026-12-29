@@ -5,6 +5,7 @@ demandas:
   nome: Sustentação de produto
   descricao: "Manter um produto no ar depois da entrega: receber a passagem, operar, evoluir e revisar o ciclo de vida."
   sigla: sus
+  eixos_aceitos: [plantao, ia_produto]
   publico: false
   estrategia_de_branch:
     porque: 'A sustentação trabalha direto na main, em ramos curtos: cada correção ou melhoria sai num PR pequeno, e a correção urgente sai numa versão de correção a partir da última versão em produção.'
