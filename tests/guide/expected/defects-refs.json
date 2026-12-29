@@ -109,11 +109,55 @@
  ],
  "fontes.itens": [
   {
+   "code": "SCHEMA",
+   "item_id": "fonte_plantada",
+   "message": "must have required property 'acesso' {\"missingProperty\":\"acesso\"}",
+   "nivel": "erro",
+   "path": "fontes[0]"
+  },
+  {
+   "code": "SCHEMA",
+   "item_id": "fonte_plantada",
+   "message": "must have required property 'consultado_em' {\"missingProperty\":\"consultado_em\"}",
+   "nivel": "erro",
+   "path": "fontes[0]"
+  },
+  {
+   "code": "SCHEMA",
+   "item_id": "fonte_plantada",
+   "message": "must have required property 'licenca' {\"missingProperty\":\"licenca\"}",
+   "nivel": "erro",
+   "path": "fontes[0]"
+  },
+  {
+   "code": "SCHEMA",
+   "item_id": "fonte_plantada",
+   "message": "must have required property 'papel_no_kit' {\"missingProperty\":\"papel_no_kit\"}",
+   "nivel": "erro",
+   "path": "fontes[0]"
+  },
+  {
+   "code": "SCHEMA",
+   "item_id": "fonte_plantada",
+   "message": "must have required property 'publicador' {\"missingProperty\":\"publicador\"}",
+   "nivel": "erro",
+   "path": "fontes[0]"
+  },
+  {
+   "code": "SCHEMA",
+   "item_id": "fonte_plantada",
+   "message": "must NOT have additional properties {\"additionalProperty\":\"itens\"}",
+   "nivel": "erro",
+   "path": "fontes[0]"
+  }
+ ],
+ "fontes.papeis": [
+  {
    "code": "REF_QUEBRADA",
    "item_id": "fonte_plantada",
-   "message": "'fonte_plantada' referencia id inexistente 'id_inexistente_xyz' (esperado em itens do guia)",
+   "message": "'fonte_plantada' referencia id inexistente 'id_inexistente_xyz' (esperado em papeis)",
    "nivel": "erro",
-   "path": "fontes[0].itens[0]"
+   "path": "fontes[50].papeis[0]"
   }
  ],
  "ligacoes.demanda_destino": [

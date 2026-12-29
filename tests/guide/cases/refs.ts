@@ -19,12 +19,25 @@ export const withSub = (doc: D, pred: (s: D) => boolean = () => true) => {
   const k = find(doc.decisoes[i].subtarefas, pred);
   return { i, k, d: doc.decisoes[i], s: doc.decisoes[i].subtarefas[k] };
 };
-export const fonte = (itens: string[]) => ({ id: 'fonte_plantada', tipo: 'livro', titulo: 'T', link: 'https://example.com', status_revisao: 'pendente', proxima_revisao: '2030-01-01', itens });
+export const fonte = (papeis: string[]) => ({
+  id: 'fonte_plantada',
+  tipo: 'site',
+  titulo: 'T',
+  publicador: 'P',
+  link: 'https://example.com',
+  consultado_em: '2026-01-01',
+  acesso: 'livre',
+  licenca: 'L',
+  papel_no_kit: 'citada',
+  status_revisao: 'pendente',
+  proxima_revisao: '2030-01-01',
+  papeis,
+});
 export const quandoRuim = { todos: [{ var: BAD, igual: 'x' }] };
 
 export const cases: Case[] = [
-  // fontes e itens
-  ['fontes.itens', (doc) => { doc.fontes = [fonte([BAD])]; return ref('fontes[0].itens[0]', 'fonte_plantada'); }],
+  // fontes
+  ['fontes.papeis', (doc) => { const i = doc.fontes.push(fonte([BAD])) - 1; return ref(`fontes[${i}].papeis[0]`, 'fonte_plantada'); }],
   ['fonte_ids', (doc) => { doc.tecnicas[0].fonte_ids = [BAD]; return ref('tecnicas[0].fonte_ids[0]', doc.tecnicas[0].id); }],
   // ligações
   ['ligacoes.para', (doc) => { const i = find(doc.decisoes, (d) => d.ligacoes?.length); doc.decisoes[i].ligacoes[0].para = BAD; return ref(`decisoes[${i}].ligacoes[0].para`, doc.decisoes[i].id); }],

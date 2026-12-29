@@ -83,7 +83,7 @@ export function checarFontes(doc: Doc, ids: Record<string, Set<string>>, broken:
   const papeis = new Set(list(doc.papeis).map((p) => p.id));
   list(doc.fontes).forEach((f, i) => {
     strs(f.papeis).forEach((alvo, j) => {
-      if (!papeis.has(alvo)) broken(`fontes[${i}].papeis[${j}]`, alvo, 'papeis', f.id);
+      if (papeis.size > 0 && !papeis.has(alvo)) broken(`fontes[${i}].papeis[${j}]`, alvo, 'papeis', f.id);
     });
   });
   for (const c of COM_FONTE_IDS) {
