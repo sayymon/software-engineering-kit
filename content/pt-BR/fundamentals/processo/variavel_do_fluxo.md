@@ -16,13 +16,6 @@ status: rascunho
 publico: false
 fonte_ids:
   - bpmn_primer
-fontes:
-  - id: bpmn_primer
-    tipo: artigo
-    titulo: "BPMN Primer"
-    link: https://docs.camunda.io/docs/components/modeler/bpmn/bpmn-primer/
-    status_revisao: revisada
-    proxima_revisao: 2027-12-29
 dataVerificacao: 2026-12-29
 tags:
   - fundamentos

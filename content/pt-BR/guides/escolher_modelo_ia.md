@@ -21,18 +21,6 @@ fontes:
     link: https://platform.claude.com/docs/en/about-claude/models/choosing-a-model
     status_revisao: revisada
     proxima_revisao: 2027-11-23
-  - id: anthropic_define_success_evals
-    tipo: artigo
-    titulo: Define success criteria and build evaluations (Claude Platform Docs)
-    link: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: anthropic_prompt_caching
-    tipo: artigo
-    titulo: Prompt caching (Claude Platform Docs)
-    link: https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 status: rascunho
 publico: false
 raias:

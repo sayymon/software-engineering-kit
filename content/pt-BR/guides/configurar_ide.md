@@ -27,24 +27,6 @@ fontes:
     link: https://code.visualstudio.com/docs/setup/setup-overview
     status_revisao: revisada
     proxima_revisao: 2027-11-23
-  - id: kiro_installation
-    tipo: artigo
-    titulo: Installation (Kiro Docs)
-    link: https://kiro.dev/docs/getting-started/installation/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: kiro_steering
-    tipo: artigo
-    titulo: Steering (Kiro Docs)
-    link: https://kiro.dev/docs/steering/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: kiro_mcp
-    tipo: artigo
-    titulo: Model Context Protocol (Kiro Docs)
-    link: https://kiro.dev/docs/mcp/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
   - id: vscode_keybindings
     tipo: artigo
     titulo: Default keyboard shortcuts (VS Code Docs)
@@ -67,12 +49,6 @@ fontes:
     tipo: artigo
     titulo: Keyboard shortcuts (Kiro Docs)
     link: https://kiro.dev/docs/ide/editor/keyboard-shortcuts/
-    status_revisao: revisada
-    proxima_revisao: 2027-05-28
-  - id: kiro_permissions
-    tipo: artigo
-    titulo: Permissions (Kiro Docs)
-    link: https://kiro.dev/docs/permissions/
     status_revisao: revisada
     proxima_revisao: 2027-05-28
 status: rascunho

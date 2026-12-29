@@ -9,13 +9,6 @@ fonte_ids:
 status: rascunho
 publico: false
 familia: distribuido-arquitetura
-fontes:
-  - id: owasp_vdm
-    tipo: artigo
-    titulo: "OWASP Vulnerable Dependency Management"
-    link: https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
-    status_revisao: pendente
-    proxima_revisao: 2027-11-29
 dataVerificacao: 2026-11-28
 tags:
   - categoria:ataque

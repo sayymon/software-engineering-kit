@@ -12,20 +12,7 @@ quando_evitar:
   - Quando a tarefa é descartável, de uso único e sem risco, e uma conferência manual rápida resolve.
 fonte_ids:
   - anthropic_define_success_evals
-  - anthropic_building_effective_agents
-fontes:
-  - id: anthropic_define_success_evals
-    tipo: artigo
-    titulo: Define success criteria and build evaluations (Claude Platform Docs)
-    link: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: anthropic_building_effective_agents
-    tipo: artigo
-    titulo: Building effective agents (Anthropic)
-    link: https://www.anthropic.com/engineering/building-effective-agents
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
+  - anthropic_agents
 status: rascunho
 publico: false
 raias:

@@ -28,18 +28,6 @@ fontes:
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/retry
     status_revisao: revisada
     proxima_revisao: 2027-11-22
-  - id: aws_timeouts_retries
-    tipo: artigo
-    titulo: Timeouts, retries and backoff with jitter (Amazon Builders' Library)
-    link: https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: aws_reliability
-    tipo: artigo
-    titulo: Reliability pillar (AWS Well-Architected Framework)
-    link: https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[gateway_api_service_mesh|Gateway de API]]"

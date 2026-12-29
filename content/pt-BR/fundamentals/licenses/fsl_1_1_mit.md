@@ -44,12 +44,6 @@ fontes:
   link: https://spdx.org/licenses/FSL-1.1-MIT.html
   status_revisao: revisada
   proxima_revisao: '2027-11-24'
-- id: fsl_site
-  tipo: artigo
-  titulo: Functional Source License (site oficial)
-  link: https://fsl.software/
-  status_revisao: revisada
-  proxima_revisao: '2027-11-24'
 - id: fsl_texto_mit
   tipo: artigo
   titulo: FSL-1.1-MIT (texto-modelo oficial)

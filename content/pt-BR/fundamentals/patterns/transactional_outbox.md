@@ -32,12 +32,6 @@ fontes:
     link: https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html
     status_revisao: revisada
     proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[captura_mudancas_event_store|Captura de mudanças (CDC)]]"

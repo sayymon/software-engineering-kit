@@ -19,25 +19,6 @@ quando_evitar:
   - Estados que mudam com tanta frequência que a replicação custa mais que a consulta
 status: rascunho
 publico: false
-fontes:
-  - id: fowler_event_driven
-    tipo: artigo
-    titulo: What do you mean by "Event-Driven"? (Martin Fowler)
-    link: https://martinfowler.com/articles/201701-event-driven.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_patterns_index
-    tipo: artigo
-    titulo: Cloud design patterns (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"

@@ -20,22 +20,10 @@ quando_evitar:
 status: rascunho
 publico: false
 fontes:
-  - id: ms_db_per_service
-    tipo: artigo
-    titulo: "Pattern: Database per service (microservices.io)"
-    link: https://microservices.io/patterns/data/database-per-service.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
   - id: aws_pg_db_per_service
     tipo: artigo
     titulo: Database-per-service pattern (AWS Prescriptive Guidance)
     link: https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/database-per-service.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: fowler_microservices
-    tipo: artigo
-    titulo: Microservices (Martin Fowler e James Lewis)
-    link: https://martinfowler.com/articles/microservices.html
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

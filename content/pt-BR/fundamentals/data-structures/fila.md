@@ -17,25 +17,6 @@ quando_evitar:
   - É necessário inserir ou remover nas duas pontas (prefira deque)
 status: rascunho
 publico: false
-fontes:
-  - id: clrs
-    tipo: livro
-    titulo: Introduction to Algorithms, 4th edition (Cormen, Leiserson, Rivest, Stein), MIT Press
-    link: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: algs4
-    tipo: livro
-    titulo: Algorithms, 4th Edition (Sedgewick e Wayne), booksite de Princeton
-    link: https://algs4.cs.princeton.edu/home/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: py_collections
-    tipo: artigo
-    titulo: "Python: collections, tipos de contêiner (documentação oficial)"
-    link: https://docs.python.org/3/library/collections.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 familia: linear
 operacoes:
   - nome: enfileirar

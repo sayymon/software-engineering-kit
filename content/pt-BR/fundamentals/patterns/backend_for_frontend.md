@@ -32,12 +32,6 @@ fontes:
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends
     status_revisao: revisada
     proxima_revisao: 2027-11-22
-  - id: ms_api_gateway
-    tipo: artigo
-    titulo: "Pattern: API Gateway / Backends for Frontends (microservices.io)"
-    link: https://microservices.io/patterns/apigateway.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[gateway_api_service_mesh|Gateway de API]]"

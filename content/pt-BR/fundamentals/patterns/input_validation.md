@@ -8,13 +8,6 @@ fonte_ids:
 status: rascunho
 publico: false
 familia: distribuido-arquitetura
-fontes:
-  - id: owasp_secure_coding
-    tipo: artigo
-    titulo: OWASP Secure Coding Practices Quick Reference Guide
-    link: https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-28
 dataVerificacao: 2026-11-28
 tags:
   - categoria:defesa

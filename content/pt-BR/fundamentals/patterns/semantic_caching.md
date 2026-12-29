@@ -25,12 +25,6 @@ fontes:
     link: https://github.com/zilliztech/GPTCache
     status_revisao: revisada
     proxima_revisao: 2027-11-22
-  - id: arxiv_frugalgpt
-    tipo: artigo
-    titulo: "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance (Chen et al.)"
-    link: https://arxiv.org/abs/2305.05176
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[orquestracao_llm|Orquestração de LLM]]"
   - "[[chave_valor_cache|Chave-valor e cache]]"

@@ -16,19 +16,6 @@ publico: false
 fonte_ids:
   - ddia
   - owasp_asvs
-fontes:
-  - id: ddia
-    tipo: livro
-    titulo: Designing Data-Intensive Applications
-    link: https://dataintensive.net/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-  - id: owasp_asvs
-    tipo: artigo
-    titulo: OWASP Application Security Verification Standard
-    link: https://owasp.org/www-project-application-security-verification-standard/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
 dataVerificacao: 2026-12-02
 tags:
   - fundamentos

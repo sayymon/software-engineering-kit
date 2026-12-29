@@ -19,25 +19,6 @@ quando_evitar:
   - Cargas previsíveis atendidas por autoscaling a tempo
 status: rascunho
 publico: false
-fontes:
-  - id: aws_load_shedding
-    tipo: artigo
-    titulo: Using load shedding to avoid overload (Amazon Builders' Library)
-    link: https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: aws_reliability
-    tipo: artigo
-    titulo: Reliability pillar (AWS Well-Architected Framework)
-    link: https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_rate_limiting
-    tipo: artigo
-    titulo: Rate Limiting pattern (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/rate-limiting-pattern
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[gateway_api_service_mesh|Gateway de API]]"
   - "[[malha_de_servicos|Service mesh]]"

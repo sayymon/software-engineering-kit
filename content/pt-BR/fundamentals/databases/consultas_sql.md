@@ -16,12 +16,6 @@ fonte_ids:
   - owasp_sqli
   - sql_expressoes_de_tabela
 fontes:
-  - id: owasp_sqli
-    tipo: artigo
-    titulo: "SQL Injection Prevention Cheat Sheet"
-    link: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
-    status_revisao: revisada
-    proxima_revisao: 2027-12-29
   - id: sql_expressoes_de_tabela
     tipo: artigo
     titulo: "Table Expressions, documentação de um banco relacional"

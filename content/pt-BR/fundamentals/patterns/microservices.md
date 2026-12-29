@@ -19,25 +19,6 @@ quando_evitar:
   - Organizações sem automação de deploy, observabilidade e cultura de operação
 status: rascunho
 publico: false
-fontes:
-  - id: fowler_microservices
-    tipo: artigo
-    titulo: Microservices (Martin Fowler e James Lewis)
-    link: https://martinfowler.com/articles/microservices.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: ms_db_per_service
-    tipo: artigo
-    titulo: "Pattern: Database per service (microservices.io)"
-    link: https://microservices.io/patterns/data/database-per-service.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[system_design_arquitetura|System design e arquitetura]]"
   - "[[containers_orquestracao|Containers e orquestração]]"

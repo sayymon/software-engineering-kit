@@ -17,25 +17,6 @@ quando_evitar:
   - Remoção de elementos é necessária (prefira Counting Bloom filter ou cuckoo filter)
 status: rascunho
 publico: false
-fontes:
-  - id: clrs
-    tipo: livro
-    titulo: Introduction to Algorithms, 4th edition (Cormen, Leiserson, Rivest, Stein), MIT Press
-    link: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: algs4
-    tipo: livro
-    titulo: Algorithms, 4th Edition (Sedgewick e Wayne), booksite de Princeton
-    link: https://algs4.cs.princeton.edu/home/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: taocp
-    tipo: livro
-    titulo: The Art of Computer Programming (Donald E. Knuth)
-    link: https://www-cs-faculty.stanford.edu/~knuth/taocp.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 familia: especializada
 operacoes:
   - nome: inserir

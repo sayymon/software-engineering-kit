@@ -21,25 +21,6 @@ quando_evitar:
   - Quando o custo da redundância supera o custo da indisponibilidade
 status: rascunho
 publico: false
-fontes:
-  - id: aws_reliability
-    tipo: artigo
-    titulo: Reliability pillar (AWS Well-Architected Framework)
-    link: https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: ms_circuit_breaker
-    tipo: artigo
-    titulo: "Pattern: Circuit Breaker (microservices.io)"
-    link: https://microservices.io/patterns/reliability/circuit-breaker.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_patterns_index
-    tipo: artigo
-    titulo: Cloud design patterns (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[gateway_api_service_mesh|Gateway de API]]"
   - "[[malha_de_servicos|Service mesh]]"

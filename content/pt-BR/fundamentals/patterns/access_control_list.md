@@ -19,13 +19,6 @@ quando_evitar:
   - Políticas que dependem de atributos contextuais ou de relações complexas
 status: rascunho
 publico: false
-fontes:
-  - id: owasp_authorization
-    tipo: artigo
-    titulo: Authorization Cheat Sheet
-    link: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[autenticacao_autorizacao_libs|Autenticação e autorização]]"
 familia: distribuido-arquitetura

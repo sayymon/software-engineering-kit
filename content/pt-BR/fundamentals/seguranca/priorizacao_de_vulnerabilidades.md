@@ -19,12 +19,6 @@ fonte_ids:
   - first_epss
   - cisa_kev
 fontes:
-  - id: first_epss
-    tipo: artigo
-    titulo: "Exploit Prediction Scoring System"
-    link: https://www.first.org/epss/
-    status_revisao: revisada
-    proxima_revisao: 2027-12-29
   - id: cisa_kev
     tipo: artigo
     titulo: "Reducing the Significant Risk of Known Exploited Vulnerabilities"

@@ -27,18 +27,6 @@ fontes:
     link: https://langchain-ai.github.io/langgraph/concepts/human_in_the_loop/
     status_revisao: revisada
     proxima_revisao: 2027-11-22
-  - id: anthropic_agents
-    tipo: artigo
-    titulo: Building effective agents (Anthropic)
-    link: https://www.anthropic.com/research/building-effective-agents
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: gcp_agentic_patterns
-    tipo: artigo
-    titulo: Choose a design pattern for your agentic AI system (Google Cloud Architecture Center)
-    link: https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[framework_agentes|Framework de agentes]]"
   - "[[orquestracao_workflows_sagas|Orquestração de workflows e sagas]]"

@@ -11,14 +11,7 @@ quando_usar:
 quando_evitar:
   - Quando o sistema está fora do ar e o primeiro objetivo é restaurar o serviço (veja o guia de resposta a incidentes).
 fonte_ids:
-  - sre_troubleshooting
-fontes:
-  - id: sre_troubleshooting
-    tipo: artigo
-    titulo: Troubleshooting Methodology (Google SRE Book)
-    link: https://sre.google/sre-book/effective-troubleshooting/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
+  - sre_book_troubleshooting
 status: rascunho
 publico: false
 raias:

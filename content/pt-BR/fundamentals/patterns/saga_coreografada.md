@@ -19,25 +19,6 @@ quando_evitar:
   - Processos que exigem auditoria centralizada do estado
 status: rascunho
 publico: false
-fontes:
-  - id: ms_saga
-    tipo: artigo
-    titulo: "Pattern: Saga (microservices.io)"
-    link: https://microservices.io/patterns/data/saga.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_saga
-    tipo: artigo
-    titulo: Saga distributed transactions pattern (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/saga
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: fowler_event_driven
-    tipo: artigo
-    titulo: What do you mean by "Event-Driven"? (Martin Fowler)
-    link: https://martinfowler.com/articles/201701-event-driven.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"

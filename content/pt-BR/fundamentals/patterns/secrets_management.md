@@ -5,23 +5,9 @@ nome: Gestão de segredos
 descricao: Controla criação, armazenamento, distribuição, rotação e revogação de credenciais.
 fonte_ids:
   - owasp_secrets
-  - owasp_secrets
 status: rascunho
 publico: false
 familia: distribuido-arquitetura
-fontes:
-  - id: owasp_secrets
-    tipo: artigo
-    titulo: "OWASP Secrets Management"
-    link: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
-    status_revisao: pendente
-    proxima_revisao: 2027-11-29
-  - id: owasp_secrets
-    tipo: artigo
-    titulo: OWASP Secrets Management Cheat Sheet
-    link: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-28
 dataVerificacao: 2026-11-28
 tags:
   - categoria:defesa

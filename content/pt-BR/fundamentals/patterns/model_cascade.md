@@ -21,25 +21,6 @@ quando_evitar:
   - Quando a confiança do modelo barato é mal calibrada e não há como validá-la
 status: rascunho
 publico: false
-fontes:
-  - id: arxiv_frugalgpt
-    tipo: artigo
-    titulo: "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance (Chen et al.)"
-    link: https://arxiv.org/abs/2305.05176
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: gcp_agentic_patterns
-    tipo: artigo
-    titulo: Choose a design pattern for your agentic AI system (Google Cloud Architecture Center)
-    link: https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: anthropic_agents
-    tipo: artigo
-    titulo: Building effective agents (Anthropic)
-    link: https://www.anthropic.com/research/building-effective-agents
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[modelo_decisao|Modelo de decisão]]"
   - "[[orquestracao_llm|Orquestração de LLM]]"

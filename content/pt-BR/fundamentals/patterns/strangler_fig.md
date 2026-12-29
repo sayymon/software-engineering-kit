@@ -21,12 +21,6 @@ quando_evitar:
 status: rascunho
 publico: false
 fontes:
-  - id: fowler_strangler
-    tipo: artigo
-    titulo: Strangler Fig Application (Martin Fowler)
-    link: https://martinfowler.com/bliki/StranglerFigApplication.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
   - id: ms_strangler
     tipo: artigo
     titulo: "Pattern: Strangler application (microservices.io)"

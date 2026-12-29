@@ -15,25 +15,6 @@ quando_evitar:
   - Vários padrões ao mesmo tempo (use Aho-Corasick)
 status: rascunho
 publico: false
-fontes:
-  - id: clrs
-    tipo: livro
-    titulo: Introduction to Algorithms, 4th edition (Cormen, Leiserson, Rivest, Stein), MIT Press
-    link: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: algs4_strings
-    tipo: artigo
-    titulo: "Algorithms 4e, capítulo 5: Strings (Princeton)"
-    link: https://algs4.cs.princeton.edu/50strings/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: taocp
-    tipo: livro
-    titulo: The Art of Computer Programming (Donald E. Knuth)
-    link: https://www-cs-faculty.stanford.edu/~knuth/taocp.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 area: strings
 subarea: busca de padrão
 classeDoAlgoritmo: strings / busca de padrão
