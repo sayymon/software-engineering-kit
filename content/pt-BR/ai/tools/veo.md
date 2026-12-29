@@ -23,7 +23,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -65,7 +65,7 @@ Modelo de geração de vídeo do Google, acessível pelo Flow e pelos planos Goo
 ## Compatibilidade e Plataformas
 - **Plataformas:** web
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, midia-criadores
 ## Restrições e Especificações
 - Crédito diário não acumula e pode faltar em horário de pico

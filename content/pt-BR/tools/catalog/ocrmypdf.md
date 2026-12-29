@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - python
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -70,7 +70,7 @@ Adiciona camada de texto pesquisável a PDFs digitalizados.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, api
 - **Linguagens:** python
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** escritorio-produtividade
 ## Restrições e Especificações
 - sem restrições relevantes registradas

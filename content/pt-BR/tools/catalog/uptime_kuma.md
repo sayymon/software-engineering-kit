@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -63,7 +63,7 @@ Monitor de disponibilidade self-hosted com painel e alertas.
 ## Compatibilidade e Plataformas
 - **Plataformas:** self-hosted, web, linux
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

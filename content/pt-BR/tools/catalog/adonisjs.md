@@ -23,7 +23,7 @@ plataformas:
 linguagens:
   - typescript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -58,7 +58,7 @@ Framework full-stack com ORM, auth e validação embutidos.
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** typescript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

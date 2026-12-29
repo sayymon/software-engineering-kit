@@ -26,7 +26,7 @@ plataformas:
 linguagens:
   - dart
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -76,7 +76,7 @@ Toolkit de UI multiplataforma em [[dart|Dart]] com renderização própria.
 ## Compatibilidade e Plataformas
 - **Plataformas:** android, ios, cli
 - **Linguagens:** dart
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

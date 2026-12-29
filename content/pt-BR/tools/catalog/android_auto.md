@@ -23,7 +23,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -60,7 +60,7 @@ Projeta aplicativos do Android na tela do carro.
 ## Compatibilidade e Plataformas
 - **Plataformas:** carro, android
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Compatibilidade depende da marca, do modelo e do ano do carro

@@ -26,7 +26,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -65,7 +65,7 @@ Apresentações colaborativas no navegador.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, android, ios
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Exportação sem marca d'água e recursos de IA variam por plano

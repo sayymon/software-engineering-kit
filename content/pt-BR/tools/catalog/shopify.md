@@ -27,7 +27,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -79,7 +79,7 @@ Plataforma de e-commerce hospedada mais usada globalmente.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, self-hosted, android, ios
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** varejo-ecommerce
 ## Restrições e Especificações
 - preço não verificado nas páginas oficiais; confirme antes de contratar

@@ -6,7 +6,7 @@ Hoje o preço de uma ferramenta é um número (`precoUSD`) e uma lista de formas
 
 O preço também envelhece sem aviso: a nota guarda uma data de verificação, e nada acusa quando ela fica velha.
 
-Estado: rascunho para revisão. Nenhum código foi escrito.
+Estado: superada em 2026-12-29 por `precos-refinados` e `precos-automatizados`, que entregaram os planos por produto e o relatório de frescor. O que falta segue em `precos-revisao-dos-mecanismos`.
 
 ## Requirements
 

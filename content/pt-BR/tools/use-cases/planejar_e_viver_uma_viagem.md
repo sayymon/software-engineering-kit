@@ -3,7 +3,7 @@ id: planejar_e_viver_uma_viagem
 tipo: caso-de-uso
 nome: Planejar roteiros e manter documentos seguros em viagem
 aliases:
-  - viagem-pessoa-fisica
+  - viagem-freelance
   - Viagem (pessoa física)
 descricao: Planejar roteiros, traduzir idiomas, navegar de carro e manter documentos seguros durante viagens.
 funcionalidadesNecessarias:
@@ -22,7 +22,7 @@ criteriosDesempate:
   - lock-in
 criterioPadrao: custo
 porte:
-  - pessoa-fisica
+  - freelance
 segmentos:
   - turismo-hotelaria
 nicho: planejamento e deslocamento

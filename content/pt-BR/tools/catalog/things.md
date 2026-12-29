@@ -22,7 +22,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -68,7 +68,7 @@ Gerenciador de tarefas premiado para [[apple|Apple]], com compra única por plat
 ## Compatibilidade e Plataformas
 - **Plataformas:** ios, macos
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Disponível somente no iOS e iPadOS, confira a versão mínima do sistema na App Store

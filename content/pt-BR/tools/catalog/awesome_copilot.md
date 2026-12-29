@@ -21,7 +21,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -64,7 +64,7 @@ Vale como fonte de instruções e agentes para adaptar ao seu repositório. Leia
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, vscode
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** desenvolvimento-software
 ## Restrições e Especificações
 - confirme o cliente compatível ([[claude_code|Claude Code]], [[github_copilot|Copilot]], [[cursor|Cursor]] ou Kiro) antes de instalar

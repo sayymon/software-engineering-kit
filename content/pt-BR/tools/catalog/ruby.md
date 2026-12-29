@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - ruby
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -77,7 +77,7 @@ Linguagem dinâmica criada por Yukihiro "Matz" Matsumoto em 1995, desenhada para
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** ruby
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

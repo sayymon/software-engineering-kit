@@ -37,7 +37,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -78,7 +78,7 @@ tags:
 ## Compatibilidade e Plataformas
 - **Plataformas:** macos, linux, cli
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** desenvolvimento-software
 ## Restrições e Especificações
 - informação pública limitada sobre planos e créditos específicos da CLI

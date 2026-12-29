@@ -29,7 +29,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -71,7 +71,7 @@ Plataforma de integração e entrega contínuas com execução em nuvem, runners
 ## Compatibilidade e Plataformas
 - **Plataformas:** cloud, web, linux, macos, windows, self-hosted
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, desenvolvimento-software, devops-infra
 ## Restrições e Especificações
 - Crédito e minuto variam com o tamanho do recurso

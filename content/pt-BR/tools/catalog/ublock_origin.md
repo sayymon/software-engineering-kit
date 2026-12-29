@@ -22,7 +22,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -59,7 +59,7 @@ Bloqueador de conteúdo leve e de código aberto.
 ## Compatibilidade e Plataformas
 - **Plataformas:** extensao-navegador
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Disponibilidade varia por navegador (Chrome, Firefox, Edge, Safari), confira a loja de cada um

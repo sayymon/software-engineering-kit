@@ -3,7 +3,7 @@ id: montar_trilha_de_estudos_em_tecnologia
 tipo: caso-de-uso
 nome: Montar uma trilha de estudos em tecnologia
 aliases:
-  - estudos-e-carreira-pessoa-fisica
+  - estudos-e-carreira-freelance
   - Estudos e carreira (pessoa física)
 descricao: Montar uma trilha de estudos em tecnologia com cursos, roadmaps, comunidade e uma base de notas própria.
 funcionalidadesNecessarias:
@@ -23,7 +23,7 @@ criteriosDesempate:
   - lock-in
 criterioPadrao: custo
 porte:
-  - pessoa-fisica
+  - freelance
 segmentos:
   - educacao
 nicho: aprendizado contínuo e transição de carreira

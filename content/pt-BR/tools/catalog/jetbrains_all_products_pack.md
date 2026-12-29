@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -81,7 +81,7 @@ Assinatura com todas as IDEs da [[jetbrains|JetBrains]] (IntelliJ, PyCharm, WebS
 ## Compatibilidade e Plataformas
 - **Plataformas:** windows, macos, linux
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Requer Windows 10 ou 11, confira os requisitos de cada edição

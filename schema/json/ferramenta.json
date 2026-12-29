@@ -248,7 +248,13 @@
     "porte": {
       "type": "array",
       "items": {
-        "type": "string"
+        "type": "string",
+        "enum": [
+          "freelance",
+          "pequena",
+          "media",
+          "grande"
+        ]
       }
     },
     "segmentos": {

@@ -1,6 +1,6 @@
 # Requirements: critérios de recomendação
 
-Estado: rascunho.
+Estado: superada em 2026-12-29 por `recomendacao-e-selos`, que assumiu o escopo (D18, D28). As medições e as opções daqui ficam como insumo.
 
 > Escopo transferido em 2026-12-05 (D18, D28): os selos de recomendação saem da tela por enquanto e o tema passa à spec dedicada de selos, `recomendacao-e-selos`. Ela trata os critérios, a opinião negativa (o que evitar e o que não é recomendado, com anéis estilo radar), os agentes revisores e as fontes externas que mapeiam o que foi usado e o que não foi (por exemplo o Radar da ThoughtWorks). Esta spec fica como insumo, sem apagar o conteúdo: requisitos, medições e opções valem como histórico até a spec de selos assumir. Os requisitos 3, 4, 6 e 7 e as tarefas de tela (5 a 9) ficam suspensos até lá; o selo de estado de curadoria (D16) segue na spec `sessao-editorial`.
 

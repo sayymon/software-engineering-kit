@@ -48,7 +48,7 @@ linguagens:
   - typescript
   - javascript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -104,7 +104,7 @@ Orquestração de workflows duráveis com retries e estado.
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli, self-hosted
 - **Linguagens:** go, java, csharp, php, python, ruby, rust, typescript, javascript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

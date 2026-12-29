@@ -27,7 +27,7 @@ linguagens:
   - python
   - sql
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -69,7 +69,7 @@ Framework de transformação de dados em SQL com testes, documentação e linhag
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** python, sql
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** dados-analytics
 ## Restrições e Especificações
 - transformação apenas (a carga fica em outra ferramenta)

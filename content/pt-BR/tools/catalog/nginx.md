@@ -33,7 +33,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -72,7 +72,7 @@ Servidor web, proxy reverso e balanceador usado como gateway de borda.
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli, self-hosted
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** devops-infra
 ## Restrições e Especificações
 - implementação para Windows em estágio de prova de conceito, recomendada apenas para desenvolvimento e testes (README oficial lido em 2026-11-27)

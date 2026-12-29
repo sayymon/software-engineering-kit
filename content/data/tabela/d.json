@@ -18,7 +18,7 @@
       "agnostica"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -50,7 +50,7 @@
       "agnostica"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -90,7 +90,7 @@
       "agnostica"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -133,7 +133,7 @@
       "go"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -163,7 +163,7 @@
       "agnostica"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -204,7 +204,7 @@
       "kotlin"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -242,7 +242,7 @@
       "agnostica"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -282,7 +282,7 @@
       "java"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -318,7 +318,7 @@
       "agnostica"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -353,7 +353,7 @@
       "python"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -391,7 +391,7 @@
       "python"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -422,7 +422,7 @@
       "python"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -450,7 +450,7 @@
       "agnostica"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -483,7 +483,7 @@
       "agnostica"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -516,7 +516,7 @@
       "agnostica"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -552,7 +552,7 @@
       "agnostica"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -587,7 +587,7 @@
       "csharp"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -621,7 +621,7 @@
       "kotlin"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -658,7 +658,7 @@
       "javascript"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -699,7 +699,7 @@
       "kotlin"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -735,7 +735,7 @@
       "agnostica"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -771,7 +771,7 @@
       "agnostica"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -813,7 +813,7 @@
       "go"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -845,7 +845,7 @@
       "agnostica"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -878,7 +878,7 @@
       "agnostica"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -913,7 +913,7 @@
       "agnostica"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -952,7 +952,7 @@
       "go"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -984,7 +984,7 @@
       "java"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -1017,7 +1017,7 @@
       "sql"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -1049,7 +1049,7 @@
       "sql"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -1081,7 +1081,7 @@
       "kotlin"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -1117,7 +1117,7 @@
       "csharp"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -1151,7 +1151,7 @@
       "java"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -1186,7 +1186,7 @@
       "kotlin"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -1218,7 +1218,7 @@
       "javascript"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -1249,7 +1249,7 @@
       "python"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"
@@ -1280,7 +1280,7 @@
       "python"
     ],
     "porte": [
-      "pessoa-fisica",
+      "freelance",
       "pequena",
       "media",
       "grande"

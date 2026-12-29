@@ -30,7 +30,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -97,7 +97,7 @@ Plataforma de rastreamento de erros e performance de aplicações: SDKs oficiais
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, self-hosted, cloud
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - plano Developer gratuito limitado a um usuário (5k erros, 5M spans, 5GB de logs e 50 replays por mês)

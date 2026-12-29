@@ -41,8 +41,14 @@ type Flow = {
 
 const arr = <T>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
 
-/** Company size of the profile → size a tool declares (`porte` of the tool note). */
-export const TOOL_SIZE: Record<string, string> = { freelance: 'pessoa-fisica', startup: 'pequena', pequena: 'pequena', media: 'media', grande: 'grande' };
+/** Company size of the profile → sizes a tool declares (`porte` of the tool note). `pessoa-fisica` is how releases up to 2.13 call a freelancer. */
+export const TOOL_SIZE: Record<string, string[]> = {
+  freelance: ['freelance', 'pessoa-fisica'],
+  startup: ['pequena'],
+  pequena: ['pequena'],
+  media: ['media'],
+  grande: ['grande'],
+};
 
 /** Step types that are gates: `bifurcacao` in the flows of the kit (`decisao` kept for older assets). */
 const GATES = new Set(['bifurcacao', 'decisao']);
@@ -305,18 +311,18 @@ export function guideDemand(
   for (const s of listed)
     for (const c of [...arr<Category>(nodes.get(s.id)?.categorias), ...arr<Sub>(nodes.get(s.id)?.subtarefas).flatMap((x) => arr<Category>(x.categorias))])
       if (c.catalogo && !categories.has(c.catalogo.id)) categories.set(c.catalogo.id, c.catalogo);
-  const toolSize = size ? TOOL_SIZE[size] : undefined;
+  const toolSizes = size ? TOOL_SIZE[size] : undefined;
   for (const cat of [...categories.values()].slice(0, MAX_CATEGORIES)) {
     if (!cat) continue;
     const tools = (l.incoming.get(cat.id) ?? [])
       .filter((r) => r.kind === 'categorias' && l.byId.get(r.source)?.type === 'ferramenta')
       .map((r) => r.source)
-      .filter((id) => !toolSize || !guide.toolSizes[id] || guide.toolSizes[id].includes(toolSize))
+      .filter((id) => !toolSizes || !guide.toolSizes[id] || guide.toolSizes[id].some((s) => toolSizes.includes(s)))
       .sort((a, b) => (l.incoming.get(b)?.length ?? 0) - (l.incoming.get(a)?.length ?? 0));
     const free = tools.filter((id) => guide.prices[id]?.some((p) => p.usd === 0)).slice(0, PER_CATEGORY);
     const paid = tools.flatMap((id) => (guide.prices[id] ?? []).filter((p) => p.usd > 0).map((p) => ({ id, p }))).sort((a, b) => a.p.usd - b.p.usd)[0];
     const name = (id: string) => l.byId.get(id)?.name ?? id;
-    const fits = toolSize ? ` that declare size ${size}` : '';
+    const fits = toolSizes ? ` that declare size ${size}` : '';
     if (free.length) {
       const lines = free.map((id) => {
         const p = guide.prices[id]?.find((x) => x.usd === 0);

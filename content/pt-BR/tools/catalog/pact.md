@@ -29,7 +29,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -72,7 +72,7 @@ Framework de teste de contrato em que o consumidor registra a expectativa e o pr
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli, api
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, desenvolvimento-software
 ## Restrições e Especificações
 - Contrato precisa de dono e de verificação no pipeline do provedor

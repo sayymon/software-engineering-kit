@@ -26,7 +26,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -64,7 +64,7 @@ Autenticador 2FA de código aberto com backup criptografado e multiplataforma.
 ## Compatibilidade e Plataformas
 - **Plataformas:** ios, android, windows, macos, linux
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Disponível somente no iOS e iPadOS, confira a versão mínima do sistema na App Store

@@ -17,6 +17,8 @@ import type { FacetaDoCatalogo, ModeloDoCatalogo } from './contexto';
 
 /** Filter names of saved links that were renamed (spec atributos-e-filtros, Requirement 3.5). */
 const NOMES_ANTIGOS: Record<string, string> = { tipos: 'formasDeEntrega' };
+/** Values that changed name, and the size of the guide that the catalogue reads as another one (lib/catalog/schema/porte.ts). */
+const VALORES_ANTIGOS: Record<string, Record<string, string>> = { porte: { 'pessoa-fisica': 'freelance', startup: 'pequena' } };
 
 export type ModeloDoEstado = Pick<ModeloDoCatalogo, 'campoDeTipo'> & { facetas: readonly Pick<FacetaDoCatalogo, 'campo' | 'valores'>[] };
 export type FacetaParaEstado = Pick<FacetaDoCatalogo, 'campo' | 'valores'>;
@@ -85,6 +87,7 @@ export function lerEstado(hash: string, modelo: ModeloDoEstado): EstadoDoCatalog
         valores
           .split(',')
           .map(desfaz)
+          .map((v) => VALORES_ANTIGOS[chave]?.[v] ?? v)
           .filter((v) => v && conhecidos.has(v)),
       ),
     ];

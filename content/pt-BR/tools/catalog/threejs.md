@@ -21,7 +21,7 @@ linguagens:
 - javascript
 - typescript
 porte:
-- pessoa-fisica
+- freelance
 - pequena
 - media
 - grande
