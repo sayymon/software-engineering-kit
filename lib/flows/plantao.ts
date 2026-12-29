@@ -35,7 +35,9 @@ export function fasesDoPlantao(grafo: ModeloDeGrafo, declarado: FaseDeclarada[])
           .filter((t) => t.origem === no.id)
           .map((t) => {
             const destino = nos.get(t.destino);
-            return { resposta: t.rotulo, ...(destino?.tipo === 'tarefa' ? { leva: destino.rotulo } : {}) };
+            // Many answers already say the step they lead to.
+            const repete = destino && t.rotulo.toLowerCase().includes(destino.rotulo.toLowerCase());
+            return { resposta: t.rotulo, ...(destino?.tipo === 'tarefa' && !repete ? { leva: destino.rotulo } : {}) };
           });
   return declarado.flatMap((f) => {
     const no = nos.get(f.fase);

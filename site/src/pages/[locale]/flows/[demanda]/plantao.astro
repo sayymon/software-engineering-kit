@@ -30,7 +30,7 @@ const page = ctx.index.byId.get(Astro.props.id)!;
     /* The stage of the site (header, particles, floating buttons) stays on the screen. */
     body > :not(main) { display: none !important; }
     html, body, body > main { color-scheme: light; background: #fff !important; }
-    body > main { margin: 0; padding: 0; border: 0; max-width: none; }
+    body > main { margin: 0; padding: 0; border: 0; box-shadow: none; max-width: none; }
     .plantao a { color: #000; }
     .plantao { font-size: 8.5pt; line-height: 1.25; color: #000; background: #fff; }
     .plantao h1 { font-size: 14pt; margin: 0; }
@@ -41,6 +41,6 @@ const page = ctx.index.byId.get(Astro.props.id)!;
     .plantao-lista input { width: 3mm; height: 3mm; }
     .plantao table { font-size: 7.5pt; }
     .plantao th, .plantao td { padding: 0.5mm 1mm; }
-    .plantao .lede, .plantao .muted, .plantao .eyebrow, .plantao-lista > li > a, .plantao-texto { display: none; }
+    .plantao .lede, .plantao .eyebrow, .plantao-lista > li > a, .plantao-texto { display: none; }
   }
 </style>

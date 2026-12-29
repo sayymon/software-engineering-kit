@@ -10,6 +10,7 @@ test('sem JavaScript, a lista inteira aparece, com a matriz de severidade', asyn
   await page.goto(ROTA);
   await expect(page.locator('section[data-fase]')).toHaveCount(11);
   await expect(page.getByRole('row', { name: /SEV1/ }).first()).toBeVisible();
+  await expect(page.getByText('Não faça:').first()).toBeVisible();
   await page.context().close();
 });
 

@@ -46,7 +46,8 @@ export function renderPlantao(ctx: Ctx, p: Page): Html {
   return html`<article class="plantao"><header class="entity-head"><p class="eyebrow"><a href="${ctx.href(p.route)}">${p.nome}</a></p><h1>${t('plantao.titulo')}</h1><p class="lede">${t('plantao.lede')}</p></header>
 ${tabela && html`<section><h2><a href="${ctx.href(matriz.route)}">${matriz.nome}</a></h2><div${doGuia}>${tabela}</div></section>`}
 ${fases.map((f) => {
-  const nao = evite(f.no);
+  // The calls of the orchestrating lane rarely say what to avoid: the first step of the phase that does speaks for it.
+  const nao = [f.no, ...f.itens.map((i) => i.no), ...f.umDe].map(evite).find(Boolean);
   return html`<section data-fase="${f.no.id}"><h2${doGuia}>${f.no.rotulo}</h2>${
     f.umDe.length > 0 && html`<p class="muted">${t('plantao.umDe.dica')}</p><ul class="plantao-lista">${f.umDe.map((n) => caixa(n))}</ul>`
   }${

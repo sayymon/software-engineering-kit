@@ -35,8 +35,13 @@ describe('modo plantão do incidente', () => {
 
   it('a decisão mostra para onde cada resposta leva', () => {
     const triagem = fasesDoPlantao(grafo, declarado)[0]!;
-    const maliciosa = triagem.itens.find((i) => i.no.id === 'inc_tri_g2')!;
-    expect(maliciosa.saidas.some((s) => s.leva === 'Acionar a segurança e preservar as evidências')).toBe(true);
+    const saidas = (id: string) =>
+      fasesDoPlantao(grafo, declarado)
+        .flatMap((f) => f.itens)
+        .find((i) => i.no.id === id)!.saidas;
+    expect(triagem.itens.find((i) => i.no.id === 'inc_tri_g1')!.saidas.some((s) => s.leva === 'Registrar o alarme falso e ajustar o alerta')).toBe(true);
+    // The answer already says the step.
+    expect(saidas('inc_enc_g1').find((s) => s.resposta.startsWith('sim'))!.leva).toBeUndefined();
   });
 
   it('demanda sem a lista não tem problema nem fase', () => {
