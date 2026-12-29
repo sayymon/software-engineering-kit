@@ -8719,5 +8719,77 @@
       "desenvolvimento-software"
     ],
     "nota": "Modelo aberto de reranking em vários idiomas, que roda na própria máquina."
+  },
+  {
+    "id": "apicurio-registry",
+    "nome": "Apicurio Registry",
+    "categorias": [
+      "Registro de schema"
+    ],
+    "empresa": "Projeto Apicurio",
+    "url": "https://www.apicur.io/registry/",
+    "plataformas": [
+      "self-hosted"
+    ],
+    "linguagens": [
+      "java"
+    ],
+    "porte": [
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "desenvolvimento-software"
+    ],
+    "nota": "Registro aberto de schemas de eventos e de APIs."
+  },
+  {
+    "id": "karapace",
+    "nome": "Karapace",
+    "categorias": [
+      "Registro de schema"
+    ],
+    "empresa": "Aiven",
+    "url": "https://karapace.io",
+    "plataformas": [
+      "self-hosted"
+    ],
+    "linguagens": [
+      "python"
+    ],
+    "porte": [
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "desenvolvimento-software"
+    ],
+    "nota": "Registro de schemas aberto para Apache Kafka."
+  },
+  {
+    "id": "aws-glue-schema-registry",
+    "nome": "AWS Glue Schema Registry",
+    "categorias": [
+      "Registro de schema"
+    ],
+    "empresa": "Amazon Web Services",
+    "url": "https://docs.aws.amazon.com/glue/latest/dg/schema-registry.html",
+    "plataformas": [
+      "aws"
+    ],
+    "linguagens": [
+      "java"
+    ],
+    "porte": [
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "desenvolvimento-software"
+    ],
+    "nota": "Registro de schemas gerenciado na AWS, sem custo extra."
   }
 ]

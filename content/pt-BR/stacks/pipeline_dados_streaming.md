@@ -15,6 +15,7 @@ status: rascunho
 publico: false
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
+  - "[[registro_de_schema|Registro de schema]]"
   - "[[processamento_distribuido_dados|Processamento distribuído de dados]]"
   - "[[warehouse_lakehouse|Data warehouse e lakehouse]]"
   - "[[captura_mudancas_event_store|Captura de mudanças (CDC)]]"
@@ -57,6 +58,17 @@ slots:
     qualidadeMaxima:
       - tabela:databricks
     lacuna: "custoBeneficio: o kit ainda não tem motor de fluxo gerenciado nesta faixa."
+  - id: schema
+    papel: Registro de schema
+    categoria: "[[registro_de_schema|Registro de schema]]"
+    obrigatorio: true
+    maisBarata:
+      - tabela:apicurio-registry
+      - tabela:karapace
+    custoBeneficio:
+      - tabela:aws-glue-schema-registry
+    qualidadeMaxima: []
+    lacuna: "qualidadeMaxima: o kit ainda não comparou os registros pagos."
   - id: cdc
     papel: Captura de mudanças
     categoria: "[[captura_mudancas_event_store|Captura de mudanças e event store]]"
@@ -349,7 +361,7 @@ checklist:
     verificacao: Cada tópico tem esquema registrado, e uma mudança incompatível é recusada no pipeline.
     nivel: essencial
     slots:
-      - log
+      - schema
     depende: []
   - id: dados.reprocessamento_por_posicao
     dominio: dados e migrações

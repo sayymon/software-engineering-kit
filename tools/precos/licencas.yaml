@@ -4,4 +4,6 @@
 - { produto: openai-sdk, github: openai/openai-python }
 - { produto: bge-m3, hf: BAAI/bge-m3 }
 - { produto: bge-reranker-v2-m3, hf: BAAI/bge-reranker-v2-m3 }
+- { produto: apicurio-registry, github: Apicurio/apicurio-registry }
+- { produto: karapace, github: Aiven-Open/karapace }
 # Modelos (deepseek_r1, gpt_oss_120b, whisper_large_v3) ficam de fora: nota de modelo não tem arquivo de plano, o preço dela vive em fontePreco.
