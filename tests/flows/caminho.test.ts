@@ -112,7 +112,7 @@ describe('caminho mínimo do guia', () => {
   // Decision of the owner (2026-12-25): the common path of a bug, not the hotfix; every equivalent option is shown.
   it('bug segue o caminho comum, com ambiente de testes e regressão', () => {
     const c = caminhoDe('bug');
-    expect(c.tarefas).toBe(20);
+    expect(c.tarefas).toBe(22);
     for (const id of ['com_pub_t2', 'com_val_t2', 'bug_tri_t7']) expect(c.nos).toContain(id);
     expect(c.nos).not.toContain('bug_tri_t6');
     expect(c.alternativas).toEqual(expect.arrayContaining(['bug_ent_t2', 'bug_ent_t3', 'bug_pre_t2', 'bug_pre_t6']));
