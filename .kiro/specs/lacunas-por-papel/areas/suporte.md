@@ -155,7 +155,7 @@ Conferido no conteúdo em 2026-12-04:
 - [x] U.8 Fechamento do bug: `bug_ent_t6_st2` com o dev e o suporte informado, subtarefa nova do suporte, `aviso_de_correcao` ajustado e `pb_bug_ent_t6` sem "reporter". Feito junto com a tarefa 7.4 de `correcoes-da-avaliacao` para não haver duas mudanças no mesmo nó. Pronto quando o check de D30 (rótulo que avisa o próprio responsável) passa. _Requirement U6_
 - [x] U.9 Categoria `cf_suporte_e_atendimento` em `bug_rep_t2_st2` e nas subtarefas novas. Pronto quando nenhuma subtarefa com `papel: suporte` que fala com cliente usa `cf_comunicacao_da_equipe`. _Requirement U9_
 - [x] U.10 Nota "bug, incidente ou pedido de melhoria" com a tabela, os sinais de incidente e os links para `bug_tri_g1`, `bug_tri_g2`, `bug_tri_g7`, `inc_tri_g1` e `tec_coleta_de_relato`, com `npm run ids:lock`. Pronto quando a página existe e cada linha leva ao nó certo. _Requirement U8_
-- [ ] U.11 `npm run validate`, `npm run test:area -- flows`, `npm run guide:expected` revisado e a suíte completa antes do PR. _Requirement U10_
+- [x] U.11 `npm run validate`, `npm run test:area -- flows`, `npm run guide:expected` revisado e a suíte completa antes do PR. _Requirement U10_
 
 U.1 vem antes de U.3, U.4 e U.5. U.2 vem antes de U.3 e U.10. U.8 espera a decisão 2, já respondida em 2026-12-05 (D9, duas subtarefas). U.6 pode ir em paralelo.
 
