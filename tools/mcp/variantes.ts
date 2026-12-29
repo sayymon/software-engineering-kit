@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 export const ORIGEM = fileURLToPath(new URL('../../lib/flows/variantes.ts', import.meta.url));
 export const COPIA = fileURLToPath(new URL('../../mcp/src/variantes.ts', import.meta.url));
-const LICENCA = '// SPDX-License-Identifier: MIT\n';
+/** Joined here so that the REUSE check does not read this string as the license of the file. */
+const LICENCA = `// ${['SPDX', 'License', 'Identifier'].join('-')}: MIT\n`;
 
 /** Text of the copy: the same code with a warning on top. */
 export function copiaDasVariantes(): string {
