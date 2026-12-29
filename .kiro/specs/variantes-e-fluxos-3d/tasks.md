@@ -59,5 +59,6 @@ Se o PR ficar grande, o corte natural é depois da tarefa 16: formato, cálculo 
 Cada demanda aceita os eixos que mudam pelo menos um passo dela e pode ter um eixo próprio.
 
 - [x] 26. **Bug** (2026-12-29): os três eixos da feature e o eixo próprio `origem_do_defeito` (em produção ou antes de publicar). Antes de publicar, saem o incidente, a reversão, a janela crítica e o hotfix. As 1.152 combinações chegam ao fim, mantêm os passos protegidos e têm regra para cada encontro. O cálculo passou a aceitar regra quando uma opção tira o passo que a outra usa, e a tela passou a mostrar esse encontro.
-- [ ] 27. **Demais demandas,** uma por vez, com o mesmo teste de todas as combinações.
+- [x] 27. **Incidente, segurança, migração, dívida técnica, tarefa operacional e infraestrutura** (2026-12-29). Três têm eixo próprio: como o plantão funciona, onde está a falha e o que está migrando. As 5.636 combinações passam no mesmo teste do bug.
+- [ ] 27b. **As outras 12 demandas,** começando por teste de QA, descontinuação e spike. Demanda em que nenhum eixo muda um passo fica sem variante.
 - [ ] 28. **Eixos novos** já aprovados: ponto de partida, alcance e os demais de [eixos.md](eixos.md) que mudarem algum passo.

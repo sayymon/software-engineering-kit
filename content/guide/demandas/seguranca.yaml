@@ -7,6 +7,7 @@ demandas:
     sigla: sec
     publico: false
     desfecho_principal: sec_orq_e1
+    eixos_aceitos: [origem_da_falha, modo_ia, camada, ia_produto]
     # Sem isto o trajeto mais curto seria o de segredo exposto, que exige contenção.
     caminho_passa_por: [sec_tri_g2]
     caminho_observacao: "Com severidade crítica ou alta exposta na internet, ou com segredo exposto, contenha antes de corrigir."

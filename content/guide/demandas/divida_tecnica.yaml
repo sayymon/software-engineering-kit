@@ -6,6 +6,7 @@ demandas:
     sigla: dvt
     publico: false
     desfecho_principal: dvt_orq_e1
+    eixos_aceitos: [modo_ia, camada]
     estrategia_de_branch:
       porque: "Refatoração em passos pequenos, cada um com os testes verdes, protegida pelos testes de caracterização que entram antes."
       passos:

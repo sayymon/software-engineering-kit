@@ -59,6 +59,36 @@ eixos_de_variante:
       texto: Acompanhar a taxa de erro, e não só um caso
       motivo: Um acerto isolado não prova a correção.
       fontes: [tec_observabilidade_de_llm]
+    - complementa: mig_ava_t1
+      item: artefato
+      texto: Prompts, avaliações e limites que dependem do modelo
+      motivo: Trocar o modelo muda a resposta mesmo com o código igual.
+      fontes: [escolher_modelo_ia]
+    - complementa: mig_ava_t2
+      item: tecnica
+      texto: Rodar a mesma avaliação antes e depois da troca
+      motivo: Sem a mesma prova dos dois lados, não dá para comparar.
+      fontes: [tec_evals]
+    - complementa: sec_tri_t2
+      item: tecnica
+      texto: Conferir a injeção de prompt direta e por conteúdo lido
+      motivo: O risco depende do que o modelo consegue acessar.
+      fontes: [tec_teste_de_injecao_de_prompt]
+    - complementa: sec_cor_t1
+      item: tecnica
+      texto: A frase que explora a falha entra nos casos de avaliação
+      motivo: A mesma falha volta com outra frase.
+      fontes: [tec_teste_de_injecao_de_prompt]
+    - complementa: inc_tri_t1
+      item: artefato
+      texto: Qualidade das respostas e situação do fornecedor do modelo
+      motivo: A resposta pode piorar sem nenhum erro técnico.
+      fontes: [tec_observabilidade_de_llm]
+    - complementa: inc_mit_t1
+      item: tecnica
+      texto: Voltar a versão do prompt ou do modelo, ou seguir sem IA
+      motivo: O modelo pode ser a causa e estar fora do seu controle.
+      fontes: [guardrails_llm]
   - id: sem_ia
     nome: Sem IA
     descricao: A entrega segue só regras definidas no código.

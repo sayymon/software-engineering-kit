@@ -55,6 +55,16 @@ eixos_de_variante:
       texto: O agente sugere hipóteses, e a pessoa confirma cada uma com a reprodução
       motivo: A explicação do agente pode parecer certa e estar errada.
       fontes: [tec_agente_de_codigo]
+    - complementa: dvt_pla_t1
+      item: tecnica
+      texto: O agente sugere os casos, e a pessoa confirma que eles descrevem o comportamento atual
+      motivo: O agente pode descrever o que o código deveria fazer, e não o que faz.
+      fontes: [tec_agente_de_codigo]
+    - complementa: inc_mit_t3
+      item: tecnica
+      texto: O agente lê registros e sugere hipóteses, e a pessoa confirma antes de agir
+      motivo: Sob pressão, uma hipótese bem escrita parece certa.
+      fontes: [responder_incidente]
   - id: agent_driven
     nome: Agent Driven
     descricao: Os agentes executam as tarefas. As pessoas decidem, revisam e aprovam.
@@ -97,3 +107,33 @@ eixos_de_variante:
       texto: O agente isola a causa e escreve a correção, e uma pessoa confirma a causa
       motivo: Muda quem executa.
       fontes: [tec_matriz_de_alocacao]
+    - complementa: cho_ent_t1
+      item: artefato
+      texto: Critério de pronto que uma máquina consegue verificar
+      motivo: O agente só acerta o que está escrito.
+      fontes: [tec_spec_driven_development]
+    - complementa: dvt_pla_t2
+      item: artefato
+      texto: Limite de arquivos e critério verificável em cada passo
+      motivo: Um passo pequeno é fácil de revisar e de desfazer.
+      fontes: [tec_spec_driven_development]
+    - complementa: mig_ava_t1
+      item: tecnica
+      texto: O agente levanta os usos no código, e uma pessoa confere quem consome de fora
+      motivo: O agente só enxerga o código a que tem acesso.
+      fontes: [migrar_banco_ou_sistema]
+    - muda: inf_pla_t2
+      item: passo
+      texto: O agente simula a mudança, e só uma pessoa autoriza a aplicação
+      motivo: Uma mudança errada de infraestrutura pode apagar o que não volta.
+      fontes: [tec_menor_privilegio]
+    - muda: sec_cor_t2
+      item: papel
+      texto: O agente propõe a correção, e segurança confere a causa
+      motivo: Uma correção pode esconder o sintoma e manter a falha.
+      fontes: [tec_matriz_de_alocacao]
+    - muda: inc_mit_t1
+      item: papel
+      texto: O agente propõe a ação, e uma pessoa aprova antes de mexer em produção
+      motivo: Em produção, uma ação errada aumenta o dano.
+      fontes: [responder_incidente]
