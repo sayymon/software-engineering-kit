@@ -386,8 +386,8 @@ fontes:
     tipo: norma
     titulo: "ISTQB Certified Tester Foundation Level, syllabus"
     publicador: "ISTQB"
-    link: https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
-    consultado_em: 2026-12-04
+    link: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    consultado_em: 2026-12-29
     edicao: "4.0.1"
     acesso: livre
     licenca: "não verificado"
@@ -1188,8 +1188,8 @@ fontes:
     tipo: guia
     titulo: "OWASP Secure Coding Practices Quick Reference Guide"
     publicador: "OWASP Foundation"
-    link: https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/
-    consultado_em: 2026-11-28
+    link: https://owasp.org/projects/secure-coding-practices-quick-reference-guide
+    consultado_em: 2026-12-29
     acesso: livre
     licenca: "não verificado"
     papel_no_kit: citada
@@ -1199,8 +1199,8 @@ fontes:
     tipo: norma
     titulo: "OWASP Mobile Top 10 (edição 2024)"
     publicador: "OWASP Foundation"
-    link: https://owasp.org/www-project-mobile-top-10/
-    consultado_em: 2026-11-28
+    link: https://owasp.org/projects/mobile-top-10
+    consultado_em: 2026-12-29
     edicao: "2024"
     acesso: livre
     licenca: "não verificado"
@@ -1300,8 +1300,8 @@ fontes:
     tipo: norma
     titulo: "OWASP Application Security Verification Standard"
     publicador: "OWASP Foundation"
-    link: https://owasp.org/www-project-application-security-verification-standard/
-    consultado_em: 2026-11-28
+    link: https://asvs.owasp.org/
+    consultado_em: 2026-12-29
     edicao: "não verificado"
     acesso: livre
     licenca: "não verificado"
@@ -1368,7 +1368,7 @@ fontes:
     tipo: site
     titulo: "Agile Glossary, Backlog"
     publicador: "Agile Alliance"
-    link: https://www.agilealliance.org/glossary/backlog/
+    link: https://agilealliance.org/glossary/backlog/
     consultado_em: 2026-12-29
     acesso: livre
     licenca: "não verificado"
@@ -1502,8 +1502,8 @@ fontes:
     tipo: site
     titulo: "Prompt caching (Claude Platform Docs)"
     publicador: "Anthropic"
-    link: https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching
-    consultado_em: 2026-11-23
+    link: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+    consultado_em: 2026-12-29
     acesso: livre
     licenca: "não verificado"
     papel_no_kit: citada
@@ -1513,8 +1513,8 @@ fontes:
     tipo: norma
     titulo: "OWASP Top 10 for Large Language Model Applications"
     publicador: "OWASP Foundation"
-    link: https://owasp.org/www-project-top-10-for-large-language-model-applications/
-    consultado_em: 2026-11-23
+    link: https://owasp.org/projects/top-10-for-large-language-model-applications
+    consultado_em: 2026-12-29
     edicao: "não verificado"
     acesso: livre
     licenca: "não verificado"

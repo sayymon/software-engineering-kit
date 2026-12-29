@@ -86,7 +86,7 @@ Derived entities are not files. Their `relPath` is virtual (for example `flows/t
 | `tecnica` | `tecnicas` (Fundamentos, family "Técnicas de engenharia") | 157 | `fundamentals/techniques/<id>` |
 | `requisito` | `requisitos` | 4 | `flows/catalog/<id>` |
 | `tipo-de-artefato` | `lib/flows/guide/taxonomia.ts` (16 tipos plus 5 legacy) | 21 | `flows/tipos-de-artefato/<id>` |
-| `fonte-guia` | `fontes` | 50 | `fundamentals/fontes` |
+| `fonte-guia` | `fontes` | 121 | `fundamentals/fontes` |
 | `abordagem`, `estrategia`, `categoria-ferramenta`, `padrao-guia` | `abordagens`, `estrategias`, `categorias_ferramenta`, `padroes` | 0 | none yet |
 
 The counts are asserted in `tests/guide/entities.test.ts`. Three guide techniques (`tec_circuit_breaker`, `tec_multi_agent`, `tec_rate_limiting`) are aliases of kit notes through `guia_ids`, so they have no derived entity (160 techniques minus 3 aliases gives 157).

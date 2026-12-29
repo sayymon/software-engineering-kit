@@ -14,14 +14,16 @@
   - 8.1 Ligar cada referência `citada` aos itens que a usam (técnicas, nós, notas), conforme a coluna "Trazer".
   - 8.2 Snyk Learn com `status_revisao: pendente` e aviso de descontinuação.
 - [x] 9. Issues `lacuna` para os "Trazer" sem spec (trilha do iniciante, benchmark como dado, entrada "alternativa a X"). _Requirement 6_
-- [ ] 10. Migração das fontes inline repetidas (fase 2): script de uma vez, relatório de conflitos resolvido à mão, build com as mesmas fontes nas mesmas páginas, script removido. _Requirement 7_
-- [ ] 11. No fim: `Estado: concluída` e `npm run specs`. _Requirement 8_
+- [x] 10. Migração das fontes inline repetidas (fase 2): script de uma vez, relatório de conflitos resolvido à mão, build com as mesmas fontes nas mesmas páginas, script removido. _Requirement 7_
+- [x] 11. No fim: `Estado: concluída` e `npm run specs`. _Requirement 8_
 
 ## O que mudou na entrega (2026-12-29)
 
 - Tarefa 3: nós e subtarefas do fluxo não ganharam `fonte_ids`. Nenhuma das 50 referências precisou, e a técnica do nó já cita a fonte. Entra quando houver um caso.
-- Tarefa 5: o check achou 13 notas com cópia das fontes OWASP Top 10 e NIST SSDF. Elas já citam o catálogo.
+- Tarefa 5: o check achou 12 notas com cópia das fontes OWASP Top 10 e NIST SSDF. Elas já citam o catálogo.
 - Tarefa 8: `alternativeto`, `freecodecamp`, `g2` e `mdn_web_docs` já eram ids de ferramenta; a referência usa o sufixo `_site` e aponta para a ferramenta. O carregador passou a aceitar tradução de item do guia em `content/en/<caminho>.yaml`.
 - Tarefa 9: a trilha do iniciante (#308) e as notas de benchmark já existem. Ficou aberta só a issue #316, a entrada "alternativa a X".
+
+- Tarefa 10: 71 fontes repetidas saíram de 206 notas para o catálogo, que ficou com 121. Um script comparou os links de 354 notas antes e depois: só mudou o endereço do artigo "Building effective agents", que tinha dois e ficou com o oficial. Sete ids eram a mesma fonte com outro nome e foram unidos. O script não entrou no repositório.
 
 As tarefas 2 a 5 vêm antes da 8. A 6 e a 7 são independentes entre si. A 10 depende da decisão 1 e vem por último.
