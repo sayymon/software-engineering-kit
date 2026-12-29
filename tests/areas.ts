@@ -79,6 +79,7 @@ export const AREAS_DE_TESTE = {
       'tests/site/listagens.test.ts',
       'tests/site/notas-diagrama.test.ts',
       'tests/site/html.test.ts',
+      'tests/site/icones.test.ts',
       'tests/telas-largas/',
     ],
     browser: ['areas-menu.spec.ts', 'busca.spec.ts', 'idioma.spec.ts', 'listagens.spec.ts', 'telas-largas.spec.ts'],

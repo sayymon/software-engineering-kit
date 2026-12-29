@@ -23,6 +23,8 @@ html[data-visual='glass'] .site-header.palco-topo::before { display: none; }
 /* The glass header names grid areas; this grid places its children in source order. */
 html body .site-header.palco-topo > .site-nav { grid-area: auto; min-width: 0; }
 .marca-grupo { flex: none; width: max-content; max-width: 100%; display: flex; align-items: center; gap: 1.2rem; min-width: 0; }
+/* On a phone the title already fills the row: the symbol stays in the tab icon and on the Home. */
+@media (max-width: 47.9rem) { .marca-grupo .marca-simbolo { display: none; } }
 html body .hero-title.marca-viva { display: block; margin: 0; width: max-content; max-width: 100%; padding-right: 0.15em; letter-spacing: normal; font-size: clamp(1.5rem, 3.4vw, 3rem); text-decoration: none; }
 html body .palco-topo a.selo-3d { position: relative; z-index: 2; margin: 0; padding: 0.3rem 0.7rem; font-size: 0.85rem; font-weight: 700; border-radius: 999px; text-decoration: none; color: #fff; background: var(--gradiente-destaque); }
 html body .palco-topo a.selo-mcp { background: var(--gradiente-mcp); }

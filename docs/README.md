@@ -15,6 +15,7 @@ Organizada pelo que você quer fazer. Para rodar o projeto e mexer no conteúdo,
 | Documento | O que tem |
 |---|---|
 | [visao-geral.md](arquitetura/visao-geral.md) | Camadas, tecnologias, build e diagramas C4 |
+| [diagramas-c4.md](arquitetura/diagramas-c4.md) | Os diagramas C4 ilustrados: contexto, contêineres, `sek-mcp` e o plugin em uso |
 | [componentes.md](arquitetura/componentes.md) | Onde fica cada parte do código e as regras de dependência |
 | [modelo-de-dominio.md](arquitetura/modelo-de-dominio.md) | Contextos, linguagem e entidades |
 | [contrato-de-conteudo.md](arquitetura/contrato-de-conteudo.md) | Formato das notas, tipos e campos |

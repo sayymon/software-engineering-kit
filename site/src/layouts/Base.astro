@@ -6,6 +6,7 @@ import '../common/styles/glass.css';
 import '../catalog/styles.css';
 import '../common/styles/stage.css';
 import '../common/styles/som.css';
+import Icones from '../common/components/Icones.astro';
 import PalcoDeFundo from '../common/components/PalcoDeFundo.astro';
 import ListaBusca from '../common/components/ListaBusca.astro';
 import FluxosPalco from '../flows/components/FluxosPalco.astro';
@@ -92,6 +93,7 @@ const palco = nota
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title === site ? site : `${title} | ${site}`}</title>
     {description && <meta name="description" content={resumir(description)} />}
+    <Icones />
     <link rel="canonical" href={seo.canonical} />
     {seo.alternates.map((a) => <link rel="alternate" hreflang={a.locale} href={a.href} />)}
   </head>

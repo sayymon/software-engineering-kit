@@ -22,6 +22,7 @@ const here = (l: string) => `${base}/${l}/${slug ? `${slug}/` : ''}`;
 {palco ? (
   <header class="site-header palco-topo">
     <div class="marca-grupo">
+      <img class="marca-simbolo" src={`${base}/favicon.svg`} alt="" width="40" height="40" />
       <a class="hero-title marca-viva" href={home} data-hero-title><span class="hero-title-text">{t('site.title')}</span></a>
       <a class="nav-eco selo-3d" href={`${home}ecossistema/`} aria-label={t('nav.ecosystem')} title={t('nav.ecosystem')}>3D</a>
       {mcp && <a class="nav-eco selo-3d selo-mcp" href={`${home}mcp/`} aria-label={t('nav.mcp')} title={t('nav.mcp')} aria-current={slug === 'mcp' ? 'page' : undefined}>MCP</a>}
@@ -52,7 +53,7 @@ const here = (l: string) => `${base}/${l}/${slug ? `${slug}/` : ''}`;
 ) : (
   <header class="site-header">
     <div class="inner">
-      <a class="brand" href={home}>{t('site.title')}</a>
+      <a class="brand" href={home}><img class="marca-simbolo" src={`${base}/favicon.svg`} alt="" width="24" height="24" />{t('site.title')}</a>
       <nav class="site-nav" aria-label={t('nav.label')}>
         <ul>
           {AREAS.map((a) => (

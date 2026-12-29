@@ -47,6 +47,8 @@ path = [
   "schema/**",
   "site/src/**",
   "site/public/google*.html",
+  "site/public/favicon.svg",
+  "site/public/apple-touch-icon.png",
   "site/astro.config.mjs",
   "site/tsconfig.json",
   ".github/**",

@@ -1,0 +1,125 @@
+<svg viewBox="0 0 1200 640" xmlns="http://www.w3.org/2000/svg" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img">
+<title>Componentes do SEK (C4 nível 3, sek-mcp)</title>
+<rect width="1200" height="640" rx="14" fill="#0b1020"/>
+<defs>
+<marker id="a-person" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 10 5 0 10z" fill="#6fb1ff"/>
+</marker>
+<marker id="a-sek" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 10 5 0 10z" fill="#a99bff"/>
+</marker>
+<marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 10 5 0 10z" fill="#e58ac0"/>
+</marker>
+<marker id="a-ext" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 10 5 0 10z" fill="#94a0bd"/>
+</marker>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+<path d="M30 0H0V30" fill="none" stroke="#fff" stroke-opacity="0.03"/>
+</pattern>
+</defs>
+<rect width="1200" height="640" fill="url(#grid)"/>
+<rect x="232" y="16" width="762" height="608" rx="16" fill="#fff" fill-opacity="0.01" stroke="#5b678a" stroke-dasharray="6 6"/>
+<text x="248" y="42" font-size="14" font-weight="600" fill="#aab5cf">sek-mcp</text>
+<g>
+<path d="M182 316C218 316 220 316 256 316" fill="none" stroke="#94a0bd" stroke-opacity="0.7" stroke-width="1.7" marker-end="url(#a-ext)"/>
+<path d="M440 316C544.49 316 415.50 98 520 98" fill="none" stroke="#a99bff" stroke-opacity="0.7" stroke-width="1.7" marker-end="url(#a-sek)"/>
+<path d="M440 316C499.76 316 460.23 210 520 210" fill="none" stroke="#a99bff" stroke-opacity="0.7" stroke-width="1.7" marker-end="url(#a-sek)"/>
+<path d="M440 316C476.10 316 483.89 322 520 322" fill="none" stroke="#a99bff" stroke-opacity="0.7" stroke-width="1.7" marker-end="url(#a-sek)"/>
+<path d="M440 316C504.15 316 455.84 434 520 434" fill="none" stroke="#a99bff" stroke-opacity="0.7" stroke-width="1.7" marker-end="url(#a-sek)"/>
+<path d="M440 316C549.58 316 410.41 546 520 546" fill="none" stroke="#a99bff" stroke-opacity="0.7" stroke-width="1.7" marker-end="url(#a-sek)"/>
+<path d="M726 98C830.49 98 701.50 316 806 316" fill="none" stroke="#a99bff" stroke-opacity="0.7" stroke-width="1.7" marker-end="url(#a-sek)"/>
+<path d="M726 210C785.76 210 746.23 316 806 316" fill="none" stroke="#a99bff" stroke-opacity="0.7" stroke-width="1.7" marker-end="url(#a-sek)"/>
+<path d="M726 322C762.10 322 769.89 316 806 316" fill="none" stroke="#a99bff" stroke-opacity="0.7" stroke-width="1.7" marker-end="url(#a-sek)"/>
+<path d="M726 434C790.15 434 741.84 316 806 316" fill="none" stroke="#a99bff" stroke-opacity="0.7" stroke-width="1.7" marker-end="url(#a-sek)"/>
+<path d="M726 546C835.58 546 696.41 316 806 316" fill="none" stroke="#a99bff" stroke-opacity="0.7" stroke-width="1.7" marker-end="url(#a-sek)"/>
+<path d="M970 316C1029.61 316 974.38 200 1034 200" fill="none" stroke="#a99bff" stroke-opacity="0.7" stroke-width="1.7" marker-end="url(#a-sek)"/>
+<path d="M970 316C1029.61 316 974.38 432 1034 432" fill="none" stroke="#a99bff" stroke-opacity="0.7" stroke-width="1.7" marker-end="url(#a-sek)"/>
+</g>
+<g/>
+<g>
+<g>
+<rect x="10" y="264" width="172" height="104" rx="12" fill="#111831" stroke="#94a0bd" stroke-width="1.6"/>
+<rect x="10" y="264" width="172" height="104" rx="12" fill="#94a0bd" fill-opacity="0.1"/>
+<text x="25" y="291" font-size="16.5" font-weight="700" fill="#fff">Agente</text>
+<text x="25" y="312" font-size="13" fill="#94a0bd">cliente MCP</text>
+<text x="25" y="334" font-size="13.5" fill="#c3cce3">Chama ferramentas</text>
+</g>
+<g>
+<rect x="256" y="264" width="184" height="104" rx="12" fill="#111831" stroke="#a99bff" stroke-width="1.6"/>
+<rect x="256" y="264" width="184" height="104" rx="12" fill="#a99bff" fill-opacity="0.1"/>
+<text x="271" y="291" font-size="16.5" font-weight="700" fill="#fff">Servidor</text>
+<text x="271" y="312" font-size="13" fill="#a99bff">server.ts</text>
+<text x="271" y="334" font-size="13.5" fill="#c3cce3">Registra ferramentas</text>
+<text x="271" y="351" font-size="13.5" fill="#c3cce3">e prompts</text>
+</g>
+<g>
+<rect x="520" y="52" width="206" height="92" rx="12" fill="#111831" stroke="#a99bff" stroke-width="1.6"/>
+<rect x="520" y="52" width="206" height="92" rx="12" fill="#a99bff" fill-opacity="0.1"/>
+<text x="535" y="79" font-size="16.5" font-weight="700" fill="#fff">Leitura</text>
+<text x="535" y="100" font-size="13" fill="#a99bff">search, read_note,</text>
+<text x="535" y="116" font-size="13" fill="#a99bff">read_flow, get_relations</text>
+</g>
+<g>
+<rect x="520" y="164" width="206" height="92" rx="12" fill="#111831" stroke="#a99bff" stroke-width="1.6"/>
+<rect x="520" y="164" width="206" height="92" rx="12" fill="#a99bff" fill-opacity="0.1"/>
+<text x="535" y="191" font-size="16.5" font-weight="700" fill="#fff">Guia de demanda</text>
+<text x="535" y="212" font-size="13" fill="#a99bff">guide_demand, profile</text>
+<text x="535" y="234" font-size="13.5" fill="#c3cce3">Passos do seu papel</text>
+</g>
+<g>
+<rect x="520" y="276" width="206" height="92" rx="12" fill="#111831" stroke="#a99bff" stroke-width="1.6"/>
+<rect x="520" y="276" width="206" height="92" rx="12" fill="#a99bff" fill-opacity="0.1"/>
+<text x="535" y="303" font-size="16.5" font-weight="700" fill="#fff">Prática</text>
+<text x="535" y="324" font-size="13" fill="#a99bff">assess, roleplay</text>
+<text x="535" y="346" font-size="13.5" fill="#c3cce3">Afere e simula</text>
+</g>
+<g>
+<rect x="520" y="388" width="206" height="92" rx="12" fill="#111831" stroke="#a99bff" stroke-width="1.6"/>
+<rect x="520" y="388" width="206" height="92" rx="12" fill="#a99bff" fill-opacity="0.1"/>
+<text x="535" y="415" font-size="16.5" font-weight="700" fill="#fff">Contribuição</text>
+<text x="535" y="436" font-size="13" fill="#a99bff">suggest</text>
+<text x="535" y="458" font-size="13.5" fill="#c3cce3">Prepara issue ou PR</text>
+</g>
+<g>
+<rect x="520" y="500" width="206" height="92" rx="12" fill="#111831" stroke="#a99bff" stroke-width="1.6"/>
+<rect x="520" y="500" width="206" height="92" rx="12" fill="#a99bff" fill-opacity="0.1"/>
+<text x="535" y="527" font-size="16.5" font-weight="700" fill="#fff">Atualização</text>
+<text x="535" y="548" font-size="13" fill="#a99bff">sync</text>
+<text x="535" y="570" font-size="13.5" fill="#c3cce3">Troca de versão</text>
+</g>
+<g>
+<rect x="806" y="264" width="164" height="104" rx="12" fill="#111831" stroke="#a99bff" stroke-width="1.6"/>
+<rect x="806" y="264" width="164" height="104" rx="12" fill="#a99bff" fill-opacity="0.1"/>
+<text x="821" y="291" font-size="16.5" font-weight="700" fill="#fff">Conteúdo</text>
+<text x="821" y="312" font-size="13" fill="#a99bff">content.ts</text>
+<text x="821" y="334" font-size="13.5" fill="#c3cce3">Sob demanda,</text>
+<text x="821" y="351" font-size="13.5" fill="#c3cce3">com SHA-256</text>
+</g>
+<g>
+<rect x="1034" y="150" width="156" height="100" rx="12" fill="#111831" stroke="#e58ac0" stroke-width="1.6"/>
+<rect x="1034" y="150" width="156" height="100" rx="12" fill="#e58ac0" fill-opacity="0.1"/>
+<path d="M1160 165v14c0 5 17 5 17 0v-14c0-5-17-5-17 0c0 5 17 5 17 0" fill="none" stroke="#e58ac0" stroke-width="1.6"/>
+<text x="1049" y="177" font-size="16.5" font-weight="700" fill="#fff">Cache local</text>
+<text x="1049" y="198" font-size="13" fill="#e58ac0">disco</text>
+<text x="1049" y="220" font-size="13.5" fill="#c3cce3">Uma pasta</text>
+<text x="1049" y="237" font-size="13.5" fill="#c3cce3">por versão</text>
+</g>
+<g>
+<rect x="1034" y="382" width="156" height="100" rx="12" fill="#111831" stroke="#94a0bd" stroke-width="1.6"/>
+<rect x="1034" y="382" width="156" height="100" rx="12" fill="#94a0bd" fill-opacity="0.1"/>
+<text x="1049" y="409" font-size="16.5" font-weight="700" fill="#fff">Release</text>
+<text x="1049" y="430" font-size="13" fill="#94a0bd">GitHub</text>
+<text x="1049" y="452" font-size="13.5" fill="#c3cce3">Arquivos</text>
+<text x="1049" y="469" font-size="13.5" fill="#c3cce3">publicados</text>
+</g>
+</g>
+<g>
+<rect x="194.75" y="304" width="48.5" height="24" rx="6" fill="#0b1020"/>
+<text x="219" y="321" text-anchor="middle" font-size="13.5" fill="#cdd5ea">stdio</text>
+<rect x="988.1" y="246.00" width="27.8" height="24" rx="6" fill="#0b1020"/>
+<text x="1002" y="263.00" text-anchor="middle" font-size="13.5" fill="#cdd5ea">lê</text>
+<rect x="977.75" y="362" width="48.5" height="24" rx="6" fill="#0b1020"/>
+<text x="1002" y="379" text-anchor="middle" font-size="13.5" fill="#cdd5ea">baixa</text>
+</g>
+</svg>
