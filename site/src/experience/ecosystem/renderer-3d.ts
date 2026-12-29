@@ -34,6 +34,8 @@ function geometriaDaForma(forma: Forma): THREE.BufferGeometry {
       return new THREE.CylinderGeometry(0.9, 0.9, 1.9, 14);
     case 'prisma':
       return new THREE.CylinderGeometry(1.1, 1.1, 1.5, 3);
+    case 'capsula':
+      return new THREE.CapsuleGeometry(0.75, 1.2, 4, 12);
   }
 }
 

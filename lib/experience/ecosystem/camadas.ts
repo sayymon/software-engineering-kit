@@ -118,7 +118,7 @@ export const COR_DO_GRUPO: Record<Grupo, string> = {
   hubs: '#9aa3b2',
 };
 
-export type Forma = 'esfera' | 'cubo' | 'octaedro' | 'cone' | 'tetraedro' | 'anel' | 'dodecaedro' | 'icosaedro' | 'cilindro' | 'prisma';
+export type Forma = 'esfera' | 'cubo' | 'octaedro' | 'cone' | 'tetraedro' | 'anel' | 'dodecaedro' | 'icosaedro' | 'cilindro' | 'prisma' | 'capsula';
 
 /** Shape of each tipo. Within a visual group the tipos of the nucleo and fluxo layers never share a shape (checked by a test). */
 export const FORMA_DO_TIPO: Record<Tipo, Forma> = {
@@ -149,7 +149,7 @@ export const FORMA_DO_TIPO: Record<Tipo, Forma> = {
   'categoria-ferramenta': 'prisma',
   tecnica: 'cone',
   padrao: 'dodecaedro',
-  antipadrao: 'tetraedro',
+  antipadrao: 'capsula',
   algoritmo: 'icosaedro',
   'estrutura-de-dados': 'cubo',
   licenca: 'cilindro',

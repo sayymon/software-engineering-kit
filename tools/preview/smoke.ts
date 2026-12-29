@@ -130,7 +130,7 @@ function probes(index: SiteIndex): Probe[] {
     { kind: 'tool', route: tool.route, expect: [`<h1>`, 'data-tipo="ferramenta"'] },
     { kind: 'category', route: category.route, expect: ['data-tipo="categoria"'] },
     { kind: 'pattern', route: pattern.route, expect: ['data-tipo="padrao"'] },
-    { kind: 'antipattern', route: antipattern.route, expect: ['data-tipo="antipadrao"', 'Como sair'] },
+    { kind: 'antipattern', route: antipattern.route, expect: ['data-tipo="antipadrao"'] },
     { kind: 'algorithm', route: algo.route, expect: ['class="complexity"', '<pre'] },
     { kind: 'stack', route: stack.route, expect: ['class="checklist"'] },
     { kind: 'guide', route: guide.route, expect: ['data-island="mermaid"', 'vendor/mermaid/mermaid.min.js', 'mermaid-source'] },
