@@ -215,7 +215,7 @@ nos:
           custo_total: 3
           dependencia_fornecedor: 2
           risco: 3
-      categoria: "[[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]"
+      categoria: "[[orquestracao_pipelines_dados|Orquestração de pipelines de dados]]"
   - id: pip_ctx_s0
     raia: pip_ctx
     tipo: inicio
@@ -475,7 +475,10 @@ padroes:
   - "[[dead_letter_queue|DLQ]]"
   - "[[competing_consumers|Competing Consumers]]"
 categorias:
-  - "[[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]"
+  - "[[orquestracao_pipelines_dados|Orquestração de pipelines de dados]]"
+  - "[[ingestao_integracao_dados|Ingestão e integração de dados]]"
+  - "[[transformacao_dados|Transformação de dados]]"
+  - "[[qualidade_observabilidade_dados|Qualidade e observabilidade de dados]]"
   - "[[warehouse_lakehouse|Data warehouse e lakehouse]]"
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[captura_mudancas_event_store|Captura de mudanças (CDC)]]"

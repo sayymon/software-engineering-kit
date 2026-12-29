@@ -4,6 +4,7 @@ tipo: stack
 nome: Pipeline de dados batch
 descricao: Fluxo que extrai dados de fontes, carrega em um armazém ou lakehouse e transforma por SQL versionado, com orquestração agendada, testes de qualidade e camada de BI para consumo.
 fonte_ids:
+  - sre_workbook_pipelines_de_dados
   - dbt_modern_data_stack
 exemplo: Um pipeline diário que ingere pedidos e eventos, modela tabelas de negócio no warehouse e alimenta um painel de resultados.
 quando_usar:
@@ -21,14 +22,16 @@ fontes:
     status_revisao: revisada
     proxima_revisao: 2027-11-23
 categorias:
-  - "[[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]"
+  - "[[orquestracao_pipelines_dados|Orquestração de pipelines de dados]]"
+  - "[[ingestao_integracao_dados|Ingestão e integração de dados]]"
+  - "[[transformacao_dados|Transformação de dados]]"
+  - "[[qualidade_observabilidade_dados|Qualidade e observabilidade de dados]]"
+  - "[[catalogo_metadados_linhagem|Catálogo, metadados e linhagem]]"
   - "[[warehouse_lakehouse|Data warehouse e lakehouse]]"
   - "[[objetos_cdn|Armazenamento de objetos]]"
-  - "[[cdn_distribuicao_conteudo|CDN]]"
   - "[[frameworks_analise_dados|Frameworks de análise de dados]]"
   - "[[bi_dashboards|BI e dashboards]]"
   - "[[captura_mudancas_event_store|Captura de mudanças (CDC)]]"
-  - "[[event_store|Event store]]"
   - "[[observabilidade_apm|Observabilidade e APM]]"
   - "[[infraestrutura_como_codigo|Infraestrutura como código]]"
 aliases:
@@ -41,19 +44,57 @@ linguagens:
   - sql
 slots:
   - id: orquestracao
-    papel: Orquestração e transformação
-    categoria: "[[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]"
+    papel: Orquestração
+    categoria: "[[orquestracao_pipelines_dados|Orquestração de pipelines de dados]]"
     obrigatorio: true
     maisBarata:
       - tabela:apache-airflow
       - tabela:dagster
     custoBeneficio:
-      - "[[dbt_core|dbt Core]]"
+      - tabela:prefect
+      - tabela:kestra
+    qualidadeMaxima: []
+    lacuna: "qualidadeMaxima: nenhum orquestrador do kit tem critério verificado para esta faixa."
+  - id: ingestao
+    papel: Ingestão por conectores
+    categoria: "[[ingestao_integracao_dados|Ingestão e integração de dados]]"
+    obrigatorio: true
+    maisBarata:
+      - tabela:meltano
+    custoBeneficio:
       - "[[airbyte|Airbyte]]"
     qualidadeMaxima:
       - tabela:fivetran
-      - tabela:databricks
     lacuna: ""
+  - id: transformacao
+    papel: Transformação em SQL versionado
+    categoria: "[[transformacao_dados|Transformação de dados]]"
+    obrigatorio: true
+    maisBarata:
+      - "[[dbt_core|dbt Core]]"
+    custoBeneficio: []
+    qualidadeMaxima: []
+    lacuna: "custoBeneficio e qualidadeMaxima: o kit tem uma só ferramenta nesta categoria."
+  - id: qualidade
+    papel: Testes e observabilidade de dados
+    categoria: "[[qualidade_observabilidade_dados|Qualidade e observabilidade de dados]]"
+    obrigatorio: true
+    maisBarata:
+      - tabela:great-expectations
+    custoBeneficio:
+      - "[[soda|Soda]]"
+    qualidadeMaxima: []
+    lacuna: "qualidadeMaxima: nenhuma ferramenta do kit tem critério verificado para esta faixa."
+  - id: catalogo
+    papel: Catálogo e linhagem
+    categoria: "[[catalogo_metadados_linhagem|Catálogo, metadados e linhagem]]"
+    obrigatorio: false
+    maisBarata:
+      - "[[openmetadata|OpenMetadata]]"
+      - tabela:datahub
+    custoBeneficio: []
+    qualidadeMaxima: []
+    lacuna: "custoBeneficio e qualidadeMaxima: o kit ainda não tem catálogo gerenciado."
   - id: warehouse
     papel: Armazém de dados
     categoria: "[[warehouse_lakehouse|Data warehouse e lakehouse]]"
@@ -69,7 +110,7 @@ slots:
     lacuna: ""
   - id: storage
     papel: Armazenamento de arquivos brutos
-    categoria: "[[objetos_cdn|Armazenamento de objetos e CDN]]"
+    categoria: "[[objetos_cdn|Armazenamento de objetos]]"
     obrigatorio: true
     maisBarata:
       - "[[cloudflare_r2|Cloudflare R2]]"
@@ -77,7 +118,7 @@ slots:
     custoBeneficio:
       - "[[amazon_s3|Amazon S3 (ferramenta)]]"
     qualidadeMaxima: []
-    lacuna: "qualidadeMaxima: a camada de CDN não se aplica a arquivos brutos, e o armazenamento de objetos já cobre a durabilidade necessária."
+    lacuna: "qualidadeMaxima: o armazenamento de objetos das outras faixas já cobre a durabilidade necessária."
   - id: analise
     papel: Análise e transformação em código
     categoria: "[[frameworks_analise_dados|Frameworks de análise de dados]]"
@@ -179,9 +220,9 @@ condicoes:
     favorece:
       - Linhagem e catálogo documentam origem e uso dos dados.
     contra:
-      - Dados pessoais que exigem mascaramento e retenção por política.
+      - A stack não protege o dado pessoal sozinha. Mascarar, limitar o prazo e apagar as cópias são trabalho do time.
     preferir: []
-    semAlternativa: "Este eixo não aponta para outro arquétipo: a stack cobre o cenário sozinha."
+    semAlternativa: "Trocar de arquétipo não resolve: o cuidado com o dado pessoal é o mesmo em qualquer pipeline. A nota Privacidade no ciclo de vida do dado diz o que fazer em cada etapa."
   prazo_entrega:
     favorece:
       - Conectores prontos encurtam a ingestão de fontes comuns.
@@ -362,7 +403,7 @@ checklist:
     verificacao: Cada tabela de negócio tem testes de unicidade, não nulidade e relacionamento, e a falha bloqueia a publicação.
     nivel: essencial
     slots:
-      - orquestracao
+      - qualidade
       - warehouse
     depende: []
   - id: dados.linhagem_documentada
@@ -371,7 +412,48 @@ checklist:
     verificacao: Cada tabela publicada mostra suas origens e consumidores num catálogo atualizado automaticamente.
     nivel: recomendado
     slots:
-      - orquestracao
+      - catalogo
+    depende: []
+  - id: dados.frescor_combinado
+    dominio: dados e migrações
+    titulo: Combinar o atraso máximo de cada tabela
+    verificacao: Cada tabela crítica tem um atraso máximo combinado com quem usa, e um alerta avisa quando passa.
+    nivel: essencial
+    slots:
+      - qualidade
+    depende: []
+  - id: dados.volume_esperado
+    dominio: dados e migrações
+    titulo: Avisar quando o volume sai do esperado
+    verificacao: Uma carga vazia ou fora da faixa histórica gera alerta para o dono do dado.
+    nivel: essencial
+    slots:
+      - qualidade
+    depende: []
+  - id: dados.mudanca_de_schema_detectada
+    dominio: dados e migrações
+    titulo: Detectar mudança de schema na origem
+    verificacao: Coluna removida, renomeada ou com outro tipo é percebida antes de o dado ser publicado.
+    nivel: essencial
+    slots:
+      - qualidade
+    depende: []
+  - id: dados.drift_de_distribuicao
+    dominio: dados e migrações
+    titulo: Vigiar a distribuição das colunas críticas
+    verificacao: Nulos, categorias novas e médias das colunas críticas são comparados com o histórico.
+    nivel: recomendado
+    slots:
+      - qualidade
+    depende: []
+  - id: dados.retencao_e_descarte
+    dominio: dados e migrações
+    titulo: Aplicar a retenção e o descarte
+    verificacao: Dado pessoal tem prazo definido, o descarte roda sozinho e um teste confirma que também saiu das cópias.
+    nivel: essencial
+    slots:
+      - warehouse
+      - storage
     depende: []
   - id: teste.piramide_de_testes
     dominio: testes e qualidade

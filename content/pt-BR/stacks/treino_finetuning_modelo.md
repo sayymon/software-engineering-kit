@@ -24,7 +24,7 @@ categorias:
   - "[[frameworks_ml|Frameworks de ML e deep learning]]"
   - "[[ml_framework|Framework de ML]]"
   - "[[repositorio_modelos|Repositório de modelos]]"
-  - "[[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]"
+  - "[[orquestracao_pipelines_dados|Orquestração de pipelines de dados]]"
   - "[[frameworks_analise_dados|Frameworks de análise de dados]]"
   - "[[objetos_cdn|Armazenamento de objetos]]"
   - "[[cdn_distribuicao_conteudo|CDN]]"
@@ -78,16 +78,15 @@ slots:
     lacuna: ""
   - id: pipeline
     papel: Pipeline de dados e treino
-    categoria: "[[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]"
+    categoria: "[[orquestracao_pipelines_dados|Orquestração de pipelines de dados]]"
     obrigatorio: true
     maisBarata:
       - tabela:dagster
       - tabela:apache-airflow
     custoBeneficio:
       - tabela:prefect
-    qualidadeMaxima:
-      - tabela:databricks
-    lacuna: ""
+    qualidadeMaxima: []
+    lacuna: "qualidadeMaxima: nenhum orquestrador do kit tem critério verificado para esta faixa."
   - id: dados
     papel: Preparação de dados
     categoria: "[[frameworks_analise_dados|Frameworks de análise de dados]]"

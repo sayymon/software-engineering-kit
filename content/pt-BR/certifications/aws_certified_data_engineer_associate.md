@@ -23,7 +23,9 @@ ferramentas:
   - "[[aws|AWS (ferramenta)]]"
 categorias:
   - "[[nuvem_publica_generalista|Nuvem pública generalista]]"
-  - "[[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]"
+  - "[[orquestracao_pipelines_dados|Orquestração de pipelines de dados]]"
+  - "[[ingestao_integracao_dados|Ingestão e integração de dados]]"
+  - "[[processamento_distribuido_dados|Processamento distribuído de dados]]"
 habilidadesRelacionadas: []
 tags:
   - "certificacao"

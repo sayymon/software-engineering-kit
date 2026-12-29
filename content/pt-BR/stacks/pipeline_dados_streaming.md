@@ -3,7 +3,8 @@ id: pipeline_dados_streaming
 tipo: stack
 nome: Pipeline de dados em streaming
 descricao: Fluxo contínuo em que eventos são publicados em um log distribuído, processados por motores de stream com estado e entregues a armazéns analíticos, buscas e painéis com atraso de segundos.
-fonte_ids: []
+fonte_ids:
+  - sre_workbook_pipelines_de_dados
 exemplo: Um fluxo que recebe leituras de sensores, calcula agregações em janelas de um minuto e alimenta alertas e um painel em tempo real.
 quando_usar:
   - Decisões e alertas dependem de dados com segundos de atraso.
@@ -12,14 +13,13 @@ quando_evitar:
   - Análises diárias sobre dados históricos ficam mais simples e baratas em lote.
 status: rascunho
 publico: false
-fontes: []
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
+  - "[[processamento_distribuido_dados|Processamento distribuído de dados]]"
+  - "[[warehouse_lakehouse|Data warehouse e lakehouse]]"
   - "[[captura_mudancas_event_store|Captura de mudanças (CDC)]]"
-  - "[[event_store|Event store]]"
   - "[[serie_temporal|Série temporal]]"
   - "[[busca_analitico|Busca]]"
-  - "[[analitico_olap|Banco analítico (OLAP)]]"
   - "[[observabilidade_apm|Observabilidade e APM]]"
   - "[[containers_orquestracao|Containers e orquestração]]"
 aliases:
@@ -48,19 +48,19 @@ slots:
     lacuna: ""
   - id: processamento
     papel: Processamento com estado
-    categoria: "[[mensageria_streaming|Mensageria e streaming]]"
+    categoria: "[[processamento_distribuido_dados|Processamento distribuído de dados]]"
     obrigatorio: true
     maisBarata:
       - tabela:apache-flink
-    custoBeneficio:
-      - tabela:amazon-kinesis
+      - tabela:apache-beam
+    custoBeneficio: []
     qualidadeMaxima:
-      - "[[confluent_cloud|Confluent Cloud]]"
-    lacuna: ""
+      - tabela:databricks
+    lacuna: "custoBeneficio: o kit ainda não tem motor de fluxo gerenciado nesta faixa."
   - id: cdc
     papel: Captura de mudanças
     categoria: "[[captura_mudancas_event_store|Captura de mudanças e event store]]"
-    obrigatorio: true
+    obrigatorio: false
     maisBarata:
       - "[[debezium|Debezium]]"
       - tabela:kafka-connect
@@ -68,6 +68,17 @@ slots:
       - "[[airbyte|Airbyte]]"
     qualidadeMaxima:
       - tabela:aws-dms
+    lacuna: ""
+  - id: destino
+    papel: Destino analítico
+    categoria: "[[warehouse_lakehouse|Data warehouse e lakehouse]]"
+    obrigatorio: true
+    maisBarata:
+      - "[[clickhouse|ClickHouse]]"
+    custoBeneficio:
+      - "[[google_bigquery|Google BigQuery]]"
+    qualidadeMaxima:
+      - "[[snowflake|Snowflake]]"
     lacuna: ""
   - id: serie
     papel: Armazenamento de séries temporais
@@ -150,9 +161,9 @@ condicoes:
     favorece:
       - Retenção e reprocessamento controlados por tópico.
     contra:
-      - Eventos com dados pessoais que não podem ficar retidos.
+      - Um evento gravado no log não se apaga um a um com facilidade. Dado pessoal precisa entrar já pseudonimizado ou com prazo curto.
     preferir: []
-    semAlternativa: "Este eixo não aponta para outro arquétipo: a stack cobre o cenário sozinha."
+    semAlternativa: "Trocar de arquétipo não resolve: o cuidado com o dado pessoal é o mesmo em qualquer pipeline. A nota Privacidade no ciclo de vida do dado diz o que fazer em cada etapa."
   prazo_entrega:
     favorece:
       - Conectores prontos aceleram a integração com bancos e armazéns.
@@ -343,6 +354,51 @@ checklist:
     slots:
       - log
       - processamento
+    depende: []
+  - id: dados.frescor_combinado
+    dominio: dados e migrações
+    titulo: Combinar o atraso máximo de cada tópico
+    verificacao: Cada tópico crítico tem um atraso máximo combinado com quem usa, e um alerta avisa quando passa.
+    nivel: essencial
+    slots:
+      - log
+      - processamento
+    depende: []
+  - id: dados.volume_esperado
+    dominio: dados e migrações
+    titulo: Avisar quando o volume sai do esperado
+    verificacao: Uma carga vazia ou fora da faixa histórica gera alerta para o dono do dado.
+    nivel: essencial
+    slots:
+      - log
+      - processamento
+    depende: []
+  - id: dados.mudanca_de_schema_detectada
+    dominio: dados e migrações
+    titulo: Detectar mudança de schema na origem
+    verificacao: Coluna removida, renomeada ou com outro tipo é percebida antes de o dado ser publicado.
+    nivel: essencial
+    slots:
+      - log
+      - processamento
+    depende: []
+  - id: dados.drift_de_distribuicao
+    dominio: dados e migrações
+    titulo: Vigiar a distribuição das colunas críticas
+    verificacao: Nulos, categorias novas e médias das colunas críticas são comparados com o histórico.
+    nivel: recomendado
+    slots:
+      - log
+      - processamento
+    depende: []
+  - id: dados.retencao_e_descarte
+    dominio: dados e migrações
+    titulo: Aplicar a retenção e o descarte
+    verificacao: Dado pessoal tem prazo definido, o descarte roda sozinho e um teste confirma que também saiu das cópias.
+    nivel: essencial
+    slots:
+      - log
+      - destino
     depende: []
   - id: teste.piramide_de_testes
     dominio: testes e qualidade

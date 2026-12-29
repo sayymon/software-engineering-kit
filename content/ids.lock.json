@@ -655,6 +655,7 @@
     "casbin_comunidade",
     "case_de_produto",
     "caso_de_negocio",
+    "catalogo_metadados_linhagem",
     "causa_da_reprovacao",
     "causa_do_desvio",
     "causa_raiz",
@@ -2608,6 +2609,7 @@
     "infraestrutura_como_codigo",
     "infraestrutura_devops_e_seguranca",
     "ingestao_de_dados_da_web",
+    "ingestao_integracao_dados",
     "injection",
     "inngest",
     "inngest_inc",
@@ -3234,6 +3236,7 @@
     "orm_acesso_dados",
     "orquestracao_de_fluxos",
     "orquestracao_llm",
+    "orquestracao_pipelines_dados",
     "orquestracao_workflows_sagas",
     "osint_recon",
     "osv_scanner",
@@ -5215,6 +5218,7 @@
     "prj_pla_t2_st2",
     "prj_pla_t2_st3",
     "probabilistico_ia",
+    "processamento_distribuido_dados",
     "producao_de_podcast",
     "producao_de_video",
     "product_designer",
@@ -5341,6 +5345,7 @@
     "qt",
     "qt_group",
     "quadro_do_programa",
+    "qualidade_observabilidade_dados",
     "quality_engineer",
     "quantizacao_de_modelos",
     "quarkus",
@@ -6271,6 +6276,7 @@
     "transactional_outbox",
     "transcricao_de_audio",
     "transcricao_de_reunioes_e_midia",
+    "transformacao_dados",
     "trata_dados_pessoais",
     "tratar_eventos_e_telemetria_de_rede",
     "treino_finetuning_modelo",
@@ -6914,6 +6920,7 @@
     "varejo_de_grande_escala_grande_empresa": "operar_varejo_com_picos_sazonais",
     "varejo_omnichannel_media_empresa": "integrar_loja_fisica_e_online",
     "viagem_pessoa_fisica": "planejar_e_viver_uma_viagem",
-    "estrutura_time": "modelo_de_plantao"
+    "estrutura_time": "modelo_de_plantao",
+    "pipelines_orquestracao_dados": "orquestracao_pipelines_dados"
   }
 }

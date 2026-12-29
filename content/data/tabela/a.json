@@ -4564,7 +4564,7 @@
     "nome": "Apache Spark",
     "categorias": [
       "Frameworks de análise de dados",
-      "Pipelines e orquestração de dados"
+      "Processamento distribuído de dados"
     ],
     "empresa": "Apache Software Foundation",
     "url": "https://spark.apache.org",
@@ -6091,7 +6091,7 @@
     "nome": "Apache Airflow",
     "categorias": [
       "Filas e jobs em background",
-      "Pipelines e orquestração de dados"
+      "Orquestração de pipelines de dados"
     ],
     "empresa": "Apache Software Foundation",
     "url": "https://airflow.apache.org",
@@ -6122,7 +6122,7 @@
         "criterio": "não verificado"
       },
       {
-        "categoria": "pipelines_orquestracao_dados",
+        "categoria": "orquestracao_pipelines_dados",
         "nivel": "essencial",
         "criterio": "não verificado"
       },
@@ -6155,7 +6155,7 @@
     "nome": "Prefect",
     "categorias": [
       "Filas e jobs em background",
-      "Pipelines e orquestração de dados"
+      "Orquestração de pipelines de dados"
     ],
     "empresa": "Prefect Technologies",
     "url": "https://www.prefect.io",
@@ -6186,7 +6186,7 @@
         "criterio": "não verificado"
       },
       {
-        "categoria": "pipelines_orquestracao_dados",
+        "categoria": "orquestracao_pipelines_dados",
         "nivel": "custo-beneficio",
         "criterio": "não verificado"
       },
