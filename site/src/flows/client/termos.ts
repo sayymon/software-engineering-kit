@@ -51,7 +51,10 @@ export async function carregarTermos(url: string): Promise<TermosDoPainel> {
   return { ligador: criarLigador(termos), porId: new Map(termos.map((t) => [t.id, t])) };
 }
 
-/** Links the first mention of each term in the text of the panel and gives the address to the links that name a term. */
+/** Sections written as prose. The others list names of steps, artifacts and roles, which are not a mention of the term. */
+const TEXTO_CORRIDO = ['resumo', 'fazer', 'evitar'].map((s) => `[data-flow-secao="${s}"]`).join(',');
+
+/** Links the first mention of each term in the prose of the panel and gives the address to the links that name a term. */
 export function ligarTermos(raiz: HTMLElement, { ligador, porId }: TermosDoPainel): void {
   const doc = raiz.ownerDocument;
   for (const a of raiz.querySelectorAll<HTMLAnchorElement>('a[data-termo]')) {
@@ -75,9 +78,9 @@ export function ligarTermos(raiz: HTMLElement, { ligador, porId }: TermosDoPaine
           return a;
         }),
       );
-    } else if (no.nodeType === 1 && !SEM_LIGACAO.has((no as Element).tagName.toLowerCase()) && !(no as Element).classList.contains('flow-modal__dica')) {
+    } else if (no.nodeType === 1 && !SEM_LIGACAO.has((no as Element).tagName.toLowerCase())) {
       for (const filho of [...no.childNodes]) visitar(filho);
     }
   };
-  visitar(raiz);
+  for (const secao of raiz.querySelectorAll(TEXTO_CORRIDO)) visitar(secao);
 }
