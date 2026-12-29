@@ -12,6 +12,17 @@ Ganhar com o site sem perder a confiança de quem o usa, e divulgá-lo depois qu
 2. SEO: saiu para a spec [seo-e-indexacao](../seo-e-indexacao/requirements.md) em 2026-12-25, por decisão do dono.
 3. Anúncios (por exemplo, Google Ads), se fizerem sentido depois do patrocínio.
 4. O post de divulgação, herdado do backlog (abaixo).
+5. Serviço pago de simulação de demandas (abaixo), movido da spec [simulador-de-demandas](../simulador-de-demandas/requirements.md) em 2026-12-29, por decisão do dono.
+
+## Serviço pago de simulação
+
+Ideia para o futuro. Só entra em design depois que o simulador estiver em uso no site e no MCP. O simulador continua aberto e gratuito para quem usa a própria conta de modelo.
+
+- **O que pode ser cobrado:** a conveniência e o trabalho em equipe, como rodar sem conta própria de modelo, guardar histórico, simular o sistema e o time do cliente e compartilhar resultados.
+- **O que o serviço exigiria e o kit não tem:** servidor, contas, cobrança e isolamento dos dados de cada cliente, que não podem virar caso, eval nem treino sem autorização.
+- **Acesso ao modelo:** por chave de API. A documentação da Anthropic não permite que produto de terceiro ofereça o login ou os limites do claude.ai sem aprovação prévia (https://code.claude.com/docs/en/legal-and-compliance, consultada em 2026-12-29 por resultado de busca).
+- **Antes de construir:** pelo menos 5 pessoas de fora simulam uma demanda própria, e 3 aceitam pagar um preço dito na conversa. Os números são proposta. O preço parte do custo medido por rodada.
+- **Licença:** o motor é MIT, então qualquer pessoa pode oferecer o mesmo serviço. O que se vende é a operação, e não o código.
 
 ## Item herdado do backlog: rascunho do post sobre o guia
 
