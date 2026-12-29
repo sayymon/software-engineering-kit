@@ -20,6 +20,7 @@
     "schema:gen": "tsx tools/schema/generate.ts",
     "migrate": "tsx tools/private/run.ts tools/migrate/index.ts",
     "linkback": "tsx tools/private/run.ts tools/linkback/linkback.ts",
+    "relatorio:destaques": "tsx tools/relatorio-destaques/index.ts",
     "relatorio:nivel": "tsx tools/relatorio-nivel/index.ts",
     "relatorio:fluxos": "tsx tools/relatorio-fluxos/index.ts",
     "relatorio:precos": "tsx tools/relatorio-precos/index.ts",
