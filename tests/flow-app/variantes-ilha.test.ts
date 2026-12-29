@@ -5,6 +5,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { ModeloDeGrafo } from '@lib/flows/schema/grafo';
 import { criarControlador, type ControladorDaIlha } from '../../site/src/flows/client/island';
+import { mudancasDoPasso } from '../../site/src/flows/client/mudancas';
 import { PERSPECTIVAS, type Renderizador } from '../../site/src/flows/client/renderer';
 
 const no = (id: string, tipo: string, extra = {}) => ({ id, tipo, rotulo: `Passo ${id}`, raia: id[0], ordem: 0, subtarefas: [], temPlaybook: false, ...extra });
@@ -177,5 +178,31 @@ describe('eixos no menu', () => {
     expect(um('[data-contexto-aviso]').hidden).toBe(false);
     await controlador.trocarDemanda('/pt-BR/flows/e/', true);
     expect(window.location.hash).toBe('#var=modo_ia:com');
+  });
+});
+
+describe('link da fonte no painel do passo', () => {
+  it('fica no próprio site mesmo com um endereço estranho nos dados', () => {
+    const item = { item: 'tecnica', texto: 'Conferir', motivo: 'Porque sim.', fontes: ['certa', 'script', 'fora'], origens: ['x:y'] };
+    const resultado = { saem: new Map(), respostas: new Map(), mudancas: new Map(), conflitos: [], complementos: new Map([['a1', [item]]]) };
+    const leitura = {
+      doc: document,
+      t: (chave: string) => chave,
+      grafo: { nos: [], raias: [] },
+      com: { resultado },
+      dados: {
+        eixos: [{ id: 'x', nome: 'X', opcoes: [{ id: 'y', nome: 'Y' }] }],
+        regras: [],
+        fontes: {
+          certa: { nome: 'Certa', url: '/pt-BR/n/' },
+          script: { nome: 'Script', url: 'javascript:alert(1)' },
+          fora: { nome: 'Fora', url: '//fora.example/x' },
+        },
+      },
+    } as unknown as Parameters<typeof mudancasDoPasso>[0];
+    const links = (mudancasDoPasso(leitura, 'a1') ?? []).flatMap((e) => [...e.querySelectorAll('a')]);
+    expect(links).toHaveLength(3);
+    expect(links[0]!.pathname).toBe('/pt-BR/n/');
+    for (const a of links) expect([a.protocol, a.host]).toEqual([location.protocol, location.host]);
   });
 });
