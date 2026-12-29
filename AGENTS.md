@@ -30,7 +30,7 @@ npm run relatorio:nivel  # referências fora do nível e nomes sem link
 npm run relatorio:destaques # destaques com e sem critério, por alvo, nível, dono e categoria mais usada nos fluxos (-- --json)
 npm run relatorio:editorial # o que falta para cada nota sair de rascunho e o que revisar primeiro (-- --lote <n> ou --json)
 npm run relatorio:fluxos # completude dos fluxos de demanda por demanda: objetivo, perguntas-chave, subtarefas, RACI, artefatos, categorias de ferramenta e gates (-- --json)
-npm run relatorio:precos # cobertura de preço por segmento e prioridade de pesquisa (-- --ligar liga os permitidos; --seco só conta)
+npm run relatorio:precos # cobertura de preço por segmento e prioridade de pesquisa (-- --ligar liga os permitidos; --seco só conta; -- --mecanismos mede unidade, comparação e completude, com --json)
 npm run relatorio:i18n   # o que as páginas en mostram em português: notas sem overlay, textos do guia e chaves de interface (-- --json)
 npm test             # Vitest (KIT_TEST_TIMEOUT=<ms> estende o limite de 30 s numa máquina lenta)
 npm run build        # gera o site
