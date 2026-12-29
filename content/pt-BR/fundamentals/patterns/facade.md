@@ -16,7 +16,7 @@ quando_usar:
 quando_evitar:
   - Quando o cliente precisa de acesso fino às partes
   - Quando a fachada vira um deus-objeto com toda a lógica
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_facade

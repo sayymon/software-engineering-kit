@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Bases pequenas em que a busca vetorial simples já acerta
   - Cenários de latência muito baixa sem espaço para uma segunda etapa
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: arxiv_rag

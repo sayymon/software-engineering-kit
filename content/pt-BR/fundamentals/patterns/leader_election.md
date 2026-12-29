@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Tarefas idempotentes e paralelizáveis, em que um coordenador só adiciona risco
   - Casos em que uma fila com consumidor único resolve
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: azure_leader_election

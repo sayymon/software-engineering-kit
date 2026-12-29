@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Fluxos longos com muitas ramificações, em que o caminho fica difícil de seguir
   - Processos que exigem auditoria centralizada do estado
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: ms_saga

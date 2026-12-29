@@ -19,7 +19,7 @@ quando_usar:
 quando_evitar:
   - Conhecimento pequeno que cabe inteiro no contexto (prefira o contexto direto)
   - Tarefas de raciocínio puro ou geração criativa sem base factual
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: arxiv_rag

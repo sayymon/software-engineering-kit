@@ -18,7 +18,7 @@ quando_usar:
 quando_evitar:
   - Quando os dois modelos já são compatíveis
   - Integrações descartáveis de curtíssimo prazo
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: azure_acl

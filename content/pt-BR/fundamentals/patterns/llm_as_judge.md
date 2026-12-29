@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Tarefas com resposta objetiva verificável por código (teste automatizado é melhor)
   - Decisões de alto risco sem validação por humanos
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: arxiv_llm_judge

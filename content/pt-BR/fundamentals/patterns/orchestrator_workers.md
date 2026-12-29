@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Subtarefas fixas e conhecidas (use Parallelization ou Prompt Chaining)
   - Tarefas pequenas em que a coordenação custa mais que o trabalho
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: anthropic_agents

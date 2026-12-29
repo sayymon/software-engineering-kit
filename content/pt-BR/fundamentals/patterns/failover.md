@@ -19,7 +19,7 @@ quando_usar:
 quando_evitar:
   - Componentes não críticos, em que degradar graciosamente basta
   - Quando o custo da redundância supera o custo da indisponibilidade
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: aws_reliability

@@ -16,7 +16,7 @@ quando_usar:
 quando_evitar:
   - Quando a ordem dos wrappers causa efeitos difíceis de prever
   - Quando uma configuração simples basta
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_decorator

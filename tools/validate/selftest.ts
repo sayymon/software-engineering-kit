@@ -128,6 +128,24 @@ const SCENARIOS: Scenario[] = [
     expect: { nivel: 'ok' },
   },
   {
+    name: 'note outside rascunho without a review batch fails publicacao',
+    files: { 'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\npublico: false\nstatus: publicado\n---\nTexto limpo.\n' },
+    expect: { publicacao: 'fail' },
+  },
+  {
+    name: 'batch that keeps an item in rascunho without the reason fails publicacao',
+    files: {
+      'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\npublico: false\n---\nTexto limpo.\n',
+      'content/data/editorial/lotes/01-x.yaml': 'lote: 1\nnome: x\ndata: 2026-12-10\npapel: arquiteto\nitens:\n- {id: pat, estado: rascunho}\n',
+    },
+    expect: { publicacao: 'fail' },
+  },
+  {
+    name: 'draft without a batch passes publicacao',
+    files: { 'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\npublico: false\n---\nTexto limpo.\n' },
+    expect: { publicacao: 'ok' },
+  },
+  {
     name: 'dash and emoji fail estilo',
     files: { 'content/pt-BR/tools/alfa.md': entity('alfa', '', '## \u{1F4DD} Título\nUm \u2014 dois.') },
     expect: { estilo: 'fail' },

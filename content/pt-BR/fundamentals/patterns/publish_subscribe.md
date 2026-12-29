@@ -18,7 +18,7 @@ quando_usar:
 quando_evitar:
   - Comunicação ponto a ponto que exige resposta imediata
   - Fluxos com ordem estrita global sem partições adequadas
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: azure_pubsub

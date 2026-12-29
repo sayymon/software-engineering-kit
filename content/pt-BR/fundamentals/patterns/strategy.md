@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Poucas variantes estáveis, em que um if simples basta
   - Linguagens em que passar uma função resolve sem classes
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_strategy

@@ -18,7 +18,7 @@ quando_usar:
 quando_evitar:
   - Quando o banco ou o provedor não expõe o log de transações
   - Volumes pequenos em que um job periódico basta
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: ms_log_tailing

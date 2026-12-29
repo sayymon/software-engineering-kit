@@ -16,7 +16,7 @@ quando_usar:
 quando_evitar:
   - Quando há um único tipo concreto estável
   - Quando uma função fábrica simples resolve sem hierarquia de classes
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_factory_method

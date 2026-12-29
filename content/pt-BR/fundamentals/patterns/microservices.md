@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Times pequenos ou domínios ainda em descoberta (comece em um monolito modular)
   - Organizações sem automação de deploy, observabilidade e cultura de operação
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: fowler_microservices

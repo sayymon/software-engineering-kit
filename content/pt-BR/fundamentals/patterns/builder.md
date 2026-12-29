@@ -16,7 +16,7 @@ quando_usar:
 quando_evitar:
   - Objetos simples com poucos parâmetros
   - Linguagens com argumentos nomeados e valores padrão, que já resolvem o problema
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_builder

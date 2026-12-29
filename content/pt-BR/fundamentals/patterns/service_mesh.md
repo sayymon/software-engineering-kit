@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Poucos serviços, em que uma biblioteca resolve
   - Equipes sem capacidade de operar a malha e o cluster
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: ms_service_mesh

@@ -18,7 +18,7 @@ quando_usar:
 quando_evitar:
   - Sistemas pequenos com uma única dependência
   - Quando o isolamento fragmenta recursos escassos a ponto de desperdiçá-los
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: azure_bulkhead

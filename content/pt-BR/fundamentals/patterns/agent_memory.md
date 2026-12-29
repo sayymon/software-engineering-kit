@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Conversas curtas sem continuidade
   - Dados sensíveis sem política de retenção e de esquecimento
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: arxiv_memgpt

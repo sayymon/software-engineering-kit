@@ -18,7 +18,7 @@ quando_usar:
 quando_evitar:
   - Dados que exigem leitura sempre fresca, como saldos em tempo real
   - Cargas de escrita pesada, em que a invalidação constante anula o ganho
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: azure_cache_aside

@@ -16,7 +16,7 @@ quando_usar:
 quando_evitar:
   - Uma única dimensão de variação
   - Sistemas pequenos em que a indireção só complica
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_bridge

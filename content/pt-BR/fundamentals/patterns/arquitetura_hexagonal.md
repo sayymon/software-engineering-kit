@@ -18,7 +18,7 @@ quando_usar:
 quando_evitar:
   - CRUDs simples e protótipos descartáveis
   - Equipes pequenas em que a indireção de portas e adaptadores supera o benefício
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: cockburn_hexagonal

@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Etapas que dependem do resultado anterior
   - Limites de taxa do provedor que impedem a concorrência
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: anthropic_agents

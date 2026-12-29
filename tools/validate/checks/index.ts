@@ -16,6 +16,7 @@ import { links } from './links';
 import { nivel } from './nivel';
 import { plugin } from './plugin';
 import { precos } from './precos';
+import { publicacao } from './publicacao';
 import { schema } from './schema';
 import { skills } from './skills';
 import { specs } from './specs';
@@ -38,6 +39,7 @@ export const CHECKS: Check[] = [
   terms,
   licenses,
   estilo,
+  publicacao,
   nivel,
   precos,
   destaques,

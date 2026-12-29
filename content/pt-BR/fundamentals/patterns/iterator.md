@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Coleções simples já cobertas por laços da linguagem
   - Quando a iteração precisa de acesso aleatório
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_iterator

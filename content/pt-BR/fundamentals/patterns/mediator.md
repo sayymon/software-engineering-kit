@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Poucos objetos com interações simples
   - Quando o mediador vira um deus-objeto
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_mediator

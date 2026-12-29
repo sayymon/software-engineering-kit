@@ -6,6 +6,8 @@ import { FsContentRepository, LOCALES, type Locale } from '@lib/kit';
 import type { Plano } from '@lib/catalog/schema/planos';
 import { SiteIndex, planosPorProduto, readData, tabelaRows } from '@lib/kit';
 import type { TabelaRow } from '@lib/catalog/schema/tabela';
+import { arquivosDeLotes, revisoesPorItem } from '@lib/common/content/editorial';
+import { LoteEditorial } from '@lib/common/schema/editorial';
 import { makeT } from './i18n';
 import type { Doc } from '@lib/flows';
 import { guideDir, loadGuideDoc } from '@lib/flows/guide';
@@ -113,6 +115,7 @@ export function ctxFor(locale: Locale): Ctx {
       rowsByCategory,
       rowsByRef,
       planos: planos(),
+      revisoes: revisoesPorItem(arquivosDeLotes(contentRoot).map((l) => LoteEditorial.parse(l.conteudo))),
       href: (route: string) => (route ? `${base}/${locale}/${route}/` : `${base}/${locale}/`),
       data,
       doc: () => flowDoc(locale),

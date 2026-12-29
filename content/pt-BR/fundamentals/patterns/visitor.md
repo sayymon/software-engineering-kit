@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Hierarquias que ganham novas classes com frequência (cada uma exige alterar todos os visitors)
   - Linguagens com pattern matching, que resolvem de forma mais direta
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: gof_visitor

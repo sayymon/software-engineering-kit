@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // HTML helpers shared by the page renderers, built with the safe template (./html): every value is escaped by default.
 import { NAO_VERIFICADO } from '@lib/common/verificacao';
+import type { RevisaoEditorial } from '@lib/common/content/editorial';
 import type { SiteIndex, Page } from '@lib/kit';
 import { parseWikilinks } from '@lib/common/wikilinks';
 import type { Plano } from '@lib/catalog/schema/planos';
@@ -23,6 +24,8 @@ export type Ctx = {
   planos: Map<string, Plano[]>;
   /** Link target for a route path (without locale), e.g. `tools/catalog/git`. */
   href: (route: string) => string;
+  /** Reviews of the content by item id (`content/data/editorial/lotes`). */
+  revisoes?: ReadonlyMap<string, RevisaoEditorial>;
   data: <T>(name: string) => T;
   doc: () => Doc;
 };

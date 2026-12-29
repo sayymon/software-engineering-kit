@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Quando perder um evento ocasional é aceitável
   - Quando o broker já oferece transações atômicas com o banco usado
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: ms_outbox

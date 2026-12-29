@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Serviços únicos em que a biblioteca é mais simples
   - Ambientes com restrições severas de memória e CPU por instância
-status: revisado
+status: rascunho
 publico: false
 fontes:
   - id: azure_sidecar
