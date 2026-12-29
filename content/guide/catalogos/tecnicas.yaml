@@ -1375,6 +1375,25 @@ tecnicas:
     status: rascunho
     publico: false
     exemplo: Revisão por uma pessoa do papel antes do merge, com comentários classificados.
+  - id: tec_preparar_pull_request
+    nome: Preparar o pull request
+    descricao: O trabalho de quem abre a mudança para que a revisão seja rápida e útil.
+    quando_usar:
+    - Antes de pedir revisão de qualquer mudança
+    - Quando as revisões do time demoram ou voltam sempre com as mesmas perguntas
+    quando_evitar:
+    - Correção urgente em incidente, em que a revisão acontece junto com quem escreve
+    como_aplicar:
+    - Trate um assunto só; separe refatoração de mudança de comportamento
+    - Escreva o porquê, o que mudou e como validar
+    - Ponha o teste na mesma mudança
+    - Leia o próprio diff inteiro antes de pedir a revisão
+    - Responda a cada comentário, mesmo que só para dizer que foi feito
+    - Se a conversa passar de duas idas e voltas, fale ao vivo e registre a conclusão
+    resultado_esperado: Uma mudança pequena, com descrição e teste, que outra pessoa entende sem perguntar.
+    status: rascunho
+    publico: false
+    exemplo: Um PR de 120 linhas corrige o cálculo do cupom, traz o teste que falhava antes e explica em três frases a causa e como conferir.
   - id: tec_hotfix
     nome: Hotfix
     descricao: Correção mínima fora do ciclo normal para um problema que não pode esperar.

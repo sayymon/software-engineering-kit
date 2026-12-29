@@ -13,6 +13,7 @@ ordem: 8
 ## Descrição
 Ponto de entrada para quem planeja a carreira: as jornadas dão a ordem do estudo, e as competências dizem o que se espera em cada nível. Cada página lista as certificações que comprovam parte do caminho, e nenhuma delas é obrigatória.
 ## Jornadas
+- [[jornada_primeiros_passos|Primeiros passos em engenharia de software]]
 - [[jornada_ciclo_agil|O ciclo ágil: comportamentos por cerimônia]]
 - [[jornada_ciclo_ia|Ciclo de desenvolvimento com IA]]
 - [[jornada_metodologia|Escolhendo a metodologia]]

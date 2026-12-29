@@ -25,8 +25,12 @@ Hub dos fundamentos de engenharia do kit: padrões de projeto e de arquitetura, 
 ## Engenharia de sistemas
 - [[analise_de_complexidade|Análise de complexidade]]
 - [[fundamentos_de_redes|Fundamentos de redes]]
+- [[http_e_rest|HTTP e REST]]
+- [[controle_de_versao|Controle de versão]]
+- [[depuracao_sistematica|Depuração sistemática]]
 - [[concorrencia_e_paralelismo|Concorrência e paralelismo]]
 - [[modelagem_indices_e_transacoes|Modelagem, índices e transações]]
+- [[consultas_sql|Consultas SQL]]
 - [[consistencia_e_consenso|Consistência e consenso]]
 - [[crdt|CRDT]]
 - [[cell_based_architecture|Arquitetura baseada em células]]

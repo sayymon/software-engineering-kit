@@ -4,8 +4,9 @@
     {
       "cobranca": "gratuito",
       "valorUSD": 0,
-      "fonte": "https://git-scm.com/about",
-      "data": "2026-11-23"
+      "fonte": "https://github.com/git/git/blob/master/COPYING",
+      "data": "2026-12-29",
+      "observacao": "GPL-2.0"
     }
   ]
 }

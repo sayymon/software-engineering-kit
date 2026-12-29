@@ -78,9 +78,12 @@ describe('Area Jornadas_e_Competencias (Requirement 12)', () => {
       // The text before a [[link]]: the link itself renders as an anchor.
       expect(html).toContain(`<dt>${ctx.t('f.estudo')}</dt><dd>${String(d.estudo).split('[[')[0]}`);
       expect(html).toContain(`data-tipo="competencia" data-area="${String(d.area)}`);
-      const itens = (d.itens ?? []) as Array<{ nome: string }>;
+      const itens = (d.itens ?? []) as Array<{ nome: string; nota?: string }>;
       // `esc` of the renderer: the nome goes to the HTML escaped.
-      for (const i of itens) expect(html).toContain(`<strong>${i.nome.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</strong>`);
+      for (const i of itens) {
+        const nome = i.nome.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        expect(html).toContain(i.nota ? `>${nome}</a></strong>` : `<strong>${nome}</strong>`);
+      }
     }
   });
 
@@ -135,6 +138,20 @@ describe('Area Jornadas_e_Competencias (Requirement 12)', () => {
       ).toEqual(['fundamental', 'intermediario', 'avancado']);
       for (const n of niveis) expect(n.evidencias?.length, `${c.id} ${n.nivel}`).toBeGreaterThan(0);
     }
+  });
+
+  it('the first-steps journey has nine steps, each with items and exit criteria the page shows, in both locales', () => {
+    const j = ctx.index.ofTipo('jornada').find((x) => x.id === 'jornada_primeiros_passos')!;
+    const etapas = j.entity.data.etapas as Array<{ itens?: string[]; pronto_quando?: string[] }>;
+    expect(etapas).toHaveLength(9);
+    for (const e of etapas) {
+      expect(e.itens?.length).toBeGreaterThan(0);
+      expect(e.pronto_quando?.length).toBeGreaterThan(0);
+    }
+    expect(html).toContain('Você terminou quando');
+    expect(String(renderJourneys(ctxOf('en')))).toContain('I made three commits whose messages say why');
+    // An item of a competency links to the note that covers it.
+    expect(html).toMatch(/<strong><a [^>]*consultas_sql[^>]*>SQL e modelagem de dados<\/a><\/strong>/);
   });
 
   it('the hub of journeys lists as a gap exactly the certifications no journey or competency cites', () => {
@@ -287,7 +304,7 @@ describe('Roteiro de carreira (spec cargos-e-carreira, R5)', () => {
       .ofTipo('jornada')
       .map((j) => j.entity.data.cargoDestino as Passo | undefined)
       .filter((d): d is Passo => !!d);
-    expect(destinos).toHaveLength(7);
+    expect(destinos).toHaveLength(8);
     for (const d of destinos) expect(niveisDe(alvo(d)), d.cargo).toContain(d.nivel);
   });
 

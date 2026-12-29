@@ -111,6 +111,8 @@ const etapa = z.strictObject({
   titulo: text,
   descricao: z.string().optional(),
   itens: wikilinks.optional(),
+  /** What the person can check to know the step is done (spec lacunas-por-papel, IN-3). */
+  pronto_quando: z.array(text).min(1).max(4).optional(),
 });
 
 export const Jornada = z.strictObject({
@@ -136,7 +138,9 @@ export const Competencia = z.strictObject({
   /** Half-life layer of the competency map (fundamentos, distribuida, ia, soft skills). */
   meiaVida: z.string().optional(),
   estudo: z.string().optional(),
-  itens: z.array(z.strictObject({ nome: text, detalhe: z.string().optional() })).optional(),
+  itens: z
+    .array(z.strictObject({ nome: text, detalhe: z.string().optional(), /** Note of the kit that covers the item. */ nota: wikilink.optional() }))
+    .optional(),
   habilidades: wikilinks.optional(),
   certificacoes: wikilinks.optional(),
 });

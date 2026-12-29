@@ -1736,5 +1736,7 @@
   "jornadas.pais.label": "País da formação",
   "jornadas.pais.todos": "Todos os países",
   "jornadas.modalidade.label": "Modalidade da formação",
-  "jornadas.modalidade.todos": "Todas as modalidades"
+  "jornadas.modalidade.todos": "Todas as modalidades",
+  "jornada.prontoQuando": "Você terminou quando",
+  "section.fundamentals.version-control": "Controle de versão"
 }

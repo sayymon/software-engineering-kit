@@ -74,6 +74,17 @@ function formacao(ctx: Ctx, page: Page): Html {
   )}${relations(ctx, d, CAMPOS.formacao.rels)}`;
 }
 
+/** Checks that tell the person a step of a journey is done; empty when the step declares none. */
+export function prontoQuando(ctx: Ctx, etapa: Record<string, unknown>): Html {
+  const lista = Array.isArray(etapa.pronto_quando) ? (etapa.pronto_quando as string[]) : [];
+  return lista.length ? html`<p class="muted">${ctx.t('jornada.prontoQuando')}</p><ul>${lista.map((p) => html`<li>${inline(ctx, p)}</li>`)}</ul>` : html``;
+}
+
+/** Item of a competency: the name links to the note that covers it, when there is one. */
+export function itemDeCompetencia(ctx: Ctx, i: Record<string, string>): Html {
+  return html`<li><strong>${i.nota ? inline(ctx, i.nota.replace(/\|[^\]]*\]\]$/, `|${i.nome}]]`)) : i.nome}</strong>${i.detalhe && html`: ${i.detalhe}`}</li>`;
+}
+
 function jornada(ctx: Ctx, page: Page): Html {
   const d = page.entity.data;
   const etapas = Array.isArray(d.etapas) ? (d.etapas as Array<Record<string, unknown>>) : [];
@@ -81,7 +92,7 @@ function jornada(ctx: Ctx, page: Page): Html {
     (e) =>
       html`<li><strong>${String(e.titulo)}</strong>${e.descricao ? html`<p>${inline(ctx, String(e.descricao))}</p>` : null}${
         Array.isArray(e.itens) && e.itens.length > 0 && linkList(ctx, e.itens)
-      }</li>`,
+      }${prontoQuando(ctx, e)}</li>`,
   );
   const destino = d.cargoDestino as { cargo: string; nivel?: string } | undefined;
   const fatoDestino = destino ? dl([[label(ctx, 'cargoDestino'), linkDoPasso(ctx, destino)]]) : html``;
@@ -94,9 +105,7 @@ function competencia(ctx: Ctx, page: Page): Html {
   const niveis = Array.isArray(d.niveis) ? (d.niveis as Array<Record<string, unknown>>) : [];
   return html`${facts(ctx, d, CAMPOS.competencia.facts)}${section(
     label(ctx, 'itens'),
-    itens.length
-      ? html`<ul class="links">${itens.map((i) => html`<li><strong>${String(i.nome)}</strong>${i.detalhe && html`: ${i.detalhe}`}</li>`)}</ul>`
-      : html``,
+    itens.length ? html`<ul class="links">${itens.map((i) => itemDeCompetencia(ctx, i))}</ul>` : html``,
   )}${section(
     label(ctx, 'niveis'),
     niveis.length
