@@ -103,6 +103,15 @@ const SCENARIOS: Scenario[] = [
     expect: { destaques: 'fail' },
   },
   {
+    name: 'criterion of quality without independent evidence fails destaques',
+    files: {
+      'content/pt-BR/tools/alfa.md': entity('alfa'),
+      'content/data/recomendacao/criterios.yaml':
+        'criterios:\n- id: cr_x\n  nome: X\n  nivel: qualidade-maxima\n  tipos: [ferramenta]\n  regra: Regra.\n  desempate: Desempate.\n  evidencias_minimas:\n  - {tipo: documentacao-oficial, quantidade: 1, independente: false}\n  validade_dias: 90\n  papel_padrao: dev\n',
+    },
+    expect: { destaques: 'fail' },
+  },
+  {
     name: 'abstract note linking to a tool fails nivel',
     files: {
       'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\npublico: false\n---\nVeja [[ferr]].\n',

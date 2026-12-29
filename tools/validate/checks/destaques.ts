@@ -1,9 +1,52 @@
 // SPDX-License-Identifier: MIT
-import { relative } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { parse } from 'yaml';
 import type { Destaque } from '@lib/catalog/schema/destaques';
+import { Criterios } from '@lib/catalog/schema/recomendacao';
 import { NAO_VERIFICADO } from '@lib/common/verificacao';
 import { tabelaRows } from '@lib/kit';
-import { fail, na, ok, type Check } from '../types';
+import { fail, na, ok, type Check, type Context } from '../types';
+
+export interface DonoDeDestaques {
+  onde: string;
+  tipo: 'ferramenta' | 'modelo' | 'linha de tabela';
+  lista: Destaque[];
+}
+
+/** Every tool, model and table row that declares a highlight. */
+export function donosDeDestaques(ctx: Context): DonoDeDestaques[] {
+  const donos: DonoDeDestaques[] = [];
+  for (const e of ctx.source().entities)
+    if ((e.tipo === 'ferramenta' || e.tipo === 'modelo') && Array.isArray(e.data.destaques))
+      donos.push({ onde: relative(ctx.root, e.file), tipo: e.tipo, lista: e.data.destaques as Destaque[] });
+  for (const r of tabelaRows(ctx.contentRoot))
+    if (r.destaques?.length) donos.push({ onde: `content/data/tabela row ${r.id}`, tipo: 'linha de tabela', lista: r.destaques });
+  return donos;
+}
+
+/** Problems of the catalog of criteria: shape, repeated id and unknown role. */
+function problemasDosCriterios(ctx: Context): string[] {
+  const arquivo = join(ctx.contentRoot, 'data/recomendacao/criterios.yaml');
+  if (!existsSync(arquivo)) return [];
+  const lido = Criterios.safeParse(parse(readFileSync(arquivo, 'utf8')));
+  if (!lido.success) return lido.error.issues.map((i) => `criterios.yaml ${i.path.join('.')}: ${i.message}`);
+  const papeis = new Set(
+    ctx
+      .source()
+      .entities.filter((e) => e.tipo === 'papel')
+      .map((e) => e.id),
+  );
+  const vistos = new Set<string>();
+  return lido.data.criterios.flatMap((c) => {
+    const problemas = [
+      ...(vistos.has(c.id) ? [`criterios.yaml: critério repetido (${c.id})`] : []),
+      ...(papeis.has(c.papel_padrao) ? [] : [`criterios.yaml: ${c.id} cita o papel "${c.papel_padrao}", que não existe`]),
+    ];
+    vistos.add(c.id);
+    return problemas;
+  });
+}
 
 export const destaques: Check = {
   name: 'destaques',
@@ -17,17 +60,9 @@ export const destaques: Check = {
         .filter((e) => e.tipo === 'caso-de-uso')
         .map((e) => [e.id, new Set(((e.data.variacoes as Array<{ id: string }> | undefined) ?? []).map((v) => v.id))]),
     );
-    const donos: Array<{ onde: string; lista: Destaque[] }> = [];
-    for (const e of entities) {
-      if ((e.tipo === 'ferramenta' || e.tipo === 'modelo') && Array.isArray(e.data.destaques)) {
-        donos.push({ onde: relative(ctx.root, e.file), lista: e.data.destaques as Destaque[] });
-      }
-    }
-    for (const r of tabelaRows(ctx.contentRoot)) {
-      if (r.destaques?.length) donos.push({ onde: `content/data/tabela row ${r.id}`, lista: r.destaques });
-    }
-    if (donos.length === 0) return na('no highlights declared yet');
-    const problems: string[] = [];
+    const donos = donosDeDestaques(ctx);
+    const problems = problemasDosCriterios(ctx);
+    if (donos.length === 0) return problems.length ? fail(problems) : na('no highlights declared yet');
     let total = 0;
     let pendentes = 0;
     for (const { onde, lista } of donos) {
