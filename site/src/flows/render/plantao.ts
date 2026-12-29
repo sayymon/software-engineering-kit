@@ -56,5 +56,5 @@ ${fases.map((f) => {
     )}</ol>`
   }${nao && html`<p><strong>${t('plantao.nao')}:</strong> <span${doGuia}>${nao}</span></p>`}</section>`;
 })}
-<details class="plantao-texto"><summary>${t('plantao.texto')}</summary><pre${doGuia}><code>${textoDoPlantao(ctx, fases)}</code></pre></details></article>`;
+<details class="plantao-texto"><summary>${t('plantao.texto')}</summary><pre tabindex="0"${doGuia}><code>${textoDoPlantao(ctx, fases)}</code></pre></details></article>`;
 }

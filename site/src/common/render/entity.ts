@@ -22,7 +22,6 @@ import {
   rotulo,
   rotuloDoCampo,
   section,
-  table,
   sectionTitle,
   val,
 } from './util';
@@ -381,15 +380,13 @@ export function licenseNotice(ctx: Ctx): Html {
   return html`<aside class="notice" role="note"><strong>${ctx.t('license.notice')}</strong> ${ctx.t('license.notice.text')}</aside>`;
 }
 
-/** Table a note carries, such as the severity matrix: shown on its page and wherever it is applied. */
+/** Table a note carries, such as the severity matrix: shown on its page and wherever it is applied. The region takes focus, so the keyboard can scroll it. */
 export function matrizDaNota(d: Record<string, unknown>): Html | null {
   const m = d.matriz as { colunas: string[]; linhas: string[][] } | undefined;
-  return m
-    ? table(
-        m.colunas,
-        m.linhas.map((l) => l.map((c) => html`${c}`)),
-      )
-    : null;
+  if (!m) return null;
+  return html`<div class="table-wrap" role="region" aria-label="${String(d.nome)}" tabindex="0"><table><thead><tr>${m.colunas.map((c) => html`<th scope="col">${c}</th>`)}</tr></thead><tbody>${m.linhas.map(
+    ([nome, ...celulas]) => html`<tr><th scope="row">${nome}</th>${celulas.map((c) => html`<td>${c}</td>`)}</tr>`,
+  )}</tbody></table></div>`;
 }
 
 /** Middle of a conceptual note (technique, approach, strategy, requirement): facts, example, when to use and how to apply. */
