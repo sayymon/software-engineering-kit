@@ -34,6 +34,16 @@ eixos_de_variante:
       texto: Teste de componente e de acessibilidade
       motivo: O risco está no uso da tela.
       fontes: [tec_teste_de_acessibilidade]
+    - complementa: bug_rep_t1
+      item: artefato
+      texto: Navegador, tamanho da tela e gravação do defeito
+      motivo: O mesmo código se comporta diferente em cada navegador.
+      fontes: [tec_reproducao_minima]
+    - complementa: bug_cor_t2
+      item: tecnica
+      texto: Teste de componente que falha com o defeito
+      motivo: O defeito volta quando a tela muda.
+      fontes: [tec_teste_regressao]
   - id: back
     nome: Back
     descricao: Serviço, API ou regra de negócio, sem tela nova.
@@ -49,6 +59,16 @@ eixos_de_variante:
       item: artefato
       texto: Contrato de API e teste de contrato
       motivo: Quem consome depende do contrato.
+      fontes: [tec_contract_testing]
+    - complementa: bug_rep_t1
+      item: artefato
+      texto: Id de correlação e rastro da requisição que falhou
+      motivo: A mensagem da tela raramente mostra a causa no serviço.
+      fontes: [tec_logs_e_rastreamento]
+    - complementa: bug_cor_t2
+      item: tecnica
+      texto: Teste de contrato
+      motivo: A correção pode mudar a resposta que outros consomem.
       fontes: [tec_contract_testing]
   - id: mobile
     nome: Mobile
@@ -90,6 +110,26 @@ eixos_de_variante:
       texto: Riscos próprios do aplicativo, como dado guardado no aparelho
       motivo: O aparelho não é um ambiente confiável.
       fontes: [owasp_mobile_top_10_2024]
+    - complementa: bug_rep_t1
+      item: artefato
+      texto: Versão do aplicativo, do sistema e modelo do aparelho
+      motivo: Várias versões convivem nos aparelhos.
+      fontes: [criar_app_mobile]
+    - muda: bug_tri_t9
+      item: passo
+      texto: Parar a liberação na loja e desligar a função por flag
+      motivo: A versão instalada não volta.
+      fontes: [tec_feature_flags]
+    - muda: bug_tri_t6
+      item: passo
+      texto: O hotfix passa pela revisão da loja, então contenha antes por flag
+      motivo: A correção urgente também depende do prazo da loja.
+      fontes: [criar_app_mobile]
+    - complementa: bug_ent_t5
+      item: tecnica
+      texto: Conferir a adoção da versão corrigida
+      motivo: Quem não atualizou continua com o defeito.
+      fontes: [criar_app_mobile]
   - id: dados
     nome: Dados
     descricao: Pipeline, tabela ou relatório que outras áreas consomem.
@@ -115,6 +155,25 @@ eixos_de_variante:
       texto: Corrigir o dado já gravado, além de voltar o código
       motivo: O dado errado continua lá depois que o código volta.
       fontes: [contratos_de_dados_e_lakehouse]
+    - complementa: bug_rep_t1
+      item: artefato
+      texto: Execução, período e linhagem do dado errado
+      motivo: O erro pode ter nascido várias etapas antes.
+      fontes: [tec_data_lineage]
+    - precisa: bug_cor_t3
+      motivo: O dado errado já foi gravado e consumido.
+      fontes: [contratos_de_dados_e_lakehouse]
+    - muda: [bug_cor_t1, bug_cor_t2]
+      item: papel
+      texto: Engenharia de dados executa
+      papel: engenheiro_de_dados
+      motivo: A competência é outra.
+      fontes: [criar_pipeline_dados]
+    - complementa: bug_ent_t5
+      item: tecnica
+      texto: Teste de qualidade do dado reprocessado
+      motivo: O código certo não prova que o dado está certo.
+      fontes: [contratos_de_dados_e_lakehouse]
   - id: infraestrutura
     nome: Infraestrutura
     descricao: Rede, servidor, nuvem ou esteira, sem mudança no produto.
@@ -130,3 +189,19 @@ eixos_de_variante:
       papel: devops
       motivo: A competência é outra.
       fontes: [tec_platform_engineering]
+    - complementa: bug_rep_t1
+      item: artefato
+      texto: Diferença entre o ambiente declarado e o real
+      motivo: Uma mudança manual pode ser a causa.
+      fontes: [tec_platform_engineering]
+    - muda: [bug_cor_t1, bug_cor_t2]
+      item: papel
+      texto: DevOps executa
+      papel: devops
+      motivo: A competência é outra.
+      fontes: [tec_platform_engineering]
+    - complementa: bug_tri_t9
+      item: tecnica
+      texto: Simular a volta antes de aplicar
+      motivo: Um recurso apagado pode não voltar.
+      fontes: [tec_rollback]

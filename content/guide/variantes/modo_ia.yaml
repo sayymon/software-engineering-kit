@@ -50,6 +50,11 @@ eixos_de_variante:
       texto: O autor confere o código gerado antes de pedir a revisão
       motivo: Código gerado pode parecer certo e estar errado.
       fontes: [tec_checklist_revisao]
+    - complementa: bug_cor_t1
+      item: tecnica
+      texto: O agente sugere hipóteses, e a pessoa confirma cada uma com a reprodução
+      motivo: A explicação do agente pode parecer certa e estar errada.
+      fontes: [tec_agente_de_codigo]
   - id: agent_driven
     nome: Agent Driven
     descricao: Os agentes executam as tarefas. As pessoas decidem, revisam e aprovam.
@@ -82,3 +87,13 @@ eixos_de_variante:
       texto: Permissão mínima e teste de abuso dos agentes
       motivo: Um agente com acesso é mais um caminho de ataque.
       fontes: [tec_red_teaming_de_agentes]
+    - complementa: bug_rep_t1
+      item: artefato
+      texto: Reprodução que o agente roda sozinho, com dados e resultado esperado
+      motivo: O agente só confirma a correção se conseguir ver a falha.
+      fontes: [tec_reproducao_minima]
+    - muda: [bug_cor_t1, bug_cor_t2]
+      item: papel
+      texto: O agente isola a causa e escreve a correção, e uma pessoa confirma a causa
+      motivo: Muda quem executa.
+      fontes: [tec_matriz_de_alocacao]

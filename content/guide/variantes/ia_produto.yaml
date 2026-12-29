@@ -39,6 +39,26 @@ eixos_de_variante:
       texto: Qualidade das respostas, custo e desvio do modelo
       motivo: A qualidade muda sem o código mudar.
       fontes: [tec_observabilidade_de_llm]
+    - complementa: bug_rep_t1
+      item: artefato
+      texto: Entrada, resposta, versão do modelo e do prompt, em várias repetições
+      motivo: A mesma entrada pode dar respostas diferentes.
+      fontes: [tec_evals]
+    - complementa: bug_tri_g1
+      item: tecnica
+      texto: Comparar a taxa de erro com o critério da avaliação
+      motivo: Um erro ocasional pode estar dentro do limite aceito.
+      fontes: [tec_evals]
+    - muda: bug_cor_t2
+      item: tecnica
+      texto: O caso que falhou entra no conjunto de avaliação
+      motivo: Um teste de igualdade não serve para resposta que varia.
+      fontes: [tec_evals]
+    - complementa: bug_ent_t5
+      item: tecnica
+      texto: Acompanhar a taxa de erro, e não só um caso
+      motivo: Um acerto isolado não prova a correção.
+      fontes: [tec_observabilidade_de_llm]
   - id: sem_ia
     nome: Sem IA
     descricao: A entrega segue só regras definidas no código.

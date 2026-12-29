@@ -11,10 +11,11 @@ import { root, type D } from './support/expected';
 
 const doc = loadGuideDoc(guideDir(`${root}content`)) as D;
 const schema = JSON.parse(readFileSync(`${root}schema/flows.schema.json`, 'utf8'));
-const feature = doc.demandas.find((d: D) => d.id === 'feature');
-const eixos: EixoDeVariante[] = feature.eixos_aceitos.map((id: string) => doc.eixos_de_variante.find((e: D) => e.id === id));
-const rodar = (demanda: Escolhas) =>
-  aplicarVariantes(doc as unknown as FluxoBase, 'feature', eixos, doc.conflitos_de_variantes as RegraDeConflito[], { demanda });
+const eixosDe = (demanda: string): EixoDeVariante[] =>
+  doc.demandas.find((d: D) => d.id === demanda).eixos_aceitos.map((id: string) => doc.eixos_de_variante.find((e: D) => e.id === id));
+const aplicar = (id: string, demanda: Escolhas) =>
+  aplicarVariantes(doc as unknown as FluxoBase, id, eixosDe(id), doc.conflitos_de_variantes as RegraDeConflito[], { demanda });
+const rodar = (demanda: Escolhas) => aplicar('feature', demanda);
 
 /** Every way to answer an axis, no answer included. */
 const respostas = (e: EixoDeVariante): string[][] =>
@@ -22,27 +23,43 @@ const respostas = (e: EixoDeVariante): string[][] =>
     ? [[], ...e.opcoes.map((o) => [o.id])]
     : Array.from({ length: 2 ** e.opcoes.length }, (_, b) => e.opcoes.filter((_o, i) => (b >> i) & 1).map((o) => o.id));
 
-describe('feature with the three axes', () => {
-  const combinacoes = eixos.reduce<Record<string, string[]>[]>((acc, e) => acc.flatMap((c) => respostas(e).map((r) => ({ ...c, [e.id]: r }))), [{}]);
-
-  it('every combination reaches the outcome, keeps the protected steps and has a rule for every conflict', () => {
+describe('every combination of the axes of a demand', () => {
+  it.each([
+    ['feature', 384, 114, 138],
+    ['bug', 1152, 70, 75],
+  ])('%s reaches the outcome, keeps the protected steps and has a rule for every conflict', (id, quantas, menor, maior) => {
+    const desfecho = doc.demandas.find((d: D) => d.id === id).desfecho_principal;
+    const combinacoes = eixosDe(id).reduce<Record<string, string[]>[]>((acc, e) => acc.flatMap((c) => respostas(e).map((r) => ({ ...c, [e.id]: r }))), [{}]);
     const protegidos = doc.decisoes.filter((n: D) => n.indispensavel).map((n: D) => n.id);
     const tamanhos: number[] = [];
     const problemas = combinacoes.flatMap((c) => {
-      const r = rodar(c);
+      const r = aplicar(id, c);
       tamanhos.push(r.ficam.size);
       const falhas = [
-        ...(r.fins.has(feature.desfecho_principal) ? [] : ['sem fim']),
-        ...protegidos.filter((id: string) => r.base.has(id) && !r.ficam.has(id)),
+        ...(r.fins.has(desfecho) ? [] : ['sem fim']),
+        ...protegidos.filter((p: string) => r.base.has(p) && !r.ficam.has(p)),
         ...r.conflitos.filter((x) => x.regra === undefined).map((x) => `${x.tipo} em ${x.passo}`),
       ];
       return falhas.map((f) => `${JSON.stringify(c)}: ${f}`);
     });
     expect(problemas).toEqual([]);
-    expect(combinacoes).toHaveLength(384);
-    expect([Math.min(...tamanhos), Math.max(...tamanhos)]).toEqual([114, 138]);
+    expect(combinacoes).toHaveLength(quantas);
+    expect([Math.min(...tamanhos), Math.max(...tamanhos)]).toEqual([menor, maior]);
   });
+});
 
+describe('bug', () => {
+  it('found before release: no incident, no revert and no hotfix, even on mobile', () => {
+    const r = aplicar('bug', { origem_do_defeito: ['antes_de_publicar'], camada: ['mobile'] });
+    expect([...r.saem.keys()].sort()).toEqual(['bug_tri_g4', 'bug_tri_t3', 'bug_tri_t5', 'bug_tri_t6', 'bug_tri_t9']);
+    expect(r.conflitos.map((c) => [c.passo, c.regra])).toEqual([
+      ['bug_tri_t9', 'antes_de_publicar_e_volta_no_mobile'],
+      ['bug_tri_t6', 'antes_de_publicar_e_hotfix_no_mobile'],
+    ]);
+  });
+});
+
+describe('feature with the three axes', () => {
   it.each([
     ['sem agentes', { modo_ia: ['sem_agentes'] }, 19],
     ['assistida', { modo_ia: ['assistida'] }, 11],
@@ -87,7 +104,14 @@ describe('planted defects', () => {
     ['VARIANTE_OPERACAO', (d) => opcao(d, 'camada', 'back').deltas.push({ responde: 'feat_spc_t4', segue_por: 'feat_spc_t5', ...m })],
     ['VARIANTE_SEM_SAIDA', (d) => (opcao(d, 'camada', 'back').deltas[0].segue_por = 'feat_spc_t4')],
     ['VARIANTE_DE_INDISPENSAVEL', (d) => (d.decisoes.find((n: D) => n.id === 'com_evl_t1').indispensavel = 'Protege.')],
-    ['VARIANTE_SEM_FIM', (d) => opcao(d, 'ia_produto', 'sem_ia').deltas.push({ responde: 'com_mon_g1', segue_por: 'com_mon_t2', ...m })],
+    [
+      'VARIANTE_SEM_FIM',
+      (d) => {
+        // Only the feature: in the bug the same cut also takes out steps that other axes use.
+        delete d.demandas.find((x: D) => x.id === 'bug').eixos_aceitos;
+        opcao(d, 'ia_produto', 'sem_ia').deltas.push({ responde: 'com_mon_g1', segue_por: 'com_mon_t2', ...m });
+      },
+    ],
     ['VARIANTE_ARTEFATO_SEM_ORIGEM', (d) => delete opcao(d, 'camada', 'front').deltas.find((x: D) => x.remove).no_lugar],
     ['VARIANTE_CONFLITO_SEM_REGRA', (d) => d.conflitos_de_variantes.pop()],
     ['VARIANTE_CONFLITO_SEM_REGRA', (d) => opcao(d, 'modo_ia', 'agent_driven').deltas.push({ precisa: 'com_evl_t1', ...m })],

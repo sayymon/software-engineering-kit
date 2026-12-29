@@ -13,7 +13,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [identidade-visual](identidade-visual/) | desde 2026-12-29, a pedido do dono, para a divulgação do kit. |
 | [plugin-para-agentes](plugin-para-agentes/) | desde 2026-12-26, aprovada pelo dono. As skills `clarify-demand` e `run-demand` existem e passaram num ensaio de uma execução por caso (18 de 18, em 2026-12-27); faltam a rodada completa dos evals pelo dono (tarefas 3 e 11) e a publicação. |
 | [seo-e-indexacao](seo-e-indexacao/) | desde 2026-12-25, a pedido do dono. Separa o item "SEO" da spec `monetizacao-e-divulgacao`, porque a indexação demora e não depende do patrocínio. |
-| [variantes-e-fluxos-3d](variantes-e-fluxos-3d/) | desde 2026-12-27, por ideia do dono (decisões 1 a 25). A primeira parte (menu lateral e link compartilhável) está na main desde 2026-12-28; a segunda (variantes por deltas na feature) foi entregue em 2026-12-29. Faltam as variantes das outras demandas e a visão 3D. |
+| [variantes-e-fluxos-3d](variantes-e-fluxos-3d/) | desde 2026-12-27, por ideia do dono (decisões 1 a 25). A primeira parte (menu lateral e link compartilhável) está na main desde 2026-12-28; a segunda (variantes por deltas na feature) foi entregue em 2026-12-29. O bug ganhou variantes no mesmo dia. Faltam as outras demandas e a visão 3D. |
 
 ## Rascunho (16)
 

@@ -52,7 +52,7 @@ export interface EixoDeVariante {
   selecao: 'uma' | 'varias';
   opcoes: readonly OpcaoDeVariante[];
 }
-/** What holds when two options change who does the same step. Options are written `eixo:opcao`. */
+/** What holds when two options change who does the same step, or one cuts a step the other uses. Options are written `eixo:opcao`. */
 export interface RegraDeConflito extends Motivo {
   id: string;
   opcoes: readonly string[];
@@ -317,7 +317,13 @@ export function aplicarVariantes(
     if (!origens.length) origens.push(...autores);
     // Two options of a single choice only meet when a lane has its own: the choice of the lane wins, so there is nothing to decide.
     const usam = [...(usadoPor.get(id) ?? [])].filter((o) => !origens.includes(o) && !origens.some((c) => mesmaEscolha(c, o)));
-    if (usam.length) conflitos.push({ passo: id, tipo: 'corte', opcoes: [...origens, ...usam] });
+    const semRegra: string[] = [];
+    for (const quem of usam) {
+      const regra = regras.find((r) => r.passo === id && r.opcoes.includes(quem) && r.opcoes.some((o) => origens.includes(o)));
+      if (regra) conflitos.push({ passo: id, tipo: 'corte', opcoes: [...origens, quem], regra: regra.id });
+      else semRegra.push(quem);
+    }
+    if (semRegra.length) conflitos.push({ passo: id, tipo: 'corte', opcoes: [...origens, ...semRegra] });
   }
 
   const respostas = new Map<string, Resposta>();
