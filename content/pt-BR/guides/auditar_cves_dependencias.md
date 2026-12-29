@@ -13,7 +13,7 @@ quando_evitar:
 fonte_ids:
 - cvss
 - kev
-- epss
+- first_epss
 - nvd
 - osv
 fontes:
@@ -27,12 +27,6 @@ fontes:
   tipo: artigo
   titulo: CISA Known Exploited Vulnerabilities
   link: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
-  status_revisao: pendente
-  proxima_revisao: '2027-11-30'
-- id: epss
-  tipo: artigo
-  titulo: 'FIRST: EPSS'
-  link: https://www.first.org/epss/
   status_revisao: pendente
   proxima_revisao: '2027-11-30'
 - id: nvd

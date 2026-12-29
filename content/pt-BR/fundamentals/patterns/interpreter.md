@@ -26,12 +26,6 @@ fontes:
     link: https://en.wikipedia.org/wiki/Interpreter_pattern
     status_revisao: revisada
     proxima_revisao: 2027-11-22
-  - id: book_gof
-    tipo: livro
-    titulo: "Design Patterns: Elements of Reusable Object-Oriented Software (Gamma, Helm, Johnson, Vlissides)"
-    link: https://www.pearson.com/en-us/subject-catalog/p/design-patterns-elements-of-reusable-object-oriented-software/P200000009480
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[validacao_schemas|Validação e schemas]]"
 familia: gof

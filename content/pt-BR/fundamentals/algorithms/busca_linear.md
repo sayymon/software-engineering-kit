@@ -15,25 +15,6 @@ quando_evitar:
   - Muitas buscas sobre dados grandes (ordene e use busca binária, ou use tabela hash)
 status: rascunho
 publico: false
-fontes:
-  - id: clrs
-    tipo: livro
-    titulo: Introduction to Algorithms, 4th edition (Cormen, Leiserson, Rivest, Stein), MIT Press
-    link: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: algs4_search
-    tipo: artigo
-    titulo: "Algorithms 4e, capítulo 3: Searching (Princeton)"
-    link: https://algs4.cs.princeton.edu/30searching/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: mit6006
-    tipo: curso
-    titulo: MIT 6.006 Introduction to Algorithms (OpenCourseWare)
-    link: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 area: busca
 subarea: sequencial
 classeDoAlgoritmo: busca / sequencial

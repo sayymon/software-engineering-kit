@@ -64,6 +64,7 @@ export function contextoEditorial(entidades: LoadedEntity[], partes: readonly Pa
   const variacoes = new Set(
     entidades.filter((e) => e.tipo === 'caso-de-uso').flatMap((e) => ((e.data.variacoes ?? []) as Array<{ id?: string }>).map((v) => String(v.id))),
   );
+  const catalogo = new Map(entidades.filter((e) => e.tipo === 'fonte-guia').map((e) => [e.id, e.data as { id: string }]));
   const entregues = new Set(partes.filter((p) => p.papel).flatMap((p) => (p.saidas ?? []).map(idDe)));
   return {
     hoje,
@@ -72,6 +73,7 @@ export function contextoEditorial(entidades: LoadedEntity[], partes: readonly Pa
     variacaoExiste: (id) => variacoes.has(id),
     artefatoTemDono: (id) => entregues.has(id),
     abstrato: (tipo) => TIPOS_ABSTRATOS.has(tipo),
+    fonteDoCatalogo: (id) => catalogo.get(id),
   };
 }
 

@@ -12,15 +12,8 @@ quando_evitar:
   - Quando o foco é a segurança de aplicações de IA, que tem riscos próprios (veja o guia de criação de agentes e as listas de riscos de modelos de linguagem).
 fonte_ids:
   - owasp_top10
-  - owasp_secrets_cheatsheet
+  - owasp_secrets
   - nist_ssdf
-fontes:
-  - id: owasp_secrets_cheatsheet
-    tipo: artigo
-    titulo: Secrets Management Cheat Sheet (OWASP)
-    link: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 status: rascunho
 publico: false
 raias:

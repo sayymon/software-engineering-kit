@@ -11,21 +11,8 @@ quando_usar:
 quando_evitar:
   - Quando a base cabe inteira no contexto de uma única chamada e muda pouco, o que dispensa a infraestrutura de recuperação.
 fonte_ids:
-  - arxiv_rag_lewis
+  - arxiv_rag
   - owasp_llm_top10
-fontes:
-  - id: arxiv_rag_lewis
-    tipo: artigo
-    titulo: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al.)
-    link: https://arxiv.org/abs/2005.11401
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: owasp_llm_top10
-    tipo: artigo
-    titulo: OWASP Top 10 for Large Language Model Applications
-    link: https://owasp.org/www-project-top-10-for-large-language-model-applications/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 status: rascunho
 publico: false
 raias:

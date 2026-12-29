@@ -30,18 +30,6 @@ fontes:
     link: https://microservices.io/patterns/communication-style/idempotent-consumer.html
     status_revisao: revisada
     proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_eip
-    tipo: livro
-    titulo: Enterprise Integration Patterns (Gregor Hohpe e Bobby Woolf)
-    link: https://www.enterpriseintegrationpatterns.com/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[filas_jobs_background|Filas e jobs em background]]"

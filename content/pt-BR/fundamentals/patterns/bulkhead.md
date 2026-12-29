@@ -27,18 +27,6 @@ fontes:
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead
     status_revisao: revisada
     proxima_revisao: 2027-11-22
-  - id: aws_reliability
-    tipo: artigo
-    titulo: Reliability pillar (AWS Well-Architected Framework)
-    link: https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[containers_orquestracao|Containers e orquestração]]"

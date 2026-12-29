@@ -28,7 +28,11 @@ export interface ContextoEditorial {
   /** Some step of a flow delivers the artifact and says who does it. */
   artefatoTemDono: (id: string) => boolean;
   abstrato: (tipo: string) => boolean;
+  /** Reference of the catalog with this id, or undefined when the id is of the note's own `fontes`. */
+  fonteDoCatalogo: (id: string) => FonteCitada | undefined;
 }
+
+type FonteCitada = { id: string; status_revisao?: string; proxima_revisao?: string };
 
 const CONCEITO = ['descricao', 'exemplo', 'quando_usar', 'quando_evitar'];
 /**
@@ -89,9 +93,10 @@ export function falhasDePublicacao(item: ItemEditorial, ctx: ContextoEditorial):
   if (tipo === 'artefato' && !ctx.artefatoTemDono(id)) falha(1, 'nenhum passo com papel entrega o artefato');
 
   if (!SEM_FONTE.has(tipo)) {
-    const fontes = (data.fontes ?? []) as Array<{ id: string; status_revisao?: string; proxima_revisao?: string }>;
+    const fontes = (data.fontes ?? []) as FonteCitada[];
+    const doCatalogo = ((data.fonte_ids ?? []) as string[]).flatMap((f) => ctx.fonteDoCatalogo(f) ?? []);
     if (!fontes.length && vazio(data.fonte_ids)) falha(2, 'sem fonte');
-    for (const f of fontes) {
+    for (const f of [...fontes, ...doCatalogo]) {
       if (f.status_revisao === 'pendente') falha(2, `fonte ${f.id} pendente`);
       if (f.proxima_revisao && f.proxima_revisao < ctx.hoje) falha(2, `fonte ${f.id} vencida em ${f.proxima_revisao}`);
     }

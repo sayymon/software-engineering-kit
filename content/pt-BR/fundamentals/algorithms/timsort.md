@@ -16,22 +16,10 @@ quando_evitar:
 status: rascunho
 publico: false
 fontes:
-  - id: clrs
-    tipo: livro
-    titulo: Introduction to Algorithms, 4th edition (Cormen, Leiserson, Rivest, Stein), MIT Press
-    link: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
   - id: py_sorting
     tipo: artigo
     titulo: "Python: Sorting Techniques (HOWTO oficial)"
     link: https://docs.python.org/3/howto/sorting.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: java_util
-    tipo: artigo
-    titulo: "Java SE 21 API: pacote java.util (docs.oracle.com)"
-    link: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html
     status_revisao: revisada
     proxima_revisao: 2027-11-23
 area: ordenacao

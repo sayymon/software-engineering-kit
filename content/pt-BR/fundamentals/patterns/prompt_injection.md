@@ -16,12 +16,6 @@ fontes:
     link: https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html
     status_revisao: pendente
     proxima_revisao: 2027-11-29
-  - id: owasp_llm_2026
-    tipo: artigo
-    titulo: OWASP Top 10 for LLM Applications 2026
-    link: https://genai.owasp.org/top-10-for-llm-applications-2026/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-28
 dataVerificacao: 2026-11-28
 tags:
   - categoria:ataque

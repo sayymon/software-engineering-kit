@@ -26,18 +26,6 @@ fontes:
     link: https://www.reactivemanifesto.org/
     status_revisao: revisada
     proxima_revisao: 2027-11-22
-  - id: aws_load_shedding
-    tipo: artigo
-    titulo: Using load shedding to avoid overload (Amazon Builders' Library)
-    link: https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_competing_consumers
-    tipo: artigo
-    titulo: Competing Consumers pattern (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[frameworks_backend|Frameworks de backend]]"

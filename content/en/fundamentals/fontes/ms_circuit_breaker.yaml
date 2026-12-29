@@ -1,0 +1,4 @@
+id: ms_circuit_breaker
+tipo: fonte-guia
+source_hash: b75b6ebd3b91d5a8103ad06a3610589a27b9cd043dcc63bb68aa06dfbd3d5e07
+nome: "Pattern: Circuit Breaker (microservices.io)"

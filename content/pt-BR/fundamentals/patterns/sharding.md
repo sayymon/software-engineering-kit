@@ -26,18 +26,6 @@ fontes:
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding
     status_revisao: revisada
     proxima_revisao: 2027-11-22
-  - id: azure_patterns_index
-    tipo: artigo
-    titulo: Cloud design patterns (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: aws_reliability
-    tipo: artigo
-    titulo: Reliability pillar (AWS Well-Architected Framework)
-    link: https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[banco_relacional|Banco relacional]]"
   - "[[banco_documentos|Banco de documentos]]"

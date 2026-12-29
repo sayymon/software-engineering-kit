@@ -8,13 +8,6 @@ fonte_ids:
 status: rascunho
 publico: false
 familia: distribuido-arquitetura
-fontes:
-  - id: owasp_asvs
-    tipo: artigo
-    titulo: OWASP Application Security Verification Standard
-    link: https://owasp.org/www-project-application-security-verification-standard/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-28
 dataVerificacao: 2026-11-28
 tags:
   - categoria:defesa

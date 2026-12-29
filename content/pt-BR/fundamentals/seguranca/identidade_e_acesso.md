@@ -23,12 +23,6 @@ fontes:
     link: https://pages.nist.gov/800-63-3/
     status_revisao: pendente
     proxima_revisao: 2027-12-02
-  - id: owasp_asvs
-    tipo: artigo
-    titulo: OWASP Application Security Verification Standard
-    link: https://owasp.org/www-project-application-security-verification-standard/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
 dataVerificacao: 2026-12-02
 tags:
   - fundamentos

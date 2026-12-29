@@ -18,19 +18,6 @@ quando_evitar:
   - Mensagens que precisam ser entregues a todos os consumidores (use Publish-Subscribe)
 status: rascunho
 publico: false
-fontes:
-  - id: azure_competing_consumers
-    tipo: artigo
-    titulo: Competing Consumers pattern (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_eip
-    tipo: livro
-    titulo: Enterprise Integration Patterns (Gregor Hohpe e Bobby Woolf)
-    link: https://www.enterpriseintegrationpatterns.com/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[filas_jobs_background|Filas e jobs em background]]"

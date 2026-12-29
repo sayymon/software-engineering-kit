@@ -27,18 +27,6 @@ fontes:
     link: https://arxiv.org/abs/2310.10501
     status_revisao: revisada
     proxima_revisao: 2027-11-22
-  - id: anthropic_agents
-    tipo: artigo
-    titulo: Building effective agents (Anthropic)
-    link: https://www.anthropic.com/research/building-effective-agents
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: gcp_agentic_patterns
-    tipo: artigo
-    titulo: Choose a design pattern for your agentic AI system (Google Cloud Architecture Center)
-    link: https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[guardrails_seguranca_llm|Guardrails e segurança de LLM]]"
   - "[[orquestracao_llm|Orquestração de LLM]]"

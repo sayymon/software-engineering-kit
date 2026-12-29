@@ -14,13 +14,6 @@ status: rascunho
 publico: false
 fonte_ids:
   - sre_book_troubleshooting
-fontes:
-  - id: sre_book_troubleshooting
-    tipo: livro
-    titulo: "Site Reliability Engineering, Effective Troubleshooting"
-    link: https://sre.google/sre-book/effective-troubleshooting/
-    status_revisao: revisada
-    proxima_revisao: 2027-12-29
 dataVerificacao: 2026-12-29
 tags:
   - fundamentos

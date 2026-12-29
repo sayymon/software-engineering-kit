@@ -27,18 +27,6 @@ fontes:
     link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html
     status_revisao: revisada
     proxima_revisao: 2027-11-22
-  - id: book_eip
-    tipo: livro
-    titulo: Enterprise Integration Patterns (Gregor Hohpe e Bobby Woolf)
-    link: https://www.enterpriseintegrationpatterns.com/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: aws_reliability
-    tipo: artigo
-    titulo: Reliability pillar (AWS Well-Architected Framework)
-    link: https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[filas_jobs_background|Filas e jobs em background]]"

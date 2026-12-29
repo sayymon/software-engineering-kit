@@ -1,6 +1,6 @@
 # Requirements: referências e concorrentes
 
-Estado: ativa.
+Estado: concluída.
 
 Aberta em 2026-12-04 a partir de `docs/registros/reviews/avaliacao-holistica-por-papel.md`, item 1 da "Direção do dono": levantar o diferencial de cada concorrente e referência, avaliar o que trazer para o kit e cadastrar todos no catálogo, como fonte. O levantamento está em `levantamento.md`, nesta pasta.
 

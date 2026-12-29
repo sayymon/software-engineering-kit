@@ -14,12 +14,6 @@ fonte_ids:
   - openapi_spec
   - rfc_9457_problem_details
 fontes:
-  - id: openapi_spec
-    tipo: artigo
-    titulo: OpenAPI Specification (OpenAPI Initiative)
-    link: https://spec.openapis.org/oas/latest.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
   - id: rfc_9457_problem_details
     tipo: artigo
     titulo: "RFC 9457: Problem Details for HTTP APIs (IETF)"

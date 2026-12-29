@@ -27,18 +27,6 @@ fontes:
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer
     status_revisao: revisada
     proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: fowler_strangler
-    tipo: artigo
-    titulo: Strangler Fig Application (Martin Fowler)
-    link: https://martinfowler.com/bliki/StranglerFigApplication.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[system_design_arquitetura|System design e arquitetura]]"
   - "[[frameworks_backend|Frameworks de backend]]"

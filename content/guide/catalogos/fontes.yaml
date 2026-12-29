@@ -386,8 +386,8 @@ fontes:
     tipo: norma
     titulo: "ISTQB Certified Tester Foundation Level, syllabus"
     publicador: "ISTQB"
-    link: https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
-    consultado_em: 2026-12-04
+    link: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    consultado_em: 2026-12-29
     edicao: "4.0.1"
     acesso: livre
     licenca: "não verificado"
@@ -769,3 +769,801 @@ fontes:
     uso_no_kit: "Fonte da técnica de escrita de prompts."
     status_revisao: revisada
     proxima_revisao: 2027-06-04
+  # Fontes citadas por mais de uma nota, trazidas do bloco `fontes:` das notas.
+  - id: clrs
+    tipo: livro
+    titulo: "Introduction to Algorithms, 4th edition (Cormen, Leiserson, Rivest, Stein), MIT Press"
+    publicador: "MIT Press"
+    link: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    consultado_em: 2026-11-23
+    edicao: "4ª"
+    acesso: pago
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: algs4_graphs
+    tipo: site
+    titulo: "Algorithms 4e, capítulo 4: Graphs (Princeton)"
+    publicador: "Princeton University"
+    link: https://algs4.cs.princeton.edu/40graphs/
+    consultado_em: 2026-11-23
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: mit6006
+    tipo: curso
+    titulo: "MIT 6.006 Introduction to Algorithms (OpenCourseWare)"
+    publicador: "MIT OpenCourseWare"
+    link: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/
+    consultado_em: 2026-11-23
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: algs4_strings
+    tipo: site
+    titulo: "Algorithms 4e, capítulo 5: Strings (Princeton)"
+    publicador: "Princeton University"
+    link: https://algs4.cs.princeton.edu/50strings/
+    consultado_em: 2026-11-23
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: taocp
+    tipo: livro
+    titulo: "The Art of Computer Programming (Donald E. Knuth)"
+    publicador: "Donald E. Knuth"
+    link: https://www-cs-faculty.stanford.edu/~knuth/taocp.html
+    consultado_em: 2026-11-23
+    edicao: "não verificado"
+    acesso: pago
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: algs4_search
+    tipo: site
+    titulo: "Algorithms 4e, capítulo 3: Searching (Princeton)"
+    publicador: "Princeton University"
+    link: https://algs4.cs.princeton.edu/30searching/
+    consultado_em: 2026-11-23
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: algs4_sort
+    tipo: site
+    titulo: "Algorithms 4e, capítulo 2: Sorting (Princeton)"
+    publicador: "Princeton University"
+    link: https://algs4.cs.princeton.edu/20sorting/
+    consultado_em: 2026-11-23
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: py_heapq
+    tipo: site
+    titulo: "Python: heapq, algoritmo de fila de heap (documentação oficial)"
+    publicador: "Python Software Foundation"
+    link: https://docs.python.org/3/library/heapq.html
+    consultado_em: 2026-11-23
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: java_util
+    tipo: site
+    titulo: "Java SE 21 API: pacote java.util (docs.oracle.com)"
+    publicador: "Oracle"
+    link: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html
+    consultado_em: 2026-11-23
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: sre_book_troubleshooting
+    tipo: artigo
+    titulo: "Site Reliability Engineering, Effective Troubleshooting"
+    publicador: "Google"
+    link: https://sre.google/sre-book/effective-troubleshooting/
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: algs4
+    tipo: livro
+    titulo: "Algorithms, 4th Edition (Sedgewick e Wayne), booksite de Princeton"
+    publicador: "Princeton University"
+    link: https://algs4.cs.princeton.edu/home/
+    consultado_em: 2026-11-23
+    edicao: "4ª"
+    acesso: misto
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: py_collections
+    tipo: site
+    titulo: "Python: collections, tipos de contêiner (documentação oficial)"
+    publicador: "Python Software Foundation"
+    link: https://docs.python.org/3/library/collections.html
+    consultado_em: 2026-11-23
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: owasp_sqli
+    tipo: guia
+    titulo: "SQL Injection Prevention Cheat Sheet"
+    publicador: "OWASP Foundation"
+    link: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: ddia
+    tipo: livro
+    titulo: "Designing Data-Intensive Applications"
+    publicador: "Martin Kleppmann"
+    link: https://dataintensive.net/
+    consultado_em: 2026-12-02
+    edicao: "não verificado"
+    acesso: pago
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: pendente
+    proxima_revisao: 2027-12-02
+  - id: fsl_site
+    tipo: site
+    titulo: "Functional Source License (site oficial)"
+    publicador: "Functional Source License"
+    link: https://fsl.software/
+    consultado_em: 2026-11-27
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-27
+  - id: book_gof
+    tipo: livro
+    titulo: "Design Patterns: Elements of Reusable Object-Oriented Software (Gamma, Helm, Johnson, Vlissides)"
+    publicador: "Pearson"
+    link: https://www.pearson.com/en-us/subject-catalog/p/design-patterns-elements-of-reusable-object-oriented-software/P200000009480
+    consultado_em: 2026-11-22
+    edicao: "não verificado"
+    acesso: pago
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: owasp_authorization
+    tipo: guia
+    titulo: "Authorization Cheat Sheet"
+    publicador: "OWASP Foundation"
+    link: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: anthropic_agents
+    tipo: artigo
+    titulo: "Building effective agents (Anthropic)"
+    publicador: "Anthropic"
+    link: https://www.anthropic.com/research/building-effective-agents
+    consultado_em: 2026-11-23
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: gcp_agentic_patterns
+    tipo: guia
+    titulo: "Choose a design pattern for your agentic AI system (Google Cloud Architecture Center)"
+    publicador: "Google Cloud"
+    link: https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: book_richardson
+    tipo: livro
+    titulo: "Microservices Patterns (Chris Richardson)"
+    publicador: "Chris Richardson"
+    link: https://microservices.io/book
+    consultado_em: 2026-11-22
+    edicao: "não verificado"
+    acesso: pago
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: fowler_strangler
+    tipo: artigo
+    titulo: "Strangler Fig Application (Martin Fowler)"
+    publicador: "Martin Fowler"
+    link: https://martinfowler.com/bliki/StranglerFigApplication.html
+    consultado_em: 2026-11-23
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: ms_api_gateway
+    tipo: site
+    titulo: "Pattern: API Gateway / Backends for Frontends (microservices.io)"
+    publicador: "Chris Richardson"
+    link: https://microservices.io/patterns/apigateway.html
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: fowler_layering
+    tipo: artigo
+    titulo: "PresentationDomainDataLayering (Martin Fowler)"
+    publicador: "Martin Fowler"
+    link: https://martinfowler.com/bliki/PresentationDomainDataLayering.html
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: martin_clean
+    tipo: artigo
+    titulo: "The Clean Architecture (Robert C. Martin)"
+    publicador: "Robert C. Martin"
+    link: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: azure_patterns_index
+    tipo: guia
+    titulo: "Cloud design patterns (Azure Architecture Center)"
+    publicador: "Microsoft"
+    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: cockburn_hexagonal
+    tipo: artigo
+    titulo: "Hexagonal architecture (Alistair Cockburn)"
+    publicador: "Alistair Cockburn"
+    link: https://alistair.cockburn.us/hexagonal-architecture
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: fowler_event_driven
+    tipo: artigo
+    titulo: "What do you mean by \"Event-Driven\"? (Martin Fowler)"
+    publicador: "Martin Fowler"
+    link: https://martinfowler.com/articles/201701-event-driven.html
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: aws_load_shedding
+    tipo: artigo
+    titulo: "Using load shedding to avoid overload (Amazon Builders' Library)"
+    publicador: "Amazon Web Services"
+    link: https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: azure_competing_consumers
+    tipo: guia
+    titulo: "Competing Consumers pattern (Azure Architecture Center)"
+    publicador: "Microsoft"
+    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: aws_reliability
+    tipo: guia
+    titulo: "Reliability pillar (AWS Well-Architected Framework)"
+    publicador: "Amazon Web Services"
+    link: https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: arxiv_rag
+    tipo: artigo
+    titulo: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al.)"
+    publicador: "arXiv"
+    link: https://arxiv.org/abs/2005.11401
+    consultado_em: 2026-11-23
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: ms_circuit_breaker
+    tipo: site
+    titulo: "Pattern: Circuit Breaker (microservices.io)"
+    publicador: "Chris Richardson"
+    link: https://microservices.io/patterns/reliability/circuit-breaker.html
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: book_eip
+    tipo: livro
+    titulo: "Enterprise Integration Patterns (Gregor Hohpe e Bobby Woolf)"
+    publicador: "Gregor Hohpe e Bobby Woolf"
+    link: https://www.enterpriseintegrationpatterns.com/
+    consultado_em: 2026-11-22
+    edicao: "não verificado"
+    acesso: misto
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: ms_db_per_service
+    tipo: site
+    titulo: "Pattern: Database per service (microservices.io)"
+    publicador: "Chris Richardson"
+    link: https://microservices.io/patterns/data/database-per-service.html
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: fowler_microservices
+    tipo: artigo
+    titulo: "Microservices (Martin Fowler e James Lewis)"
+    publicador: "Martin Fowler"
+    link: https://martinfowler.com/articles/microservices.html
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: arxiv_llm_judge
+    tipo: artigo
+    titulo: "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (Zheng et al.)"
+    publicador: "arXiv"
+    link: https://arxiv.org/abs/2306.05685
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: arxiv_reflexion
+    tipo: artigo
+    titulo: "Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al.)"
+    publicador: "arXiv"
+    link: https://arxiv.org/abs/2303.11366
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: owasp_secure_coding
+    tipo: guia
+    titulo: "OWASP Secure Coding Practices Quick Reference Guide"
+    publicador: "OWASP Foundation"
+    link: https://owasp.org/projects/secure-coding-practices-quick-reference-guide
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-28
+  - id: owasp_mobile_2024
+    tipo: norma
+    titulo: "OWASP Mobile Top 10 (edição 2024)"
+    publicador: "OWASP Foundation"
+    link: https://owasp.org/projects/mobile-top-10
+    consultado_em: 2026-12-29
+    edicao: "2024"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-28
+  - id: azure_rate_limiting
+    tipo: guia
+    titulo: "Rate Limiting pattern (Azure Architecture Center)"
+    publicador: "Microsoft"
+    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/rate-limiting-pattern
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: arxiv_frugalgpt
+    tipo: artigo
+    titulo: "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance (Chen et al.)"
+    publicador: "arXiv"
+    link: https://arxiv.org/abs/2305.05176
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: azure_ai_agent_patterns
+    tipo: guia
+    titulo: "AI agent orchestration patterns (Azure Architecture Center)"
+    publicador: "Microsoft"
+    link: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: owasp_llm_2026
+    tipo: norma
+    titulo: "OWASP Top 10 for LLM Applications (edição 2026)"
+    publicador: "OWASP Foundation"
+    link: https://genai.owasp.org/top-10-for-llm-applications-2026/
+    consultado_em: 2026-11-28
+    edicao: "2026"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-28
+  - id: aws_timeouts_retries
+    tipo: artigo
+    titulo: "Timeouts, retries and backoff with jitter (Amazon Builders' Library)"
+    publicador: "Amazon Web Services"
+    link: https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: ms_saga
+    tipo: site
+    titulo: "Pattern: Saga (microservices.io)"
+    publicador: "Chris Richardson"
+    link: https://microservices.io/patterns/data/saga.html
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: azure_saga
+    tipo: guia
+    titulo: "Saga distributed transactions pattern (Azure Architecture Center)"
+    publicador: "Microsoft"
+    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/saga
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: owasp_secrets
+    tipo: guia
+    titulo: "OWASP Secrets Management Cheat Sheet"
+    publicador: "OWASP Foundation"
+    link: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+    consultado_em: 2026-11-28
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-28
+  - id: owasp_asvs
+    tipo: norma
+    titulo: "OWASP Application Security Verification Standard"
+    publicador: "OWASP Foundation"
+    link: https://asvs.owasp.org/
+    consultado_em: 2026-12-29
+    edicao: "não verificado"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-28
+  - id: azure_sidecar
+    tipo: guia
+    titulo: "Sidecar pattern (Azure Architecture Center)"
+    publicador: "Microsoft"
+    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/sidecar
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: claude_tool_use
+    tipo: site
+    titulo: "Tool use with Claude (documentação Anthropic)"
+    publicador: "Anthropic"
+    link: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+    consultado_em: 2026-11-22
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-22
+  - id: owasp_vdm
+    tipo: guia
+    titulo: "OWASP Vulnerable Dependency Management"
+    publicador: "OWASP Foundation"
+    link: https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+    consultado_em: 2026-11-30
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: pendente
+    proxima_revisao: 2027-11-30
+  - id: omg_bpmn
+    tipo: norma
+    titulo: "Business Process Model and Notation 2.0.2"
+    publicador: "Object Management Group"
+    link: https://www.omg.org/spec/BPMN/2.0.2/About-BPMN
+    consultado_em: 2026-12-29
+    edicao: "2.0.2"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: bpmn_primer
+    tipo: guia
+    titulo: "BPMN Primer"
+    publicador: "Camunda"
+    link: https://docs.camunda.io/docs/components/modeler/bpmn/bpmn-primer/
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: aa_backlog
+    tipo: site
+    titulo: "Agile Glossary, Backlog"
+    publicador: "Agile Alliance"
+    link: https://agilealliance.org/glossary/backlog/
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: scrum_guide
+    tipo: guia
+    titulo: "The Scrum Guide"
+    publicador: "Ken Schwaber e Jeff Sutherland"
+    link: https://scrumguides.org/scrum-guide.html
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: mastg
+    tipo: guia
+    titulo: "OWASP Mobile Application Security Testing Guide"
+    publicador: "OWASP Foundation"
+    link: https://mas.owasp.org/MASTG/
+    consultado_em: 2026-11-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: pendente
+    proxima_revisao: 2027-11-29
+  - id: dmca_1201
+    tipo: norma
+    titulo: "17 U.S.C. 1201 (Cornell LII)"
+    publicador: "Cornell Legal Information Institute"
+    link: https://www.law.cornell.edu/uscode/text/17/1201
+    consultado_em: 2026-11-29
+    edicao: "17 U.S.C. 1201"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-29
+  - id: lei_9609
+    tipo: norma
+    titulo: "Lei 9.609/1998 (Câmara dos Deputados)"
+    publicador: "Câmara dos Deputados"
+    link: https://www2.camara.leg.br/legin/fed/lei/1998/lei-9609-19-fevereiro-1998-364738-publicacaooriginal-1-pl.html
+    consultado_em: 2026-11-29
+    edicao: "1998"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-29
+  - id: first_epss
+    tipo: site
+    titulo: "Exploit Prediction Scoring System"
+    publicador: "FIRST"
+    link: https://www.first.org/epss/
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: anthropic_define_success_evals
+    tipo: site
+    titulo: "Define success criteria and build evaluations (Claude Platform Docs)"
+    publicador: "Anthropic"
+    link: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
+    consultado_em: 2026-11-23
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: dora_cd
+    tipo: site
+    titulo: "Continuous delivery (DORA Capabilities)"
+    publicador: "DORA"
+    link: https://dora.dev/capabilities/continuous-delivery/
+    consultado_em: 2026-11-23
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: kiro_installation
+    tipo: site
+    titulo: "Installation (Kiro Docs)"
+    publicador: "Kiro"
+    link: https://kiro.dev/docs/getting-started/installation/
+    consultado_em: 2026-11-23
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: kiro_steering
+    tipo: site
+    titulo: "Steering (Kiro Docs)"
+    publicador: "Kiro"
+    link: https://kiro.dev/docs/steering/
+    consultado_em: 2026-11-23
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: kiro_mcp
+    tipo: site
+    titulo: "Model Context Protocol (Kiro Docs)"
+    publicador: "Kiro"
+    link: https://kiro.dev/docs/mcp/
+    consultado_em: 2026-11-23
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: kiro_permissions
+    tipo: site
+    titulo: "Permissions (Kiro Docs)"
+    publicador: "Kiro"
+    link: https://kiro.dev/docs/permissions/
+    consultado_em: 2026-11-28
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-05-28
+  - id: anthropic_prompt_caching
+    tipo: site
+    titulo: "Prompt caching (Claude Platform Docs)"
+    publicador: "Anthropic"
+    link: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: owasp_llm_top10
+    tipo: norma
+    titulo: "OWASP Top 10 for Large Language Model Applications"
+    publicador: "OWASP Foundation"
+    link: https://owasp.org/projects/top-10-for-large-language-model-applications
+    consultado_em: 2026-12-29
+    edicao: "não verificado"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: openapi_spec
+    tipo: norma
+    titulo: "OpenAPI Specification (OpenAPI Initiative)"
+    publicador: "OpenAPI Initiative"
+    link: https://spec.openapis.org/oas/latest.html
+    consultado_em: 2026-11-23
+    edicao: "não verificado"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: aws_idempotent_retries
+    tipo: artigo
+    titulo: "Making retries safe with idempotent APIs (Amazon Builders' Library)"
+    publicador: "Amazon Web Services"
+    link: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
+    consultado_em: 2026-11-23
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: w3c_wcag
+    tipo: norma
+    titulo: "WCAG 2 Overview (W3C Web Accessibility Initiative)"
+    publicador: "W3C"
+    link: https://www.w3.org/WAI/standards-guidelines/wcag/
+    consultado_em: 2026-11-23
+    edicao: "não verificado"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-23
+  - id: spring_boot_sql
+    tipo: site
+    titulo: "SQL Databases (Spring Boot Reference)"
+    publicador: "Spring"
+    link: https://docs.spring.io/spring-boot/reference/data/sql.html
+    consultado_em: 2026-11-27
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-11-27

@@ -18,19 +18,6 @@ publico: false
 fonte_ids:
   - omg_bpmn
   - bpmn_primer
-fontes:
-  - id: omg_bpmn
-    tipo: artigo
-    titulo: "Business Process Model and Notation 2.0.2"
-    link: https://www.omg.org/spec/BPMN/2.0.2/About-BPMN
-    status_revisao: revisada
-    proxima_revisao: 2027-12-29
-  - id: bpmn_primer
-    tipo: artigo
-    titulo: "BPMN Primer"
-    link: https://docs.camunda.io/docs/components/modeler/bpmn/bpmn-primer/
-    status_revisao: revisada
-    proxima_revisao: 2027-12-29
 dataVerificacao: 2026-12-29
 tags:
   - fundamentos

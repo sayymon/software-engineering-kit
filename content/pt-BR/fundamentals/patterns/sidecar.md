@@ -20,22 +20,10 @@ quando_evitar:
 status: rascunho
 publico: false
 fontes:
-  - id: azure_sidecar
-    tipo: artigo
-    titulo: Sidecar pattern (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/sidecar
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
   - id: ms_sidecar
     tipo: artigo
     titulo: "Pattern: Service mesh / Sidecar (microservices.io)"
     link: https://microservices.io/patterns/deployment/sidecar.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

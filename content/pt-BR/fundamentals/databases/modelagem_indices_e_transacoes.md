@@ -17,12 +17,6 @@ fonte_ids:
   - ddia
   - sql_performance
 fontes:
-  - id: ddia
-    tipo: livro
-    titulo: Designing Data-Intensive Applications
-    link: https://dataintensive.net/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
   - id: sql_performance
     tipo: livro
     titulo: SQL Performance Explained

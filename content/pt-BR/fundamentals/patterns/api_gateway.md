@@ -21,22 +21,10 @@ quando_evitar:
 status: rascunho
 publico: false
 fontes:
-  - id: ms_api_gateway
-    tipo: artigo
-    titulo: "Pattern: API Gateway / Backends for Frontends (microservices.io)"
-    link: https://microservices.io/patterns/apigateway.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
   - id: azure_gateway_routing
     tipo: artigo
     titulo: Gateway Routing pattern (Azure Architecture Center)
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-routing
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

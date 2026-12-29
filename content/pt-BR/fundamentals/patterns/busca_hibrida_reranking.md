@@ -19,19 +19,6 @@ quando_evitar:
   - Cenários de latência muito baixa sem espaço para uma segunda etapa
 status: rascunho
 publico: false
-fontes:
-  - id: arxiv_rag
-    tipo: artigo
-    titulo: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al.)
-    link: https://arxiv.org/abs/2005.11401
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: gcp_agentic_patterns
-    tipo: artigo
-    titulo: Choose a design pattern for your agentic AI system (Google Cloud Architecture Center)
-    link: https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[rag_categoria|Ferramentas de RAG]]"
   - "[[vector_store|Vector store]]"

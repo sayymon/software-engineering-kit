@@ -26,18 +26,6 @@ fontes:
     link: https://martinfowler.com/bliki/MonolithFirst.html
     status_revisao: revisada
     proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: fowler_microservices
-    tipo: artigo
-    titulo: Microservices (Martin Fowler e James Lewis)
-    link: https://martinfowler.com/articles/microservices.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"

@@ -22,25 +22,6 @@ quando_evitar:
   - Quando a causa da sobrecarga é capacidade insuficiente e a ação correta é escalar
 status: rascunho
 publico: false
-fontes:
-  - id: azure_rate_limiting
-    tipo: artigo
-    titulo: Rate Limiting pattern (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/rate-limiting-pattern
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: ms_api_gateway
-    tipo: artigo
-    titulo: "Pattern: API Gateway / Backends for Frontends (microservices.io)"
-    link: https://microservices.io/patterns/apigateway.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: aws_load_shedding
-    tipo: artigo
-    titulo: Using load shedding to avoid overload (Amazon Builders' Library)
-    link: https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[gateway_api_service_mesh|Gateway de API]]"
   - "[[malha_de_servicos|Service mesh]]"

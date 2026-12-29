@@ -16,13 +16,6 @@ status: rascunho
 publico: false
 fonte_ids:
   - aa_backlog
-fontes:
-  - id: aa_backlog
-    tipo: artigo
-    titulo: "Agile Glossary, Backlog"
-    link: https://www.agilealliance.org/glossary/backlog/
-    status_revisao: revisada
-    proxima_revisao: 2027-12-29
 dataVerificacao: 2026-12-29
 tags:
   - fundamentos

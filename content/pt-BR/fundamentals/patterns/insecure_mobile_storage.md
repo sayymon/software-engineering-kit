@@ -8,13 +8,6 @@ fonte_ids:
 status: rascunho
 publico: false
 familia: distribuido-arquitetura
-fontes:
-  - id: owasp_mobile_2024
-    tipo: artigo
-    titulo: OWASP Mobile Top 10 2024
-    link: https://owasp.org/www-project-mobile-top-10/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-28
 dataVerificacao: 2026-11-28
 tags:
   - categoria:ataque

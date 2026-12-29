@@ -17,13 +17,6 @@ status: rascunho
 publico: false
 fonte_ids:
   - scrum_guide
-fontes:
-  - id: scrum_guide
-    tipo: artigo
-    titulo: "The Scrum Guide"
-    link: https://scrumguides.org/scrum-guide.html
-    status_revisao: revisada
-    proxima_revisao: 2027-12-29
 dataVerificacao: 2026-12-29
 tags:
   - fundamentos

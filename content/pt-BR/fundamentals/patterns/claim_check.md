@@ -25,12 +25,6 @@ fontes:
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/claim-check
     status_revisao: revisada
     proxima_revisao: 2027-11-22
-  - id: book_eip
-    tipo: livro
-    titulo: Enterprise Integration Patterns (Gregor Hohpe e Bobby Woolf)
-    link: https://www.enterpriseintegrationpatterns.com/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[objetos_cdn|Armazenamento de objetos]]"

@@ -16,6 +16,7 @@ const ctx: ContextoEditorial = {
   variacaoExiste: (id) => id === 'existe',
   artefatoTemDono: (id) => id === 'entregue',
   abstrato: (tipo) => tipo === 'padrao' || tipo === 'algoritmo',
+  fonteDoCatalogo: (id) => (id === 'cat_pendente' ? { id, status_revisao: 'pendente' } : undefined),
 };
 const fonte = { id: 'src_a', status_revisao: 'revisada', proxima_revisao: '2027-06-01' };
 const padrao = (extra: Record<string, unknown> = {}, body = ''): ItemEditorial => ({
@@ -44,6 +45,7 @@ describe('publishing rules', () => {
   it.each<[string, Record<string, unknown>, string, number]>([
     ['one case in quando_usar', { quando_usar: ['a'] }, '', 1],
     ['no source', { fontes: [] }, '', 2],
+    ['pending source of the catalog', { fontes: [], fonte_ids: ['cat_pendente'] }, '', 2],
     ['pending source', { fontes: [{ ...fonte, status_revisao: 'pendente' }] }, '', 2],
     ['expired source', { fontes: [{ ...fonte, proxima_revisao: '2026-12-28' }] }, '', 2],
     ['Dataview', {}, '`= this.nome`', 3],

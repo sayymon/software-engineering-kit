@@ -26,18 +26,6 @@ fontes:
     link: https://microservices.io/patterns/deployment/service-mesh.html
     status_revisao: revisada
     proxima_revisao: 2027-11-22
-  - id: azure_sidecar
-    tipo: artigo
-    titulo: Sidecar pattern (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/sidecar
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[gateway_api_service_mesh|Gateway de API]]"
   - "[[malha_de_servicos|Service mesh]]"

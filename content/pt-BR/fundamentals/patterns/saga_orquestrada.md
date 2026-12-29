@@ -19,25 +19,6 @@ quando_evitar:
   - Fluxos simples de dois passos sem necessidade de compensação
 status: rascunho
 publico: false
-fontes:
-  - id: ms_saga
-    tipo: artigo
-    titulo: "Pattern: Saga (microservices.io)"
-    link: https://microservices.io/patterns/data/saga.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_saga
-    tipo: artigo
-    titulo: Saga distributed transactions pattern (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/saga
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[orquestracao_workflows_sagas|Orquestração de workflows e sagas]]"
   - "[[mensageria_streaming|Mensageria e streaming]]"

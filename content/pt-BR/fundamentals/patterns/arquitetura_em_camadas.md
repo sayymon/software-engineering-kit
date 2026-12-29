@@ -20,25 +20,6 @@ quando_evitar:
   - Casos em que as camadas viram apenas repasse de chamadas
 status: rascunho
 publico: false
-fontes:
-  - id: fowler_layering
-    tipo: artigo
-    titulo: PresentationDomainDataLayering (Martin Fowler)
-    link: https://martinfowler.com/bliki/PresentationDomainDataLayering.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: martin_clean
-    tipo: artigo
-    titulo: The Clean Architecture (Robert C. Martin)
-    link: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_patterns_index
-    tipo: artigo
-    titulo: Cloud design patterns (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"

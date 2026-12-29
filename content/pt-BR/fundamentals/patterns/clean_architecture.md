@@ -19,25 +19,6 @@ quando_evitar:
   - Quando a equipe ainda não domina a separação de camadas e a cerimônia atrasa a entrega
 status: rascunho
 publico: false
-fontes:
-  - id: martin_clean
-    tipo: artigo
-    titulo: The Clean Architecture (Robert C. Martin)
-    link: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: cockburn_hexagonal
-    tipo: artigo
-    titulo: Hexagonal architecture (Alistair Cockburn)
-    link: https://alistair.cockburn.us/hexagonal-architecture
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: fowler_layering
-    tipo: artigo
-    titulo: PresentationDomainDataLayering (Martin Fowler)
-    link: https://martinfowler.com/bliki/PresentationDomainDataLayering.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"

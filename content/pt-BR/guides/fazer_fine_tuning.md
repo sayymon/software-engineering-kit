@@ -20,12 +20,6 @@ fontes:
     link: https://arxiv.org/abs/2106.09685
     status_revisao: revisada
     proxima_revisao: 2027-11-23
-  - id: anthropic_define_success_evals
-    tipo: artigo
-    titulo: Define success criteria and build evaluations (Claude Platform Docs)
-    link: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 status: rascunho
 publico: false
 raias:
