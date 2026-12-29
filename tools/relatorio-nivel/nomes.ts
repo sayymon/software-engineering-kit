@@ -3,6 +3,7 @@
 // characters or more, and only names that identify a single note.
 import { readFileSync, writeFileSync } from 'node:fs';
 import type { LoadedEntity } from '@lib/kit';
+import { criarLigador, ligarPrimeiraMencao } from '@lib/common/glossario';
 import { parseWikilinks } from '@lib/common/wikilinks';
 import { TIPOS_ABSTRATOS } from '../validate/checks/nivel';
 
@@ -53,6 +54,10 @@ export function buscadorDeNomes(entidades: LoadedEntity[], tipos: ReadonlySet<st
 
 export function nomesSemLink(entidades: LoadedEntity[]): NomeSemLink[] {
   const nomesEm = buscadorDeNomes(entidades, TIPOS_ALVO);
+  const termos = entidades
+    .filter((e) => e.data.glossario === true)
+    .map((e) => ({ id: e.id, tipo: e.tipo, nome: String(e.data.nome), aliases: Array.isArray(e.data.aliases) ? e.data.aliases.map(String) : [] }));
+  const ligador = criarLigador(termos);
   const out: NomeSemLink[] = [];
   for (const e of entidades) {
     if (!TIPOS_ORIGEM.has(e.tipo)) continue;
@@ -62,6 +67,11 @@ export function nomesSemLink(entidades: LoadedEntity[]): NomeSemLink[] {
       vistos.add(alvo.id);
       out.push({ origem: e.id, tipo: e.tipo, nome: m, alvo: alvo.id, tipoAlvo: alvo.tipo, permitido: permite(e.tipo, alvo.tipo) });
     }
+    // Terms of the glossary: `vistos` already holds the names above, so a note that is both is listed once.
+    vistos.add(e.id);
+    for (const p of ligador ? ligarPrimeiraMencao(prosa(e.body ?? ''), ligador, vistos) : [])
+      if (typeof p !== 'string')
+        out.push({ origem: e.id, tipo: e.tipo, nome: p.texto, alvo: p.termo.id, tipoAlvo: p.termo.tipo, permitido: permite(e.tipo, p.termo.tipo) });
   }
   return out;
 }

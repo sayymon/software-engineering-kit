@@ -8,9 +8,11 @@ import { SiteIndex, planosPorProduto, readData, tabelaRows } from '@lib/kit';
 import type { TabelaRow } from '@lib/catalog/schema/tabela';
 import { arquivosDeLotes, revisoesPorItem } from '@lib/common/content/editorial';
 import { LoteEditorial } from '@lib/common/schema/editorial';
+import { criarLigador } from '@lib/common/glossario';
 import { makeT } from './i18n';
 import type { Doc } from '@lib/flows';
 import { guideDir, loadGuideDoc } from '@lib/flows/guide';
+import { termosDoGlossario } from './render/glossario';
 import type { Ctx } from './render/util';
 
 const root = process.env.KIT_ROOT ?? process.cwd();
@@ -120,6 +122,7 @@ export function ctxFor(locale: Locale): Ctx {
       data,
       doc: () => flowDoc(locale),
     };
+    ctx.ligador = criarLigador(termosDoGlossario(ctx));
     ctxCache.set(key, ctx);
   }
   return ctx;
