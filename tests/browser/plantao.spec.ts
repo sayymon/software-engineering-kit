@@ -16,6 +16,9 @@ test('sem JavaScript, a lista inteira aparece, com a matriz de severidade', asyn
 test('imprime em até duas folhas A4', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'page.pdf only exists in Chromium');
   await page.goto(ROTA);
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.site-header')).toBeHidden();
+  await expect(page.locator('.som')).toBeHidden();
   const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1');
   expect(pdf.match(/\/Type\s*\/Page(?!s)/g)?.length).toBeLessThanOrEqual(2);
 });

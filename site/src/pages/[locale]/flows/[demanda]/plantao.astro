@@ -27,6 +27,11 @@ const page = ctx.index.byId.get(Astro.props.id)!;
   .plantao-lista > li > a { font-size: 0.85rem; white-space: nowrap; }
   @media print {
     @page { size: A4; margin: 10mm; }
+    /* The stage of the site (header, particles, floating buttons) stays on the screen. */
+    body > :not(main) { display: none !important; }
+    html, body, body > main { color-scheme: light; background: #fff !important; }
+    body > main { margin: 0; padding: 0; border: 0; max-width: none; }
+    .plantao a { color: #000; }
     .plantao { font-size: 8.5pt; line-height: 1.25; color: #000; background: #fff; }
     .plantao h1 { font-size: 14pt; margin: 0; }
     .plantao h2 { font-size: 10pt; margin: 2mm 0 0.5mm; }
