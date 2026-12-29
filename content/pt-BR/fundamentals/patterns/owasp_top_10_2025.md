@@ -5,17 +5,10 @@ nome: OWASP Top 10
 glossario: true
 descricao: Referência oficial da edição 2025, usada como mapa de riscos e não como inventário de vulnerabilidades.
 fonte_ids:
-  - owasp_top_10_2025
+  - owasp_top10
 status: rascunho
 publico: false
 familia: distribuido-arquitetura
-fontes:
-  - id: owasp_top_10_2025
-    tipo: artigo
-    titulo: OWASP Top 10 (edição 2025)
-    link: https://owasp.org/projects/top-ten/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-28
 dataVerificacao: 2026-11-28
 tags:
   - categoria:referencia_owasp

@@ -84,7 +84,7 @@ export const AREAS_DE_TESTE = {
       'tests/site/icones.test.ts',
       'tests/telas-largas/',
     ],
-    browser: ['areas-menu.spec.ts', 'busca.spec.ts', 'glossario.spec.ts', 'idioma.spec.ts', 'listagens.spec.ts', 'telas-largas.spec.ts'],
+    browser: ['areas-menu.spec.ts', 'busca.spec.ts', 'fontes.spec.ts', 'glossario.spec.ts', 'idioma.spec.ts', 'listagens.spec.ts', 'telas-largas.spec.ts'],
   },
   mcp: {
     descricao: 'Servidor MCP sek-mcp (pasta mcp/): cache, opções, ferramentas e protocolo',

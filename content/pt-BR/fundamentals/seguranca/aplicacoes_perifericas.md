@@ -23,12 +23,6 @@ fontes:
     link: https://owasp.org/www-project-application-security-verification-standard/
     status_revisao: pendente
     proxima_revisao: 2027-12-02
-  - id: nist_ssdf
-    tipo: artigo
-    titulo: NIST Secure Software Development Framework
-    link: https://csrc.nist.gov/Projects/ssdf
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
 dataVerificacao: 2026-12-02
 tags:
   - seguranca

@@ -1,0 +1,7 @@
+id: artificial_analysis_site
+tipo: fonte-guia
+source_hash: c4a25e952bec32b6703ba171f0c5cbb47b8c65d14e1e3cf242a52a8635a3bf82
+nome: Artificial Analysis
+descricao: Measurement of model quality, speed and cost.
+diferencial: Independent and repeated measurement, with a published methodology.
+uso_no_kit: Signal to compare models, always with a date.

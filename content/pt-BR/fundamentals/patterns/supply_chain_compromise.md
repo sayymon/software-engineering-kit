@@ -16,12 +16,6 @@ fontes:
     link: https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
     status_revisao: pendente
     proxima_revisao: 2027-11-29
-  - id: nist_ssdf
-    tipo: artigo
-    titulo: NIST Secure Software Development Framework
-    link: https://csrc.nist.gov/Projects/ssdf
-    status_revisao: revisada
-    proxima_revisao: 2027-11-28
 dataVerificacao: 2026-11-28
 tags:
   - categoria:ataque

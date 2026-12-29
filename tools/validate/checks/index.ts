@@ -9,6 +9,7 @@ import { estilo } from './estilo';
 import { caminho } from './caminho';
 import { flows } from './flows';
 import { glossario } from './glossario';
+import { fontes } from './fontes';
 import { iaNoPapel } from './ia-no-papel';
 import { ids } from './ids';
 import { idsLock } from './ids-lock';
@@ -42,6 +43,7 @@ export const CHECKS: Check[] = [
   estilo,
   publicacao,
   glossario,
+  fontes,
   nivel,
   precos,
   destaques,

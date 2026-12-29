@@ -8,13 +8,6 @@ fonte_ids:
 status: rascunho
 publico: false
 familia: distribuido-arquitetura
-fontes:
-  - id: nist_ssdf
-    tipo: artigo
-    titulo: NIST Secure Software Development Framework
-    link: https://csrc.nist.gov/Projects/ssdf
-    status_revisao: revisada
-    proxima_revisao: 2027-11-28
 dataVerificacao: 2026-11-28
 tags:
   - categoria:defesa

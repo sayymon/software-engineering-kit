@@ -146,6 +146,19 @@ export function loadContent(contentRoot: string, locale: Locale, registro: Regis
   const entities: LoadedEntity[] = [];
   const problems: LoadProblem[] = [];
   const sourceDir = join(contentRoot, SOURCE_LOCALE);
+  /** The entity in the locale: with its overlay (`<locale>/<relPath>`) when there is one, or the pt-BR text as fallback. */
+  const traduzir = (tipo: string, relPath: string, file: string, parsed: Parsed) => {
+    const original = { data: parsed.data, body: parsed.body, stale: false, fonte: caminhoNoRepositorio(contentRoot, file) };
+    if (locale === SOURCE_LOCALE) return { ...original, fallback: false };
+    const overlayFile = join(contentRoot, locale, relPath);
+    if (!existsSync(overlayFile)) return { ...original, fallback: true };
+    try {
+      return { ...applyOverlay(registro[tipo], parsed, parseFileCached(overlayFile)), fonte: caminhoNoRepositorio(contentRoot, overlayFile), fallback: false };
+    } catch (error) {
+      problems.push({ file: overlayFile, message: `cannot parse overlay: ${(error as Error).message}` });
+      return { ...original, fallback: true };
+    }
+  };
   for (const file of walkContent(sourceDir)) {
     // Always with `/`, on every platform: checks compare it with fixed prefixes and the build publishes it.
     const relPath = relative(sourceDir, file).split(sep).join('/');
@@ -165,28 +178,7 @@ export function loadContent(contentRoot: string, locale: Locale, registro: Regis
     if (id !== basename(file, extname(file))) {
       problems.push({ file, message: `file name must equal the id (id: ${id || 'missing'})` });
     }
-    let data = parsed.data;
-    let body = parsed.body;
-    let fallback = false;
-    let stale = false;
-    let fonte = caminhoNoRepositorio(contentRoot, file);
-    if (locale !== SOURCE_LOCALE) {
-      const overlayFile = join(contentRoot, locale, relPath);
-      if (existsSync(overlayFile)) {
-        try {
-          const applied = applyOverlay(registro[tipo], parsed, parseFileCached(overlayFile));
-          data = applied.data;
-          body = applied.body;
-          stale = applied.stale;
-          fonte = caminhoNoRepositorio(contentRoot, overlayFile);
-        } catch (error) {
-          problems.push({ file: overlayFile, message: `cannot parse overlay: ${(error as Error).message}` });
-          fallback = true;
-        }
-      } else {
-        fallback = true;
-      }
-    }
+    const { data, body, fallback, stale, fonte } = traduzir(tipo, relPath, file, parsed);
     entities.push({ id, tipo, locale, relPath, file, data, body, fallback, stale, ...(fonte ? { fonte } : {}) });
   }
   for (const derivador of derivadores) {
@@ -196,17 +188,17 @@ export function loadContent(contentRoot: string, locale: Locale, registro: Regis
     );
     problems.push(...derived.problems);
     for (const d of derived.entities) {
-      const fonte = caminhoNoRepositorio(contentRoot, d.file);
+      const { data, body, fallback, stale, fonte } = traduzir(d.tipo, d.relPath, d.file, { data: d.data, body: '' });
       entities.push({
         id: d.id,
         tipo: d.tipo,
         locale,
         relPath: d.relPath,
         file: d.file,
-        data: d.data,
-        body: '',
-        fallback: locale !== SOURCE_LOCALE,
-        stale: false,
+        data,
+        body,
+        fallback,
+        stale,
         derived: true,
         ...(d.anchor ? { anchor: true } : {}),
         ...(fonte ? { fonte } : {}),

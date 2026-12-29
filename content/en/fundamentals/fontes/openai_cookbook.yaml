@@ -1,0 +1,7 @@
+id: openai_cookbook
+tipo: fonte-guia
+source_hash: 1f7b32ee487d59b429fb6a3b5fa28597ae2832a561eb6c56458cc8db4c3e6b2b
+nome: OpenAI Cookbook
+descricao: Sample code and tutorials, in Python.
+diferencial: Examples by task.
+uso_no_kit: Source of the prompt writing technique.

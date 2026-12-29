@@ -53,6 +53,7 @@ tecnicas:
     - Faça a aposta no ciclo
     - Entregue dentro do tempo, cortando escopo se preciso
     resultado_esperado: Entrega ao fim do ciclo ou decisão explícita de não continuar.
+    fonte_ids: [shape_up]
     status: rascunho
     publico: false
   - id: tec_bdd_gherkin
@@ -111,6 +112,7 @@ tecnicas:
     - Contenção de SEV1 para proteger o resto do sistema
     quando_evitar:
     - Dependência crítica sem plano de resposta alternativa (fallback)
+    fonte_ids: [microservices_io, azure_architecture_center]
     status: rascunho
     publico: false
     exemplo: Após 5 falhas do serviço de histórico, o checkout para de chamá-lo por 30 segundos e usa a regra padrão.
@@ -593,6 +595,7 @@ tecnicas:
     - Dê contexto e exemplos
     - Teste com casos de avaliação e itere
     resultado_esperado: Instrução versionada e testada por evals.
+    fonte_ids: [openai_cookbook, claude_cookbooks]
     status: rascunho
     publico: false
   - id: tec_requisitos_funcionais
@@ -1111,6 +1114,7 @@ tecnicas:
     - Incidentes SEV1 e SEV2 com mais de uma pessoa envolvida
     quando_evitar:
     - Incidentes leves tratados por uma pessoa só
+    fonte_ids: [google_sre_livros]
     status: rascunho
     publico: false
     exemplo: O plantonista assume como incident commander, nomeia o responsável pela comunicação e conduz a mitigação.
@@ -1136,6 +1140,7 @@ tecnicas:
     - Definir impacto, severidade e critério de recuperação
     quando_evitar:
     - Serviços sem medição mínima (comece por medir)
+    fonte_ids: [google_sre_livros]
     status: rascunho
     publico: false
     exemplo: 'SLI: checkouts concluídos com sucesso; SLO: 99,9% em 30 dias.'
@@ -1168,6 +1173,7 @@ tecnicas:
     - Gatilho para post-mortem
     quando_evitar:
     - Serviços sem SLO definido
+    fonte_ids: [google_sre_livros]
     status: rascunho
     publico: false
     exemplo: Com 70% do orçamento de erro consumido, novas liberações arriscadas ficam suspensas até o fim do mês.
@@ -1181,6 +1187,7 @@ tecnicas:
     - Falhas recorrentes
     quando_evitar:
     - Usar como ferramenta de avaliação de desempenho individual
+    fonte_ids: [google_sre_livros]
     status: rascunho
     publico: false
     exemplo: 'Post-mortem do checkout: linha do tempo, causas, o que funcionou e 4 ações corretivas, sem culpados.'
@@ -1246,6 +1253,7 @@ tecnicas:
     - Times com serviços críticos fora do horário comercial
     quando_evitar:
     - Times muito pequenos que não sustentam plantão (use acordo de cobertura)
+    fonte_ids: [google_sre_livros]
     status: rascunho
     publico: false
     exemplo: Escala semanal com titular e reserva, passagem de turno às segundas.
@@ -1390,6 +1398,7 @@ tecnicas:
     - Navegar a jornada só pelo teclado e com um leitor de tela
     - Conferir contraste, rótulos, ordem de foco e mensagens de erro
     resultado_esperado: Jornada utilizável por teclado e leitor de tela, sem violação do nível de conformidade adotado.
+    fonte_ids: [govuk_design_system]
     status: rascunho
     publico: false
     exemplo: Checkout testado com leitor de tela; o campo de cupom ganhou rótulo e a mensagem de erro passou a ser anunciada.
@@ -1418,6 +1427,7 @@ tecnicas:
     - Toda correção
     quando_evitar:
     - Revisão apenas formal, sem leitura real
+    fonte_ids: [eng_practices_code_review]
     status: rascunho
     publico: false
     exemplo: Revisão por uma pessoa do papel antes do merge, com comentários classificados.
@@ -1708,6 +1718,7 @@ tecnicas:
     - Comparar versões de prompt ou de modelo
     quando_evitar:
     - Lógica determinística, onde um teste com resultado exato basta
+    fonte_ids: [ai_engineering_livro, claude_cookbooks]
     status: rascunho
     publico: false
     exemplo: 50 casos de sugestão de cupom avaliados a cada versão; aceite com 90% de sugestões válidas.
@@ -1802,6 +1813,7 @@ tecnicas:
     - Regras que variam, integrações, extensibilidade
     quando_evitar:
     - Aplicar padrão sem o problema que ele resolve
+    fonte_ids: [refactoring_guru]
     status: rascunho
     publico: false
     exemplo: Strategy para as regras de elegibilidade; repositório para o histórico.
@@ -1884,6 +1896,7 @@ tecnicas:
     - Quebrar o build em vulnerabilidade alta ou crítica
     - Revisar permissões e segredos junto com o código
     resultado_esperado: Vulnerabilidades encontradas na integração, não em produção, e o time dono da correção.
+    fonte_ids: [nist_ssdf, owasp_top10]
     status: rascunho
     publico: false
     exemplo: O pipeline barra o PR com uma dependência vulnerável e um segredo exposto antes do merge.
@@ -1980,6 +1993,7 @@ tecnicas:
     - Pergunte quando houver dúvida
     - Elogie boas decisões e reconheça o contexto do autor
     - Faça uma segunda passada só nos pontos alterados
+    fonte_ids: [eng_practices_code_review]
     status: rascunho
     publico: false
     exemplo: '[Bloqueante, nível 1] O endpoint aceita o id do comprador no corpo sem validar o token: risco de IDOR.'
@@ -2220,6 +2234,7 @@ tecnicas:
     - Meça adoção, tempo de onboarding e resultado
     - Itere com quem usa a plataforma
     resultado_esperado: Tempo de entrega menor e autonomia com guardrails.
+    fonte_ids: [team_topologies]
     status: rascunho
     publico: false
   - id: tec_metricas_dora_e_fluxo
@@ -2292,6 +2307,7 @@ tecnicas:
     - Distribua o esforço e registre o que ficou fora
     - Reavalie após incidente ou mudança
     resultado_esperado: Cobertura proporcional ao risco, com lacuna explícita.
+    fonte_ids: [istqb_ctfl]
     status: rascunho
     publico: false
   - id: tec_equivalence_partitioning
@@ -2310,6 +2326,7 @@ tecnicas:
     - Inclua o caso de limite quando existir
     - Registre a classe coberta por cada teste
     resultado_esperado: Menos casos com cobertura explícita das classes.
+    fonte_ids: [istqb_ctfl]
     status: rascunho
     publico: false
   - id: tec_boundary_value_analysis
@@ -2328,6 +2345,7 @@ tecnicas:
     - Cubra o lado válido e o inválido
     - Combine com partição de equivalência
     resultado_esperado: Defeito de fronteira detectado antes da produção.
+    fonte_ids: [istqb_ctfl]
     status: rascunho
     publico: false
   - id: tec_pairwise_testing
@@ -2472,6 +2490,7 @@ tecnicas:
     - Integre e valide antes da data
     - Trate urgência por fluxo separado
     resultado_esperado: Liberação previsível com escopo claro.
+    fonte_ids: [safe_framework]
     status: rascunho
     publico: false
   - id: tec_tech_radar

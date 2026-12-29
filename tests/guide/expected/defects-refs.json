@@ -107,13 +107,13 @@
    "path": "tecnicas[0].fonte_ids[0]"
   }
  ],
- "fontes.itens": [
+ "fontes.papeis": [
   {
    "code": "REF_QUEBRADA",
    "item_id": "fonte_plantada",
-   "message": "'fonte_plantada' referencia id inexistente 'id_inexistente_xyz' (esperado em itens do guia)",
+   "message": "'fonte_plantada' referencia id inexistente 'id_inexistente_xyz' (esperado em papeis)",
    "nivel": "erro",
-   "path": "fontes[0].itens[0]"
+   "path": "fontes[50].papeis[0]"
   }
  ],
  "ligacoes.demanda_destino": [

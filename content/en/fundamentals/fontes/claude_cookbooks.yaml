@@ -1,0 +1,7 @@
+id: claude_cookbooks
+tipo: fonte-guia
+source_hash: 9690a62536f00563cb8721d29a296f89fa33cbb8936194afb9df61c580df4e36
+nome: Claude Cookbooks
+descricao: "Code notebooks by technique: retrieval with generation, tools, evaluations and cost."
+diferencial: Ready code by technique.
+uso_no_kit: Source of the model evaluation technique.

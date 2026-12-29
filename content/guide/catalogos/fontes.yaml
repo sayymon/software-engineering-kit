@@ -1,1 +1,771 @@
-fontes: []
+# Referências lidas pelo kit e com que ele se compara (spec referencias-e-concorrentes).
+# "citada" sustenta uma nota; "comparacao" mostra onde o kit perde e não sustenta conteúdo.
+fontes:
+  - id: atlassian_team_playbook
+    tipo: guia
+    titulo: "Team Playbook"
+    publicador: "Atlassian"
+    link: https://www.atlassian.com/team-playbook
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [tech_lead, pm]
+    descricao: "Coleção de práticas de time em formato de oficina, com passo a passo."
+    diferencial: "Cada prática vira uma sessão que o time roda no mesmo dia."
+    uso_no_kit: "Referência para escrever como aplicar uma técnica em grupo."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: atlassian_incident_handbook
+    tipo: guia
+    titulo: "Incident Management Handbook"
+    publicador: "Atlassian"
+    link: https://www.atlassian.com/incident-management/handbook
+    consultado_em: 2026-12-04
+    acesso: não verificado
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [sre, suporte]
+    descricao: "Manual de gestão de incidentes de uma empresa de software."
+    diferencial: "Mostra um processo real de ponta a ponta."
+    uso_no_kit: "Comparação com o fluxo de incidente."
+    status_revisao: pendente
+    proxima_revisao: 2027-06-04
+  - id: lennys_newsletter
+    tipo: newsletter
+    titulo: "Lenny's Newsletter"
+    publicador: "Lenny Rachitsky"
+    link: https://www.lennysnewsletter.com/
+    consultado_em: 2026-12-04
+    acesso: não verificado
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [pm]
+    descricao: "Newsletter de produto, crescimento e carreira."
+    diferencial: "Exemplos reais de empresas de produto."
+    uso_no_kit: "Citar só em artigo específico."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: svpg_articles
+    tipo: site
+    titulo: "SVPG, artigos"
+    publicador: "Silicon Valley Product Group"
+    link: https://www.svpg.com/articles/
+    consultado_em: 2026-12-04
+    acesso: não verificado
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [pm]
+    descricao: "Artigos sobre descoberta, estratégia e liderança de produto."
+    diferencial: "Opinião forte sobre times de produto com autonomia e descoberta contínua."
+    uso_no_kit: "Comparação nas técnicas de descoberta."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: shape_up
+    tipo: livro
+    titulo: "Shape Up"
+    publicador: "Basecamp"
+    link: https://basecamp.com/shapeup
+    consultado_em: 2026-12-04
+    edicao: "Edição para a web, sem número"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    papeis: [pm, tech_lead]
+    descricao: "Método de desenvolvimento de produto com apetite, aposta e ciclos de seis semanas."
+    diferencial: "Limita o escopo pelo tempo, e não pela estimativa."
+    uso_no_kit: "Fonte da técnica Shape Up."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: safe_framework
+    tipo: framework
+    titulo: "Scaled Agile Framework"
+    publicador: "Scaled Agile"
+    link: https://framework.scaledagile.com/
+    consultado_em: 2026-12-04
+    edicao: "6.0"
+    acesso: não verificado
+    licenca: "não verificado"
+    papel_no_kit: citada
+    papeis: [rte]
+    descricao: "Modelo para escalar práticas ágeis, com ritos e papéis de programa."
+    diferencial: "Define ritos e papéis para vários times."
+    uso_no_kit: "Fonte dos ritos de escala."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: less_framework
+    tipo: framework
+    titulo: "Large-Scale Scrum (LeSS)"
+    publicador: "The LeSS Company"
+    link: https://less.works/
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    papeis: [rte, tech_lead]
+    descricao: "Framework em que vários times trabalham sobre um backlog único."
+    diferencial: "Alternativa enxuta, com poucas regras."
+    uso_no_kit: "Alternativa nos ritos de escala."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: team_topologies
+    tipo: framework
+    titulo: "Team Topologies, conceitos principais"
+    publicador: "Team Topologies"
+    link: https://teamtopologies.com/key-concepts
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    papeis: [gerente_de_engenharia, arquiteto]
+    descricao: "Quatro tipos de time e três modos de interação entre eles."
+    diferencial: "Dá nome às dependências entre times."
+    uso_no_kit: "Fonte para dependência entre times."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: flight_levels
+    tipo: framework
+    titulo: "Flight Levels"
+    publicador: "Flight Levels"
+    link: https://www.flightlevels.io/
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    papeis: [gerente_de_engenharia, rte]
+    descricao: "Três níveis de organização do trabalho: time, coordenação e estratégia."
+    diferencial: "Liga a estratégia à execução sem impor um framework."
+    uso_no_kit: "Fonte para coordenação entre times."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: pragmatic_engineer
+    tipo: newsletter
+    titulo: "The Pragmatic Engineer"
+    publicador: "Gergely Orosz"
+    link: https://newsletter.pragmaticengineer.com/
+    consultado_em: 2026-12-04
+    acesso: não verificado
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [tech_lead, gerente_de_engenharia]
+    descricao: "Newsletter sobre como empresas de tecnologia trabalham."
+    diferencial: "Relato do mercado atual, com casos nomeados."
+    uso_no_kit: "Citar só em artigo específico, nunca como dado estrutural."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: eng_practices_code_review
+    tipo: guia
+    titulo: "Engineering Practices, Code Review Developer Guide"
+    publicador: "Google"
+    link: https://google.github.io/eng-practices/
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "CC BY 3.0"
+    papel_no_kit: citada
+    papeis: [dev, tech_lead]
+    descricao: "Guia de revisão de código em duas partes, de quem revisa e de quem envia a mudança."
+    diferencial: "Critério claro de aprovação e profundidade por situação."
+    uso_no_kit: "Fonte da técnica de revisão de código."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: thoughtworks_radar
+    tipo: site
+    titulo: "Technology Radar"
+    publicador: "Thoughtworks"
+    link: https://www.thoughtworks.com/radar
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "Todos os direitos reservados"
+    papel_no_kit: comparacao
+    papeis: [arquiteto, tech_lead]
+    descricao: "Retrato semestral e opinativo de técnicas, plataformas, ferramentas e linguagens."
+    diferencial: "Opinião clara, com uma justificativa curta por item."
+    uso_no_kit: "Sinal externo. O texto não é copiado, porque a licença não permite."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: martin_fowler_site
+    tipo: site
+    titulo: "martinfowler.com"
+    publicador: "Martin Fowler"
+    link: https://martinfowler.com/
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    papeis: [arquiteto, dev]
+    descricao: "Artigos sobre arquitetura, refatoração, entrega e testes."
+    diferencial: "Diz com clareza quando não usar cada ideia."
+    uso_no_kit: "Fonte de várias notas de padrões e de entrega."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: azure_architecture_center
+    tipo: guia
+    titulo: "Azure Architecture Center"
+    publicador: "Microsoft"
+    link: https://learn.microsoft.com/en-us/azure/architecture/
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    papeis: [arquiteto, devops]
+    descricao: "Arquiteturas de referência, guias de escolha e padrões de nuvem."
+    diferencial: "Árvores de decisão por tipo de serviço."
+    uso_no_kit: "Fonte de padrões de nuvem."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: aws_well_architected
+    tipo: framework
+    titulo: "AWS Well-Architected Framework"
+    publicador: "Amazon Web Services"
+    link: https://aws.amazon.com/architecture/well-architected/
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [arquiteto, sre]
+    descricao: "Seis pilares para rever uma arquitetura."
+    diferencial: "Revisão periódica com perguntas por pilar e risco marcado."
+    uso_no_kit: "Comparação com as perguntas da raia de arquitetura."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: microservices_io
+    tipo: site
+    titulo: "Microservices.io, linguagem de padrões"
+    publicador: "Chris Richardson"
+    link: https://microservices.io/patterns/
+    consultado_em: 2026-12-04
+    acesso: misto
+    licenca: "não verificado"
+    papel_no_kit: citada
+    papeis: [arquiteto, dev]
+    descricao: "Linguagem de padrões de microsserviços."
+    diferencial: "Encadeia os padrões por problema e consequência."
+    uso_no_kit: "Fonte de notas de padrões distribuídos."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: refactoring_guru
+    tipo: site
+    titulo: "Refactoring.Guru"
+    publicador: "Refactoring.Guru"
+    link: https://refactoring.guru/
+    consultado_em: 2026-12-04
+    acesso: misto
+    licenca: "não verificado"
+    papel_no_kit: citada
+    papeis: [dev]
+    descricao: "Catálogo de refatorações, maus cheiros de código e padrões de projeto."
+    diferencial: "Exemplo visual e código lado a lado."
+    uso_no_kit: "Fonte de notas de padrões de projeto."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: stripe_docs
+    tipo: site
+    titulo: "Stripe Docs"
+    publicador: "Stripe"
+    link: https://docs.stripe.com/
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [dev]
+    descricao: "Documentação organizada pelo que a pessoa quer fazer."
+    diferencial: "Cada página tem uma versão pronta para agentes."
+    uso_no_kit: "Comparação para a documentação do kit."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: roadmap_sh
+    tipo: site
+    titulo: "roadmap.sh"
+    publicador: "roadmap.sh"
+    link: https://roadmap.sh/
+    consultado_em: 2026-12-04
+    acesso: não verificado
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [dev, mentor]
+    descricao: "Roteiros de estudo por papel e por habilidade."
+    diferencial: "Caminho visual para quem está começando."
+    uso_no_kit: "Comparação com as jornadas."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: mdn_web_docs_site
+    tipo: site
+    titulo: "MDN Web Docs"
+    publicador: "Mozilla"
+    link: https://developer.mozilla.org/en-US/
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    papeis: [dev, designer]
+    ferramenta: '[[mdn_web_docs]]'
+    descricao: "Referência de HTML, CSS, JavaScript e APIs da web, com uma área de aprendizado."
+    diferencial: "Referência da web aceita pelo mercado, com compatibilidade de navegadores."
+    uso_no_kit: "Fonte de notas da web."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: freecodecamp_site
+    tipo: curso
+    titulo: "freeCodeCamp"
+    publicador: "freeCodeCamp"
+    link: https://www.freecodecamp.org/
+    consultado_em: 2026-12-04
+    acesso: não verificado
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [dev, mentor]
+    ferramenta: '[[freecodecamp]]'
+    descricao: "Currículo de programação com projetos."
+    diferencial: "Prática guiada por projeto."
+    uso_no_kit: "Conferir antes de citar na trilha do iniciante."
+    status_revisao: pendente
+    proxima_revisao: 2027-06-04
+  - id: data_engineering_zoomcamp
+    tipo: curso
+    titulo: "Data Engineering Zoomcamp"
+    publicador: "DataTalksClub"
+    link: https://github.com/DataTalksClub/data-engineering-zoomcamp
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    papeis: [engenheiro_de_dados]
+    descricao: "Curso de engenharia de dados em sete módulos."
+    diferencial: "Projeto prático de ponta a ponta."
+    uso_no_kit: "Curso para a jornada de dados."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: fundamentals_data_engineering
+    tipo: livro
+    titulo: "Fundamentals of Data Engineering"
+    publicador: "O'Reilly Media"
+    link: https://www.oreilly.com/library/view/fundamentals-of-data/9781098108298/
+    consultado_em: 2026-12-04
+    edicao: "não verificado"
+    acesso: pago
+    licenca: "não verificado"
+    papel_no_kit: citada
+    papeis: [engenheiro_de_dados]
+    descricao: "Livro sobre o ciclo de vida da engenharia de dados."
+    diferencial: "Modelo do ciclo de vida dos dados."
+    uso_no_kit: "O livro ainda não foi lido: conferir antes de citar."
+    status_revisao: pendente
+    proxima_revisao: 2027-06-04
+  - id: ai_engineering_livro
+    tipo: livro
+    titulo: "AI Engineering"
+    publicador: "Chip Huyen"
+    link: https://huyenchip.com/books/
+    consultado_em: 2026-12-04
+    edicao: "2025"
+    acesso: pago
+    licenca: "não verificado"
+    papel_no_kit: citada
+    papeis: [engenheiro_de_ia]
+    descricao: "Livro sobre construir aplicações com modelos de fundação."
+    diferencial: "Trata a avaliação de modelos com método."
+    uso_no_kit: "Fonte da técnica de avaliação de modelos."
+    status_revisao: pendente
+    proxima_revisao: 2027-06-04
+  - id: ministry_of_testing
+    tipo: site
+    titulo: "Ministry of Testing"
+    publicador: "Ministry of Testing"
+    link: https://www.ministryoftesting.com/
+    consultado_em: 2026-12-04
+    acesso: misto
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [qa]
+    descricao: "Comunidade de qualidade com eventos, cursos e certificado."
+    diferencial: "Prática de teste exploratório e comunidade."
+    uso_no_kit: "Comparação nas técnicas de teste."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: istqb_ctfl
+    tipo: norma
+    titulo: "ISTQB Certified Tester Foundation Level, syllabus"
+    publicador: "ISTQB"
+    link: https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    consultado_em: 2026-12-04
+    edicao: "4.0.1"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    papeis: [qa]
+    descricao: "Conteúdo da certificação de entrada em teste."
+    diferencial: "Vocabulário padrão de teste."
+    uso_no_kit: "Fonte de termos de teste."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: google_testing_blog
+    tipo: site
+    titulo: "Google Testing Blog"
+    publicador: "Google"
+    link: https://testing.googleblog.com/
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [qa, dev]
+    descricao: "Artigos curtos sobre teste de software."
+    diferencial: "Dicas curtas que dá para aplicar no mesmo dia."
+    uso_no_kit: "Citar só em artigo específico."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: owasp_top10
+    tipo: norma
+    titulo: "OWASP Top 10"
+    publicador: "OWASP Foundation"
+    link: https://owasp.org/projects/top-ten
+    consultado_em: 2026-12-04
+    edicao: "2025"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    papeis: [seguranca, dev]
+    descricao: "Lista dos riscos de segurança mais críticos em aplicações web."
+    diferencial: "Padrão aceito pelo mercado."
+    uso_no_kit: "Fonte das notas de segurança. ASVS, SAMM e a lista para modelos de linguagem são projetos irmãos."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: nist_ssdf
+    tipo: norma
+    titulo: "Secure Software Development Framework (SP 800-218)"
+    publicador: "NIST"
+    link: https://csrc.nist.gov/projects/ssdf
+    consultado_em: 2026-12-04
+    edicao: "1.1"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    papeis: [seguranca, devops]
+    descricao: "Conjunto de práticas de desenvolvimento seguro."
+    diferencial: "Referência de práticas usada em regulação."
+    uso_no_kit: "Fonte da demanda de segurança."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: microsoft_sdl
+    tipo: guia
+    titulo: "Security Development Lifecycle"
+    publicador: "Microsoft"
+    link: https://www.microsoft.com/en-us/securityengineering/sdl
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [seguranca, dev]
+    descricao: "Ciclo de desenvolvimento seguro com dez práticas."
+    diferencial: "Práticas por fase do ciclo."
+    uso_no_kit: "Comparação com a demanda de segurança."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: snyk_learn
+    tipo: curso
+    titulo: "Snyk Learn"
+    publicador: "Snyk"
+    link: https://learn.snyk.io/
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [seguranca, dev]
+    descricao: "Lições interativas por vulnerabilidade e linguagem. A própria página avisa que sai do ar depois de 2027-01-15."
+    diferencial: "Aprendizado prático por vulnerabilidade."
+    uso_no_kit: "Só histórico: não citar em nota nova."
+    status_revisao: pendente
+    proxima_revisao: 2027-06-04
+  - id: google_sre_livros
+    tipo: livro
+    titulo: "Site Reliability Engineering e Workbook"
+    publicador: "Google"
+    link: https://sre.google/books/
+    consultado_em: 2026-12-04
+    edicao: "2016, 2018"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    papeis: [sre, devops]
+    descricao: "Livros sobre operar serviços confiáveis."
+    diferencial: "Profundidade em objetivo de serviço, orçamento de erro, plantão e aprendizado após falhas."
+    uso_no_kit: "Fonte das técnicas de confiabilidade."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: pagerduty_incident_response
+    tipo: guia
+    titulo: "Incident Response Guide"
+    publicador: "PagerDuty"
+    link: https://docs.pagerduty.com/ops-guides/incident-response-guide
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "Todos os direitos reservados"
+    papel_no_kit: comparacao
+    papeis: [sre, suporte]
+    descricao: "Versão aberta da documentação interna de resposta a incidente de uma empresa."
+    diferencial: "Listas de conferência e papéis prontos para usar."
+    uso_no_kit: "Comparação com o fluxo de incidente. O texto não é copiado."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: incident_io_guide
+    tipo: guia
+    titulo: "Incident Management Guide"
+    publicador: "incident.io"
+    link: https://incident.io/guide
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [sre, suporte]
+    descricao: "Guia de plantão, gravidade, resposta, comunicação e aprendizado."
+    diferencial: "Comunicação durante o incidente e aprendizado com dados."
+    uso_no_kit: "Comparação com o fluxo de incidente."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: statuspage_site
+    tipo: ferramenta
+    titulo: "Statuspage"
+    publicador: "Atlassian"
+    link: https://www.atlassian.com/software/statuspage
+    consultado_em: 2026-12-04
+    acesso: misto
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [suporte, sre]
+    ferramenta: '[[atlassian_statuspage]]'
+    descricao: "Ferramenta de página de status."
+    diferencial: "Modelos de comunicado por fase."
+    uso_no_kit: "Comparação para os comunicados de incidente."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: itil
+    tipo: framework
+    titulo: "ITIL"
+    publicador: "AXELOS"
+    link: https://www.axelos.com/certifications/itil-service-management
+    consultado_em: 2026-12-04
+    acesso: não verificado
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [suporte, sre]
+    descricao: "Framework de gestão de serviços de tecnologia."
+    diferencial: "Vocabulário de mudança, problema e incidente usado em empresas grandes."
+    uso_no_kit: "Comparação de vocabulário. A versão atual ainda não foi confirmada."
+    status_revisao: pendente
+    proxima_revisao: 2027-06-04
+  - id: zendesk_blog
+    tipo: site
+    titulo: "Blog da Zendesk"
+    publicador: "Zendesk"
+    link: https://www.zendesk.com.br/blog/
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [suporte]
+    ferramenta: '[[zendesk]]'
+    descricao: "Artigos de atendimento e base de conhecimento."
+    diferencial: "Visão do atendimento sobre o volume de relatos."
+    uso_no_kit: "Material de fornecedor: não é fonte de técnica."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: dbt_best_practices
+    tipo: guia
+    titulo: "dbt, best practices"
+    publicador: "dbt Labs"
+    link: https://docs.getdbt.com/best-practices
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [engenheiro_de_dados]
+    descricao: "Guias de estrutura e de estilo para projetos de transformação de dados."
+    diferencial: "Convenção concreta de projeto."
+    uso_no_kit: "Citar só em guia prático concreto."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: govuk_design_system
+    tipo: site
+    titulo: "GOV.UK Design System"
+    publicador: "Government Digital Service"
+    link: https://design-system.service.gov.uk/
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "Open Government Licence v3.0"
+    papel_no_kit: citada
+    papeis: [designer, dev]
+    descricao: "Estilos, componentes acessíveis e padrões de tarefa comum."
+    diferencial: "Padrões apoiados em pesquisa com pessoas."
+    uso_no_kit: "Fonte da técnica de teste de acessibilidade."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: nielsen_norman_group
+    tipo: site
+    titulo: "Nielsen Norman Group, artigos"
+    publicador: "Nielsen Norman Group"
+    link: https://www.nngroup.com/articles/
+    consultado_em: 2026-12-04
+    acesso: misto
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [designer, pm]
+    descricao: "Artigos e vídeos de experiência do usuário."
+    diferencial: "Método de teste de usabilidade e heurísticas."
+    uso_no_kit: "Comparação nas técnicas de usabilidade."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: cncf_landscape
+    tipo: comparador
+    titulo: "CNCF Landscape"
+    publicador: "Cloud Native Computing Foundation"
+    link: https://github.com/cncf/landscape
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "Apache-2.0"
+    papel_no_kit: comparacao
+    papeis: [arquiteto, devops]
+    descricao: "Mapa de projetos e produtos nativos de nuvem, gerado de um arquivo aberto."
+    diferencial: "Cobertura ampla, com critério de inclusão público."
+    uso_no_kit: "Descoberta de ferramentas para o catálogo."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: stackshare
+    tipo: comparador
+    titulo: "StackShare"
+    publicador: "StackShare"
+    link: https://stackshare.io/
+    consultado_em: 2026-12-04
+    acesso: não verificado
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [arquiteto]
+    descricao: "Stacks de empresas e comparação de ferramentas."
+    diferencial: "Mostra a stack real por empresa."
+    uso_no_kit: "Conferir se o site segue ativo antes de usar."
+    status_revisao: pendente
+    proxima_revisao: 2027-06-04
+  - id: alternativeto_site
+    tipo: comparador
+    titulo: "AlternativeTo"
+    publicador: "AlternativeTo"
+    link: https://alternativeto.net/
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [dev, pm]
+    ferramenta: '[[alternativeto]]'
+    descricao: "Alternativas a aplicativos indicadas pela comunidade."
+    diferencial: "Entrada pela pergunta \"alternativa a quê?\"."
+    uso_no_kit: "Comparação com o catálogo. A opinião da comunidade não vira evidência."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: g2_site
+    tipo: comparador
+    titulo: "G2"
+    publicador: "G2"
+    link: https://www.g2.com/
+    consultado_em: 2026-12-04
+    acesso: não verificado
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [pm]
+    ferramenta: '[[g2]]'
+    descricao: "Avaliações de software por usuários."
+    diferencial: "Volume de avaliações por categoria."
+    uso_no_kit: "Só sinal, nunca critério de recomendação."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: artificial_analysis_site
+    tipo: comparador
+    titulo: "Artificial Analysis"
+    publicador: "Artificial Analysis"
+    link: https://artificialanalysis.ai/
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [engenheiro_de_ia]
+    ferramenta: '[[artificial_analysis]]'
+    descricao: "Medição de qualidade, velocidade e custo de modelos."
+    diferencial: "Medição independente e repetida, com metodologia publicada."
+    uso_no_kit: "Sinal para comparar modelos, sempre com data."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: hugging_face_site
+    tipo: site
+    titulo: "Hugging Face"
+    publicador: "Hugging Face"
+    link: https://huggingface.co/
+    consultado_em: 2026-12-04
+    acesso: misto
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [engenheiro_de_ia]
+    ferramenta: '[[hugging_face]]'
+    descricao: "Hub de modelos, conjuntos de dados e demonstrações."
+    diferencial: "Cartão do modelo e licença na origem."
+    uso_no_kit: "Leitura de licença de modelos abertos."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: langchain_docs
+    tipo: site
+    titulo: "LangChain, documentação"
+    publicador: "LangChain"
+    link: https://docs.langchain.com/
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [engenheiro_de_ia]
+    ferramenta: '[[langchain]]'
+    descricao: "Documentação de frameworks de agente, com cursos."
+    diferencial: "Tutoriais de agente que dá para executar."
+    uso_no_kit: "Comparação para guias de agentes."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: llamaindex_docs
+    tipo: site
+    titulo: "LlamaIndex, documentação"
+    publicador: "LlamaIndex"
+    link: https://developers.llamaindex.ai/
+    consultado_em: 2026-12-04
+    acesso: não verificado
+    licenca: "não verificado"
+    papel_no_kit: comparacao
+    papeis: [engenheiro_de_ia]
+    ferramenta: '[[llamaindex]]'
+    descricao: "Documentação de um framework de dados para aplicações com modelos de linguagem."
+    diferencial: "Guias de busca com geração de resposta, ainda não conferidos."
+    uso_no_kit: "Conferir antes de citar."
+    status_revisao: pendente
+    proxima_revisao: 2027-06-04
+  - id: claude_cookbooks
+    tipo: guia
+    titulo: "Claude Cookbooks"
+    publicador: "Anthropic"
+    link: https://github.com/anthropics/claude-cookbooks
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "MIT"
+    papel_no_kit: citada
+    papeis: [engenheiro_de_ia, dev]
+    descricao: "Cadernos de código por técnica: busca com geração, ferramentas, avaliações e custo."
+    diferencial: "Código pronto por técnica."
+    uso_no_kit: "Fonte da técnica de avaliação de modelos."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04
+  - id: openai_cookbook
+    tipo: guia
+    titulo: "OpenAI Cookbook"
+    publicador: "OpenAI"
+    link: https://github.com/openai/openai-cookbook
+    consultado_em: 2026-12-04
+    acesso: livre
+    licenca: "MIT"
+    papel_no_kit: citada
+    papeis: [engenheiro_de_ia, dev]
+    descricao: "Código de exemplo e tutoriais, em Python."
+    diferencial: "Exemplos por tarefa."
+    uso_no_kit: "Fonte da técnica de escrita de prompts."
+    status_revisao: revisada
+    proxima_revisao: 2027-06-04

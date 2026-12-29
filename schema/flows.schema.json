@@ -671,6 +671,9 @@
         "destinatarios": {
           "$ref": "#/$defs/IdLista",
           "description": "Papéis que recebem a comunicação: stakeholders, outros times, suporte. Obrigatório na prática para o tipo comunicacao."
+        },
+        "fonte_ids": {
+          "$ref": "#/$defs/IdLista"
         }
       }
     },
@@ -1166,7 +1169,12 @@
         "id",
         "tipo",
         "titulo",
+        "publicador",
         "link",
+        "consultado_em",
+        "acesso",
+        "licenca",
+        "papel_no_kit",
         "status_revisao",
         "proxima_revisao"
       ],
@@ -1177,16 +1185,66 @@
         },
         "tipo": {
           "enum": [
-            "curso",
-            "artigo",
             "livro",
-            "video"
+            "artigo",
+            "curso",
+            "video",
+            "site",
+            "guia",
+            "framework",
+            "norma",
+            "newsletter",
+            "ferramenta",
+            "comparador"
           ]
         },
         "titulo": {
           "$ref": "#/$defs/Texto"
         },
+        "publicador": {
+          "$ref": "#/$defs/Texto"
+        },
         "link": {
+          "$ref": "#/$defs/Texto"
+        },
+        "consultado_em": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "edicao": {
+          "$ref": "#/$defs/Texto"
+        },
+        "acesso": {
+          "enum": [
+            "livre",
+            "pago",
+            "misto",
+            "não verificado"
+          ]
+        },
+        "licenca": {
+          "$ref": "#/$defs/Texto"
+        },
+        "papel_no_kit": {
+          "enum": [
+            "citada",
+            "comparacao"
+          ]
+        },
+        "papeis": {
+          "$ref": "#/$defs/IdLista"
+        },
+        "ferramenta": {
+          "$ref": "#/$defs/Texto"
+        },
+        "descricao": {
+          "type": "string"
+        },
+        "diferencial": {
+          "$ref": "#/$defs/Texto"
+        },
+        "uso_no_kit": {
           "$ref": "#/$defs/Texto"
         },
         "status_revisao": {
@@ -1200,9 +1258,6 @@
           "type": "string",
           "format": "date",
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
-        },
-        "itens": {
-          "$ref": "#/$defs/IdLista"
         },
         "publico": {
           "$ref": "#/$defs/Publico"
@@ -1508,6 +1563,9 @@
         },
         "publico": {
           "$ref": "#/$defs/Publico"
+        },
+        "fonte_ids": {
+          "$ref": "#/$defs/IdLista"
         }
       }
     },

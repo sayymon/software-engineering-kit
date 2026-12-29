@@ -167,6 +167,11 @@ const SCENARIOS: Scenario[] = [
     expect: { glossario: 'fail' },
   },
   {
+    name: 'fonte_ids outside the note and the catalog fails fontes',
+    files: { 'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\npublico: false\nfonte_ids: [sumiu]\n---\nTexto limpo.\n' },
+    expect: { fontes: 'fail' },
+  },
+  {
     name: 'dash and emoji fail estilo',
     files: { 'content/pt-BR/tools/alfa.md': entity('alfa', '', '## \u{1F4DD} Título\nUm \u2014 dois.') },
     expect: { estilo: 'fail' },

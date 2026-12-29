@@ -19,10 +19,13 @@ export const wikilink = z.string().regex(/^\[\[[^[\]\n]+\]\]$/, 'expected a [[wi
 export const wikilinkOrRow = z.string().regex(/^(\[\[[^[\]\n]+\]\]|tabela:[a-z0-9_-]+)$/, 'expected [[wikilink]] or tabela:<id>');
 export const wikilinks = z.array(wikilink);
 
+/** Kinds of source, shared by the inline `fontes` of a note and the catalog of references (spec referencias-e-concorrentes). */
+export const FONTE_TIPOS = ['livro', 'artigo', 'curso', 'video', 'site', 'guia', 'framework', 'norma', 'newsletter', 'ferramenta', 'comparador'] as const;
+
 /** Source shape from the guide `Fonte`. No extra keys are allowed. */
 export const Fonte = z.strictObject({
   id,
-  tipo: z.enum(['livro', 'artigo', 'curso', 'video']),
+  tipo: z.enum(FONTE_TIPOS),
   titulo: text,
   link: text,
   status_revisao: z.enum(['pendente', 'em_revisao', 'revisada']),
