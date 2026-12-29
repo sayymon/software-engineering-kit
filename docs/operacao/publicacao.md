@@ -55,6 +55,7 @@ The release workflow publishes the MCP server package `sek-mcp` (folder `mcp/`) 
 **What every release does**
 - `verify` builds the content assets of the server (manifest, flows and guide per locale, each with its `.sha256`) and the CycloneDX SBOM of the package, and `release` attaches them to the GitHub release.
 - `publish-mcp` runs after `release`, so the assets the package downloads already exist. While `mcp/package.json` has `"private": true` it skips every step. Otherwise it builds the package and publishes it with the version of the tag, using `--tag next` for a pre-release.
+- `publish-registry` runs after `publish-mcp` and lists the version in the official MCP registry as `io.github.sayymon/sek-mcp`, from `mcp/server.json`. It signs in with the OIDC token of the workflow, so there is no secret, and the registry checks `mcpName` of the npm package. A pre-release skips it, and nothing waits for it.
 - `deploy-pages` waits for `publish-mcp`: the site shows the MCP page and the install lines only when the package can be published (`mcpPublicado()`), and never before the package is on npm.
 
 **One-time setup by the owner.** Nothing is needed on GitHub: no secret, no variable. On npm, trusted publishing is set up in the settings of a package that already exists, so the first version goes out by hand:
@@ -72,3 +73,15 @@ The release workflow publishes the MCP server package `sek-mcp` (folder `mcp/`) 
 4. On npmjs.com, open the package, Settings, Trusted publishing, GitHub Actions, and fill in: organization or user `sayymon`, repository `software-engineering-kit`, workflow filename `release.yml`, environment empty. The fields are case sensitive and npm does not check them on save.
 5. Within two days (npm drops a trusted publisher configuration that has not published in that time), merge the pull request that removes `"private": true` from `mcp/package.json` and cut the next release. `publish-mcp` publishes it, and the site starts showing the MCP page.
 6. After that first automatic publication works, set Settings, Publishing access to "Require two-factor authentication and disallow tokens". Trusted publishing keeps working.
+
+## Plugin `sek`
+
+The plugin (`plugins/sek/`) pins an exact `sek-mcp` version, so it moves in a second pull request, after the release:
+
+1. Wait for the release workflow and confirm the version on npm: `curl -fsS https://registry.npmjs.org/sek-mcp/X.Y.Z -o /dev/null`.
+2. Set `sek-mcp@X.Y.Z` in `plugins/sek/.mcp.json` and in `plugins/sek/README.md`.
+3. Raise `version` in `plugins/sek/.claude-plugin/plugin.json`. The plugin has its own version, and people who installed it only get the change when that number goes up.
+4. Run `npm run validate`: the `plugin` check fails when the two files disagree or when the version is newer than the kit.
+5. Open the pull request as `chore(plugin): sek-mcp X.Y.Z`.
+
+Pointing the plugin at a version before it is on npm would break every install made from `main`, so do not merge steps 2 to 5 into the release pull request.
