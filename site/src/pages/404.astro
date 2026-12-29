@@ -6,6 +6,7 @@ import '../common/styles/tokens.css';
 import '../common/styles/global.css';
 import '../common/styles/glass.css';
 import '../common/styles/stage.css';
+import Icones from '../common/components/Icones.astro';
 import { siteBase } from '../common/kit';
 import { makeT } from '../common/i18n';
 
@@ -25,6 +26,7 @@ const pt = textos['pt-BR'];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>{pt.titulo} | {pt.site}</title>
+    <Icones />
   </head>
   <body class="palco-escuro palco-erro">
     <main id="main" class="erro" data-pagefind-ignore>

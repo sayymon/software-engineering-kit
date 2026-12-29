@@ -69,6 +69,8 @@ CI runs all of them on every pull request, plus CodeQL, secret scanning, depende
 
 ## C4 diagrams
 
+Illustrated versions, with the plugin and `sek-mcp`: [diagramas-c4.md](diagramas-c4.md), in Portuguese.
+
 ### Level 1: system context
 
 ```mermaid
