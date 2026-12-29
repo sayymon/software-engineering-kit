@@ -78,7 +78,7 @@ test('sem papel a opção fica desabilitada e vem antes de Texto', async ({ page
   await page.goto('/pt-BR/flows/bug/');
   await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
   await expect(page.locator('#flow-perspectiva option[value="passos"]')).toBeDisabled();
-  await expect(page.locator('#flow-perspectiva option')).toHaveText(['Mermaid', 'Meus passos', 'Fluxo em texto']);
+  await expect(page.locator('#flow-perspectiva option')).toHaveText(['Mermaid', '3D', 'Meus passos', 'Fluxo em texto']);
 });
 
 test('a página do papel lista os passos por demanda e leva ao passo com a lente', async ({ page }) => {
