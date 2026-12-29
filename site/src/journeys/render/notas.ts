@@ -32,12 +32,46 @@ const CAMPOS: Record<string, Campos> = {
   competencia: { facts: ['area', 'meiaVida', 'estudo'], rels: ['habilidades', 'certificacoes'] },
   cargo: { facts: [], rels: ['papeis'] },
   etapa_de_selecao: { facts: [], rels: [] },
+  formacao: {
+    facts: [
+      'nivel',
+      'instituicao',
+      'pais',
+      'modalidade',
+      'idioma',
+      'duracao',
+      'cargaHoraria',
+      'preRequisitos',
+      'oQueEstuda',
+      'paraQuem',
+      'website',
+      'status',
+      'dataVerificacao',
+      'observacoes',
+    ],
+    rels: ['papeis'],
+  },
   ia_no_papel: { facts: [], rels: [] },
 };
 
 function certificacao(ctx: Ctx, page: Page): Html {
   const d = page.entity.data;
   return html`${facts(ctx, d, CAMPOS.certificacao.facts)}${relations(ctx, d, CAMPOS.certificacao.rels)}`;
+}
+
+/** Name of a country or of a language in the language of the reader, from its ISO code. */
+export function nomeDoCodigo(ctx: Ctx, tipo: 'region' | 'language', codigo: string): string {
+  return new Intl.DisplayNames([ctx.locale], { type: tipo }).of(codigo) ?? codigo;
+}
+
+function formacao(ctx: Ctx, page: Page): Html {
+  const d = page.entity.data;
+  const idiomas = (Array.isArray(d.idioma) ? d.idioma : []).map((i) => nomeDoCodigo(ctx, 'language', String(i)));
+  return html`<p class="muted">${ctx.t('formacao.aviso')}</p>${facts(
+    ctx,
+    { ...d, pais: nomeDoCodigo(ctx, 'region', String(d.pais)), idioma: idiomas.join(', ') },
+    CAMPOS.formacao.facts,
+  )}${relations(ctx, d, CAMPOS.formacao.rels)}`;
 }
 
 function jornada(ctx: Ctx, page: Page): Html {
@@ -231,6 +265,7 @@ function etapaDeSelecao(ctx: Ctx, page: Page): Html {
 
 export const NOTAS_JOURNEYS: NotasPorTipo = {
   certificacao: { campos: CAMPOS.certificacao, corpo: certificacao },
+  formacao: { campos: CAMPOS.formacao, corpo: formacao },
   jornada: { campos: CAMPOS.jornada, corpo: jornada },
   competencia: { campos: CAMPOS.competencia, corpo: competencia },
   cargo: { campos: CAMPOS.cargo, corpo: cargo },

@@ -1,0 +1,22 @@
+id: puc_sp_mba_engenharia_de_software
+tipo: formacao
+nome: "MBA em Engenharia de Software (PUC-SP)"
+descricao: "MBA on-line ao vivo, baseado em projetos, sobre práticas ágeis, testes, DevOps e os desafios da IA."
+publico: false
+papeis:
+  - "[[dev|Dev]]"
+  - "[[tech_lead|Tech Lead]]"
+nivel: especializacao
+instituicao: "[[puc_sp|PUC-SP]]"
+pais: BR
+modalidade: [online_ao_vivo]
+idioma: [pt]
+duracao: "12 meses"
+cargaHoraria: "360 horas"
+preRequisitos: "Curso superior na área de tecnologia, ou em outra área com experiência em desenvolvimento de software"
+oQueEstuda: "Práticas ágeis, desenvolvimento orientado a testes, DevOps, sistemas baseados em agentes e aprendizado de máquina"
+paraQuem: "Profissionais de computação que querem atualizar métodos, tecnologia e processo"
+website: https://www.pucsp.br/pos-graduacao/especializacao-mba/mba-em-engenharia-de-software
+status: ativa
+dataVerificacao: 2026-12-29
+observacoes: "O certificado exige nota mínima 7,0 e 75% de frequência."

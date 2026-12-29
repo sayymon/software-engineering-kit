@@ -23,6 +23,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const content = `${root}content`;
 /** One note per file: the total comes from the folder, so a new lot of certifications does not touch this test. */
 const certificacoes = readdirSync(`${content}/pt-BR/certifications`).filter((f) => f.endsWith('.md')).length;
+const formacoes = readdirSync(`${content}/pt-BR/journeys/formacao`).filter((f) => f.endsWith('.yaml')).length;
 const ctxOf = (locale: 'pt-BR' | 'en'): Ctx => {
   const index = new SiteIndex(locale, loadContent(content, locale).entities);
   return {
@@ -115,8 +116,8 @@ describe('Area Jornadas_e_Competencias (Requirement 12)', () => {
   it('carries the searchable text and the counts the island reads, in both locales', () => {
     for (const locale of ['pt-BR', 'en'] as const) {
       const page = String(renderJourneys(ctxOf(locale)));
-      expect((page.match(/data-jornadas-item /g) ?? []).length, locale).toBe(122 + certificacoes);
-      expect((page.match(/data-jornadas-count/g) ?? []).length, locale).toBe(6);
+      expect((page.match(/data-jornadas-item /g) ?? []).length, locale).toBe(122 + certificacoes + formacoes);
+      expect((page.match(/data-jornadas-count/g) ?? []).length, locale).toBe(7);
       // Normalized: no accents, lower case.
       expect(page).toContain('data-q="aws certified cloud practitioner (clf-c02)');
     }
@@ -133,6 +134,34 @@ describe('Area Jornadas_e_Competencias (Requirement 12)', () => {
   });
 });
 
+describe('Formação (spec formacao-e-certificacoes)', () => {
+  it('lists the courses by level, with the institution, the country in the language of the page and the filter values', () => {
+    for (const [locale, pais, nivel] of [
+      ['pt-BR', 'Estados Unidos', 'Mestrado'],
+      ['en', 'United States', 'Master&#39;s degree'],
+    ] as const) {
+      const page = String(renderJourneys(ctxOf(locale)));
+      expect(page.match(/data-tipo="formacao"/g), locale).toHaveLength(formacoes);
+      expect(page).toContain('data-nivel="mestrado" data-pais="US" data-modalidade="online"');
+      expect(page).toContain(pais);
+      expect(page).toMatch(new RegExp(`<h3>${nivel.replace('&#39;', "(&#39;|')")} <span class="count">`));
+    }
+  });
+
+  it('every course points to an institution of the kit and never shows a price', () => {
+    for (const f of ctxOf('pt-BR').index.ofTipo('formacao')) {
+      const inst = String(f.entity.data.instituicao).match(/\[\[([^|\]]+)/)![1]!;
+      expect(
+        ctxOf('pt-BR')
+          .index.ofTipo('empresa')
+          .some((e) => e.id === inst),
+        f.id,
+      ).toBe(true);
+      expect(JSON.stringify(f.entity.data), f.id).not.toMatch(/R\$|US\$/);
+    }
+  });
+});
+
 describe('jornadas layers helpers', () => {
   it('keeps the layers of the site unchanged (the Area is presentation only)', () => {
     expect(SITE_LAYERS).toContain('journeys');
@@ -145,7 +174,10 @@ describe('Jornadas cards (spec palco-nas-paginas, Requirement 4)', () => {
   const html = String(renderJourneys(ctx));
 
   it('keeps the island hooks on every item', () => {
-    const total = ['jornada', 'competencia', 'certificacao', 'cargo', 'etapa_de_selecao', 'ia_no_papel'].reduce((n, t) => n + ctx.index.ofTipo(t).length, 0);
+    const total = ['jornada', 'competencia', 'certificacao', 'formacao', 'cargo', 'etapa_de_selecao', 'ia_no_papel'].reduce(
+      (n, t) => n + ctx.index.ofTipo(t).length,
+      0,
+    );
     expect(html.match(/data-jornadas-item/g)).toHaveLength(total);
   });
 

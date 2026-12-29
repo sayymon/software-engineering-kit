@@ -1,0 +1,19 @@
+id: usp_ime_ciencia_da_computacao
+tipo: formacao
+nome: "Bacharelado em Ciência da Computação (IME-USP)"
+descricao: "Bacharelado que une teoria da computação e prática de desenvolvimento, com primeira turma formada em 1974."
+publico: false
+nivel: graduacao
+instituicao: "[[usp|Universidade de São Paulo (USP)]]"
+pais: BR
+modalidade: [presencial]
+idioma: [pt]
+duracao: "4 anos"
+cargaHoraria: "não verificado"
+preRequisitos: "não verificado"
+oQueEstuda: "Computação, com desenvolvimento de software, bancos de dados e disciplinas optativas para aprofundar uma área"
+paraQuem: "Quem quer base ampla em computação, para o mercado ou para a pesquisa"
+website: https://www.ime.usp.br/bcc/
+status: ativa
+dataVerificacao: 2026-12-29
+observacoes: "A página informa 60 vagas por ano, no período diurno. A modalidade presencial foi deduzida do turno, porque a página não a escreve."

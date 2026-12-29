@@ -36,6 +36,7 @@ export const AREA_DE_TIPO: Record<string, Area> = {
   ia_no_papel: 'journeys',
   etapa_de_selecao: 'journeys',
   certificacao: 'journeys',
+  formacao: 'journeys',
 };
 
 /** Area of an entity page, by tipo (default Catalogo). */
