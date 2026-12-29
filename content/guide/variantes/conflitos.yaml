@@ -1,4 +1,4 @@
-# O que vale quando duas opções mudam quem faz o mesmo passo. O validador exige uma regra para cada encontro.
+# O que vale quando duas opções mudam quem faz o mesmo passo, ou quando uma tira o passo que a outra usa. O validador exige uma regra para cada encontro.
 conflitos_de_variantes:
 - id: agentes_e_dados
   opcoes: ['modo_ia:agent_driven', 'camada:dados']
@@ -20,3 +20,61 @@ conflitos_de_variantes:
   texto: Engenharia de dados e DevOps respondem cada um pela sua parte
   motivo: São duas competências diferentes na mesma demanda.
   fontes: [tec_matriz_de_alocacao]
+- id: bug_t1_agentes_e_dados
+  opcoes: ['modo_ia:agent_driven', 'camada:dados']
+  passo: bug_cor_t1
+  texto: O agente investiga e corrige, e engenharia de dados confirma
+  papel: engenheiro_de_dados
+  motivo: O agente escreve, mas quem conhece o dado responde pela causa.
+  fontes: [tec_matriz_de_alocacao]
+- id: bug_t1_agentes_e_infraestrutura
+  opcoes: ['modo_ia:agent_driven', 'camada:infraestrutura']
+  passo: bug_cor_t1
+  texto: O agente investiga e corrige, e DevOps confirma
+  papel: devops
+  motivo: O agente escreve, mas quem conhece o ambiente responde pela causa.
+  fontes: [tec_matriz_de_alocacao]
+- id: bug_t1_dados_e_infraestrutura
+  opcoes: ['camada:dados', 'camada:infraestrutura']
+  passo: bug_cor_t1
+  texto: Engenharia de dados e DevOps respondem cada um pela sua parte
+  motivo: São duas competências diferentes no mesmo defeito.
+  fontes: [tec_matriz_de_alocacao]
+- id: bug_t2_agentes_e_dados
+  opcoes: ['modo_ia:agent_driven', 'camada:dados']
+  passo: bug_cor_t2
+  texto: O agente investiga e corrige, e engenharia de dados confirma
+  papel: engenheiro_de_dados
+  motivo: O agente escreve, mas quem conhece o dado responde pela causa.
+  fontes: [tec_matriz_de_alocacao]
+- id: bug_t2_agentes_e_infraestrutura
+  opcoes: ['modo_ia:agent_driven', 'camada:infraestrutura']
+  passo: bug_cor_t2
+  texto: O agente investiga e corrige, e DevOps confirma
+  papel: devops
+  motivo: O agente escreve, mas quem conhece o ambiente responde pela causa.
+  fontes: [tec_matriz_de_alocacao]
+- id: bug_t2_dados_e_infraestrutura
+  opcoes: ['camada:dados', 'camada:infraestrutura']
+  passo: bug_cor_t2
+  texto: Engenharia de dados e DevOps respondem cada um pela sua parte
+  motivo: São duas competências diferentes no mesmo defeito.
+  fontes: [tec_matriz_de_alocacao]
+- id: antes_de_publicar_e_volta_no_mobile
+  opcoes: ['origem_do_defeito:antes_de_publicar', 'camada:mobile']
+  passo: bug_tri_t9
+  texto: O passo sai, porque nenhuma versão com o defeito chegou à loja
+  motivo: Só há o que conter depois de publicar.
+  fontes: [criar_app_mobile]
+- id: antes_de_publicar_e_hotfix_no_mobile
+  opcoes: ['origem_do_defeito:antes_de_publicar', 'camada:mobile']
+  passo: bug_tri_t6
+  texto: O passo sai, e a correção segue na próxima versão da loja
+  motivo: Hotfix é para defeito já publicado.
+  fontes: [tec_hotfix]
+- id: antes_de_publicar_e_volta_na_infraestrutura
+  opcoes: ['origem_do_defeito:antes_de_publicar', 'camada:infraestrutura']
+  passo: bug_tri_t9
+  texto: O passo sai, porque a mudança ainda não foi aplicada em produção
+  motivo: Só há o que reverter depois de aplicar.
+  fontes: [tec_rollback]

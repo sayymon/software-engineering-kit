@@ -33,6 +33,15 @@ test.describe('tela larga', () => {
     await expect(page.locator('svg[data-marca-do-teste]')).toHaveCount(1);
   });
 
+  test('no bug achado antes de publicar, saem o incidente, a volta e o hotfix, e a regra do encontro aparece', async ({ page }) => {
+    await abrir(page, '/pt-BR/flows/bug/#view=raia:bug_tri&persp=mermaid&var=origem_do_defeito:antes_de_publicar,camada:mobile');
+    await expect(menu(page).locator('[data-variantes-resumo]')).toHaveText('70 de 75 passos ficam no fluxo.');
+    await expect(menu(page).locator('[data-conflito="corte"]').first()).toContainText('O passo sai');
+    await page.goto('/en/flows/bug/#view=raia:bug_tri&persp=mermaid');
+    await pronto(page);
+    await expect(menu(page).getByRole('combobox', { name: 'Where the defect showed up' })).toBeVisible();
+  });
+
   test('nenhum :has() observa um ancestral do desenho por causa do menu: cada peça do Mermaid o reavaliaria', async ({ page }) => {
     await abrir(page);
     const regras = await page.evaluate(() => {

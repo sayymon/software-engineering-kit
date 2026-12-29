@@ -121,13 +121,14 @@ export function applyVariants(
     for (const i of result.complementos.get(id) ?? []) lines.push(`- Add (${from(i.origens)}): ${where(id)}: ${i.texto}. Why: ${i.motivo}${sources(i.fontes)}`);
     for (const i of result.mudancas.get(id) ?? []) lines.push(`- Change (${from(i.origens)}): ${where(id)}: ${i.texto}. Why: ${i.motivo}${sources(i.fontes)}`);
   }
-  for (const c of result.conflitos) lines.push(`- Choices meet (${from(c.opcoes)}): ${where(c.passo)}. ${meeting(c)}`);
+  for (const c of result.conflitos) lines.push(`- Choices meet (${from(c.opcoes)}): ${where(c.passo)}. ${meeting(c, variants.conflitos)}`);
   if (lines.length > MAX_LINES) lines.splice(MAX_LINES, lines.length, `- (${lines.length - MAX_LINES} more changes; the page of the demand shows them all.)`);
   return { result, chosen, ignored, lines };
 }
 
-function meeting(c: Conflito): string {
+function meeting(c: Conflito, rules: readonly RegraDeConflito[]): string {
   if (c.regra === undefined) return 'They do not fit together here: ask the user to decide.';
   if (c.tipo === 'papel') return 'Both change who does the step; the combined rule above holds.';
+  if (c.tipo === 'corte') return `The step leaves. ${rules.find((r) => r.id === c.regra)?.texto ?? ''}.`;
   return 'One of them needs this step or this exit, so it stays.';
 }

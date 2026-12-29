@@ -143,6 +143,7 @@ export const CHAVES_DO_CLIENTE = [
   'flow.conflito.resposta',
   'flow.conflito.mantido',
   'flow.conflito.corte',
+  'flow.conflito.corte.regra',
   'flow.conflito.papel',
   'flow.menu.recolher',
   'flow.menu.configurar',
