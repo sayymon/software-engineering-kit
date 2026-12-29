@@ -8,7 +8,7 @@ import { GuiaApiSchema } from '@lib/common/guia/indice';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
-import { CatalogoApiSchema, CategoriasApiSchema, FacetasApiSchema } from '@lib/catalog/api';
+import { CatalogoApiSchema, CategoriasApiSchema, FacetasApiSchema, ModelosApiSchema } from '@lib/catalog/api';
 import { GraphApiSchema, IndexApiSchema } from '@lib/common/api';
 import { FatosSchema } from '@lib/experience/ecosystem/fatos';
 import { PayloadSchema, ShardSchema } from '@lib/experience/ecosystem/payload';
@@ -31,6 +31,7 @@ export const ENDPOINTS_DA_API: readonly EndpointDaApi[] = [
   { nome: 'catalog', versao: 1, caminho: 'catalog.json', schema: CatalogoApiSchema },
   { nome: 'facets', versao: 1, caminho: 'facets.json', schema: FacetasApiSchema },
   { nome: 'categorias', versao: 1, caminho: 'categorias.json', schema: CategoriasApiSchema },
+  { nome: 'modelos', versao: 1, caminho: 'ai/modelos.json', schema: ModelosApiSchema },
   { nome: 'guia', versao: 1, caminho: 'guia.json', schema: GuiaApiSchema },
   { nome: 'glossario', versao: 1, caminho: 'glossario.json', schema: GlossarioApiSchema },
   { nome: 'flow-graph', versao: 1, caminho: 'flows/*.graph.json', schema: ModeloDeGrafo },

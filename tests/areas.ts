@@ -30,7 +30,7 @@ export const AREAS_DE_TESTE = {
       'tests/site/catalog-api.test.ts',
       'tests/decisor.test.ts',
     ],
-    browser: ['catalogo-area.spec.ts', 'atalho.spec.ts'],
+    browser: ['catalogo-area.spec.ts', 'atalho.spec.ts', 'comparar-modelos.spec.ts'],
   },
   flows: {
     descricao: 'Contexto flows: cena, página de demanda, diagrama, modal de playbook e Mermaid',
@@ -52,6 +52,7 @@ export const AREAS_DE_TESTE = {
       'demanda.spec.ts',
       'flow-ilha.spec.ts',
       'contexto.spec.ts',
+      'plantao.spec.ts',
       'link-da-configuracao.spec.ts',
       'menu-da-demanda.spec.ts',
       'variantes.spec.ts',

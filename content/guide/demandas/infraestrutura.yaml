@@ -6,6 +6,8 @@ demandas:
     sigla: inf
     publico: false
     desfecho_principal: inf_orq_e1
+    # Sem a volta por drift, que não descreve mudança nova.
+    caminho_passa_por: [inf_pla_t1]
     eixos_aceitos: [modo_ia]
     estrategia_de_branch:
       porque: "A mudança de infraestrutura entra como código: o plano é revisado no PR e aplicado a partir da main."
@@ -38,10 +40,10 @@ artefatos:
     publico: false
   - id: plano_de_mudanca
     nome: Plano de mudança
-    descricao: Serviços afetados, janela de execução, passos para voltar e o que conferir depois de aplicar, com o resultado esperado
+    descricao: Serviços afetados, janela de execução, passos e critério para voltar, indicadores e tempo de observação depois de aplicar
     tipo: documento
     subtipo: plano
-    exemplo: Afeta pedidos e relatórios; janela de baixo tráfego às 4h; rollback volta a configuração anterior em 5 minutos; depois de aplicar, a simulação tem de ficar vazia e a réplica saudável
+    exemplo: "Afeta pedidos e relatórios; janela às 4h; volta em 5 minutos se os erros passarem de 1% por 5 minutos; observar por 30 minutos; a simulação tem de ficar vazia"
     status: rascunho
     publico: false
 raias:
@@ -58,6 +60,7 @@ raias:
     demanda: infraestrutura
     responsabilidade: Descrever a mudança como código, avaliar o impacto e definir janela e rollback
     cor: '#332288'
+    entradas: [registro_de_drift]
     status: rascunho
     publico: false
   - id: inf_ver
@@ -75,10 +78,45 @@ decisoes:
     rotulo: 'Iniciar: plano da mudança de infraestrutura'
     condicao: ''
     proximo:
-      - para: inf_pla_t1
+      - para: inf_pla_g5
         condicao: ''
     estado: {}
     playbook: pb_inf_pla_s0
+    status: rascunho
+    publico: false
+  - id: inf_pla_g5
+    raia: inf_pla
+    tipo: bifurcacao
+    rotulo: "A demanda nasceu de uma diferença entre o código e o ambiente (drift)?"
+    condicao: "A demanda nasceu de uma diferença entre o código e o ambiente (drift)?"
+    proximo:
+    - para: inf_pla_g6
+      condicao: "sim, alguém mudou o ambiente por fora do código"
+    - para: inf_pla_t1
+      condicao: "não, nasceu de uma necessidade"
+    estado: {}
+    entradas: [registro_de_drift]
+    papel: devops
+    apoio: [sre]
+    playbook: pb_inf_pla_g5
+    status: rascunho
+    publico: false
+  - id: inf_pla_g6
+    raia: inf_pla
+    tipo: bifurcacao
+    rotulo: "A mudança manual foi intencional e deve ficar?"
+    condicao: "A mudança manual foi intencional e deve ficar?"
+    proximo:
+    - para: inf_pla_t1
+      condicao: "sim, trazer para o código"
+    - para: inf_pla_g1
+      condicao: "não, desfazer: simular o código atual, sem alterar nada nele"
+    estado: {}
+    entradas: [registro_de_drift]
+    papel: devops
+    apoio: [sre]
+    consultado: [seguranca]
+    playbook: pb_inf_pla_g6
     status: rascunho
     publico: false
   - id: inf_pla_t1
@@ -669,8 +707,20 @@ decisoes:
     publico: false
 playbooks:
   - id: pb_inf_pla_s0
-    exemplo: "A raia Plano da mudança de infraestrutura começa; o primeiro passo é «Descrever a mudança como infraestrutura como código»."
+    exemplo: "A raia Plano da mudança de infraestrutura começa; o primeiro passo é a decisão «A demanda nasceu de uma diferença entre o código e o ambiente (drift)?»."
     resumo: 'Início da raia Plano da mudança de infraestrutura. Responsabilidade: descrever a mudança como código, avaliar o impacto e definir janela e rollback.'
+    status: rascunho
+    publico: false
+  - id: pb_inf_pla_g5
+    exemplo: "A simulação de rotina achou uma regra de rede que não está no código: «sim» leva a «A mudança manual foi intencional e deve ficar?». Um pedido de fila nova é «não» e segue para a descrição da mudança."
+    resumo: "Uma demanda de infraestrutura pode nascer de uma necessidade ou de algo que mudou no ambiente sem passar pelo código. As duas pedem plano; muda o ponto de partida."
+    tecnicas: [tec_deteccao_de_drift]
+    status: rascunho
+    publico: false
+  - id: pb_inf_pla_g6
+    exemplo: "O aumento de memória feito à mão no incidente de ontem ainda é preciso: «sim» leva o valor para o código. A regra de rede aberta para um teste não é: «não» simula o código atual, que a remove."
+    resumo: "Pergunte a quem mudou antes de desfazer: a mudança pode ser o que mantém o serviço de pé. Se ninguém sabe quem mudou, avise a segurança."
+    tecnicas: [tec_deteccao_de_drift]
     status: rascunho
     publico: false
   - id: pb_inf_pla_t1

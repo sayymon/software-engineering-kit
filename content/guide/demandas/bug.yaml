@@ -2348,7 +2348,7 @@ decisoes:
       origem_escape: observabilidade
       acao_preventiva: alerta_slo
     entradas: [analise_de_escape]
-    saidas: [alerta_e_slo]
+    saidas: [alerta_e_slo, politica_de_orcamento_de_erro]
     subtarefas:
       - id: bug_pre_t5_st1
         categorias_ferramenta: [cf_observabilidade]
@@ -2364,6 +2364,20 @@ decisoes:
             uso: obrigatoria
             porque: "o time sabe antes do cliente"
         exemplo: "Alerta quando a taxa de erro do checkout com cupom passa de 0,5% em 5 minutos."
+        status: rascunho
+      - id: bug_pre_t5_st2
+        categorias_ferramenta: [cf_observabilidade]
+        rotulo: "Combinar o que acontece quando o orçamento de erro acaba"
+        papel: sre
+        apoio: [tech_lead]
+        consultado: [pm]
+        entradas: [alerta_e_slo]
+        saidas: [politica_de_orcamento_de_erro]
+        tecnicas:
+          - tecnica: tec_error_budget
+            uso: obrigatoria
+            porque: "a regra combinada antes evita discutir no dia se a entrega para"
+        exemplo: "Com o orçamento esgotado, só entram correções urgentes e de segurança; quem desempata é o gerente de engenharia."
         status: rascunho
     playbook: pb_bug_pre_t5
     layout:

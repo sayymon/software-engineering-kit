@@ -3,6 +3,7 @@
 // responsabilidade, playbooks and the build, buy or subscribe table read from the guide.
 import type { Page } from '@lib/kit';
 import { declaradoNaDemanda } from '@lib/flows/caminho';
+import { rotaDoPlantao, temPlantao } from './plantao';
 import { gerarGrafo, textoAcessivel } from '@lib/flows/graph';
 import { type Html, html, juntar } from '../../common/render/html';
 import { type Ctx, anchor, label, rotulo, section, dl, val } from '../../common/render/util';
@@ -452,10 +453,12 @@ export function renderDemand(ctx: Ctx, page: Page): { html: Html; diagrams: numb
   // The page is the diagram (spec fluxo-de-demanda): the text flow, the lanes table, the playbooks, the roles and the matrix
   // left the page, since the task panel shows each step with its roles and the "Texto" perspective reads the flow as text.
   const diagrama = !library && raias.length > 0 ? ilhaDoDiagrama(ctx, page, raias) : null;
-  const corpo = html`${library ? null : chipsDaHierarquia(ctx, page.id)}${dl([
-    [label(ctx, 'sigla'), val(ctx, d.sigla)],
-    [ctx.t('col.nodes'), html`${decisoes.length}`],
-    [ctx.t('col.lanes'), html`${raias.length}`],
-  ])}${section(ctx.t('s.diagrams'), diagrama ? html`<p class="muted">${ctx.t('s.diagrams.hint')}</p>${diagrama}` : html``, 'diagrams')}${iaDosPapeis(ctx, decisoes)}`;
+  const corpo = html`${library ? null : chipsDaHierarquia(ctx, page.id)}${temPlantao(page) && html`<p><a class="glass-btn" href="${ctx.href(rotaDoPlantao(page))}">${ctx.t('plantao.titulo')}</a></p>`}${dl(
+    [
+      [label(ctx, 'sigla'), val(ctx, d.sigla)],
+      [ctx.t('col.nodes'), html`${decisoes.length}`],
+      [ctx.t('col.lanes'), html`${raias.length}`],
+    ],
+  )}${section(ctx.t('s.diagrams'), diagrama ? html`<p class="muted">${ctx.t('s.diagrams.hint')}</p>${diagrama}` : html``, 'diagrams')}${iaDosPapeis(ctx, decisoes)}`;
   return { html: corpo, diagrams: 0, flow: diagrama !== null };
 }

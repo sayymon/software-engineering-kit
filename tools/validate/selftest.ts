@@ -76,6 +76,24 @@ const SCENARIOS: Scenario[] = [
     expect: { precos: 'fail' },
   },
   {
+    name: 'measured latency of a note that is not a model fails medicoes',
+    files: {
+      'content/pt-BR/tools/alfa.md': entity('alfa'),
+      'content/data/medicoes/alfa.yaml':
+        'modelo: alfa\nmedicoes:\n- provedor: varios\n  ttftMs: 500\n  percentil: p50\n  metodo: x\n  quemMediu: X\n  licenca: CC BY 4.0\n  fonte: https://x.dev/p\n  data: 2026-11-21\n',
+    },
+    expect: { medicoes: 'fail' },
+  },
+  {
+    name: 'measured latency without a number fails medicoes',
+    files: {
+      'content/pt-BR/tools/alfa.md': entity('alfa'),
+      'content/data/medicoes/m.yaml':
+        'modelo: m\nmedicoes:\n- provedor: varios\n  # sem número\n  percentil: p50\n  metodo: x\n  quemMediu: X\n  licenca: CC BY 4.0\n  fonte: https://x.dev/p\n  data: 2026-11-21\n',
+    },
+    expect: { medicoes: 'fail' },
+  },
+  {
     name: 'highlight pointing to a note that is not a category fails destaques',
     files: {
       'content/pt-BR/tools/alfa.md': entity('alfa'),

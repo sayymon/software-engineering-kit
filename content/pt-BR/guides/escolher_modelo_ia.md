@@ -191,7 +191,7 @@ nos:
     retorno: api_de_topo
     saida:
       tipo: comprar
-      justificativa: Para raciocínio com dados não sensíveis e qualidade máxima, a API paga por token dá acesso ao modelo com melhor pontuação verificada nos benchmarks de raciocínio, e os campos precoSaidaUSD e contextoTokens mostram o custo por tarefa.
+      justificativa: Para raciocínio com dados não sensíveis e qualidade máxima, a API paga por token dá acesso ao modelo com melhor resultado independente em raciocínio, e a comparação de modelos separa esse resultado do que o fornecedor declara. Os campos precoSaidaUSD e contextoTokens mostram o custo por tarefa.
       eixos:
         - prazo_entrega
         - lock_in
@@ -234,7 +234,7 @@ nos:
     retorno: codigo_agentico
     saida:
       tipo: assinar
-      justificativa: Em programação agêntica a escolha segue o melhor resultado verificado em benchmarks de código, como Terminal-Bench 2.0, entre modelos com disponibilidade assinatura, e a assinatura entrega valor no mesmo dia.
+      justificativa: Em programação agêntica a escolha parte do melhor resultado em benchmarks de código, com preferência para o independente, entre modelos com disponibilidade assinatura, e a assinatura entrega valor no mesmo dia.
       eixos:
         - prazo_entrega
         - orcamento

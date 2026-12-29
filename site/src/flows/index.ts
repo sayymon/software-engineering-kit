@@ -5,4 +5,5 @@ export * from './render/flow';
 export * from './render/api';
 export { matrizDePapeis } from './render/papel';
 export { cicloDoPrograma } from './render/ritos';
+export { renderPlantao, rotaDoPlantao, temPlantao } from './render/plantao';
 export { NOTAS_FLOWS } from './render/notas';

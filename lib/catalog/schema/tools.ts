@@ -151,15 +151,25 @@ export const Modelo = z.strictObject({
 });
 export const MODELO_TRANSLATABLE = [...BASE_TRANSLATABLE] as const;
 
-const resultado = z.strictObject({
-  modelo: wikilink,
-  valor: numberOrUnverified,
-  unidade: z.string().optional(),
-  origem: z.enum(['autodeclarado-fornecedor', 'tabela-oficial-benchmark', 'leaderboard-oficial', 'artigo', 'terceiro-independente', NAO_VERIFICADO]),
-  fonte: z.string(),
-  data: z.string(),
-  nota: z.string().optional(),
-});
+const resultado = z
+  .strictObject({
+    modelo: wikilink,
+    valor: numberOrUnverified,
+    unidade: z.string().optional(),
+    origem: z.enum(['autodeclarado-fornecedor', 'tabela-oficial-benchmark', 'leaderboard-oficial', 'artigo', 'terceiro-independente', NAO_VERIFICADO]),
+    /** Who ran the test. Required when the origin is an article. */
+    quemMediu: z.string().optional(),
+    /** Exact model version and effort that was tested, as the source writes it. */
+    configuracao: z.string().optional(),
+    /** Standard error, in the unit of `valor`. */
+    erroPadrao: z.number().nonnegative().optional(),
+    /** Day of the run; `data` is the day the kit read the source. */
+    medidoEm: isoDate.optional(),
+    fonte: z.string(),
+    data: z.string(),
+    nota: z.string().optional(),
+  })
+  .refine((r) => r.origem !== 'artigo' || Boolean(r.quemMediu), { path: ['quemMediu'], message: 'a result from an article says who measured it' });
 
 export const Benchmark = z.strictObject({
   ...baseShape,
@@ -177,6 +187,8 @@ export const Benchmark = z.strictObject({
   funcionalidadesMedidas: wikilinks.optional(),
   casosDeUso: wikilinks.optional(),
   modelosAvaliados: wikilinks.optional(),
+  /** Two results closer than this are a tie. */
+  margem: z.strictObject({ pontos: z.number().positive(), fonte: z.string(), data: isoDate }).optional(),
   resultados: z.array(resultado).optional(),
 });
 export const BENCHMARK_TRANSLATABLE = [...BASE_TRANSLATABLE, 'avalia', 'metodo', 'metrica', 'escala', 'limitacoes', 'contaminacao'] as const;

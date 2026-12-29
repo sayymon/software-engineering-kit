@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
 // One route for every page of a locale: entity pages and the generated listings (see render/routes.ts).
+import { aberturaDosModelos } from '../../catalog';
 import Base from '../../layouts/Base.astro';
 import { buildLocales, ctxFor, redirecionamentos, siteIndex } from '../../common/kit';
 import { areaDeRota, rotasDeRedirecionamento, siteRoutes } from '../../common/render/routes';
@@ -23,7 +24,7 @@ const locale = Astro.params.locale as 'pt-BR' | 'en';
 const { route } = Astro.props;
 const ctx = ctxFor(locale);
 // What a listing shows before its cards.
-const ABERTURAS: Record<string, typeof matrizDePapeis> = { 'flows/papeis': matrizDePapeis, 'flows/ritos': cicloDoPrograma };
+const ABERTURAS: Record<string, typeof matrizDePapeis> = { 'flows/papeis': matrizDePapeis, 'flows/ritos': cicloDoPrograma, 'ai/models': aberturaDosModelos };
 let html = '';
 let title = '';
 let description = '';

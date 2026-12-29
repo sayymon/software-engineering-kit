@@ -91,7 +91,7 @@ variaveis:
     exemplo: "sim (falta decidir a regra de acúmulo de cupons)"
     tipo: booleano
     status: rascunho
-  - id: estrutura_time
+  - id: modelo_de_plantao
     nome: "Modelo de plantão"
     descricao: "Modelo de plantão e comando do time dono do serviço"
     exemplo: "you_build_you_run"

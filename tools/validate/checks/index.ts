@@ -16,7 +16,9 @@ import { ids } from './ids';
 import { idsLock } from './ids-lock';
 import { licenses } from './licenses';
 import { links } from './links';
+import { medicoes } from './medicoes';
 import { nivel } from './nivel';
+import { plantao } from './plantao';
 import { plugin } from './plugin';
 import { precos } from './precos';
 import { publicacao } from './publicacao';
@@ -34,6 +36,7 @@ export const CHECKS: Check[] = [
   idsLock,
   flows,
   caminho,
+  plantao,
   elos,
   iaNoPapel,
   skills,
@@ -48,6 +51,7 @@ export const CHECKS: Check[] = [
   fontes,
   nivel,
   precos,
+  medicoes,
   destaques,
   specs,
   plugin,

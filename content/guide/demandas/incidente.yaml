@@ -9,6 +9,19 @@ demandas:
     eixos_aceitos: [plantao, modo_ia, camada, ia_produto]
     # Sem os ramos de SEV3 (que fecham com registro leve) e sem a escalada, que é exceção.
     caminho_evita: [inc_cls_e3, inc_cmd_t1, inc_com_t3, inc_con_t3, inc_pos_t4, inc_orq_c7]
+    # Lista curta para quem está com o incidente nas mãos. Só ids: o texto vem dos nós (check `plantao`).
+    modo_plantao:
+      - {fase: inc_orq_c1, itens: [inc_tri_t1, inc_tri_g1, inc_tri_g2, inc_tri_t3]}
+      - {fase: inc_orq_c2, itens: [inc_cls_t1, inc_cls_g1, inc_cls_g2]}
+      - {fase: inc_orq_c11, itens: [com_prv_g1]}
+      - {fase: inc_orq_c3, um_de: [inc_cmd_t1, inc_cmd_t2, inc_cmd_t3, inc_cmd_t4, inc_cmd_t5], itens: [inc_cmd_g3]}
+      - {fase: inc_orq_c4, um_de: [inc_com_t1, inc_com_t2, inc_com_t3], itens: [inc_com_g2]}
+      - {fase: inc_orq_c5, um_de: [inc_con_t1, inc_con_t2, inc_con_t3]}
+      - {fase: inc_orq_c6, itens: [inc_mit_t1, inc_mit_g1, inc_mit_g3, inc_mit_t2, inc_mit_g2]}
+      - {fase: inc_orq_c7, itens: [inc_esc_t1]}
+      - {fase: inc_orq_c8, itens: [inc_rcl_t1]}
+      - {fase: inc_orq_c9, itens: [inc_enc_t1, inc_enc_g1, inc_enc_t2]}
+      - {fase: inc_orq_c10, itens: [inc_pos_g1, inc_pos_t1, inc_pos_t2, inc_pos_t3]}
     caminho_observacao: "Vale para SEV1 e SEV2, que exigem post-mortem. Um SEV3 sem recorrência pode fechar com o registro leve."
     estrategia_de_branch:
       porque: "O hotfix parte da versão em produção, não da main com trabalho novo; sai como versão de correção e volta para a main para o defeito não reaparecer."
@@ -99,7 +112,7 @@ raias:
     publico: false
     entradas:
     - severidade
-    - estrutura_time
+    - modelo_de_plantao
     - tem_oncall
     - linha_do_tempo_do_incidente
   - id: inc_esc
@@ -192,6 +205,7 @@ raias:
     - linha_do_tempo_do_incidente
     - severidade
     - orcamento_erro_estourado
+    - politica_de_orcamento_de_erro
     - tem_sla
 decisoes:
   # ==== demanda incidente (raias inc_*) ====
@@ -208,7 +222,7 @@ decisoes:
       tentativas_mitigacao: 0
       origem_da_deteccao: alerta|relatos|ambos
       tem_slo: sim|nao
-    saidas: [alerta_de_falha, origem_da_deteccao, tem_slo, estrutura_time, tem_oncall, tem_sla]
+    saidas: [alerta_de_falha, origem_da_deteccao, tem_slo, modelo_de_plantao, tem_oncall, tem_sla]
     playbook: pb_inc_orq_s0
     layout:
       coluna: 0
@@ -284,7 +298,7 @@ decisoes:
     - para: inc_orq_c7
       condicao: escalar
     estado: {}
-    entradas: [severidade, estrutura_time, tem_oncall, linha_do_tempo_do_incidente]
+    entradas: [severidade, modelo_de_plantao, tem_oncall, linha_do_tempo_do_incidente]
     saidas: [papeis_do_incidente, requer_escalada]
     playbook: pb_inc_orq_c3
     layout:
@@ -746,7 +760,7 @@ decisoes:
         status: rascunho
       - id: inc_cls_t1_st2
         categorias_ferramenta: [cf_rastreio_de_tarefas]
-        exemplo: "Indisponibilidade parcial do checkout com perda de receita relevante cai na linha de SEV2 da matriz. Se as vendas pararem por completo, sobe para SEV1."
+        exemplo: "12% das compras falham no único meio de pagamento da região, sem contorno: linha de SEV2 da matriz. Se as vendas pararem por completo, sobe para SEV1."
         rotulo: "Aplicar a matriz de severidade"
         papel: sre
         apoio: [tech_lead]
@@ -768,7 +782,7 @@ decisoes:
         status: rascunho
       - id: inc_cls_t1_st3
         categorias_ferramenta: [cf_rastreio_de_tarefas]
-        exemplo: "Severidade SEV2 registrada às 14h20, com a justificativa: 12% das compras falham, há contorno por outro meio de pagamento."
+        exemplo: "Severidade SEV2 registrada às 14h20, com a justificativa: 12% das compras falham no único meio de pagamento da região, sem contorno."
         rotulo: "Registrar a severidade e a justificativa"
         papel: sre
         entradas: [severidade, raio_de_impacto]
@@ -1052,9 +1066,9 @@ decisoes:
     - para: inc_cmd_t5
       condicao: follow-the-sun (fusos que se revezam)
     estado:
-      estrutura_time: oncall_dedicado|you_build_you_run|pequeno_horario_comercial|follow_the_sun
+      modelo_de_plantao: oncall_dedicado|you_build_you_run|pequeno_horario_comercial|follow_the_sun
       tem_oncall: sim|nao
-    entradas: [estrutura_time, tem_oncall]
+    entradas: [modelo_de_plantao, tem_oncall]
     papel: sre
     apoio: [gerente_de_engenharia]
     playbook: pb_inc_cmd_g2
@@ -1071,7 +1085,7 @@ decisoes:
     - para: inc_cmd_g3
       condicao: ''
     estado:
-      estrutura_time: oncall_dedicado
+      modelo_de_plantao: oncall_dedicado
       tem_oncall: sim
     entradas: [linha_do_tempo_do_incidente]
     saidas: [papeis_do_incidente]
@@ -1115,7 +1129,7 @@ decisoes:
     - para: inc_cmd_g3
       condicao: ''
     estado:
-      estrutura_time: you_build_you_run
+      modelo_de_plantao: you_build_you_run
       tem_oncall: nao
     entradas: [linha_do_tempo_do_incidente]
     saidas: [papeis_do_incidente]
@@ -1158,7 +1172,7 @@ decisoes:
     - para: inc_cmd_g3
       condicao: ''
     estado:
-      estrutura_time: pequeno_horario_comercial
+      modelo_de_plantao: pequeno_horario_comercial
       tem_oncall: nao
     entradas: [linha_do_tempo_do_incidente]
     saidas: [papeis_do_incidente]
@@ -1201,7 +1215,7 @@ decisoes:
     - para: inc_cmd_g3
       condicao: ''
     estado:
-      estrutura_time: follow_the_sun
+      modelo_de_plantao: follow_the_sun
       tem_oncall: sim  # responsável do turno ativo
       turno_ativo: região ou fuso que detém o comando agora
       handoff_confirmado: sim|nao  # em SEV1 o comando só muda de turno com sim
@@ -2518,13 +2532,13 @@ decisoes:
     condicao: "Exige post-mortem formal?"
     proximo:
     - para: inc_pos_t1
-      condicao: "sim, SEV1 ou SEV2, ou orçamento de erro estourado"
+      condicao: "sim, SEV1 ou SEV2, ou gastou mais do orçamento de erro do que a política permite"
     - para: inc_pos_t4
       condicao: "não, SEV3 sem recorrência"
     estado:
       severidade: "sev1|sev2|sev3"
       orcamento_erro_estourado: "sim|nao"
-    entradas: [severidade, orcamento_erro_estourado]
+    entradas: [severidade, orcamento_erro_estourado, politica_de_orcamento_de_erro]
     papel: tech_lead
     aprova: gerente_de_engenharia
     informado: [stakeholder]
@@ -2932,13 +2946,12 @@ playbooks:
     status: rascunho
     publico: false
   - id: pb_inc_cls_t1
-    exemplo: "Checkout com 12% de erros, mas com contorno por outro meio de pagamento: classificado como SEV2."
+    exemplo: "Checkout com 12% de erros, mas com contorno por outro meio de pagamento: SEV3. Sem o contorno, seria SEV2."
     resumo: "Objetivo: dizer o tamanho do incidente (SEV1 a SEV3) pelo raio de impacto, com a justificativa registrada. Severidade define quem acorda, quem é avisado e quanto de processo se aplica. Use uma matriz escrita, não intuição."
     perguntas_chave: [pq_inc_cls_t1_1, pq_inc_cls_t1_2, pq_inc_cls_t1_3]
     fazer:
-    - "SEV1: indisponibilidade total, perda de dados ou impacto financeiro e de segurança relevante"
-    - "SEV2: degradação importante ou parte dos clientes sem funcionalidade central"
-    - "SEV3: impacto limitado, com contorno disponível"
+    - "Abra a matriz de severidade e ache a linha pelo impacto medido"
+    - "Pergunte se o cliente tem um contorno que consegue usar"
     - "Em dúvida entre dois níveis, adote o mais alto e reveja depois"
     evitar:
     - "Classificar pelo medo de acordar alguém"
@@ -2954,7 +2967,7 @@ playbooks:
     - Consulte o calendário de eventos críticos e o status de janela
     - Registre janela_critica e tipo_janela (sazonal, repentina, freeze, manutencao ou nenhuma)
     - Em dúvida, trate como janela ativa e reavalie quando a dúvida for resolvida
-    - 'Critério da saída «sim, há janela crítica ativa»: pico sazonal de vendas, lançamento de creator, fechamento financeiro de período, datas promocionais de alto volume, code freeze, janela de manutenção ou evento repentino (viral de creator, falha de provedor, ataque)'
+    - 'Critério da saída «sim, há janela crítica ativa»: pico sazonal de vendas, lançamento de creator, fechamento financeiro de período, datas promocionais de alto volume, congelamento de mudanças, janela de manutenção ou evento repentino (viral de creator, falha de provedor, ataque)'
     - 'Critério da saída «não, sem janela crítica»: seguir com a severidade classificada'
     evitar:
     - Decidir a severidade só pelo sintoma, ignorando o momento
@@ -3512,9 +3525,9 @@ playbooks:
     fazer:
     - 'SEV1 e SEV2: post-mortem formal em até 5 dias úteis'
     - 'SEV3 recorrente: promova a formal'
-    - 'Orçamento de erro estourado: use como gatilho para priorizar confiabilidade'
+    - 'Consumo do orçamento de erro acima do que a política permite: post-mortem, mesmo em SEV3'
     id: pb_inc_pos_g1
-    exemplo: "Tech Lead decide com Severidade e Orçamento de erro estourado: «sim, SEV1 ou SEV2, ou orçamento de erro estourado» leva a «Post-mortem blameless com linha do tempo»; «não, SEV3 sem recorrência» leva a «Registro leve: nota no ticket e ajuste de runbook ou alerta»."
+    exemplo: "Tech Lead decide com Severidade e Orçamento de erro estourado: «sim, SEV1 ou SEV2, ou gastou mais do orçamento de erro do que a política permite» leva a «Post-mortem blameless com linha do tempo»; «não, SEV3 sem recorrência» leva a «Registro leve: nota no ticket e ajuste de runbook ou alerta»."
     publico: false
     resumo: Post-mortem formal para incidentes de severidade alta ou quando o orçamento de erro foi consumido. Para os leves, um registro curto basta.
     status: rascunho
@@ -3544,6 +3557,8 @@ playbooks:
     - "Priorize ações que removem a causa ou detectam mais cedo"
     - "Registre no backlog com prioridade visível"
     - "Inclua melhorias de alerta, runbook e cobertura de plantão"
+    - "Se o serviço não tem SLO, definir um é uma das ações"
+    - "Mudança feita à mão durante o incidente vira código ou é desfeita, com dono e prazo"
     - "Ações que previnem uma classe de bug alimentam o fluxo de bug (etapa \"Registrar ação preventiva e acompanhar\") pela ligação alimenta"
     evitar:
     - "Ações genéricas (\"melhorar monitoramento\")"

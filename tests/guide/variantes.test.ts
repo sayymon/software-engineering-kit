@@ -32,7 +32,7 @@ describe('every combination of the axes of a demand', () => {
     ['migracao', 1536, 51, 64],
     ['divida_tecnica', 128, 48, 60],
     ['chore', 128, 26, 38],
-    ['infraestrutura', 4, 46, 58],
+    ['infraestrutura', 4, 48, 60],
     ['teste_qa', 384, 35, 47],
     ['descontinuacao', 512, 37, 49],
     ['spike', 384, 14, 14],
@@ -89,7 +89,7 @@ describe('axes of a single demand', () => {
   it('on-call: one kind of on-call leaves only its own way to take command', () => {
     const r = aplicar('incidente', { plantao: ['segue_o_sol'] });
     expect([...r.saem.keys()]).toEqual(['inc_cmd_t2', 'inc_cmd_t3', 'inc_cmd_t4']);
-    expect(r.preenchidas).toEqual({ estrutura_time: 'follow_the_sun', tem_oncall: 'sim' });
+    expect(r.preenchidas).toEqual({ modelo_de_plantao: 'follow_the_sun', tem_oncall: 'sim' });
   });
 });
 

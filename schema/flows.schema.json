@@ -241,6 +241,21 @@
           "uniqueItems": true,
           "description": "Nós que o caminho mínimo não usa, quando um ramo equivalente não combina com o resto do trajeto (ex.: os ramos de SEV3 num caminho com post-mortem)."
         },
+        "modo_plantao": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Lista curta, por fase, para quem está com o incidente nas mãos. Só ids: o texto vem dos nós.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["fase"],
+            "properties": {
+              "fase": { "type": "string", "description": "Chamada da raia orquestradora." },
+              "itens": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true },
+              "um_de": { "type": "array", "items": { "type": "string" }, "minItems": 2, "uniqueItems": true, "description": "Tarefas em que só uma vale, conforme a severidade ou o modelo de plantão." }
+            }
+          }
+        },
         "caminho_observacao": {
           "type": "string",
           "description": "Aviso curto mostrado junto do caminho mínimo: quando ele vale ou o que mais conta como bom resultado."

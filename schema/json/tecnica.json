@@ -172,6 +172,35 @@
         "minLength": 1
       }
     },
+    "matriz": {
+      "type": "object",
+      "properties": {
+        "colunas": {
+          "minItems": 2,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "linhas": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "required": [
+        "colunas",
+        "linhas"
+      ],
+      "additionalProperties": false
+    },
     "perspectivas": {},
     "formato_de_comentario": {},
     "boas_praticas": {},

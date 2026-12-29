@@ -1,0 +1,38 @@
+---
+// SPDX-License-Identifier: MIT
+// AI models side by side (spec lacunas-por-papel, area of AI, IA1).
+import Base from '../../../../layouts/Base.astro';
+import { COMPARAR_SLUG, renderComparacao } from '../../../../catalog';
+import { buildLocales, ctxFor } from '../../../../common/kit';
+export function getStaticPaths() {
+  return buildLocales().map((locale) => ({ params: { locale } }));
+}
+const locale = Astro.params.locale as 'pt-BR' | 'en';
+const ctx = ctxFor(locale);
+---
+<Base locale={locale} title={ctx.t('cmp.titulo')} slug={COMPARAR_SLUG} base={ctx.base} description={ctx.t('cmp.descricao')} layer="ai" tipo="layer">
+  <article class="cmp"><Fragment set:html={String(renderComparacao(ctx))} /></article>
+</Base>
+<script>
+  import { montarComparacao } from '../../../../catalog/client/comparar';
+  for (const raiz of document.querySelectorAll<HTMLElement>('[data-comparar]')) montarComparacao(raiz);
+</script>
+<style is:global>
+  .cmp-filtros { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: end; margin-block: 1rem; }
+  .cmp-filtros[hidden] { display: none; }
+  .cmp-filtros label { display: grid; gap: 0.25rem; font-size: 0.9rem; }
+  .cmp-filtros select, .cmp-filtros input { min-height: 2.5rem; max-width: 16rem; }
+  .cmp-filtros input { width: 9rem; }
+  .cmp-filtros fieldset { display: flex; flex-wrap: wrap; gap: 0.75rem; border: 1px solid var(--color-border); border-radius: 8px; }
+  .cmp-filtros button { min-height: 2.5rem; }
+  .cmp-tabela { max-height: 80vh; overflow: auto; }
+  .cmp-tabela table { width: max-content; min-width: 100%; }
+  .cmp-tabela td { max-width: 20rem; }
+  .cmp-tabela thead th { position: sticky; top: 0; z-index: 2; background: var(--bg); }
+  .cmp-tabela tbody th { position: sticky; left: 0; z-index: 1; background: var(--bg); max-width: 12rem; }
+  .cmp-tabela thead th:first-child { left: 0; z-index: 3; }
+  .cmp tbody th small { display: block; font-weight: 400; }
+  .cmp-escolher { font-weight: 400; font-size: 0.85rem; }
+  .cmp-escolher[hidden] { display: none; }
+  .cmp-resultados { min-width: 16rem; }
+</style>
