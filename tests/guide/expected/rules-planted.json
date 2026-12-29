@@ -230,14 +230,14 @@
    "item_id": "pq_com_set_t1_1",
    "message": "'pq_com_set_t1_1' referencia id inexistente 'com_set_t1' (esperado em decisoes, subtarefas, tecnicas ou ritos)",
    "nivel": "erro",
-   "path": "perguntas[70].depende_de[0]"
+   "path": "perguntas[71].depende_de[0]"
   },
   {
    "code": "REF_QUEBRADA",
    "item_id": "pq_com_set_t1_2",
    "message": "'pq_com_set_t1_2' referencia id inexistente 'com_set_t1' (esperado em decisoes, subtarefas, tecnicas ou ritos)",
    "nivel": "erro",
-   "path": "perguntas[71].depende_de[0]"
+   "path": "perguntas[72].depende_de[0]"
   }
  ],
  "ORQUESTRADORA none": [
@@ -260,7 +260,7 @@
    "item_id": "prj_exe_t1",
    "message": "ligação de 'prj_exe_t1': `orquestra` entra pelo início da raia orquestradora da filha, não por 'feat_orq_s0'",
    "nivel": "erro",
-   "path": "decisoes[884].ligacoes[0].para"
+   "path": "decisoes[886].ligacoes[0].para"
   }
  ],
  "ORQUESTRADORA twice": [

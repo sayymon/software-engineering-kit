@@ -292,6 +292,34 @@
     "caminho_observacao": {
       "type": "string"
     },
+    "modo_plantao": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fase": {
+            "type": "string"
+          },
+          "itens": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "um_de": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "fase"
+        ],
+        "additionalProperties": false
+      }
+    },
     "eixos_aceitos": {
       "type": "array",
       "items": {

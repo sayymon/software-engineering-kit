@@ -1822,3 +1822,47 @@ fontes:
     papel_no_kit: citada
     status_revisao: revisada
     proxima_revisao: 2027-06-27
+  - id: sre_workbook_error_budget_policy
+    tipo: artigo
+    titulo: "Example Error Budget Policy"
+    publicador: "Google"
+    link: https://sre.google/workbook/error-budget-policy/
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: pagerduty_severidade
+    tipo: artigo
+    titulo: "Severity Levels"
+    publicador: "PagerDuty"
+    link: https://docs.pagerduty.com/ops-guides/incident-response-guide/severity-levels
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: sre_workbook_alertas_slo
+    tipo: artigo
+    titulo: "Alerting on SLOs"
+    publicador: "Google"
+    link: https://sre.google/workbook/alerting-on-slos/
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: pagerduty_durante_incidente
+    tipo: artigo
+    titulo: "During an Incident"
+    publicador: "PagerDuty"
+    link: https://docs.pagerduty.com/ops-guides/incident-response-guide/during-an-incident
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29

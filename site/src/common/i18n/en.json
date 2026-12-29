@@ -1903,5 +1903,13 @@
   "v.origem.leaderboard-oficial": "Official benchmark ranking",
   "v.origem.tabela-oficial-benchmark": "Official benchmark table",
   "v.origem.artigo": "Article",
-  "benchmark.margem": "Differences of up to {n} points are a tie between two independent results."
+  "benchmark.margem": "Differences of up to {n} points are a tie between two independent results.",
+  "plantao.titulo": "On-call mode",
+  "plantao.lede": "Short list, from the alert to the end, for whoever is handling the incident.",
+  "plantao.detalhe": "See details",
+  "plantao.umDe": "only one",
+  "plantao.umDe.dica": "Only one of these lines applies, by severity or by on-call model.",
+  "plantao.nao": "Do not",
+  "plantao.texto": "Copy as text for the incident channel",
+  "f.matriz": "Matrix"
 }

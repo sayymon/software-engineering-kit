@@ -22,6 +22,7 @@ import {
   rotulo,
   rotuloDoCampo,
   section,
+  table,
   sectionTitle,
   val,
 } from './util';
@@ -380,12 +381,23 @@ export function licenseNotice(ctx: Ctx): Html {
   return html`<aside class="notice" role="note"><strong>${ctx.t('license.notice')}</strong> ${ctx.t('license.notice.text')}</aside>`;
 }
 
+/** Table a note carries, such as the severity matrix: shown on its page and wherever it is applied. */
+export function matrizDaNota(d: Record<string, unknown>): Html | null {
+  const m = d.matriz as { colunas: string[]; linhas: string[][] } | undefined;
+  return m
+    ? table(
+        m.colunas,
+        m.linhas.map((l) => l.map((c) => html`${c}`)),
+      )
+    : null;
+}
+
 /** Middle of a conceptual note (technique, approach, strategy, requirement): facts, example, when to use and how to apply. */
 export function notaConceitual(ctx: Ctx, page: Page, campos: Campos): Html {
   const d = page.entity.data;
   // Plain Markdown, so the list can be pasted in a pull request or a ticket.
   const itens = Array.isArray(d.checklist) ? (d.checklist as string[]) : [];
-  return html`${facts(ctx, d, campos.facts)}${conceitual(ctx, d)}${section(label(ctx, 'como_aplicar'), val(ctx, d.como_aplicar))}${
+  return html`${facts(ctx, d, campos.facts)}${conceitual(ctx, d)}${d.matriz ? section(label(ctx, 'matriz'), matrizDaNota(d) ?? html``) : null}${section(label(ctx, 'como_aplicar'), val(ctx, d.como_aplicar))}${
     d.resultado_esperado ? section(label(ctx, 'resultado_esperado'), html`<p>${inline(ctx, String(d.resultado_esperado))}</p>`) : null
   }${itens.length ? section(label(ctx, 'checklist'), html`<pre><code>${itens.map((i) => `- [ ] ${i}`).join('\n')}</code></pre>`) : null}`;
 }

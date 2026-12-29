@@ -5640,17 +5640,19 @@ playbooks:
   - id: pb_com_etg_g1
     exemplo: "SRE decide: «sim, há janela crítica ativa» leva a «Janela crítica: ajustar a entrega»; «não, sem janela crítica» leva a «Implantar em produção»."
     resumo: O contexto temporal muda a entrega. Confira se existe janela crítica, evento repentino ou sazonalidade antes de colocar a feature em produção.
-    perguntas_chave: [pq_com_etg_g1_1, pq_com_etg_g1_2, pq_com_etg_g1_3]
+    perguntas_chave: [pq_com_etg_g1_1, pq_com_etg_g1_2, pq_com_etg_g1_3, pq_com_etg_g1_4]
     fazer:
     - Consulte o calendário de eventos críticos e o status de janela
     - Registre janela_critica e tipo_janela (sazonal, repentina, freeze, manutencao ou nenhuma)
+    - 'Orçamento de erro esgotado vale como congelamento: só entra correção urgente ou de segurança'
     - Em dúvida, trate como janela ativa e reavalie quando a dúvida for resolvida
-    - 'Critério da saída «sim, há janela crítica ativa»: pico sazonal de vendas, lançamento de creator, fechamento financeiro de período, datas promocionais de alto volume, code freeze, janela de manutenção ou evento repentino'
+    - 'Critério da saída «sim, há janela crítica ativa»: pico sazonal de vendas, lançamento de creator, fechamento financeiro de período, datas promocionais de alto volume, congelamento de mudanças, janela de manutenção ou evento repentino'
     - 'Critério da saída «não, sem janela crítica»: seguir com a entrega no plano normal'
     evitar:
     - Descobrir o freeze só depois do deploy
     - Entregar uma feature nova, e mais ainda uma com IA de custo variável, no pico de tráfego
     tecnicas:
+    - tec_error_budget
     - tec_calendario_eventos_criticos
     - tec_status_de_janela
     - tec_code_freeze
@@ -6825,7 +6827,7 @@ perguntas:
   - id: pq_com_etg_g1_2
     responde_com: [tec_code_freeze]
     registra_em: [estrategia_de_liberacao]
-    texto: "Há code freeze ou janela de manutenção em vigor?"
+    texto: "Há congelamento de mudanças ou janela de manutenção em vigor?"
     depende_de: [com_etg_g1, inc_cls_g1]
     status: rascunho
     publico: true
@@ -6836,6 +6838,13 @@ perguntas:
     depende_de: [com_etg_g1, inc_cls_g1]
     status: rascunho
     publico: true
+  - id: pq_com_etg_g1_4
+    responde_com: [tec_error_budget]
+    registra_em: [estrategia_de_liberacao]
+    texto: "O orçamento de erro do serviço acabou?"
+    depende_de: [com_etg_g1]
+    status: rascunho
+    publico: false
   - id: pq_com_etg_t1_1
     responde_com: [tec_feature_flags, tec_code_freeze]
     registra_em: [estrategia_de_liberacao]

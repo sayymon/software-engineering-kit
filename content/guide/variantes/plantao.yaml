@@ -9,7 +9,7 @@ eixos_de_variante:
     nome: Plantão dedicado
     descricao: Um time de confiabilidade ou de plataforma fica de sobreaviso.
     preenche:
-      estrutura_time: oncall_dedicado
+      modelo_de_plantao: oncall_dedicado
       tem_oncall: sim
     deltas:
     - responde: inc_cmd_g2
@@ -25,7 +25,7 @@ eixos_de_variante:
     nome: Quem constrói também opera
     descricao: O time do serviço atende, sem escala formal.
     preenche:
-      estrutura_time: you_build_you_run
+      modelo_de_plantao: you_build_you_run
       tem_oncall: nao
     deltas:
     - responde: inc_cmd_g2
@@ -46,7 +46,7 @@ eixos_de_variante:
     nome: Time pequeno, em horário comercial
     descricao: Fora do horário, ninguém está de sobreaviso.
     preenche:
-      estrutura_time: pequeno_horario_comercial
+      modelo_de_plantao: pequeno_horario_comercial
       tem_oncall: nao
     deltas:
     - responde: inc_cmd_g2
@@ -67,7 +67,7 @@ eixos_de_variante:
     nome: Segue o sol
     descricao: Times em fusos diferentes se revezam.
     preenche:
-      estrutura_time: follow_the_sun
+      modelo_de_plantao: follow_the_sun
       tem_oncall: sim
     deltas:
     - responde: inc_cmd_g2

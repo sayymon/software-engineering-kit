@@ -1351,3 +1351,11 @@ artefatos:
     tipo: documento
     subtipo: checklist
     status: rascunho
+  - id: politica_de_orcamento_de_erro
+    nome: "Política de orçamento de erro"
+    descricao: "O que o time faz quando a margem de falha do serviço acaba, quem decide e quais mudanças continuam permitidas"
+    exemplo: "Ao esgotar, só correção urgente e de segurança; volta ao normal quando o serviço cumpre o objetivo; o gerente de engenharia decide em caso de discordância"
+    tipo: documento
+    subtipo: guia
+    status: rascunho
+    publico: false

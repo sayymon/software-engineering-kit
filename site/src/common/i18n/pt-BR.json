@@ -1903,5 +1903,13 @@
   "v.origem.leaderboard-oficial": "Ranking oficial do benchmark",
   "v.origem.tabela-oficial-benchmark": "Tabela oficial do benchmark",
   "v.origem.artigo": "Artigo",
-  "benchmark.margem": "Diferenças de até {n} pontos são empate entre dois resultados independentes."
+  "benchmark.margem": "Diferenças de até {n} pontos são empate entre dois resultados independentes.",
+  "plantao.titulo": "Modo plantão",
+  "plantao.lede": "Lista curta, do alerta ao encerramento, para quem está com o incidente nas mãos.",
+  "plantao.detalhe": "Ver detalhe",
+  "plantao.umDe": "só um",
+  "plantao.umDe.dica": "Só uma destas linhas vale, conforme a severidade ou o modelo de plantão.",
+  "plantao.nao": "Não faça",
+  "plantao.texto": "Copiar como texto para o canal do incidente",
+  "f.matriz": "Matriz"
 }

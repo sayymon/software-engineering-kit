@@ -1257,10 +1257,21 @@ tecnicas:
     - Definir impacto, severidade e critério de recuperação
     quando_evitar:
     - Serviços sem medição mínima (comece por medir)
-    fonte_ids: [google_sre_livros]
+    fonte_ids: [google_sre_livros, sre_workbook_alertas_slo]
     status: rascunho
     publico: false
     exemplo: 'SLI: checkouts concluídos com sucesso; SLO: 99,9% em 30 dias.'
+    como_aplicar:
+    - "Escolha o indicador pelo que o cliente percebe, e não pelo servidor"
+    - "Meça por algumas semanas antes de prometer um número"
+    - "Fixe o objetivo e a janela, por exemplo 30 dias"
+    - "Combine o que acontece quando o objetivo não é cumprido"
+    - "Reveja o objetivo a cada trimestre"
+    resultado_esperado: "Um número que diz se o serviço está bom para o cliente."
+    checklist:
+    - "O indicador muda quando o cliente sofre?"
+    - "O objetivo veio de medição?"
+    - "Existe alerta ligado a ele?"
   - id: tec_sla
     nome: SLA (acordo de nível de serviço)
     glossario: true
@@ -1290,10 +1301,22 @@ tecnicas:
     - Gatilho para post-mortem
     quando_evitar:
     - Serviços sem SLO definido
-    fonte_ids: [google_sre_livros]
     status: rascunho
     publico: false
     exemplo: Com 70% do orçamento de erro consumido, novas liberações arriscadas ficam suspensas até o fim do mês.
+    como_aplicar:
+    - "Calcule o orçamento: 1 menos o objetivo. Com 99,9%, são 0,1% de falhas permitidas"
+    - "Escreva a política: quando o orçamento acaba, param as mudanças, menos correção urgente e de segurança"
+    - "O congelamento termina quando o serviço volta ao objetivo"
+    - "Se um só incidente gastar mais de 20% do orçamento, faça post-mortem"
+    - "Diga quem decide quando houver discordância"
+    - "Se preferir parar antes, escreva o limite escolhido pelo time, como 70%"
+    resultado_esperado: "Uma regra combinada antes, que decide entre entregar e estabilizar sem discussão no dia."
+    checklist:
+    - "A política está escrita e quem decide está nela?"
+    - "O consumo aparece num painel?"
+    - "As exceções estão listadas?"
+    fonte_ids: [google_sre_livros, sre_workbook_error_budget_policy]
   - id: tec_blameless_postmortem
     nome: Post-mortem blameless
     glossario: true
@@ -1466,7 +1489,27 @@ tecnicas:
     - Matriz tão complexa que ninguém usa
     status: rascunho
     publico: false
-    exemplo: 'Checkout parado para todos: SEV1. Erro em 2% de uma região: SEV2. Falha visual sem impacto: SEV3.'
+    exemplo: "12% das compras falham. Sem outro meio de pagamento, é SEV2. Com outro meio funcionando, é SEV3: o contorno decide."
+    matriz:
+      colunas: ["Nível", "Impacto", "Exemplo", "Quem é acionado", "Comunicação", "Contenção", "Aprendizado"]
+      linhas:
+      - ["SEV1", "Função central fora do ar para todos ou quase todos, perda de dados, dado pessoal exposto ou prazo de contrato sendo violado", "Ninguém consegue concluir uma compra", "Plantão a qualquer hora, incident commander e segundo plantão; liderança avisada", "Primeira em até 15 minutos (não verificado), depois a cada 30 minutos; página de status; a PM aprova o texto", "Agressiva: voltar a versão, desligar o sinalizador, isolar", "Post-mortem formal"]
+      - ["SEV2", "Função central degradada, ou fora para parte dos clientes, sem contorno razoável; ou consumo que vai esgotar o orçamento de erro", "12% das compras falham no único meio de pagamento de uma região", "Plantão a qualquer hora; incident commander quando há mais de um time", "Primeira em até 30 minutos (não verificado), depois a cada 60 minutos (não verificado), para quem foi afetado", "Seletiva: sinalizador e degradação controlada", "Post-mortem formal"]
+      - ["SEV3", "Impacto limitado e com contorno, ou função não central, sem risco a dados", "12% das compras falham num meio de pagamento, e os outros funcionam", "Dono do serviço no horário de trabalho; ninguém acorda", "Aviso ao dono e ticket", "Só se houver risco de piorar", "Registro leve"]
+    como_aplicar:
+    - "Meça o alcance: quantos clientes, qual função e se há dado em risco"
+    - "Ache a linha da matriz pelo impacto, e não pelo susto"
+    - "Na dúvida entre dois níveis, use o mais alto e reveja no post-mortem"
+    - "Com janela crítica ativa, suba um nível"
+    - "Escreva a justificativa na linha do tempo; para rebaixar, também"
+    - "Abaixo de SEV3 é bug, e não incidente; bug que atinge SEV1 ou SEV2 vira incidente"
+    resultado_esperado: "Todo mundo sabe quem acorda, quem é avisado e em quanto tempo."
+    checklist:
+    - "O alcance foi medido, e não estimado de cabeça?"
+    - "Existe contorno que o cliente consegue usar?"
+    - "Há dado pessoal ou perda de dados?"
+    - "A justificativa está na linha do tempo?"
+    fonte_ids: [pagerduty_severidade, pagerduty_durante_incidente]
   - id: tec_rollback
     nome: Rollback
     glossario: true
@@ -1941,7 +1984,8 @@ tecnicas:
     publico: false
     exemplo: Calendário marca a campanha de fim de ano e o fechamento de repasses como janelas críticas.
   - id: tec_code_freeze
-    nome: Code freeze
+    nome: Congelamento de mudanças (change freeze)
+    aliases: ["code freeze", "change freeze"]
     descricao: Período em que mudanças em produção ficam restritas, com exceção aprovada para correções urgentes.
     quando_usar:
     - Janelas de pico e fechamentos financeiros
@@ -1952,6 +1996,17 @@ tecnicas:
     status: rascunho
     publico: false
     exemplo: Sem implantações não urgentes nos 5 dias da campanha de fim de ano.
+    como_aplicar:
+    - "Escreva o que conta como mudança: código, infraestrutura, configuração, sinalizadores e dados"
+    - "Diga quem declara o congelamento, quando começa e quando acaba"
+    - "Deixe o estado visível no status de janela"
+    - "Defina quem aprova exceção: correção urgente e segurança passam, com registro"
+    - "Na volta, libere em lotes pequenos, e não tudo no primeiro dia"
+    resultado_esperado: "Menos risco no período crítico, sem fila perigosa depois dele."
+    checklist:
+    - "Todo time afetado sabe a data de início e de fim?"
+    - "Há um caminho escrito para a exceção?"
+    - "A volta está planejada em lotes?"
   - id: tec_capacity_planning_sazonal
     nome: Capacity planning sazonal
     descricao: Planejamento de capacidade para picos previstos, com teste de carga e margem para a janela.
