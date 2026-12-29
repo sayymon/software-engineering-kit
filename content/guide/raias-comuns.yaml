@@ -2128,12 +2128,6 @@ decisoes:
       exemplo: "Defeito do fuso é desta entrega e reprova o gate; o desalinhamento antigo do botão vira bug no backlog."
       status: rascunho
     playbook: pb_com_val_t4
-    dispensavel_quando:
-    - quando: {todos: [{var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
-      motivo: "A mudança é pequena e fácil de desfazer."
-      risco: "Um caso que ninguém previu aparece só com quem usa."
-      recomendacao: "Use a entrega por 10 minutos antes de aprovar."
-      fontes: [tec_teste_exploratorio, tec_risk_based_testing]
     layout:
       coluna: 3
     status: rascunho

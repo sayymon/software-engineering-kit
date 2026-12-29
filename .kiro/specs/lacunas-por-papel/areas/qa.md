@@ -76,6 +76,7 @@ As tarefas Q4 a Q6 dependem de Q2 e Q3. A Q6 só mostra a ferramenta certa depoi
 - Gestão de casos de teste e relatório de teste ficaram numa categoria só (`gestao_de_testes`), porque o relatório sozinho teria uma ferramenta. A de dispositivo móvel é a `teste_movel`.
 - Selenium, Appium e Allure já existiam como linha da tabela, com outro nome de busca. Entraram TestRail e Xray, com preço lido em 2026-12-29.
 - O gate de entrada é o `tqa_orq_g2` e o de saída continua no `tqa_orq_g1`. O relatório ganhou uma raia própria, `tqa_rel`, porque a orquestradora só chama raias.
+- `com_val_t4` não tem `dispensavel_quando`: a lista de passos dispensáveis foi aprovada pelo dono em `passos-por-contexto`, e uma regra na raia comum valeria até para segurança e descontinuação, que não dispensam nada.
 - A sessão exploratória do `com_val` (`com_val_t4`) fica antes do gate, para o defeito achado nela contar na decisão. Com a suíte vermelha, o playbook manda pular a sessão.
 - As jornadas não têm overlay em inglês hoje; a nova segue igual.
 
