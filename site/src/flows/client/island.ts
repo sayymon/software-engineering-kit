@@ -23,6 +23,7 @@ import { EVENTO_ABRIR_RAIA, EVENTO_EXPANDIR_RAIA, montarInteracao, PERSPECTIVA_T
 import { montarMenu } from './menu';
 import { montarModal } from './modal';
 import { criarRenderizadorDeConteudo } from './modal-conteudo';
+import { carregarTermos, type TermosDoPainel } from './termos';
 import { criarBarraDeRaias } from './raias';
 import { criarSeletorDePerspectiva, OPCAO_PASSOS, fragmentoTemPersp, guardarPerspectiva, perspectivaEfetiva } from './perspectiva';
 import { criarBarraDeSubtarefas } from './subtarefas';
@@ -200,6 +201,8 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
     rota = win.location.pathname;
 
     const base = `${raiz.dataset.flowBase ?? ''}/${raiz.dataset.flowLocale ?? ''}`;
+    /** Terms of the glossary, read once when the first panel opens. */
+    let termos: Promise<TermosDoPainel> | undefined;
     let grafo: ModeloDeGrafo;
     /** As the guide writes it: the variants and the minimum path compare the raw returns. */
     let doGuia: ModeloDeGrafo;
@@ -433,6 +436,10 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       renderizar: criarRenderizadorDeConteudo({
         carregar: async () => contexto.ajustar(await (deps.carregarFluxo ?? carregarFluxo)(raiz.dataset.flowId ?? '', base), false),
         mudancasDoPasso: (id) => contexto.mudancasDoPasso(id),
+        carregarTermos: () => {
+          termos ??= carregarTermos(`${base}/api/glossario.json`);
+          return termos;
+        },
         carregarFatos: (url) => (deps.carregarFatos ?? carregarFatos)(url),
         papeisDaLente: () => lerSelecao(lerDaUrl(grafo, win).papel),
       }),

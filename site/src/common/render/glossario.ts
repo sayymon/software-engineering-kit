@@ -53,7 +53,7 @@ export function renderGlossario(ctx: Ctx): Html {
   const doKit = TERMOS_DO_KIT.map(([id, rota]) => {
     const nome = t(`glossario.kit.${id}`);
     const existe = rota !== undefined && ctx.index.pages.some((p) => p.route === rota || p.route.startsWith(`${rota}/`));
-    return html`<dt>${existe ? html`<a href="${ctx.href(rota)}">${nome}</a>` : nome}</dt><dd>${t(`glossario.kit.${id}.def`)}</dd>`;
+    return html`<dt id="kit-${id}">${existe ? html`<a href="${ctx.href(rota)}">${nome}</a>` : nome}</dt><dd>${t(`glossario.kit.${id}.def`)}</dd>`;
   });
   return html`<header class="entity-head"><h1>${t('glossario.titulo')}</h1><p class="lede">${t('glossario.lede', { n: String(termos.length) })}</p></header>
 <nav class="glossario-letras" aria-label="${t('glossario.letras')}"><ul>${letras.map(([l]) => html`<li><a href="#${idDaLetra(l)}">${l}</a></li>`)}<li><a href="#como-ler-o-kit">${t('glossario.kit.titulo')}</a></li></ul></nav>

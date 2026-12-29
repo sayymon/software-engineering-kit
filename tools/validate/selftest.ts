@@ -162,6 +162,14 @@ const SCENARIOS: Scenario[] = [
     expect: { glossario: 'fail' },
   },
   {
+    name: 'label with a term that nobody declared fails glossario',
+    files: {
+      'content/pt-BR/tools/alfa.md': entity('alfa', 'descricao: Um.\nglossario: true\naliases: [SLA]\n'),
+      'site/src/common/i18n/pt-BR.json': '{ "x.rotulo": "SLA" }',
+    },
+    expect: { glossario: 'fail' },
+  },
+  {
     name: 'glossary term with a long definition fails glossario',
     files: { 'content/pt-BR/tools/alfa.md': entity('alfa', `descricao: ${'a'.repeat(161)}\nglossario: true\n`) },
     expect: { glossario: 'fail' },

@@ -5,7 +5,7 @@ import type { Page } from '@lib/kit';
 import { declaradoNaDemanda } from '@lib/flows/caminho';
 import { gerarGrafo, textoAcessivel } from '@lib/flows/graph';
 import { type Html, html, juntar } from '../../common/render/html';
-import { type Ctx, anchor, label, section, dl, val } from '../../common/render/util';
+import { type Ctx, anchor, label, rotulo, section, dl, val } from '../../common/render/util';
 import { gruposDeDemanda } from '../../common/render/areas';
 import { idDoGuiaDoPapel } from '@lib/common/papel';
 import { hierarquia, resumoDasRaias, type DestinoApi } from './api';
@@ -244,6 +244,11 @@ export const CHAVES_DO_CLIENTE = [
   'flow.modal.raci.A',
   'flow.modal.raci.C',
   'flow.modal.raci.I',
+  'flow.modal.raci.R.dica',
+  'flow.modal.raci.A.dica',
+  'flow.modal.raci.C.dica',
+  'flow.modal.raci.I.dica',
+  'flow.modal.raci.link',
   'flow.mapa.titulo',
   'flow.mapa.dica',
   'flow.mapa.pergunta',
@@ -410,7 +415,8 @@ function ilhaDoDiagrama(ctx: Ctx, page: Page, raias: Item[]): Html {
   ];
   const abaInicial = viewInicial === 'geral' ? 0 : 1 + raias.findIndex((r) => r.id === orquestradora?.id);
   const legenda = LEGENDA.map(
-    (k) => html`<li><span class="flow-legend__icon flow-legend__icon--${k.replace('.', '-')}" aria-hidden="true"></span>${ctx.t(`flow.legend.${k}`)}</li>`,
+    (k) =>
+      html`<li><span class="flow-legend__icon flow-legend__icon--${k.replace('.', '-')}" aria-hidden="true"></span>${rotulo(ctx, `flow.legend.${k}`)}</li>`,
   );
   const textos = Object.fromEntries(CHAVES_DO_CLIENTE.map((k) => [k, ctx.t(k)]));
   return html`<div class="flow-app" data-island="flow" data-flow-id="${page.id}" data-flow-base="${ctx.base}" data-flow-locale="${ctx.locale}" data-flow-i18n="${JSON.stringify(

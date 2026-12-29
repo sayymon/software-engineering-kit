@@ -144,7 +144,11 @@ summary { cursor: pointer; }
 .flow-modal__secao ul, .flow-modal__secao ol { margin: 0; padding-left: 1.25rem; }
 .flow-modal__item { font: inherit; cursor: pointer; text-align: left; background: none; border: 0; padding: 0; color: var(--color-link, inherit); text-decoration: underline; }
 .flow-modal__item:focus-visible, .flow-modal__abrir-raia:focus-visible, .flow-modal__pagina:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-.flow-modal__raci { font-weight: 600; text-decoration: none; border: 1px solid var(--color-border); border-radius: 3px; padding: 0 0.3rem; }
+.flow-modal__dica { display: block; margin-block: 0.25rem; padding-left: var(--space-2); border-left: 2px solid var(--color-border); color: var(--color-muted); }
+.flow-modal__dica[hidden] { display: none; }
+a.termo { color: inherit; text-decoration: underline dotted; text-underline-offset: 0.2em; }
+a.termo:hover, a.termo:focus-visible { color: var(--color-accent); text-decoration-style: solid; }
+.flow-modal__raci { font: inherit; color: inherit; background: none; cursor: pointer; min-width: 1.5rem; min-height: 1.5rem; font-weight: 600; text-decoration: none; border: 1px solid var(--color-border); border-radius: 3px; padding: 0 0.3rem; }
 .flow-modal__aviso { color: var(--color-notice-border); font-weight: 600; }
 .flow-modal__fallback { border-left: 3px solid var(--color-notice-border); background: var(--color-notice-bg); padding: var(--space-1, 0.25rem) var(--space-2); }
 .flow-modal__abrir-raia { font: inherit; cursor: pointer; }

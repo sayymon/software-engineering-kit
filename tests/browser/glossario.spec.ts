@@ -31,6 +31,25 @@ test('o termo abre a nota, e o rodapé leva ao glossário', async ({ page }) => 
   await expect(page.getByRole('heading', { level: 1, name: 'Matriz RACI' })).toBeVisible();
 });
 
+test('no painel da tarefa, a letra do RACI abre a dica por teclado e por toque, e Esc fecha só a dica', async ({ page }) => {
+  await page.goto('/pt-BR/flows/feature/#no=feat_ent_t1');
+  const painel = page.locator('dialog[data-flow-modal]');
+  const letra = painel.locator('[data-flow-secao="papeis"] button[data-raci="R"]').first();
+  await expect(letra).toHaveAttribute('aria-expanded', 'false', { timeout: 90_000 });
+  const dica = page.locator(`#${await letra.getAttribute('aria-controls')}`);
+  await expect(dica).toBeHidden();
+  await letra.focus();
+  await page.keyboard.press('Enter');
+  await expect(dica).toContainText('faz o trabalho');
+  await expect(dica.getByRole('link', { name: 'Ver a matriz RACI' })).toHaveAttribute('href', /matriz_raci/);
+  await page.keyboard.press('Escape');
+  await expect(dica).toBeHidden();
+  await expect(letra).toBeFocused();
+  await expect(painel).toBeVisible();
+  await letra.dispatchEvent('click');
+  await expect(dica).toBeVisible();
+});
+
 test.describe('sem JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('a página lista os termos e o índice de letras funciona', async ({ page }) => {

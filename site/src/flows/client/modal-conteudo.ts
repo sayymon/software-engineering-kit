@@ -17,6 +17,7 @@ import { botaoDestacar, detalheDoItem, secaoDeRitos } from './modal-itens';
 import { categoriasNoMapa, mapaDaTarefa } from './modal-mapa';
 import { diagramaDaTarefa } from './modal-diagrama';
 import { CORES, marcarMencao } from './lente';
+import { letraRaci, ligarTermos, type TermosDoPainel } from './termos';
 
 export { semWikilinks };
 
@@ -25,6 +26,8 @@ export interface OpcoesDoConteudo {
   carregar(): Promise<FluxoJson>;
   /** Facts of a Pagina_Canonica, read when an artefact or variable opens (loader.ts `carregarFatos`). Absent: the detail skips them. */
   carregarFatos?(url: string): Promise<FatosDaPagina>;
+  /** Terms of the glossary. Absent, or when it fails: the text stays without links. */
+  carregarTermos?(): Promise<TermosDoPainel>;
   /** Roles chosen in the lens, in order: their line in the roles section is marked. */
   papeisDaLente?(): readonly string[];
   /** What the chosen variants change in a step. Undefined when they do not touch it. */
@@ -56,13 +59,9 @@ function papeisComLetra(doc: Document, ctx: ContextoDoModal, f: FluxoJson, raci:
   const itens = [...porPapel].map(([id, letras]) => {
     const linha = el(doc, 'span', 'flow-modal__papel');
     linha.dataset.papel = id;
-    for (const letra of letras) {
-      const marca = el(doc, 'abbr', 'flow-modal__raci', letra);
-      marca.dataset.raci = letra;
-      marca.title = ctx.t(`flow.modal.raci.${letra}`);
-      linha.append(marca, ' ');
-    }
-    linha.appendChild(botaoItem(doc, ctx, 'papel', id, nomeDoPapel(f, id)));
+    const marcas = letras.map((letra) => letraRaci(doc, ctx, letra));
+    for (const [botao] of marcas) linha.append(botao!, ' ');
+    linha.append(botaoItem(doc, ctx, 'papel', id, nomeDoPapel(f, id)), ...marcas.map(([, dica]) => dica!));
     return linha;
   });
   return secao(doc, ctx.t('flow.modal.papeis'), 'papeis', lista(doc, itens));
@@ -431,6 +430,10 @@ export function criarRenderizadorDeConteudo(opcoes: OpcoesDoConteudo): Renderiza
       }
       container.removeAttribute('aria-busy');
       if (tinhaFoco) container.focus();
+      opcoes.carregarTermos?.().then(
+        (termos) => ligarTermos(container, termos),
+        () => {},
+      );
     };
 
     const iniciar = (): void => {

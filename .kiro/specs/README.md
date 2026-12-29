@@ -4,13 +4,12 @@
 
 Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 
-## Ativa (9)
+## Ativa (8)
 
 | Spec | Detalhe |
 |---|---|
 | [autoavaliacao-com-ia-local](autoavaliacao-com-ia-local/) | ; em 2026-12-08, depois de quatro protótipos, a direção passou a ser conversa guiada com classificador por similaridade, sem modelo gerativo. |
 | [formacao-e-certificacoes](formacao-e-certificacoes/) | desde 2026-12-08, aprovada pelo dono. Levantamento em `docs/registros/pesquisas/formacao-e-certificacoes.md`. |
-| [glossario-de-engenharia](glossario-de-engenharia/) | Página, API, notas e bloco "Definição" da busca prontos em 2026-12-29. Faltam os rótulos com link, a dica do painel, a primeira menção no texto e a catraca de siglas (tarefas 9 a 15). |
 | [identidade-visual](identidade-visual/) | desde 2026-12-29, a pedido do dono, para a divulgação do kit. |
 | [plugin-para-agentes](plugin-para-agentes/) | desde 2026-12-26, aprovada pelo dono. As skills `clarify-demand` e `run-demand` existem e passaram num ensaio de uma execução por caso (18 de 18, em 2026-12-27); faltam a rodada completa dos evals pelo dono (tarefas 3 e 11) e a publicação. |
 | [recomendacao-e-selos](recomendacao-e-selos/) | A fase 1 (selos fora da tela) saiu em 2026-12-07; o relatório, os critérios, a lista de revisores e a licença do radar, em 2026-12-29. As tarefas 2.3, 2.4, 3.2, 3.4 e 4.x voltam ao dono. |
@@ -40,7 +39,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 |---|---|
 | [precos-revisao-dos-mecanismos](precos-revisao-dos-mecanismos/) | A fase exploratória terminou em 2026-12-29 (`docs/registros/reviews/precos-exploracao.md`) e espera a revisão do dono sobre a unidade, a completude e o custo à parte. |
 
-## Concluída (40)
+## Concluída (41)
 
 | Spec | Detalhe |
 |---|---|
@@ -64,6 +63,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [experiencia-por-papel](experiencia-por-papel/) | em 2026-12-26. Aprovada pelo dono em 2026-12-07 (ver "Decisões do dono em 2026-12-07"). Os filtros por contexto (tarefa 15) seguiram para a spec `passos-por-contexto`. |
 | [fluxo-de-demanda](fluxo-de-demanda/) | em 2026-11-30 (PR #20, v2.1.0). Aprovada em 2026-11-29 com todos os diagramas do Requisito 4 e a revisão dos elos das 12 demandas. |
 | [fluxos-e-casos-de-uso](fluxos-e-casos-de-uso/) | em 2026-12-04 (PRs #114 a #145), aprovada pelo dono (objetivo no `resumo`, sem campo novo). Substitui o escopo de `conteudo-das-demandas` (as 9 demandas novas passam a ser a Frente A daqui) e entra no lugar do esforço de cobertura de preços, congelada em 76,0% por decisão do dono em 2026-12-03. |
+| [glossario-de-engenharia](glossario-de-engenharia/) | em 2026-12-29. Página, API, notas, busca, rótulos com link, dica do painel, primeira menção no texto e catraca de siglas. |
 | [hierarquia-de-demandas](hierarquia-de-demandas/) | em 2026-12-07 (PRs #162 a #164), com as decisões do dono (P1 a P5 no design): ligação `orquestra` no nó do pai, programa orquestra projetos e algumas demandas de execução, chips com link no site e entrega junto com a demanda `projeto`. Nasce da tarefa 8 da spec `novas-demandas` (R3C.4); as demandas `projeto` e `programa` (tarefa 9 de lá) já usam o modelo. Ficam fora: o mapa da hierarquia numa página própria (P4, opção B) e o diagrama aninhado, ambos com decisão do dono. |
 | [home-cenas-e-mapas](home-cenas-e-mapas/) | em 2026-11-29 (PR #17). |
 | [ia-e-carreira-por-papel](ia-e-carreira-por-papel/) | em 2026-12-13 (ativa desde 2026-12-08, pedida e aprovada pelo dono; PR #262). As fontes que não foram lidas ficam na dívida DT-37. |
