@@ -192,7 +192,7 @@
    "item_id": "registro_da_necessidade",
    "message": "o artefato 'registro_da_necessidade' repete o nome de variante 'PRD'",
    "nivel": "erro",
-   "path": "artefatos[67].variantes[5].nome"
+   "path": "artefatos[69].variantes[5].nome"
   }
  ],
  "VARIAVEL_ENUM_SEM_VALORES": [

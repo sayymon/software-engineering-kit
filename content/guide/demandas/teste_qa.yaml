@@ -207,6 +207,12 @@ decisoes:
     estado: {}
     entradas: [mapa_de_cobertura, estrategia_de_testes]
     saidas: [estrategia_de_testes]
+    ligacoes:
+    - demanda_destino: divida_tecnica
+      para: dvt_orq_s0
+      condicao: "a lacuna só fecha mudando o código"
+      tipo: aciona
+      rotulo: "Lacuna de teste abre dívida técnica"
     subtarefas:
       - id: tqa_est_t3_st1
         categorias_ferramenta: [cf_qualidade_estatica_de_codigo]

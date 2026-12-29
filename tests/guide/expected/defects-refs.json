@@ -5,7 +5,7 @@
    "item_id": "alerta_de_falha",
    "message": "id 'alerta_de_falha' duplicado: já existe em artefatos[0]; artefatos e variáveis dividem o mesmo espaço de ids",
    "nivel": "erro",
-   "path": "artefatos[260].id"
+   "path": "artefatos[262].id"
   }
  ],
  "artefatos.destinatarios": [
@@ -23,7 +23,7 @@
    "item_id": "registro_da_necessidade",
    "message": "'registro_da_necessidade' referencia id inexistente 'id_inexistente_xyz' (esperado em variaveis)",
    "nivel": "erro",
-   "path": "artefatos[67].variantes[0].quando.todos[0].var"
+   "path": "artefatos[69].variantes[0].quando.todos[0].var"
   }
  ],
  "decisoes.apoio": [
@@ -113,7 +113,7 @@
    "item_id": "fonte_plantada",
    "message": "'fonte_plantada' referencia id inexistente 'id_inexistente_xyz' (esperado em papeis)",
    "nivel": "erro",
-   "path": "fontes[121].papeis[0]"
+   "path": "fontes[124].papeis[0]"
   }
  ],
  "ligacoes.demanda_destino": [
@@ -140,7 +140,7 @@
    "item_id": "pm",
    "message": "id de papel 'pm' duplicado",
    "nivel": "erro",
-   "path": "papeis[18].id"
+   "path": "papeis[22].id"
   }
  ],
  "perguntas duplicada": [
@@ -149,7 +149,7 @@
    "item_id": "pq_com_pub_s0_1",
    "message": "id 'pq_com_pub_s0_1' duplicado em perguntas",
    "nivel": "erro",
-   "path": "perguntas[752].id"
+   "path": "perguntas[756].id"
   }
  ],
  "perguntas.depende_de": [
@@ -203,7 +203,7 @@
    "item_id": "rito_refinamento",
    "message": "id 'rito_refinamento' duplicado em ritos",
    "nivel": "erro",
-   "path": "ritos[16].id"
+   "path": "ritos[18].id"
   }
  ],
  "ritos.acontece_em": [

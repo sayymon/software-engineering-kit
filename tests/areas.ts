@@ -38,6 +38,7 @@ export const AREAS_DE_TESTE = {
       'tests/flow-app/',
       'tests/flow-graph/',
       'tests/flows/',
+      'tests/site/ciclo-do-programa.test.ts',
       'tests/mermaid-parity/',
       'tests/vendor/',
       'tests/site/flow-api.test.ts',

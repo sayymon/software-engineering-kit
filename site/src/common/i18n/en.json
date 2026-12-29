@@ -1842,5 +1842,9 @@
   "sinais.nao_compensa": "It does not pay off yet when",
   "antipadrao.saida": "How to get out",
   "tipo.antipadrao": "Antipattern",
-  "section.fundamentals.antipatterns": "Antipatterns"
+  "section.fundamentals.antipatterns": "Antipatterns",
+  "ritos.ciclo": "Program cycle",
+  "ritos.ciclo.dica": "When several teams plan together, these rituals repeat at each increment, in this order. A single team does not need them.",
+  "ritos.ciclo.entra": "Comes from outside the cycle",
+  "ritos.ciclo.sai": "Goes to the demands of the teams"
 }

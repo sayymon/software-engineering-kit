@@ -4365,6 +4365,23 @@ decisoes:
         porque: flag que fica para sempre vira dívida técnica
       exemplo: Flag cupom-recorrente removida; caminho antigo do checkout apagado.
       status: rascunho
+    - id: com_mon_t3_st3
+      categorias_ferramenta: [cf_documentacao_e_diagramas]
+      rotulo: Registrar qual objetivo do PI a entrega atendeu
+      papel: pm
+      consultado: [rte]
+      quando:
+        todos:
+        - var: atua_em_programa
+          igual: sim
+      porque: a demonstração e a avaliação do incremento comparam o valor entregue com o planejado
+      entradas:
+      - objetivos_do_pi
+      - resultado_da_validacao
+      saidas:
+      - resultado_da_validacao
+      exemplo: 'Objetivo pagamento em um clique, valor planejado 9: atendido, com a recompra em 19,4%.'
+      status: rascunho
     playbook: pb_com_mon_t3
     tecnicas:
     - tecnica: tec_okrs

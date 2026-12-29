@@ -434,6 +434,13 @@ variaveis:
     tipo: booleano
     inicial: nao
     status: rascunho
+  - id: depende_de_outro_time
+    nome: "Depende de outro time"
+    descricao: "A entrega precisa de algo que outro time faz, com ou sem programa"
+    exemplo: "sim (a API de cupons é do time de Promoções)"
+    tipo: booleano
+    inicial: nao
+    status: rascunho
   - id: nivel_de_incerteza
     nome: "Nível de incerteza"
     descricao: "Quanto já se sabe sobre a necessidade e a solução"

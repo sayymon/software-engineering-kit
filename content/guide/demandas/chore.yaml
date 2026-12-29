@@ -175,6 +175,12 @@ decisoes:
     condicao: ''
     proximo: []
     estado: {}
+    ligacoes:
+    - demanda_destino: feature
+      para: feat_orq_s0
+      condicao: "a tarefa muda o comportamento para quem usa"
+      tipo: encaminha
+      rotulo: "Tarefa segue como feature"
     saidas:
       - descricao_da_tarefa
     playbook: pb_cho_ent_e2

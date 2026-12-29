@@ -1567,3 +1567,38 @@ fontes:
     papel_no_kit: citada
     status_revisao: revisada
     proxima_revisao: 2027-11-27
+  - id: kanban_guide
+    tipo: site
+    titulo: "The Kanban Guide (Kanban University)"
+    publicador: "Kanban University"
+    link: https://kanban.university/kanban-guide/
+    consultado_em: 2026-12-29
+    edicao: "2.1"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: kanban_cadences
+    tipo: site
+    titulo: "Kanban Cadences (Kanban University)"
+    publicador: "Kanban University"
+    link: https://kanban.university/kanban-cadences/
+    consultado_em: 2026-12-29
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29
+  - id: kanban_guide_flow
+    tipo: site
+    titulo: "The Kanban Guide, May 2025 (kanbanguides.org)"
+    publicador: "Kanban Guides"
+    link: https://kanbanguides.org/the-kanban-guide/2025.5/
+    consultado_em: 2026-12-29
+    edicao: "2025.5"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-29

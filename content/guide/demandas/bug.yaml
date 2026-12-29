@@ -777,6 +777,12 @@ decisoes:
       tipo_defeito: pedido_feature
     entradas: [relato_do_bug, requisito_de_referencia]
     saidas: [demanda_de_feature, resposta_ao_relator]
+    ligacoes:
+    - demanda_destino: feature
+      para: feat_orq_s0
+      condicao: "o relato é um pedido, e não um defeito"
+      tipo: encaminha
+      rotulo: "Pedido segue como feature"
     subtarefas:
       - id: bug_tri_t2_st1
         categorias_ferramenta: [cf_rastreio_de_tarefas]

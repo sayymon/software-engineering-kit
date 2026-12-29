@@ -897,6 +897,24 @@ decisoes:
         porque: a iniciativa precisa mover um objetivo real da empresa
       exemplo: 'Move o KR de recompra do trimestre. KPI: taxa de recompra em 30 dias, de 18% para 20%.'
       status: rascunho
+    - id: feat_ent_t3_st6
+      rotulo: 'Responder a qual objetivo do PI a feature serve'
+      papel: pm
+      categorias_ferramenta: [cf_documentacao_e_diagramas]
+      consultado: [rte, dono_de_negocio_do_programa]
+      quando:
+        todos:
+        - var: atua_em_programa
+          igual: sim
+      porque: num programa, a feature que não serve a um objetivo do PI ocupa a capacidade já prometida; ela vai para o backlog do próximo PI, ou entra neste com a aprovação registrada do dono de negócio
+      entradas:
+      - objetivos_do_pi
+      - metricas_de_sucesso
+      saidas:
+      - alinhada_aos_objetivos
+      - backlog_do_programa
+      exemplo: 'Pagamento em um clique serve ao objetivo de checkout, de valor 9. O relatório de cupons não serve a nenhum: vai para o backlog do próximo PI.'
+      status: rascunho
     categorias_ferramenta: [cf_base_de_conhecimento, cf_analise_de_uso_do_produto]
     playbook: pb_feat_ent_t3
     tecnicas:
@@ -2411,6 +2429,22 @@ decisoes:
               - var: usa_ia
                 igual: sim
             porque: "mede custo e qualidade por chamada ao modelo"
+        status: rascunho
+      - id: feat_alo_t1_st5
+        rotulo: "Combinar com o outro time o que ele entrega e quando"
+        papel: tech_lead
+        categorias_ferramenta: [cf_rastreio_de_tarefas]
+        apoio: [pm]
+        consultado: [times_dependentes]
+        quando: {todos: [{var: depende_de_outro_time, igual: sim}]}
+        porque: "dependência sem dono, data e estado no time que entrega só aparece quando já atrasou"
+        entradas: [mapa_de_dependencias]
+        saidas: [dependencia_entre_times]
+        tecnicas:
+          - tecnica: tec_analise_de_dependencias
+            uso: recomendada
+            porque: "mostra até que dia a entrega do outro time ainda não atrasa a nossa"
+        exemplo: "A tela de cupom precisa da API do time de Promoções até 12/03. A tech lead de lá aceita, fica como dona e avisa se a data mudar."
         status: rascunho
     categorias_ferramenta: [cf_rastreio_de_tarefas, cf_testes_automatizados, cf_observabilidade]
     guias_praticos: [escrever_testes, avaliar_modelo_ou_prompt, controlar_custo_de_llm]

@@ -239,6 +239,12 @@ decisoes:
     condicao: ''
     proximo: []
     estado: {}
+    ligacoes:
+    - demanda_destino: feature
+      para: feat_orq_s0
+      condicao: "falta alternativa para quem ainda usa"
+      tipo: depende_de
+      rotulo: "Espera a feature da alternativa"
     retorno: sem_alternativa
     saidas: [mapa_de_consumidores]
     playbook: pb_dsc_ava_e3
@@ -646,6 +652,12 @@ decisoes:
     condicao: ''
     proximo: []
     estado: {}
+    ligacoes:
+    - demanda_destino: feature
+      para: feat_orq_s0
+      condicao: "falta alternativa para quem ainda usa"
+      tipo: depende_de
+      rotulo: "Espera a feature da alternativa"
     retorno: sem_alternativa
     saidas: [mapa_de_consumidores]
     playbook: pb_dsc_orq_e4

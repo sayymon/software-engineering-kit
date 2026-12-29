@@ -166,7 +166,7 @@ artefatos:
     status: rascunho
   - id: quadro_do_programa
     nome: "Quadro do programa"
-    descricao: "Quadro com as entregas de cada time por iteração, as dependências entre times e os marcos do PI"
+    descricao: "Quadro com as entregas de cada time por iteração, os registros de dependência entre times e os marcos do PI"
     exemplo: "11 dependências; a API de cupons do time B é pré-requisito do checkout na iteração 2"
     tipo: diagrama
     subtipo: quadro
@@ -177,6 +177,13 @@ artefatos:
     exemplo: "Atraso da API de cupons: mitigado (ordem das histórias trocada); dona é a tech lead do checkout"
     tipo: documento
     subtipo: analise
+    status: rascunho
+  - id: metricas_de_fluxo
+    nome: "Métricas de fluxo"
+    descricao: "Tempo de entrega, vazão, trabalho em progresso, idade dos itens em andamento e previsibilidade (valor entregue sobre o valor planejado), com a tendência de cada uma"
+    exemplo: "Tempo de entrega de 85% dos itens: 9 dias, eram 12. Vazão: 7 por semana. Em progresso: 11. Item mais velho: 21 dias. Previsibilidade do PI: 82%"
+    tipo: documento
+    subtipo: relatorio
     status: rascunho
   - id: impacto_no_sla
     nome: "Impacto no SLA"
@@ -226,6 +233,13 @@ artefatos:
     exemplo: "A tarefa 3 (API de validação) depende da tarefa 1 (tabela de cupons)"
     tipo: documento
     subtipo: analise
+    status: rascunho
+  - id: dependencia_entre_times
+    nome: "Dependência entre times"
+    descricao: "Um registro por dependência: time que pede, time que entrega, o que é entregue, data de necessidade, dono no time que entrega, estado (pedida, aceita, em andamento, entregue, em risco ou recusada) e o risco ligado a ela. Num programa, mudar a data ou recusar vira risco do PI"
+    exemplo: "Checkout pede a Cupons a API de validação até 12/03. Dono: tech lead de Cupons. Estado: aceita. Risco ligado: atraso da API, mitigado"
+    tipo: documento
+    subtipo: registro
     status: rascunho
   - id: decisoes_bloqueantes
     nome: "Decisões bloqueantes"

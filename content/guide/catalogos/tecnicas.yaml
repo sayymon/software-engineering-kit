@@ -2256,10 +2256,16 @@ tecnicas:
     exemplo: O tempo de mudança sobe enquanto o trabalho em progresso cresce; reduzir o limite de trabalho em progresso destrava a fila.
     como_aplicar:
     - Defina as métricas e a fonte automática
+    - 'Tempo de entrega: do compromisso com o item até a entrega. Olhe a faixa em que caem 85% dos itens, não só a média'
+    - 'Vazão: itens terminados por semana ou por mês'
+    - 'Trabalho em progresso: itens começados e não terminados num dado momento'
+    - 'Idade do item: tempo desde o início de cada item ainda aberto. É o aviso mais cedo de atraso'
+    - 'Previsibilidade, num programa: valor entregue dividido pelo valor planejado dos objetivos do incremento'
     - Acompanhe tendência, não um número isolado
     - Identifique a restrição e experimente uma mudança
     - Revise o efeito no ciclo seguinte
     resultado_esperado: Tendência visível e uma melhoria por ciclo.
+    fonte_ids: [kanban_guide, kanban_guide_flow]
     status: rascunho
     publico: false
   - id: tec_testing_trophy
