@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Places of the 3D view (spec variantes-e-fluxos-3d, design-3d.md): every demand of the real guide, in the three kinds of view.
 import { describe, expect, it } from 'vitest';
-import { CARTAO, gerarGrafo, percurso, projetar } from '@lib/flows/graph';
+import { CARTAO, gerarGrafo, percurso, projetar, raiasQueChamam } from '@lib/flows/graph';
 import { guideDir, loadGuideDoc } from '@lib/flows/guide';
 import type { Item } from '@lib/flows/mermaid';
 
@@ -36,15 +36,18 @@ describe.each(DEMANDAS)('%s', (id) => {
       expect(Math.abs(l.z - chao.z) + CARTAO.altura / 2).toBeLessThanOrEqual(chao.profundidade / 2 + 1e-9);
     }
   });
-  it('one lane: only its steps, always in the same place', () => {
+  it('one lane: its steps and who calls it, outside and on the left, always in the same place', () => {
     const raia = todas[1] ?? todas[0]!;
     const p = percurso(g, conjunto([]), raia);
     expect(p.lugares.map((l) => l.id).sort()).toEqual(
       g.nos
         .filter((n) => n.raia === raia)
         .map((n) => n.id)
+        .concat(raiasQueChamam(g, raia).map((r) => `cluster:${r}`))
         .sort(),
     );
+    const chao = p.plataformas.find((f) => f.raia === raia)!;
+    for (const f of p.plataformas) if (f !== chao) expect(f.x + f.largura / 2).toBeLessThan(chao.x - chao.largura / 2);
     expect(percurso(g, conjunto([]), raia)).toEqual(p);
   });
   it('one lane: the same links as the 2D, with their text, also in the lane that only calls the others', () => {
@@ -52,7 +55,11 @@ describe.each(DEMANDAS)('%s', (id) => {
       const ids = new Set(g.nos.filter((n) => n.raia === raia.id).map((n) => n.id));
       const plano = g.transicoes!.filter((a) => a.origem !== a.destino && ids.has(a.origem) && ids.has(a.destino));
       const par = (a: { origem: string; destino: string; rotulo: string }) => `${a.origem} ${a.destino} ${a.rotulo}`;
-      expect(percurso(g, conjunto([]), raia.id).ligacoes.map(par)).toEqual(plano.map(par));
+      expect(
+        percurso(g, conjunto([]), raia.id)
+          .ligacoes.filter((a) => a.rotulo !== 'chama')
+          .map(par),
+      ).toEqual(plano.map(par));
     }
   });
 });

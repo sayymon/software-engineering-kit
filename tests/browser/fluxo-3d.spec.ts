@@ -57,12 +57,12 @@ test('Tab leva a câmera ao passo que estava fora da tela', async ({ page }) => 
 test('arrastar anda pelo fluxo sem abrir o passo', async ({ page }) => {
   await abrir(page, '#view=raia:feat_spc&persp=3d');
   await palco(page).evaluate((e) => e.scrollIntoView({ block: 'center' }));
-  const antes = (await passo(page, 'feat_spc_t2').boundingBox())!;
+  const antes = (await passo(page, 'feat_spc_g1').boundingBox())!;
   await page.mouse.move(antes.x + 20, antes.y + 10);
   await page.mouse.down();
   await page.mouse.move(antes.x - 180, antes.y + 10, { steps: 6 });
   await page.mouse.up();
-  await expect.poll(async () => (await passo(page, 'feat_spc_t2').boundingBox())!.x).toBeLessThan(antes.x - 80);
+  await expect.poll(async () => (await passo(page, 'feat_spc_g1').boundingBox())!.x).toBeLessThan(antes.x - 80);
   await expect(page.getByRole('dialog')).toBeHidden();
 });
 
@@ -117,7 +117,7 @@ test('no celular, o toque abre o passo e o dedo na vertical rola a página', asy
   const gesto = () => page.locator('.flow-3d').evaluate((e) => getComputedStyle(e).touchAction);
   expect(await gesto()).toBe('pan-y');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(412);
-  await page.locator('.flow-3d__passo').nth(1).tap();
+  await page.locator('.flow-3d__passo').first().tap();
   await expect(page.getByRole('dialog')).toBeVisible();
   await contexto.close();
 });
@@ -127,16 +127,16 @@ test('o mouse sobre a seta mostra a condição e os passos que ela une, e o toqu
   const naSeta = async (p: Page): Promise<{ x: number; y: number }> => {
     await palco(p).evaluate((e) => e.scrollIntoView({ block: 'center' }));
     const caixa = async (nome: string) => (await p.locator('.flow-3d__passo', { hasText: nome }).first().boundingBox())!;
-    let antes = await caixa('Levantar e enriquecer');
+    let antes = await caixa('Entender a necessidade');
     await expect
       .poll(async () => {
-        const agora = await caixa('Levantar e enriquecer');
+        const agora = await caixa('Entender a necessidade');
         const parado = Math.abs(agora.x - antes.x) < 0.5;
         antes = agora;
         return parado;
       })
       .toBe(true);
-    const para = await caixa('Classificar, decidir');
+    const para = await caixa('Levantar e enriquecer');
     return { x: (antes.x + antes.width + para.x) / 2, y: (antes.y + antes.height / 2 + para.y + para.height / 2) / 2 };
   };
   const dica = (p: Page) => p.locator('.flow-3d__dica');
@@ -144,7 +144,7 @@ test('o mouse sobre a seta mostra a condição e os passos que ela une, e o toqu
   await expect(dica(page)).toBeHidden();
   const m = await naSeta(page);
   await page.mouse.move(m.x, m.y);
-  await expect(dica(page)).toContainText('Requisitos claros e completos');
+  await expect(dica(page)).toContainText('Necessidade e contexto entendidos');
   await expect(dica(page)).toContainText('Levantar e enriquecer os requisitos');
   await page.locator('.flow-3d__passo').first().hover();
   await expect(dica(page)).toBeHidden();
@@ -153,6 +153,47 @@ test('o mouse sobre a seta mostra a condição e os passos que ela une, e o toqu
   await abrir(toque, '#view=raia:feat_orq&persp=3d');
   const d = await naSeta(toque);
   await toque.touchscreen.tap(d.x, d.y);
-  await expect(dica(toque)).toContainText('Requisitos claros e completos');
+  await expect(dica(toque)).toContainText('Necessidade e contexto entendidos');
   await contexto.close();
+});
+
+test('o artefato abre no painel, a contagem só existe a partir de 3 e passar o mouse nela abre a lista', async ({ page }) => {
+  await abrir(page, '#view=raia:feat_orq&persp=3d');
+  const contagens = await page.locator('.flow-3d__mais').allTextContents();
+  expect(contagens.length).toBeGreaterThan(0);
+  expect(contagens.map((c) => Number(c.slice(1))).filter((n) => n < 3)).toEqual([]);
+  await palco(page).evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  const cartao = page.locator('.flow-3d__cartao').filter({ has: page.locator('[data-id="feat_orq_c1"]') });
+  // The count gives its place to the names as soon as the pointer is on it, so `hover()` would wait for it forever.
+  const contagem = (await cartao.locator('.flow-3d__sai .flow-3d__mais').boundingBox())!;
+  await page.mouse.move(contagem.x + contagem.width / 2, contagem.y + contagem.height / 2);
+  await expect(cartao).toHaveAttribute('data-ativo', '');
+  const ultimo = cartao.locator('.flow-3d__sai button').last();
+  const nome = (await ultimo.textContent())!;
+  await ultimo.click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page.getByRole('dialog').getByRole('heading', { level: 2 })).toHaveText(nome);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(ultimo).toBeFocused();
+});
+
+test('o passo que chama uma etapa mostra no painel os papéis e os artefatos dela', async ({ page }) => {
+  await abrir(page, '#view=raia:feat_orq&persp=3d&no=feat_orq_c12');
+  const painel = page.getByRole('dialog');
+  for (const secao of ['papeis', 'entradas', 'saidas']) await expect(painel.locator(`[data-flow-secao="${secao}"] li`).first()).toBeVisible();
+});
+
+test('o nome da raia abre o painel de quem a chama, e quem chama fica à esquerda e leva à raia dele', async ({ page }) => {
+  await abrir(page, '#view=raia:feat_ent&persp=3d');
+  await page.locator('button.flow-3d__placa', { hasText: 'Entendimento da necessidade' }).click();
+  await expect(page.getByRole('dialog').getByRole('heading', { level: 2 })).toHaveText('Entender a necessidade e o contexto');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  const quemChama = page.locator('[data-vai-para="feat_orq"]');
+  const primeiro = page.locator('.flow-3d__passo[data-tipo="inicio"]');
+  expect((await quemChama.boundingBox())!.x).toBeLessThan((await primeiro.boundingBox())!.x);
+  await quemChama.click();
+  await expect(passo(page, 'feat_orq_c1')).toBeVisible();
+  await expect(page.locator('button.flow-3d__placa')).toHaveCount(0);
 });

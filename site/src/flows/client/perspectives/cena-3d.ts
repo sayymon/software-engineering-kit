@@ -22,7 +22,7 @@ import {
   type Material,
 } from 'three';
 import type { ArestaVisivel } from '@lib/flows/graph/expansao';
-import { CARTAO, type Lugar, type Percurso } from '@lib/flows/graph/percurso';
+import type { Lugar, Percurso } from '@lib/flows/graph/percurso';
 
 /** Pixels of a unit at 100% zoom: a card two units wide has 200 px. */
 export const PX_POR_UNIDADE = 100;
@@ -39,19 +39,19 @@ const pedacos = (comprimento: number): number => Math.min(72, Math.round(20 + co
  * Path of a link. It leaves and arrives at the sides of the cards, never under them: the cards are HTML and cover the scenery, and the
  * front of a card is taken by its artifacts. Long links rise, to pass over the cards on the way.
  */
-function caminho(de: Lugar, para: Lugar): CubicBezierCurve3 {
+function caminho(de: Lugar, para: Lugar, cartao: number): CubicBezierCurve3 {
   const y = ALTURA_DO_CARTAO;
-  const lado = CARTAO.largura / 2;
+  const lado = cartao / 2;
   const dx = para.x - de.x;
   const chegada = lado + PONTA / 2 + 0.03;
-  if (dx > CARTAO.largura) {
+  if (dx > cartao) {
     const inicio = new Vector3(de.x + lado, y, de.z);
     const fim = new Vector3(para.x - chegada, y, para.z);
     const puxa = Math.max(0.4, (fim.x - inicio.x) / 2);
-    const sobe = Math.min(2.6, Math.max(0, dx - CARTAO.largura * 2) * 0.35);
+    const sobe = Math.min(2.6, Math.max(0, dx - cartao * 2) * 0.35);
     return new CubicBezierCurve3(inicio, new Vector3(inicio.x + puxa, y + sobe, inicio.z), new Vector3(fim.x - puxa, y + sobe, fim.z), fim);
   }
-  if (dx > -CARTAO.largura) {
+  if (dx > -cartao) {
     // Same column: around the right side.
     const inicio = new Vector3(de.x + lado, y, de.z);
     const fim = new Vector3(para.x + chegada, y, para.z);
@@ -85,7 +85,7 @@ export interface NaTela {
 
 export interface Cena {
   canvas: HTMLCanvasElement;
-  desenhar(percurso: Percurso, cores: ReadonlyMap<string, string>, fora: ReadonlySet<string>): void;
+  desenhar(percurso: Percurso, cores: ReadonlyMap<string, string>, fora: ReadonlySet<string>, larguraDoCartao: number): void;
   /** Brings forward the links of a step. The calls between lanes are many, so they stay faint until then. */
   realcar(id: string | undefined, ligacao?: ArestaVisivel): void;
   /** Link drawn at a point of the screen, up to `raio` pixels away. */
@@ -128,7 +128,7 @@ export function criarCena(doc: Document): Cena {
 
   return {
     canvas,
-    desenhar(percurso, cores, fora) {
+    desenhar(percurso, cores, fora, larguraDoCartao) {
       limpar();
       for (const p of percurso.plataformas) {
         const apagada = percurso.lugares.filter((l) => l.raia === p.raia).every((l) => fora.has(l.id));
@@ -154,7 +154,7 @@ export function criarCena(doc: Document): Cena {
         const de = lugar.get(a.origem);
         const para = lugar.get(a.destino);
         if (!de || !para) continue;
-        const curva = caminho(de, para);
+        const curva = caminho(de, para, larguraDoCartao);
         const partes = pedacos(curva.getLength());
         const saiu = fora.has(a.origem) || fora.has(a.destino);
         const material = saiu ? apagada : a.tracejada ? chamadaEmRepouso : normal;

@@ -80,6 +80,8 @@ export const CHAVES_DO_CLIENTE = [
   'flow.persp.3d.tarefa',
   'flow.persp.3d.tarefas',
   'flow.persp.3d.papeis',
+  'flow.persp.3d.ligacoes',
+  'flow.persp.3d.quem_chama',
   'flow.persp.3d.entra',
   'flow.persp.3d.sai',
   'flow.persp.texto',

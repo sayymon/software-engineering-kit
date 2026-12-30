@@ -20,7 +20,8 @@ const fluxo = {
   ],
 } as unknown as FluxoJson;
 const nomes = (d: ReturnType<typeof detalhesDoFluxo>, id: string) => {
-  return d.get(id)!;
+  const { papeis, entradas, saidas } = d.get(id)!;
+  return { papeis, entradas: entradas.map((a) => a.nome), saidas: saidas.map((a) => a.nome) };
 };
 
 describe('detalhesDoFluxo', () => {
@@ -41,6 +42,10 @@ describe('detalhesDoFluxo', () => {
   it('only what is written takes room', () => {
     expect(folgaDe(undefined)).toEqual({ atras: 0, frente: 0 });
     expect(folgaDe({ papeis: [], entradas: [], saidas: [] })).toEqual({ atras: 0, frente: 0 });
-    expect(folgaDe({ papeis: [], entradas: ['A', 'B', 'C'], saidas: [] }).frente).toBeGreaterThan(folgaDe({ papeis: [], entradas: ['A'], saidas: [] }).frente);
+    const com = (n: number) => folgaDe({ papeis: [], entradas: Array.from({ length: n }, (_, i) => ({ id: `a${i}`, nome: 'A' })), saidas: [] }).frente;
+    expect(com(3)).toBeGreaterThan(com(1));
+    expect(com(4)).toBeGreaterThan(com(3)); // two past the first two: they are shown, not counted
+    expect(com(5)).toBeLessThan(com(4)); // three past: a count
+    expect(com(9)).toBe(com(5));
   });
 });

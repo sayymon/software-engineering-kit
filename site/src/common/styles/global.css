@@ -219,8 +219,12 @@ p.flow-modal__aviso { margin: var(--space-2) 0; padding: var(--space-1) var(--sp
 .flow-3d .flow-3d__entra span::before { content: "\2192\00a0"; }
 .flow-3d .flow-3d__sai span::after { content: "\00a0\2192"; }
 .flow-3d .flow-3d__sai { text-align: right; }
-.flow-3d .flow-3d__dados li { margin-top: 3px; padding: 3px 6px; overflow-wrap: anywhere; text-align: left; color: #10131c; background: #fffdf4; border-left: 4px solid #4c8df5; border-radius: 2px 9px 2px 2px; }
-.flow-3d .flow-3d__sai li { border-left-color: #1f9d63; }
+.flow-3d .flow-3d__dados li { margin-top: 3px; }
+.flow-3d .flow-3d__dados :is(button, .flow-3d__mais) { box-sizing: border-box; font: inherit; overflow-wrap: anywhere; text-align: left; color: #10131c; background: #fffdf4; border: 0; border-left: 4px solid #4c8df5; border-radius: 2px 9px 2px 2px; }
+.flow-3d .flow-3d__dados button { display: block; width: 100%; min-height: 0; padding: 3px 6px; cursor: pointer; }
+.flow-3d .flow-3d__dados button:hover { background: #e8eefc; text-decoration: underline; }
+.flow-3d .flow-3d__sai :is(button, .flow-3d__mais) { border-left-color: #1f9d63; }
+.flow-3d .flow-3d__mais { cursor: pointer; }
 .flow-3d .flow-3d__dados .flow-3d__mais { display: inline-block; padding: 0 6px; }
 .flow-3d .flow-3d__cartao:not([data-ativo]) .flow-3d__resto { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .flow-3d .flow-3d__cartao[data-ativo] .flow-3d__mais { display: none; }
@@ -236,6 +240,8 @@ p.flow-modal__aviso { margin: var(--space-2) 0; padding: var(--space-1) var(--sp
 .flow-3d .flow-3d__subtarefas { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; }
 .flow-3d .flow-3d__subtarefa { box-sizing: border-box; width: 100%; padding: 0.2rem 0.4rem; font: 12px/1.2 var(--font-sans, system-ui, sans-serif); text-align: left; color: #10131c; background: #f4f6fc; border: 1px solid var(--raia-cor); border-radius: 6px; }
 .flow-3d__placa { padding: 0.15rem 0.7rem; font-weight: 700; white-space: nowrap; color: #eef1ff; background: #0c1022; border: 2px solid var(--raia-cor); border-radius: 999px; }
+button.flow-3d__placa { font: inherit; font-weight: 700; min-height: 0; cursor: pointer; }
+button.flow-3d__placa:hover { background: #26305c; text-decoration: underline; }
 .flow-3d__condicao { max-width: 170px; padding: 0.1rem 0.5rem; font-size: 13px; text-align: center; color: #fff; background: rgba(10, 14, 32, 0.92); border: 1px solid #8fa3d8; border-radius: 8px; pointer-events: none; }
 .flow-3d[data-na-ligacao] { cursor: help; }
 .flow-3d__dica { position: absolute; z-index: 30000; display: grid; gap: 0.15rem; width: max-content; max-width: min(280px, 90%); padding: 0.4rem 0.7rem; transform: translateX(-50%); font: 13px/1.35 var(--font-sans, system-ui, sans-serif); text-align: center; color: #10131c; background: #fff; border-radius: 8px; box-shadow: 0 6px 18px rgba(4, 8, 24, 0.5); pointer-events: none; }

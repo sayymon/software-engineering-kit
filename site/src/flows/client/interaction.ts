@@ -21,6 +21,8 @@ export const ZOOM_PISO_LEGIVEL = 0.625;
 const PASSO_ZOOM = 1.2;
 const PASSO_ROLAGEM_PX = 60;
 export const EVENTO_ABRIR_NO = 'flow:abrir-no';
+/** Asks the panel for something that is not a step, such as an artifact: `detail` is `{ tipo, id }`. */
+export const EVENTO_ABRIR_ITEM = 'flow:abrir-item';
 /** A collapsed Cluster_de_Raia was activated (click or Enter/Space): `detail.raia` is the lane id (Requirement 20.3, 20.11). */
 export const EVENTO_EXPANDIR_RAIA = 'flow:expandir-raia';
 /** The label of an expanded lane was clicked: open the View `raia:<id>` (Requirement 4.3). */

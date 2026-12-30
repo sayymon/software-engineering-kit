@@ -437,6 +437,7 @@
   "flow.persp.3d.tarefas": "{n} tarefas",
   "flow.persp.3d.papeis": "Quem faz",
   "flow.persp.3d.ligacoes": "{n} ligações",
+  "flow.persp.3d.quem_chama": "Quem chama",
   "flow.persp.3d.entra": "Entra",
   "flow.persp.3d.sai": "Sai",
   "flow.gestures.help.3d": "Arraste para andar pelo fluxo, Shift e arraste para girar, Tab para ir de um passo ao outro, Ctrl ou Cmd com a roda do mouse para o zoom, Enter ou Espaço para abrir o passo em foco, Esc para sair da tela expandida.",

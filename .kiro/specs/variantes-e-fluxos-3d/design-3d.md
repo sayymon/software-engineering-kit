@@ -29,9 +29,10 @@ O fluxo vira um percurso: cada raia é uma plataforma, cada passo é um cartão 
 
 ## Papéis e artefatos (pedido do dono em 2026-12-29)
 
-- **Papéis:** quem faz e quem aprova o passo aparece pelo nome, acima do cartão, com até 2 nomes e a contagem do resto. Os papéis chegaram a ser bonequinhos 3D, e o dono pediu para tirar no mesmo dia: cobriam os nomes.
-- **Artefatos:** embaixo do cartão, "Entra" à esquerda e "Sai" à direita, com os 2 primeiros nomes. O passo sob o mouse ou com foco mostra a lista inteira.
+- **Papéis:** quem faz e quem aprova o passo aparece pelo nome, acima do cartão, com até 4 nomes. Com 5 ou mais, aparecem 2 e a contagem do resto. Os papéis chegaram a ser bonequinhos 3D, e o dono pediu para tirar no mesmo dia: cobriam os nomes.
+- **Artefatos:** embaixo do cartão, "Entra" à esquerda e "Sai" à direita, com a mesma regra de contagem: "+1" e "+2" não existem, o nome aparece. O passo ou a contagem sob o mouse, ou com foco, mostra a lista inteira. Cada artefato é um botão que abre o painel dele.
 - **Visão geral:** a etapa mostra quem atua nela, o que vem de fora dela e o que ela entrega. O passo que chama uma etapa mostra o mesmo.
+- **Painel:** o passo que chama uma etapa mostra os papéis, as entradas e as saídas dela, no 2D e no 3D.
 - **Variantes:** a troca de papel aparece no passo, e o que saiu do fluxo não conta para a etapa.
 - **Fora:** as variáveis do fluxo não aparecem, porque não são documentos.
 
@@ -39,6 +40,8 @@ O fluxo vira um percurso: cada raia é uma plataforma, cada passo é um cartão 
 
 - **As mesmas do 2D:** a raia sozinha desenha as transições dela, sem passar pelas etapas chamadas. Antes, a orquestração ficava quase sem linhas.
 - **Seta à vista:** a linha sai e chega pela lateral do cartão, e a ponta não fica mais embaixo dele.
+- **Quem chama:** a raia sozinha mostra, fora dela e à esquerda, a raia que a chama, com o mesmo cartão da Visão geral. O clique vai para essa raia. Em tela estreita, a vista começa na raia, e quem chama fica à esquerda dela.
+- **Nome da raia:** é um botão que abre o painel do passo que a chama. A raia de orquestração não tem quem a chame, e o nome dela não é botão.
 - **Texto na seta:** o mouse sobre a seta mostra a condição e os dois passos que ela une. No celular, um toque na seta faz o mesmo. No teclado, o passo com foco mostra as condições de saída.
 
 ## Câmera

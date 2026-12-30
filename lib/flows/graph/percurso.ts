@@ -62,6 +62,15 @@ function colunas(ids: readonly string[], ligacoes: ReadonlyArray<{ origem: strin
   return coluna;
 }
 
+/** Lanes with a step that calls this one, in the order of the guide. */
+export function raiasQueChamam(grafo: ModeloDeGrafo, raia: string | undefined): string[] {
+  const quem = new Set(grafo.nos.filter((n) => raia && n.raiaChamada === raia && n.raia !== raia).map((n) => n.raia));
+  return [...grafo.raias]
+    .sort((a, b) => a.ordem - b.ordem)
+    .map((r) => r.id)
+    .filter((id) => quem.has(id));
+}
+
 const SEM_FOLGA: Folga = { atras: 0, frente: 0 };
 
 /** Places of what the view draws. With `soRaia`, only that lane. `folgas` opens room around the cards that carry more than the label. */
@@ -115,6 +124,27 @@ export function percurso(grafo: ModeloDeGrafo, conjunto: ConjuntoExpandido, soRa
     plataformas.push({ raia: raia.id, x: fim / 2, z: z + profundidade / 2, largura: fim + CARTAO.largura + MARGEM * 2, profundidade });
     z += profundidade + ENTRE_RAIAS;
   }
+  // A lane by itself also shows who calls it, outside its floor and on the left, as the lanes stand in the overview.
+  const comeco = lugares.find((l) => l.raia === soRaia);
+  const chamadoras = raiasQueChamam(grafo, soRaia);
+  if (comeco) {
+    const passo = (id: string): number => CARTAO.altura + MARGEM * 2 + folga(id).atras + folga(id).frente;
+    const largura = CARTAO.largura + MARGEM * 2;
+    const x = Math.min(...plataformas.map((p) => p.x - p.largura / 2)) - ENTRE_RAIAS - largura / 2;
+    const total = chamadoras.reduce((s, r) => s + passo(`cluster:${r}`) + ENTRE_RAIAS, -ENTRE_RAIAS);
+    // The middle of the group is level with the first step; a single one has its card on the same line.
+    let topo = chamadoras.length === 1 ? comeco.z - MARGEM - folga(`cluster:${chamadoras[0]}`).atras - CARTAO.altura / 2 : comeco.z - total / 2;
+    for (const raia of chamadoras) {
+      const id = `cluster:${raia}`;
+      const profundidade = passo(id);
+      lugares.push({ id, raia, x, z: topo + MARGEM + folga(id).atras + CARTAO.altura / 2 });
+      plataformas.push({ raia, x, z: topo + profundidade / 2, largura, profundidade });
+      topo += profundidade + ENTRE_RAIAS;
+    }
+  }
+  const chamadas: ArestaVisivel[] = comeco
+    ? chamadoras.map((r) => ({ origem: `cluster:${r}`, destino: comeco.id, rotulo: 'chama', tracejada: false, quantidade: 1 }))
+    : [];
   const desenhados = new Set(lugares.map((l) => l.id));
   // In a lane by itself the links are the raw transitions, as in the 2D: `arestas` goes through the called lanes, which are not here.
   const ligacoes: ArestaVisivel[] = soRaia && grafo.transicoes ? grafo.transicoes.map((a) => ({ ...a, quantidade: 1 })) : visivel.arestas;
@@ -122,7 +152,7 @@ export function percurso(grafo: ModeloDeGrafo, conjunto: ConjuntoExpandido, soRa
   return {
     lugares,
     plataformas,
-    ligacoes: ligacoes.filter((a) => a.origem !== a.destino && desenhados.has(a.origem) && desenhados.has(a.destino)),
+    ligacoes: [...chamadas, ...ligacoes].filter((a) => a.origem !== a.destino && desenhados.has(a.origem) && desenhados.has(a.destino)),
     limites: {
       x0: borda((p) => p.x - p.largura / 2, Math.min),
       x1: borda((p) => p.x + p.largura / 2, Math.max),

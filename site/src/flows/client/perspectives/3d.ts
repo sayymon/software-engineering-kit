@@ -3,14 +3,14 @@
 // HTML element with `data-id` and the role of a button, like the nodes of the svg, so the click, the keyboard, the role lens, the context and the variants act on it as they do on the 2D
 // drawing. three.js (cena-3d.ts) draws only the scenery and is downloaded when somebody chooses this view. Without WebGL the 2D is drawn.
 import type { ArestaVisivel } from '@lib/flows/graph/expansao';
-import { percurso, type Folga, type Percurso } from '@lib/flows/graph/percurso';
+import { CARTAO, percurso, type Folga, type Percurso } from '@lib/flows/graph/percurso';
 import type { ModeloDeGrafo, NoDoGrafo } from '@lib/flows/schema/grafo';
 import { menosMovimento } from '../../../common/scripts/movimento';
 import type { EstadoDiagrama, InstanciaRenderizador, OpcoesDeMontagem, Renderizador } from '../contrato';
-import { EVENTO_ZOOM, type DetalheDoZoom } from '../interaction';
+import { EVENTO_ABRIR_ITEM, EVENTO_ABRIR_NO, EVENTO_ABRIR_RAIA, EVENTO_ZOOM, type DetalheDoZoom } from '../interaction';
 import { el } from '../modal-dom';
 import type { Camera, Cena } from './cena-3d';
-import type { DetalheDoPasso, Detalhes } from './detalhes-3d';
+import type { ArtefatoDoPasso, DetalheDoPasso, Detalhes } from './detalhes-3d';
 import { renderizadorMermaid } from './mermaid';
 
 export const PERSPECTIVA_3D = '3d';
@@ -27,11 +27,17 @@ const INCLINACAO = 0.95;
 const MEIO_DO_PASSO = '-30px';
 /** How far a step that left goes down, in units. */
 const DESCIDA = 0.5;
-/** Roles above a card and artifacts per column; the rest is counted, and appears on the active step. */
+/** Names above a card and per column of artifacts, when the list is long: the rest is counted, and appears on the active step. */
 const MAX_NOMES = 2;
-const MAX_ARTEFATOS = 2;
-/** Room for the names of the roles, above the card. */
+/** Fewer than this is not worth a count: the names are shown. */
+const MINIMO_DO_RESTO = 3;
+/** Units of width to open a lane together with who calls it. */
+const LARGURA_COM_QUEM_CHAMA = 9;
+const aVista = (total: number): number => (total - MAX_NOMES < MINIMO_DO_RESTO ? total : MAX_NOMES);
+/** Room for the names of the roles, above the card: the first line, and each of the others. */
 const FOLGA_DOS_PAPEIS = 0.15;
+const LINHA_DE_PAPEIS = 0.22;
+const LETRAS_DE_PAPEIS = 34;
 /** Size of an artifact in the column, for the room kept in front of the card. */
 const LETRAS_POR_LINHA = 15;
 const LINHA_PX = 15;
@@ -39,14 +45,17 @@ const LINHA_PX = 15;
 /** Room the card needs besides itself, from what it writes. */
 export function folgaDe(d: DetalheDoPasso | undefined): Folga {
   if (!d) return { atras: 0, frente: 0 };
-  const coluna = (nomes: readonly string[]): number =>
-    nomes.length
-      ? 20 +
-        nomes.slice(0, MAX_ARTEFATOS).reduce((s, n) => s + 11 + Math.ceil(n.length / LETRAS_POR_LINHA) * LINHA_PX, 0) +
-        (nomes.length > MAX_ARTEFATOS ? 18 : 0)
-      : 0;
+  const coluna = (artefatos: readonly ArtefatoDoPasso[]): number => {
+    const n = aVista(artefatos.length);
+    const altura = artefatos.slice(0, n).reduce((s, a) => s + 11 + Math.ceil(a.nome.length / LETRAS_POR_LINHA) * LINHA_PX, 0);
+    return artefatos.length ? 20 + altura + (artefatos.length > n ? 18 : 0) : 0;
+  };
+  const letras = d.papeis.slice(0, aVista(d.papeis.length)).join(' · ').length;
   const px = Math.max(coluna(d.entradas), coluna(d.saidas));
-  return { atras: d.papeis.length ? FOLGA_DOS_PAPEIS : 0, frente: px ? px / 100 / Math.sin(INCLINACAO) : 0 };
+  return {
+    atras: letras ? FOLGA_DOS_PAPEIS + (Math.ceil(letras / LETRAS_DE_PAPEIS) - 1) * LINHA_DE_PAPEIS : 0,
+    frente: px ? px / 100 / Math.sin(INCLINACAO) : 0,
+  };
 }
 
 interface Cartao {
@@ -205,18 +214,26 @@ function montarCena(
     const r = raiz.getBoundingClientRect();
     const x = ev.clientX - r.left;
     const y = ev.clientY - r.top;
-    const livre = raiz.contains(ev.target as Node) && !(ev.target as Element).closest('.flow-3d__cartao');
+    const livre = raiz.contains(ev.target as Node) && !(ev.target as Element).closest('.flow-3d__cartao, .flow-3d__placa');
     apontar(livre ? cena.ligacaoEm(x, y, alcance) : undefined, x, y);
   };
   const pintarCenario = (): void => {
     const fora = new Set(cartoes.filter(saiu).map((c) => c.id));
-    cena.desenhar(atual, cores, fora);
+    cena.desenhar(atual, cores, fora, CARTAO.largura);
     cena.realcar(ativo, apontada);
     pedir();
   };
 
-  /** The names past `maximo` stay in the page for screen readers, and show up on the active step. */
-  const listar = (lista: HTMLElement, nomes: readonly HTMLElement[], maximo: number): void => {
+  /** The step whose lists are open for what is under the pointer: over the step or its count, and while the pointer is on its lists. */
+  const cartaoSob = (alvo: EventTarget | null): string | undefined => {
+    const caixa = (alvo as Element | null)?.closest?.<HTMLElement>('.flow-3d__cartao');
+    const id = cartoes.find((c) => c.caixa === caixa)?.id;
+    return id && (id === ativo || (alvo as Element).closest('.flow-3d__passo, .flow-3d__mais')) ? id : undefined;
+  };
+
+  /** The names past the ones in sight stay in the page for screen readers, and show up on the active step. */
+  const listar = (lista: HTMLElement, nomes: readonly HTMLElement[]): void => {
+    const maximo = aVista(nomes.length);
     nomes.forEach((n, i) => {
       if (i >= maximo) n.classList.add('flow-3d__resto');
     });
@@ -230,7 +247,7 @@ function montarCena(
     const ul = el(doc, 'ul', 'flow-3d__papeis');
     ul.setAttribute('aria-label', t('flow.persp.3d.papeis'));
     const nomes = d.papeis.map((nome) => el(doc, 'li', undefined, nome));
-    listar(ul, nomes, MAX_NOMES);
+    listar(ul, nomes);
     return ul;
   };
   const artefatos = (d: DetalheDoPasso): HTMLElement => {
@@ -244,8 +261,14 @@ function montarCena(
       const ul = el(doc, 'ul');
       listar(
         ul,
-        nomes.map((n) => el(doc, 'li', undefined, n)),
-        MAX_ARTEFATOS,
+        nomes.map((a) => {
+          const li = el(doc, 'li');
+          const b = el(doc, 'button', undefined, a.nome);
+          b.type = 'button';
+          b.dataset.artefato = a.id;
+          li.append(b);
+          return li;
+        }),
       );
       coluna.append(el(doc, 'span', undefined, t(`flow.persp.3d.${lado}`)), ul);
       dados.append(coluna);
@@ -274,6 +297,7 @@ function montarCena(
 
   const desenhar = (e: EstadoDiagrama): void => {
     const soRaia = e.view.startsWith(PREFIXO_RAIA) ? e.view.slice(PREFIXO_RAIA.length) : undefined;
+    const chama = (raia: string): boolean => soRaia !== undefined && raia !== soRaia;
     const folgas = detalhes && new Map([...detalhes].map(([id, d]) => [id, folgaDe(d)]));
     atual = percurso(grafo, { ...e.expandidas, todasSubtarefas: e.subtarefas || e.expandidas.todasSubtarefas }, soRaia, folgas);
     ativo = undefined;
@@ -286,26 +310,35 @@ function montarCena(
       else {
         const b = el(doc, 'div', 'flow-3d__passo', nomes.get(l.raia) ?? l.raia);
         b.dataset.tipo = 'raia';
-        b.dataset.id = l.id;
+        // Who calls the lane goes to its own view; a collapsed lane of the overview opens in place, which the interaction does by the id.
+        if (chama(l.raia)) b.dataset.vaiPara = l.raia;
+        else b.dataset.id = l.id;
         const n = tarefasDa(l.raia);
         if (n) b.append(el(doc, 'small', undefined, t(n === 1 ? 'flow.persp.3d.tarefa' : 'flow.persp.3d.tarefas', { n })));
-        b.setAttribute('aria-expanded', 'false');
+        if (!chama(l.raia)) b.setAttribute('aria-expanded', 'false');
         caixa.append(b);
       }
       const d = detalhes?.get(l.id);
       const passoDaCaixa = caixa.firstElementChild as HTMLElement;
       if (d && (d.entradas.length || d.saidas.length)) passoDaCaixa.after(artefatos(d));
       if (d?.papeis.length) passoDaCaixa.after(quemFaz(d));
-      for (const b of caixa.querySelectorAll<HTMLElement>('[data-id]')) {
+      for (const b of caixa.querySelectorAll<HTMLElement>('[data-id], [data-vai-para]')) {
         b.setAttribute('role', 'button');
         b.tabIndex = 0;
       }
       return { id: l.id, caixa, botao: caixa.firstElementChild as HTMLElement, x: l.x, z: l.z, desce: 0 };
     });
     placas = atual.plataformas
-      .filter((p) => atual.lugares.some((l) => l.raia === p.raia && !l.id.startsWith(PREFIXO_CLUSTER)))
+      .filter((p) => chama(p.raia) || atual.lugares.some((l) => l.raia === p.raia && !l.id.startsWith(PREFIXO_CLUSTER)))
       .map((p) => {
-        const caixa = el(doc, 'div', 'flow-3d__placa', nomes.get(p.raia) ?? p.raia);
+        // The name of the lane opens the panel of the step that calls it. The lane that starts the flow is called by nobody.
+        const passoQueChama = chama(p.raia) ? undefined : grafo.nos.find((n) => n.raiaChamada === p.raia && n.raia !== p.raia);
+        const nome = chama(p.raia) ? t('flow.persp.3d.quem_chama') : (nomes.get(p.raia) ?? p.raia);
+        const caixa = passoQueChama ? el(doc, 'button', 'flow-3d__placa', nome) : el(doc, 'div', 'flow-3d__placa', nome);
+        if (passoQueChama) {
+          (caixa as HTMLButtonElement).type = 'button';
+          caixa.dataset.abreNo = passoQueChama.id;
+        }
         caixa.style.setProperty('--raia-cor', cores.get(p.raia) ?? '#888888');
         return { caixa, x: p.x - p.largura / 2 + 1, z: p.z - p.profundidade / 2 };
       });
@@ -342,9 +375,11 @@ function montarCena(
   }
   /** Start of the flow in the top left corner, or the whole drawing in the middle when it fits. */
   const irAoComeco = (): void => {
-    const { x0, x1, z0, z1 } = atual.limites;
+    const { x1, z0, z1 } = atual.limites;
     const largura = raiz.clientWidth / 100 / alvo.zoom;
     const fundo = raiz.clientHeight / 100 / alvo.zoom / Math.sin(INCLINACAO);
+    // Without room for who calls the lane and its first steps, the view starts at the lane; who calls it is a drag away.
+    const x0 = largura < LARGURA_COM_QUEM_CHAMA ? Math.min(...atual.plataformas.slice(0, 1).map((p) => p.x - p.largura / 2)) : atual.limites.x0;
     alvo.x = x1 - x0 <= largura ? (x0 + x1) / 2 : x0 + largura * 0.42;
     alvo.z = z1 - z0 <= fundo ? (z0 + z1) / 2 : z0 + fundo * 0.38;
     alvo.giro = 0;
@@ -358,9 +393,8 @@ function montarCena(
     gesto = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, gira: ev.button === 2 || ev.shiftKey, andou: false };
   };
   const aoMover = (ev: PointerEvent): void => {
-    const sobre = (ev.target as Element | null)?.closest?.<HTMLElement>('.flow-3d__passo')?.dataset.id;
     if (!gesto && ev.pointerType === 'mouse') {
-      ativar(sobre);
+      ativar(cartaoSob(ev.target));
       apontarEm(ev, ALCANCE_PX);
     }
     if (!gesto || gesto.id !== ev.pointerId) return;
@@ -387,7 +421,10 @@ function montarCena(
   const aoSoltar = (ev: PointerEvent): void => {
     if (gesto?.id !== ev.pointerId) return;
     // Without a mouse there is no hover: a tap on the link shows its text.
-    if (ev.type === 'pointerup' && ev.pointerType !== 'mouse' && !gesto.andou) apontarEm(ev, ALCANCE_DO_DEDO_PX);
+    if (ev.type === 'pointerup' && ev.pointerType !== 'mouse' && !gesto.andou) {
+      ativar(cartaoSob(ev.target));
+      apontarEm(ev, ALCANCE_DO_DEDO_PX);
+    }
     gesto = undefined;
   };
   const aoSair = (ev: PointerEvent): void => {
@@ -406,13 +443,29 @@ function montarCena(
     pedir();
   };
   const aoFocar = (ev: FocusEvent): void => {
-    const b = (ev.target as Element).closest<HTMLElement>('[data-id]');
-    if (!b || !raiz.contains(b)) return;
-    ativar(b.dataset.id);
-    if (b.matches(':focus-visible')) mirar(b.dataset.id as string);
+    const alvoDoFoco = ev.target as HTMLElement;
+    // An artifact opens the lists of its step, so that the focus never lands on something hidden.
+    const c = cartoes.find((x) => x.caixa.contains(alvoDoFoco));
+    if (!c) return;
+    ativar(c.id);
+    if (alvoDoFoco.matches(':focus-visible')) mirar(c.id);
     pedir();
   };
+  const aoClicar = (ev: MouseEvent): void => {
+    const { artefato, abreNo, vaiPara } =
+      (ev.target as Element).closest<HTMLElement>('[data-artefato], [data-abre-no], [data-vai-para]')?.dataset ?? ({} as DOMStringMap);
+    const pedirA = (evento: string, detail: Record<string, string>): boolean => raiz.dispatchEvent(new win.CustomEvent(evento, { detail, bubbles: true }));
+    if (artefato) pedirA(EVENTO_ABRIR_ITEM, { tipo: 'artefato', id: artefato });
+    else if (abreNo) pedirA(EVENTO_ABRIR_NO, { id: abreNo });
+    else if (vaiPara) pedirA(EVENTO_ABRIR_RAIA, { raia: vaiPara });
+  };
   const aoTeclar = (ev: KeyboardEvent): void => {
+    const alvoDaTecla = ev.target as HTMLElement;
+    if (alvoDaTecla.dataset?.vaiPara && (ev.key === 'Enter' || ev.key === ' ')) {
+      ev.preventDefault();
+      alvoDaTecla.click();
+      return;
+    }
     if (ev.target !== container || ev.ctrlKey || ev.metaKey || ev.altKey) return;
     const d = ({ ArrowLeft: [-60, 0], ArrowRight: [60, 0], ArrowUp: [0, -60], ArrowDown: [0, 60] } as Record<string, [number, number]>)[ev.key];
     if (d) andar(...d);
@@ -426,6 +479,7 @@ function montarCena(
     ['contextmenu', semMenu],
     [EVENTO_ZOOM, aoZoom],
     ['focusin', aoFocar],
+    ['click', aoClicar],
     ['keydown', aoTeclar],
   ];
   for (const [tipo, f] of ouvintes) container.addEventListener(tipo, f as unknown as EventListener);
