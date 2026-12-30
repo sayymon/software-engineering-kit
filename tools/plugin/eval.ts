@@ -5,14 +5,18 @@
 // já instalado ali e com cache próprio: o perfil da pessoa não entra na medição.
 //   npm run plugin:eval -- [--rede] [--plugin <pasta>] [opções do claude plugin eval]
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
+import { Cache } from '../../mcp/src/cache';
+import { createServer } from '../../mcp/src/server';
 
 const ORIGEM = join('plugins', 'sek');
 const BASE = resolve('private', 'plugin-eval');
-/** Só leitura do kit: `profile` gravaria um perfil e mudaria as respostas seguintes. */
+/** Só leitura do kit: `profile` e `feedback` gravariam no cache e mudariam as respostas seguintes. */
 const FERRAMENTAS = ['guide_demand', 'read_flow', 'read_note', 'search', 'get_relations'].map((f) => `mcp__plugin_sek_sek-mcp__${f}`);
 
 export interface Pedido {
@@ -82,6 +86,31 @@ async function aquecer(args: string[]): Promise<void> {
   }
 }
 
+/**
+ * Grava em cada pasta de respostas simuladas o `_tools.json` das ferramentas que ela tem, com a descrição e os parâmetros do código do
+ * repositório. Sem ele, o modelo veria a ferramenta sem saber usá-la. Devolve quantas pastas recebeu.
+ */
+export async function descreverMocks(evals: string): Promise<number> {
+  const raiz = mkdtempSync(join(tmpdir(), 'sek-eval-'));
+  const cliente = new Client({ name: 'plugin-eval', version: '0.0.0' });
+  const [a, b] = InMemoryTransport.createLinkedPair();
+  try {
+    await Promise.all([createServer(new Cache(raiz), { noStarHint: true }).connect(b), cliente.connect(a)]);
+    const { tools } = await cliente.listTools();
+    const pastas = readdirSync(evals)
+      .map((caso) => join(evals, caso, 'mocks', 'sek-mcp'))
+      .filter((pasta) => existsSync(pasta));
+    for (const pasta of pastas) {
+      const simuladas = new Set(readdirSync(pasta));
+      writeFileSync(join(pasta, '_tools.json'), `${JSON.stringify({ tools: tools.filter((t) => simuladas.has(`${t.name}.md`)) }, null, 2)}\n`);
+    }
+    return pastas.length;
+  } finally {
+    await cliente.close();
+    rmSync(raiz, { recursive: true, force: true });
+  }
+}
+
 async function preparar(p: Pedido): Promise<string> {
   if (!existsSync(join(p.plugin, '.claude-plugin', 'plugin.json'))) throw new Error(`${p.plugin} não tem .claude-plugin/plugin.json`);
   const versao = versaoDoServidor(readFileSync(join(p.plugin, '.mcp.json'), 'utf8'));
@@ -100,6 +129,7 @@ async function preparar(p: Pedido): Promise<string> {
   const semResultados = (origem: string) => !/[\\/]evals[\\/]results([\\/]|$)/.test(origem);
   cpSync(p.plugin, pasta, { recursive: true, filter: semResultados });
   cpSync(join(ORIGEM, 'evals'), join(pasta, 'evals'), { recursive: true, filter: semResultados });
+  await descreverMocks(join(pasta, 'evals'));
   const args = [entrada, '--no-star-hint', '--cache', join(BASE, `cache-${versao}`)];
   await aquecer(args);
   writeFileSync(join(pasta, '.mcp.json'), `${JSON.stringify({ mcpServers: { 'sek-mcp': { command: process.execPath, args } } }, null, 2)}\n`);

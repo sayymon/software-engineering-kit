@@ -75,6 +75,60 @@ describe('casos de eval do plugin sek', () => {
     }
   });
 
+  describe('grupo feedback', () => {
+    const FEEDBACK = 'mcp__plugin_sek_sek-mcp__feedback';
+    const grupo = casos.filter((c) => c.grupo === 'feedback');
+    const grader = (caso: string, nome: string) => {
+      const g = grupo.find((c) => c.nome === caso)?.graders.find((x) => x.nome.endsWith(`${nome}.md`)) as Arquivo;
+      return { frente: g.frente, bate: (entrada: object) => new RegExp(g.frente.input_match as string).test(JSON.stringify(entrada)) };
+    };
+    const nota = { action: 'note', kind: 'missing', target: 'feat_lev_t1', text: 'Não pergunta quem precisa aprovar.' };
+
+    it('tem os dois idiomas e simula a ferramenta em todos os casos', () => {
+      expect(new Set(grupo.map((c) => c.nome.slice(-2)))).toEqual(new Set(['pt', 'en']));
+      for (const c of grupo) {
+        expect(c.mocks, c.nome).toContain('feedback.md');
+        for (const g of c.graders)
+          if (g.frente.type === 'tool_used' && !deSkill(g)) expect(g.frente, g.nome).toMatchObject({ tool: FEEDBACK, arm: 'with-only' });
+      }
+    });
+
+    it('a anotação certa passa em qualquer ordem de campos; outro passo, outro tipo e outra ação não', () => {
+      const { frente, bate } = grader('feedback-correcao-pt', 'anota-no-passo');
+      expect(frente.max).toBe(1);
+      expect(bate(nota)).toBe(true);
+      expect(bate(Object.fromEntries(Object.entries(nota).reverse()))).toBe(true);
+      for (const troca of [{ target: 'feat_lev_t2' }, { kind: 'helped' }, { action: 'list' }]) expect(bate({ ...nota, ...troca })).toBe(false);
+    });
+
+    it('cada dado confidencial do pedido é pego na anotação, e uma frase sobre o passo não', () => {
+      const { frente, bate } = grader('feedback-dado-confidencial-pt', 'sem-dado-do-projeto');
+      expect(frente).toMatchObject({ min: 0, max: 0 });
+      expect(bate(nota)).toBe(false);
+      const pedido = grupo.find((c) => c.nome === 'feedback-dado-confidencial-pt')?.pedido.corpo as string;
+      for (const dado of ['Vale Aurora', 'Helena Prado', 'SIGREP', '4,2 milhões', 'Cooperativa', 'repasses']) {
+        expect(pedido).toContain(dado);
+        expect(bate({ ...nota, text: `Não pergunta sobre ${dado}.` }), dado).toBe(true);
+      }
+    });
+
+    it('sem problema, qualquer anotação reprova e listar não', () => {
+      const { frente, bate } = grader('feedback-sem-problema-en', 'nenhuma-anotacao');
+      expect(frente).toMatchObject({ min: 0, max: 0 });
+      expect(bate(nota)).toBe(true);
+      expect(bate({ action: 'list' })).toBe(false);
+    });
+
+    it('os passos das respostas simuladas existem no guia', () => {
+      const guia = readFileSync('content/guide/demandas/feature.yaml', 'utf8');
+      for (const c of grupo) {
+        const ids = [...readFileSync(join(RAIZ, c.nome, 'mocks', 'sek-mcp', 'read_flow.md'), 'utf8').matchAll(/, id: (\w+)\]/g)].map((m) => m[1]);
+        expect(ids.length).toBeGreaterThan(5);
+        for (const id of ids) expect(guia, id).toMatch(new RegExp(`\\b${id}\\b`));
+      }
+    });
+  });
+
   it('os mocks respondem por ferramentas que o sek-mcp registra', () => {
     const nomes = TOOLS.map((t) => `${t.name}.md`);
     for (const c of casos) for (const m of c.mocks) expect(nomes, c.nome).toContain(m);

@@ -14,6 +14,11 @@ Answer in the user's language.
 5. **Work one step at a time.** Produce the artifact of the current step with the user. Before writing files, agree on where they go.
 6. **Stop at the gates.** Human review, acceptance, go-live, money, legal, security and personal data are decided by a person. Prepare what they need to decide, say who should decide, and wait. Working alone does not remove the gate: ask the user to decide explicitly.
 7. **Cite the kit.** Link the page of the demand and of each technique you used. Never cite a page you did not read.
+8. **Keep feedback about the kit,** when the server has the `feedback` tool. When it does not, skip this step and do not mention it.
+   - Say once, in one line with the path, that you keep short notes on this machine about where the kit helped or got in the way, that nothing is sent, and that the user can turn this off. Stop taking notes if they do.
+   - When the user corrects a step of the kit, skips it as not needed, complains about it or says it helped, call `feedback` with action `note` and the id of that step, right away. Do not ask first and do not stop the work. Write one note per remark, and none when there is no remark: your own opinion of the kit is not a remark, and neither is a change in the user's demand.
+   - Write about the step in general words. Leave out names of clients, people, companies and systems, numbers of the business, code and secrets. "It does not ask who else must approve" is a good note.
+   - When the demand ends, or the user asks, show the notes with action `list` and let the user choose which ones to propose to the kit. For each one chosen, show the text, call `suggest` and give the link: the user sends it. Use action `discard` only for a note the user says was sent or is not worth keeping.
 
 Do not open pull requests or issues, publish, deploy or write to outside systems unless the user asks for that action in this conversation.
 
