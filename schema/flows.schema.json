@@ -1105,6 +1105,10 @@
         },
         "status": {
           "$ref": "#/$defs/Status"
+        },
+        "publico": {
+          "const": false,
+          "description": "Campo antigo, aceito e ignorado: ainda vem nos rascunhos de técnica do sek-mcp até a 2.19.0."
         }
       }
     },

@@ -9,6 +9,8 @@ export const Tecnica = z.strictObject({
   /** Guide techniques accept a single `quando_usar` entry (the kit conceptual notes require two). */
   quando_usar: z.array(text).min(1).optional(),
   tipo: z.literal('tecnica'),
+  /** Accepted and ignored: the drafts of a technique made by sek-mcp up to 2.19.0 still write it. Only `false` ever meant a draft. */
+  publico: z.literal(false).optional(),
   /** Guide technique fields kept 1:1 (free text lists and structures). */
   como_aplicar: z.array(z.string()).optional(),
   resultado_esperado: z.string().optional(),

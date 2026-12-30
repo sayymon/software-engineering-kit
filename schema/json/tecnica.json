@@ -151,6 +151,10 @@
       "type": "string",
       "const": "tecnica"
     },
+    "publico": {
+      "type": "boolean",
+      "const": false
+    },
     "como_aplicar": {
       "type": "array",
       "items": {

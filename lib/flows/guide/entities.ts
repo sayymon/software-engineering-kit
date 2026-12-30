@@ -425,7 +425,7 @@ export function deriveGuideEntities(files: GuideFile[], kit: KitRef[], contentRo
         break;
       }
       default:
-        data = { ...base, ...strip(i, ['id', 'nome']) };
+        data = { ...base, ...strip(i, ['id', 'nome', 'publico']) }; // `publico`: old drafts of a technique, ignored
     }
     if (p.tipo === 'tipo-de-artefato') {
       // Links to the artifacts of the tipo, so the page lists them.
