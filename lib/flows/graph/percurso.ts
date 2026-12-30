@@ -7,7 +7,8 @@ import { projetar, type ArestaVisivel, type ConjuntoExpandido } from './expansao
 
 /** Size of a card, in units. The height is the tallest a card may get before it touches the one behind. */
 export const CARTAO = { largura: 2.4, altura: 1.1 } as const;
-const PASSO_X = 3.2;
+/** Leaves room between two columns for the text of a link. */
+const PASSO_X = 4.2;
 const PASSO_Z = 2.1;
 /** Extra depth per subtask listed under a card. */
 const SUBTAREFA_Z = 0.72;
@@ -115,11 +116,13 @@ export function percurso(grafo: ModeloDeGrafo, conjunto: ConjuntoExpandido, soRa
     z += profundidade + ENTRE_RAIAS;
   }
   const desenhados = new Set(lugares.map((l) => l.id));
+  // In a lane by itself the links are the raw transitions, as in the 2D: `arestas` goes through the called lanes, which are not here.
+  const ligacoes: ArestaVisivel[] = soRaia && grafo.transicoes ? grafo.transicoes.map((a) => ({ ...a, quantidade: 1 })) : visivel.arestas;
   const borda = (f: (p: Plataforma) => number, m: (...n: number[]) => number): number => (plataformas.length ? m(...plataformas.map(f)) : 0);
   return {
     lugares,
     plataformas,
-    ligacoes: visivel.arestas.filter((a) => a.origem !== a.destino && desenhados.has(a.origem) && desenhados.has(a.destino)),
+    ligacoes: ligacoes.filter((a) => a.origem !== a.destino && desenhados.has(a.origem) && desenhados.has(a.destino)),
     limites: {
       x0: borda((p) => p.x - p.largura / 2, Math.min),
       x1: borda((p) => p.x + p.largura / 2, Math.max),

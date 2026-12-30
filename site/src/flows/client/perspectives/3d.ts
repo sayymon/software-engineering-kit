@@ -2,6 +2,7 @@
 // Perspectiva `3d` (spec variantes-e-fluxos-3d, design-3d.md): each lane is a floor and each step a card standing on it. The card is a
 // HTML element with `data-id` and the role of a button, like the nodes of the svg, so the click, the keyboard, the role lens, the context and the variants act on it as they do on the 2D
 // drawing. three.js (cena-3d.ts) draws only the scenery and is downloaded when somebody chooses this view. Without WebGL the 2D is drawn.
+import type { ArestaVisivel } from '@lib/flows/graph/expansao';
 import { percurso, type Folga, type Percurso } from '@lib/flows/graph/percurso';
 import type { ModeloDeGrafo, NoDoGrafo } from '@lib/flows/schema/grafo';
 import { menosMovimento } from '../../../common/scripts/movimento';
@@ -16,6 +17,9 @@ export const PERSPECTIVA_3D = '3d';
 const PREFIXO_RAIA = 'raia:';
 const PREFIXO_CLUSTER = 'cluster:';
 const LIMITE_DE_CLIQUE_PX = 3;
+/** How close to a link the pointer has to be: a finger is less precise. */
+const ALCANCE_PX = 9;
+const ALCANCE_DO_DEDO_PX = 20;
 /** How much of the way to the target the camera covers in a frame of 60 per second. */
 const SUAVIDADE = 0.16;
 const INCLINACAO = 0.95;
@@ -105,7 +109,10 @@ function montarCena(
   const raiz = el(doc, 'div', 'flow-3d');
   raiz.setAttribute('data-perspectiva', PERSPECTIVA_3D);
   const camada = el(doc, 'div', 'flow-3d__passos');
-  raiz.append(cena.canvas, camada);
+  const dica = el(doc, 'div', 'flow-3d__dica');
+  dica.setAttribute('aria-hidden', 'true');
+  dica.hidden = true;
+  raiz.append(cena.canvas, camada, dica);
   container.appendChild(raiz);
 
   const cores = new Map(grafo.raias.map((r) => [r.id, r.cor]));
@@ -118,6 +125,7 @@ function montarCena(
   let placas: Array<{ caixa: HTMLElement; x: number; z: number }> = [];
   let condicoes: Array<{ caixa: HTMLElement; origem: string; x: number; z: number }> = [];
   let ativo: string | undefined;
+  let apontada: ArestaVisivel | undefined;
   let estadoAtual: EstadoDiagrama | undefined;
   let pedido = 0;
   let vivo = true;
@@ -153,7 +161,10 @@ function montarCena(
     for (const p of placas) posicionar(p.caixa, p.x, p.z, 0.45);
     for (const c of condicoes) {
       c.caixa.hidden = c.origem !== ativo;
-      if (!c.caixa.hidden) posicionar(c.caixa, c.x, c.z, 0.2);
+      if (!c.caixa.hidden) {
+        posicionar(c.caixa, c.x, c.z, 0.2);
+        c.caixa.style.zIndex = '20001'; // over the open lists of the active step
+      }
     }
     cena.renderizar();
     if (falta) pedir();
@@ -166,13 +177,41 @@ function montarCena(
     if (id === ativo) return;
     ativo = id;
     for (const c of cartoes) c.caixa.toggleAttribute('data-ativo', c.id === id);
-    cena.realcar(id);
+    cena.realcar(id, apontada);
     pedir();
+  };
+  const nomeDe = (id: string): string => nos.get(id)?.rotulo ?? (id.startsWith(PREFIXO_CLUSTER) ? (nomes.get(id.slice(PREFIXO_CLUSTER.length)) ?? id) : id);
+  /** The text of a link shows up on it, next to the pointer: the condition, and the steps it joins. */
+  const apontar = (ligacao: ArestaVisivel | undefined, x = 0, y = 0): void => {
+    if (ligacao !== apontada) {
+      apontada = ligacao;
+      dica.hidden = !ligacao;
+      raiz.toggleAttribute('data-na-ligacao', !!ligacao);
+      if (ligacao) {
+        const condicao = ligacao.quantidade > 1 ? t('flow.persp.3d.ligacoes', { n: ligacao.quantidade }) : ligacao.rotulo;
+        const caminho = el(doc, 'span', undefined, `${nomeDe(ligacao.origem)} \u2192 ${nomeDe(ligacao.destino)}`);
+        dica.replaceChildren(...(condicao ? [el(doc, 'strong', undefined, condicao)] : []), caminho);
+      }
+      cena.realcar(ativo, ligacao);
+      pedir();
+    }
+    if (!ligacao) return;
+    const meia = dica.offsetWidth / 2 + 4;
+    const acima = y - dica.offsetHeight - 14;
+    dica.style.left = `${Math.max(meia, Math.min(raiz.clientWidth - meia, x))}px`;
+    dica.style.top = `${acima > 4 ? acima : y + 20}px`;
+  };
+  const apontarEm = (ev: PointerEvent, alcance: number): void => {
+    const r = raiz.getBoundingClientRect();
+    const x = ev.clientX - r.left;
+    const y = ev.clientY - r.top;
+    const livre = raiz.contains(ev.target as Node) && !(ev.target as Element).closest('.flow-3d__cartao');
+    apontar(livre ? cena.ligacaoEm(x, y, alcance) : undefined, x, y);
   };
   const pintarCenario = (): void => {
     const fora = new Set(cartoes.filter(saiu).map((c) => c.id));
     cena.desenhar(atual, cores, fora);
-    cena.realcar(ativo);
+    cena.realcar(ativo, apontada);
     pedir();
   };
 
@@ -238,6 +277,7 @@ function montarCena(
     const folgas = detalhes && new Map([...detalhes].map(([id, d]) => [id, folgaDe(d)]));
     atual = percurso(grafo, { ...e.expandidas, todasSubtarefas: e.subtarefas || e.expandidas.todasSubtarefas }, soRaia, folgas);
     ativo = undefined;
+    apontar(undefined);
     cartoes = atual.lugares.map((l) => {
       const caixa = el(doc, 'div', 'flow-3d__cartao');
       caixa.style.setProperty('--raia-cor', cores.get(l.raia) ?? '#888888');
@@ -276,7 +316,7 @@ function montarCena(
       if (!a.rotulo || !de || !para) return [];
       const caixa = el(doc, 'div', 'flow-3d__condicao', a.rotulo);
       caixa.setAttribute('aria-hidden', 'true');
-      return [{ caixa, origem: a.origem, x: de.x + (para.x - de.x) * 0.55, z: de.z + (para.z - de.z) * 0.55 }];
+      return [{ caixa, origem: a.origem, x: de.x + (para.x - de.x) * 0.5, z: de.z + (para.z - de.z) * 0.5 }];
     });
     camada.replaceChildren(...placas.map((p) => p.caixa), ...cartoes.map((c) => c.caixa), ...condicoes.map((c) => c.caixa));
     for (const [atributo, id] of [
@@ -319,12 +359,16 @@ function montarCena(
   };
   const aoMover = (ev: PointerEvent): void => {
     const sobre = (ev.target as Element | null)?.closest?.<HTMLElement>('.flow-3d__passo')?.dataset.id;
-    if (!gesto && ev.pointerType === 'mouse') ativar(sobre);
+    if (!gesto && ev.pointerType === 'mouse') {
+      ativar(sobre);
+      apontarEm(ev, ALCANCE_PX);
+    }
     if (!gesto || gesto.id !== ev.pointerId) return;
     const dx = ev.clientX - gesto.x;
     const dy = ev.clientY - gesto.y;
     if (!gesto.andou && Math.hypot(dx, dy) <= LIMITE_DE_CLIQUE_PX) return;
     Object.assign(gesto, { x: ev.clientX, y: ev.clientY, andou: true });
+    apontar(undefined);
     if (gesto.gira) {
       alvo.giro = Math.max(-1.2, Math.min(1.2, alvo.giro - dx * 0.005));
       alvo.inclinacao = Math.max(0.5, Math.min(1.4, alvo.inclinacao + dy * 0.004));
@@ -341,10 +385,17 @@ function montarCena(
     pedir();
   }
   const aoSoltar = (ev: PointerEvent): void => {
-    if (gesto?.id === ev.pointerId) gesto = undefined;
+    if (gesto?.id !== ev.pointerId) return;
+    // Without a mouse there is no hover: a tap on the link shows its text.
+    if (ev.type === 'pointerup' && ev.pointerType !== 'mouse' && !gesto.andou) apontarEm(ev, ALCANCE_DO_DEDO_PX);
+    gesto = undefined;
+  };
+  const aoSair = (ev: PointerEvent): void => {
+    if (ev.pointerType === 'mouse') apontar(undefined);
   };
   const semMenu = (ev: Event): void => ev.preventDefault();
   const aoZoom = (ev: Event): void => {
+    apontar(undefined);
     const { zoom, abrir } = (ev as CustomEvent<DetalheDoZoom>).detail;
     alvo.zoom = zoom;
     if (abrir) {
@@ -371,6 +422,7 @@ function montarCena(
     ['pointermove', aoMover],
     ['pointerup', aoSoltar],
     ['pointercancel', aoSoltar],
+    ['pointerleave', aoSair],
     ['contextmenu', semMenu],
     [EVENTO_ZOOM, aoZoom],
     ['focusin', aoFocar],

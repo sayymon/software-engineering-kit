@@ -7,13 +7,13 @@ import {
   BoxGeometry,
   Color,
   ConeGeometry,
+  CubicBezierCurve3,
   DirectionalLight,
   Group,
   Mesh,
   MeshBasicMaterial,
   MeshLambertMaterial,
   PerspectiveCamera,
-  QuadraticBezierCurve3,
   Scene,
   TubeGeometry,
   Vector3,
@@ -21,14 +21,48 @@ import {
   type BufferGeometry,
   type Material,
 } from 'three';
-import type { Percurso } from '@lib/flows/graph/percurso';
+import type { ArestaVisivel } from '@lib/flows/graph/expansao';
+import { CARTAO, type Lugar, type Percurso } from '@lib/flows/graph/percurso';
 
 /** Pixels of a unit at 100% zoom: a card two units wide has 200 px. */
 export const PX_POR_UNIDADE = 100;
 const ABERTURA = 38;
 const ALTURA_DO_CARTAO = 0.6;
-const COR_LIGACAO = 0x8fa3d8;
+const COR_LIGACAO = 0xb9c8ff;
+const COR_DESTAQUE = 0xffffff;
 const COR_CHAMADA = 0xe0b060;
+const PONTA = 0.3;
+/** Pieces of a link: a long one needs more to look like a curve. */
+const pedacos = (comprimento: number): number => Math.min(72, Math.round(20 + comprimento * 2.5));
+
+/**
+ * Path of a link. It leaves and arrives at the sides of the cards, never under them: the cards are HTML and cover the scenery, and the
+ * front of a card is taken by its artifacts. Long links rise, to pass over the cards on the way.
+ */
+function caminho(de: Lugar, para: Lugar): CubicBezierCurve3 {
+  const y = ALTURA_DO_CARTAO;
+  const lado = CARTAO.largura / 2;
+  const dx = para.x - de.x;
+  const chegada = lado + PONTA / 2 + 0.03;
+  if (dx > CARTAO.largura) {
+    const inicio = new Vector3(de.x + lado, y, de.z);
+    const fim = new Vector3(para.x - chegada, y, para.z);
+    const puxa = Math.max(0.4, (fim.x - inicio.x) / 2);
+    const sobe = Math.min(2.6, Math.max(0, dx - CARTAO.largura * 2) * 0.35);
+    return new CubicBezierCurve3(inicio, new Vector3(inicio.x + puxa, y + sobe, inicio.z), new Vector3(fim.x - puxa, y + sobe, fim.z), fim);
+  }
+  if (dx > -CARTAO.largura) {
+    // Same column: around the right side.
+    const inicio = new Vector3(de.x + lado, y, de.z);
+    const fim = new Vector3(para.x + chegada, y, para.z);
+    const fora = Math.max(inicio.x, fim.x) + 0.9;
+    return new CubicBezierCurve3(inicio, new Vector3(fora, y, inicio.z), new Vector3(fora, y, fim.z), fim);
+  }
+  // Back in the flow: behind the cards.
+  const inicio = new Vector3(de.x - lado * 0.8, y, de.z - 0.4);
+  const fim = new Vector3(para.x + lado * 0.8, y, para.z - 0.4 - PONTA / 2);
+  return new CubicBezierCurve3(inicio, new Vector3(inicio.x, y + 0.8, inicio.z - 1.3), new Vector3(fim.x, y + 0.8, fim.z - 1.3), fim);
+}
 
 export interface Camera {
   /** Point of the floor in the middle of the screen. */
@@ -53,7 +87,9 @@ export interface Cena {
   canvas: HTMLCanvasElement;
   desenhar(percurso: Percurso, cores: ReadonlyMap<string, string>, fora: ReadonlySet<string>): void;
   /** Brings forward the links of a step. The calls between lanes are many, so they stay faint until then. */
-  realcar(id: string | undefined): void;
+  realcar(id: string | undefined, ligacao?: ArestaVisivel): void;
+  /** Link drawn at a point of the screen, up to `raio` pixels away. */
+  ligacaoEm(x: number, y: number, raio: number): ArestaVisivel | undefined;
   redimensionar(largura: number, altura: number): void;
   mover(camera: Camera): void;
   projetar(x: number, z: number, desce: number): NaTela;
@@ -76,7 +112,7 @@ export function criarCena(doc: Document): Cena {
   cena.add(conteudo);
   let geometrias: BufferGeometry[] = [];
   let materiais: Material[] = [];
-  let ligacoes: Array<{ origem: string; destino: string; apagada: boolean; repouso: Material; realce: Material; malhas: Mesh[] }> = [];
+  let ligacoes: Array<{ aresta: ArestaVisivel; apagada: boolean; repouso: Material; realce: Material; malhas: Mesh[]; pontos: Vector3[] }> = [];
   let largura = 1;
   let altura = 1;
   const v = new Vector3();
@@ -106,51 +142,73 @@ export function criarCena(doc: Document): Cena {
         conteudo.add(chao);
       }
       const normal = new MeshBasicMaterial({ color: COR_LIGACAO });
+      const destaque = new MeshBasicMaterial({ color: COR_DESTAQUE });
       const chamada = new MeshBasicMaterial({ color: COR_CHAMADA });
-      const chamadaEmRepouso = new MeshBasicMaterial({ color: COR_CHAMADA, transparent: true, opacity: 0.16, depthWrite: false });
+      const chamadaEmRepouso = new MeshBasicMaterial({ color: COR_CHAMADA, transparent: true, opacity: 0.3, depthWrite: false });
       const apagada = new MeshBasicMaterial({ color: COR_LIGACAO, transparent: true, opacity: 0.15 });
-      const ponta = new ConeGeometry(0.1, 0.26, 10);
-      materiais.push(normal, chamada, chamadaEmRepouso, apagada);
+      const ponta = new ConeGeometry(0.12, PONTA, 12);
+      materiais.push(normal, destaque, chamada, chamadaEmRepouso, apagada);
       geometrias.push(ponta);
       const lugar = new Map(percurso.lugares.map((l) => [l.id, l]));
       for (const a of percurso.ligacoes) {
         const de = lugar.get(a.origem);
         const para = lugar.get(a.destino);
         if (!de || !para) continue;
-        const inicio = new Vector3(de.x, ALTURA_DO_CARTAO, de.z);
-        const fim = new Vector3(para.x, ALTURA_DO_CARTAO, para.z);
-        const direcao = fim.clone().sub(inicio);
-        const comprimento = direcao.length();
-        // A link leaves and arrives at the edge of the cards, and rises with the distance so that long ones do not cross the short ones.
-        const recuo = Math.min(1.05, comprimento * 0.35);
-        inicio.addScaledVector(direcao, recuo / comprimento);
-        fim.addScaledVector(direcao, -recuo / comprimento);
-        const meio = inicio.clone().add(fim).multiplyScalar(0.5);
-        meio.y += Math.min(2.2, Math.max(0, comprimento - 3) * 0.16);
-        if (direcao.x < 0) meio.z += 1;
-        const curva = new QuadraticBezierCurve3(inicio, meio, fim);
+        const curva = caminho(de, para);
+        const partes = pedacos(curva.getLength());
         const saiu = fora.has(a.origem) || fora.has(a.destino);
         const material = saiu ? apagada : a.tracejada ? chamadaEmRepouso : normal;
-        const tubo = new TubeGeometry(curva, 14, a.tracejada ? 0.022 : 0.035, 5);
+        const tubo = new TubeGeometry(curva, partes, a.tracejada ? 0.022 : 0.035, 5);
         geometrias.push(tubo);
         const corpo = new Mesh(tubo, material);
         conteudo.add(corpo);
         const seta = new Mesh(ponta, material);
-        seta.position.copy(fim);
+        seta.position.copy(curva.v3);
         seta.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), curva.getTangent(1));
         conteudo.add(seta);
         ligacoes.push({
-          origem: a.origem,
-          destino: a.destino,
+          aresta: a,
           apagada: saiu,
           repouso: material,
-          realce: a.tracejada ? chamada : normal,
+          realce: a.tracejada ? chamada : destaque,
           malhas: [corpo, seta],
+          pontos: curva.getPoints(partes),
         });
       }
     },
-    realcar(id) {
-      for (const l of ligacoes) for (const m of l.malhas) m.material = !l.apagada && (l.origem === id || l.destino === id) ? l.realce : l.repouso;
+    realcar(id, ligacao) {
+      for (const l of ligacoes) {
+        const doPasso = !l.apagada && id !== undefined && (l.aresta.origem === id || l.aresta.destino === id);
+        for (const m of l.malhas) m.material = doPasso || l.aresta === ligacao ? l.realce : l.repouso;
+      }
+    },
+    ligacaoEm(x, y, raio) {
+      let perto = raio;
+      let achada: ArestaVisivel | undefined;
+      for (const l of ligacoes) {
+        let ax = 0;
+        let ay = 0;
+        let temAnterior = false;
+        for (const p of l.pontos) {
+          v.copy(p).project(camera);
+          const bx = ((v.x + 1) / 2) * largura;
+          const by = ((1 - v.y) / 2) * altura;
+          const naFrente = v.z < 1;
+          if (temAnterior && naFrente) {
+            const tamanho = (bx - ax) ** 2 + (by - ay) ** 2;
+            const f = tamanho ? Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / tamanho)) : 0;
+            const d = Math.hypot(x - ax - f * (bx - ax), y - ay - f * (by - ay));
+            if (d < perto) {
+              perto = d;
+              achada = l.aresta;
+            }
+          }
+          ax = bx;
+          ay = by;
+          temAnterior = naFrente;
+        }
+      }
+      return achada;
     },
     redimensionar(l, a) {
       largura = Math.max(1, l);

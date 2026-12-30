@@ -121,3 +121,38 @@ test('no celular, o toque abre o passo e o dedo na vertical rola a página', asy
   await expect(page.getByRole('dialog')).toBeVisible();
   await contexto.close();
 });
+
+test('o mouse sobre a seta mostra a condição e os passos que ela une, e o toque faz o mesmo', async ({ page, browser }) => {
+  // Middle of the gap between a step and the next one, where their link passes.
+  const naSeta = async (p: Page): Promise<{ x: number; y: number }> => {
+    await palco(p).evaluate((e) => e.scrollIntoView({ block: 'center' }));
+    const caixa = async (nome: string) => (await p.locator('.flow-3d__passo', { hasText: nome }).first().boundingBox())!;
+    let antes = await caixa('Levantar e enriquecer');
+    await expect
+      .poll(async () => {
+        const agora = await caixa('Levantar e enriquecer');
+        const parado = Math.abs(agora.x - antes.x) < 0.5;
+        antes = agora;
+        return parado;
+      })
+      .toBe(true);
+    const para = await caixa('Classificar, decidir');
+    return { x: (antes.x + antes.width + para.x) / 2, y: (antes.y + antes.height / 2 + para.y + para.height / 2) / 2 };
+  };
+  const dica = (p: Page) => p.locator('.flow-3d__dica');
+  await abrir(page, '#view=raia:feat_orq&persp=3d');
+  await expect(dica(page)).toBeHidden();
+  const m = await naSeta(page);
+  await page.mouse.move(m.x, m.y);
+  await expect(dica(page)).toContainText('Requisitos claros e completos');
+  await expect(dica(page)).toContainText('Levantar e enriquecer os requisitos');
+  await page.locator('.flow-3d__passo').first().hover();
+  await expect(dica(page)).toBeHidden();
+  const contexto = await browser.newContext({ viewport: { width: 1000, height: 900 }, hasTouch: true });
+  const toque = await contexto.newPage();
+  await abrir(toque, '#view=raia:feat_orq&persp=3d');
+  const d = await naSeta(toque);
+  await toque.touchscreen.tap(d.x, d.y);
+  await expect(dica(toque)).toContainText('Requisitos claros e completos');
+  await contexto.close();
+});

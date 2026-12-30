@@ -237,6 +237,10 @@ p.flow-modal__aviso { margin: var(--space-2) 0; padding: var(--space-1) var(--sp
 .flow-3d .flow-3d__subtarefa { box-sizing: border-box; width: 100%; padding: 0.2rem 0.4rem; font: 12px/1.2 var(--font-sans, system-ui, sans-serif); text-align: left; color: #10131c; background: #f4f6fc; border: 1px solid var(--raia-cor); border-radius: 6px; }
 .flow-3d__placa { padding: 0.15rem 0.7rem; font-weight: 700; white-space: nowrap; color: #eef1ff; background: #0c1022; border: 2px solid var(--raia-cor); border-radius: 999px; }
 .flow-3d__condicao { max-width: 170px; padding: 0.1rem 0.5rem; font-size: 13px; text-align: center; color: #fff; background: rgba(10, 14, 32, 0.92); border: 1px solid #8fa3d8; border-radius: 8px; pointer-events: none; }
+.flow-3d[data-na-ligacao] { cursor: help; }
+.flow-3d__dica { position: absolute; z-index: 30000; display: grid; gap: 0.15rem; width: max-content; max-width: min(280px, 90%); padding: 0.4rem 0.7rem; transform: translateX(-50%); font: 13px/1.35 var(--font-sans, system-ui, sans-serif); text-align: center; color: #10131c; background: #fff; border-radius: 8px; box-shadow: 0 6px 18px rgba(4, 8, 24, 0.5); pointer-events: none; }
+.flow-3d__dica[hidden] { display: none; }
+.flow-3d__dica strong { font-size: 14px; }
 .flow-3d .flow-selos-texto { position: absolute; top: -10px; right: -6px; }
 .flow-3d__aviso { margin: 0 0 var(--space-2); }
 .flow-texto { max-width: var(--prose-width); font-size: 0.95rem; }

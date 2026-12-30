@@ -35,6 +35,12 @@ O fluxo vira um percurso: cada raia é uma plataforma, cada passo é um cartão 
 - **Variantes:** a troca de papel aparece no passo, e o que saiu do fluxo não conta para a etapa.
 - **Fora:** as variáveis do fluxo não aparecem, porque não são documentos.
 
+## Ligações (pedido do dono em 2026-12-30)
+
+- **As mesmas do 2D:** a raia sozinha desenha as transições dela, sem passar pelas etapas chamadas. Antes, a orquestração ficava quase sem linhas.
+- **Seta à vista:** a linha sai e chega pela lateral do cartão, e a ponta não fica mais embaixo dele.
+- **Texto na seta:** o mouse sobre a seta mostra a condição e os dois passos que ela une. No celular, um toque na seta faz o mesmo. No teclado, o passo com foco mostra as condições de saída.
+
 ## Câmera
 
 - **Abrir:** a câmera mostra a raia inteira, ou o começo do fluxo na Visão geral.

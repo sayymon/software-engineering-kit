@@ -47,4 +47,12 @@ describe.each(DEMANDAS)('%s', (id) => {
     );
     expect(percurso(g, conjunto([]), raia)).toEqual(p);
   });
+  it('one lane: the same links as the 2D, with their text, also in the lane that only calls the others', () => {
+    for (const raia of g.raias) {
+      const ids = new Set(g.nos.filter((n) => n.raia === raia.id).map((n) => n.id));
+      const plano = g.transicoes!.filter((a) => a.origem !== a.destino && ids.has(a.origem) && ids.has(a.destino));
+      const par = (a: { origem: string; destino: string; rotulo: string }) => `${a.origem} ${a.destino} ${a.rotulo}`;
+      expect(percurso(g, conjunto([]), raia.id).ligacoes.map(par)).toEqual(plano.map(par));
+    }
+  });
 });
