@@ -67,7 +67,7 @@ test.describe('com a página', () => {
       await page.goto(`/${locale}/mcp/`);
       await expect(page.locator('h1')).toHaveText(titulo);
       await expect(page.locator('[data-cliente]')).toHaveCount(5);
-      await expect(page.locator('[data-ferramenta]')).toHaveCount(10);
+      await expect(page.locator('[data-ferramenta]')).toHaveCount(11);
       await expect(page.locator('#mcp-papeis')).toBeVisible();
       await expect(page.locator('button[data-copiar]').first()).toHaveText(copiar);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

@@ -1,5 +1,5 @@
 name: Content suggestion / Sugestão de conteúdo
-description: Propose a new note, a new tool or technique, a fix or a translation.
+description: Propose a new note, a new tool or technique, an improvement, a fix, a change to a flow step or a translation.
 labels: [content]
 body:
   - type: dropdown
@@ -9,14 +9,16 @@ body:
       options:
         - New note / Nova nota
         - New tool or technique / Nova ferramenta ou técnica
+        - Improvement to an existing note / Melhoria
         - Fix to an existing note / Correção
+        - Flow step / Passo de fluxo
         - English translation / Tradução para inglês
     validations:
       required: true
   - type: input
     id: target
     attributes:
-      label: Note id or page / Id da nota ou página
+      label: Note id, step id or page / Id da nota, do passo ou página
     validations:
       required: false
   - type: textarea

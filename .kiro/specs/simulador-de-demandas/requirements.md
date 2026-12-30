@@ -1,6 +1,6 @@
 # Requirements: simulador de demandas
 
-Estado: ativa desde 2026-12-29, por ideia do dono, com o design aprovado no mesmo dia (decisões 1 a 11). O registro de feedback é a primeira entrega. A segunda parte de `variantes-e-fluxos-3d`, que vinha antes, já está na `main`.
+Estado: ativa desde 2026-12-29, por ideia do dono, com o design aprovado no mesmo dia (decisões 1 a 12). O registro de feedback é a primeira entrega. A segunda parte de `variantes-e-fluxos-3d`, que vinha antes, já está na `main`.
 
 ## Ideia do dono
 
@@ -29,6 +29,7 @@ O PRD já pede a medição em "Como medir a qualidade (pós-entrega)", e o ADR 0
 9. **Design aprovado,** com os números do portão 1: pelo menos 5 achados que o dono não conhecia e 80% de concordância com o avaliador.
 10. **O SEK também é caso,** de dois jeitos: specs já concluídas viram casos do passado, e o trabalho daqui para frente é conduzido com o próprio SEK.
 11. **O registro de feedback é a primeira entrega** depois das variantes, antes do simulador.
+12. **Desenho do feedback aprovado em 2026-12-30,** com uma issue por anotação, um arquivo por anotação e o id do passo à vista no `read_flow` e na `guide_demand`.
 
 ## O problema central: medir o kit, e não o modelo
 
@@ -191,14 +192,17 @@ No kit, persona é quem usa o kit, e papel é a função na demanda. Para não m
 ### R10. Feedback no uso real
 
 - THE `sek-mcp` SHALL ter uma ferramenta `feedback`, que anota, lista e descarta anotações.
-- THE anotação SHALL guardar: tipo, id do passo, da nota ou da ferramenta, demanda, uma frase, data e versão do kit.
+- THE anotação SHALL guardar: tipo, id do alvo, demanda, uma frase de até 300 caracteres, data e versão do kit. O alvo é um passo, uma raia, uma nota, uma ferramenta ou a demanda inteira, para quando falta um passo.
+- THE `read_flow` e a `guide_demand` SHALL mostrar o id de cada passo, para o modelo não adivinhar o alvo.
+- WHEN o id do alvo não existe no kit, THE `feedback` SHALL recusar a anotação.
 - THE tipo SHALL ser um destes: ajudou, faltou, sobrou, confundiu ou errado. "Ajudou" entra para não medir só o que incomoda.
 - THE anotação SHALL ficar só na máquina da pessoa, sem telemetria, e SHALL NOT ser enviada sozinha.
 - WHEN a `run-demand` conduz uma demanda, THE skill SHALL avisar uma vez que anota localmente, e SHALL anotar quando a pessoa corrige, pula ou reclama de um passo, sem interromper com perguntas.
 - WHEN a demanda termina ou a pessoa pede, THE skill SHALL mostrar as anotações, e a pessoa SHALL escolher quais viram sugestão.
-- THE anotação escolhida SHALL seguir pela `suggest`, que monta o link. A pessoa revisa o texto e envia.
-- THE texto anotado SHALL falar do passo do kit, sem copiar código, segredo, nome de cliente nem dado pessoal do projeto.
+- THE anotação escolhida SHALL seguir pela `suggest`, que monta o link, com uma issue por anotação. A pessoa revisa o texto e envia. WHEN ela confirma o envio, THE anotação SHALL ser apagada.
+- THE texto anotado SHALL falar do passo do kit, sem copiar código, segredo, nome de cliente nem dado pessoal do projeto. THE servidor SHALL recusar e-mail, endereço web, caminho de arquivo e formato de chave. Nome de cliente o código não reconhece, e a revisão da pessoa é a proteção final.
 - THE `suggest` SHALL aceitar um tipo para passo de fluxo, e cada tipo SHALL preencher a opção certa do formulário da issue.
+- THE link da `suggest` SHALL NOT pedir rótulo, porque a documentação do GitHub prevê 404 para quem não tem permissão de rotular. O campo de origem identifica a issue.
 - WHEN a mesma lacuna vem de uma rodada e de uma anotação, THE relatório SHALL juntar as duas e mostrar as origens.
 
 ### R11. O SEK como caso

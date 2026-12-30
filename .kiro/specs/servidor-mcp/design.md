@@ -247,7 +247,7 @@ Também entram as etapas de seleção (formato, o que avaliam, como se preparar,
 O servidor não guarda credencial nem escreve no GitHub. A ferramenta prepara a contribuição, e quem envia é a pessoa, com a própria conta.
 
 1. **Antes de sugerir:** procura no índice nomes e apelidos parecidos. Se já existir, devolve o item e pergunta se a sugestão é uma correção dele.
-2. **Issue:** devolve o link `github.com/sayymon/software-engineering-kit/issues/new?template=content_suggestion.yml&labels=via-mcp&…` com tipo, título, alvo e proposta preenchidos.
+2. **Issue:** devolve o link `github.com/sayymon/software-engineering-kit/issues/new?template=content_suggestion.yml&…` com tipo, título, alvo e proposta preenchidos.
    - As fontes vão com data, e o que não foi confirmado fica "não verificado".
    - O link fica abaixo de 8 KB. Se o texto passar disso, ele é cortado com aviso.
 3. **PR:** para nota nova, devolve o rascunho do arquivo:
@@ -256,7 +256,7 @@ O servidor não guarda credencial nem escreve no GitHub. A ferramenta prepara a 
    - corpo sem travessão nem emoji.
    
    Vem junto o roteiro: fork, branch, `npm run validate` e PR em Conventional Commits. O agente de quem usa segue o roteiro com a conta da pessoa e o ok dela. O MCP não executa `git` nem `gh`.
-4. **Template:** o `content_suggestion.yml` ganha a opção "New tool or technique / Nova ferramenta ou técnica" e o campo `origin`, que o link preenche com `sek-mcp`. O rótulo `via-mcp` também vai na URL, mas o GitHub só o aplica para quem pode triar o repositório; o campo marca a origem para todos.
+4. **Template:** o `content_suggestion.yml` ganha a opção "New tool or technique / Nova ferramenta ou técnica" e o campo `origin`, que o link preenche com `sek-mcp`. O rótulo `via-mcp` saiu da URL em 2026-12-30: a documentação do GitHub prevê 404 para quem não pode rotular. O campo marca a origem para todos, e o rótulo entra na triagem.
 
 | Opção para abrir issue ou PR | Resultado |
 |---|---|

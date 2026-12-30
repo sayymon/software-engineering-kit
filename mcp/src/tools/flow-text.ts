@@ -53,7 +53,7 @@ export function renderFlow(raw: Record<string, unknown>, manifest: Manifest, lan
         .filter(([, who]) => who.length)
         .map(([k, who]) => `${k}: ${who.map((w) => roleName.get(w) ?? w).join(', ')}`)
         .join('; ');
-      out.push(`- ${s.rotulo ?? s.id} [${s.tipo ?? 'step'}]${raci ? ` (${raci})` : ''}`);
+      out.push(`- ${s.rotulo ?? s.id} [${s.tipo ?? 'step'}, id: ${s.id}]${raci ? ` (${raci})` : ''}`);
       const techniques = arr<Ref>(node?.tecnicas);
       if (techniques.length) out.push(`  - Techniques: ${techniques.map((t) => `${link(t)}${t.uso ? ` (${t.uso})` : ''}`).join(', ')}`);
       const outputs = arr<Ref>(node?.saidas).filter((o) => o.tipo === 'artefato');

@@ -168,8 +168,8 @@ describe('read_flow', () => {
     const r = await chamar('read_flow', { id: 'incidente', locale: 'pt-BR' });
     expect(r.texto).toContain(`Rites: [Post-mortem](${SITE}/pt-BR/flows/ritos/rito_post_mortem/)`);
     expect(r.texto).toContain('## Orquestração (orchestrating lane)');
-    expect(r.texto).toContain('- Triar o alerta [chamada]\n  - Next: confirmado → Serviço restaurado');
-    expect(r.texto).toContain('- Triagem inicial [tarefa] (R: SRE; C: Suporte)');
+    expect(r.texto).toContain('- Triar o alerta [chamada, id: inc_orq_c1]\n  - Next: confirmado → Serviço restaurado');
+    expect(r.texto).toContain('- Triagem inicial [tarefa, id: inc_tri_t1] (R: SRE; C: Suporte)');
     expect(r.texto).toContain(`  - Techniques: [Runbook](${SITE}/pt-BR/fundamentals/techniques/tec_runbook/) (obrigatoria)`);
     expect(r.texto).toContain(`  - Produces: [Alerta triado](${SITE}/pt-BR/flows/artefatos/alerta_triado/)`);
     expect(r.texto).not.toContain('Key question');

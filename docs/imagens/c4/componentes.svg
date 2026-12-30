@@ -78,7 +78,7 @@
 <rect x="520" y="388" width="206" height="92" rx="12" fill="#111831" stroke="#a99bff" stroke-width="1.6"/>
 <rect x="520" y="388" width="206" height="92" rx="12" fill="#a99bff" fill-opacity="0.1"/>
 <text x="535" y="415" font-size="16.5" font-weight="700" fill="#fff">Contribuição</text>
-<text x="535" y="436" font-size="13" fill="#a99bff">suggest</text>
+<text x="535" y="436" font-size="13" fill="#a99bff">suggest, feedback</text>
 <text x="535" y="458" font-size="13.5" fill="#c3cce3">Prepara issue ou PR</text>
 </g>
 <g>
