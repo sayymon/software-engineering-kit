@@ -4,6 +4,8 @@ tipo: stack
 nome: Pipeline de dados em streaming
 descricao: Fluxo contínuo em que eventos são publicados em um log distribuído, processados por motores de stream com estado e entregues a armazéns analíticos, buscas e painéis com atraso de segundos.
 fonte_ids:
+  - azure_event_driven_style
+  - azure_big_data_style
   - sre_workbook_pipelines_de_dados
 exemplo: Um fluxo que recebe leituras de sensores, calcula agregações em janelas de um minuto e alimenta alertas e um painel em tempo real.
 quando_usar:
@@ -35,7 +37,7 @@ slots:
   - id: log
     papel: Log distribuído de eventos
     categoria: "[[mensageria_streaming|Mensageria e streaming]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[apache_kafka|Apache Kafka]]"
       - "[[nats|NATS]]"
@@ -49,7 +51,10 @@ slots:
   - id: processamento
     papel: Processamento com estado
     categoria: "[[processamento_distribuido_dados|Processamento distribuído de dados]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "É preciso somar por janela, juntar fluxos ou guardar estado. Tratar um evento por vez cabe num consumidor comum."
+    padroes:
+      - "[[competing_consumers|Competing Consumers]]"
     maisBarata:
       - tabela:apache-flink
       - tabela:apache-beam
@@ -60,7 +65,8 @@ slots:
   - id: schema
     papel: Registro de schema
     categoria: "[[registro_de_schema|Registro de schema]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Mais de um time publica ou lê os mesmos eventos."
     maisBarata:
       - tabela:apicurio-registry
       - tabela:karapace
@@ -71,7 +77,10 @@ slots:
   - id: cdc
     papel: Captura de mudanças
     categoria: "[[captura_mudancas_event_store|Captura de mudanças e event store]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "Os eventos nascem de um banco que não publica nada por conta própria."
+    padroes:
+      - "[[change_data_capture|Change Data Capture]]"
     maisBarata:
       - "[[debezium|Debezium]]"
       - tabela:kafka-connect
@@ -83,7 +92,8 @@ slots:
   - id: destino
     papel: Destino analítico
     categoria: "[[warehouse_lakehouse|Data warehouse e lakehouse]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Os dados também alimentam análise histórica."
     maisBarata:
       - "[[clickhouse|ClickHouse]]"
     custoBeneficio:
@@ -94,7 +104,8 @@ slots:
   - id: serie
     papel: Armazenamento de séries temporais
     categoria: "[[serie_temporal|Série temporal]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "A consulta principal é métrica ou sensor ao longo do tempo, com valor recente em painel."
     maisBarata:
       - "[[timescaledb|TimescaleDB]]"
       - tabela:victoriametrics
@@ -106,7 +117,8 @@ slots:
   - id: busca
     papel: Busca e analítico
     categoria: "[[busca_analitico|Busca e analítico]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "As pessoas procuram eventos por texto ou por muitos filtros."
     maisBarata:
       - "[[opensearch|OpenSearch]]"
     custoBeneficio:
@@ -117,7 +129,7 @@ slots:
   - id: obs
     papel: Observabilidade
     categoria: "[[observabilidade_apm|Observabilidade e APM]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[opentelemetry|OpenTelemetry]]"
       - "[[prometheus|Prometheus]]"
@@ -129,7 +141,8 @@ slots:
   - id: containers
     papel: Execução dos processadores
     categoria: "[[containers_orquestracao|Containers e orquestração]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Os processadores rodam em infraestrutura do time. Num serviço gerenciado, este papel sai."
     maisBarata:
       - "[[podman|Podman]]"
       - tabela:k3s
@@ -525,7 +538,7 @@ ferramentas:
   - tabela:k3s
   - "[[kubernetes|Kubernetes (ferramenta)]]"
   - "[[amazon_eks|Amazon EKS]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

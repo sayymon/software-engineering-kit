@@ -357,14 +357,16 @@ function stack(ctx: Ctx, page: Page): Html {
     [
       label(ctx, 'papel'),
       label(ctx, 'categoria'),
-      label(ctx, 'obrigatorio'),
+      label(ctx, 'necessario'),
       ...(comSelos ? [label(ctx, 'maisBarata'), label(ctx, 'custoBeneficio'), label(ctx, 'qualidadeMaxima')] : []),
       label(ctx, 'lacuna'),
     ],
     slots.map((s) => [
       html`${String(s.papel)}`,
       inline(ctx, String(s.categoria)),
-      val(ctx, s.obrigatorio),
+      s.necessario === 'sempre'
+        ? html`${ctx.t('stack.sempre')}`
+        : html`${inline(ctx, String(s.quando))}${Array.isArray(s.padroes) && s.padroes.length > 0 ? tier(s.padroes) : null}`,
       ...(comSelos ? [tier(s.maisBarata), tier(s.custoBeneficio), tier(s.qualidadeMaxima)] : []),
       s.lacuna ? inline(ctx, String(s.lacuna)) : html``,
     ]),

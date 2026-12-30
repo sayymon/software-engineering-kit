@@ -94,7 +94,7 @@ export const valid: Record<Tipo, Record<string, unknown>> = {
       id: `slot_${n}`,
       papel: `Papel ${n}`,
       categoria: '[[editor_de_codigo]]',
-      obrigatorio: true,
+      necessario: 'sempre',
       maisBarata: ['[[vscode]]'],
       custoBeneficio: ['[[vscode]]'],
       qualidadeMaxima: ['[[vscode]]'],

@@ -88,7 +88,7 @@ export const EXTRA_FIELD_KEYS = [
   'bibliotecaPadrao',
   'papel',
   'categoria',
-  'obrigatorio',
+  'necessario',
   'lacuna',
   'instancias',
   'nome',

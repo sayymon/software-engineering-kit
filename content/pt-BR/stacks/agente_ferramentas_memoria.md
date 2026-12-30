@@ -4,6 +4,7 @@ tipo: stack
 nome: Agente com ferramentas e memória
 descricao: Aplicação em que um modelo decide os próximos passos, chama ferramentas por protocolos como MCP, mantém memória de curto e longo prazo e opera dentro de limites de ação, aprovação humana e avaliação contínua.
 fonte_ids:
+  - azure_ai_agent_patterns
   - anthropic_agents
   - owasp_llm_2026
   - anthropic_define_success_evals
@@ -37,7 +38,7 @@ slots:
   - id: modelo
     papel: Modelo fundacional
     categoria: "[[modelo_fundacional|Modelo fundacional]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[gemma_4|Gemma 4]]"
       - "[[claude_haiku_5_5|Claude Haiku 5.5]]"
@@ -50,7 +51,8 @@ slots:
   - id: framework
     papel: Framework de agentes
     categoria: "[[framework_agentes|Framework de agentes]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O laço do agente tem estado, retomada ou vários agentes. Um laço simples cabe em chamadas diretas ao modelo."
     maisBarata:
       - "[[crewai|CrewAI]]"
       - tabela:smolagents
@@ -64,7 +66,10 @@ slots:
   - id: memoria
     papel: Memória do agente
     categoria: "[[memoria_de_agente|Memória de agente]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O agente precisa lembrar entre sessões. Dentro de uma sessão, o contexto da conversa basta."
+    padroes:
+      - "[[agent_memory|Agent Memory]]"
     maisBarata:
       - tabela:mem0
     custoBeneficio:
@@ -75,7 +80,10 @@ slots:
   - id: mcp
     papel: Ferramentas por MCP
     categoria: "[[mcp_integracoes|MCP e integrações]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "As ferramentas são usadas por mais de um agente ou cliente. Para um agente só, funções no próprio código resolvem."
+    padroes:
+      - "[[tool_use|Tool Use (padrão)]]"
     maisBarata:
       - tabela:fastmcp
       - tabela:mcp-reference-servers
@@ -87,7 +95,10 @@ slots:
   - id: vetores
     papel: Memória de longo prazo vetorial
     categoria: "[[vector_store|Vector store]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "A memória de longo prazo cresce a ponto de precisar de busca por significado."
+    padroes:
+      - "[[agent_memory|Agent Memory]]"
     maisBarata:
       - "[[pgvector|pgvector]]"
       - "[[qdrant|Qdrant]]"
@@ -99,7 +110,8 @@ slots:
   - id: orquestracao
     papel: Cliente e roteamento de modelos
     categoria: "[[orquestracao_llm|Orquestração de LLM]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Há mais de um modelo ou provedor para escolher, ou é preciso trocar de um para outro quando falha."
     maisBarata:
       - tabela:litellm
     custoBeneficio:
@@ -110,7 +122,7 @@ slots:
   - id: evals
     papel: Avaliação e rastreio
     categoria: "[[evals_observabilidade|Evals e observabilidade]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[promptfoo|Promptfoo]]"
     custoBeneficio:
@@ -122,7 +134,7 @@ slots:
   - id: guardrails
     papel: Limites e proteções
     categoria: "[[guardrails_seguranca_llm|Guardrails e segurança de LLM]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - tabela:guardrails-ai
     custoBeneficio:
@@ -518,7 +530,7 @@ ferramentas:
   - tabela:guardrails-ai
   - "[[llama_guard|Llama Guard]]"
   - "[[amazon_bedrock_guardrails|Amazon Bedrock Guardrails]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

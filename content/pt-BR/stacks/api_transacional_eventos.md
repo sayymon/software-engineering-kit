@@ -4,6 +4,9 @@ tipo: stack
 nome: API transacional com eventos
 descricao: Serviço de backend que grava dados de negócio num banco relacional, publica eventos de domínio de forma confiável e coordena processos longos entre serviços com sagas, idempotência e tratamento de falhas.
 fonte_ids:
+  - ms_transactional_outbox
+  - ms_saga
+  - azure_event_driven_style
   - spring_boot_kafka
   - spring_boot_sql
 exemplo: Um serviço de pedidos que confirma o pagamento, reserva o estoque e emite eventos para faturamento e notificação sem perder nem duplicar mensagens.
@@ -46,7 +49,7 @@ slots:
   - id: backend
     papel: Framework de backend
     categoria: "[[frameworks_backend|Frameworks de backend]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[javalin|Javalin]]"
     custoBeneficio:
@@ -59,7 +62,7 @@ slots:
   - id: banco
     papel: Banco transacional
     categoria: "[[banco_relacional|Banco relacional]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[postgresql|PostgreSQL]]"
     custoBeneficio:
@@ -72,7 +75,7 @@ slots:
   - id: mensageria
     papel: Mensageria e streaming de eventos
     categoria: "[[mensageria_streaming|Mensageria e streaming]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[apache_kafka|Apache Kafka]]"
       - "[[rabbitmq|RabbitMQ]]"
@@ -86,17 +89,22 @@ slots:
   - id: cdc
     papel: Publicação confiável a partir do banco
     categoria: "[[captura_mudancas_event_store|Captura de mudanças (CDC)]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "Os eventos saem da tabela de saída e ler essa tabela de tempos em tempos já não atende ao atraso ou ao volume."
+    padroes:
+      - "[[transactional_outbox|Transactional Outbox]]"
+      - "[[change_data_capture|Change Data Capture]]"
     maisBarata:
       - "[[debezium|Debezium]]"
     custoBeneficio: []
     qualidadeMaxima:
       - "[[confluent_cloud|Confluent Cloud]]"
-    lacuna: "custoBeneficio: nenhuma ferramenta de captura do kit tem critério verificado para esta faixa. A captura é opcional: um processo que lê a tabela de saída também publica os eventos."
+    lacuna: "custoBeneficio: nenhuma ferramenta de captura do kit tem critério verificado para esta faixa."
   - id: event_store
     papel: Eventos como fonte da verdade
     categoria: "[[event_store|Event store]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "O histórico de eventos é a fonte da verdade, e não só um aviso do que mudou."
     maisBarata: []
     custoBeneficio:
       - tabela:kurrent-eventstoredb
@@ -105,7 +113,11 @@ slots:
   - id: saga
     papel: Orquestração de processos longos
     categoria: "[[orquestracao_workflows_sagas|Orquestração de workflows e sagas]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "O processo atravessa mais de um serviço e precisa desfazer etapas quando uma falha."
+    padroes:
+      - "[[saga_orquestrada|SAGA Orquestrada]]"
+      - "[[saga_coreografada|SAGA Coreografada]]"
     maisBarata:
       - tabela:dapr
     custoBeneficio:
@@ -116,7 +128,8 @@ slots:
   - id: cache
     papel: Cache e chave-valor
     categoria: "[[chave_valor_cache|Chave-valor e cache]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "A mesma leitura se repete e pesa no banco, ou a chave de idempotência precisa de prazo curto."
     maisBarata:
       - "[[redis|Redis (ferramenta)]]"
       - tabela:valkey
@@ -128,7 +141,7 @@ slots:
   - id: obs
     papel: Observabilidade
     categoria: "[[observabilidade_apm|Observabilidade e APM]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[opentelemetry|OpenTelemetry]]"
       - "[[prometheus|Prometheus]]"
@@ -140,7 +153,7 @@ slots:
   - id: iac
     papel: Infraestrutura como código
     categoria: "[[infraestrutura_como_codigo|Infraestrutura como código]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[opentofu|OpenTofu]]"
     custoBeneficio:
@@ -151,7 +164,7 @@ slots:
   - id: cicd
     papel: Pipeline de entrega
     categoria: "[[ci_cd_deploy|CI-CD e deploy]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[woodpecker_ci|Woodpecker CI]]"
     custoBeneficio:
@@ -162,7 +175,7 @@ slots:
   - id: containers
     papel: Empacotamento e execução
     categoria: "[[containers_orquestracao|Containers e orquestração]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[podman|Podman]]"
     custoBeneficio:
@@ -174,7 +187,8 @@ slots:
   - id: auth
     papel: Identidade e acesso
     categoria: "[[autenticacao_identidade|Autenticação e identidade]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "A API identifica pessoas ou parceiros por conta própria. Se a empresa já tem um provedor de identidade, use o dela."
     maisBarata:
       - "[[keycloak|Keycloak]]"
     custoBeneficio:
@@ -552,7 +566,7 @@ ferramentas:
   - "[[keycloak|Keycloak]]"
   - tabela:auth0
   - "[[okta_workforce_identity|Okta Workforce Identity]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

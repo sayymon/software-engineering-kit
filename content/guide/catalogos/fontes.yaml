@@ -1910,3 +1910,135 @@ fontes:
     papel_no_kit: citada
     status_revisao: revisada
     proxima_revisao: 2027-12-29
+  - id: ms_transactional_outbox
+    tipo: artigo
+    titulo: "Pattern: Transactional outbox (microservices.io)"
+    publicador: "Chris Richardson"
+    link: https://microservices.io/patterns/data/transactional-outbox.html
+    consultado_em: 2026-12-30
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-30
+  - id: azure_event_driven_style
+    tipo: artigo
+    titulo: "Event-driven architecture style (Azure Architecture Center)"
+    publicador: "Microsoft"
+    link: https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven
+    consultado_em: 2026-12-30
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-30
+  - id: azure_big_data_style
+    tipo: artigo
+    titulo: "Big data architecture style (Azure Architecture Center)"
+    publicador: "Microsoft"
+    link: https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/big-data
+    consultado_em: 2026-12-30
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-30
+  - id: aws_serverless_lens
+    tipo: artigo
+    titulo: "Serverless Applications Lens (AWS Well-Architected Framework)"
+    publicador: "Amazon Web Services"
+    link: https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html
+    consultado_em: 2026-12-30
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-30
+  - id: azure_rag_guide
+    tipo: artigo
+    titulo: "Design and develop a RAG solution (Azure Architecture Center)"
+    publicador: "Microsoft"
+    link: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide
+    consultado_em: 2026-12-30
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-30
+  - id: dora_ai_2025
+    tipo: artigo
+    titulo: "State of AI-assisted Software Development 2025 (DORA)"
+    publicador: "Google"
+    link: https://dora.dev/research/2025/dora-report/
+    consultado_em: 2026-12-30
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-30
+  - id: gke_inferencia
+    tipo: artigo
+    titulo: "About AI/ML model inference on GKE (Google Cloud)"
+    publicador: "Google"
+    link: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/machine-learning/inference
+    consultado_em: 2026-12-30
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-30
+  - id: android_offline_first
+    tipo: artigo
+    titulo: "Build an offline-first app (Android Developers)"
+    publicador: "Google"
+    link: https://developer.android.com/topic/architecture/data-layer/offline-first
+    consultado_em: 2026-12-30
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-30
+  - id: fowler_monolith_first
+    tipo: artigo
+    titulo: "Monolith First (Martin Fowler)"
+    publicador: "Martin Fowler"
+    link: https://martinfowler.com/bliki/MonolithFirst.html
+    consultado_em: 2026-12-30
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-30
+  - id: mcp_arquitetura
+    tipo: artigo
+    titulo: "Architecture overview (Model Context Protocol)"
+    publicador: "Model Context Protocol"
+    link: https://modelcontextprotocol.io/docs/learn/architecture
+    consultado_em: 2026-12-30
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-30
+  - id: mcp_autorizacao
+    tipo: artigo
+    titulo: "Authorization, versão 2025-11-25 (Model Context Protocol)"
+    publicador: "Model Context Protocol"
+    link: https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization
+    consultado_em: 2026-12-30
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-30
+  - id: webdev_rendering
+    tipo: artigo
+    titulo: "Rendering on the Web (web.dev)"
+    publicador: "Google"
+    link: https://web.dev/articles/rendering-on-the-web
+    consultado_em: 2026-12-30
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-30

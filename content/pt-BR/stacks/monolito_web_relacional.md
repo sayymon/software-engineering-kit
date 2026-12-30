@@ -4,6 +4,8 @@ tipo: stack
 nome: Monolito web com banco relacional
 descricao: Aplicação web em um único deploy, com camada de apresentação, regras de negócio e acesso a dados no mesmo código, apoiada em um banco relacional e em jobs em background para o trabalho assíncrono.
 fonte_ids:
+  - fowler_monolith_first
+  - fowler_layering
   - ubuntu_apache_lamp
   - rails_doctrine
 exemplo: Um sistema de gestão com telas renderizadas no servidor, um banco PostgreSQL e uma fila de jobs para e-mails e relatórios.
@@ -51,7 +53,7 @@ slots:
   - id: backend
     papel: Framework web
     categoria: "[[frameworks_backend|Frameworks de backend]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[laravel|Laravel]]"
       - "[[django|Django]]"
@@ -65,7 +67,7 @@ slots:
   - id: banco
     papel: Banco relacional
     categoria: "[[banco_relacional|Banco relacional]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[postgresql|PostgreSQL]]"
       - tabela:mariadb
@@ -77,7 +79,10 @@ slots:
   - id: cache
     papel: Cache
     categoria: "[[chave_valor_cache|Chave-valor e cache]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "Uma leitura repetida pesa no banco mesmo com índice."
+    padroes:
+      - "[[cache_aside|Cache-aside]]"
     maisBarata:
       - "[[redis|Redis (ferramenta)]]"
     custoBeneficio:
@@ -88,7 +93,8 @@ slots:
   - id: jobs
     papel: Jobs em background
     categoria: "[[filas_jobs_background|Filas e jobs em background]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Alguma tarefa é lenta ou depende de outro sistema e não pode prender a resposta, como enviar e-mail ou gerar arquivo."
     maisBarata:
       - tabela:celery
       - "[[bullmq|BullMQ]]"
@@ -100,7 +106,8 @@ slots:
   - id: frontend
     papel: Interface web
     categoria: "[[frameworks_frontend_web|Frameworks de frontend web]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "A tela tem muita interação no navegador. Formulários e listas ficam bem com páginas geradas no servidor."
     maisBarata:
       - "[[svelte|Svelte]]"
     custoBeneficio:
@@ -112,7 +119,8 @@ slots:
   - id: hospedagem
     papel: Hospedagem de aplicação
     categoria: "[[paas_aplicacoes|PaaS de aplicações]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O time não quer cuidar de servidor. Com servidor próprio já operado, este papel sai."
     maisBarata:
       - "[[coolify|Coolify]]"
     custoBeneficio:
@@ -125,7 +133,8 @@ slots:
   - id: email
     papel: E-mail transacional
     categoria: "[[email_transacional_marketing|E-mail transacional e marketing]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "O sistema envia mensagens, como confirmação de conta e recuperação de senha."
     maisBarata:
       - "[[amazon_ses|Amazon SES]]"
     custoBeneficio:
@@ -136,7 +145,7 @@ slots:
   - id: obs
     papel: Observabilidade e erros
     categoria: "[[observabilidade_apm|Observabilidade e APM]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[opentelemetry|OpenTelemetry]]"
     custoBeneficio:
@@ -147,7 +156,7 @@ slots:
   - id: testes
     papel: Testes automatizados
     categoria: "[[frameworks_testes|Frameworks de testes]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[pytest|pytest]]"
       - "[[junit5|JUnit 5]]"
@@ -160,7 +169,7 @@ slots:
   - id: cicd
     papel: Pipeline de entrega
     categoria: "[[ci_cd_deploy|CI-CD e deploy]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[woodpecker_ci|Woodpecker CI]]"
     custoBeneficio:
@@ -537,7 +546,7 @@ ferramentas:
   - "[[github_actions|GitHub Actions]]"
   - "[[harness|Harness]]"
   - tabela:mysql
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

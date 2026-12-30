@@ -18,13 +18,7 @@ quando_evitar:
   - Times grandes que precisam de deploy e escala independentes por módulo
   - Módulos com requisitos de runtime radicalmente diferentes
 status: rascunho
-fontes:
-  - id: fowler_monolith_first
-    tipo: artigo
-    titulo: MonolithFirst (Martin Fowler)
-    link: https://martinfowler.com/bliki/MonolithFirst.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
+fontes: []
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"
