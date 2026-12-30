@@ -146,7 +146,7 @@ export async function criarTermos(
     const banda = (k % 2) as 0 | 1;
     const j = Math.floor(k / 2);
     const el = document.createElement('a');
-    el.className = 'termo';
+    el.className = 'termo-voador';
     el.tabIndex = -1;
     raiz.append(el);
     const t: Termo = {
