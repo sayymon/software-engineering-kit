@@ -21,6 +21,7 @@ const grafo = {
 } as unknown as ModeloDeGrafo;
 
 const original = PERSPECTIVAS.mermaid as Renderizador;
+const original3d = PERSPECTIVAS['3d'] as Renderizador;
 const conhecidas = [...PERSPECTIVAS_CONHECIDAS];
 let montagens: string[];
 let ultimos: Record<string, unknown>;
@@ -69,6 +70,7 @@ beforeEach(() => {
   ultimos = {};
   window.localStorage.clear();
   PERSPECTIVAS.mermaid = standIn('mermaid');
+  PERSPECTIVAS['3d'] = standIn('3d');
   PERSPECTIVAS.alt = standIn('alt');
   (PERSPECTIVAS_CONHECIDAS as string[]).push('alt');
 });
@@ -76,17 +78,18 @@ beforeEach(() => {
 afterEach(() => {
   controlador.destruir();
   PERSPECTIVAS.mermaid = original;
+  PERSPECTIVAS['3d'] = original3d;
   delete PERSPECTIVAS.alt;
   (PERSPECTIVAS_CONHECIDAS as string[]).splice(0, PERSPECTIVAS_CONHECIDAS.length, ...conhecidas);
 });
 
 describe('seletor de Perspectiva', () => {
-  it('lists every registered Perspectiva (mermaid, 3d e texto), has an associated label and starts on mermaid', async () => {
+  it('lists every registered Perspectiva (mermaid, 3d e texto), has an associated label and starts on 3D', async () => {
     await montar();
     expect(opcoes().map((o) => o.value)).toEqual(['3d', 'mermaid', 'passos', 'texto', 'alt']); // `passos` is the "Meus passos" list, before the text
-    expect(seletor().value).toBe('mermaid');
+    expect(seletor().value).toBe('3d');
     expect(document.querySelector('[data-flow-persp] legend')?.textContent).toBe('flow.persp.label');
-    expect(montagens).toEqual(['mermaid']);
+    expect(montagens).toEqual(['3d']);
     expect(window.location.hash).toBe('');
   });
 
@@ -109,9 +112,9 @@ describe('seletor de Perspectiva', () => {
 
   it('choosing keeps View, Conjunto_Expandido, Subtarefas and Nó, writes the fragment and localStorage', async () => {
     await montar('#no=b1&exp=a,b&sub=1');
-    expect(montagens).toEqual(['mermaid']);
+    expect(montagens).toEqual(['3d']);
     await escolher('alt');
-    expect(montagens).toEqual(['mermaid', 'alt']);
+    expect(montagens).toEqual(['3d', 'alt']);
     const estado = ultimos.alt as { view: string; expandidas: { raias: Set<string> }; subtarefas: boolean; noSelecionado: string };
     expect(estado.view).toBe('raia:a'); // a URL não nomeia View: vale a inicial (a raia orquestradora do grafo)
     expect([...estado.expandidas.raias].sort()).toEqual(['a', 'b']);
@@ -129,8 +132,8 @@ describe('seletor de Perspectiva', () => {
     await escolher('alt');
     window.history.back();
     await new Promise((r) => setTimeout(r, 50));
-    expect(montagens.at(-1)).toBe('mermaid');
-    expect(seletor().value).toBe('mermaid');
+    expect(montagens.at(-1)).toBe('3d');
+    expect(seletor().value).toBe('3d');
   });
 
   it('is operable by keyboard: native radios, the chosen one reachable by Tab', async () => {
@@ -158,15 +161,28 @@ describe('precedência da escolha', () => {
   it('an unknown Perspectiva in the fragment falls to the default, without error', async () => {
     window.localStorage.setItem(CHAVE_PERSPECTIVA, 'alt');
     await montar('#persp=nao-existe&exp=a');
-    expect(montagens).toEqual(['mermaid']);
-    expect(seletor().value).toBe('mermaid');
+    expect(montagens).toEqual(['3d']);
+    expect(seletor().value).toBe('3d');
     expect(window.location.hash).toBe('#exp=a');
+  });
+
+  it('who asks for less motion starts on the 2D, and a stored choice still wins', async () => {
+    document.documentElement.dataset.movimento = 'reduzido';
+    try {
+      await montar();
+      expect(montagens).toEqual(['mermaid']);
+      window.localStorage.setItem(CHAVE_PERSPECTIVA, '3d');
+      await montar();
+      expect(montagens.at(-1)).toBe('3d');
+    } finally {
+      delete document.documentElement.dataset.movimento;
+    }
   });
 
   it('ignores a stored value that is no longer registered', async () => {
     window.localStorage.setItem(CHAVE_PERSPECTIVA, 'removida');
     await montar();
-    expect(montagens).toEqual(['mermaid']);
+    expect(montagens).toEqual(['3d']);
   });
 });
 
@@ -187,10 +203,10 @@ describe('localStorage indisponível (modo privado)', () => {
   it('opens on the default and still switches through the fragment', async () => {
     bloquear();
     await montar();
-    expect(montagens).toEqual(['mermaid']);
+    expect(montagens).toEqual(['3d']);
     await escolher('alt');
     expect(window.location.hash).toContain('persp=alt');
-    expect(montagens).toEqual(['mermaid', 'alt']);
+    expect(montagens).toEqual(['3d', 'alt']);
   });
 
   it('setItem that throws (quota) does not break the choice', async () => {
@@ -204,7 +220,7 @@ describe('localStorage indisponível (modo privado)', () => {
     } finally {
       Storage.prototype.setItem = original;
     }
-    expect(montagens).toEqual(['mermaid', 'alt']);
+    expect(montagens).toEqual(['3d', 'alt']);
     expect(window.location.hash).toContain('persp=alt');
   });
 });

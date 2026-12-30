@@ -198,3 +198,27 @@ test('o nome da raia abre o painel de quem a chama, e quem chama fica à esquerd
   await expect(passo(page, 'feat_orq_c1')).toBeVisible();
   await expect(page.locator('button.flow-3d__placa')).toHaveCount(0);
 });
+
+test.describe('primeira visita', () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test('abre em 3D no mesmo enquadramento do Ajustar, e o passo sob o mouse cresce para ser lido', async ({ page }) => {
+    await abrir(page, '');
+    await expect(palco(page)).toHaveAttribute('data-perspectiva', '3d');
+    const zoom = page.locator('[data-flow-zoom="reset"]');
+    const aoAbrir = await zoom.textContent();
+    await page.locator('[data-flow-zoom="ajustar"]').click();
+    await expect(zoom).toHaveText(aoAbrir!);
+    await palco(page).evaluate((e) => e.scrollIntoView({ block: 'center' }));
+    const alvo = passo(page, 'feat_orq_c1');
+    const antes = (await alvo.boundingBox())!;
+    await page.mouse.move(antes.x + antes.width / 2, antes.y + antes.height / 2);
+    await expect.poll(async () => (await alvo.boundingBox())!.width).toBeGreaterThan(antes.width * 1.5);
+  });
+
+  test('quem pede menos movimento começa no 2D', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await abrir(page, '');
+    await expect(palco(page)).toHaveAttribute('data-perspectiva', 'mermaid');
+  });
+});

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Perspectiva `3d` (spec variantes-e-fluxos-3d, design-3d.md): each lane is a floor and each step a card standing on it. The card is a
 // HTML element with `data-id` and the role of a button, like the nodes of the svg, so the click, the keyboard, the role lens, the context and the variants act on it as they do on the 2D
-// drawing. three.js (cena-3d.ts) draws only the scenery and is downloaded when somebody chooses this view. Without WebGL the 2D is drawn.
+// drawing. three.js (cena-3d.ts) draws only the scenery and is downloaded only when this view is drawn. Without WebGL the 2D is drawn.
 import type { ArestaVisivel } from '@lib/flows/graph/expansao';
 import { CARTAO, percurso, type Folga, type Percurso } from '@lib/flows/graph/percurso';
 import type { ModeloDeGrafo, NoDoGrafo } from '@lib/flows/schema/grafo';
@@ -22,12 +22,15 @@ const ALCANCE_PX = 9;
 const ALCANCE_DO_DEDO_PX = 20;
 /** How much of the way to the target the camera covers in a frame of 60 per second. */
 const SUAVIDADE = 0.16;
-const INCLINACAO = 0.95;
+/** Seen well from above (owner request, 2026-12-30): most of the flow fits, and the floors still have depth. */
+const INCLINACAO = 1.2;
 /** Half of a card of one or two lines: the step stays on its place whatever hangs under it. */
 const MEIO_DO_PASSO_PX = 30;
 const MEIO_DO_PASSO = `-${MEIO_DO_PASSO_PX}px`;
 /** An open list never gets shorter than this, even at the bottom of the stage. */
 const MENOR_LISTA_PX = 96;
+/** From far away, the active step grows to at least this scale, so that its text can be read. */
+const ESCALA_DO_ATIVO = 0.75;
 /** How far a step that left goes down, in units. */
 const DESCIDA = 0.5;
 /** Names above a card and per column of artifacts, when the list is long: the rest is counted, and appears on the active step. */
@@ -146,10 +149,11 @@ function montarCena(
   let quadro = 0;
   let antes = 0;
 
+  const escalaDe = (escala: number, estaAtivo: boolean): number => (estaAtivo ? Math.max(ESCALA_DO_ATIVO, escala) : escala);
   const posicionar = (caixa: HTMLElement, x: number, z: number, desce: number, topo = '-50%'): void => {
     const p = cena.projetar(x, z, desce);
     caixa.style.transform = p.visivel
-      ? `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) scale(${p.escala.toFixed(3)}) translate(-50%, ${topo})`
+      ? `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) scale(${escalaDe(p.escala, caixa.hasAttribute('data-ativo')).toFixed(3)}) translate(-50%, ${topo})`
       : 'translate(-9999px, 0)';
     caixa.style.zIndex = String(Math.max(1, 10000 - Math.round(p.profundidade * 20)) + (caixa.hasAttribute('data-ativo') ? 10000 : 0));
   };
@@ -158,7 +162,7 @@ function montarCena(
     const dados = c.caixa.querySelector<HTMLElement>('.flow-3d__dados');
     if (!dados) return;
     const p = cena.projetar(c.x, c.z, c.desce);
-    const livre = (raiz.clientHeight - p.y) / p.escala + MEIO_DO_PASSO_PX - dados.offsetTop - 8;
+    const livre = (raiz.clientHeight - p.y) / escalaDe(p.escala, c.id === ativo) + MEIO_DO_PASSO_PX - dados.offsetTop - 8;
     dados.style.maxHeight = c.id === ativo ? `${Math.max(MENOR_LISTA_PX, Math.floor(livre))}px` : '';
   };
   const saiu = (c: Cartao): boolean => c.botao.hasAttribute('data-fora') || c.botao.hasAttribute('data-papel-fora');

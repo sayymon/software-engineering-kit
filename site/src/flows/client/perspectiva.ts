@@ -3,7 +3,7 @@
 // without touching this file), keeps the choice in the Fragmento_de_Estado (`persp`) and in `localStorage`.
 // Precedence: valid `persp` in the URL, then the stored choice, then the default. An unknown `persp` in the URL falls to the default.
 import { icone } from './info';
-import { PERSPECTIVAS, PERSPECTIVA_PADRAO } from './renderer';
+import { PERSPECTIVAS, perspectivaPadrao } from './renderer';
 
 /** Namespaced key: other pages of the same origin never read or clash with it. */
 export const CHAVE_PERSPECTIVA = 'software-engineering-kit:flow:perspectiva';
@@ -53,8 +53,8 @@ export function fragmentoTemPersp(hash: string): boolean {
  */
 export function perspectivaEfetiva(doEstado: string | undefined, urlNomeou: boolean, win: Window = window): string {
   if (doEstado && doEstado in PERSPECTIVAS) return doEstado;
-  if (urlNomeou) return PERSPECTIVA_PADRAO;
-  return lerPerspectivaGuardada(win) ?? PERSPECTIVA_PADRAO;
+  if (urlNomeou) return perspectivaPadrao(win.document);
+  return lerPerspectivaGuardada(win) ?? perspectivaPadrao(win.document);
 }
 
 /** Option of the same selector that is not a drawing engine: the "Meus passos" list (`vista=passos`). It comes before "Texto". */

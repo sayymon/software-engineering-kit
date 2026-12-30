@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Seletor de Perspectiva (Requirements 19.1, 19.3, 19.4, 19.5, 19.11) no site construído: visível com `mermaid` e `texto` (Fluxo em
-// texto), `mermaid` como padrão, precedência URL > localStorage > padrão, `localStorage` bloqueado, Perspectiva desconhecida na URL,
+// texto), `3d` como padrão, precedência URL > localStorage > padrão, `localStorage` bloqueado, Perspectiva desconhecida na URL,
 // View/Conjunto/Subtarefas/Nó preservados na troca real de Perspectiva e rótulos em pt-BR e en. Requires a built site: npm run build.
 import { expect, test, type Page } from '@playwright/test';
 import { escolherPerspectiva, perspectivaEscolhida, perspectivas } from './helpers/perspectiva';
@@ -21,13 +21,15 @@ const guardada = (page: Page) => page.evaluate((k) => window.localStorage.getIte
 const hash = (page: Page) => new URL(page.url()).hash;
 const selecionado = (page: Page) => palco(page).locator('[data-selecionado="true"]');
 
-test('seletor visível com uma opção, rotulado, focável por teclado, e mermaid é o padrão (19.1, 19.3)', async ({ page }) => {
+test.use({ storageState: { cookies: [], origins: [] } });
+
+test('seletor visível com uma opção, rotulado, focável por teclado, e 3D é o padrão (19.1, 19.3)', async ({ page }) => {
   const erros = coletarErros(page);
   await abrir(page, URL_FEATURE);
   await expect(page.getByRole('group', { name: 'Perspectiva' })).toBeVisible();
-  await expect(page.getByRole('radio', { name: 'Mermaid' })).toBeChecked();
+  await expect(page.getByRole('radio', { name: '3D' })).toBeChecked();
   expect(await nomes(page)).toEqual(['3D', 'Mermaid', 'Meus passos', 'Fluxo em texto']);
-  await expect(palco(page).locator('[data-perspectiva="mermaid"]')).toHaveCount(1);
+  await expect(palco(page).locator('[data-perspectiva="3d"]')).toHaveCount(1);
   expect(hash(page), 'sem escolha, a URL não ganha persp').toBe('');
   expect(await guardada(page), 'sem escolha, nada é guardado').toBeNull();
 
@@ -95,9 +97,9 @@ test('escolha guardada que o site não conhece é ignorada e o padrão vale (19.
   const erros = coletarErros(page);
   await page.addInitScript((c) => window.localStorage.setItem(c, 'nao-existe'), CHAVE);
   await abrir(page, URL_FEATURE);
-  await expect(seletor(page)).toHaveValue('mermaid');
-  await expect(palco(page).locator('[data-perspectiva="mermaid"]')).toHaveCount(1);
-  expect(await palco(page).locator('svg g.node[data-id]').count()).toBeGreaterThan(0);
+  await expect(seletor(page)).toHaveValue('3d');
+  await expect(palco(page).locator('[data-perspectiva="3d"]')).toHaveCount(1);
+  expect(await palco(page).locator('.flow-3d__passo[data-id]').count()).toBeGreaterThan(0);
   expect(erros).toEqual([]);
 });
 
@@ -120,7 +122,7 @@ test('localStorage bloqueado: a página abre, o seletor funciona e a escolha fic
 
   // Opening with no Perspectiva anywhere falls to the default.
   await abrir(page, URL_FEATURE);
-  await expect(seletor(page)).toHaveValue('mermaid');
+  await expect(seletor(page)).toHaveValue('3d');
   expect(erros).toEqual([]);
 });
 
@@ -128,10 +130,10 @@ test('Perspectiva desconhecida na URL cai no padrão sem erro e preserva o resto
   const erros = coletarErros(page);
   await page.addInitScript((c) => window.localStorage.setItem(c, 'mermaid'), CHAVE);
   await abrir(page, `${URL_FEATURE}#persp=nao-existe&view=completo`);
-  await expect(seletor(page)).toHaveValue('mermaid');
+  await expect(seletor(page)).toHaveValue('3d');
   await expect(palco(page)).toHaveAttribute('data-view', 'completo');
-  await expect(palco(page).locator('[data-perspectiva="mermaid"]')).toHaveCount(1);
-  expect(await palco(page).locator('svg g.node[data-id]').count()).toBeGreaterThan(0);
+  await expect(palco(page).locator('[data-perspectiva="3d"]')).toHaveCount(1);
+  expect(await palco(page).locator('.flow-3d__passo[data-id]').count()).toBeGreaterThan(0);
   expect(hash(page)).not.toContain('nao-existe');
   expect(erros).toEqual([]);
 });

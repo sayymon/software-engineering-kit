@@ -18,6 +18,9 @@ export const ZOOM_MAX = 3;
  * 62.5% keeps them at 10 px, the smallest size that still reads; a larger drawing opens readable and scrolls.
  */
 export const ZOOM_PISO_LEGIVEL = 0.625;
+/** Narrower than this, the 3D does not open as far away as "Ajustar" goes: on a phone the cards would be too small to touch. */
+const PALCO_ESTREITO_PX = 600;
+const ZOOM_PISO_NO_CELULAR = 0.35;
 const PASSO_ZOOM = 1.2;
 const PASSO_ROLAGEM_PX = 60;
 export const EVENTO_ABRIR_NO = 'flow:abrir-no';
@@ -169,10 +172,12 @@ export function montarInteracao(palco: HTMLElement, opcoes: OpcoesDeInteracao): 
   };
   mostrarZoom();
 
+  const zoomQueCabe = (c: { largura: number; altura: number }): number =>
+    limitar(Math.min(1, palco.clientWidth / c.largura, palco.clientHeight / c.altura) * 0.94);
   const ajustarATela = (): void => {
     const c = cena();
     if (c) {
-      zoom = limitar(Math.min(1, palco.clientWidth / c.largura, palco.clientHeight / c.altura) * 0.94);
+      zoom = zoomQueCabe(c);
       mostrarZoom();
       avisarZoom(true);
       return;
@@ -198,7 +203,8 @@ export function montarInteracao(palco: HTMLElement, opcoes: OpcoesDeInteracao): 
   const abrirLegivel = (): void => {
     const c = cena();
     if (c) {
-      zoom = limitar(Math.max(ZOOM_PISO_LEGIVEL, Math.min(1, (palco.clientWidth / c.largura) * 0.94)));
+      // The scene opens as "Ajustar" leaves it (owner request, 2026-12-30): most of the flow in sight, and the active step grows to be read.
+      zoom = Math.max(zoomQueCabe(c), palco.clientWidth < PALCO_ESTREITO_PX ? ZOOM_PISO_NO_CELULAR : ZOOM_MIN);
       mostrarZoom();
       avisarZoom(true);
       return;

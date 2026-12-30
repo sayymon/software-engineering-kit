@@ -23,9 +23,9 @@ O fluxo vira um percurso: cada raia é uma plataforma, cada passo é um cartão 
 | 1 | O cartão do passo é um **elemento HTML com papel de botão**, posicionado pela câmera. O WebGL desenha só o cenário: plataformas, ligações e luz | Texto dentro do WebGL | O texto aparece inteiro e nítido, o teclado e o leitor de tela funcionam, e a lente, o contexto e as variantes agem sem código novo |
 | 2 | A posição é **calculada, e não simulada**: coluna pela ordem no fluxo, linha pela raia | Simulação de forças | O mesmo passo fica sempre no mesmo lugar, e o cálculo tem teste sem navegador |
 | 3 | O que sai com a variante **desce e apaga**, no mesmo lugar | Refazer o desenho | A pessoa vê o que mudou sem perder a referência, como no 2D |
-| 4 | O 3D é **carregado só quando a pessoa escolhe** | Carregar com a página | Quem fica no 2D não baixa o Three.js |
+| 4 | O 3D é **carregado só quando vai ser desenhado** | Carregar com a página | Quem fica no 2D não baixa o Three.js |
 | 5 | Sem WebGL, a página volta ao 2D com um aviso | Tela vazia | Ninguém perde o conteúdo |
-| 6 | O 2D continua sendo o padrão (a confirmar) | Abrir em 3D | O dono decidiu que o 3D fica ao lado |
+| 6 | O **3D é o padrão** (decisão do dono em 2026-12-30). O 2D abre para quem já o escolheu, pede menos movimento ou não tem WebGL | Abrir em 2D | O 3D dá a visão mais completa do fluxo |
 
 ## Papéis e artefatos (pedido do dono em 2026-12-29)
 
@@ -54,7 +54,8 @@ O fluxo vira um percurso: cada raia é uma plataforma, cada passo é um cartão 
 
 ## Câmera
 
-- **Abrir:** a câmera mostra a raia inteira, ou o começo do fluxo na Visão geral.
+- **Abrir:** a câmera olha de cima e mostra quase todo o fluxo, como o botão "Ajustar". Um fluxo longo demais mostra o começo. No celular, fica um pouco mais perto.
+- **Ler de longe:** o passo sob o mouse ou em foco cresce até o texto ficar legível.
 - **Andar:** arrastar anda, como no 2D. Shift e arrastar (ou o botão direito) gira, a roda com Ctrl aproxima, e Tab leva a câmera ao passo focado.
 - **Menos movimento:** a câmera pula direto, sem animação.
 

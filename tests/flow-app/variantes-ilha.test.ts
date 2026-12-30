@@ -77,6 +77,7 @@ const pagina = (id: string): string =>
   '<div data-variantes-etapa hidden></div><p data-variantes-contradicao hidden></p><section data-mudancas hidden></section></div></div></article></main>';
 
 const original = PERSPECTIVAS.mermaid as Renderizador;
+delete PERSPECTIVAS['3d']; // these tests draw with a stand-in: without the 3D the flow opens on it
 let desenhos = 0;
 let controlador: ControladorDaIlha;
 const tick = async (ms = 0): Promise<void> => {
