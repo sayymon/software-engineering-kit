@@ -20,7 +20,6 @@ quando_evitar:
   - Conhecimento pequeno que cabe inteiro no contexto (prefira o contexto direto)
   - Tarefas de raciocínio puro ou geração criativa sem base factual
 status: rascunho
-publico: false
 categorias:
   - "[[rag_categoria|Ferramentas de RAG]]"
   - "[[vector_store|Vector store]]"

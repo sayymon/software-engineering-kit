@@ -3,7 +3,6 @@ id: gerente_de_seguranca
 tipo: cargo
 nome: Gerente ou coordenador de segurança da informação
 descricao: Lidera times e programa de segurança.
-publico: false
 trilha: seguranca
 nomesDeMercado:
 - Gerente ou coordenador de segurança da informação

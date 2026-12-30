@@ -8,7 +8,6 @@ slug: bibliotecas-3d-webgl
 grupo: Bibliotecas
 excecao: ''
 guia: []
-publico: false
 tags:
 - categoria
 - ferramenta

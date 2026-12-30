@@ -12,7 +12,6 @@ quando_evitar:
   - Quando regulação ou contrato exigem instância dedicada
   - Sem mecanismo de teste que prove isolamento entre tenants
 status: rascunho
-publico: false
 fonte_ids:
   - ddia
   - owasp_asvs

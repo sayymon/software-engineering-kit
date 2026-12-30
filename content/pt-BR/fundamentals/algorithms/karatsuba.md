@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Operandos pequenos (multiplicação direta)
 status: rascunho
-publico: false
 area: divisao-e-conquista
 subarea: multiplicação
 classeDoAlgoritmo: divisão e conquista / multiplicação

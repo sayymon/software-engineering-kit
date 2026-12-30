@@ -18,7 +18,6 @@ quando_evitar:
   - Muitos recursos e sujeitos com regras repetidas difíceis de administrar
   - Políticas que dependem de atributos contextuais ou de relações complexas
 status: rascunho
-publico: false
 categorias:
   - "[[autenticacao_autorizacao_libs|Autenticação e autorização]]"
 familia: distribuido-arquitetura

@@ -3,7 +3,6 @@ id: gerente_de_suporte
 tipo: cargo
 nome: Gerente ou coordenador de suporte
 descricao: Lidera times de suporte, SLAs e capacidade.
-publico: false
 trilha: suporte
 nomesDeMercado:
 - Gerente ou coordenador de suporte

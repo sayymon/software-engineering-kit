@@ -3,7 +3,6 @@ id: gerente_de_projetos_ti
 tipo: cargo
 nome: Gerente de projetos de TI
 descricao: Planeja e controla projetos (escopo, prazo, custo).
-publico: false
 trilha: produto
 nomesDeMercado:
 - Gerente de projetos de TI

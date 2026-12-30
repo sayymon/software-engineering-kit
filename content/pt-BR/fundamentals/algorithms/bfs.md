@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Arestas com pesos diferentes (use Dijkstra)
 status: rascunho
-publico: false
 area: grafos
 subarea: travessia
 classeDoAlgoritmo: grafos / travessia

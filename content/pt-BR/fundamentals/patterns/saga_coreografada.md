@@ -18,7 +18,6 @@ quando_evitar:
   - Fluxos longos com muitas ramificações, em que o caminho fica difícil de seguir
   - Processos que exigem auditoria centralizada do estado
 status: rascunho
-publico: false
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"

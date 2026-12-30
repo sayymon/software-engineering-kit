@@ -4,7 +4,6 @@ tipo: cargo
 nome: Encarregado de proteção de dados (DPO)
 descricao: Orienta a empresa sobre o tratamento de dados pessoais, atende titulares e autoridade e acompanha a conformidade com a lei de proteção
   de dados da jurisdição.
-publico: false
 trilha: seguranca
 nomesDeMercado:
 - Encarregado de proteção de dados pessoais

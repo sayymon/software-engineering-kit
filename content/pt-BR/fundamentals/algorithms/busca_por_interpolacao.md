@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Distribuição enviesada ou chaves não numéricas (prefira busca binária)
 status: rascunho
-publico: false
 area: busca
 subarea: em sequência ordenada
 classeDoAlgoritmo: busca / em sequência ordenada

@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - "Para adiar para sempre as falhas de baixo; dê um prazo a cada faixa"
 status: rascunho
-publico: false
 fonte_ids:
   - first_epss
   - cisa_kev

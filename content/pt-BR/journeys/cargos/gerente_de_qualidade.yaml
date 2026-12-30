@@ -3,7 +3,6 @@ id: gerente_de_qualidade
 tipo: cargo
 nome: Gerente de qualidade de software
 descricao: Lidera times de qualidade e a política de testes.
-publico: false
 trilha: qualidade
 nomesDeMercado:
 - Gerente de qualidade de software

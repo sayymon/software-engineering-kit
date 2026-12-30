@@ -43,7 +43,6 @@ fontes:
 fonte_ids:
   - skill_diagnosing_bugs
 status: rascunho
-publico: true
 aliases:
   - diagnosing-bugs
 tags:

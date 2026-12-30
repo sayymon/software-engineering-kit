@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Fluxos fixos e previsíveis ficam mais confiáveis como automações determinísticas.
 status: rascunho
-publico: false
 fontes: []
 categorias:
   - "[[modelo_fundacional|Modelo fundacional]]"

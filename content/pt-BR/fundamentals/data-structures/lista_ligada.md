@@ -16,7 +16,6 @@ quando_evitar:
   - Acesso por índice é frequente
   - Percursos longos em memória com localidade de cache importante
 status: rascunho
-publico: false
 familia: linear
 operacoes:
   - nome: acesso por índice

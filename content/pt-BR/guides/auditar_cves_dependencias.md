@@ -42,7 +42,6 @@ fontes:
   status_revisao: pendente
   proxima_revisao: '2027-11-30'
 status: rascunho
-publico: false
 raias:
 - id: cve_orq
   nome: Orquestração da auditoria

@@ -10,7 +10,6 @@ quando_usar:
 quando_evitar:
   - "Quando há compromisso de contrato com escopo e data; registre esse à parte"
 status: rascunho
-publico: false
 fonte_ids:
   - svpg_times_de_produto
 dataVerificacao: 2026-12-29

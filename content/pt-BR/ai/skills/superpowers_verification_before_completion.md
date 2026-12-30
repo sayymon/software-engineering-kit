@@ -40,7 +40,6 @@ fontes:
 fonte_ids:
   - skill_superpowers_verification_before_completion
 status: rascunho
-publico: true
 aliases:
   - superpowers:verification-before-completion
 tags:

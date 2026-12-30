@@ -19,7 +19,6 @@ quando_evitar:
   - Sistemas com um único serviço, em que o gateway é uma camada extra
   - Lógica de negócio, que deve ficar nos serviços e não no gateway
 status: rascunho
-publico: false
 fontes:
   - id: azure_gateway_routing
     tipo: artigo

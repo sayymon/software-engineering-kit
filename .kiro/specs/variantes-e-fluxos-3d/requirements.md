@@ -1,6 +1,6 @@
 # Requirements: variantes de demanda por deltas e fluxos imersivos em 3D
 
-Estado: ativa desde 2026-12-27, por ideia do dono (decisões 1 a 25). A primeira parte (menu lateral e link compartilhável) está na main desde 2026-12-28; a segunda (variantes por deltas na feature) foi entregue em 2026-12-29. No mesmo dia, bug e mais seis demandas ganharam variantes. Faltam 12 demandas e a visão 3D.
+Estado: concluída em 2026-12-30 (ativa desde 2026-12-27, por ideia do dono, decisões 1 a 25). A primeira parte (menu lateral e link compartilhável) está na main desde 2026-12-28; a segunda (variantes por deltas na feature) foi entregue em 2026-12-29. No mesmo dia, bug e mais seis demandas ganharam variantes. A visão 3D saiu na 2.19.0, em 2026-12-30, e virou o padrão das demandas por decisão do dono. As variantes das outras 12 demandas foram analisadas em 2026-12-29. A medição do 3D num celular real fica na dívida DT-46.
 
 ## Ideia do dono
 
@@ -178,8 +178,8 @@ Dois deltas que tocam o mesmo item estão em um destes casos:
 3. [x] Revisão do protótipo da tela pelo dono (aprovado) e [levantamento das variáveis](levantamento-variaveis.md).
 4. [x] Modelo de trabalho no papel: os dois sentidos, com um time Scrum informado e com uma demanda sem time. [Exercício](modelo-de-trabalho.md).
 5. [x] Primeira parte da entrega 1: menu lateral e link. [Design](design.md) e [tarefas](tasks.md).
-6. [ ] Segunda parte da entrega 1: variantes, com a feature. [Design](design-variantes.md) e [tarefas](tasks.md) aprovados. As demais demandas repetem a análise depois, começando por bug.
-7. [ ] Entrega 2: [design](design-3d.md) proposto em 2026-12-29, com a entrega 1 em uso. Falta o protótipo e a revisão do dono.
+6. [x] Segunda parte da entrega 1: variantes, com a feature. [Design](design-variantes.md) e [tarefas](tasks.md) aprovados. As demais demandas repetem a análise depois, começando por bug.
+7. [x] Entrega 2: [design](design-3d.md), revisado pelo dono no navegador e publicado na 2.19.0.
 
 ## Specs ligadas
 

@@ -16,7 +16,6 @@ quando_evitar:
   - Tudo cabe em memória e o acesso é por ponteiro (rubro-negra costuma bastar)
   - Cargas de escrita muito intensa e sequencial (LSM-tree pode servir melhor)
 status: rascunho
-publico: false
 familia: arvore
 operacoes:
   - nome: busca

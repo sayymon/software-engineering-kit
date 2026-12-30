@@ -19,7 +19,6 @@ quando_evitar:
   - Fluxos que exigem resposta imediata e consistência forte
   - Equipes sem observabilidade para rastrear fluxos assíncronos
 status: rascunho
-publico: false
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"

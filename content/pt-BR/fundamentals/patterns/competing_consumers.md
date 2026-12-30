@@ -17,7 +17,6 @@ quando_evitar:
   - Fluxos que exigem ordem estrita global das mensagens
   - Mensagens que precisam ser entregues a todos os consumidores (use Publish-Subscribe)
 status: rascunho
-publico: false
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[filas_jobs_background|Filas e jobs em background]]"

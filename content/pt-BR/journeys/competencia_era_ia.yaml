@@ -2,7 +2,6 @@ id: competencia_era_ia
 tipo: competencia
 nome: "Era IA: meia-vida ~6 meses"
 descricao: Cultive aprender rápido, não memorizar. O que você sabe importa menos que quão rápido você reaprende.
-publico: false
 area: "Era IA: meia-vida ~6 meses"
 meiaVida: ~6 meses
 estudo: "Cultive aprender rápido, não memorizar. O que você sabe importa menos que quão rápido você reaprende. Estude pela necessidade, não pela moda: [[estudo_de_tecnologia|como estudar tecnologia sem esquecer]]."

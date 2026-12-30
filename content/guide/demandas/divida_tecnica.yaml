@@ -5,7 +5,6 @@ demandas:
     glossario: true
     descricao: "Melhorar a estrutura sem mudar o comportamento: avaliar a dívida, planejar a refatoração segura e fechar o ciclo."
     sigla: dvt
-    publico: false
     desfecho_principal: dvt_orq_e1
     eixos_aceitos: [modo_ia, camada]
     estrategia_de_branch:
@@ -41,7 +40,6 @@ artefatos:
     subtipo: analise
     exemplo: Módulo de cupons com regras duplicadas em três serviços; toda mudança de desconto leva o dobro do tempo
     status: rascunho
-    publico: false
   - id: custo_da_divida
     nome: Custo da dívida
     descricao: Tempo perdido por mudança, incidentes ligados e esforço estimado da refatoração
@@ -49,7 +47,6 @@ artefatos:
     subtipo: relatorio
     exemplo: 2 dias extras por mudança, 3 incidentes no trimestre; refatoração estimada em 8 dias
     status: rascunho
-    publico: false
   - id: testes_de_caracterizacao
     nome: Testes de caracterização
     descricao: Testes que fixam o comportamento atual antes de mexer na estrutura
@@ -57,7 +54,6 @@ artefatos:
     subtipo: caracterizacao
     exemplo: 40 testes fixam o cálculo atual de desconto antes da extração do módulo
     status: rascunho
-    publico: false
   - id: plano_de_refatoracao
     nome: Plano de refatoração
     descricao: Sequência de passos, cada um integrável e reversível sozinho
@@ -65,7 +61,6 @@ artefatos:
     subtipo: plano
     exemplo: '5 passos: extrair interface, mover regra, trocar chamadas, remover duplicata, apagar código morto'
     status: rascunho
-    publico: false
   - id: decisao_sobre_a_divida
     nome: "Decisão sobre a dívida"
     descricao: "Decisão de adiar a dívida, com o motivo, o risco aceito e a data de revisão"
@@ -73,7 +68,6 @@ artefatos:
     tipo: documento
     subtipo: registro
     status: rascunho
-    publico: false
   - id: resultado_da_divida
     nome: "Resultado da dívida"
     descricao: "O indicador que justificou pagar a dívida, antes e depois da refatoração"
@@ -81,7 +75,6 @@ artefatos:
     tipo: documento
     subtipo: relatorio
     status: rascunho
-    publico: false
 raias:
   - id: dvt_orq
     nome: 'Orquestração: dívida técnica e refatoração'
@@ -89,31 +82,23 @@ raias:
     responsabilidade: Conduzir a demanda de dívida técnica e refatoração do início ao fim, delegando cada etapa a uma raia
     cor: '#607D8B'
     orquestradora: true
-    status: rascunho
-    publico: false
   - id: dvt_ava
     nome: Avaliação da dívida
     demanda: divida_tecnica
     responsabilidade: Mapear a dívida, medir o custo de carregá-la e decidir se paga agora
     cor: '#332288'
-    status: rascunho
-    publico: false
   - id: dvt_pla
     nome: Plano de refatoração segura
     demanda: divida_tecnica
     responsabilidade: Planejar a refatoração em passos pequenos, reversíveis e protegidos por testes
     cor: '#117733'
     entradas: [custo_da_divida, mapa_da_divida]
-    status: rascunho
-    publico: false
   - id: dvt_fec
     nome: Fechamento do ciclo
     demanda: divida_tecnica
     responsabilidade: Medir se o indicador que justificou pagar a dívida melhorou
     cor: '#CC6677'
     entradas: [custo_da_divida]
-    status: rascunho
-    publico: false
 decisoes:
   - id: dvt_ava_s0
     raia: dvt_ava
@@ -125,8 +110,6 @@ decisoes:
         condicao: ''
     estado: {}
     playbook: pb_dvt_ava_s0
-    status: rascunho
-    publico: false
   - id: dvt_ava_t1
     raia: dvt_ava
     tipo: tarefa
@@ -149,7 +132,6 @@ decisoes:
             uso: recomendada
             porque: "mede complexidade e acoplamento em vez de depender de opinião"
         exemplo: "O módulo de preços tem 3 classes com mais de 1500 linhas e usa uma biblioteca duas versões atrás. Nos dados, a tabela de vendas mistura pedido e item, e o pipeline não tem teste nem dono."
-        status: rascunho
       - id: dvt_ava_t1_st2
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         rotulo: "Contar quais mudanças ela atrasa e com que frequência"
@@ -161,7 +143,6 @@ decisoes:
             uso: obrigatoria
             porque: "mostra as poucas áreas que concentram o atraso"
         exemplo: "Em 20 mudanças do trimestre, 11 passaram pelo módulo de preços e levaram o dobro do tempo estimado."
-        status: rascunho
       - id: dvt_ava_t1_st3
         categorias_ferramenta: [cf_gestao_de_incidentes]
         rotulo: "Ligar a dívida a incidentes e defeitos que ela causou"
@@ -173,10 +154,7 @@ decisoes:
             uso: recomendada
             porque: "liga o incidente à dívida que o permitiu"
         exemplo: "Dois incidentes do trimestre vieram de efeitos colaterais no cálculo de preços."
-        status: rascunho
     playbook: pb_dvt_ava_t1
-    status: rascunho
-    publico: false
   - id: dvt_ava_t2
     raia: dvt_ava
     tipo: tarefa
@@ -201,7 +179,6 @@ decisoes:
             uso: obrigatoria
             porque: "soma o custo recorrente de carregar a dívida"
         exemplo: "Cerca de 3 dias extras por mudança no módulo de preços, 11 mudanças por trimestre. Na tabela de vendas, 4 horas por semana conferindo totais à mão."
-        status: rascunho
       - id: dvt_ava_t2_st2
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         rotulo: "Estimar o esforço de pagar a dívida"
@@ -214,7 +191,6 @@ decisoes:
             uso: recomendada
             porque: "a estimativa sai do time, com a incerteza à vista"
         exemplo: "Refatorar o módulo de preços: cerca de 15 pontos, em 5 passos."
-        status: rascunho
       - id: dvt_ava_t2_st3
         sem_ferramenta: true
         rotulo: "Listar o que pode dar errado ao pagar e como limitar"
@@ -226,7 +202,6 @@ decisoes:
             uso: recomendada
             porque: "classifica cada risco: resolvido, aceito, mitigado ou próprio de outro"
         exemplo: "Risco de mudar o resultado de preços; mitigado por testes de caracterização e passos reversíveis."
-        status: rascunho
     playbook: pb_dvt_ava_t2
     dispensavel_quando:
     - quando: {todos: [{var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
@@ -234,8 +209,6 @@ decisoes:
       risco: "Pagar uma dívida que não compensa."
       recomendacao: "Escreva no card uma linha dizendo por que pagar agora. Se o trabalho crescer, pare e faça a estimativa."
       fontes: [tec_wsjf]
-    status: rascunho
-    publico: false
   - id: dvt_ava_g1
     raia: dvt_ava
     tipo: bifurcacao
@@ -254,8 +227,6 @@ decisoes:
     aprova: gerente_de_engenharia
     entradas: [custo_da_divida]
     playbook: pb_dvt_ava_g1
-    status: rascunho
-    publico: false
   - id: dvt_ava_t3
     raia: dvt_ava
     tipo: tarefa
@@ -280,7 +251,6 @@ decisoes:
             uso: obrigatoria
             porque: "deixa explícito o risco aceito, em vez de esquecido"
         exemplo: "Adiada: a equipe está em uma entrega de data fixa; o risco aceito é continuar perdendo 3 dias por mudança."
-        status: rascunho
       - id: dvt_ava_t3_st2
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         rotulo: "Marcar a data e o gatilho de revisão"
@@ -292,10 +262,7 @@ decisoes:
             uso: recomendada
             porque: "a dívida adiada ganha data para voltar à mesa"
         exemplo: "Rever em 60 dias ou antes, se a dívida atrasar duas mudanças seguidas."
-        status: rascunho
     playbook: pb_dvt_ava_t3
-    status: rascunho
-    publico: false
   - id: dvt_ava_e1
     raia: dvt_ava
     tipo: fim
@@ -307,8 +274,6 @@ decisoes:
     saidas:
       - custo_da_divida
     playbook: pb_dvt_ava_e1
-    status: rascunho
-    publico: false
   - id: dvt_ava_e2
     raia: dvt_ava
     tipo: fim
@@ -320,8 +285,6 @@ decisoes:
     saidas:
       - custo_da_divida
     playbook: pb_dvt_ava_e2
-    status: rascunho
-    publico: false
   - id: dvt_pla_s0
     raia: dvt_pla
     tipo: inicio
@@ -332,8 +295,6 @@ decisoes:
         condicao: ''
     estado: {}
     playbook: pb_dvt_pla_s0
-    status: rascunho
-    publico: false
   - id: dvt_pla_t1
     raia: dvt_pla
     tipo: tarefa
@@ -357,7 +318,6 @@ decisoes:
             uso: recomendada
             porque: "acha o que chama o trecho a refatorar"
         exemplo: "A refatoração mexe no cálculo de desconto, no de frete e na aplicação de cupom."
-        status: rascunho
       - id: dvt_pla_t1_st2
         categorias_ferramenta: [cf_testes_automatizados]
         rotulo: "Escrever testes que fixam o comportamento atual"
@@ -370,7 +330,6 @@ decisoes:
             uso: obrigatoria
             porque: "o teste guarda o comportamento enquanto a estrutura muda"
         exemplo: "Trinta casos de preço, com os valores que o código devolve hoje, inclusive os estranhos."
-        status: rascunho
       - id: dvt_pla_t1_st3
         categorias_ferramenta: [cf_testes_automatizados]
         rotulo: "Rodar no código atual e medir se os testes pegam defeitos"
@@ -382,10 +341,7 @@ decisoes:
             uso: recomendada
             porque: "troca o código de propósito para ver se algum teste reclama"
         exemplo: "Todos passam no código atual; a mutação no cálculo de desconto foi pega em 92% dos casos."
-        status: rascunho
     playbook: pb_dvt_pla_t1
-    status: rascunho
-    publico: false
   - id: dvt_pla_g1
     raia: dvt_pla
     tipo: bifurcacao
@@ -403,8 +359,6 @@ decisoes:
     consultado: [arquiteto]
     aprova: tech_lead
     playbook: pb_dvt_pla_g1
-    status: rascunho
-    publico: false
   - id: dvt_pla_t2
     raia: dvt_pla
     tipo: tarefa
@@ -429,7 +383,6 @@ decisoes:
             uso: obrigatoria
             porque: "cada passo entrega valor sozinho e cabe em um PR"
         exemplo: "Cinco passos: extrair o desconto, extrair o frete, isolar o cupom, trocar a biblioteca, remover o código velho."
-        status: rascunho
       - id: dvt_pla_t2_st2
         categorias_ferramenta: [cf_controle_de_versao]
         rotulo: "Garantir que cada passo é integrável e reversível sozinho"
@@ -441,7 +394,6 @@ decisoes:
             uso: recomendada
             porque: "cada passo precisa de um caminho de volta"
         exemplo: "Cada passo entra atrás de uma flag e pode ser revertido sem afetar os outros."
-        status: rascunho
       - id: dvt_pla_t2_st3
         sem_ferramenta: true
         rotulo: "Ordenar os passos pelo ganho e pelo risco"
@@ -454,10 +406,7 @@ decisoes:
             uso: recomendada
             porque: "ordena pelo valor entregue por unidade de esforço"
         exemplo: "O desconto vem primeiro: tem o maior ganho e o menor risco; a troca da biblioteca fica por último."
-        status: rascunho
     playbook: pb_dvt_pla_t2
-    status: rascunho
-    publico: false
   - id: dvt_pla_e1
     raia: dvt_pla
     tipo: fim
@@ -469,8 +418,6 @@ decisoes:
     saidas:
       - plano_de_refatoracao
     playbook: pb_dvt_pla_e1
-    status: rascunho
-    publico: false
   - id: dvt_orq_s0
     raia: dvt_orq
     tipo: inicio
@@ -481,8 +428,6 @@ decisoes:
         condicao: ''
     estado: {}
     playbook: pb_dvt_orq_s0
-    status: rascunho
-    publico: false
   - id: dvt_orq_c1
     raia: dvt_orq
     tipo: chamada
@@ -498,8 +443,6 @@ decisoes:
     saidas:
       - custo_da_divida
     playbook: pb_dvt_orq_c1
-    status: rascunho
-    publico: false
   - id: dvt_orq_c2
     raia: dvt_orq
     tipo: chamada
@@ -515,8 +458,6 @@ decisoes:
     saidas:
       - plano_de_refatoracao
     playbook: pb_dvt_orq_c2
-    status: rascunho
-    publico: false
   - id: dvt_orq_c3
     raia: dvt_orq
     tipo: chamada
@@ -530,8 +471,6 @@ decisoes:
     entradas:
       - plano_de_refatoracao
     playbook: pb_dvt_orq_c3
-    status: rascunho
-    publico: false
   - id: dvt_orq_c4
     raia: dvt_orq
     tipo: chamada
@@ -543,8 +482,6 @@ decisoes:
         condicao: execucao_integrada
     estado: {}
     playbook: pb_dvt_orq_c4
-    status: rascunho
-    publico: false
   - id: dvt_orq_c5
     raia: dvt_orq
     tipo: chamada
@@ -558,8 +495,6 @@ decisoes:
         condicao: falha_na_publicacao
     estado: {}
     playbook: pb_dvt_orq_c5
-    status: rascunho
-    publico: false
   - id: dvt_orq_c6
     raia: dvt_orq
     tipo: chamada
@@ -573,8 +508,6 @@ decisoes:
         condicao: testes_reprovados
     estado: {}
     playbook: pb_dvt_orq_c6
-    status: rascunho
-    publico: false
   - id: dvt_orq_c7
     raia: dvt_orq
     tipo: chamada
@@ -595,8 +528,6 @@ decisoes:
       recomendacao: "Passe o checklist de revisão, confira os testes de caracterização e peça a revisão de um agente. Se tocar em segurança ou em dados pessoais, procure uma pessoa de fora."
       fontes: [tec_checklist_revisao, tec_code_review]
       segue_por: dvt_orq_c8
-    status: rascunho
-    publico: false
   - id: dvt_orq_c8
     raia: dvt_orq
     tipo: chamada
@@ -610,8 +541,6 @@ decisoes:
         condicao: implantacao_revertida
     estado: {}
     playbook: pb_dvt_orq_c8
-    status: rascunho
-    publico: false
   - id: dvt_orq_c9
     raia: dvt_orq
     tipo: chamada
@@ -625,8 +554,6 @@ decisoes:
       condicao: incidente_acionado
     estado: {}
     playbook: pb_dvt_orq_c9
-    status: rascunho
-    publico: false
   - id: dvt_orq_c10
     raia: dvt_orq
     tipo: chamada
@@ -641,8 +568,6 @@ decisoes:
     estado: {}
     saidas: [resultado_da_divida]
     playbook: pb_dvt_orq_c10
-    status: rascunho
-    publico: false
   - id: dvt_orq_e1
     raia: dvt_orq
     tipo: fim
@@ -652,8 +577,6 @@ decisoes:
     proximo: []
     estado: {}
     playbook: pb_dvt_orq_e1
-    status: rascunho
-    publico: false
   - id: dvt_orq_e2
     raia: dvt_orq
     tipo: fim
@@ -663,8 +586,6 @@ decisoes:
     proximo: []
     estado: {}
     playbook: pb_dvt_orq_e2
-    status: rascunho
-    publico: false
   - id: dvt_orq_e3
     raia: dvt_orq
     tipo: fim
@@ -674,8 +595,6 @@ decisoes:
     proximo: []
     estado: {}
     playbook: pb_dvt_orq_e3
-    status: rascunho
-    publico: false
   - id: dvt_fec_s0
     raia: dvt_fec
     tipo: inicio
@@ -686,8 +605,6 @@ decisoes:
       condicao: ''
     estado: {}
     playbook: pb_dvt_fec_s0
-    status: rascunho
-    publico: false
   - id: dvt_fec_t1
     raia: dvt_fec
     tipo: tarefa
@@ -712,7 +629,6 @@ decisoes:
             uso: recomendada
             porque: "mede o fluxo de mudanças antes e depois"
         exemplo: "Tempo médio de mudança no módulo de preços: de 5 dias para 2 dias, depois de um mês."
-        status: rascunho
       - id: dvt_fec_t1_st2
         categorias_ferramenta: [cf_documentacao_e_diagramas]
         rotulo: "Comparar com o valor de antes e registrar o resultado"
@@ -724,10 +640,7 @@ decisoes:
             uso: recomendada
             porque: "confere cada indicador do custo contra o resultado"
         exemplo: "Antes: 5 dias e 2 incidentes por trimestre. Depois: 2 dias e nenhum incidente."
-        status: rascunho
     playbook: pb_dvt_fec_t1
-    status: rascunho
-    publico: false
   - id: dvt_fec_g1
     raia: dvt_fec
     tipo: bifurcacao
@@ -743,8 +656,6 @@ decisoes:
     papel: tech_lead
     apoio: [pm]
     playbook: pb_dvt_fec_g1
-    status: rascunho
-    publico: false
   - id: dvt_fec_e1
     raia: dvt_fec
     tipo: fim
@@ -755,8 +666,6 @@ decisoes:
     retorno: indicador_melhorou
     saidas: [resultado_da_divida]
     playbook: pb_dvt_fec_e1
-    status: rascunho
-    publico: false
   - id: dvt_fec_e2
     raia: dvt_fec
     tipo: fim
@@ -767,14 +676,10 @@ decisoes:
     retorno: indicador_nao_melhorou
     saidas: [resultado_da_divida]
     playbook: pb_dvt_fec_e2
-    status: rascunho
-    publico: false
 playbooks:
   - id: pb_dvt_ava_s0
     exemplo: "A raia Avaliação da dívida começa; o primeiro passo é «Mapear a dívida e onde ela dói»."
     resumo: 'Início da raia Avaliação da dívida. Responsabilidade: mapear a dívida, medir o custo de carregá-la e decidir se paga agora.'
-    status: rascunho
-    publico: false
   - id: pb_dvt_ava_t1
     exemplo: "O módulo de preços tem 3 classes com mais de 1500 linhas e usa uma biblioteca duas versões atrás. Em 20 mudanças do trimestre, 11 passaram pelo módulo de preços e levaram o dobro do tempo estimado. Dois incidentes do trimestre vieram de efeitos colaterais no cálculo de preços."
     resumo: "Objetivo: mostrar onde está a dívida, que mudanças ela atrasa, com que frequência e que incidentes ela causou."
@@ -787,8 +692,6 @@ playbooks:
     - "Chamar de dívida tudo o que incomoda"
     - "Mapear sem medir o que ela custa"
     tecnicas: [tec_analise_estatica, tec_pareto, tec_x5_whys]
-    status: rascunho
-    publico: false
   - id: pb_dvt_ava_t2
     exemplo: "Cerca de 3 dias extras por mudança no módulo de preços, 11 mudanças por trimestre. Refatorar o módulo de preços: cerca de 15 pontos, em 5 passos. Risco de mudar o resultado de preços; mitigado por testes de caracterização e passos reversíveis."
     resumo: "Objetivo: estimar o custo de carregar a dívida e o risco e o esforço de pagá-la, para decidir com números."
@@ -800,28 +703,18 @@ playbooks:
     evitar:
     - "Decidir sem estimar o custo de esperar"
     tecnicas: [tec_tco, tec_planning_poker, tec_roam]
-    status: rascunho
-    publico: false
   - id: pb_dvt_ava_g1
     exemplo: "Tech Lead decide com Custo da dívida: «sim» leva a «Pagar agora»; «não» leva a «Aceitar a dívida». Por exemplo, Custo da dívida: 2 dias extras por mudança, 3 incidentes no trimestre; refatoração estimada em 8 dias."
     resumo: Pagar a dívida agora? A resposta decide o retorno da raia.
-    status: rascunho
-    publico: false
   - id: pb_dvt_ava_e1
     exemplo: "A raia Avaliação da dívida devolve «Pagar agora» entregando Custo da dívida; em Avaliação da dívida (dvt_orq_c1), o fluxo segue para «Plano de refatoração segura». Por exemplo, Custo da dívida: 2 dias extras por mudança, 3 incidentes no trimestre; refatoração estimada em 8 dias."
     resumo: Retorno «Pagar agora» da raia Avaliação da dívida. Quem chamou a raia segue por este retorno.
-    status: rascunho
-    publico: false
   - id: pb_dvt_ava_e2
     exemplo: "A raia Avaliação da dívida devolve «Aceitar a dívida» entregando Custo da dívida; em Avaliação da dívida (dvt_orq_c1), o fluxo segue para «Dívida aceita e registrada no backlog». Por exemplo, Custo da dívida: 2 dias extras por mudança, 3 incidentes no trimestre; refatoração estimada em 8 dias."
     resumo: Retorno «Aceitar a dívida» da raia Avaliação da dívida. Quem chamou a raia segue por este retorno.
-    status: rascunho
-    publico: false
   - id: pb_dvt_pla_s0
     exemplo: "A raia Plano de refatoração segura começa; o primeiro passo é «Escrever testes de caracterização do comportamento atual»."
     resumo: 'Início da raia Plano de refatoração segura. Responsabilidade: planejar a refatoração em passos pequenos, reversíveis e protegidos por testes.'
-    status: rascunho
-    publico: false
   - id: pb_dvt_pla_t1
     exemplo: "A refatoração mexe no cálculo de desconto, no de frete e na aplicação de cupom. Trinta casos de preço, com os valores que o código devolve hoje, inclusive os estranhos. Todos passam no código atual; a mutação no cálculo de desconto foi pega em 92% dos casos."
     resumo: "Objetivo: ter testes que fixam o comportamento atual dos caminhos que a refatoração vai mexer, antes de mexer."
@@ -834,8 +727,6 @@ playbooks:
     - "Refatorar sem testes de caracterização"
     - "Testes que mudam junto com o código"
     tecnicas: [tec_analise_estatica, tec_teste_regressao, tec_mutation_testing]
-    status: rascunho
-    publico: false
   - id: pb_dvt_pla_t2
     exemplo: "Cinco passos: extrair o desconto, extrair o frete, isolar o cupom, trocar a biblioteca, remover o código velho. Cada passo entra atrás de uma flag e pode ser revertido sem afetar os outros. O desconto vem primeiro: tem o maior ganho e o menor risco; a troca da biblioteca fica por último."
     resumo: "Objetivo: fatiar a refatoração em passos pequenos, integráveis e reversíveis sozinhos, na ordem de ganho e risco."
@@ -847,96 +738,66 @@ playbooks:
     evitar:
     - "Passos grandes que só funcionam juntos"
     tecnicas: [tec_slicing_vertical, tec_rollback, tec_wsjf]
-    status: rascunho
-    publico: false
   - id: pb_dvt_pla_e1
     exemplo: "A raia Plano de refatoração segura devolve «Plano pronto» entregando Plano de refatoração; em Plano de refatoração segura (dvt_orq_c2), o fluxo segue para «Verificar a prontidão (Definition of Ready)». Por exemplo, Plano de refatoração: 5 passos: extrair interface, mover regra, trocar chamadas, remover duplicata, apagar código morto."
     resumo: Retorno «Plano pronto» da raia Plano de refatoração segura. Quem chamou a raia segue por este retorno.
-    status: rascunho
-    publico: false
   - id: pb_dvt_orq_s0
     exemplo: "A raia Orquestração: dívida técnica e refatoração começa; o primeiro passo é «Avaliação da dívida»."
     resumo: 'Toda dívida tem juros: o custo de carregá-la cresce a cada mudança. Antes de refatorar, meça o custo e o risco e decida pagar agora, planejar ou aceitar de forma consciente.'
-    status: rascunho
-    publico: false
   - id: pb_dvt_orq_c1
     exemplo: "Chama a raia Avaliação da dívida; «Pagar agora» leva a «Plano de refatoração segura»; «Aceitar a dívida» leva a «Dívida aceita e registrada no backlog». Por exemplo, Custo da dívida: 2 dias extras por mudança, 3 incidentes no trimestre; refatoração estimada em 8 dias."
     resumo: Chama a raia Avaliação da dívida. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: pagar_agora, aceitar_a_divida'
-    status: rascunho
-    publico: false
   - id: pb_dvt_orq_c2
     exemplo: "Chama a raia Plano de refatoração segura; «Plano pronto» leva a «Verificar a prontidão (Definition of Ready)». Por exemplo, Plano de refatoração: 5 passos: extrair interface, mover regra, trocar chamadas, remover duplicata, apagar código morto."
     resumo: Chama a raia Plano de refatoração segura. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: plano_pronto'
-    status: rascunho
-    publico: false
   - id: pb_dvt_orq_c3
     exemplo: "Chama a raia Prontidão (Definition of Ready); «Pronto para iniciar» leva a «Execução das tarefas». Por exemplo, Plano de refatoração: 5 passos: extrair interface, mover regra, trocar chamadas, remover duplicata, apagar código morto."
     resumo: Chama a raia Verificar a prontidão (Definition of Ready). O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: pronto_para_iniciar'
-    status: rascunho
-    publico: false
   - id: pb_dvt_orq_c4
     exemplo: "Chama a raia Execução por papéis; «Execução integrada e pronta para validar» leva a «Publicar em ambiente de testes»."
     resumo: Chama a raia Execução das tarefas. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: execucao_integrada'
-    status: rascunho
-    publico: false
   - id: pb_dvt_orq_c5
     exemplo: "Chama a raia Publicação em ambiente de testes; «Publicada no ambiente de testes» leva a «Testes automatizados»; «Falha na publicação» leva a «Execução das tarefas»."
     resumo: Chama a raia Publicar em ambiente de testes. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: publicado, falha_na_publicacao'
-    status: rascunho
-    publico: false
   - id: pb_dvt_orq_c6
     exemplo: "Chama a raia Testes automatizados e regressão; «Testes da feature aprovados» leva a «Review humano»; «Testes reprovados depois de 3 tentativas» leva a «Execução das tarefas»."
     resumo: Chama a raia Testes automatizados. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: testes_aprovados, testes_reprovados'
-    status: rascunho
-    publico: false
   - id: pb_dvt_orq_c7
     exemplo: "Chama a raia Review humano; «Entrega aprovada pelo humano» leva a «Implantação»; «Ajustes solicitados no review» leva a «Execução das tarefas»."
     resumo: Chama a raia Review humano. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: aprovado_pelo_humano, ajustes_solicitados'
-    status: rascunho
-    publico: false
   - id: pb_dvt_orq_c8
     exemplo: "Chama a raia Implantação; «Implantada e saudável em produção» leva a «Validação em produção e monitoramento»; «Implantação revertida» leva a «Execução das tarefas»."
     resumo: Chama a raia Implantação. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: implantado, implantacao_revertida'
-    status: rascunho
-    publico: false
   - id: pb_dvt_orq_c9
     exemplo: "Chama a raia Validação em produção e monitoramento; «Mudança validada em produção» leva a «Dívida paga e ganho medido»; «Incidente acionado pela feature» leva a «Incidente acionado em produção»."
     resumo: Chama a raia Validação em produção e monitoramento. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: mudanca_validada, incidente_acionado'
-    status: rascunho
-    publico: false
   - id: pb_dvt_orq_e1
     exemplo: "A demanda termina em «Dívida paga e ganho medido»: dívida paga e ganho medido."
     resumo: Dívida paga e ganho medido. Fim da demanda.
-    status: rascunho
-    publico: false
   - id: pb_dvt_orq_e2
     exemplo: "A demanda termina em «Dívida aceita e registrada no backlog»: dívida aceita e registrada no backlog."
     resumo: Dívida aceita e registrada no backlog. Fim da demanda.
-    status: rascunho
-    publico: false
   - id: pb_dvt_orq_e3
     exemplo: "A demanda termina em «Incidente acionado em produção»: incidente acionado em produção."
     resumo: Incidente acionado em produção. Fim da demanda.
-    status: rascunho
-    publico: false
   - id: pb_dvt_ava_t3
     exemplo: "Adiada: a equipe está em uma entrega de data fixa; o risco aceito é continuar perdendo 3 dias por mudança. Rever em 60 dias ou antes, se a dívida atrasar duas mudanças seguidas."
     resumo: "Objetivo: registrar a decisão de adiar a dívida, com o risco aceito e a data para voltar a ela."
@@ -947,18 +808,12 @@ playbooks:
     evitar:
     - "Adiar sem registrar nada"
     tecnicas: [tec_roam, tec_timebox]
-    status: rascunho
-    publico: false
   - id: pb_dvt_pla_g1
     exemplo: "O QA confere os Testes de caracterização e o Mapa da dívida, com aprovação do tech lead: «sim» leva a «Fatiar a refatoração em passos pequenos»; «não, completar os testes» volta a «Escrever testes de caracterização». Por exemplo, o cálculo de frete não tem teste."
     resumo: "A refatoração segura parte de testes que ninguém confirmou? Confirme antes de planejar os passos."
-    status: rascunho
-    publico: false
   - id: pb_dvt_fec_s0
     exemplo: "Início da raia de fechamento do ciclo."
     resumo: "A dívida foi paga e validada: fechar o ciclo medindo o indicador que a justificou."
-    status: rascunho
-    publico: false
   - id: pb_dvt_fec_t1
     exemplo: "Tempo médio de mudança no módulo de preços: de 5 dias para 2 dias, depois de um mês. Antes: 5 dias e 2 incidentes por trimestre. Depois: 2 dias e nenhum incidente."
     resumo: "Objetivo: medir o indicador que justificou pagar a dívida, depois da refatoração, e compará-lo com o de antes."
@@ -969,28 +824,18 @@ playbooks:
     evitar:
     - "Medir um indicador diferente do que justificou pagar"
     tecnicas: [tec_metricas_dora_e_fluxo, tec_checklist_revisao]
-    status: rascunho
-    publico: false
   - id: pb_dvt_fec_g1
     exemplo: "O tech lead confere o Custo da dívida e o Resultado da dívida: «sim» leva a «Indicador melhorou»; «não, reavaliar a dívida» leva a «Indicador não melhorou». Por exemplo, o tempo de mudança caiu de 5 para 2 dias."
     resumo: "Sem fechar o ciclo não se sabe se pagar a dívida valeu; a resposta alimenta as próximas decisões de pagar ou aceitar."
-    status: rascunho
-    publico: false
   - id: pb_dvt_fec_e1
     exemplo: "A raia devolve «Indicador melhorou» entregando o Resultado da dívida."
     resumo: "Retorno «Indicador melhorou» da raia de fechamento: a dívida paga trouxe o ganho esperado."
-    status: rascunho
-    publico: false
   - id: pb_dvt_fec_e2
     exemplo: "A raia devolve «Indicador não melhorou» entregando o Resultado da dívida."
     resumo: "Retorno «Indicador não melhorou» da raia de fechamento: o ganho esperado não veio. Quem chamou a raia reavalia a dívida."
-    status: rascunho
-    publico: false
   - id: pb_dvt_orq_c10
     exemplo: "A chamada à raia de fechamento devolve «Indicador melhorou» ou «Indicador não melhorou»."
     resumo: "Fechar o ciclo: medir se o indicador que justificou pagar a dívida melhorou, para alimentar a próxima decisão."
-    status: rascunho
-    publico: false
 celulas:
   - demanda: divida_tecnica
     requisito: funcional
@@ -1000,7 +845,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: divida_tecnica
     requisito: nao_funcional
     perguntas_chave: []
@@ -1009,7 +853,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: divida_tecnica
     requisito: restricao
     perguntas_chave: []
@@ -1018,7 +861,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: divida_tecnica
     requisito: probabilistico_ia
     perguntas_chave: []
@@ -1027,117 +869,84 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
 perguntas:
   - id: pq_dvt_ava_t1_1
     responde_com: [tec_analise_estatica]
     registra_em: [mapa_da_divida]
     texto: "Onde está a dívida, no código, na arquitetura e nas dependências?"
     depende_de: [dvt_ava_t1]
-    status: rascunho
-    publico: false
   - id: pq_dvt_ava_t2_1
     responde_com: [tec_tco]
     registra_em: [custo_da_divida]
     texto: "Quanto tempo ela custa por mudança, ao longo do trimestre?"
     depende_de: [dvt_ava_t2]
-    status: rascunho
-    publico: false
   - id: pq_dvt_pla_t1_1
     responde_com: [tec_analise_estatica]
     registra_em: [testes_de_caracterizacao]
     texto: "Que caminhos do código a refatoração vai mexer?"
     depende_de: [dvt_pla_t1]
-    status: rascunho
-    publico: false
   - id: pq_dvt_pla_t2_1
     responde_com: [tec_slicing_vertical]
     registra_em: [plano_de_refatoracao]
     texto: "Cada passo cabe em um PR e entrega valor sozinho?"
     depende_de: [dvt_pla_t2]
-    status: rascunho
-    publico: false
   - id: pq_dvt_ava_t1_2
     responde_com: [tec_pareto]
     registra_em: [mapa_da_divida]
     texto: "Que mudanças ela atrasa, e com que frequência?"
     depende_de: [dvt_ava_t1]
-    status: rascunho
-    publico: false
   - id: pq_dvt_ava_t1_3
     responde_com: [tec_x5_whys]
     registra_em: [mapa_da_divida]
     texto: "Que incidentes e defeitos vieram dela?"
     depende_de: [dvt_ava_t1]
-    status: rascunho
-    publico: false
   - id: pq_dvt_ava_t2_2
     responde_com: [tec_planning_poker]
     registra_em: [custo_da_divida]
     texto: "Quanto esforço custa pagá-la?"
     depende_de: [dvt_ava_t2]
-    status: rascunho
-    publico: false
   - id: pq_dvt_ava_t2_3
     responde_com: [tec_roam]
     registra_em: [custo_da_divida]
     texto: "O que pode dar errado ao pagar, e como se limita?"
     depende_de: [dvt_ava_t2]
-    status: rascunho
-    publico: false
   - id: pq_dvt_ava_t3_1
     responde_com: [tec_roam]
     registra_em: [decisao_sobre_a_divida]
     texto: "Qual risco foi aceito ao adiar, e por quê?"
     depende_de: [dvt_ava_t3]
-    status: rascunho
-    publico: false
   - id: pq_dvt_ava_t3_2
     responde_com: [tec_timebox]
     registra_em: [decisao_sobre_a_divida]
     texto: "Quando a decisão volta a ser revista, e o que antecipa a revisão?"
     depende_de: [dvt_ava_t3]
-    status: rascunho
-    publico: false
   - id: pq_dvt_pla_t1_2
     responde_com: [tec_teste_regressao]
     registra_em: [testes_de_caracterizacao]
     texto: "Os testes fixam o comportamento de hoje, inclusive o estranho?"
     depende_de: [dvt_pla_t1]
-    status: rascunho
-    publico: false
   - id: pq_dvt_pla_t1_3
     responde_com: [tec_mutation_testing]
     registra_em: [testes_de_caracterizacao]
     texto: "Os testes pegam defeitos de verdade, ou só passam?"
     depende_de: [dvt_pla_t1]
-    status: rascunho
-    publico: false
   - id: pq_dvt_pla_t2_2
     responde_com: [tec_rollback]
     registra_em: [plano_de_refatoracao]
     texto: "Cada passo pode ser revertido sem afetar os outros?"
     depende_de: [dvt_pla_t2]
-    status: rascunho
-    publico: false
   - id: pq_dvt_pla_t2_3
     responde_com: [tec_wsjf]
     registra_em: [plano_de_refatoracao]
     texto: "Qual passo vem primeiro, e por que o ganho compensa o risco?"
     depende_de: [dvt_pla_t2]
-    status: rascunho
-    publico: false
   - id: pq_dvt_fec_t1_1
     responde_com: [tec_metricas_dora_e_fluxo]
     registra_em: [resultado_da_divida]
     texto: "Que indicador justificou pagar a dívida, e quanto valia antes?"
     depende_de: [dvt_fec_t1]
-    status: rascunho
-    publico: false
   - id: pq_dvt_fec_t1_2
     responde_com: [tec_checklist_revisao]
     registra_em: [resultado_da_divida]
     texto: "O que mudou depois de pagar, indicador por indicador?"
     depende_de: [dvt_fec_t1]
-    status: rascunho
-    publico: false

@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Subsequência contígua (use varredura simples)
 status: rascunho
-publico: false
 area: programacao-dinamica
 subarea: sequências
 classeDoAlgoritmo: programação dinâmica / sequências

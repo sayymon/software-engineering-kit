@@ -8,7 +8,6 @@ fonte_ids:
   - owasp_threat_modeling
   - threat_modeling_manifesto
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 tradeoffs:
   - "Ganha: risco discutido antes de o código existir; paga: horas de pessoas experientes"

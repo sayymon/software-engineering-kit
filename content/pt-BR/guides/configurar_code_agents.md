@@ -157,7 +157,6 @@ fontes:
     status_revisao: revisada
     proxima_revisao: 2027-05-28
 status: rascunho
-publico: true
 raias:
   - id: cag_orq
     nome: Orquestração de code agents

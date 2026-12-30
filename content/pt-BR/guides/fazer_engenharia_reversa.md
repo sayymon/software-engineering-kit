@@ -16,7 +16,6 @@ fonte_ids:
   - dmca_1201
   - lei_9609
 status: rascunho
-publico: false
 raias:
   - id: eng_orq
     nome: Orquestração da análise

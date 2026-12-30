@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Chaves longas e variáveis em pequeno volume (prefira ordenação por comparação)
 status: rascunho
-publico: false
 area: ordenacao
 subarea: sem comparação
 classeDoAlgoritmo: ordenação / sem comparação

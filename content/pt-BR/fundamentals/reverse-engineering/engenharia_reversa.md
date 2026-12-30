@@ -10,7 +10,6 @@ quando_usar:
 quando_evitar:
   - Quando não há autorização ou a licença proíbe a análise e não há exceção legal aplicável.
 status: rascunho
-publico: false
 fonte_ids:
   - mastg
   - dmca_1201

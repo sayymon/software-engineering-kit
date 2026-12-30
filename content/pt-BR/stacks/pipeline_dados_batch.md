@@ -13,7 +13,6 @@ quando_usar:
 quando_evitar:
   - Dados que precisam reagir em segundos pedem processamento em streaming.
 status: rascunho
-publico: false
 fontes:
   - id: dbt_modern_data_stack
     tipo: artigo

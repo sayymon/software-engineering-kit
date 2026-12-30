@@ -6,7 +6,6 @@ descricao: Camadas independentes de controle, para que a falha de uma não compr
 fonte_ids:
 - owasp_secure_design
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 fontes:
 - id: owasp_secure_design

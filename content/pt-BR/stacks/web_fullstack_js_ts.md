@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Processamento intensivo de CPU ou ecossistemas de dados em outras linguagens pedem serviços separados.
 status: rascunho
-publico: false
 fontes:
   - id: mongodb_mern
     tipo: artigo

@@ -40,7 +40,6 @@ export const baseShape = {
   id,
   nome: text,
   descricao: z.string().optional(),
-  publico: z.boolean().default(false),
   fontes: z.array(Fonte).optional(),
   fonte_ids: z.array(id).optional(),
   tags: z.array(z.string()).optional(),

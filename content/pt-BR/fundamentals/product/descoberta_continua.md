@@ -10,7 +10,6 @@ quando_usar:
 quando_evitar:
   - "Em trabalho com escopo fechado por contrato ou por lei"
 status: rascunho
-publico: false
 fonte_ids:
   - producttalk_descoberta
   - producttalk_arvore

@@ -6,7 +6,6 @@ descricao: Malware que impede o acesso a dados ou sistemas e exige resgate.
 fonte_ids:
   - cisa_ransomware
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 fontes:
   - id: cisa_ransomware

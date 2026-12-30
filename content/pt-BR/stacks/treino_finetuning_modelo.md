@@ -12,7 +12,6 @@ quando_usar:
 quando_evitar:
   - Prompts, RAG e modelos prontos resolvem muitos casos com menor custo e manutenção.
 status: rascunho
-publico: false
 fontes:
   - id: google_mlops
     tipo: artigo

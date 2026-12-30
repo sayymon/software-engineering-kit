@@ -5,7 +5,6 @@ papeis:
   - "[[dev|Dev]]"
 nome: Qualidade do primeiro teste ao relatório
 descricao: Dos fundamentos de teste à recomendação de liberar, passando por automação, exploração e teste de IA
-publico: false
 cargoDestino:
   cargo: "[[analista_de_testes|Analista de testes]]"
   nivel: pleno

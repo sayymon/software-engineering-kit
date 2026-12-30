@@ -16,7 +16,6 @@ quando_evitar:
   - Chaves chegam ordenadas (a árvore degenera em lista de altura n)
   - Latência no pior caso é crítica (prefira AVL ou rubro-negra)
 status: rascunho
-publico: false
 familia: arvore
 operacoes:
   - nome: busca

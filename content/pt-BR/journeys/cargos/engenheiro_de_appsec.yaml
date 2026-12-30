@@ -3,7 +3,6 @@ id: engenheiro_de_appsec
 tipo: cargo
 nome: Engenheiro de segurança de aplicações
 descricao: Revisa código e arquitetura, trata vulnerabilidades e treina times em desenvolvimento seguro.
-publico: false
 trilha: seguranca
 nomesDeMercado:
 - Engenheiro de segurança de aplicações

@@ -16,7 +16,6 @@ quando_usar:
 quando_evitar:
   - "Criar um ambiente por hábito; cada cópia custa dinheiro e manutenção"
 status: rascunho
-publico: false
 fonte_ids:
   - doze_fatores
 fontes:

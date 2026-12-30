@@ -6,7 +6,6 @@ descricao: Limita cada identidade, serviço e processo ao acesso necessário.
 fonte_ids:
   - nist_ssdf
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 tradeoffs:
   - "Ganha: conta tomada causa menos dano; paga: pedidos de acesso e revisão frequentes"

@@ -18,7 +18,6 @@ quando_evitar:
   - Etapas que dependem do resultado anterior
   - Limites de taxa do provedor que impedem a concorrência
 status: rascunho
-publico: false
 categorias:
   - "[[orquestracao_llm|Orquestração de LLM]]"
   - "[[framework_agentes|Framework de agentes]]"

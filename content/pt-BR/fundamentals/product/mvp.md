@@ -15,7 +15,6 @@ quando_evitar:
   - "Quando a necessidade já está provada e a dúvida é só técnica"
   - "Como desculpa para entregar algo que não funciona"
 status: rascunho
-publico: false
 fonte_ids:
   - aa_mvp
 fontes:

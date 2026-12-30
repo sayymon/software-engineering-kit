@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - "Como etapa só do final; tirar um dado depois custa mais do que não pedir"
 status: rascunho
-publico: false
 fonte_ids:
   - anpd_perguntas
 fontes:

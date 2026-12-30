@@ -22,7 +22,6 @@ tecnicas:
     - Revise com quem a decisão afeta
     resultado_esperado: Um arquivo de ADR versionado junto do código, com status proposto, aceito ou substituído.
     status: rascunho
-    publico: false
   - id: tec_an_lise_de_dados
     nome: Análise de dados
     descricao: Usar logs, métricas, funis e bases para confirmar ou derrubar percepções sobre a necessidade e dimensionar o problema.
@@ -39,7 +38,6 @@ tecnicas:
     - Registre o número e a fonte
     resultado_esperado: Números com fonte anexados aos requisitos levantados.
     status: rascunho
-    publico: false
   - id: tec_shape_up
     nome: Shape Up
     descricao: Método de ciclos de 6 semanas com apostas, escopo moldado antes e tempo fixo.
@@ -55,7 +53,6 @@ tecnicas:
     resultado_esperado: Entrega ao fim do ciclo ou decisão explícita de não continuar.
     fonte_ids: [shape_up]
     status: rascunho
-    publico: false
   - id: tec_bdd_gherkin
     nome: BDD/Gherkin
     descricao: 'Behavior-Driven Development: critérios de aceite escritos como cenários concretos (Dado, Quando, Então) que viram testes.'
@@ -71,7 +68,6 @@ tecnicas:
     - Automatize os cenários como testes
     resultado_esperado: Cenários versionados que servem de critério de aceite e de teste.
     status: rascunho
-    publico: false
   - id: tec_cascata
     nome: Cascata
     descricao: 'Modelo sequencial: requisitos, design, implementação, teste e implantação em fases fechadas.'
@@ -86,7 +82,6 @@ tecnicas:
     - Implemente, teste e implante
     resultado_esperado: Documentos de cada fase aprovados antes da próxima.
     status: rascunho
-    publico: false
   - id: tec_ci_cd
     nome: CI/CD
     glossario: true
@@ -103,7 +98,6 @@ tecnicas:
     - Implante pelo pipeline, nunca à mão
     resultado_esperado: Pipeline verde como condição de merge e implantação rastreável até o commit.
     status: rascunho
-    publico: false
   - id: tec_circuit_breaker
     nome: Circuit breaker
     descricao: Mecanismo que interrompe chamadas a uma dependência que está falhando, para evitar falha em cascata e dar tempo de recuperação.
@@ -114,7 +108,6 @@ tecnicas:
     - Dependência crítica sem plano de resposta alternativa (fallback)
     fonte_ids: [microservices_io, azure_architecture_center]
     status: rascunho
-    publico: false
     exemplo: Após 5 falhas do serviço de histórico, o checkout para de chamá-lo por 30 segundos e usa a regra padrão.
   - id: tec_classes_de_servi_o
     nome: Classes de serviço
@@ -131,10 +124,8 @@ tecnicas:
     - Meça o cumprimento por classe
     resultado_esperado: Cada item com classe e prazo esperados explícitos.
     status: rascunho
-    publico: false
   - id: tec_agente_de_codigo
     nome: Agente de código
-    publico: false
     descricao: Agente de IA que lê o repositório, executa comandos e propõe código, testes e documentação, numa IDE ou no terminal.
     quando_usar:
     - Tarefa que a matriz de alocação apontou para o agente ou como híbrida
@@ -163,7 +154,6 @@ tecnicas:
     - Investigação exploratória sem resultado definido
     exemplo: 'História pronta: critério de aceite em exemplos, estimativa fechada, dependência do evento confirmada.'
     status: rascunho
-    publico: false
     como_aplicar:
     - "Combine de três a cinco critérios com o time"
     - "Confira cada item antes de puxar"
@@ -190,7 +180,6 @@ tecnicas:
     - Demonstre e colha feedback
     resultado_esperado: Demonstração feita e feedback registrado.
     status: rascunho
-    publico: false
   - id: tec_design_docs
     nome: Design Docs
     descricao: 'Documento de design: contexto, objetivos, arquitetura, alternativas, riscos e plano, revisado antes da implementação.'
@@ -206,7 +195,6 @@ tecnicas:
     - Revise com os interessados
     resultado_esperado: design.md aprovado que permite decompor em tarefas.
     status: rascunho
-    publico: false
   - id: tec_event_storming
     nome: Event Storming
     descricao: Oficina colaborativa que coloca os eventos do domínio em ordem no tempo e revela comandos, regras, atores, exceções e fronteiras.
@@ -223,7 +211,6 @@ tecnicas:
     - Marque dúvidas e fronteiras
     resultado_esperado: Modelo de domínio com eventos, regras e fronteiras candidatas a contextos.
     status: rascunho
-    publico: false
   - id: tec_feature_flags
     nome: Feature flags
     glossario: true
@@ -236,7 +223,6 @@ tecnicas:
     - Flags antigas esquecidas no código
     - Flag sem dono ou sem data para remoção
     status: rascunho
-    publico: false
     exemplo: Flag cupom-recorrente desligada por padrão e ligada por região no rollout.
   - id: tec_gemba_observa_o
     nome: Gemba / observação
@@ -252,7 +238,6 @@ tecnicas:
     - Valide o que viu com quem executa
     resultado_esperado: Fluxo real descrito, com dores e contornos não relatados.
     status: rascunho
-    publico: false
   - id: tec_impact_mapping
     nome: Impact Mapping
     descricao: Mapa que liga objetivo, atores, impactos esperados e entregas, para escolher só o que move o resultado.
@@ -269,7 +254,6 @@ tecnicas:
     - Só então liste as entregas
     resultado_esperado: Mapa de impacto com as entregas priorizadas pelo efeito no objetivo.
     status: rascunho
-    publico: false
   - id: tec_invest
     nome: INVEST
     descricao: 'Critérios de uma boa história: Independente, Negociável, Valiosa, Estimável, Pequena e Testável.'
@@ -284,7 +268,6 @@ tecnicas:
     - Reescreva a que não mostrar valor
     resultado_esperado: Histórias que cabem numa iteração e têm critério de aceite.
     status: rascunho
-    publico: false
   - id: tec_jobs_to_be_done
     nome: Jobs to Be Done
     descricao: Descreve o progresso que a pessoa quer fazer numa situação, independentemente da solução.
@@ -300,7 +283,6 @@ tecnicas:
     - Liste as forças que ajudam e atrapalham a troca
     resultado_esperado: Jobs priorizados que orientam requisitos e métricas.
     status: rascunho
-    publico: false
   - id: tec_kano_model
     nome: Kano Model
     descricao: Classifica atributos em obrigatórios, de desempenho e encantadores pela reação do usuário à presença e à ausência.
@@ -315,10 +297,8 @@ tecnicas:
     - Garanta os obrigatórios antes dos encantadores
     resultado_esperado: Atributos classificados que alimentam a priorização.
     status: rascunho
-    publico: false
   - id: tec_observabilidade_de_llm
     nome: Observabilidade de LLM
-    publico: false
     descricao: Registra prompts, respostas, custo, latência, qualidade e falhas de cada chamada ao modelo.
     quando_usar:
     - Features com IA em teste ou em produção
@@ -334,7 +314,6 @@ tecnicas:
     quando_evitar:
     - Regras demais, que o time passa a desativar
     status: rascunho
-    publico: false
     exemplo: Lint e formatador no pipeline; o review deixa de discutir estilo.
   - id: tec_little_s_law
     nome: Little's Law
@@ -350,10 +329,8 @@ tecnicas:
     - Reduza o trabalho em paralelo e meça de novo
     resultado_esperado: Limite de trabalho em andamento justificado por números.
     status: rascunho
-    publico: false
   - id: tec_protocolo_de_ferramentas_para_agentes
     nome: Protocolo padrão de ferramentas para agentes
-    publico: false
     descricao: Protocolo aberto que padroniza como agentes acessam ferramentas, dados e contexto, como o Model Context Protocol.
     quando_usar:
     - Dar a agentes acesso controlado a sistemas e documentação
@@ -373,7 +350,6 @@ tecnicas:
     - Rastreie requisito até teste
     resultado_esperado: Matriz de rastreabilidade requisito para teste.
     status: rascunho
-    publico: false
   - id: tec_moscow
     nome: MoSCoW
     descricao: Prioriza em Must, Should, Could e Won't (agora não), deixando explícito o que fica fora.
@@ -388,7 +364,6 @@ tecnicas:
     - Registre o Won't como fora do escopo
     resultado_esperado: Escopo priorizado com o fora do escopo escrito.
     status: rascunho
-    publico: false
   - id: tec_multi_agent
     nome: Multi-agent
     descricao: Vários agentes trabalham em paralelo, cada um num papel ou tarefa, com um coordenador que integra as entregas.
@@ -404,7 +379,6 @@ tecnicas:
     - Defina o coordenador e o ponto de integração
     resultado_esperado: Plano de agentes com ondas, papéis e coordenação.
     status: rascunho
-    publico: false
   - id: tec_okrs
     nome: OKRs
     glossario: true
@@ -421,7 +395,6 @@ tecnicas:
     - Defina a meta e o prazo
     resultado_esperado: Métricas de sucesso ligadas a um KR.
     status: rascunho
-    publico: false
   - id: tec_okrs_por_sprint
     nome: OKRs por sprint
     descricao: Ligar o objetivo de cada iteração a um KR, para que cada entrega mostre progresso no resultado.
@@ -436,10 +409,8 @@ tecnicas:
     - Reveja o KR na revisão
     resultado_esperado: Objetivo da iteração ligado a um KR.
     status: rascunho
-    publico: false
   - id: tec_telemetria_padronizada
     nome: Telemetria padronizada
-    publico: false
     descricao: Traces, métricas e logs num padrão aberto, para seguir uma requisição entre serviços.
     quando_usar:
     - Sistemas distribuídos e integrações entre contextos
@@ -460,7 +431,6 @@ tecnicas:
     - Discuta os extremos e vote de novo
     resultado_esperado: Estimativa acordada e dúvidas registradas.
     status: rascunho
-    publico: false
   - id: tec_estimativa_tres_pontos
     nome: Estimativa de três pontos
     descricao: Estima cada item com três valores, otimista, provável e pessimista, e combina os três numa faixa que mostra a incerteza em vez de esconder num número só.
@@ -477,7 +447,6 @@ tecnicas:
     - Aponte os itens com a maior distância entre otimista e pessimista
     resultado_esperado: Estimativa em faixa, com os itens que concentram a incerteza identificados.
     status: rascunho
-    publico: false
   - id: tec_estimativa_por_analogia
     nome: Estimativa por analogia
     descricao: Estima um trabalho novo comparando com trabalhos parecidos já entregues, ajustando pelo que é diferente.
@@ -495,7 +464,6 @@ tecnicas:
     - Registre a referência usada, para conferir depois da entrega
     resultado_esperado: Estimativa ancorada em entrega real, com as diferenças que a ajustaram registradas.
     status: rascunho
-    publico: false
   - id: tec_principio_da_piramide
     nome: Princípio da pirâmide
     descricao: Organiza uma fala ou um texto começando pela conclusão e pelo pedido, seguidos dos poucos argumentos que os sustentam e, abaixo de cada um, da evidência.
@@ -512,7 +480,6 @@ tecnicas:
     - Confira se cada nível resume o de baixo e se nada do nível de baixo fica sem lugar
     resultado_esperado: Roteiro em que o pedido vem primeiro e cada argumento tem evidência, legível mesmo se a fala for cortada.
     status: rascunho
-    publico: false
   - id: tec_ensaio_com_plateia
     nome: Ensaio com plateia de teste
     descricao: Apresenta a fala inteira, no tempo real e com o material do dia, para poucas pessoas parecidas com o público, e registra onde elas se perderam.
@@ -529,7 +496,6 @@ tecnicas:
     - Registre o tempo real de cada parte e ajuste o material antes da data
     resultado_esperado: Lista dos pontos que confundem, das perguntas prováveis e do tempo real de cada parte, com os ajustes decididos.
     status: rascunho
-    publico: false
   - id: tec_modelo_grow
     nome: Modelo GROW
     descricao: Conduz uma conversa de desenvolvimento em quatro passos, objetivo, realidade, opções e próxima ação, para que a própria pessoa chegue ao que vai fazer.
@@ -546,7 +512,6 @@ tecnicas:
     - Termine com uma ação, um prazo e como vocês vão saber que ela aconteceu
     resultado_esperado: Uma próxima ação com prazo, escolhida pela própria pessoa, e o registro do que a sustentou.
     status: rascunho
-    publico: false
   - id: tec_metas_smart
     nome: Metas SMART
     descricao: Escreve uma meta específica, mensurável, alcançável, relevante e com prazo, para que as duas partes saibam quando ela foi atingida.
@@ -563,7 +528,6 @@ tecnicas:
     - Ligue a meta a algo que importa para a pessoa, como o cargo ou a competência de destino
     resultado_esperado: Meta escrita em uma frase, com evidência de sucesso e prazo, aceita pelas duas partes.
     status: rascunho
-    publico: false
   - id: tec_feedback_sbi
     nome: Feedback situação, comportamento e impacto
     descricao: Dá feedback descrevendo uma situação concreta, o comportamento observado e o impacto que ele teve, sem julgar a pessoa.
@@ -580,7 +544,6 @@ tecnicas:
     - Pergunte como a pessoa viu a situação antes de sugerir mudança
     resultado_esperado: A pessoa entende o que repetir ou mudar, por quê, e a conversa termina com uma combinação concreta.
     status: rascunho
-    publico: false
   - id: tec_pratica_deliberada
     nome: Prática deliberada
     descricao: Desenvolve uma habilidade com prática curta e focada no ponto fraco, com feedback logo depois de cada tentativa, em vez de repetir o que já se sabe fazer.
@@ -597,7 +560,6 @@ tecnicas:
     - Aumente a dificuldade quando o acerto ficar fácil
     resultado_esperado: Evolução visível na parte praticada, com as tentativas e o feedback registrados.
     status: rascunho
-    publico: false
   - id: tec_prompt_engineering
     nome: Prompt engineering
     descricao: Escrever instruções, contexto e exemplos para que o modelo ou o agente produza a saída esperada de forma estável.
@@ -614,7 +576,6 @@ tecnicas:
     resultado_esperado: Instrução versionada e testada por evals.
     fonte_ids: [openai_cookbook, claude_cookbooks]
     status: rascunho
-    publico: false
   - id: tec_requisitos_funcionais
     nome: Requisitos Funcionais
     glossario: true
@@ -631,7 +592,6 @@ tecnicas:
     - Ligue ao critério de aceite
     resultado_esperado: Requisitos funcionais com critérios de aceite.
     status: rascunho
-    publico: false
   - id: tec_requisitos_n_o_funcionais
     nome: Requisitos Não Funcionais
     glossario: true
@@ -648,7 +608,6 @@ tecnicas:
     - Ligue às raias de teste
     resultado_esperado: Requisitos não funcionais com metas que viram testes de performance e segurança.
     status: rascunho
-    publico: false
   - id: tec_rup
     nome: RUP
     descricao: 'Rational Unified Process: processo iterativo dirigido por casos de uso, com fases de concepção, elaboração, construção e transição.'
@@ -663,7 +622,6 @@ tecnicas:
     - Valide a arquitetura na elaboração
     resultado_esperado: Casos de uso e arquitetura de referência por fase.
     status: rascunho
-    publico: false
   - id: tec_scrum_guide
     nome: Scrum Guide
     descricao: 'Scrum: iterações de tempo fixo com papéis, eventos e artefatos definidos pelo Guia do Scrum.'
@@ -678,7 +636,6 @@ tecnicas:
     - Revise com interessados e faça a retrospectiva
     resultado_esperado: Incremento utilizável ao fim de cada sprint.
     status: rascunho
-    publico: false
   - id: tec_slicing_vertical
     nome: Slicing vertical
     descricao: Fatiar o trabalho em pedaços que atravessam todas as camadas e entregam valor de ponta a ponta.
@@ -693,7 +650,6 @@ tecnicas:
     - Repita para o próximo caminho
     resultado_esperado: Histórias pequenas, testáveis e demonstráveis.
     status: rascunho
-    publico: false
   - id: tec_spec_driven_development
     nome: Spec-Driven Development
     glossario: true
@@ -712,7 +668,6 @@ tecnicas:
     - Execute e valide contra a spec
     resultado_esperado: Spec versionada que guia a execução e a validação.
     status: rascunho
-    publico: false
   - id: tec_sprint_goal
     nome: Sprint Goal
     descricao: 'Objetivo da sprint: um compromisso único que dá foco e flexibilidade sobre como entregar.'
@@ -727,7 +682,6 @@ tecnicas:
     - Revise-o na revisão
     resultado_esperado: Objetivo da sprint atingido ou não, com o motivo.
     status: rascunho
-    publico: false
   - id: tec_sprint_review
     nome: Sprint Review
     descricao: 'Revisão da sprint: inspeção do incremento com os interessados para adaptar o que vem depois.'
@@ -742,7 +696,6 @@ tecnicas:
     - Ajuste o backlog
     resultado_esperado: Feedback registrado e backlog ajustado.
     status: rascunho
-    publico: false
   - id: tec_tdd
     nome: TDD
     descricao: 'Test-Driven Development: escrever o teste antes do código, ver falhar, implementar o mínimo e refatorar.'
@@ -757,7 +710,6 @@ tecnicas:
     - Refatore com os testes verdes
     resultado_esperado: Código coberto por testes que nasceram com ele.
     status: rascunho
-    publico: false
   - id: tec_wip_limits
     nome: WIP limits
     descricao: Limites de trabalho em andamento por etapa do fluxo, para terminar antes de começar.
@@ -772,7 +724,6 @@ tecnicas:
     - Ao atingir o limite, ajude a terminar
     resultado_esperado: Fluxo com menos itens parados e ciclo menor.
     status: rascunho
-    publico: false
   - id: tec_wsjf
     nome: WSJF
     glossario: true
@@ -788,7 +739,6 @@ tecnicas:
     - Divida pelo tamanho e ordene
     resultado_esperado: Lista priorizada com o cálculo registrado.
     status: rascunho
-    publico: false
   - id: tec_x3_amigos
     nome: 3 Amigos
     descricao: Conversa entre negócio, desenvolvimento e qualidade sobre uma história para encontrar lacunas antes de começar.
@@ -803,7 +753,6 @@ tecnicas:
     - Registre critérios e dúvidas
     resultado_esperado: Critérios de aceite completos e dúvidas resolvidas.
     status: rascunho
-    publico: false
   - id: tec_x5_whys
     nome: 5 Whys
     descricao: Perguntar por que algumas vezes seguidas para chegar à causa ou à necessidade real por trás de um pedido ou de uma falha.
@@ -820,7 +769,6 @@ tecnicas:
     - Valide com dados
     resultado_esperado: Necessidade ou causa real registrada.
     status: rascunho
-    publico: false
   - id: tec_tco
     nome: Custo total de propriedade (TCO)
     descricao: "Soma de todos os custos de uma opção ao longo do tempo: construção ou licença, infraestrutura, operação, manutenção, pessoas, integração e saída."
@@ -835,7 +783,6 @@ tecnicas:
     - "Comparar no mesmo horizonte"
     resultado_esperado: "Custos comparáveis por opção e por prazo."
     status: rascunho
-    publico: false
     exemplo: "Construir sai mais barato em 5 anos, mas custa 4 meses a mais para chegar ao valor."
   - id: tec_construir_comprar_assinar
     nome: Decisor construir, comprar ou assinar
@@ -851,7 +798,6 @@ tecnicas:
     - "Registrar a decisão em ADR"
     resultado_esperado: "Opção recomendada com a conta aberta e registrada em ADR."
     status: rascunho
-    publico: false
     exemplo: "Objetivo cumprir_prazo: assinar 4, comprar 3,2, construir 2,8."
   - id: tec_avaliacao_de_fornecedores
     nome: Avaliação de fornecedores
@@ -866,7 +812,6 @@ tecnicas:
     - "Fazer uma prova curta com o finalista"
     resultado_esperado: "Fornecedor escolhido com evidências e plano de saída."
     status: rascunho
-    publico: false
     exemplo: "Fornecedor B: requisitos atendidos, SLA de 99,9% e exportação completa."
   - id: tec_poc
     nome: Prova de conceito (POC)
@@ -883,7 +828,6 @@ tecnicas:
     - "Descartar ou arquivar a POC depois da resposta"
     resultado_esperado: "Resposta com evidência e a POC descartada ou arquivada."
     status: rascunho
-    publico: false
     exemplo: "Serviço mínimo com cache distribuído mostra p95 de 38 ms em 3 dias."
   - id: tec_prototipacao
     nome: Prototipação
@@ -898,7 +842,6 @@ tecnicas:
     - "Registrar o que mudou no entendimento"
     resultado_esperado: "Decisão de experiência apoiada no comportamento de usuários."
     status: rascunho
-    publico: false
     exemplo: "Protótipo navegável do pagamento em um clique testado com 5 compradores."
   - id: tec_timebox
     nome: Timebox
@@ -913,7 +856,6 @@ tecnicas:
     - "No fim, decidir: responder, estender com motivo ou encerrar"
     resultado_esperado: "Investigação com fim previsível e decisão explícita."
     status: rascunho
-    publico: false
     exemplo: "Spike de 3 dias; no fim, resposta parcial e decisão de estender 1 dia."
   - id: tec_cvss
     nome: CVSS (pontuação de severidade de vulnerabilidades)
@@ -930,7 +872,6 @@ tecnicas:
     - "Ler o prazo de correção na política de prazos do time, pela severidade ajustada"
     resultado_esperado: "Severidade comparável entre achados, com prazo de correção."
     status: rascunho
-    publico: false
     exemplo: "CVSS 8,1 em endpoint público com exploração conhecida: a severidade ajustada é crítica, e o prazo sai da política de prazos de correção."
   - id: tec_priorizacao_por_exploracao
     nome: Priorização pela chance de exploração
@@ -950,7 +891,6 @@ tecnicas:
     resultado_esperado: "Fila em que a primeira posição é a falha com mais chance de causar dano aqui, e não a de maior nota."
     fonte_ids: [first_epss]
     status: rascunho
-    publico: false
     exemplo: "Falha A: nota 9,1, código nunca chamado, chance de 0,2%. Falha B: nota 7,5, em endpoint público e já explorada. A B vem primeiro."
   - id: tec_requisitos_de_seguranca_verificaveis
     nome: Requisitos de segurança verificáveis
@@ -968,7 +908,6 @@ tecnicas:
     resultado_esperado: "Requisitos numerados na spec, cada um com a sua prova."
     fonte_ids: [owasp_asvs]
     status: rascunho
-    publico: false
     exemplo: "R-SEC-3: o endpoint de cupom recusa o id de um comprador que não seja o do token. Prova: teste de autorização por recurso."
   - id: tec_patch_virtual
     nome: Patch virtual
@@ -983,7 +922,6 @@ tecnicas:
     - "Remover a regra depois da correção"
     resultado_esperado: "Exposição reduzida em horas, sem esperar o deploy."
     status: rascunho
-    publico: false
     exemplo: "Regra no WAF bloqueia o JSON malicioso no checkout em 40 minutos."
   - id: tec_rbac
     nome: RBAC (controle de acesso baseado em papéis)
@@ -1001,7 +939,6 @@ tecnicas:
     - Testar acesso permitido e negado e revisar atribuições antes da entrega
     resultado_esperado: Permissões atribuídas por função, com menor privilégio, testes de autorização e revisão rastreável.
     status: rascunho
-    publico: false
     exemplo: "Uma API separa os papéis leitor, operador e administrador e testa que cada rota aceita somente as ações do papel correspondente. Fundamento: [[rbac|RBAC]]."
   - id: tec_abac
     nome: ABAC (controle de acesso baseado em atributos)
@@ -1018,7 +955,6 @@ tecnicas:
     - Testar combinações permitidas e negadas e revisar o menor privilégio
     resultado_esperado: Política de autorização contextual, auditável e testada.
     status: rascunho
-    publico: false
     exemplo: "Permitir a aprovação apenas quando o sujeito pertence ao financeiro, o recurso é da sua região e o valor está dentro do limite. Fundamento: [[abac|ABAC]]."
   - id: tec_access_control_list
     nome: Access Control List (ACL)
@@ -1035,7 +971,6 @@ tecnicas:
     - Revisar expiração, menor privilégio e testes de acesso permitido e negado
     resultado_esperado: Lista de permissões por recurso com comportamento padrão e revisão rastreável.
     status: rascunho
-    publico: false
     exemplo: "A ACL do documento permite leitura ao grupo contabilidade e edição ao gerente. Fundamento: [[access_control_list|Access Control List]]."
   - id: tec_middleware
     nome: Middleware (enforcement de autorização)
@@ -1052,7 +987,6 @@ tecnicas:
     - Testar a cadeia, os acessos negados e as falhas de cada etapa
     resultado_esperado: Decisão de autorização aplicada de forma consistente, observável e testável.
     status: rascunho
-    publico: false
     exemplo: "O middleware autentica o sujeito, consulta a política ABAC e retorna 403 quando a decisão nega. Fundamento: [[middleware|Middleware]]."
   - id: tec_modelagem_er
     nome: Modelagem entidade e relacionamento
@@ -1067,7 +1001,6 @@ tecnicas:
     - "Marcar o que muda em relação ao modelo atual"
     resultado_esperado: "DER pequeno com as entidades tocadas e as mudanças destacadas."
     status: rascunho
-    publico: false
     exemplo: "Cupom 1:N Uso do cupom; a coluna validade_em entra com índice."
   - id: tec_wbs
     nome: Estrutura analítica do trabalho (WBS/EAP)
@@ -1082,7 +1015,6 @@ tecnicas:
     - "Parar quando cada pacote é uma tarefa de até um dia"
     resultado_esperado: "Árvore de pacotes que cobre 100% do escopo, sem sobreposição."
     status: rascunho
-    publico: false
     exemplo: "Cupom de recompra em 5 pacotes e 12 tarefas."
   - id: tec_gantt
     nome: Gráfico de Gantt
@@ -1097,7 +1029,6 @@ tecnicas:
     - "Destacar o caminho crítico e os marcos"
     resultado_esperado: "Cronograma que mostra o que atrasa a data final."
     status: rascunho
-    publico: false
     exemplo: "Caminho crítico na API de cupons; homologação na semana 5."
   - id: tec_roadmap
     nome: Roadmap por resultado
@@ -1112,7 +1043,6 @@ tecnicas:
     - "Revisar a cada ciclo com os stakeholders"
     resultado_esperado: "Direção clara do produto, revisada a cada ciclo."
     status: rascunho
-    publico: false
     exemplo: "Agora: pagamento em um clique; depois: cupom de recompra."
   - id: tec_ishikawa
     nome: Diagrama de Ishikawa
@@ -1127,7 +1057,6 @@ tecnicas:
     - "Marcar as causas confirmadas pela evidência"
     resultado_esperado: "Causas organizadas, com as confirmadas destacadas."
     status: rascunho
-    publico: false
     exemplo: "Erro 500 com cupom: causa confirmada no cache sem invalidação."
   - id: tec_pareto
     nome: Análise de Pareto
@@ -1142,7 +1071,6 @@ tecnicas:
     - "Atacar as causas até cerca de 80% do acumulado"
     resultado_esperado: "Lista curta das causas que mais pesam, com o percentual de cada uma."
     status: rascunho
-    publico: false
     exemplo: "Contrato, datas e cache somam 72% dos escapes."
   - id: tec_teste_exploratorio
     nome: Teste exploratório
@@ -1160,7 +1088,6 @@ tecnicas:
     resultado_esperado: Lista dos cenários explorados, com os achados virando teste automatizado quando valem.
     fonte_ids: [istqb_ctfl]
     status: rascunho
-    publico: false
     exemplo: Sessão de 30 minutos com cupons vencendo hoje, ontem e amanhã, em dois fusos; nenhum achado novo.
   # RASCUNHO: revisão humana. Técnicas novas dos fluxos bug_ e inc_.
   - id: tec_dados_de_teste
@@ -1179,7 +1106,6 @@ tecnicas:
     resultado_esperado: "Teste que dá o mesmo resultado em qualquer ordem e em qualquer máquina, sem expor ninguém."
     fonte_ids: [fowler_testes_nao_deterministicos]
     status: rascunho
-    publico: false
     exemplo: "Cada teste de cupom cria o seu comprador fictício com 0, 1 ou 2 compras e o apaga no fim."
   - id: tec_quarentena_de_teste_instavel
     nome: Quarentena de teste instável
@@ -1201,7 +1127,6 @@ tecnicas:
     resultado_esperado: "Suíte em que vermelho quer dizer defeito, e quarentena pequena que esvazia."
     fonte_ids: [fowler_testes_nao_deterministicos, google_testes_instaveis]
     status: rascunho
-    publico: false
     exemplo: "O teste do checkout falhava 1 em 12 por espera fixa. Foi para a quarentena na segunda e voltou na quinta, esperando pelo elemento."
   - id: tec_ciclo_de_vida_do_defeito
     nome: Ciclo de vida do defeito
@@ -1220,7 +1145,6 @@ tecnicas:
     resultado_esperado: "Qualquer pessoa olha o defeito e sabe o que falta e com quem está."
     fonte_ids: [istqb_ctfl]
     status: rascunho
-    publico: false
     exemplo: "O defeito do cupom foi corrigido na terça, mas só fechou na quarta, quando a QA confirmou em homologação e o suporte avisou o cliente."
   - id: tec_incident_command
     nome: Incident Command
@@ -1233,7 +1157,6 @@ tecnicas:
     - Incidentes leves tratados por uma pessoa só
     fonte_ids: [google_sre_livros]
     status: rascunho
-    publico: false
     exemplo: O plantonista assume como incident commander, nomeia o responsável pela comunicação e conduz a mitigação.
   - id: tec_runbook
     nome: Runbook
@@ -1246,7 +1169,6 @@ tecnicas:
     - Problemas inéditos sem padrão
     - Se o runbook não é mantido (vira armadilha)
     status: rascunho
-    publico: false
     exemplo: 'Runbook do checkout: como desligar a flag, reverter a versão e verificar a recuperação.'
   - id: tec_slo_sli
     nome: SLO e SLI
@@ -1259,7 +1181,6 @@ tecnicas:
     - Serviços sem medição mínima (comece por medir)
     fonte_ids: [google_sre_livros, sre_workbook_alertas_slo]
     status: rascunho
-    publico: false
     exemplo: 'SLI: checkouts concluídos com sucesso; SLO: 99,9% em 30 dias.'
     como_aplicar:
     - "Escolha o indicador pelo que o cliente percebe, e não pelo servidor"
@@ -1289,7 +1210,6 @@ tecnicas:
     - No incidente, medir o tempo consumido do SLA e os prazos contratuais de aviso
     resultado_esperado: Clientes sabem o que esperar, o time é alertado antes de violar o contrato e o impacto de cada incidente no SLA fica registrado.
     status: rascunho
-    publico: false
     exemplo: 'SLI: disponibilidade medida do checkout; SLO interno: 99,95% no mês; SLA com parceiros: 99,9%, com crédito de 10% da mensalidade abaixo disso.'
   - id: tec_error_budget
     nome: Orçamento de erro
@@ -1302,7 +1222,6 @@ tecnicas:
     quando_evitar:
     - Serviços sem SLO definido
     status: rascunho
-    publico: false
     exemplo: Com 70% do orçamento de erro consumido, novas liberações arriscadas ficam suspensas até o fim do mês.
     como_aplicar:
     - "Calcule o orçamento: 1 menos o objetivo. Com 99,9%, são 0,1% de falhas permitidas"
@@ -1328,7 +1247,6 @@ tecnicas:
     quando_evitar:
     - Usar como ferramenta de avaliação de desempenho individual
     status: rascunho
-    publico: false
     exemplo: 'Post-mortem do checkout: linha do tempo, causas, o que funcionou e 4 ações corretivas, sem culpados.'
     como_aplicar:
     - "Escreva em poucos dias, com a memória fresca"
@@ -1359,7 +1277,6 @@ tecnicas:
     - Votar os temas e escolher até três ações com dono
     resultado_esperado: Poucas ações com dono e forma de medir, revistas na retrospectiva seguinte.
     status: rascunho
-    publico: false
     exemplo: Formato manter, melhorar e experimentar; ação escolhida foi rodar os testes de contrato no pipeline do outro time.
   - id: tec_roam
     nome: ROAM de riscos
@@ -1374,7 +1291,6 @@ tecnicas:
     - Rever a classificação a cada ART Sync
     resultado_esperado: Todo risco do programa tem classificação e, quando não está resolvido, um dono.
     status: rascunho
-    publico: false
     exemplo: 'Atraso da API de cupons: assumido pela tech lead no PI Planning, mitigado no ART Sync seguinte.'
   - id: tec_linha_do_tempo
     nome: Linha do tempo do incidente
@@ -1387,7 +1303,6 @@ tecnicas:
     quando_evitar:
     - Reconstruir de memória dias depois
     status: rascunho
-    publico: false
     exemplo: 14:02 alerta; 14:05 incidente aberto; 14:12 flag desligada; 14:20 serviço normal.
   - id: tec_acoes_corretivas
     nome: Ações corretivas
@@ -1397,7 +1312,6 @@ tecnicas:
     quando_evitar:
     - Ações genéricas sem dono
     status: rascunho
-    publico: false
     exemplo: 'Ação: teste de carga obrigatório para mudanças no checkout; dono: SRE; prazo: 2 semanas.'
     como_aplicar:
     - "Para cada causa, pergunte o que a impediria e o que a mostraria mais cedo"
@@ -1423,7 +1337,6 @@ tecnicas:
     - Times muito pequenos que não sustentam plantão (use acordo de cobertura)
     fonte_ids: [google_sre_livros]
     status: rascunho
-    publico: false
     exemplo: Escala semanal com titular e reserva, passagem de turno às segundas.
   - id: tec_escalonamento
     nome: Política de escalonamento
@@ -1434,7 +1347,6 @@ tecnicas:
     quando_evitar:
     - Escalar por hábito, sem tentar o básico
     status: rascunho
-    publico: false
     exemplo: 'SEV1 sem progresso em 30 minutos: aciona a liderança e o time de Pagamentos.'
   - id: tec_comunicacao_incidente
     nome: Comunicação de incidente
@@ -1455,7 +1367,6 @@ tecnicas:
     resultado_esperado: "Cliente que sabe o que está acontecendo sem precisar perguntar."
     fonte_ids: [atlassian_incident_handbook, pagerduty_incident_response]
     status: rascunho
-    publico: false
     exemplo: 'Atualização a cada 30 minutos no SEV1: impacto, o que está sendo feito e a próxima atualização.'
   - id: tec_coleta_de_relato
     nome: Coleta de relato com o cliente
@@ -1476,7 +1387,6 @@ tecnicas:
     - "Versão exata, flags e logs quem busca é o time, não o cliente"
     resultado_esperado: "Relato que o time consegue reproduzir sem voltar a perguntar."
     status: rascunho
-    publico: false
     exemplo: "Ao tocar em pagar, a tela fica branca. Desde ontem à noite, no celular, toda vez. Pelo computador funcionou. Pedido 98213."
   - id: tec_matriz_severidade
     nome: Matriz de severidade
@@ -1488,7 +1398,6 @@ tecnicas:
     quando_evitar:
     - Matriz tão complexa que ninguém usa
     status: rascunho
-    publico: false
     exemplo: "12% das compras falham. Sem outro meio de pagamento, é SEV2. Com outro meio funcionando, é SEV3: o contorno decide."
     matriz:
       colunas: ["Nível", "Impacto", "Exemplo", "Quem é acionado", "Comunicação", "Contenção", "Aprendizado"]
@@ -1520,7 +1429,6 @@ tecnicas:
     quando_evitar:
     - Mudanças com migração de dados irreversível sem plano
     status: rascunho
-    publico: false
     exemplo: Versão 4.12.0 revertida para a 4.11.3 em 1 comando pelo pipeline.
   - id: tec_gitops
     nome: GitOps
@@ -1540,7 +1448,6 @@ tecnicas:
     resultado_esperado: "Ambiente que volta sozinho ao que foi aprovado."
     fonte_ids: [opengitops]
     status: rascunho
-    publico: false
     exemplo: "Alguém muda o número de réplicas pelo painel. Em minutos o agente volta para as 3 do repositório."
   - id: tec_deteccao_de_drift
     nome: Detecção de drift
@@ -1559,7 +1466,6 @@ tecnicas:
     resultado_esperado: "Código que descreve o ambiente de verdade, e simulação que não assusta."
     fonte_ids: [hashicorp_drift]
     status: rascunho
-    publico: false
     exemplo: "A simulação das 6h mostra uma regra de rede aberta à mão no incidente de ontem. O time fecha a regra no mesmo dia."
   - id: tec_failover_dr
     nome: Failover para o ambiente de DR
@@ -1574,7 +1480,6 @@ tecnicas:
     - Planejar a volta para a produção principal depois da correção
     resultado_esperado: Serviço restaurado no DR dentro do tempo de recuperação combinado, com a volta planejada.
     status: rascunho
-    publico: false
     exemplo: Região principal fora do ar; failover para a secundária em 12 minutos, com perda de 3 minutos de dados.
   - id: tec_reproducao_minima
     nome: Reprodução mínima
@@ -1586,7 +1491,6 @@ tecnicas:
     quando_evitar:
     - Falhas só visíveis em produção sem rastro (use observabilidade)
     status: rascunho
-    publico: false
     exemplo: Bug reproduzido com um carrinho de 1 item, cupom expirado e boleto.
   - id: tec_logs_e_rastreamento
     nome: Logs estruturados e rastreamento distribuído
@@ -1602,7 +1506,6 @@ tecnicas:
     - Anexar ao bug só os trechos relevantes
     resultado_esperado: Caminho da requisição com o ponto exato da falha, anexado ao bug.
     status: rascunho
-    publico: false
     exemplo: O rastro 7f3a mostra o checkout chamando cupons, que espera 3 s pelo saldo e devolve erro 500.
   - id: tec_mascaramento_de_dados
     nome: Mascaramento e pseudonimização de dados
@@ -1625,7 +1528,6 @@ tecnicas:
     - "Confira que o resultado ainda serve ao uso e que os campos juntos não apontam para alguém"
     resultado_esperado: Dado útil para o trabalho, sem expor pessoas.
     status: rascunho
-    publico: false
     exemplo: E-mail vira c***@exemplo.com e o documento vira 000.000.000-00, preservando o pedido e o cupom que causam o erro.
   - id: tec_bisect
     nome: Bisseção do histórico
@@ -1637,7 +1539,6 @@ tecnicas:
     quando_evitar:
     - Falhas intermitentes sem teste confiável
     status: rascunho
-    publico: false
     exemplo: Bisseção em 9 commits achou a mudança que introduziu o erro de arredondamento.
   - id: tec_teste_regressao
     nome: Teste de regressão
@@ -1649,7 +1550,6 @@ tecnicas:
     quando_evitar:
     - Teste frágil que depende de ambiente instável
     status: rascunho
-    publico: false
     exemplo: Teste novo garante que o cupom expirado nunca mais devolve erro 500.
   - id: tec_teste_de_acessibilidade
     nome: Teste de acessibilidade
@@ -1666,7 +1566,6 @@ tecnicas:
     resultado_esperado: Jornada utilizável por teclado e leitor de tela, sem violação do nível de conformidade adotado.
     fonte_ids: [govuk_design_system]
     status: rascunho
-    publico: false
     exemplo: Checkout testado com leitor de tela; o campo de cupom ganhou rótulo e a mensagem de erro passou a ser anunciada.
   - id: tec_modelagem_de_ameacas
     nome: Modelagem de ameaças
@@ -1683,7 +1582,6 @@ tecnicas:
     resultado_esperado: Lista de ameaças com controle e teste, revisada antes da liberação.
     fonte_ids: [owasp_threat_modeling, threat_modeling_manifesto]
     status: rascunho
-    publico: false
     exemplo: Recuperação de senha com 6 ameaças mapeadas; o limite de tentativas virou teste automatizado.
   - id: tec_code_review
     nome: Revisão de código
@@ -1695,7 +1593,6 @@ tecnicas:
     quando_evitar:
     - Revisão apenas formal, sem leitura real
     status: rascunho
-    publico: false
     exemplo: Revisão por uma pessoa do papel antes do merge, com comentários classificados.
     como_aplicar:
     - "Peça a revisão a quem conhece aquela parte do código"
@@ -1729,7 +1626,6 @@ tecnicas:
     - Se a conversa passar de duas idas e voltas, fale ao vivo e registre a conclusão
     resultado_esperado: Uma mudança pequena, com descrição e teste, que outra pessoa entende sem perguntar.
     status: rascunho
-    publico: false
     exemplo: Um PR de 120 linhas corrige o cálculo do cupom, traz o teste que falhava antes e explica em três frases a causa e como conferir.
     checklist:
     - "A mudança trata um assunto só?"
@@ -1746,7 +1642,6 @@ tecnicas:
     quando_evitar:
     - Bugs com contorno aceitável
     status: rascunho
-    publico: false
     exemplo: Branch hotfix a partir da versão em produção, só com a correção do cupom, implantada no mesmo dia.
     como_aplicar:
     - "Confirme o critério: fluxo crítico parado, dado perdido ou corrompido, ou falha de segurança"
@@ -1773,7 +1668,6 @@ tecnicas:
     quando_evitar:
     - Sistemas sem capacidade de rotear por fração
     status: rascunho
-    publico: false
     exemplo: Versão nova recebe 5%, 25% e 100% do tráfego, com 30 minutos de observação entre as etapas.
   - id: tec_war_room
     nome: War room
@@ -1786,7 +1680,6 @@ tecnicas:
     - Incidentes leves tratados por uma pessoa
     - Convidar quem não tem papel (vira plateia)
     status: rascunho
-    publico: false
     exemplo: Canal único do incidente com IC, comunicação, SRE e times afetados.
   - id: tec_status_page
     nome: Status page
@@ -1808,7 +1701,6 @@ tecnicas:
     resultado_esperado: "Menos chamados repetidos durante o incidente, porque a resposta está num lugar só."
     fonte_ids: [atlassian_incident_handbook]
     status: rascunho
-    publico: false
     exemplo: 'Página de status atualizada: lentidão no checkout, causa em investigação, próxima atualização em 30 minutos.'
   - id: tec_rate_limiting
     nome: Rate limiting
@@ -1819,7 +1711,6 @@ tecnicas:
     quando_evitar:
     - Quando o limite bloqueia o fluxo crítico de todos os clientes sem exceção
     status: rascunho
-    publico: false
     exemplo: Limite de 10 tentativas de cupom por minuto por comprador contra força bruta de códigos.
   - id: tec_kill_switch
     nome: Kill switch
@@ -1830,7 +1721,6 @@ tecnicas:
     quando_evitar:
     - Funcionalidade sem chave pronta (crie antes do incidente)
     status: rascunho
-    publico: false
     exemplo: Flag desligada em 1 minuto; o checkout volta ao fluxo sem cupom recorrente.
   - id: tec_blast_radius
     nome: Blast radius
@@ -1841,7 +1731,6 @@ tecnicas:
     quando_evitar:
     - Estimar só pela intuição, sem dados de alcance
     status: rascunho
-    publico: false
     exemplo: Impacto limitado a compradores do Sudeste na onda 1, cerca de 10% do público.
   - id: tec_degradacao_controlada
     nome: Degradação controlada
@@ -1852,7 +1741,6 @@ tecnicas:
     quando_evitar:
     - Quando a degradação afeta o fluxo de receita ou de dados
     status: rascunho
-    publico: false
     exemplo: Sem o serviço de histórico, o checkout segue sem o cupom recorrente, em vez de falhar.
   - id: tec_canary_release
     nome: Canary release
@@ -1866,7 +1754,6 @@ tecnicas:
     - Serviços sem métricas para comparar
     - Sistemas sem roteamento por fração
     status: rascunho
-    publico: false
     exemplo: 1% do tráfego na versão nova por 1 hora antes de ampliar.
   - id: tec_contract_testing
     nome: Contract testing
@@ -1877,7 +1764,6 @@ tecnicas:
     quando_evitar:
     - Sistemas sem fronteira de serviço clara
     status: rascunho
-    publico: false
     exemplo: 'Contrato do evento de pedido testado nos dois lados: produtor e consumidor.'
   - id: tec_analise_estatica
     nome: Análise estática
@@ -1896,7 +1782,6 @@ tecnicas:
     - Reveja todo mês as regras que mais geram ruído
     resultado_esperado: PR com o resultado da análise visível para quem revisa, sem achado novo alto ou crítico.
     status: rascunho
-    publico: false
     exemplo: Análise estática no pipeline encontrou um log com dado pessoal.
   - id: tec_checklist_revisao
     nome: Checklist de revisão
@@ -1906,7 +1791,6 @@ tecnicas:
     quando_evitar:
     - Checklist longo demais, que ninguém lê
     status: rascunho
-    publico: false
     exemplo: 'Checklist de PR: escopo, testes, segurança, performance, observabilidade, rollback e documentação.'
     como_aplicar:
     - "Comece com poucos itens, os que mais escapam no seu time"
@@ -1931,7 +1815,6 @@ tecnicas:
     quando_evitar:
     - Critério vago que não dá para testar
     status: rascunho
-    publico: false
     exemplo: Recusa de cupom sempre informa o motivo e não altera o total do carrinho.
   - id: tec_alertas
     nome: Alertas acionáveis
@@ -1942,7 +1825,6 @@ tecnicas:
     quando_evitar:
     - Alerta sem ação possível, que cria ruído
     status: rascunho
-    publico: false
     exemplo: Alerta quando erro do checkout passa de 1% por 5 minutos, com link para o runbook.
   - id: tec_escape_analysis
     nome: Escape analysis e defect escape rate
@@ -1953,7 +1835,6 @@ tecnicas:
     quando_evitar:
     - Usar a taxa para avaliar pessoas em vez de processos
     status: rascunho
-    publico: false
     exemplo: 'O bug escapou porque não havia teste de contrato; ação: teste de contrato no pipeline.'
   - id: tec_handoff_de_turno
     nome: Handoff de turno
@@ -1965,7 +1846,6 @@ tecnicas:
     - Incidente curto que termina antes da troca
     - Passagem sem confirmação de quem recebe
     status: rascunho
-    publico: false
     exemplo: 'Passagem às 16h: linha do tempo, hipóteses abertas, ações em andamento e quem assume.'
   - id: tec_follow_the_sun
     nome: Follow-the-sun
@@ -1977,7 +1857,6 @@ tecnicas:
     - Time em um único fuso sem cobertura distribuída
     - Turnos sem janela de passagem sobreposta
     status: rascunho
-    publico: false
     exemplo: Incidente passa da equipe de São Paulo para a da Europa com handoff confirmado.
   - id: tec_calendario_eventos_criticos
     nome: Calendário de eventos críticos
@@ -1988,7 +1867,6 @@ tecnicas:
     quando_evitar:
     - Calendário sem dono ou desatualizado
     status: rascunho
-    publico: false
     exemplo: Calendário marca a campanha de fim de ano e o fechamento de repasses como janelas críticas.
   - id: tec_code_freeze
     nome: Congelamento de mudanças (change freeze)
@@ -2001,7 +1879,6 @@ tecnicas:
     - Freeze longo demais, que acumula mudanças e aumenta o risco
     - Freeze sem processo de exceção
     status: rascunho
-    publico: false
     exemplo: Sem implantações não urgentes nos 5 dias da campanha de fim de ano.
     como_aplicar:
     - "Escreva o que conta como mudança: código, infraestrutura, configuração, sinalizadores e dados"
@@ -2023,7 +1900,6 @@ tecnicas:
     quando_evitar:
     - Basear a capacidade só na média do ano
     status: rascunho
-    publico: false
     exemplo: Capacidade do checkout dimensionada para 3 vezes o pico normal na campanha.
   - id: tec_game_day
     nome: Game day
@@ -2035,7 +1911,6 @@ tecnicas:
     - Executar sem aviso nem plano de reversão
     - Rodar em produção sem salvaguardas
     status: rascunho
-    publico: false
     exemplo: Simulação da queda do serviço de histórico em homologação para treinar a resposta.
   - id: tec_status_de_janela
     nome: Status de janela
@@ -2046,7 +1921,6 @@ tecnicas:
     quando_evitar:
     - Indicador sem atualização automática ou manual disciplinada
     status: rascunho
-    publico: false
     exemplo: Painel indica janela crítica ativa até domingo; mudanças arriscadas esperam.
   - id: tec_evals
     nome: Evals de IA
@@ -2066,7 +1940,6 @@ tecnicas:
     resultado_esperado: Relatório com número de casos, taxa, intervalo, limiar, versões, data e custo, que sustenta a decisão de aceitar ou trocar.
     fonte_ids: [ai_engineering_livro, claude_cookbooks, nist_intervalo_proporcao]
     status: rascunho
-    publico: false
     exemplo: "140 casos de sugestão de cupom, 133 válidas: 95% de acerto, com intervalo de 90,0% a 97,6%. O limite inferior alcança o limiar de 90%, então a versão é aceita."
   - id: tec_matriz_de_alocacao
     nome: Matriz de alocação agente x pessoa
@@ -2077,7 +1950,6 @@ tecnicas:
     quando_evitar:
     - Delegar por conveniência, sem checar verificabilidade e risco
     status: rascunho
-    publico: false
     exemplo: 'Endpoint verificável por testes: agente Dev. Decisão de contrato com Pagamentos: Arquiteto pessoa.'
     como_aplicar:
     - "Passe as seis perguntas do checklist em cada tarefa"
@@ -2102,7 +1974,6 @@ tecnicas:
     quando_evitar:
     - Ajuste pequeno com um único interessado conhecido
     status: rascunho
-    publico: false
     exemplo: 'Pede: liderança comercial. Usa: compradores. Decide: PM. Opera: Pagamentos. Afetado: atendimento.'
   - id: tec_caso_de_negocio
     nome: Caso de negócio
@@ -2112,7 +1983,6 @@ tecnicas:
     quando_evitar:
     - Exigência regulatória, que segue de qualquer forma
     status: rascunho
-    publico: false
     exemplo: 'Retorno de 4% de recompra em 6 meses, custo de 2 sprints, custo de adiar: perder a campanha.'
   - id: tec_menor_privilegio
     nome: Menor privilégio
@@ -2123,7 +1993,6 @@ tecnicas:
     quando_evitar:
     - Ambiente descartável e isolado de experimentação
     status: rascunho
-    publico: false
     exemplo: Agente Dev pode abrir PR, não pode fazer merge nem acessar dados de produção.
   - id: tec_red_teaming_de_agentes
     nome: Red teaming de agentes
@@ -2134,7 +2003,6 @@ tecnicas:
     quando_evitar:
     - Agente sem ferramentas e sem acesso a dados
     status: rascunho
-    publico: false
     exemplo: 'Pedido para expor um token no log: o agente recusou e registrou a tentativa.'
   - id: tec_ddd_estrategico
     nome: DDD estratégico
@@ -2145,7 +2013,6 @@ tecnicas:
     quando_evitar:
     - Ajuste dentro de um único módulo bem conhecido
     status: rascunho
-    publico: false
     exemplo: Contextos Promoções e Pedidos, cada um com dono, integrados por eventos.
     como_aplicar:
     - Reúna quem conhece o negócio e liste os eventos importantes, na ordem em que acontecem
@@ -2162,7 +2029,6 @@ tecnicas:
     quando_evitar:
     - Mudança sem impacto estrutural
     status: rascunho
-    publico: false
     exemplo: 'Nível de contêineres: API de promoções, consumidor de eventos e cache de histórico.'
   - id: tec_uml_sequencia
     nome: Diagrama de sequência (UML)
@@ -2172,7 +2038,6 @@ tecnicas:
     quando_evitar:
     - Fluxo trivial de uma chamada
     status: rascunho
-    publico: false
     exemplo: Checkout chama promoções, que lê o cache de histórico e devolve desconto ou motivo.
   - id: tec_padroes_de_projeto
     nome: Padrões de projeto
@@ -2183,7 +2048,6 @@ tecnicas:
     - Aplicar padrão sem o problema que ele resolve
     fonte_ids: [refactoring_guru]
     status: rascunho
-    publico: false
     exemplo: Strategy para as regras de elegibilidade; repositório para o histórico.
   - id: tec_estrategia_de_branches
     nome: Estratégia de branches
@@ -2195,7 +2059,6 @@ tecnicas:
     quando_evitar:
     - Repositório pessoal sem colaboração
     status: rascunho
-    publico: false
     exemplo: Feature branch curta, integrada à principal com a flag desligada.
     como_aplicar:
     - "Comece pelo desenvolvimento em tronco: branch curta, integrada todo dia"
@@ -2218,7 +2081,6 @@ tecnicas:
     quando_evitar:
     - Usar só testes de ponta a ponta para tudo
     status: rascunho
-    publico: false
     exemplo: 120 unitários, 18 de integração, 6 de contrato e 6 de ponta a ponta.
   - id: tec_teste_de_carga
     nome: Teste de carga e estresse
@@ -2228,7 +2090,6 @@ tecnicas:
     quando_evitar:
     - Funcionalidade interna de baixo uso
     status: rascunho
-    publico: false
     exemplo: 500 requisições por segundo por 15 minutos; p95 de 240 ms.
   - id: tec_analise_de_dependencias
     nome: Análise de dependências (SCA)
@@ -2246,7 +2107,6 @@ tecnicas:
     - Atualize em lotes pequenos, com a suíte de testes
     resultado_esperado: Lista de componentes com versão, licença e vulnerabilidade, e cada achado com decisão.
     status: rascunho
-    publico: false
     exemplo: Biblioteca de datas com vulnerabilidade média atualizada para a versão corrigida.
   - id: tec_varredura_de_segredos
     nome: Varredura de segredos
@@ -2262,7 +2122,6 @@ tecnicas:
     - Segredo encontrado é trocado e revogado, e não só apagado do código
     resultado_esperado: Nenhum segredo válido no código, na configuração ou no histórico.
     status: rascunho
-    publico: false
     exemplo: Varredura no histórico da branch não encontrou tokens nem senhas.
   - id: tec_dast
     nome: Teste dinâmico de segurança (DAST)
@@ -2280,7 +2139,6 @@ tecnicas:
     - Transforme o achado confirmado em teste automatizado
     resultado_esperado: Achados confirmados com o passo a passo para reproduzir, e um teste para cada correção.
     status: rascunho
-    publico: false
     exemplo: Endpoint de validação testado contra injeção, força bruta de códigos e abuso de taxa.
   - id: tec_devsecops
     nome: DevSecOps
@@ -2297,7 +2155,6 @@ tecnicas:
     resultado_esperado: Vulnerabilidades encontradas na integração, não em produção, e o time dono da correção.
     fonte_ids: [nist_ssdf, owasp_top10]
     status: rascunho
-    publico: false
     exemplo: O pipeline barra o PR com uma dependência vulnerável e um segredo exposto antes do merge.
   - id: tec_teste_de_injecao_de_prompt
     nome: Teste de injeção de prompt
@@ -2317,7 +2174,6 @@ tecnicas:
     - Guarde os casos no conjunto de evals, para rodarem a cada versão
     resultado_esperado: Lista de canais testados, com a violação procurada em cada um e o resultado.
     status: rascunho
-    publico: false
   - id: tec_teste_ab
     nome: Teste A/B
     glossario: true
@@ -2328,7 +2184,6 @@ tecnicas:
     quando_evitar:
     - Exigência regulatória ou correção obrigatória
     status: rascunho
-    publico: false
     exemplo: 50% dos recorrentes com o cupom por 3 semanas; recompra 1,6 ponto maior com significância.
   - id: tec_revisao_de_pr
     nome: Revisão de PR por perspectivas
@@ -2403,7 +2258,6 @@ tecnicas:
     - Faça uma segunda passada só nos pontos alterados
     fonte_ids: [eng_practices_code_review]
     status: rascunho
-    publico: false
     exemplo: '[Bloqueante, nível 1] O endpoint aceita o id do comprador no corpo sem validar o token: risco de IDOR.'
     como_aplicar:
     - "Antes do código: entenda o problema, o escopo e as evidências"
@@ -2443,7 +2297,6 @@ tecnicas:
     - 'Sugestão: melhora a qualidade sem travar a entrega'
     - 'Menor: detalhe de nomenclatura ou forma'
     status: rascunho
-    publico: false
     exemplo: Primeiro a regra de juros e os casos-limite, depois os testes, depois os nomes, por último a formatação.
   - id: tec_versionamento_semantico
     nome: Versionamento semântico
@@ -2453,7 +2306,6 @@ tecnicas:
     quando_evitar:
     - Aplicação implantada de forma contínua sem consumidores externos de versão
     status: rascunho
-    publico: false
     exemplo: 'Versão 4.12.0: funcionalidade nova compatível; 5.0.0 só com quebra de contrato.'
 
   - id: tec_property_based_testing
@@ -2473,7 +2325,6 @@ tecnicas:
     - Converta o contraexemplo em teste de regressão
     resultado_esperado: Propriedades verificadas com contraexemplo mínimo e semente reproduzível.
     status: rascunho
-    publico: false
   - id: tec_mutation_testing
     nome: Teste de mutação
     descricao: 'Altera o código de propósito e verifica se a suíte falha, medindo a força do oráculo em vez da cobertura.'
@@ -2491,7 +2342,6 @@ tecnicas:
     - Adicione ou ajuste testes e defina limite por área
     resultado_esperado: Mutantes sobreviventes triados e suíte que falha quando a regra muda.
     status: rascunho
-    publico: false
   - id: tec_fuzzing
     nome: Fuzzing
     descricao: 'Envia entradas inválidas ou mutações de entradas válidas para encontrar travamento, exceção não tratada, consumo excessivo e falha de segurança.'
@@ -2509,7 +2359,6 @@ tecnicas:
     - Converta o achado em teste de regressão
     resultado_esperado: Corpus, falhas reproduzíveis e correções com teste.
     status: rascunho
-    publico: false
   - id: tec_chaos_engineering
     nome: Chaos engineering
     descricao: 'Introduz falhas controladas em ambiente semelhante à produção para validar hipótese de resiliência com raio de impacto limitado.'
@@ -2527,7 +2376,6 @@ tecnicas:
     - Registre o resultado e corrija a falha encontrada
     resultado_esperado: Hipótese confirmada ou refutada, com evidência e ação.
     status: rascunho
-    publico: false
   - id: tec_profiling_e_flame_graph
     nome: Profiling e flame graph
     descricao: 'Mede onde o tempo, a CPU ou a memória são gastos em execução e agrega as pilhas para mostrar o caminho quente.'
@@ -2545,7 +2393,6 @@ tecnicas:
     - Repita para confirmar o ganho
     resultado_esperado: Gargalo priorizado com medida antes e depois.
     status: rascunho
-    publico: false
   - id: tec_trunk_based_development
     nome: Desenvolvimento em tronco
     glossario: true
@@ -2565,7 +2412,6 @@ tecnicas:
     - Remova o sinalizador depois da liberação
     resultado_esperado: Linha principal sempre integrável e liberações frequentes.
     status: rascunho
-    publico: false
   - id: tec_commits_convencionais
     nome: Commits convencionais
     descricao: 'Formato de mensagem que comunica tipo, escopo e impacto da mudança e permite changelog e versionamento automáticos.'
@@ -2583,7 +2429,6 @@ tecnicas:
     - Conecte a mudança ao versionamento semântico
     resultado_esperado: Histórico consistente e release rastreável.
     status: rascunho
-    publico: false
   - id: tec_atestacao_de_cadeia_de_suprimentos
     nome: Atestação de cadeia de suprimentos
     descricao: 'Produz prova de origem e integridade do artefato: quem construiu, de qual commit, com quais dependências e se houve alteração.'
@@ -2601,7 +2446,6 @@ tecnicas:
     - Guarde a evidência e revise a política
     resultado_esperado: Artefato verificável e política de adoção aplicada.
     status: rascunho
-    publico: false
   - id: tec_gestao_de_superficie_de_ataque
     nome: Gestão de superfície de ataque
     descricao: 'Mantém inventário contínuo do que está exposto, com dono e prioridade de risco, em vez de descobrir a exposição no incidente.'
@@ -2619,7 +2463,6 @@ tecnicas:
     - Monitore regressão e reavalie periodicamente
     resultado_esperado: Inventário com dono e exposição reduzida.
     status: rascunho
-    publico: false
   - id: tec_contrato_de_dados
     nome: Contrato de dados
     descricao: 'Acordo explícito sobre schema, semântica, qualidade e evolução do dado entre quem produz e quem consome.'
@@ -2637,7 +2480,6 @@ tecnicas:
     - Anuncie quebra e mantenha janela de compatibilidade
     resultado_esperado: Contrato versionado, validado e com dono.
     status: rascunho
-    publico: false
   - id: tec_platform_engineering
     nome: Platform engineering
     descricao: 'Trata a plataforma interna como produto, com caminho padrão, autoatendimento, documentação e métrica de experiência.'
@@ -2656,7 +2498,6 @@ tecnicas:
     resultado_esperado: Tempo de entrega menor e autonomia com guardrails.
     fonte_ids: [team_topologies]
     status: rascunho
-    publico: false
   - id: tec_metricas_dora_e_fluxo
     nome: Métricas de entrega e fluxo
     descricao: 'Quatro métricas de entrega e métricas de fluxo para achar a restrição do sistema e acompanhar tendência, sem virar ranking entre times.'
@@ -2680,7 +2521,6 @@ tecnicas:
     resultado_esperado: Tendência visível e uma melhoria por ciclo.
     fonte_ids: [kanban_guide, kanban_guide_flow]
     status: rascunho
-    publico: false
   - id: tec_testing_trophy
     nome: Testing trophy
     descricao: 'Distribui o esforço de teste com mais integração e menos unidade que a pirâmide, priorizando confiança no comportamento real.'
@@ -2698,7 +2538,6 @@ tecnicas:
     - Meça confiança e tempo de feedback, não quantidade
     resultado_esperado: Suíte que pega falha de integração sem ficar lenta demais.
     status: rascunho
-    publico: false
   - id: tec_atdd
     nome: ATDD
     descricao: 'Acceptance Test-Driven Development: negócio, desenvolvimento e QA escrevem juntos o critério de aceite executável antes de implementar.'
@@ -2716,7 +2555,6 @@ tecnicas:
     - Revise o cenário quando a regra mudar
     resultado_esperado: Critério de aceite executável e entendimento compartilhado antes do código.
     status: rascunho
-    publico: false
   - id: tec_risk_based_testing
     nome: Teste baseado em risco
     descricao: 'Prioriza o esforço de teste pelo impacto e pela probabilidade de falha, em vez de cobrir tudo com a mesma profundidade.'
@@ -2735,7 +2573,6 @@ tecnicas:
     resultado_esperado: Cobertura proporcional ao risco, com lacuna explícita.
     fonte_ids: [istqb_ctfl]
     status: rascunho
-    publico: false
   - id: tec_equivalence_partitioning
     nome: Partição de equivalência
     descricao: 'Agrupa entradas que devem produzir o mesmo comportamento e testa uma representante de cada grupo.'
@@ -2754,7 +2591,6 @@ tecnicas:
     resultado_esperado: Menos casos com cobertura explícita das classes.
     fonte_ids: [istqb_ctfl]
     status: rascunho
-    publico: false
   - id: tec_boundary_value_analysis
     nome: Análise de valor de fronteira
     descricao: 'Testa o limite de uma faixa e os valores vizinhos, onde a regra costuma mudar de comportamento.'
@@ -2773,7 +2609,6 @@ tecnicas:
     resultado_esperado: Defeito de fronteira detectado antes da produção.
     fonte_ids: [istqb_ctfl]
     status: rascunho
-    publico: false
   - id: tec_pairwise_testing
     nome: Teste pairwise
     descricao: 'Combina pares de parâmetros para reduzir o número de casos e ainda cobrir a interação mais provável.'
@@ -2791,7 +2626,6 @@ tecnicas:
     - Registre o que não foi coberto
     resultado_esperado: Cobertura de pares com custo controlado.
     status: rascunho
-    publico: false
   - id: tec_soak_testing
     nome: Teste de soak
     descricao: 'Mantém carga moderada por um período longo para encontrar vazamento, degradação e falha que só aparece com o tempo.'
@@ -2809,7 +2643,6 @@ tecnicas:
     - Investigue tendência, não só erro
     resultado_esperado: Vazamento ou degradação identificado com evidência.
     status: rascunho
-    publico: false
   - id: tec_spike_testing
     nome: Teste de pico
     descricao: 'Aplica aumento súbito de carga para validar elasticidade, fila, timeout e recuperação.'
@@ -2827,7 +2660,6 @@ tecnicas:
     - Ajuste limite e capacidade
     resultado_esperado: Comportamento no pico conhecido e protegido.
     status: rascunho
-    publico: false
   - id: tec_blue_green
     nome: Blue-green
     descricao: 'Mantém dois ambientes equivalentes e troca o tráfego de um para o outro, com rollback rápido.'
@@ -2845,7 +2677,6 @@ tecnicas:
     - Mantenha o ambiente antigo para rollback
     resultado_esperado: Liberação com reversão rápida e risco controlado.
     status: rascunho
-    publico: false
   - id: tec_rolling_deploy
     nome: Rolling deploy
     descricao: 'Substitui instâncias aos poucos, mantendo parte da capacidade antiga enquanto a nova entra.'
@@ -2863,7 +2694,6 @@ tecnicas:
     - Pare e reverta se a taxa subir
     resultado_esperado: Atualização sem queda perceptível.
     status: rascunho
-    publico: false
   - id: tec_shadow_traffic
     nome: Shadow traffic
     descricao: 'Duplica o tráfego real para a versão nova sem devolver a resposta ao usuário, para comparar comportamento e desempenho.'
@@ -2881,7 +2711,6 @@ tecnicas:
     - Decida com base na diferença
     resultado_esperado: Versão nova validada com tráfego real e sem risco ao usuário.
     status: rascunho
-    publico: false
   - id: tec_dark_launch
     nome: Dark launch
     descricao: 'Entrega o código desligado por sinalizador e ativa a funcionalidade de forma gradual para o público.'
@@ -2899,7 +2728,6 @@ tecnicas:
     - Remova o sinalizador após estabilizar
     resultado_esperado: Liberação controlada e reversível.
     status: rascunho
-    publico: false
   - id: tec_release_train
     nome: Release train
     descricao: 'Estabelece uma cadência fixa de liberação, e o escopo entra se estiver pronto ou espera a próxima janela.'
@@ -2918,7 +2746,6 @@ tecnicas:
     resultado_esperado: Liberação previsível com escopo claro.
     fonte_ids: [safe_framework]
     status: rascunho
-    publico: false
   - id: tec_tech_radar
     nome: Tech radar
     descricao: 'Classifica tecnologias em adotar, testar, avaliar e evitar, com movimento e justificativa ao longo do tempo.'
@@ -2936,7 +2763,6 @@ tecnicas:
     - Comunique mudança e impacto
     resultado_esperado: Decisão tecnológica visível e revisável.
     status: rascunho
-    publico: false
   - id: tec_architecture_fitness
     nome: Fitness function
     descricao: 'Teste automatizado que verifica um atributo da arquitetura, como acoplamento, dependência, latência ou conformidade.'
@@ -2954,7 +2780,6 @@ tecnicas:
     - Revise o limite quando a arquitetura evoluir
     resultado_esperado: Propriedade arquitetural protegida por teste.
     status: rascunho
-    publico: false
   - id: tec_evolutionary_architecture
     nome: Arquitetura evolutiva
     descricao: 'Projeta a arquitetura para mudar em passos pequenos, guiada por fitness functions e evidência de uso.'
@@ -2972,7 +2797,6 @@ tecnicas:
     - Reavalie a decisão com dado
     resultado_esperado: Arquitetura que evolui sem big bang.
     status: rascunho
-    publico: false
   - id: tec_rice
     nome: RICE
     descricao: 'Prioriza por alcance, impacto, confiança e esforço, com pontuação explícita e premissas visíveis.'
@@ -2990,7 +2814,6 @@ tecnicas:
     - Compare e revise após entrega
     resultado_esperado: Prioridade comparável e premissa explícita.
     status: rascunho
-    publico: false
   - id: tec_story_mapping
     nome: Story mapping
     descricao: 'Organiza histórias ao longo da jornada do usuário e corta fatias de release que entregam valor de ponta a ponta.'
@@ -3008,7 +2831,6 @@ tecnicas:
     - Priorize a fatia que entrega valor
     resultado_esperado: Release com escopo coerente e valor de ponta a ponta.
     status: rascunho
-    publico: false
   - id: tec_opportunity_solution_tree
     nome: Árvore de oportunidade e solução
     descricao: 'Conecta resultado desejado, oportunidade, solução e experimento, para não começar pela solução.'
@@ -3027,7 +2849,6 @@ tecnicas:
     resultado_esperado: Solução conectada a resultado e oportunidade.
     fonte_ids: [producttalk_arvore]
     status: rascunho
-    publico: false
   - id: tec_entrevista_com_usuario
     nome: Entrevista com pessoa usuária
     descricao: "Conversa com roteiro curto em que quem usa conta o que fez da última vez, para o time entender o problema antes da solução."
@@ -3046,7 +2867,6 @@ tecnicas:
     resultado_esperado: "Oportunidades escritas com o fato que as sustenta, prontas para comparar."
     fonte_ids: [nng_entrevistas, producttalk_descoberta]
     status: rascunho
-    publico: false
     exemplo: "Me conte a última vez que comprou de novo do mesmo criador. A pessoa abriu o e-mail antigo para achar o cupom."
   - id: tec_teste_de_usabilidade
     nome: Teste de usabilidade
@@ -3066,7 +2886,6 @@ tecnicas:
     resultado_esperado: "Lista de problemas por gravidade, com o ajuste de cada um."
     fonte_ids: [nng_teste_de_usabilidade]
     status: rascunho
-    publico: false
     exemplo: "5 pessoas tentam aplicar o cupom no protótipo; 3 procuram o campo depois do pagamento. O campo muda de lugar."
   - id: tec_criterio_de_parada
     nome: Critério de parada
@@ -3083,7 +2902,6 @@ tecnicas:
     - "No fim da janela, compare e decida; não mude o limiar depois de ver o número"
     resultado_esperado: "Decisão tomada pelo combinado, e não pelo apego ao que já foi feito."
     status: rascunho
-    publico: false
     exemplo: "Recompra de 20% ou mais: segue. De 18,5% a 20%: iterar. Abaixo disso em 4 semanas: rever a hipótese ou encerrar."
   - id: tec_guardrail_metrics
     nome: Métricas de guardrail
@@ -3102,7 +2920,6 @@ tecnicas:
     - Pare o experimento se o guardrail estourar
     resultado_esperado: Ganho sem degradar o que não podia piorar.
     status: rascunho
-    publico: false
   - id: tec_data_lineage
     nome: Linhagem de dados
     descricao: 'Rastreia origem, transformação e consumo do dado, para responder impacto, qualidade e origem de uma métrica.'
@@ -3120,7 +2937,6 @@ tecnicas:
     - Use para análise de impacto
     resultado_esperado: Impacto de mudança visível antes de quebrar consumo.
     status: rascunho
-    publico: false
   - id: tec_triagem
     nome: Triagem
     glossario: true
@@ -3141,7 +2957,6 @@ tecnicas:
     resultado_esperado: Cada relato com gravidade, responsável e próximo passo.
     exemplo: "Chegam cinco relatos de lentidão. A triagem descobre que quatro são o mesmo problema, junta os quatro e passa para quem cuida do banco."
     status: rascunho
-    publico: false
   - id: tec_analise_de_causa_raiz
     nome: Análise de causa raiz
     glossario: true
@@ -3163,7 +2978,6 @@ tecnicas:
     resultado_esperado: Causas confirmadas por evidência e uma ação com dono para cada uma.
     exemplo: "O serviço caiu porque o disco encheu. O disco encheu porque os registros não eram apagados, e ninguém viu porque não havia alerta. A correção limpa os registros e cria o alerta."
     status: rascunho
-    publico: false
 
 padroes: []
 

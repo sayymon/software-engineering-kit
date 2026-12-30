@@ -16,7 +16,6 @@ quando_evitar:
   - Remoção de arestas ou divisão de conjuntos é necessária (a estrutura só funde)
   - A consulta exige listar os membros de cada conjunto com frequência
 status: rascunho
-publico: false
 fontes:
   - id: algs4_uf
     tipo: artigo

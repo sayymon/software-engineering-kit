@@ -16,7 +16,6 @@ quando_evitar:
   - É necessário percorrer as chaves em ordem (prefira árvore balanceada)
   - Chaves com hash fraco ou adversarial podem degradar para O(n)
 status: rascunho
-publico: false
 familia: associativa
 operacoes:
   - nome: busca

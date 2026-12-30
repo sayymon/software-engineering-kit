@@ -6,7 +6,6 @@ descricao: Substitui o dado sensível por um identificador sem significado, com 
 fonte_ids:
 - owasp_privacy
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 tradeoffs:
   - "Ganha: a maioria dos sistemas deixa de guardar o dado real; paga: um cofre essencial para operar"

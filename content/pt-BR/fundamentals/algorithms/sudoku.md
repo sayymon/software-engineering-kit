@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Problemas grandes de restrições (use solvers SAT ou CP)
 status: rascunho
-publico: false
 area: backtracking
 subarea: satisfação de restrições
 classeDoAlgoritmo: backtracking / satisfação de restrições

@@ -1,6 +1,6 @@
 # Requirements: sessão editorial
 
-Estado: ativa desde 2026-12-29. O relatório, o critério, a trava e o selo existem. Faltam os lotes de revisão e a limpeza de `publico`.
+Estado: ativa desde 2026-12-29. O relatório, o critério, a trava e o selo existem. A limpeza de `publico` saiu em 2026-12-30. Faltam os lotes de revisão.
 
 Aberta em 2026-12-04 a partir da avaliação holística por papel (`docs/registros/reviews/avaliacao-holistica-por-papel.md`, problema 3 e item 5 da direção do dono): "sessão editorial para migrar para publicado o que já não é rascunho".
 

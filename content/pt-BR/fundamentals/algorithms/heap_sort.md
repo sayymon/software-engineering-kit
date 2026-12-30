@@ -15,7 +15,6 @@ quando_evitar:
   - Estabilidade é requisito
   - Entradas grandes em que a localidade de cache decide o tempo
 status: rascunho
-publico: false
 area: ordenacao
 subarea: baseada em heap
 classeDoAlgoritmo: ordenação / baseada em heap

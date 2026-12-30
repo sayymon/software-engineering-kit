@@ -10,7 +10,6 @@ quando_usar:
 quando_evitar:
 - Como lista de conformidade a marcar por inteiro.
 status: rascunho
-publico: false
 fonte_ids:
 - mitre_attack_site
 fontes:

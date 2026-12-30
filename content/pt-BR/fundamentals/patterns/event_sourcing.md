@@ -18,7 +18,6 @@ quando_evitar:
   - Domínios simples de CRUD
   - Dados com exigência de apagamento (LGPD) sem estratégia de crypto-shredding
 status: rascunho
-publico: false
 fontes:
   - id: ms_event_sourcing
     tipo: artigo

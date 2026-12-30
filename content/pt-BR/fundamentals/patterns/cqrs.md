@@ -18,7 +18,6 @@ quando_evitar:
   - CRUD simples, em que o modelo único resolve
   - Equipes sem maturidade para lidar com consistência eventual entre os lados
 status: rascunho
-publico: false
 fontes:
   - id: ms_cqrs
     tipo: artigo

@@ -3,7 +3,6 @@ id: cpo
 tipo: cargo
 nome: CPO (diretor executivo de produto)
 descricao: Responde por produto, design e pesquisa no nível executivo.
-publico: false
 trilha: produto
 nomesDeMercado:
 - Diretor executivo de produto

@@ -19,7 +19,6 @@ quando_evitar:
   - Tarefas de baixo risco em alto volume, em que a aprovação vira gargalo
   - Fluxos em que a latência humana inviabiliza o caso de uso
 status: rascunho
-publico: false
 fontes:
   - id: langgraph_hitl
     tipo: artigo

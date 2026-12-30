@@ -2,7 +2,6 @@ id: competencia_seguranca
 tipo: competencia
 nome: "Segurança: meia-vida ~5 anos"
 descricao: "Os princípios duram; os ataques e as ferramentas mudam. Aprenda a pensar como quem ataca para construir como quem defende."
-publico: false
 area: "Segurança: meia-vida ~5 anos"
 meiaVida: ~5 anos
 estudo: "Comece pelos princípios e pratique só em ambiente seu ou autorizado. Para fixar: [[estudo_de_tecnologia|Como estudar tecnologia sem esquecer]]."

@@ -18,7 +18,6 @@ quando_evitar:
   - Aplicações pequenas ou de curta vida
   - Quando a equipe ainda não domina a separação de camadas e a cerimônia atrasa a entrega
 status: rascunho
-publico: false
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"

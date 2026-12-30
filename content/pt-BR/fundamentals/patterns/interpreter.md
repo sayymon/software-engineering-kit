@@ -18,7 +18,6 @@ quando_evitar:
   - Gramáticas complexas, em que geradores de parser são mais adequados
   - Quando regras simples cabem em configuração declarativa
 status: rascunho
-publico: false
 fontes:
   - id: gof_interpreter
     tipo: artigo

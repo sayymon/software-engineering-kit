@@ -17,7 +17,6 @@ quando_evitar:
   - Quando o cliente precisa de acesso fino às partes
   - Quando a fachada vira um deus-objeto com toda a lógica
 status: rascunho
-publico: false
 fontes:
   - id: gof_facade
     tipo: artigo

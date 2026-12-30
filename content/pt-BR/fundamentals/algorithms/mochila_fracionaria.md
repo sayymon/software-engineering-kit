@@ -13,7 +13,6 @@ quando_usar:
 quando_evitar:
   - Itens indivisíveis (use a mochila 0/1)
 status: rascunho
-publico: false
 area: guloso
 subarea: otimização com capacidade
 classeDoAlgoritmo: algoritmos gulosos / otimização com capacidade

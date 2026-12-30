@@ -3,7 +3,6 @@ id: engenheiro_fullstack
 tipo: cargo
 nome: Desenvolvedor full stack
 descricao: Atua de ponta a ponta, do front-end ao back-end.
-publico: false
 trilha: engenharia
 nomesDeMercado:
 - Desenvolvedor full stack

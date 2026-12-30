@@ -25,10 +25,6 @@
       "type": "string",
       "minLength": 1
     },
-    "publico": {
-      "default": false,
-      "type": "boolean"
-    },
     "fontes": {
       "type": "array",
       "items": {

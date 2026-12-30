@@ -4,7 +4,7 @@
 
 Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 
-## Ativa (9)
+## Ativa (8)
 
 | Spec | Detalhe |
 |---|---|
@@ -14,9 +14,8 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [plugin-para-agentes](plugin-para-agentes/) | desde 2026-12-26, aprovada pelo dono. As skills `clarify-demand` e `run-demand` existem e passaram num ensaio de uma execução por caso (18 de 18, em 2026-12-27); faltam a rodada completa dos evals pelo dono (tarefas 3 e 11) e a publicação. |
 | [recomendacao-e-selos](recomendacao-e-selos/) | A fase 1 (selos fora da tela) saiu em 2026-12-07; o relatório, os critérios, a lista de revisores e a licença do radar, em 2026-12-29. As tarefas 2.3, 2.4, 3.2, 3.4 e 4.x voltam ao dono. |
 | [seo-e-indexacao](seo-e-indexacao/) | desde 2026-12-25, a pedido do dono. Separa o item "SEO" da spec `monetizacao-e-divulgacao`, porque a indexação demora e não depende do patrocínio. |
-| [sessao-editorial](sessao-editorial/) | desde 2026-12-29. O relatório, o critério, a trava e o selo existem. Faltam os lotes de revisão e a limpeza de `publico`. |
+| [sessao-editorial](sessao-editorial/) | desde 2026-12-29. O relatório, o critério, a trava e o selo existem. A limpeza de `publico` saiu em 2026-12-30. Faltam os lotes de revisão. |
 | [simulador-de-demandas](simulador-de-demandas/) | desde 2026-12-29, por ideia do dono, com o design aprovado no mesmo dia (decisões 1 a 12). O registro de feedback é a primeira entrega. A segunda parte de `variantes-e-fluxos-3d`, que vinha antes, já está na `main`. |
-| [variantes-e-fluxos-3d](variantes-e-fluxos-3d/) | desde 2026-12-27, por ideia do dono (decisões 1 a 25). A primeira parte (menu lateral e link compartilhável) está na main desde 2026-12-28; a segunda (variantes por deltas na feature) foi entregue em 2026-12-29. No mesmo dia, bug e mais seis demandas ganharam variantes. Faltam 12 demandas e a visão 3D. |
 
 ## Rascunho (11)
 
@@ -40,7 +39,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 |---|---|
 | [precos-revisao-dos-mecanismos](precos-revisao-dos-mecanismos/) | A fase exploratória terminou em 2026-12-29 (`docs/registros/reviews/precos-exploracao.md`) e espera a revisão do dono sobre a unidade, a completude e o custo à parte. |
 
-## Concluída (41)
+## Concluída (42)
 
 | Spec | Detalhe |
 |---|---|
@@ -85,6 +84,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [servidor-mcp](servidor-mcp/) | em 2026-12-13 a pedido do dono, com a primeira rodada dos evals com modelo na dívida DT-38. Ativa desde 2026-12-08, aprovada pelo dono (pacote `sek-mcp`). Rascunho em 2026-12-03, decidido pelo dono como direção no ADR 0012. Em 2026-12-08 o dono decidiu distribuição (npm, pela release) e idiomas (pt-BR e en), e depois trocou a leitura pela tag por uma cópia local baixada sob demanda, com ferramenta de sincronização, nomes em inglês, uma ferramenta para sugerir enriquecer o kit por issue ou PR e convite para dar estrela no repositório; design e tarefas para revisão. Em 2026-12-08, depois das tarefas 1 a 6, o dono ampliou o escopo: o servidor guia qualquer demanda pelo perfil de quem usa, com dicas de economia, assume papéis para simular ritos, conversas e entrevistas, afere proficiência de forma interativa e ganha uma página no site, ao lado do Ecossistema 3D (escopos 9 a 13). |
 | [telas-largas](telas-largas/) | em 2026-12-01 (PR #25, v2.2.0). Aprovada em 2026-11-30 com tipografia fluida, som gerado + rádio e as três melhorias visuais. |
 | [testes-por-area](testes-por-area/) | em 2026-11-29 (PR #17). |
+| [variantes-e-fluxos-3d](variantes-e-fluxos-3d/) | em 2026-12-30 (ativa desde 2026-12-27, por ideia do dono, decisões 1 a 25). A primeira parte (menu lateral e link compartilhável) está na main desde 2026-12-28; a segunda (variantes por deltas na feature) foi entregue em 2026-12-29. No mesmo dia, bug e mais seis demandas ganharam variantes. A visão 3D saiu na 2.19.0, em 2026-12-30, e virou o padrão das demandas por decisão do dono. As variantes das outras 12 demandas foram analisadas em 2026-12-29. A medição do 3D num celular real fica na dívida DT-46. |
 
 ## Superada (3)
 

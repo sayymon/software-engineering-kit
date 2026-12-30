@@ -17,7 +17,6 @@ quando_evitar:
   - Quando o volume de objetos é pequeno
   - Quando o estado extrínseco é tão grande que anula o ganho
 status: rascunho
-publico: false
 fontes:
   - id: gof_flyweight
     tipo: artigo

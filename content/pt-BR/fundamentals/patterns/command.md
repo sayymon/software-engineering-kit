@@ -18,7 +18,6 @@ quando_evitar:
   - Chamadas simples sem necessidade de histórico ou fila
   - Quando funções de primeira classe resolvem sem objetos de comando
 status: rascunho
-publico: false
 fontes:
   - id: gof_command
     tipo: artigo

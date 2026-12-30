@@ -16,7 +16,6 @@ quando_evitar:
   - Poucas chaves longas e sem prefixos em comum (a hash costuma bastar)
   - Alfabetos enormes sem compressão (memória por nó cresce)
 status: rascunho
-publico: false
 familia: arvore
 operacoes:
   - nome: inserção

@@ -13,7 +13,6 @@ quando_usar:
 quando_evitar:
   - "Como sinônimo de cargo; o cargo é do contrato, e o papel é do trabalho"
 status: rascunho
-publico: false
 fonte_ids:
   - nist_role
 fontes:

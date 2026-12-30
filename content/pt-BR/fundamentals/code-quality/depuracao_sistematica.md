@@ -11,7 +11,6 @@ quando_evitar:
   - Durante um incidente em curso, antes de conter o dano; primeiro reduza o impacto.
   - Quando a mensagem de erro já aponta a linha e a causa.
 status: rascunho
-publico: false
 fonte_ids:
   - sre_book_troubleshooting
 dataVerificacao: 2026-12-29

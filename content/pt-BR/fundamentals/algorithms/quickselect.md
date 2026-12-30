@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Várias consultas de posição sobre os mesmos dados (ordene uma vez)
 status: rascunho
-publico: false
 area: divisao-e-conquista
 subarea: seleção
 classeDoAlgoritmo: divisão e conquista / seleção

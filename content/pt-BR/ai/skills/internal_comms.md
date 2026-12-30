@@ -41,7 +41,6 @@ fontes:
 fonte_ids:
   - skill_internal_comms
 status: rascunho
-publico: true
 aliases:
   - internal-comms
 tags:

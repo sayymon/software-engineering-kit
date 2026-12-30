@@ -16,7 +16,6 @@ quando_evitar:
   - Acesso aleatório pelo meio é frequente
   - Apenas uma ponta é usada (pilha ou fila bastam)
 status: rascunho
-publico: false
 familia: linear
 operacoes:
   - nome: inserir nas pontas

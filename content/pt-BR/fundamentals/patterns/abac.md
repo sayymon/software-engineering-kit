@@ -17,7 +17,6 @@ quando_evitar:
   - Sistemas pequenos com papéis estáveis e regras simples
   - Políticas sem atributos confiáveis, atualizados e auditáveis
 status: rascunho
-publico: false
 fontes:
   - id: nist_abac
     tipo: artigo

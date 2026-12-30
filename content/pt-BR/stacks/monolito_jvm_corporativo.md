@@ -17,7 +17,6 @@ quando_evitar:
   - Time sem experiência em JVM ou que já vive em outra linguagem.
   - Escala a partir de zero sensível ao tempo de partida, em que a comparação com a stack serverless decide a escolha.
 status: rascunho
-publico: false
 fontes:
   - id: maven_welcome
     tipo: artigo

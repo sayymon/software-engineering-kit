@@ -40,7 +40,6 @@ fontes:
 fonte_ids:
   - skill_superpowers_brainstorming
 status: rascunho
-publico: true
 aliases:
   - superpowers:brainstorming
 tags:

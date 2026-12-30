@@ -6,7 +6,6 @@ descricao: Verifica entradas conforme o contexto esperado antes de processá-las
 fonte_ids:
   - owasp_secure_coding
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 tradeoffs:
   - "Ganha: entrada malformada para na borda; paga: regras para manter junto com cada contrato"

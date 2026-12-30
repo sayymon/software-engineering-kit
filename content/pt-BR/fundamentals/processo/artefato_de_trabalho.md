@@ -13,7 +13,6 @@ quando_usar:
 quando_evitar:
   - "Para produzir um documento que ninguém vai ler"
 status: rascunho
-publico: false
 fonte_ids:
   - nist_artifact
 fontes:

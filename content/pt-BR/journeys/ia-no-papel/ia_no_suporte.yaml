@@ -3,7 +3,6 @@ id: ia_no_suporte
 tipo: ia_no_papel
 nome: "IA no trabalho de Suporte"
 descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem atende e comunica com usuários."
-publico: false
 papel: suporte
 verificado_em: '2026-12-11'
 tarefas:

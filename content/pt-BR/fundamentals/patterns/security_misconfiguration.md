@@ -6,7 +6,6 @@ descricao: Configuração padrão, permissiva ou inconsistente amplia a superfí
 fonte_ids:
   - owasp_top10
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 dataVerificacao: 2026-11-28
 tags:

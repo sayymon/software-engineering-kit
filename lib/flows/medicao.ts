@@ -12,7 +12,7 @@ export type MedicaoDemanda = {
   nos: number;
   tarefas: number;
   gates: number;
-  tarefasPublicas: number;
+  tarefasPublicadas: number;
   /** Tasks whose playbook has a `resumo`, and those whose `resumo` starts with "Objetivo:". */
   comResumo: number;
   comObjetivo: number;
@@ -61,6 +61,7 @@ export function medirFluxos(doc: GuideDoc): MedicaoDemanda[] {
   const nos = lista(doc.decisoes) as GuideDoc[];
 
   const porDemanda = new Map<string, GuideDoc[]>();
+  const publicadas = new Set((lista(doc.demandas) as GuideDoc[]).filter((d) => d.status === 'publicado').map((d) => d.id));
   for (const d of lista(doc.demandas) as Array<{ id: string }>) porDemanda.set(d.id, []);
   for (const n of nos) {
     const d = demandaDaRaia.get(n.raia);
@@ -73,7 +74,7 @@ export function medirFluxos(doc: GuideDoc): MedicaoDemanda[] {
       nos: doDemanda.length,
       tarefas: 0,
       gates: 0,
-      tarefasPublicas: 0,
+      tarefasPublicadas: 0,
       comResumo: 0,
       comObjetivo: 0,
       comFazer: 0,
@@ -119,7 +120,7 @@ export function medirFluxos(doc: GuideDoc): MedicaoDemanda[] {
       }
       if (n.tipo !== 'tarefa') continue;
       m.tarefas++;
-      if (n.publico) m.tarefasPublicas++;
+      if (publicadas.has(demanda)) m.tarefasPublicadas++; // a task has the editorial state of its demand
       const subs = lista(n.subtarefas) as GuideDoc[];
       m.subtarefas += subs.length;
       if (subs.length) m.tarefasComSubtarefas++;

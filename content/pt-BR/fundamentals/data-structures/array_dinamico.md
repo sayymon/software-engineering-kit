@@ -16,7 +16,6 @@ quando_evitar:
   - Latência máxima por operação precisa ser limitada (a realocação gera picos de O(n))
   - Inserções e remoções no início ou no meio são frequentes
 status: rascunho
-publico: false
 familia: linear
 operacoes:
   - nome: acesso por índice

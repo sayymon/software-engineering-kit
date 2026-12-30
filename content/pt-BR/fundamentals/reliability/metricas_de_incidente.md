@@ -17,7 +17,6 @@ quando_evitar:
   - "Para comparar times ou premiar pessoas"
   - "Com poucos incidentes; a média de três casos diz pouco"
 status: rascunho
-publico: false
 fonte_ids:
   - sre_metricas
 fontes:

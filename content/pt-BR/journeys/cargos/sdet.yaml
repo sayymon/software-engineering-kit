@@ -4,7 +4,6 @@ tipo: cargo
 nome: SDET (engenheiro de software em teste)
 descricao: Escreve código de automação de testes e ferramentas de qualidade. Algumas empresas trocaram o título por engenheiro de software com
   foco em qualidade.
-publico: false
 trilha: qualidade
 nomesDeMercado:
 - Engenheiro de software em teste

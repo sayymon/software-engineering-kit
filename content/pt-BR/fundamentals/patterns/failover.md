@@ -20,7 +20,6 @@ quando_evitar:
   - Componentes não críticos, em que degradar graciosamente basta
   - Quando o custo da redundância supera o custo da indisponibilidade
 status: rascunho
-publico: false
 categorias:
   - "[[gateway_api_service_mesh|Gateway de API]]"
   - "[[malha_de_servicos|Service mesh]]"

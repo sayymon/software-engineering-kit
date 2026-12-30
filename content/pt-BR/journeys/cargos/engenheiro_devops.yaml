@@ -3,7 +3,6 @@ id: engenheiro_devops
 tipo: cargo
 nome: Engenheiro DevOps
 descricao: Automatiza build, entrega, infraestrutura como código e operação.
-publico: false
 trilha: infraestrutura
 nomesDeMercado:
 - Engenheiro DevOps

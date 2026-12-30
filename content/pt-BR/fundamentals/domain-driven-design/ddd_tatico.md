@@ -12,7 +12,6 @@ quando_evitar:
   - CRUD simples em que o modelo anêmico resolve
   - Time sem acesso a especialista de domínio para validar o vocabulário
 status: rascunho
-publico: false
 fonte_ids:
   - evans_ddd
 fontes:

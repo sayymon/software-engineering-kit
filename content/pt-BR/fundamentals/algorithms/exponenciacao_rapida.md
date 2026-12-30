@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Expoentes minúsculos (multiplicação direta)
 status: rascunho
-publico: false
 area: divisao-e-conquista
 subarea: aritmética
 classeDoAlgoritmo: divisão e conquista / aritmética

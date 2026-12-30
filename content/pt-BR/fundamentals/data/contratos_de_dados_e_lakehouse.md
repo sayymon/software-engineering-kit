@@ -12,7 +12,6 @@ quando_evitar:
   - Análise descartável de uma fonte única
   - Contrato sem dono e sem validação automática
 status: rascunho
-publico: false
 fonte_ids:
   - datacontract
   - lakehouse_paper

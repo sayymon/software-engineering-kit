@@ -14,7 +14,6 @@ fonte_ids:
   - anthropic_agents
   - owasp_llm_top10
 status: rascunho
-publico: false
 raias:
   - id: bot_orq
     nome: Orquestração do bot

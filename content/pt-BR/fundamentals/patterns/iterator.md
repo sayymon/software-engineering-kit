@@ -18,7 +18,6 @@ quando_evitar:
   - Coleções simples já cobertas por laços da linguagem
   - Quando a iteração precisa de acesso aleatório
 status: rascunho
-publico: false
 fontes:
   - id: gof_iterator
     tipo: artigo

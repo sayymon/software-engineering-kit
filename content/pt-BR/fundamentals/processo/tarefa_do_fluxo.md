@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - "Para detalhar cada clique; o passo a passo cabe numa lista dentro da tarefa"
 status: rascunho
-publico: false
 fonte_ids:
   - omg_bpmn
   - bpmn_primer

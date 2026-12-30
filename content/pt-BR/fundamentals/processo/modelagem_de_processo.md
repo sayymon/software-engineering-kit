@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - "Para um processo que muda toda semana; espere ele se firmar"
 status: rascunho
-publico: false
 fonte_ids:
   - omg_bpmn
   - bpmn_primer

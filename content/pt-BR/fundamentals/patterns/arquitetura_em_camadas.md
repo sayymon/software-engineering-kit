@@ -19,7 +19,6 @@ quando_evitar:
   - Domínios ricos com muitas regras, em que Hexagonal ou Clean separam melhor o núcleo
   - Casos em que as camadas viram apenas repasse de chamadas
 status: rascunho
-publico: false
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"

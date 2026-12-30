@@ -23,7 +23,6 @@ corrigidoPor:
   - "[[change_data_capture|Change Data Capture]]"
   - "[[inbox_idempotent_consumer|Idempotência]]"
 status: rascunho
-publico: false
 fonte_ids:
   - ms_outbox
 fontes:

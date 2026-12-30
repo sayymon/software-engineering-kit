@@ -11,7 +11,6 @@ quando_evitar:
   - Para processar linha a linha na aplicação o que o banco faz melhor em conjunto.
   - Como primeira resposta à lentidão; veja antes o plano da consulta.
 status: rascunho
-publico: false
 fonte_ids:
   - owasp_sqli
   - sql_expressoes_de_tabela

@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Menor caminho (use BFS ou Dijkstra)
 status: rascunho
-publico: false
 area: grafos
 subarea: travessia
 classeDoAlgoritmo: grafos / travessia

@@ -27,7 +27,6 @@ corrigidoPor:
   - "[[circuit_breaker|Circuit Breaker]]"
   - "[[bulkhead|Bulkhead]]"
 status: rascunho
-publico: false
 fonte_ids:
   - dotnet_comunicacao
   - azure_comunicacao_entre_servicos

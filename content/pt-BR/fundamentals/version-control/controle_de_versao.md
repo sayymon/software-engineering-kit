@@ -11,7 +11,6 @@ quando_evitar:
   - Como cópia de segurança de arquivos grandes e gerados; guarde o que gera o arquivo, não o arquivo.
   - Para guardar senha, chave ou dado pessoal; a história mantém o que foi apagado depois.
 status: rascunho
-publico: false
 fonte_ids:
   - pro_git
 fontes:

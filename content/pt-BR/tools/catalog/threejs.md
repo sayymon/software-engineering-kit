@@ -32,7 +32,6 @@ restricoes:
 dataVerificacao: '2026-11-24'
 licenca:
 - MIT
-publico: false
 tags:
 - ferramenta
 - web-3d

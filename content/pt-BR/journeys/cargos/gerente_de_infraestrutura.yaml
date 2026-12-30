@@ -3,7 +3,6 @@ id: gerente_de_infraestrutura
 tipo: cargo
 nome: Gerente ou coordenador de infraestrutura
 descricao: Lidera times de infraestrutura e operação.
-publico: false
 trilha: infraestrutura
 nomesDeMercado:
 - Gerente ou coordenador de infraestrutura

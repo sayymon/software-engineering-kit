@@ -6,7 +6,6 @@ descricao: Malware que se apresenta como software ou conteúdo legítimo para ob
 fonte_ids:
   - nist_trojan_horse
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 fontes:
   - id: nist_trojan_horse

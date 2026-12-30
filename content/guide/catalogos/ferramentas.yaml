@@ -11,7 +11,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_controle_de_versao
     nome: Controle de versão
     categoria_catalogo: controle_versao_colaboracao
@@ -20,7 +19,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: baixo
     status: rascunho
-    publico: false
   - id: cf_revisao_de_codigo
     nome: Revisão de código e pedidos de mudança
     categoria_catalogo: revisao_codigo_pr
@@ -29,7 +27,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_integracao_e_entrega_continuas
     nome: Integração e entrega contínuas
     categoria_catalogo: ci_cd_deploy
@@ -38,7 +35,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_testes_automatizados
     nome: Testes automatizados
     categoria_catalogo: frameworks_testes
@@ -47,7 +43,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: baixo
     status: rascunho
-    publico: false
   - id: cf_gestao_de_testes
     nome: Gestão e relatório de testes
     categoria_catalogo: gestao_de_testes
@@ -56,7 +51,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_teste_em_dispositivo_movel
     nome: Teste em dispositivo móvel
     categoria_catalogo: teste_movel
@@ -65,7 +59,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_evals_de_ia
     nome: Evals de IA
     categoria_catalogo: evals_observabilidade
@@ -74,7 +67,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_seguranca_de_codigo
     nome: Segurança do código
     categoria_catalogo: seguranca_codigo
@@ -83,7 +75,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_seguranca_de_dependencias
     nome: Segurança das dependências
     categoria_catalogo: sca_resposta_cve
@@ -92,7 +83,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_observabilidade
     nome: Observabilidade e monitoramento
     categoria_catalogo: observabilidade_apm
@@ -101,7 +91,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_analise_de_uso_do_produto
     nome: Análise de uso do produto
     categoria_catalogo: analytics_de_produto
@@ -110,7 +99,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_pesquisa_com_usuario
     nome: Pesquisa com usuário e teste de usabilidade
     categoria_catalogo: pesquisa_com_usuario
@@ -119,7 +107,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_gestao_de_produto
     nome: Gestão de produto e roadmap
     categoria_catalogo: gestao_de_produto
@@ -128,7 +115,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_adocao_no_produto
     nome: Adoção dentro do produto
     categoria_catalogo: adocao_no_produto
@@ -137,7 +123,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_sinalizadores_e_experimentos
     nome: Sinalizadores de funcionalidade e experimentos
     categoria_catalogo: feature_flags_experimentacao
@@ -146,7 +131,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_documentacao_e_diagramas
     nome: Documentação
     categoria_catalogo: documentacao_diagramas
@@ -155,7 +139,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: baixo
     status: rascunho
-    publico: false
   - id: cf_diagramas
     nome: Diagramas
     categoria_catalogo: diagramas
@@ -164,7 +147,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: baixo
     status: rascunho
-    publico: false
   - id: cf_base_de_conhecimento
     nome: Base de conhecimento do time
     categoria_catalogo: wiki_base_conhecimento
@@ -173,7 +155,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_comunicacao_da_equipe
     nome: Comunicação da equipe
     categoria_catalogo: comunicacao_equipe
@@ -182,7 +163,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_ide_e_editor
     nome: IDE e editor
     categoria_catalogo: ide_ia
@@ -191,7 +171,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: true
   - id: cf_agente_de_codigo
     nome: Agente de código
     categoria_catalogo: agente_codigo
@@ -200,7 +179,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: true
   - id: cf_instrucoes_de_agente
     nome: Instruções e contexto de agente
     categoria_catalogo: prompts_agentes_repos
@@ -209,7 +187,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: baixo
     status: rascunho
-    publico: true
   - id: cf_mcp_e_integracoes
     nome: Servidores MCP e integrações
     categoria_catalogo: mcp_integracoes
@@ -218,7 +195,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: medio
     status: rascunho
-    publico: true
   - id: cf_skills_de_agente
     nome: Skills e extensões de agente
     categoria_catalogo: colecoes_registros_skills
@@ -227,7 +203,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: medio
     status: rascunho
-    publico: true
   - id: cf_infraestrutura_como_codigo
     nome: Infraestrutura como código
     categoria_catalogo: infraestrutura_como_codigo
@@ -236,7 +211,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_containers_e_orquestracao
     nome: Containers e orquestração
     categoria_catalogo: containers_orquestracao
@@ -245,7 +219,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_seguranca_da_nuvem
     nome: Segurança da nuvem e da configuração
     categoria_catalogo: seguranca_nuvem
@@ -254,7 +227,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_custos_de_nuvem
     nome: Custos de nuvem
     categoria_catalogo: precos_custos_nuvem_ia
@@ -263,7 +235,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: baixo
     status: rascunho
-    publico: false
   - id: cf_gerenciamento_de_segredos
     nome: Gerenciamento de segredos
     categoria_catalogo: gerenciamento_de_segredos
@@ -272,7 +243,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_seguranca_ofensiva
     nome: Testes de intrusão e segurança ofensiva
     categoria_catalogo: seguranca_ofensiva
@@ -281,7 +251,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: baixo
     status: rascunho
-    publico: false
   - id: cf_gestao_de_incidentes
     nome: Gestão de incidentes e plantão
     categoria_catalogo: gestao_incidentes_on_call
@@ -290,7 +259,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_pagina_de_status
     nome: Página de status
     categoria_catalogo: status_incidentes
@@ -299,7 +267,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: baixo
     status: rascunho
-    publico: false
   - id: cf_testes_de_carga
     nome: Testes de carga e desempenho
     categoria_catalogo: testes_carga_desempenho
@@ -308,7 +275,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: baixo
     status: rascunho
-    publico: false
   - id: cf_testes_de_api_e_contrato
     nome: Testes de API e de contrato
     categoria_catalogo: testes_documentacao_apis
@@ -317,7 +283,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: baixo
     status: rascunho
-    publico: false
   - id: cf_migracao_de_banco
     nome: Migração de banco de dados
     categoria_catalogo: migracao_administracao_banco
@@ -326,7 +291,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_gateway_de_api
     nome: Gateway de API
     categoria_catalogo: gateway_api_service_mesh
@@ -335,7 +299,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: alto
     status: rascunho
-    publico: false
   - id: cf_qualidade_estatica_de_codigo
     nome: Qualidade estática do código
     categoria_catalogo: build_lint_formatacao
@@ -344,7 +307,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: baixo
     status: rascunho
-    publico: false
   - id: cf_ambientes_de_experimento
     nome: Ambientes descartáveis de experimento
     categoria_catalogo: playgrounds_utilitarios_online
@@ -353,7 +315,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: baixo
     status: rascunho
-    publico: false
   - id: cf_design_e_prototipacao
     nome: Design e prototipação de interface
     categoria_catalogo: design_para_codigo
@@ -362,7 +323,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_suporte_e_atendimento
     nome: Suporte e atendimento
     categoria_catalogo: suporte_atendimento
@@ -371,7 +331,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: alto
     status: rascunho
-    publico: false
   - id: cf_assinatura_eletronica
     nome: Assinatura eletrônica
     categoria_catalogo: assinatura_eletronica
@@ -380,7 +339,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_relacionamento_com_cliente
     nome: Relacionamento com o cliente
     categoria_catalogo: crm
@@ -389,7 +347,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: alto
     status: rascunho
-    publico: false
   - id: cf_cursos_e_trilhas
     nome: Cursos e trilhas de aprendizado
     categoria_catalogo: aprendizado_cursos
@@ -398,7 +355,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: baixo
     status: rascunho
-    publico: false
   - id: cf_recrutamento_e_selecao
     nome: Recrutamento e seleção
     categoria_catalogo: rh_folha
@@ -407,7 +363,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_slides_e_apresentacoes
     nome: Slides e apresentações
     categoria_catalogo: apresentacoes_slides
@@ -416,7 +371,6 @@ categorias_ferramenta:
     beneficio: medio
     dependencia_fornecedor: baixo
     status: rascunho
-    publico: false
   - id: cf_gestao_de_privacidade
     nome: Gestão de privacidade
     categoria_catalogo: gestao_privacidade
@@ -425,7 +379,6 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false
   - id: cf_engajamento_do_time
     nome: Engajamento do time
     categoria_catalogo: engajamento_time
@@ -434,4 +387,3 @@ categorias_ferramenta:
     beneficio: alto
     dependencia_fornecedor: medio
     status: rascunho
-    publico: false

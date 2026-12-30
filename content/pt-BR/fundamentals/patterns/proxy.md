@@ -17,7 +17,6 @@ quando_evitar:
   - Quando o acesso direto é suficiente
   - Quando a indireção esconde custos de rede que o cliente deveria enxergar
 status: rascunho
-publico: false
 fontes:
   - id: gof_proxy
     tipo: artigo

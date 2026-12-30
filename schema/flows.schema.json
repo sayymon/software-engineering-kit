@@ -171,10 +171,6 @@
         "type": "string"
       }
     },
-    "Publico": {
-      "type": "boolean",
-      "default": false
-    },
     "Nivel": {
       "enum": [
         "baixo",
@@ -209,8 +205,9 @@
           "$ref": "#/$defs/Id",
           "description": "Id curto da demanda (ex.: inc, bug, feat), usado nos ids das raias e na legenda."
         },
-        "publico": {
-          "$ref": "#/$defs/Publico"
+        "status": {
+          "$ref": "#/$defs/Status",
+          "description": "Estado editorial da demanda. Raias, nós, subtarefas, perguntas e playbooks herdam este estado."
         },
         "biblioteca": {
           "type": "boolean",
@@ -248,11 +245,31 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["fase"],
+            "required": [
+              "fase"
+            ],
             "properties": {
-              "fase": { "type": "string", "description": "Chamada da raia orquestradora." },
-              "itens": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true },
-              "um_de": { "type": "array", "items": { "type": "string" }, "minItems": 2, "uniqueItems": true, "description": "Tarefas em que só uma vale, conforme a severidade ou o modelo de plantão." }
+              "fase": {
+                "type": "string",
+                "description": "Chamada da raia orquestradora."
+              },
+              "itens": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "um_de": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2,
+                "uniqueItems": true,
+                "description": "Tarefas em que só uma vale, conforme a severidade ou o modelo de plantão."
+              }
             }
           }
         },
@@ -312,12 +329,6 @@
         "entradas": {
           "$ref": "#/$defs/IdLista",
           "description": "Artefatos e variáveis que a raia recebe de quem a chama."
-        },
-        "status": {
-          "$ref": "#/$defs/Status"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
         }
       }
     },
@@ -427,12 +438,6 @@
               "minimum": 0
             }
           }
-        },
-        "status": {
-          "$ref": "#/$defs/Status"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
         },
         "papel": {
           "$ref": "#/$defs/Id",
@@ -680,9 +685,6 @@
         "status": {
           "$ref": "#/$defs/Status"
         },
-        "publico": {
-          "$ref": "#/$defs/Publico"
-        },
         "destinatarios": {
           "$ref": "#/$defs/IdLista",
           "description": "Papéis que recebem a comunicação: stakeholders, outros times, suporte. Obrigatório na prática para o tipo comunicacao."
@@ -766,9 +768,6 @@
         },
         "status": {
           "$ref": "#/$defs/Status"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
         }
       }
     },
@@ -819,9 +818,6 @@
           "items": {
             "$ref": "#/$defs/UsoTecnica"
           }
-        },
-        "status": {
-          "$ref": "#/$defs/Status"
         },
         "papel": {
           "$ref": "#/$defs/Id",
@@ -1030,9 +1026,6 @@
         },
         "status": {
           "$ref": "#/$defs/Status"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
         }
       }
     },
@@ -1077,12 +1070,6 @@
         },
         "categorias_ferramenta": {
           "$ref": "#/$defs/IdLista"
-        },
-        "status": {
-          "$ref": "#/$defs/Status"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
         }
       }
     },
@@ -1120,7 +1107,8 @@
           "$ref": "#/$defs/Status"
         },
         "publico": {
-          "$ref": "#/$defs/Publico"
+          "const": false,
+          "description": "Campo antigo, aceito e ignorado: ainda vem nos rascunhos de técnica do sek-mcp até a 2.19.0."
         }
       }
     },
@@ -1174,9 +1162,6 @@
         },
         "status": {
           "$ref": "#/$defs/Status"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
         }
       }
     },
@@ -1275,9 +1260,6 @@
           "type": "string",
           "format": "date",
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
         }
       }
     },
@@ -1418,9 +1400,6 @@
         },
         "status": {
           "$ref": "#/$defs/Status"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
         }
       }
     },
@@ -1474,9 +1453,6 @@
         },
         "status": {
           "$ref": "#/$defs/Status"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
         }
       }
     },
@@ -1577,9 +1553,6 @@
         },
         "status": {
           "$ref": "#/$defs/Status"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
         },
         "fonte_ids": {
           "$ref": "#/$defs/IdLista"

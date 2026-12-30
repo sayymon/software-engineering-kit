@@ -6,7 +6,6 @@ descricao: Referência oficial da edição 2024, usada como mapa de riscos e nã
 fonte_ids:
   - owasp_mobile_2024
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 dataVerificacao: 2026-11-28
 tags:

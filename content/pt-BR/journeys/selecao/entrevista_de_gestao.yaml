@@ -3,7 +3,6 @@ id: entrevista_de_gestao
 tipo: etapa_de_selecao
 nome: Entrevista de gestão
 descricao: Conversas sobre liderança de pessoas, entrega e parceria com outras áreas, para cargos de coordenação, gerência e acima.
-publico: false
 aliases:
 - Management interview
 - Entrevista de liderança

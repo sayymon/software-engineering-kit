@@ -19,7 +19,6 @@ quando_evitar:
   - Sistemas pequenos que a reescrita direta resolve
   - Legados sem ponto de interceptação possível (sem proxy ou fachada viável)
 status: rascunho
-publico: false
 fontes:
   - id: ms_strangler
     tipo: artigo

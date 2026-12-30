@@ -13,7 +13,6 @@ quando_usar:
 quando_evitar:
 - "Quando a decisão envolve contrato, empresa ou litígio: busque apoio jurídico qualificado."
 status: rascunho
-publico: false
 fonte_ids:
 - choosealicense_guia
 - spdx_lista

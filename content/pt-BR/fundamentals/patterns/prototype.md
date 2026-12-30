@@ -17,7 +17,6 @@ quando_evitar:
   - Objetos com referências circulares ou recursos externos difíceis de clonar
   - Objetos baratos de criar
 status: rascunho
-publico: false
 fontes:
   - id: gof_prototype
     tipo: artigo

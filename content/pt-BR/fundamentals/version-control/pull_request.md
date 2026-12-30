@@ -16,7 +16,6 @@ quando_usar:
 quando_evitar:
   - "Para guardar semanas de trabalho; quanto maior, menos atenção recebe"
 status: rascunho
-publico: false
 fonte_ids:
   - github_pr
 fontes:

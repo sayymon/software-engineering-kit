@@ -11,7 +11,6 @@ quando_usar:
 quando_evitar:
   - Volume baixo e irregular costuma custar menos em APIs gerenciadas.
 status: rascunho
-publico: false
 fontes: []
 categorias:
   - "[[inferencia_local|Inferência local]]"

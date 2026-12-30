@@ -5,7 +5,6 @@ demandas:
   nome: Projeto
   descricao: "Um esforço com começo e fim que reúne várias demandas: iniciar, planejar, executar e encerrar."
   sigla: prj
-  publico: false
   nivel: projeto
   estrategia_de_branch:
     porque: 'O projeto não tem código próprio: cada demanda que ele aciona segue a sua estratégia de branch. O termo de abertura, o plano e o status vivem versionados, e cada marco fecha uma versão na main.'
@@ -36,7 +35,6 @@ artefatos:
   tipo: documento
   subtipo: especificacao
   status: rascunho
-  publico: false
 - id: plano_do_projeto
   nome: Plano do projeto
   descricao: Marcos com data e critério de aceite, as demandas de cada marco, as dependências, o time e a estimativa de prazo e custo
@@ -45,7 +43,6 @@ artefatos:
   tipo: documento
   subtipo: plano
   status: rascunho
-  publico: false
 - id: registro_de_riscos_do_projeto
   nome: Registro de riscos do projeto
   descricao: Cada risco com probabilidade, impacto, dono e tratamento, revisto a cada marco
@@ -54,7 +51,6 @@ artefatos:
   tipo: documento
   subtipo: registro
   status: rascunho
-  publico: false
 - id: status_do_projeto
   nome: Status do projeto
   descricao: Andamento de cada marco e das demandas acionadas, os desvios de prazo, custo e escopo, e as decisões tomadas
@@ -63,7 +59,6 @@ artefatos:
   tipo: documento
   subtipo: relatorio
   status: rascunho
-  publico: false
 - id: balanco_do_projeto
   nome: Balanço do projeto
   descricao: O resultado comparado com o critério de sucesso, o custo e o prazo reais, as lições aprendidas e a passagem para quem sustenta
@@ -71,7 +66,6 @@ artefatos:
   tipo: documento
   subtipo: relatorio
   status: rascunho
-  publico: false
 raias:
 - id: prj_orq
   nome: 'Orquestração: projeto'
@@ -79,15 +73,11 @@ raias:
   responsabilidade: Levar um conjunto de entregas com objetivo, orçamento e prazo do início ao encerramento, acionando as demandas de execução de cada marco
   cor: '#607D8B'
   orquestradora: true
-  status: rascunho
-  publico: false
 - id: prj_ini
   nome: Iniciação do projeto
   demanda: projeto
   responsabilidade: Definir objetivo, caso de negócio, escopo, orçamento e patrocinador, e decidir se o projeto começa
   cor: '#332288'
-  status: rascunho
-  publico: false
   entradas:
   - estrutura_do_time
 - id: prj_pla
@@ -95,8 +85,6 @@ raias:
   demanda: projeto
   responsabilidade: Desdobrar o projeto em marcos, dependências, riscos, estimativa e time, e conferir que cabe no orçamento e no prazo
   cor: '#117733'
-  status: rascunho
-  publico: false
   entradas:
   - termo_de_abertura
   - estrutura_do_time
@@ -105,8 +93,6 @@ raias:
   demanda: projeto
   responsabilidade: Acionar e acompanhar as demandas de cada marco, medir o marco e replanejar quando houver desvio
   cor: '#CC6677'
-  status: rascunho
-  publico: false
   entradas:
   - termo_de_abertura
   - plano_do_projeto
@@ -117,8 +103,6 @@ raias:
   demanda: projeto
   responsabilidade: Comparar o resultado com o objetivo, registrar as lições e passar o que foi entregue para quem sustenta
   cor: '#DDAA33'
-  status: rascunho
-  publico: false
   entradas:
   - termo_de_abertura
   - plano_do_projeto
@@ -135,8 +119,6 @@ decisoes:
     condicao: ''
   estado: {}
   playbook: pb_prj_orq_s0
-  status: rascunho
-  publico: false
 - id: prj_orq_c1
   raia: prj_orq
   tipo: chamada
@@ -150,8 +132,6 @@ decisoes:
     condicao: nao_vale_a_pena
   estado: {}
   playbook: pb_prj_orq_c1
-  status: rascunho
-  publico: false
 - id: prj_orq_c2
   raia: prj_orq
   tipo: chamada
@@ -167,8 +147,6 @@ decisoes:
   entradas:
   - termo_de_abertura
   playbook: pb_prj_orq_c2
-  status: rascunho
-  publico: false
 - id: prj_orq_c3
   raia: prj_orq
   tipo: chamada
@@ -186,8 +164,6 @@ decisoes:
   - plano_do_projeto
   - registro_de_riscos_do_projeto
   playbook: pb_prj_orq_c3
-  status: rascunho
-  publico: false
 - id: prj_orq_c4
   raia: prj_orq
   tipo: chamada
@@ -205,8 +181,6 @@ decisoes:
   - plano_do_projeto
   - status_do_projeto
   playbook: pb_prj_orq_c4
-  status: rascunho
-  publico: false
 - id: prj_orq_e1
   raia: prj_orq
   tipo: fim
@@ -218,8 +192,6 @@ decisoes:
   entradas:
   - balanco_do_projeto
   playbook: pb_prj_orq_e1
-  status: rascunho
-  publico: false
 - id: prj_orq_e2
   raia: prj_orq
   tipo: fim
@@ -231,8 +203,6 @@ decisoes:
   entradas:
   - termo_de_abertura
   playbook: pb_prj_orq_e2
-  status: rascunho
-  publico: false
 - id: prj_ini_s0
   raia: prj_ini
   tipo: inicio
@@ -243,8 +213,6 @@ decisoes:
     condicao: ''
   estado: {}
   playbook: pb_prj_ini_s0
-  status: rascunho
-  publico: false
 - id: prj_ini_t1
   raia: prj_ini
   tipo: tarefa
@@ -282,7 +250,6 @@ decisoes:
       uso: recomendada
       porque: o caso de negócio compara ganho, custo e risco antes de comprometer um orçamento de meses
     exemplo: Checkout lento custa 4% de conversão; o projeto custa quatro pessoas por seis meses e deve se pagar em um ano.
-    status: rascunho
   - id: prj_ini_t1_st2
     categorias_ferramenta:
     - cf_analise_de_uso_do_produto
@@ -299,10 +266,7 @@ decisoes:
       uso: recomendada
       porque: um resultado-chave diz no encerramento se o projeto cumpriu o objetivo, sem discussão de impressão
     exemplo: 'Resultado-chave: tempo mediano de checkout de 90 para 63 segundos até o fim do semestre.'
-    status: rascunho
   playbook: pb_prj_ini_t1
-  status: rascunho
-  publico: false
 - id: prj_ini_t2
   raia: prj_ini
   tipo: tarefa
@@ -333,7 +297,6 @@ decisoes:
       uso: recomendada
       porque: dizer o que fica fora protege o prazo de pedidos que chegam no meio do caminho
     exemplo: 'Deve ter: fluxo novo de pagamento. Deveria: migração do cadastro de cartões. Não terá agora: troca do antifraude.'
-    status: rascunho
   - id: prj_ini_t2_st2
     categorias_ferramenta:
     - cf_comunicacao_da_equipe
@@ -350,10 +313,7 @@ decisoes:
       uso: recomendada
       porque: o patrocinador decide quando o projeto trava; os interessados mapeados não são surpreendidos no fim
     exemplo: 'Patrocinadora: diretora de produto. Orçamento: quatro pessoas por seis meses. Interessados: plataforma (gateway), atendimento (mudança no fluxo), financeiro (conciliação).'
-    status: rascunho
   playbook: pb_prj_ini_t2
-  status: rascunho
-  publico: false
 - id: prj_ini_g1
   raia: prj_ini
   tipo: bifurcacao
@@ -378,8 +338,6 @@ decisoes:
     aprova: null
     exemplo: 'Quem toca o projeto sozinho escreve o termo de abertura em uma página e decide com prazo: se em uma semana o caso de negócio não fecha, o projeto não começa.'
   playbook: pb_prj_ini_g1
-  status: rascunho
-  publico: false
 - id: prj_ini_e1
   raia: prj_ini
   tipo: fim
@@ -391,8 +349,6 @@ decisoes:
   saidas:
   - termo_de_abertura
   playbook: pb_prj_ini_e1
-  status: rascunho
-  publico: false
 - id: prj_ini_e2
   raia: prj_ini
   tipo: fim
@@ -404,8 +360,6 @@ decisoes:
   saidas:
   - termo_de_abertura
   playbook: pb_prj_ini_e2
-  status: rascunho
-  publico: false
 - id: prj_pla_s0
   raia: prj_pla
   tipo: inicio
@@ -416,8 +370,6 @@ decisoes:
     condicao: ''
   estado: {}
   playbook: pb_prj_pla_s0
-  status: rascunho
-  publico: false
 - id: prj_pla_t1
   raia: prj_pla
   tipo: tarefa
@@ -449,7 +401,6 @@ decisoes:
       uso: recomendada
       porque: a decomposição mostra todo o trabalho, e cada marco vira um conjunto de demandas de execução
     exemplo: 'Marco 1: fluxo novo atrás de sinalizador (duas features e a migração do cadastro). Marco 2: 50% do tráfego. Marco 3: 100% e o legado desligado (descontinuação).'
-    status: rascunho
   - id: prj_pla_t1_st2
     categorias_ferramenta:
     - cf_documentacao_e_diagramas
@@ -467,10 +418,7 @@ decisoes:
       uso: opcional
       porque: o cronograma mostra o caminho crítico e o que depende de quem não está no projeto
     exemplo: O marco 2 depende do gateway novo do time de plataforma, previsto para o mês 3; é o caminho crítico.
-    status: rascunho
   playbook: pb_prj_pla_t1
-  status: rascunho
-  publico: false
 - id: prj_pla_t2
   raia: prj_pla
   tipo: tarefa
@@ -512,7 +460,6 @@ decisoes:
       uso: recomendada
       porque: a faixa de três pontos mostra a incerteza que um número só esconde, e o orçamento ganha margem honesta
     exemplo: 'Marco 1: 6, 8 ou 12 semanas; esperado 8,3. Projeto inteiro: 24 a 30 semanas, dentro de seis meses só no cenário provável.'
-    status: rascunho
   - id: prj_pla_t2_st2
     categorias_ferramenta:
     - cf_rastreio_de_tarefas
@@ -530,7 +477,6 @@ decisoes:
       uso: recomendada
       porque: cada risco sai com uma decisão (resolver, assumir, mitigar ou aceitar) e um dono, em vez de uma lista de preocupações
     exemplo: 'Gateway atrasar: mitigado (integrar pelo ambiente de testes). Pessoa-chave sair: aceito. Pico de vendas no mês 5: resolvido (congelar o marco 3 fora do pico).'
-    status: rascunho
   - id: prj_pla_t2_st3
     categorias_ferramenta:
     - cf_rastreio_de_tarefas
@@ -547,10 +493,7 @@ decisoes:
       uso: recomendada
       porque: a matriz mostra quem faz o quê e onde falta gente, antes de faltar no meio do marco
     exemplo: Tech lead e duas pessoas de desenvolvimento em tempo integral, QA em meio período, segurança consultada no marco 1.
-    status: rascunho
   playbook: pb_prj_pla_t2
-  status: rascunho
-  publico: false
 - id: prj_pla_g1
   raia: prj_pla
   tipo: bifurcacao
@@ -577,8 +520,6 @@ decisoes:
     apoio: []
     exemplo: 'Sozinha, a pessoa compara a estimativa pessimista com o prazo: se não cabe, corta escopo antes de começar, em vez de contar com horas extras.'
   playbook: pb_prj_pla_g1
-  status: rascunho
-  publico: false
 - id: prj_pla_e1
   raia: prj_pla
   tipo: fim
@@ -591,8 +532,6 @@ decisoes:
   - plano_do_projeto
   - registro_de_riscos_do_projeto
   playbook: pb_prj_pla_e1
-  status: rascunho
-  publico: false
 - id: prj_pla_e2
   raia: prj_pla
   tipo: fim
@@ -604,8 +543,6 @@ decisoes:
   saidas:
   - plano_do_projeto
   playbook: pb_prj_pla_e2
-  status: rascunho
-  publico: false
 - id: prj_exe_s0
   raia: prj_exe
   tipo: inicio
@@ -616,8 +553,6 @@ decisoes:
     condicao: ''
   estado: {}
   playbook: pb_prj_exe_s0
-  status: rascunho
-  publico: false
 - id: prj_exe_t1
   raia: prj_exe
   tipo: tarefa
@@ -715,7 +650,6 @@ decisoes:
       uso: recomendada
       porque: acionar tudo de uma vez enche o time de trabalho pela metade; o limite faz as demandas terminarem
     exemplo: 'Marco 1: começam as duas features e a migração do cadastro; a documentação só entra quando uma feature termina.'
-    status: rascunho
   - id: prj_exe_t1_st2
     categorias_ferramenta:
     - cf_comunicacao_da_equipe
@@ -735,10 +669,7 @@ decisoes:
       uso: recomendada
       porque: o retorno das demandas (validada, incidente, fora do orçamento) muda os riscos do projeto
     exemplo: 'A migração voltou com incidente acionado: o risco de atraso do marco 1 passou de baixo para alto, com plano de refazer a migração em janela noturna.'
-    status: rascunho
   playbook: pb_prj_exe_t1
-  status: rascunho
-  publico: false
 - id: prj_exe_t2
   raia: prj_exe
   tipo: tarefa
@@ -772,7 +703,6 @@ decisoes:
       uso: recomendada
       porque: o marco cumprido é o que move o resultado-chave, não o que fechou tarefas
     exemplo: 'Marco 1 no ar para 5% dos usuários: checkout 18% mais rápido, a caminho dos 30%.'
-    status: rascunho
   - id: prj_exe_t2_st2
     categorias_ferramenta:
     - cf_rastreio_de_tarefas
@@ -790,10 +720,7 @@ decisoes:
       uso: recomendada
       porque: reestimar a cada marco mostra cedo se o prazo final ainda cabe
     exemplo: 'O que falta: 15 a 20 semanas para 16 disponíveis; desvio de até quatro semanas, que pede decisão.'
-    status: rascunho
   playbook: pb_prj_exe_t2
-  status: rascunho
-  publico: false
 - id: prj_exe_g1
   raia: prj_exe
   tipo: bifurcacao
@@ -819,8 +746,6 @@ decisoes:
     apoio: []
     exemplo: Sozinha, a pessoa confere o marco contra o critério de aceite escrito no plano, não contra a memória, e registra o desvio no status antes de seguir.
   playbook: pb_prj_exe_g1
-  status: rascunho
-  publico: false
 - id: prj_exe_e1
   raia: prj_exe
   tipo: fim
@@ -832,8 +757,6 @@ decisoes:
   saidas:
   - status_do_projeto
   playbook: pb_prj_exe_e1
-  status: rascunho
-  publico: false
 - id: prj_exe_e2
   raia: prj_exe
   tipo: fim
@@ -845,8 +768,6 @@ decisoes:
   saidas:
   - status_do_projeto
   playbook: pb_prj_exe_e2
-  status: rascunho
-  publico: false
 - id: prj_enc_s0
   raia: prj_enc
   tipo: inicio
@@ -857,8 +778,6 @@ decisoes:
     condicao: ''
   estado: {}
   playbook: pb_prj_enc_s0
-  status: rascunho
-  publico: false
 - id: prj_enc_t1
   raia: prj_enc
   tipo: tarefa
@@ -891,7 +810,6 @@ decisoes:
       uso: recomendada
       porque: o critério combinado na iniciação decide se o projeto cumpriu o objetivo
     exemplo: 'Checkout 27% mais rápido (meta: 30%); seis meses e meio; 8% acima do orçamento.'
-    status: rascunho
   - id: prj_enc_t1_st2
     categorias_ferramenta:
     - cf_base_de_conhecimento
@@ -909,10 +827,7 @@ decisoes:
       uso: recomendada
       porque: a lição registrada vale para o próximo projeto; a que fica na memória do time se perde
     exemplo: 'Funcionou: marcos com entrega que funciona. Não funcionou: migração deixada para o fim do marco 1. Próximo projeto: migração primeiro.'
-    status: rascunho
   playbook: pb_prj_enc_t1
-  status: rascunho
-  publico: false
 - id: prj_enc_t2
   raia: prj_enc
   tipo: tarefa
@@ -959,7 +874,6 @@ decisoes:
       uso: recomendada
       porque: sem runbook e dono, o primeiro incidente depois do projeto volta para quem já saiu dele
     exemplo: O time de pagamentos assume o fluxo, com runbook de falha do gateway, painel de latência e alerta no plantão.
-    status: rascunho
   - id: prj_enc_t2_st2
     categorias_ferramenta:
     - cf_comunicacao_da_equipe
@@ -976,10 +890,7 @@ decisoes:
       uso: opcional
       porque: cada interessado mapeado na iniciação recebe o resultado que importa para ele
     exemplo: 'Diretoria: resultado e custo. Atendimento: o que mudou no fluxo. Plataforma: fim da dependência do gateway antigo.'
-    status: rascunho
   playbook: pb_prj_enc_t2
-  status: rascunho
-  publico: false
 - id: prj_enc_g1
   raia: prj_enc
   tipo: bifurcacao
@@ -1005,8 +916,6 @@ decisoes:
     apoio: []
     exemplo: 'Sozinha, a pessoa decide pelo critério de sucesso: se a meta foi atingida ou o que falta cabe numa demanda avulsa, encerra; prorrogar só com novo prazo escrito.'
   playbook: pb_prj_enc_g1
-  status: rascunho
-  publico: false
 - id: prj_enc_e1
   raia: prj_enc
   tipo: fim
@@ -1018,8 +927,6 @@ decisoes:
   saidas:
   - balanco_do_projeto
   playbook: pb_prj_enc_e1
-  status: rascunho
-  publico: false
 - id: prj_enc_e2
   raia: prj_enc
   tipo: fim
@@ -1031,42 +938,24 @@ decisoes:
   saidas:
   - balanco_do_projeto
   playbook: pb_prj_enc_e2
-  status: rascunho
-  publico: false
 playbooks:
 - id: pb_prj_orq_s0
   resumo: 'Uma necessidade grande demais para uma demanda só chegou: várias entregas, um orçamento e um prazo. O projeto leva da iniciação ao encerramento e aciona, em cada marco, as demandas de execução
     (feature, bug, migração e as demais).'
-  status: rascunho
-  publico: false
 - id: pb_prj_orq_c1
   resumo: Definir objetivo, escopo, orçamento e patrocinador. Se não vale a pena, o projeto não começa e a decisão fica registrada.
-  status: rascunho
-  publico: false
 - id: pb_prj_orq_c2
   resumo: Desdobrar em marcos, riscos, estimativa e time. Se o plano não cabe no orçamento ou no prazo, o escopo volta para a iniciação.
-  status: rascunho
-  publico: false
 - id: pb_prj_orq_c3
   resumo: Acionar as demandas de cada marco e medir o marco. Desvio que muda prazo, custo ou escopo volta para o planejamento.
-  status: rascunho
-  publico: false
 - id: pb_prj_orq_c4
   resumo: Fazer o balanço e a passagem. Se falta entrega que o patrocinador quer prorrogar, o projeto volta para a execução.
-  status: rascunho
-  publico: false
 - id: pb_prj_orq_e1
   resumo: 'Projeto encerrado: o balanço registra o resultado contra o objetivo, as lições e quem sustenta o que foi entregue.'
-  status: rascunho
-  publico: false
 - id: pb_prj_orq_e2
   resumo: 'Projeto não iniciado: o termo de abertura registra por que não vale a pena agora e o que mudaria a decisão.'
-  status: rascunho
-  publico: false
 - id: pb_prj_ini_s0
   resumo: Início da raia Iniciação do projeto. Definir objetivo, caso de negócio, escopo, orçamento e patrocinador, e decidir se o projeto começa.
-  status: rascunho
-  publico: false
 - id: pb_prj_ini_t1
   exemplo: Checkout lento custa 4% de conversão; meta de 30% mais rápido em seis meses, com quatro pessoas.
   resumo: 'Objetivo: saber por que o projeto existe, quanto vale e como se mede o sucesso, antes de falar em cronograma.'
@@ -1082,8 +971,6 @@ playbooks:
   tecnicas:
   - tec_caso_de_negocio
   - tec_okrs
-  status: rascunho
-  publico: false
 - id: pb_prj_ini_t2
   exemplo: Escopo com o fluxo novo e a migração do cadastro; antifraude fora; patrocinadora e orçamento definidos.
   resumo: 'Objetivo: fechar o tamanho do projeto e quem responde por ele, antes de planejar.'
@@ -1099,25 +986,15 @@ playbooks:
   tecnicas:
   - tec_moscow
   - tec_mapa_de_interessados
-  status: rascunho
-  publico: false
 - id: pb_prj_ini_g1
   exemplo: O caso de negócio mostrava retorno em dois anos, acima do limite da empresa; a patrocinadora cortou a migração do cadastro do escopo, e o projeto começou com retorno em um ano.
   resumo: 'Caso de negócio de pé, escopo claro e patrocinador com nome: o projeto começa. Sem isso, ele não começa e a decisão fica registrada.'
-  status: rascunho
-  publico: false
 - id: pb_prj_ini_e1
   resumo: 'Retorno «Projeto aprovado para começar»: o termo de abertura segue para o planejamento.'
-  status: rascunho
-  publico: false
 - id: pb_prj_ini_e2
   resumo: 'Retorno «não vale a pena»: o termo registra o motivo e o que mudaria a decisão.'
-  status: rascunho
-  publico: false
 - id: pb_prj_pla_s0
   resumo: Início da raia Planejamento do projeto. Desdobrar o projeto em marcos, dependências, riscos, estimativa e time, e conferir que cabe no orçamento e no prazo.
-  status: rascunho
-  publico: false
 - id: pb_prj_pla_t1
   exemplo: Três marcos em seis meses, cada um com suas demandas; o gateway da plataforma é o caminho crítico.
   resumo: 'Objetivo: transformar o escopo em marcos que entregam algo que funciona, com as dependências à vista.'
@@ -1133,8 +1010,6 @@ playbooks:
   tecnicas:
   - tec_wbs
   - tec_gantt
-  status: rascunho
-  publico: false
 - id: pb_prj_pla_t2
   exemplo: Estimativa de 24 a 30 semanas; três riscos com dono; time de quatro pessoas e meia.
   resumo: 'Objetivo: saber quanto o projeto custa de verdade, o que pode dar errado e quem vai fazer.'
@@ -1152,25 +1027,15 @@ playbooks:
   - tec_estimativa_tres_pontos
   - tec_roam
   - tec_matriz_de_alocacao
-  status: rascunho
-  publico: false
 - id: pb_prj_pla_g1
   exemplo: A estimativa provável era de sete meses para seis de prazo; a patrocinadora aceitou tirar o relatório novo do escopo, e o plano coube.
   resumo: Plano que cabe no orçamento e no prazo segue para a execução; plano que não cabe volta para a iniciação rever o escopo.
-  status: rascunho
-  publico: false
 - id: pb_prj_pla_e1
   resumo: 'Retorno «Plano aprovado»: plano e riscos seguem para a execução.'
-  status: rascunho
-  publico: false
 - id: pb_prj_pla_e2
   resumo: 'Retorno «rever escopo»: o plano registra quanto passa do orçamento ou do prazo.'
-  status: rascunho
-  publico: false
 - id: pb_prj_exe_s0
   resumo: Início da raia Execução do projeto. Acionar e acompanhar as demandas de cada marco, medir o marco e replanejar quando houver desvio.
-  status: rascunho
-  publico: false
 - id: pb_prj_exe_t1
   exemplo: Duas features e a migração em andamento; a migração voltou com incidente e o risco do marco 1 subiu.
   resumo: 'Objetivo: fazer as demandas do marco andarem e saber, pelo retorno de cada uma, como o projeto está.'
@@ -1186,8 +1051,6 @@ playbooks:
   tecnicas:
   - tec_wip_limits
   - tec_roam
-  status: rascunho
-  publico: false
 - id: pb_prj_exe_t2
   exemplo: Marco 1 cumprido; reestimativa mostra até quatro semanas de desvio, levado à decisão.
   resumo: 'Objetivo: saber se o marco foi cumprido de verdade e se o resto do plano ainda cabe.'
@@ -1203,25 +1066,15 @@ playbooks:
   tecnicas:
   - tec_okrs
   - tec_estimativa_tres_pontos
-  status: rascunho
-  publico: false
 - id: pb_prj_exe_g1
   exemplo: O marco 2 foi cumprido, mas o gateway atrasou um mês e empurrou o marco 3 para fora do prazo; o projeto voltou ao planejamento e a patrocinadora aceitou um mês a mais.
   resumo: Marcos cumpridos sem desvio levam ao encerramento; desvio que muda prazo, custo ou escopo volta para o planejamento.
-  status: rascunho
-  publico: false
 - id: pb_prj_exe_e1
   resumo: 'Retorno «marcos cumpridos»: o status leva as entregas ao encerramento.'
-  status: rascunho
-  publico: false
 - id: pb_prj_exe_e2
   resumo: 'Retorno «Desvio exige replanejar»: o status registra o desvio e a causa.'
-  status: rascunho
-  publico: false
 - id: pb_prj_enc_s0
   resumo: Início da raia Encerramento do projeto. Comparar o resultado com o objetivo, registrar as lições e passar o que foi entregue para quem sustenta.
-  status: rascunho
-  publico: false
 - id: pb_prj_enc_t1
   exemplo: Checkout 27% mais rápido, 8% acima do orçamento; a lição é começar pela migração.
   resumo: 'Objetivo: dizer com evidência se o projeto cumpriu o objetivo e o que o próximo projeto aprende com ele.'
@@ -1237,8 +1090,6 @@ playbooks:
   tecnicas:
   - tec_okrs
   - tec_retrospectiva
-  status: rascunho
-  publico: false
 - id: pb_prj_enc_t2
   exemplo: Time de pagamentos assume com runbook e painel; diretoria, atendimento e plataforma recebem o resultado.
   resumo: 'Objetivo: entregar o que o projeto construiu a quem vai cuidar dele e fechar o projeto com todos sabendo.'
@@ -1254,21 +1105,13 @@ playbooks:
   tecnicas:
   - tec_runbook
   - tec_mapa_de_interessados
-  status: rascunho
-  publico: false
 - id: pb_prj_enc_g1
   exemplo: Faltavam três pontos percentuais da meta; a patrocinadora preferiu encerrar e abrir uma feature de otimização a prorrogar o projeto por mais dois meses.
   resumo: Projeto que cumpriu o que dava para cumprir encerra; entrega que vale prorrogar volta para a execução com novo prazo.
-  status: rascunho
-  publico: false
 - id: pb_prj_enc_e1
   resumo: 'Retorno «Projeto encerrado»: o balanço registra o resultado, as lições e a passagem.'
-  status: rascunho
-  publico: false
 - id: pb_prj_enc_e2
   resumo: 'Retorno «Projeto prorrogado»: o balanço registra o que falta, o novo prazo e o novo orçamento.'
-  status: rascunho
-  publico: false
 celulas:
 - demanda: projeto
   requisito: funcional
@@ -1278,7 +1121,6 @@ celulas:
   padroes: []
   estrategias: []
   categorias_ferramenta: []
-  publico: false
 - demanda: projeto
   requisito: nao_funcional
   perguntas_chave: []
@@ -1287,7 +1129,6 @@ celulas:
   padroes: []
   estrategias: []
   categorias_ferramenta: []
-  publico: false
 - demanda: projeto
   requisito: restricao
   perguntas_chave: []
@@ -1296,7 +1137,6 @@ celulas:
   padroes: []
   estrategias: []
   categorias_ferramenta: []
-  publico: false
 - demanda: projeto
   requisito: probabilistico_ia
   perguntas_chave: []
@@ -1305,7 +1145,6 @@ celulas:
   padroes: []
   estrategias: []
   categorias_ferramenta: []
-  publico: false
 perguntas:
 - id: pq_prj_ini_t1_1
   responde_com:
@@ -1315,8 +1154,6 @@ perguntas:
   texto: Que problema o projeto resolve, quanto vale e quanto custa não fazer?
   depende_de:
   - prj_ini_t1
-  status: rascunho
-  publico: false
 - id: pq_prj_ini_t1_2
   responde_com:
   - tec_okrs
@@ -1325,8 +1162,6 @@ perguntas:
   texto: Que resultado medível, e em que prazo, mostra que o projeto deu certo?
   depende_de:
   - prj_ini_t1
-  status: rascunho
-  publico: false
 - id: pq_prj_ini_t2_1
   responde_com:
   - tec_moscow
@@ -1335,8 +1170,6 @@ perguntas:
   texto: O que está no escopo, e o que fica fora por enquanto?
   depende_de:
   - prj_ini_t2
-  status: rascunho
-  publico: false
 - id: pq_prj_ini_t2_2
   responde_com:
   - tec_mapa_de_interessados
@@ -1345,8 +1178,6 @@ perguntas:
   texto: Quem patrocina, qual é o orçamento e quem mais precisa acompanhar?
   depende_de:
   - prj_ini_t2
-  status: rascunho
-  publico: false
 - id: pq_prj_pla_t1_1
   responde_com:
   - tec_wbs
@@ -1355,8 +1186,6 @@ perguntas:
   texto: Que marcos, cada um com uma entrega que funciona, levam ao objetivo?
   depende_de:
   - prj_pla_t1
-  status: rascunho
-  publico: false
 - id: pq_prj_pla_t1_2
   responde_com:
   - tec_gantt
@@ -1365,8 +1194,6 @@ perguntas:
   texto: Que dependências de outros times estão no caminho crítico?
   depende_de:
   - prj_pla_t1
-  status: rascunho
-  publico: false
 - id: pq_prj_pla_t2_1
   responde_com:
   - tec_estimativa_tres_pontos
@@ -1375,8 +1202,6 @@ perguntas:
   texto: Quanto custa e quanto demora cada marco, no otimista, no provável e no pessimista?
   depende_de:
   - prj_pla_t2
-  status: rascunho
-  publico: false
 - id: pq_prj_pla_t2_2
   responde_com:
   - tec_roam
@@ -1385,8 +1210,6 @@ perguntas:
   texto: Que riscos podem derrubar o plano, e quem cuida de cada um?
   depende_de:
   - prj_pla_t2
-  status: rascunho
-  publico: false
 - id: pq_prj_pla_t2_3
   responde_com:
   - tec_matriz_de_alocacao
@@ -1395,8 +1218,6 @@ perguntas:
   texto: Quem faz o quê, com que dedicação, e onde falta gente?
   depende_de:
   - prj_pla_t2
-  status: rascunho
-  publico: false
 - id: pq_prj_exe_t1_1
   responde_com:
   - tec_wip_limits
@@ -1405,8 +1226,6 @@ perguntas:
   texto: Que demandas este marco aciona, e quantas correm ao mesmo tempo?
   depende_de:
   - prj_exe_t1
-  status: rascunho
-  publico: false
 - id: pq_prj_exe_t1_2
   responde_com:
   - tec_roam
@@ -1415,8 +1234,6 @@ perguntas:
   texto: O que cada demanda devolveu, e que risco do projeto isso muda?
   depende_de:
   - prj_exe_t1
-  status: rascunho
-  publico: false
 - id: pq_prj_exe_t2_1
   responde_com:
   - tec_okrs
@@ -1425,8 +1242,6 @@ perguntas:
   texto: O marco cumpriu o critério de aceite e moveu o resultado-chave?
   depende_de:
   - prj_exe_t2
-  status: rascunho
-  publico: false
 - id: pq_prj_exe_t2_2
   responde_com:
   - tec_estimativa_tres_pontos
@@ -1435,8 +1250,6 @@ perguntas:
   texto: O que falta ainda cabe no prazo e no orçamento?
   depende_de:
   - prj_exe_t2
-  status: rascunho
-  publico: false
 - id: pq_prj_enc_t1_1
   responde_com:
   - tec_okrs
@@ -1445,8 +1258,6 @@ perguntas:
   texto: O resultado, o custo e o prazo reais cumpriram o termo de abertura?
   depende_de:
   - prj_enc_t1
-  status: rascunho
-  publico: false
 - id: pq_prj_enc_t1_2
   responde_com:
   - tec_retrospectiva
@@ -1455,8 +1266,6 @@ perguntas:
   texto: O que o próximo projeto deve repetir, e o que deve mudar?
   depende_de:
   - prj_enc_t1
-  status: rascunho
-  publico: false
 - id: pq_prj_enc_t2_1
   responde_com:
   - tec_runbook
@@ -1465,8 +1274,6 @@ perguntas:
   texto: Quem sustenta cada entrega, e com que documentação e runbook?
   depende_de:
   - prj_enc_t2
-  status: rascunho
-  publico: false
 - id: pq_prj_enc_t2_2
   responde_com:
   - tec_mapa_de_interessados
@@ -1475,5 +1282,3 @@ perguntas:
   texto: Quem precisa saber do encerramento, e o que importa para cada um?
   depende_de:
   - prj_enc_t2
-  status: rascunho
-  publico: false

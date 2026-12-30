@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Lista de arestas já ordenada (Kruskal)
 status: rascunho
-publico: false
 area: grafos
 subarea: árvore geradora mínima
 classeDoAlgoritmo: grafos / árvore geradora mínima

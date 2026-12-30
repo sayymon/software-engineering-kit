@@ -4,7 +4,6 @@ papeis:
   - "[[dev|Dev]]"
 nome: Primeiros passos em engenharia de software
 descricao: Do ambiente pronto à primeira demanda entregue, em nove etapas com critério de saída
-publico: false
 cargoDestino:
   cargo: "[[engenheiro_de_software|Engenheiro de software]]"
   nivel: junior

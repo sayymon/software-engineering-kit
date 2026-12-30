@@ -15,7 +15,6 @@ quando_evitar:
   - "Com um ou dois times, que se acertam conversando"
   - "Quando os times conseguem entregar sem depender uns dos outros"
 status: rascunho
-publico: false
 fonte_ids:
   - wiki_safe
 fontes:

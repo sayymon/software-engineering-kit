@@ -7,7 +7,6 @@ fonte_ids:
   - owasp_vdm
   - nist_ssdf
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 dataVerificacao: 2026-11-28
 tags:

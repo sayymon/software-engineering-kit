@@ -41,7 +41,6 @@ fontes:
 fonte_ids:
   - skill_tdd
 status: rascunho
-publico: true
 aliases:
   - tdd
 tags:

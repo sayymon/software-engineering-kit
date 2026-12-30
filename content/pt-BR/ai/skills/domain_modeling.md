@@ -43,7 +43,6 @@ fontes:
 fonte_ids:
   - skill_domain_modeling
 status: rascunho
-publico: true
 aliases:
   - domain-modeling
 tags:

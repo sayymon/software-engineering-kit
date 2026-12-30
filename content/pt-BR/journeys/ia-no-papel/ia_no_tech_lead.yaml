@@ -3,7 +3,6 @@ id: ia_no_tech_lead
 tipo: ia_no_papel
 nome: "IA no trabalho de Tech Lead"
 descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem lidera o trabalho técnico do time."
-publico: false
 papel: tech_lead
 verificado_em: '2026-12-12'
 tarefas:

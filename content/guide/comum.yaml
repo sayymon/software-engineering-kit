@@ -2,7 +2,7 @@
 # Cada demanda vive em demandas/<id>.yaml; o carregador junta tudo num único documento (ver loader.py).
 #
 # YAML_Fonte do Guia de Decisão de Engenharia.
-# RASCUNHO: revisão humana. Nada aqui foi publicado: todo item tem publico: false até a revisão aprovar.
+# RASCUNHO: revisão humana. Nada aqui foi publicado: o estado editorial fica na demanda (`status`) e nos itens de catálogo.
 #
 # PADRÃO DE MODELAGEM POR RAIAS (Requisito 15, design.md "Padrões de modelagem de fluxo (raias)")
 #   - Cada demanda é desenhada em raias com UMA responsabilidade (SRP), declarada em uma frase em `raias[].responsabilidade`.
