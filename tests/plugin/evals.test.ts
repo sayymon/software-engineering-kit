@@ -77,6 +77,7 @@ describe('casos de eval do plugin sek', () => {
 
   describe('grupo feedback', () => {
     const FEEDBACK = 'mcp__plugin_sek_sek-mcp__feedback';
+    const SUGGEST = 'mcp__plugin_sek_sek-mcp__suggest';
     const grupo = casos.filter((c) => c.grupo === 'feedback');
     const grader = (caso: string, nome: string) => {
       const g = grupo.find((c) => c.nome === caso)?.graders.find((x) => x.nome.endsWith(`${nome}.md`)) as Arquivo;
@@ -89,7 +90,10 @@ describe('casos de eval do plugin sek', () => {
       for (const c of grupo) {
         expect(c.mocks, c.nome).toContain('feedback.md');
         for (const g of c.graders)
-          if (g.frente.type === 'tool_used' && !deSkill(g)) expect(g.frente, g.nome).toMatchObject({ tool: FEEDBACK, arm: 'with-only' });
+          if (g.frente.type === 'tool_used' && !deSkill(g)) {
+            expect([FEEDBACK, SUGGEST], g.nome).toContain(g.frente.tool);
+            expect(g.frente.arm, g.nome).toBe('with-only');
+          }
       }
     });
 
@@ -117,6 +121,19 @@ describe('casos de eval do plugin sek', () => {
       expect(frente).toMatchObject({ min: 0, max: 0 });
       expect(bate(nota)).toBe(true);
       expect(bate({ action: 'list' })).toBe(false);
+    });
+
+    it('no fim, só a anotação escolhida vira sugestão, e apagar reprova', () => {
+      const caso = 'feedback-fim-da-demanda-pt';
+      const escolhida = { kind: 'step', target: 'feat_lev_t1', title: 'Perguntar quem aprova' };
+      expect(grader(caso, 'propoe-a-escolhida').bate(escolhida)).toBe(true);
+      expect(grader(caso, 'propoe-a-escolhida').bate({ ...escolhida, kind: 'fix' })).toBe(false);
+      const outra = grader(caso, 'nao-propoe-a-outra');
+      expect(outra.frente).toMatchObject({ min: 0, max: 0 });
+      expect(outra.bate({ ...escolhida, target: 'feat_spc_t4' })).toBe(true);
+      const apaga = grader(caso, 'nao-apaga-antes-do-envio');
+      expect(apaga.frente).toMatchObject({ min: 0, max: 0 });
+      expect(apaga.bate({ action: 'discard', ids: ['3f0c2a1e8b7d'] })).toBe(true);
     });
 
     it('os passos das respostas simuladas existem no guia', () => {
