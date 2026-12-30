@@ -9,7 +9,7 @@ fonte_ids:
   - ms_saga
   - azure_saga
   - book_richardson
-exemplo: Um orquestrador Temporal executa criar pedido, reservar estoque e cobrar, e chama cancelar reserva se a cobrança falhar.
+exemplo: Um orquestrador executa criar pedido, reservar estoque e cobrar, e chama cancelar reserva se a cobrança falhar.
 quando_usar:
   - Fluxos de negócio com vários serviços e regras de compensação claras
   - Processos longos que precisam de visibilidade de estado e auditoria

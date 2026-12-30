@@ -85,19 +85,27 @@ slots:
     lacuna: ""
   - id: cdc
     papel: Publicação confiável a partir do banco
-    categoria: "[[captura_mudancas_event_store|Captura de mudanças e event store]]"
-    obrigatorio: true
+    categoria: "[[captura_mudancas_event_store|Captura de mudanças (CDC)]]"
+    obrigatorio: false
     maisBarata:
       - "[[debezium|Debezium]]"
-    custoBeneficio:
-      - tabela:kurrent-eventstoredb
+    custoBeneficio: []
     qualidadeMaxima:
       - "[[confluent_cloud|Confluent Cloud]]"
-    lacuna: ""
+    lacuna: "custoBeneficio: nenhuma ferramenta de captura do kit tem critério verificado para esta faixa. A captura é opcional: um processo que lê a tabela de saída também publica os eventos."
+  - id: event_store
+    papel: Eventos como fonte da verdade
+    categoria: "[[event_store|Event store]]"
+    obrigatorio: false
+    maisBarata: []
+    custoBeneficio:
+      - tabela:kurrent-eventstoredb
+    qualidadeMaxima: []
+    lacuna: "Só entra com Event Sourcing. O kit tem uma opção verificada."
   - id: saga
     papel: Orquestração de processos longos
     categoria: "[[orquestracao_workflows_sagas|Orquestração de workflows e sagas]]"
-    obrigatorio: true
+    obrigatorio: false
     maisBarata:
       - tabela:dapr
     custoBeneficio:

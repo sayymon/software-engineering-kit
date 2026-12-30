@@ -9,7 +9,7 @@ descricao: Define uma família de algoritmos intercambiáveis, encapsulados em c
 fonte_ids:
   - gof_strategy
   - book_gof
-exemplo: O checkout recebe uma EstrategiaDeFrete (Correios, Transportadora, Retirada) e calcula o valor sem condicionais.
+exemplo: O checkout recebe uma EstrategiaDeFrete (econômica, expressa ou retirada) e calcula o valor sem condicionais.
 quando_usar:
   - Algoritmos alternativos escolhidos por contexto
   - Eliminar condicionais longos sobre tipo ou configuração
@@ -35,7 +35,7 @@ tradeoffs:
   - "Ganha: algoritmos trocáveis e testáveis isoladamente; paga: o cliente precisa conhecer as estratégias disponíveis"
   - "Ganha: abre-fecha sem alterar o contexto; paga: mais objetos ou funções para manter"
 consequencias:
-  - Providers de autenticação do Passport e do Spring Security são estratégias
+  - Formas de autenticação trocáveis atrás da mesma interface são estratégias
   - Funções de primeira classe reduzem o padrão a passar uma função
 padroes:
   - "[[bridge|Bridge (GoF)]]"

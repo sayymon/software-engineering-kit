@@ -8,7 +8,7 @@ descricao: Compõe objetos em estruturas de árvore e permite tratar objetos ind
 fonte_ids:
   - gof_composite
   - book_gof
-exemplo: Em uma árvore de componentes React, um componente contém outros componentes e o render é chamado recursivamente.
+exemplo: Em uma árvore de componentes de tela, um componente contém outros, e desenhar o de cima desenha todos.
 quando_usar:
   - Estruturas hierárquicas como árvores de UI, menus e arquivos
   - Operações recursivas sobre o todo e as partes
@@ -34,7 +34,7 @@ tradeoffs:
   - "Ganha: código cliente uniforme e recursivo; paga: interface comum pode ficar genérica demais"
   - "Ganha: fácil adicionar novos tipos de nós; paga: restringir tipos de filhos exige verificações adicionais"
 consequencias:
-  - Árvores de componentes em React, Angular e Svelte seguem esse padrão
+  - Árvores de componentes de interface seguem esse padrão
   - Combina com Visitor e Iterator para percorrer a estrutura
 padroes:
   - "[[decorator|Decorator (GoF)]]"
