@@ -2042,3 +2042,25 @@ fontes:
     papel_no_kit: citada
     status_revisao: revisada
     proxima_revisao: 2027-12-30
+  - id: azure_big_data_arquiteturas
+    tipo: artigo
+    titulo: "Big data architectures (Azure Architecture Center)"
+    publicador: "Microsoft"
+    link: https://learn.microsoft.com/en-us/azure/architecture/databases/guide/big-data-architectures
+    consultado_em: 2026-12-30
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-30
+  - id: flink_sql_demo
+    tipo: artigo
+    titulo: "Flink SQL Demo: Building an End-to-End Streaming Application (Apache Flink)"
+    publicador: "Apache Software Foundation"
+    link: https://flink.apache.org/2020/07/28/flink-sql-demo-building-an-end-to-end-streaming-application/
+    consultado_em: 2026-12-30
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-30

@@ -151,7 +151,23 @@ slots:
     qualidadeMaxima:
       - "[[amazon_eks|Amazon EKS]]"
     lacuna: ""
-instancias: []
+instancias:
+  - nome: Arquitetura Kappa
+    descricao: Um caminho só para o dado. Tudo entra num log de eventos, e refazer o histórico é ler o log de novo pelo mesmo processamento.
+    fonte_ids:
+      - azure_big_data_arquiteturas
+  - nome: Fluxo em SQL com Kafka e Flink
+    descricao: Eventos entram no Kafka, o Flink os cruza com uma tabela do banco em SQL, e o resultado vai para a busca e o painel. A demonstração é de 2020; confira as versões antes de copiar.
+    linguagens:
+      - sql
+    ferramentas:
+      - "[[apache_kafka|Apache Kafka]]"
+      - tabela:apache-flink
+      - tabela:mysql
+      - tabela:elasticsearch
+      - tabela:kibana
+    fonte_ids:
+      - flink_sql_demo
 condicoes:
   time_maturidade:
     favorece:
