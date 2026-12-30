@@ -24,7 +24,10 @@ const ALCANCE_DO_DEDO_PX = 20;
 const SUAVIDADE = 0.16;
 const INCLINACAO = 0.95;
 /** Half of a card of one or two lines: the step stays on its place whatever hangs under it. */
-const MEIO_DO_PASSO = '-30px';
+const MEIO_DO_PASSO_PX = 30;
+const MEIO_DO_PASSO = `-${MEIO_DO_PASSO_PX}px`;
+/** An open list never gets shorter than this, even at the bottom of the stage. */
+const MENOR_LISTA_PX = 96;
 /** How far a step that left goes down, in units. */
 const DESCIDA = 0.5;
 /** Names above a card and per column of artifacts, when the list is long: the rest is counted, and appears on the active step. */
@@ -150,6 +153,14 @@ function montarCena(
       : 'translate(-9999px, 0)';
     caixa.style.zIndex = String(Math.max(1, 10000 - Math.round(p.profundidade * 20)) + (caixa.hasAttribute('data-ativo') ? 10000 : 0));
   };
+  /** The open lists of the active step end at the edge of the stage and scroll inside: past it nobody could reach the last names. */
+  const caberNoPalco = (c: Cartao): void => {
+    const dados = c.caixa.querySelector<HTMLElement>('.flow-3d__dados');
+    if (!dados) return;
+    const p = cena.projetar(c.x, c.z, c.desce);
+    const livre = (raiz.clientHeight - p.y) / p.escala + MEIO_DO_PASSO_PX - dados.offsetTop - 8;
+    dados.style.maxHeight = c.id === ativo ? `${Math.max(MENOR_LISTA_PX, Math.floor(livre))}px` : '';
+  };
   const saiu = (c: Cartao): boolean => c.botao.hasAttribute('data-fora') || c.botao.hasAttribute('data-papel-fora');
   const desenharQuadro = (agora: number): void => {
     quadro = 0;
@@ -166,6 +177,7 @@ function montarCena(
     for (const c of cartoes) {
       c.desce = chegar(c.desce, saiu(c) ? DESCIDA : 0);
       posicionar(c.caixa, c.x, c.z, c.desce, MEIO_DO_PASSO); // the subtasks hang under the step
+      caberNoPalco(c);
     }
     for (const p of placas) posicionar(p.caixa, p.x, p.z, 0.45);
     for (const c of condicoes) {

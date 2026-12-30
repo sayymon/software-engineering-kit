@@ -45,17 +45,19 @@ const standIn = (id: string): Renderizador => ({
 const tick = async (): Promise<void> => {
   for (let i = 0; i < 5; i++) await new Promise((r) => setTimeout(r, 0));
 };
-const seletor = (): HTMLSelectElement => document.querySelector('[data-flow-persp-select]') as HTMLSelectElement;
+const opcoes = (): HTMLInputElement[] => [...document.querySelectorAll<HTMLInputElement>('[data-flow-persp] input')];
+const seletor = (): HTMLInputElement => opcoes().find((o) => o.checked) as HTMLInputElement;
 const escolher = async (id: string): Promise<void> => {
-  seletor().value = id;
-  seletor().dispatchEvent(new Event('change', { bubbles: true }));
+  const o = opcoes().find((x) => x.value === id) as HTMLInputElement;
+  o.checked = true;
+  o.dispatchEvent(new Event('change', { bubbles: true }));
   await tick();
 };
 const montar = async (hash = ''): Promise<void> => {
   window.history.replaceState(null, '', `/pt-BR/flows/d/${hash}`);
   document.body.innerHTML =
     '<main><article><div data-island="flow" data-flow-id="d" data-flow-base="" data-flow-locale="">' +
-    '<div data-flow-controls hidden><div class="flow-toolbar"><select data-flow-select></select></div>' +
+    '<div data-flow-controls hidden><div data-flow-acoes></div>' +
     '<div data-flow-tabs role="tablist"><button role="tab" id="t0" data-view="geral"></button><button role="tab" id="t1" data-view="raia:a"></button><button role="tab" id="t2" data-view="completo"></button></div>' +
     '<div id="flow-panel" role="tabpanel" data-flow-stage></div></div></div></article></main>';
   controlador = criarControlador({ carregarGrafo: async () => grafo, buscarPagina: async () => '', navegar: () => {} }, window);
@@ -81,10 +83,9 @@ afterEach(() => {
 describe('seletor de Perspectiva', () => {
   it('lists every registered Perspectiva (mermaid, 3d e texto), has an associated label and starts on mermaid', async () => {
     await montar();
-    expect([...seletor().options].map((o) => o.value)).toEqual(['mermaid', '3d', 'passos', 'texto', 'alt']); // `passos` is the "Meus passos" list, before the text
+    expect(opcoes().map((o) => o.value)).toEqual(['3d', 'mermaid', 'passos', 'texto', 'alt']); // `passos` is the "Meus passos" list, before the text
     expect(seletor().value).toBe('mermaid');
-    const rotulo = document.querySelector(`label[for="${seletor().id}"]`);
-    expect(rotulo?.textContent).toBe('flow.persp.label');
+    expect(document.querySelector('[data-flow-persp] legend')?.textContent).toBe('flow.persp.label');
     expect(montagens).toEqual(['mermaid']);
     expect(window.location.hash).toBe('');
   });
@@ -97,7 +98,7 @@ describe('seletor de Perspectiva', () => {
     delete PERSPECTIVAS['3d'];
     try {
       await montar();
-      expect(seletor().options).toHaveLength(2); // the engine plus "Meus passos"
+      expect(opcoes()).toHaveLength(2); // the engine plus "Meus passos"
       expect(seletor().closest('[hidden]')).toBeNull();
       expect(seletor().disabled).toBe(false);
     } finally {
@@ -132,7 +133,7 @@ describe('seletor de Perspectiva', () => {
     expect(seletor().value).toBe('mermaid');
   });
 
-  it('is operable by keyboard: native select reachable by Tab and changed by value', async () => {
+  it('is operable by keyboard: native radios, the chosen one reachable by Tab', async () => {
     await montar();
     seletor().focus();
     expect(document.activeElement).toBe(seletor());

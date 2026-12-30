@@ -19,7 +19,7 @@ const grafo = {
 const REGRA = JSON.stringify({ todos: [{ var: 'porte', igual: 'startup' }] });
 const pagina = (id: string): string =>
   `<main><article><div data-island="flow" data-flow-id="${id}" data-flow-base="" data-flow-locale="">` +
-  '<div data-flow-controls hidden><div class="flow-toolbar"><select data-flow-select></select></div>' +
+  '<div data-flow-controls hidden><div data-flow-acoes></div>' +
   '<div data-flow-tabs role="tablist"><button role="tab" id="t0" data-view="geral"></button><button role="tab" id="t1" data-view="raia:a"></button></div>' +
   '<div id="flow-panel" role="tabpanel" data-flow-stage></div></div>' +
   '<div data-contexto data-texto-dispensado="Dispensável"><p data-contexto-aviso hidden></p><form data-contexto-form hidden>' +

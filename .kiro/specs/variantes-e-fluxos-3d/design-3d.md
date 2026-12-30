@@ -44,6 +44,14 @@ O fluxo vira um percurso: cada raia é uma plataforma, cada passo é um cartão 
 - **Nome da raia:** é um botão que abre o painel do passo que a chama. A raia de orquestração não tem quem a chame, e o nome dela não é botão.
 - **Texto na seta:** o mouse sobre a seta mostra a condição e os dois passos que ela une. No celular, um toque na seta faz o mesmo. No teclado, o passo com foco mostra as condições de saída.
 
+## Tela da demanda (pedido do dono em 2026-12-30)
+
+- **Topo:** o segundo item do caminho é o seletor de demandas. Sem JavaScript, fica o nome da demanda.
+- **Perspectiva:** ícones ao lado do nome da demanda (3D, Mermaid, Meus passos e Fluxo em texto). O escolhido mostra o nome, e os outros mostram o nome ao passar o mouse.
+- **Info:** botão redondo à direita, acima do SEK Bot. Abre a sigla, os totais, as demandas ligadas e o resumo da raia aberta (quem faz, quem é consultado, o que recebe e o que entrega).
+- **Papéis:** outro botão redondo, com a quantidade de papéis escolhidos.
+- **Ações:** "Caminho mínimo" e "Copiar link" ficam depois da aba "Fluxo completo".
+
 ## Câmera
 
 - **Abrir:** a câmera mostra a raia inteira, ou o começo do fluxo na Visão geral.

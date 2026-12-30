@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { loadContent, SiteIndex } from '@lib/kit';
 import { guideDir, loadGuideDoc } from '@lib/flows/guide';
 import { hierarquiaDoGuia } from '@lib/flows/hierarquia';
-import { renderDemand } from '../../site/src/flows/render/flow';
+import { renderDemand, seletorDeDemanda } from '../../site/src/flows/render/flow';
 import type { Ctx } from '../../site/src/common/render/util';
 import { makeT } from '../../site/src/common/i18n';
 
@@ -44,7 +44,7 @@ describe('hierarchy of demands', () => {
   });
 
   it('the selector groups the demands, projeto in its own group', () => {
-    const html = pagina('feature');
+    const html = String(seletorDeDemanda(ctx, index.byId.get('feature')!));
     expect(html).toContain('<optgroup label="Demandas">');
     const grupo = html.slice(html.indexOf('<optgroup label="Projeto e programa">'));
     const opcoes = grupo.slice(0, grupo.indexOf('</optgroup>'));

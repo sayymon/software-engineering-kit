@@ -26,10 +26,16 @@ test('o resumo da raia acompanha a aba', async ({ page }) => {
   const visivel = page.locator('[data-raia-resumo]:not([hidden])');
   await expect(visivel).toHaveCount(1);
   await expect(visivel).toHaveAttribute('data-raia-resumo', 'feat_lev');
+  await expect(visivel).toBeHidden();
+  await page.getByRole('button', { name: 'Informações da demanda' }).click();
+  await expect(page.locator('[data-flow-info]')).toContainText('Sigla');
   await expect(visivel).toContainText('Quem faz');
   await expect(visivel.locator('a', { hasText: 'Requisitos levantados' })).toBeVisible();
   await page.locator('[role=tab][data-view="geral"]').click();
   await expect(page.locator('[data-raia-resumo]:not([hidden])')).toHaveCount(0);
+  await page.locator('[data-flow-info-fechar]').click();
+  await expect(page.locator('[data-flow-info]')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Informações da demanda' })).toBeFocused();
 });
 
 test('o mapa da tarefa liga pergunta, técnica, registro e ferramentas, e as subtarefas viram cartões', async ({ page }) => {
@@ -73,7 +79,7 @@ test('o diagrama abre ajustado à tela, sem a legenda interna, e a página termi
   const palco = (await page.locator('[data-flow-stage]').boundingBox())!;
   expect(caixa.width).toBeLessThanOrEqual(palco.width);
   await expect(page.locator('[data-flow-stage] svg [id*="z_LEG"]')).toHaveCount(0);
-  await expect(page.locator('main h2')).toHaveText(['Diagramas', 'Sua configuração', 'Referenciado por']);
+  await expect(page.locator('main h2')).toHaveText(['Diagramas', 'Sua configuração', 'Sobre a demanda', 'Referenciado por']);
 });
 
 test('o painel mostra os papéis cedo e leva ao passo anterior e ao próximo', async ({ page }) => {

@@ -2,6 +2,7 @@
 // Fluxo em 3D (spec variantes-e-fluxos-3d, design-3d.md): os mesmos passos do 2D, abrir por clique e por teclado, variante, papel,
 // volta ao 2D sem WebGL, download só quando a pessoa escolhe e acessibilidade.
 import AxeBuilder from '@axe-core/playwright';
+import { escolherPerspectiva } from './helpers/perspectiva';
 import { expect, test, type Page } from '@playwright/test';
 
 const FLUXO = '/pt-BR/flows/feature/';
@@ -19,7 +20,7 @@ test('desenha os mesmos passos do 2D, e o Three.js só chega quando a pessoa esc
   await abrir(page, '#view=raia:feat_spc&persp=mermaid');
   const plano = await ids(page, '.flow-diagrama g.node[data-id]');
   expect(pedidos.filter((u) => /cena-3d/.test(u))).toEqual([]);
-  await page.locator('#flow-perspectiva').selectOption('3d');
+  await escolherPerspectiva(page, '3d');
   await expect(palco(page)).toHaveAttribute('data-perspectiva', '3d');
   await expect(page.locator('.flow-3d canvas')).toBeVisible();
   await expect.poll(() => ids(page, '.flow-3d [data-id]')).toEqual(plano); // the cards come after the canvas, with the roles and the artifacts

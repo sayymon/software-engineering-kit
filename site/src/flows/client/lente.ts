@@ -4,6 +4,7 @@
 import { contagemPorRaia, marcasDosPapeis, passosDosPapeis, type Marca } from '@lib/flows/papel';
 import { foraDoCaminho } from '@lib/flows/caminho';
 import type { ModeloDeGrafo } from '@lib/flows/schema/grafo';
+import { criarAtalho } from './info';
 import type { FluxoJson } from './loader';
 
 type Traduzir = (chave: string, vars?: Record<string, string | number>) => string;
@@ -220,8 +221,11 @@ export function montarLente(opcoes: {
   barra.hidden = true;
   const status = el('p', 'flow-lente__status');
   status.setAttribute('role', 'status');
-  const escolher = el('button', 'flow-lente__botao', t('flow.lente.escolher'));
-  escolher.type = 'button';
+  const escolher = criarAtalho(doc, 'papeis', t('flow.lente.escolher'));
+  const quantos = el('span', 'flow-atalho__conta');
+  quantos.setAttribute('aria-hidden', 'true'); // the status line says the roles
+  quantos.hidden = true;
+  escolher.append(quantos);
   escolher.dataset.prefsAbrir = '';
   const limpar = el('button', 'flow-lente__botao', t('flow.lente.verTudo'));
   limpar.type = 'button';
@@ -245,12 +249,14 @@ export function montarLente(opcoes: {
   botaoMin.setAttribute('aria-pressed', 'false');
   botaoMin.addEventListener('click', alternarMin);
   const demandasDe = lerOutras(raiz);
-  // The choice sits beside the demand selector, so it is there before any role is chosen (Requirement 1).
-  const seletorDeDemanda = raiz.querySelector('[data-flow-select]');
+  // Both are there before any role is chosen (Requirement 1): the roles float on the right, the minimum path follows the tabs.
+  const atalhos = raiz.querySelector('[data-flow-atalhos]');
+  const acoes = raiz.querySelector('[data-flow-acoes]');
   barra.append(status, limpar, nota, outras, cores, legenda);
-  if (seletorDeDemanda) seletorDeDemanda.after(escolher);
+  if (atalhos) atalhos.append(escolher);
   else status.after(escolher);
-  escolher.after(botaoMin);
+  if (acoes) acoes.prepend(botaoMin);
+  else status.after(botaoMin);
   // Below the drawing and above the diagram legend (owner request, 2026-12-07).
   palco.after(barra);
   let vez = 0;
@@ -260,6 +266,8 @@ export function montarLente(opcoes: {
       const min = pedido && temMin;
       const minha = ++vez;
       botaoMin.setAttribute('aria-pressed', String(min));
+      quantos.hidden = papeis.length === 0;
+      quantos.textContent = String(papeis.length);
       if (papeis.length === 0 && !min) {
         barra.hidden = true;
         marcarPalco(palco, t, []);

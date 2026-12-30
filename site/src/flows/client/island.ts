@@ -22,6 +22,7 @@ import { PERSPECTIVA_3D } from './perspectives/3d';
 import { carregarFatos, carregarFluxo, carregarGrafo, type FatosDaPagina, type FluxoJson } from './loader';
 import { planejarDestaque } from './destaque';
 import { EVENTO_ABRIR_RAIA, EVENTO_EXPANDIR_RAIA, montarInteracao, PERSPECTIVA_TEXTO } from './interaction';
+import { montarInfo } from './info';
 import { montarMenu } from './menu';
 import { montarModal } from './modal';
 import { criarRenderizadorDeConteudo } from './modal-conteudo';
@@ -194,9 +195,15 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
     const controles = raiz.querySelector<HTMLElement>('[data-flow-controls]');
     const palco = raiz.querySelector<HTMLElement>('[data-flow-stage]');
     const abas = raiz.querySelector<HTMLElement>('[data-flow-tabs]');
-    const seletor = raiz.querySelector<HTMLSelectElement>('[data-flow-select]');
+    // The selector sits in the breadcrumb, above the island; it takes the place of the name written by the server.
+    const seletor = (raiz.closest('article') ?? raiz).querySelector<HTMLSelectElement>('[data-flow-select]');
     if (!controles || !palco || !abas) return;
     controles.hidden = false;
+    if (seletor) {
+      seletor.hidden = false;
+      const nome = seletor.parentElement?.querySelector<HTMLElement>('[data-flow-atual]');
+      if (nome) nome.hidden = true;
+    }
     const corpo = raiz.querySelector<HTMLElement>('[data-flow-corpo]');
     if (corpo) corpo.hidden = false;
     palco.dataset.rendered = 'false';
@@ -294,9 +301,12 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       void desenhar(empurrar({ persp: id, vista: undefined }));
     });
     const copiar = criarCopiarLink(doc, t, () => linkDaConfiguracao(win.location.href, lerDaUrl(grafo, win), { view: viewInicial(grafo), persp: perspectiva }));
-    const toolbar = raiz.querySelector<HTMLElement>('.flow-toolbar');
-    if (toolbar) toolbar.append(seletorPersp.elemento, copiar.elemento);
+    const lugarDaPersp = raiz.closest('article')?.querySelector<HTMLElement>('[data-flow-persp-lugar]');
+    if (lugarDaPersp) lugarDaPersp.append(seletorPersp.elemento);
     else abas.before(seletorPersp.elemento);
+    const acoes = raiz.querySelector<HTMLElement>('[data-flow-acoes]');
+    acoes?.append(copiar.elemento);
+    const info = montarInfo(raiz, t);
 
     // "Meus passos": a list in place of the stage, chosen in the Perspectiva selector; its state lives in the URL (`vista=passos`).
     const passos = doc.createElement('section');
@@ -599,7 +609,7 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
     });
     const secaoDoMenu = raiz.querySelector<HTMLElement>('[data-contexto]');
     const menu = secaoDoMenu ? montarMenu(secaoDoMenu, t, win) : undefined;
-    if (menu) toolbar?.append(menu.botoes.barra);
+    if (menu) acoes?.append(menu.botoes.barra);
     const contexto = montarContexto(secaoDoMenu, raiz, palco, grafo, {
       t,
       doGuia,
@@ -662,6 +672,7 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
         barra.destruir();
         barraSub.destruir();
         seletorPersp.destruir();
+        info?.destruir();
         voltar.destruir();
         modal.destruir();
         interacao.destruir();
