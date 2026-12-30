@@ -1,0 +1,53 @@
+# Eixo de variantes: natureza da mudança. Preenche `altera_comportamento_existente` e `precisa_de_experimento`.
+eixos_de_variante:
+- id: natureza_da_mudanca
+  nome: Natureza da mudança
+  pergunta: O que a entrega faz com o que já existe?
+  selecao: uma
+  opcoes:
+  - id: funcao_nova
+    nome: Função nova
+    descricao: A pessoa passa a fazer algo que não fazia.
+    deltas:
+    - complementa: feat_ent_t3
+      item: artefato
+      texto: Como o uso será medido desde o primeiro dia
+      motivo: Não há número anterior para comparar.
+      fontes: [metricas_de_produto]
+  - id: melhoria
+    nome: Melhoria
+    descricao: Algo que já está em uso passa a funcionar de outro jeito.
+    preenche:
+      altera_comportamento_existente: sim
+    deltas:
+    - complementa: feat_ent_t3
+      item: artefato
+      texto: O número de hoje que a melhoria quer mudar
+      motivo: Sem o valor de antes, ninguém sabe se melhorou.
+      fontes: [metricas_de_produto]
+    - complementa: com_val_t1
+      item: tecnica
+      texto: Teste do comportamento atual antes de mudar
+      motivo: Protege o que já funciona.
+      fontes: [tec_teste_regressao]
+  - id: experimento
+    nome: Experimento
+    descricao: A entrega testa uma hipótese e pode ser desfeita.
+    preenche:
+      precisa_de_experimento: sim
+    deltas:
+    - complementa: feat_spc_t2
+      item: artefato
+      texto: Hipótese, métrica e prazo do teste
+      motivo: Definir depois de ver o número leva a escolher o que agrada.
+      fontes: [tec_teste_ab]
+    - complementa: com_hml_t1
+      item: tecnica
+      texto: Função atrás de uma chave, com grupo de comparação
+      motivo: A comparação só vale com os dois grupos ao mesmo tempo.
+      fontes: [tec_feature_flags]
+    - complementa: com_mon_t3
+      item: artefato
+      texto: Decisão de manter, ajustar ou retirar a função
+      motivo: O teste acaba com uma decisão, e não com um gráfico.
+      fontes: [tec_teste_ab]

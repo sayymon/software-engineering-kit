@@ -6,7 +6,7 @@ demandas:
     sigla: feat
     publico: false
     desfecho_principal: feat_orq_e1
-    eixos_aceitos: [modo_ia, camada, ia_produto, ponto_de_partida, alcance]
+    eixos_aceitos: [modo_ia, camada, ia_produto, ponto_de_partida, alcance, natureza_da_mudanca, tipo_de_dado, exposicao_e_acesso, requisito_nao_funcional, requisito_funcional]
     estrategia_de_branch:
       porque: "A feature cresce num ramo curto a partir da main, passa por PR com review e testes e entra por squash; a release marca a versão."
       passos:
@@ -82,7 +82,6 @@ raias:
     - requisitos_levantados
     - historias_refinadas
     - contrato_funcional_e_tecnico
-    - tipo_de_feature
     - caso_de_negocio
     - metricas_de_sucesso
     - porte
@@ -730,7 +729,7 @@ decisoes:
     - para: feat_ent_t2
       condicao: ''
     estado: {}
-    saidas: [registro_da_necessidade, origem_da_demanda, modelo_de_trabalho, modelo_de_trabalho_complementar, nivel_de_incerteza, tipo_de_feature, porte, ponto_de_partida, jurisdicao, estrutura_do_time, relacao_com_cliente]
+    saidas: [registro_da_necessidade, origem_da_demanda, modelo_de_trabalho, modelo_de_trabalho_complementar, nivel_de_incerteza, porte, ponto_de_partida, jurisdicao, estrutura_do_time, relacao_com_cliente]
     subtarefas:
       - id: feat_ent_t1_st1
         rotulo: "Abrir o registro com a origem e quem traz a demanda"
@@ -745,7 +744,7 @@ decisoes:
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         apoio: [tech_lead]
         entradas: [registro_da_necessidade]
-        saidas: [registro_da_necessidade, modelo_de_trabalho, modelo_de_trabalho_complementar, nivel_de_incerteza, tipo_de_feature, porte, ponto_de_partida, jurisdicao, estrutura_do_time, relacao_com_cliente]
+        saidas: [registro_da_necessidade, modelo_de_trabalho, modelo_de_trabalho_complementar, nivel_de_incerteza, porte, ponto_de_partida, jurisdicao, estrutura_do_time, relacao_com_cliente]
         exemplo: "Time de produto com PM, apoio do time de dados; incerteza média, porque o público é conhecido e a solução não; tipo melhoria_funcional. Contexto: empresa média, sistema já em produção, usuários no Brasil, um papel por pessoa, produto próprio."
         status: rascunho
       - id: feat_ent_t1_st3
@@ -1638,7 +1637,7 @@ decisoes:
       condicao: ''
     estado: {}
     categorias_ferramenta: [cf_rastreio_de_tarefas, cf_documentacao_e_diagramas, cf_gestao_de_produto]
-    entradas: [requisitos_levantados, historias_refinadas, contrato_funcional_e_tecnico, tipo_de_feature, porte]
+    entradas: [requisitos_levantados, historias_refinadas, contrato_funcional_e_tecnico, porte]
     saidas: [requisitos_classificados, escopo_da_feature, tem_requisito_de_performance, precisa_de_experimento, tem_integracao, tem_requisito_de_acessibilidade, exige_seguranca_reforcada, trata_dados_pessoais, altera_comportamento_existente, e_epico, card_do_epico]
     subtarefas:
       - id: feat_cls_t1_st1
@@ -1693,14 +1692,14 @@ decisoes:
         status: rascunho
       - id: feat_cls_t1_st4
         rotulo: "Derivar as variáveis genéricas dos requisitos no escopo"
-        descricao: "Os requisitos não funcionais que ficaram no escopo ligam as variáveis que as raias comuns leem, e o tipo de feature serve de ponto de partida: performance sugere tem_requisito_de_performance; experimento sugere precisa_de_experimento; integracao sugere tem_integracao; acessibilidade sugere tem_requisito_de_acessibilidade; seguranca sugere exige_seguranca_reforcada; melhoria_funcional, performance e acessibilidade sugerem altera_comportamento_existente. Requisito que lê ou grava dado de uma pessoa liga trata_dados_pessoais. Vale o que os requisitos mostram; a spec confirma."
-        porque: "mantém as raias comuns desacopladas da feature, porque elas leem só as variáveis genéricas e nunca o tipo"
+        descricao: "Os requisitos não funcionais que ficaram no escopo ligam as variáveis que as raias comuns leem: meta de tempo ou de volume liga tem_requisito_de_performance; hipótese a medir liga precisa_de_experimento; sistema de fora liga tem_integracao; nível de acessibilidade liga tem_requisito_de_acessibilidade; acesso, pagamento ou dado regulado liga exige_seguranca_reforcada; mudança em algo que já está em uso liga altera_comportamento_existente. As variantes escolhidas na demanda já preenchem parte delas. Requisito que lê ou grava dado de uma pessoa liga trata_dados_pessoais. Vale o que os requisitos mostram; a spec confirma."
+        porque: "mantém as raias comuns desacopladas da feature, porque elas leem só as variáveis genéricas"
         papel: tech_lead
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         apoio: [pm, arquiteto]
-        entradas: [requisitos_classificados, escopo_da_feature, tipo_de_feature]
+        entradas: [requisitos_classificados, escopo_da_feature]
         saidas: [requisitos_classificados, tem_requisito_de_performance, precisa_de_experimento, tem_integracao, tem_requisito_de_acessibilidade, exige_seguranca_reforcada, trata_dados_pessoais, altera_comportamento_existente]
-        exemplo: "Tipo melhoria_funcional, mas o escopo traz meta de p95 abaixo de 300 ms: altera_comportamento_existente e tem_requisito_de_performance ficam sim."
+        exemplo: "O cupom muda o checkout atual, e o escopo traz meta de p95 abaixo de 300 ms: altera_comportamento_existente e tem_requisito_de_performance ficam sim."
         status: rascunho
       - id: feat_cls_t1_st5
         rotulo: "Avaliar se a demanda é um épico"

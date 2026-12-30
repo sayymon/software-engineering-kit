@@ -1,0 +1,55 @@
+# Eixo de variantes: dados. Preenche `trata_dados_pessoais`, `exige_seguranca_reforcada` e `tem_requisito_de_performance`.
+eixos_de_variante:
+- id: tipo_de_dado
+  nome: Dados
+  pergunta: Que dado a entrega usa?
+  selecao: varias
+  opcoes:
+  - id: dado_pessoal
+    nome: Dado pessoal
+    descricao: A entrega lê, grava ou envia dado que identifica uma pessoa.
+    preenche:
+      trata_dados_pessoais: sim
+    deltas:
+    - complementa: [feat_lev_t3, feat_spc_t2]
+      item: artefato
+      texto: Finalidade, mínimo de dados e prazo de guarda
+      motivo: A lei pede motivo e limite para cada dado.
+      fontes: [lgpd_lei_13709]
+    - complementa: [com_pub_t2, com_hml_t3]
+      item: tecnica
+      texto: Massa de teste sem dado real
+      motivo: O ambiente de teste vaza com mais facilidade.
+      fontes: [tec_mascaramento_de_dados]
+  - id: dado_regulado
+    nome: Dado regulado
+    descricao: Uma lei ou norma do setor diz como guardar e provar o uso do dado.
+    preenche:
+      exige_seguranca_reforcada: sim
+    deltas:
+    - muda: [feat_spc_g2, com_rev_g1]
+      item: papel
+      texto: Segurança também aprova
+      aprova: seguranca
+      motivo: Um erro aqui tem efeito legal ou financeiro.
+      fontes: [seguranca_por_design]
+    - complementa: com_mon_t1
+      item: artefato
+      texto: Registro de quem acessou o dado
+      motivo: A auditoria vai pedir.
+      fontes: [security_logging_monitoring]
+  - id: grande_volume
+    nome: Grande volume
+    descricao: O volume de dados é grande ou cresce rápido.
+    preenche:
+      tem_requisito_de_performance: sim
+    deltas:
+    - responde: com_prf_g1
+      segue_por: com_prf_t1
+      motivo: O volume é requisito de performance.
+      fontes: [tec_teste_de_carga]
+    - complementa: [feat_spc_t4, com_prf_t1]
+      item: tecnica
+      texto: Divisão dos dados e crescimento previsto
+      motivo: O que funciona com pouco pode parar com muito.
+      fontes: [sharding]

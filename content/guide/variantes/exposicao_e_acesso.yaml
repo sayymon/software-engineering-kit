@@ -1,0 +1,51 @@
+# Eixo de variantes: segurança. Preenche `expoe_interface_externa` e `exige_seguranca_reforcada`.
+eixos_de_variante:
+- id: exposicao_e_acesso
+  nome: Segurança
+  pergunta: O que a entrega abre para fora ou protege?
+  selecao: varias
+  opcoes:
+  - id: exposta_na_internet
+    nome: Exposta na internet
+    descricao: Qualquer pessoa consegue chegar até a entrega.
+    preenche:
+      expoe_interface_externa: sim
+    deltas:
+    - complementa: [feat_lev_t3, feat_spc_t4]
+      item: artefato
+      texto: Modelo de ameaças
+      motivo: Qualquer pessoa pode tentar abusar.
+      fontes: [tec_modelagem_de_ameacas]
+    - complementa: [com_seg_t2, com_etg_t3]
+      item: tecnica
+      texto: Teste da aplicação no ar e limite de uso
+      motivo: O ataque chega antes de quem usa.
+      fontes: [tec_dast]
+  - id: autenticacao_e_acesso
+    nome: Autenticação e acesso
+    descricao: A entrega muda quem entra ou o que cada pessoa pode fazer.
+    preenche:
+      exige_seguranca_reforcada: sim
+    deltas:
+    - complementa: [feat_spc_t4, com_val_t1]
+      item: tecnica
+      texto: Regra de acesso por papel, com teste do que é negado
+      motivo: O defeito comum é permitir demais.
+      fontes: [rbac]
+  - id: pagamento
+    nome: Pagamento
+    descricao: A entrega cobra, paga ou guarda dado de cobrança.
+    preenche:
+      exige_seguranca_reforcada: sim
+    deltas:
+    - muda: [feat_spc_g2, com_rev_g1]
+      item: papel
+      texto: Segurança também aprova
+      aprova: seguranca
+      motivo: Um erro aqui tem efeito legal ou financeiro.
+      fontes: [seguranca_por_design]
+    - complementa: com_dcs_t2
+      item: tecnica
+      texto: Usar um provedor pronto ganha peso
+      motivo: Guardar cartão traz obrigação própria.
+      fontes: [tec_construir_comprar_assinar]

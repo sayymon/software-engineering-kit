@@ -6903,6 +6903,7 @@
     "criacao_de_conteudo_pessoa_fisica": "produzir_conteudo_para_redes_sociais",
     "educacao_e_edtech_media_empresa": "construir_produto_educacional",
     "escrita_e_documentos_macro": "escrita_e_documentos",
+    "estrutura_time": "modelo_de_plantao",
     "estudos_e_carreira_pessoa_fisica": "montar_trilha_de_estudos_em_tecnologia",
     "financas_pessoais_pessoa_fisica": "controlar_financas_pessoais",
     "fintech_media_empresa": "operar_produto_financeiro",
@@ -6914,6 +6915,7 @@
     "marketing_e_midia_media_empresa": "produzir_e_distribuir_conteudo_em_escala",
     "marketplace_e_plataformas_grande_empresa": "conectar_vendedores_e_compradores_em_escala",
     "negocios_por_porte_e_segmento": "negocio_por_setor",
+    "pipelines_orquestracao_dados": "orquestracao_pipelines_dados",
     "privacidade_e_seguranca_digital_pessoa_fisica": "proteger_contas_e_navegacao_pessoais",
     "restaurante_e_delivery_pequena_empresa": "gerir_pedidos_e_entrega_de_restaurante",
     "saude_e_farmaceutico_grande_empresa": "analisar_dados_clinicos_e_de_pesquisa",
@@ -6924,11 +6926,10 @@
     "software_b2b_media_empresa": "entregar_produto_b2b",
     "startup_saas_inicial_pequena_empresa": "lancar_produto_saas_com_pouca_equipe",
     "telecom_grande_empresa": "tratar_eventos_e_telemetria_de_rede",
+    "tipo_de_feature": "altera_comportamento_existente",
     "trabalho_remoto_pessoa_fisica": "organizar_o_trabalho_remoto",
     "varejo_de_grande_escala_grande_empresa": "operar_varejo_com_picos_sazonais",
     "varejo_omnichannel_media_empresa": "integrar_loja_fisica_e_online",
-    "viagem_pessoa_fisica": "planejar_e_viver_uma_viagem",
-    "estrutura_time": "modelo_de_plantao",
-    "pipelines_orquestracao_dados": "orquestracao_pipelines_dados"
+    "viagem_pessoa_fisica": "planejar_e_viver_uma_viagem"
   }
 }

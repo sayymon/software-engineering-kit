@@ -1,0 +1,41 @@
+# Eixo de variantes: requisitos funcionais. Preenche `tem_integracao`.
+eixos_de_variante:
+- id: requisito_funcional
+  nome: Requisitos funcionais
+  pergunta: A entrega tem algum destes comportamentos?
+  selecao: varias
+  opcoes:
+  - id: integracao_externa
+    nome: Integração externa
+    descricao: A entrega depende de um sistema de outra empresa ou de outro time.
+    preenche:
+      tem_integracao: sim
+    deltas:
+    - complementa: [feat_spc_t4, com_hml_t2]
+      item: tecnica
+      texto: Contrato, limite de espera e nova tentativa
+      motivo: O outro lado falha ou muda sem avisar.
+      fontes: [integrar_api_terceiros]
+    - complementa: com_mon_t1
+      item: tecnica
+      texto: Alerta sobre a saúde do parceiro
+      motivo: A falha não está no seu código.
+      fontes: [circuit_breaker]
+  - id: regra_de_calculo
+    nome: Regra de cálculo
+    descricao: O resultado depende de conta, faixa ou limite.
+    deltas:
+    - complementa: [feat_lev_t2, com_val_t1]
+      item: tecnica
+      texto: Tabela de casos e valores de limite
+      motivo: O erro mora nas bordas.
+      fontes: [tec_boundary_value_analysis]
+  - id: notificacao
+    nome: Notificação
+    descricao: A entrega manda mensagem para as pessoas.
+    deltas:
+    - complementa: [feat_spc_t4, com_lib_t2]
+      item: tecnica
+      texto: Envio sem repetição e liberação em ondas
+      motivo: Um erro chega a todo mundo de uma vez.
+      fontes: [inbox_idempotent_consumer]
