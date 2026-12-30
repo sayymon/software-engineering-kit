@@ -10,7 +10,6 @@ quando_usar:
 quando_evitar:
   - "Como duas equipes separadas, uma que pensa e outra que executa"
 status: rascunho
-publico: false
 fonte_ids:
   - svpg_descoberta_e_entrega
 dataVerificacao: 2026-12-29

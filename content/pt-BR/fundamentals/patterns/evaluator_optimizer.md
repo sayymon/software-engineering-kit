@@ -18,7 +18,6 @@ quando_evitar:
   - Critérios vagos, em que o avaliador não dá feedback acionável
   - Casos em que uma geração já atende ao requisito
 status: rascunho
-publico: false
 categorias:
   - "[[evals_observabilidade|Evals e observabilidade]]"
   - "[[framework_agentes|Framework de agentes]]"

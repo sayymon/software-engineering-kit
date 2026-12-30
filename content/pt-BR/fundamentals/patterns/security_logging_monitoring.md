@@ -6,7 +6,6 @@ descricao: Registra eventos relevantes, correlaciona sinais e gera alertas acion
 fonte_ids:
   - owasp_logging
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 fontes:
   - id: owasp_logging

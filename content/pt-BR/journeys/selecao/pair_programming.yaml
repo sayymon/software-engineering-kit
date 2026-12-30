@@ -3,7 +3,6 @@ id: pair_programming
 tipo: etapa_de_selecao
 nome: Pair programming
 descricao: A pessoa candidata e alguém do time programam juntas num problema próximo do trabalho real, dividindo teclado e decisões.
-publico: false
 aliases:
 - Programação em par
 - Pairing interview

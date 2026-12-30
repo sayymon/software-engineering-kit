@@ -13,7 +13,6 @@ quando_usar:
 quando_evitar:
   - "Para um passo mecânico, que pede um roteiro exato ou uma automação"
 status: rascunho
-publico: false
 fonte_ids:
   - sre_introducao
 fontes:

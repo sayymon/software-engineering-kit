@@ -14,7 +14,6 @@ fonte_ids:
   - arxiv_rag
   - owasp_llm_top10
 status: rascunho
-publico: false
 raias:
   - id: rag_orq
     nome: Orquestração do RAG

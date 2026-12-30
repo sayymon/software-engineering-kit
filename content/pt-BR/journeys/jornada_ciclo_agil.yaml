@@ -7,7 +7,6 @@ papeis:
   - '[[pm|PM]]'
 nome: "O ciclo ágil: comportamentos por cerimônia"
 descricao: Dailies, planning, review, retro e refinement
-publico: false
 cargoDestino:
   cargo: '[[engenheiro_de_software|Engenheiro de software]]'
   nivel: junior

@@ -3,7 +3,6 @@ id: administrador_de_redes
 tipo: cargo
 nome: Administrador ou analista de redes
 descricao: Projeta e opera redes e comunicação de dados.
-publico: false
 trilha: infraestrutura
 nomesDeMercado:
 - Administrador ou analista de redes

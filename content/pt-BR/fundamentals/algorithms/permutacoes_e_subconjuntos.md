@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Espaços grandes sem poda
 status: rascunho
-publico: false
 area: backtracking
 subarea: enumeração
 classeDoAlgoritmo: backtracking / enumeração

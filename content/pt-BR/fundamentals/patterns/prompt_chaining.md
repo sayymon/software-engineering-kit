@@ -18,7 +18,6 @@ quando_evitar:
   - Tarefas simples que um prompt resolve
   - Fluxos que exigem decisões dinâmicas sobre os passos (use ReAct ou Orchestrator-Workers)
 status: rascunho
-publico: false
 categorias:
   - "[[orquestracao_llm|Orquestração de LLM]]"
   - "[[framework_agentes|Framework de agentes]]"

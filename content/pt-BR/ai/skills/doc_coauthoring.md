@@ -43,7 +43,6 @@ fontes:
 fonte_ids:
   - skill_doc_coauthoring
 status: rascunho
-publico: true
 aliases:
   - doc-coauthoring
 tags:

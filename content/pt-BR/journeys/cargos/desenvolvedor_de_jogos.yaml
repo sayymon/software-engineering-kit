@@ -3,7 +3,6 @@ id: desenvolvedor_de_jogos
 tipo: cargo
 nome: Desenvolvedor de jogos
 descricao: Desenvolve jogos e computação gráfica.
-publico: false
 trilha: engenharia
 nomesDeMercado:
 - Desenvolvedor de jogos

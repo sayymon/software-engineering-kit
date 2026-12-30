@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Textos muito longos sem aproximações ou índices (n-gramas)
 status: rascunho
-publico: false
 area: programacao-dinamica
 subarea: sequências
 classeDoAlgoritmo: programação dinâmica / sequências

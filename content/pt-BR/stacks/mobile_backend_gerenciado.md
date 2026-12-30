@@ -11,7 +11,6 @@ quando_usar:
 quando_evitar:
   - Regras de negócio complexas e integrações pesadas com sistemas legados pedem um backend próprio.
 status: rascunho
-publico: false
 fontes: []
 categorias:
   - "[[frameworks_mobile|Frameworks de mobile]]"

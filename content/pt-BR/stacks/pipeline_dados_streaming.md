@@ -12,7 +12,6 @@ quando_usar:
 quando_evitar:
   - Análises diárias sobre dados históricos ficam mais simples e baratas em lote.
 status: rascunho
-publico: false
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[registro_de_schema|Registro de schema]]"

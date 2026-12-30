@@ -7,7 +7,6 @@ fonte_ids:
   - owasp_authn
   - owasp_top10
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 fontes:
   - id: owasp_authn

@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Dados desordenados ou que mudam sem parar (use tabela hash ou árvore balanceada)
 status: rascunho
-publico: false
 fontes:
   - id: py_bisect
     tipo: artigo

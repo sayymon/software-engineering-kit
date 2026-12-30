@@ -18,7 +18,6 @@ quando_evitar:
   - Perguntas simples em que o RAG direto basta
   - Cenários com orçamento de latência e custo apertado
 status: rascunho
-publico: false
 fontes:
   - id: arxiv_agentic_rag
     tipo: artigo

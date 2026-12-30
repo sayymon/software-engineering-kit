@@ -13,7 +13,6 @@ quando_usar:
 quando_evitar:
   - Cálculo isolado de um valor grande (use exponenciação de matrizes ou fórmula rápida)
 status: rascunho
-publico: false
 area: programacao-dinamica
 subarea: memoização
 classeDoAlgoritmo: programação dinâmica / memoização

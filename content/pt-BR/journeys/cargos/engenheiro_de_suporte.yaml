@@ -3,7 +3,6 @@ id: engenheiro_de_suporte
 tipo: cargo
 nome: Engenheiro de suporte
 descricao: Resolve problemas técnicos de clientes, reproduz falhas e leva evidência à engenharia.
-publico: false
 trilha: suporte
 nomesDeMercado:
 - Engenheiro de suporte

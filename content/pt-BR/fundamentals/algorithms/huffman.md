@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Dados com forte correlação entre símbolos (use LZ77 ou LZW)
 status: rascunho
-publico: false
 area: guloso
 subarea: compressão
 classeDoAlgoritmo: algoritmos gulosos / compressão

@@ -3,7 +3,6 @@ id: red_team
 tipo: cargo
 nome: Engenheiro de red team
 descricao: Simula ataques reais para testar defesas.
-publico: false
 trilha: seguranca
 nomesDeMercado:
 - Engenheiro de red team

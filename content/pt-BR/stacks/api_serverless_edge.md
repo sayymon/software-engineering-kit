@@ -11,7 +11,6 @@ quando_usar:
 quando_evitar:
   - Cargas contínuas e previsíveis ou conexões longas com estado costumam custar menos em contêineres.
 status: rascunho
-publico: false
 fontes: []
 categorias:
   - "[[serverless_edge|Serverless]]"

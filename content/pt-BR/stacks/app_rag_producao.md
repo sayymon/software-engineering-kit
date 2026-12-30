@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Bases pequenas cabem no contexto do modelo, e uma consulta direta dispensa o índice.
 status: rascunho
-publico: false
 fontes: []
 categorias:
   - "[[modelo_fundacional|Modelo fundacional]]"

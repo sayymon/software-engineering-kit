@@ -3,7 +3,6 @@ id: designer_de_design_system
 tipo: cargo
 nome: Designer de design system
 descricao: Mantém componentes, padrões e diretrizes de interface.
-publico: false
 trilha: design
 nomesDeMercado:
 - Designer de design system

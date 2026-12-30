@@ -13,7 +13,6 @@ quando_usar:
 quando_evitar:
   - Partes do sistema com escala e ciclo de release muito diferentes pedem a separação em serviços.
 status: rascunho
-publico: false
 fontes:
   - id: ubuntu_apache_lamp
     tipo: artigo

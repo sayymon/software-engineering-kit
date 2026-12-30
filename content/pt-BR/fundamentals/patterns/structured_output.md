@@ -19,7 +19,6 @@ quando_evitar:
   - Respostas conversacionais abertas para pessoas
   - Quando restringir demais o formato prejudica o raciocínio (use um campo de raciocínio antes do resultado)
 status: rascunho
-publico: false
 fontes:
   - id: openai_structured
     tipo: artigo

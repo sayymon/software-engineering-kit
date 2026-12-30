@@ -18,7 +18,6 @@ quando_evitar:
   - Subtarefas fixas e conhecidas (use Parallelization ou Prompt Chaining)
   - Tarefas pequenas em que a coordenação custa mais que o trabalho
 status: rascunho
-publico: false
 categorias:
   - "[[framework_agentes|Framework de agentes]]"
   - "[[orquestracao_llm|Orquestração de LLM]]"

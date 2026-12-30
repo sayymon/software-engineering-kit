@@ -11,7 +11,6 @@ quando_evitar:
   - Para conversa contínua nos dois sentidos, como um jogo ou um editor compartilhado; avalie uma conexão persistente.
   - Quando a operação não cabe bem em recursos e forçar o modelo deixa a API confusa.
 status: rascunho
-publico: false
 fonte_ids:
   - rfc_http_semantica
   - rfc_http_cache

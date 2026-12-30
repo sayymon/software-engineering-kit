@@ -17,7 +17,6 @@ quando_evitar:
   - Quando o estado global dificulta testes e paralelismo
   - Quando uma instância injetada resolve sem acesso global
 status: rascunho
-publico: false
 fontes:
   - id: gof_singleton
     tipo: artigo

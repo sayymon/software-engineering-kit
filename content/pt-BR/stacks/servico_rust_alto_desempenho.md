@@ -18,7 +18,6 @@ quando_evitar:
   - O produto é um CRUD comum com prazo curto, em que o tempo de resposta tolerante já basta.
   - A contratação fácil de pessoas importa mais do que o desempenho máximo por máquina.
 status: rascunho
-publico: false
 fontes:
   - id: axum_docs
     tipo: artigo

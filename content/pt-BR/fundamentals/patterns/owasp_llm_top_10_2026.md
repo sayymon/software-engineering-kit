@@ -6,7 +6,6 @@ descricao: Referência oficial da edição 2026, usada como mapa de riscos e nã
 fonte_ids:
   - owasp_llm_2026
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 dataVerificacao: 2026-11-28
 tags:

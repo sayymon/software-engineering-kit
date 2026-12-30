@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Garantia de pior caso linear (prefira KMP)
 status: rascunho
-publico: false
 area: strings
 subarea: busca de padrão
 classeDoAlgoritmo: strings / busca de padrão

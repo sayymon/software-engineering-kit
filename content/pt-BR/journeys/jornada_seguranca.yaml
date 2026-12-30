@@ -6,7 +6,6 @@ papeis:
   - "[[devops|DevOps]]"
 nome: Segurança do código à resposta
 descricao: Dos riscos de referência à resposta a incidentes, com prática autorizada no meio
-publico: false
 cargoDestino:
   cargo: "[[engenheiro_de_appsec|Engenheiro de segurança de aplicações]]"
   nivel: pleno

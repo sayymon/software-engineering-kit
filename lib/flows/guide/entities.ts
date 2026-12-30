@@ -140,6 +140,8 @@ export function deriveGuideEntities(files: GuideFile[], kit: KitRef[], contentRo
   for (const f of demandFiles) demandSources.push({ file: f, header: (f.data.demandas as Obj[])[0], parts: [f] });
   for (const d of demandSources) demandOf.set(d.header.id, d.file);
 
+  const estadoDaDemanda = new Map(demandSources.map((d) => [d.header.id, d.header.status]));
+
   // Pass 1: nodes, to know the tipo of each.
   const nodes: Array<{ item: Obj; file: GuideFile; demanda: string }> = [];
   for (const d of demandSources)
@@ -168,15 +170,18 @@ export function deriveGuideEntities(files: GuideFile[], kit: KitRef[], contentRo
     plan.push({ tipo, guideId, id: claim(guideId, tipo), file, item, ctx });
   const fileOf = (f: GuideFile) => f.file;
   for (const d of demandSources) add('demanda', d.header.id, fileOf(d.file), d.header, { parts: d.parts });
-  for (const d of demandSources) for (const part of d.parts) for (const r of (part.data.raias as Obj[] | undefined) ?? []) add('raia', r.id, fileOf(part), r);
+  for (const d of demandSources)
+    for (const part of d.parts) for (const r of (part.data.raias as Obj[] | undefined) ?? []) add('raia', r.id, fileOf(part), r, { demanda: d.header.id });
   for (const n of nodes) if (nodeTipo(n.item) === 'tarefa') add('tarefa', n.item.id, fileOf(n.file), n.item, { demanda: n.demanda });
   for (const n of nodes) if (nodeTipo(n.item) === 'decisao') add('decisao', n.item.id, fileOf(n.file), n.item, { demanda: n.demanda });
   for (const n of nodes) if (nodeTipo(n.item) === 'no') add('no', n.item.id, fileOf(n.file), n.item, { demanda: n.demanda });
   for (const n of nodes)
-    for (const s of (n.item.subtarefas as Obj[] | undefined) ?? []) add('subtarefa', s.id, fileOf(n.file), s, { tarefa: n.item.id, publico: n.item.publico });
+    for (const s of (n.item.subtarefas as Obj[] | undefined) ?? []) add('subtarefa', s.id, fileOf(n.file), s, { tarefa: n.item.id, demanda: n.demanda });
   for (const d of demandSources)
-    for (const part of d.parts) for (const p of (part.data.playbooks as Obj[] | undefined) ?? []) add('playbook', p.id, fileOf(part), p);
-  for (const f of files) for (const q of (f.data.perguntas as Obj[] | undefined) ?? []) add('pergunta', q.id, fileOf(f), q);
+    for (const part of d.parts)
+      for (const p of (part.data.playbooks as Obj[] | undefined) ?? []) add('playbook', p.id, fileOf(part), p, { demanda: d.header.id });
+  const donoDoArquivo = new Map(demandSources.flatMap((d) => d.parts.map((part) => [part, d.header.id] as const)));
+  for (const f of files) for (const q of (f.data.perguntas as Obj[] | undefined) ?? []) add('pergunta', q.id, fileOf(f), q, { demanda: donoDoArquivo.get(f) });
   for (const d of demandSources)
     for (const part of d.parts)
       for (const c of (part.data.celulas as Obj[] | undefined) ?? []) add('celula', `celula_${c.demanda}_${c.requisito}`, fileOf(part), c);
@@ -344,7 +349,9 @@ export function deriveGuideEntities(files: GuideFile[], kit: KitRef[], contentRo
     const page = host ? pageOf(host) : undefined;
     const pagina = (ANCHOR_TIPOS as readonly string[]).includes(p.tipo) ? { pagina: wiki(page ?? host ?? p.id) } : {};
     if ((ANCHOR_TIPOS as readonly string[]).includes(p.tipo) && !page) problems.push(`${p.tipo} ${p.guideId}: no page hosts this anchor`);
-    const base: Obj = { id: p.id, tipo: p.tipo, nome: nameOf(p) };
+    // What belongs to a demand has no editorial state of its own: it has the state of the demand (spec sessao-editorial, decision 2).
+    const herdado = p.ctx.demanda && { status: estadoDaDemanda.get(p.ctx.demanda) ?? 'rascunho' };
+    const base: Obj = { id: p.id, tipo: p.tipo, nome: nameOf(p), ...herdado };
     let data: Obj;
     const i = p.item;
     switch (p.tipo) {
@@ -358,7 +365,6 @@ export function deriveGuideEntities(files: GuideFile[], kit: KitRef[], contentRo
         data = {
           ...base,
           ...strip(i, ['id', 'nome']),
-          publico: i.publico ?? false,
           ...(p.guideId === 'comum' && comum
             ? {
                 versao: comum.data.versao,
@@ -387,8 +393,7 @@ export function deriveGuideEntities(files: GuideFile[], kit: KitRef[], contentRo
         data = { ...base, no_tipo: i.tipo, ...strip(i, ['id', 'tipo']) };
         break;
       case 'subtarefa':
-        // A subtask has no flag of its own: it is public when its task is.
-        data = { ...base, tarefa: resolve(p.ctx.tarefa, ['tarefa']), ...strip(i, ['id']), publico: p.ctx.publico ?? false };
+        data = { ...base, tarefa: resolve(p.ctx.tarefa, ['tarefa']), ...strip(i, ['id']) };
         break;
       case 'playbook':
         data = { ...base, no: resolve(playbookOwner.get(i.id), NODE), ...strip(i, ['id']) };

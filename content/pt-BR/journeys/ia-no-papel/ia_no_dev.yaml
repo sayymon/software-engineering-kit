@@ -3,7 +3,6 @@ id: ia_no_dev
 tipo: ia_no_papel
 nome: "IA no trabalho de Dev"
 descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem desenvolve software."
-publico: false
 papel: dev
 verificado_em: '2026-12-11'
 tarefas:

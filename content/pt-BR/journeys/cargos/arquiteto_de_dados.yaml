@@ -3,7 +3,6 @@ id: arquiteto_de_dados
 tipo: cargo
 nome: Arquiteto de dados
 descricao: Define modelos, padrões e arquitetura de dados da empresa.
-publico: false
 trilha: dados
 nomesDeMercado:
 - Arquiteto de dados

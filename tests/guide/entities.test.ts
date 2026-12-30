@@ -103,12 +103,15 @@ describe('entities derived from the guide YAML', () => {
   });
 });
 
-describe('public flag of subtasks', () => {
-  it('follows the task', () => {
-    const entidades = loadContent(`${root}content`, 'pt-BR').entities;
-    const porId = new Map(entidades.map((e) => [e.id, e]));
-    const subs = entidades.filter((e) => e.tipo === 'subtarefa');
-    for (const s of subs) expect(s.data.publico, s.id).toBe(porId.get(String(s.data.tarefa))?.data.publico ?? false);
-    expect(porId.get('com_set_t1_st1')?.data.publico).toBe(true);
+describe('editorial state of what belongs to a demand', () => {
+  it('follows the demand, and the guide does not write it on the item', () => {
+    const { entities } = loadContent(`${root}content`, 'pt-BR');
+    const demandas = new Map(entities.filter((e) => e.tipo === 'demanda').map((e) => [e.id, e.data]));
+    for (const d of demandas.values())
+      for (const lista of ['raias', 'decisoes', 'playbooks', 'perguntas'])
+        for (const i of (d[lista] as Array<Record<string, unknown>> | undefined) ?? []) expect(i.status, String(i.id)).toBeUndefined();
+    const derivados = entities.filter((e) => ['raia', 'tarefa', 'decisao', 'no', 'subtarefa', 'playbook', 'pergunta'].includes(e.tipo));
+    expect(derivados.length).toBeGreaterThan(1000);
+    for (const e of derivados) expect(e.data.status, e.id).toBe('rascunho');
   });
 });

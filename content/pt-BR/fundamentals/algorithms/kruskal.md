@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Grafos densos (Prim com heap pode ser melhor)
 status: rascunho
-publico: false
 area: grafos
 subarea: árvore geradora mínima
 classeDoAlgoritmo: grafos / árvore geradora mínima

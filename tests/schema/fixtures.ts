@@ -16,7 +16,6 @@ const conceitual = {
   quando_usar: ['Primeiro cenario', 'Segundo cenario'],
   quando_evitar: ['Cenario a evitar'],
   status: 'rascunho',
-  publico: false,
   fontes: [fonte],
   fonte_ids: ['fonte_oficial'],
   dataVerificacao: '2026-11-22',

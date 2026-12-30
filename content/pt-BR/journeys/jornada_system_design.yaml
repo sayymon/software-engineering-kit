@@ -6,7 +6,6 @@ papeis:
   - '[[dev|Dev]]'
 nome: System Design end-to-end
 descricao: Do requisito à produção, com ramo probabilístico para IA
-publico: false
 cargoDestino:
   cargo: '[[engenheiro_de_software|Engenheiro de software]]'
   nivel: senior

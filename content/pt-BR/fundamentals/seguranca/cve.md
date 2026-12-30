@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - "Como medida de gravidade; o código só identifica a falha"
 status: rascunho
-publico: false
 fonte_ids:
   - nist_cve
 fontes:

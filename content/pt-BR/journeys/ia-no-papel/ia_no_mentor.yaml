@@ -3,7 +3,6 @@ id: ia_no_mentor
 tipo: ia_no_papel
 nome: "IA no trabalho de Mentoria"
 descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem orienta outras pessoas."
-publico: false
 papel: mentor
 verificado_em: '2026-12-12'
 tarefas:

@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Um único padrão (KMP ou Horspool bastam)
 status: rascunho
-publico: false
 area: strings
 subarea: busca de múltiplos padrões
 classeDoAlgoritmo: strings / busca de múltiplos padrões

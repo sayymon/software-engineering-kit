@@ -18,7 +18,6 @@ quando_evitar:
   - Serviços únicos em que a biblioteca é mais simples
   - Ambientes com restrições severas de memória e CPU por instância
 status: rascunho
-publico: false
 fontes:
   - id: ms_sidecar
     tipo: artigo

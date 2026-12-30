@@ -38,7 +38,6 @@ fontes:
 fonte_ids:
   - skill_docx
 status: rascunho
-publico: true
 aliases:
   - docx
 tags:

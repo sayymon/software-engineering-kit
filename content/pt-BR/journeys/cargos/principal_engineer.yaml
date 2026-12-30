@@ -3,7 +3,6 @@ id: principal_engineer
 tipo: cargo
 nome: Principal engineer
 descricao: Define visão técnica entre departamentos para os problemas mais difíceis; faz escolhas sem resposta única com efeito amplo na organização.
-publico: false
 trilha: engenharia
 nomesDeMercado:
 - Engenheiro principal

@@ -12,7 +12,6 @@ quando_evitar:
   - Como substituto de medição real e de teste de carga
   - Quando a chegada não é aleatória e o modelo não representa o pico
 status: rascunho
-publico: false
 fonte_ids:
   - harchol_balter
   - little_law

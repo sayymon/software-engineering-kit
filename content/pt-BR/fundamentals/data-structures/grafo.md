@@ -16,7 +16,6 @@ quando_evitar:
   - Os dados são tabulares e as consultas por chave bastam
   - Grafo denso e pequeno com muitos testes de aresta (a matriz tende a servir melhor que a lista)
 status: rascunho
-publico: false
 familia: grafo
 operacoes:
   - nome: adicionar aresta (lista)

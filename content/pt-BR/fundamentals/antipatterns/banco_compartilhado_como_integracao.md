@@ -26,7 +26,6 @@ corrigidoPor:
   - "[[change_data_capture|Change Data Capture]]"
   - "[[event_carried_state_transfer|Event-Carried State Transfer]]"
 status: rascunho
-publico: false
 fonte_ids:
   - ms_banco_compartilhado
   - fowler_integration_database

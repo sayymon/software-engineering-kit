@@ -11,7 +11,6 @@ quando_evitar:
   - "Quando a resposta já é conhecida"
   - "Com poucas pessoas usando, em que um teste A/B não conclui nada"
 status: rascunho
-publico: false
 fonte_ids:
   - producttalk_descoberta
 dataVerificacao: 2026-12-29

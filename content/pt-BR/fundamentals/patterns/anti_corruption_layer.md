@@ -19,7 +19,6 @@ quando_evitar:
   - Quando os dois modelos já são compatíveis
   - Integrações descartáveis de curtíssimo prazo
 status: rascunho
-publico: false
 fontes:
   - id: azure_acl
     tipo: artigo

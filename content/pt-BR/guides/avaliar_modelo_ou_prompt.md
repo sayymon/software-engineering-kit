@@ -14,7 +14,6 @@ fonte_ids:
   - anthropic_define_success_evals
   - anthropic_agents
 status: rascunho
-publico: false
 raias:
   - id: evl_orq
     nome: Orquestração da avaliação

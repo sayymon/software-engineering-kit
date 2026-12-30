@@ -11,7 +11,6 @@ quando_usar:
 quando_evitar:
   - Código com restrições regulatórias severas pede políticas explícitas de uso de IA antes de qualquer adoção.
 status: rascunho
-publico: false
 fontes: []
 categorias:
   - "[[ide_ia|IDE com IA]]"

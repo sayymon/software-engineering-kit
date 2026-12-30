@@ -16,7 +16,6 @@ quando_evitar:
   - Não há atualizações (somas de prefixo ou sparse table respondem mais rápido)
   - Só soma com atualização pontual (a árvore de Fenwick usa menos memória e código)
 status: rascunho
-publico: false
 familia: especializada
 operacoes:
   - nome: construir

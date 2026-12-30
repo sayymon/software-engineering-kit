@@ -3,7 +3,6 @@ id: engenheiro_backend
 tipo: cargo
 nome: Desenvolvedor back-end
 descricao: Desenvolve serviços, APIs e lógica de servidor.
-publico: false
 trilha: engenharia
 nomesDeMercado:
 - Desenvolvedor back-end

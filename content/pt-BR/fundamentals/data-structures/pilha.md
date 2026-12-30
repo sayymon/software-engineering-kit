@@ -16,7 +16,6 @@ quando_evitar:
   - A ordem de atendimento precisa ser FIFO (prefira fila)
   - É necessário acessar elementos que não estão no topo
 status: rascunho
-publico: false
 familia: linear
 operacoes:
   - nome: empilhar

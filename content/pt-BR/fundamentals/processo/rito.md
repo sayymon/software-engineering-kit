@@ -14,7 +14,6 @@ quando_evitar:
   - "Quando uma mensagem resolve"
   - "Quando o encontro não deixa nenhuma saída"
 status: rascunho
-publico: false
 fonte_ids:
   - scrum_guide
 dataVerificacao: 2026-12-29

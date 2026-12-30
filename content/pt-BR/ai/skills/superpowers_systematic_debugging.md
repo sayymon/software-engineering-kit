@@ -40,7 +40,6 @@ fontes:
 fonte_ids:
   - skill_superpowers_systematic_debugging
 status: rascunho
-publico: true
 aliases:
   - superpowers:systematic-debugging
 tags:

@@ -18,7 +18,6 @@ quando_evitar:
   - Operações dentro de um único banco, em que uma transação local basta
   - Fluxos simples de dois passos sem necessidade de compensação
 status: rascunho
-publico: false
 categorias:
   - "[[orquestracao_workflows_sagas|Orquestração de workflows e sagas]]"
   - "[[mensageria_streaming|Mensageria e streaming]]"

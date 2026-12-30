@@ -38,7 +38,6 @@ fontes:
 fonte_ids:
   - skill_pdf
 status: rascunho
-publico: true
 aliases:
   - pdf
 tags:

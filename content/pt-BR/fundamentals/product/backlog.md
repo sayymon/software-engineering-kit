@@ -13,7 +13,6 @@ quando_usar:
 quando_evitar:
   - "Como depósito de toda ideia já citada; o que ninguém vai fazer pode sair"
 status: rascunho
-publico: false
 fonte_ids:
   - aa_backlog
   - scrum_guide

@@ -12,7 +12,6 @@ quando_evitar:
   - "Produto pequeno, com um time e um vocabulário só"
   - "Domínio ainda desconhecido, em que a fronteira vai mudar toda semana"
 status: rascunho
-publico: false
 fonte_ids:
   - fowler_bounded_context
   - ms_subdominio

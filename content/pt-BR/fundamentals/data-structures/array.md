@@ -16,7 +16,6 @@ quando_evitar:
   - Inserções e remoções frequentes no meio, que deslocam elementos
   - O tamanho varia muito e imprevisivelmente (prefira array dinâmico)
 status: rascunho
-publico: false
 familia: linear
 operacoes:
   - nome: acesso por índice

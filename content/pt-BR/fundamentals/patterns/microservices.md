@@ -18,7 +18,6 @@ quando_evitar:
   - Times pequenos ou domínios ainda em descoberta (comece em um monolito modular)
   - Organizações sem automação de deploy, observabilidade e cultura de operação
 status: rascunho
-publico: false
 categorias:
   - "[[system_design_arquitetura|System design e arquitetura]]"
   - "[[containers_orquestracao|Containers e orquestração]]"

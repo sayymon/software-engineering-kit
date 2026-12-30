@@ -12,7 +12,6 @@ quando_evitar:
   - Sistema pequeno em que a duplicação de infraestrutura custa mais que o risco
   - Sem roteamento e operação capazes de mover cliente entre células
 status: rascunho
-publico: false
 fonte_ids:
   - cell_based
   - shuffle_sharding

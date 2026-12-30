@@ -10,7 +10,6 @@ quando_usar:
 quando_evitar:
   - "Para justificar tirar algo sem olhar quem ainda usa"
 status: rascunho
-publico: false
 fonte_ids:
   - svpg_descoberta_e_entrega
 dataVerificacao: 2026-12-29

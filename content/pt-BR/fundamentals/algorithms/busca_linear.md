@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Muitas buscas sobre dados grandes (ordene e use busca binária, ou use tabela hash)
 status: rascunho
-publico: false
 area: busca
 subarea: sequencial
 classeDoAlgoritmo: busca / sequencial

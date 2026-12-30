@@ -40,7 +40,6 @@ fontes:
 fonte_ids:
   - skill_mcp_builder
 status: rascunho
-publico: true
 aliases:
   - mcp-builder
 tags:

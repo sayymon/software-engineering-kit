@@ -15,7 +15,6 @@ quando_usar:
 quando_evitar:
   - "Quando a resposta é sempre a mesma; nesse caso é um passo, e não uma decisão"
 status: rascunho
-publico: false
 fonte_ids:
   - omg_bpmn
   - bpmn_primer

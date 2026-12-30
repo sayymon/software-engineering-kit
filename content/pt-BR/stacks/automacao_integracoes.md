@@ -11,7 +11,6 @@ quando_usar:
 quando_evitar:
   - Lógica de negócio central e de alta criticidade ganha controle em código de aplicação com testes.
 status: rascunho
-publico: false
 fontes: []
 categorias:
   - "[[automacao_nocode|Automação e no-code]]"

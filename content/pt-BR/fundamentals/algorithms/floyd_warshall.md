@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Grafos grandes e esparsos (rode Dijkstra a partir de cada origem)
 status: rascunho
-publico: false
 area: grafos
 subarea: caminho mínimo entre todos os pares
 classeDoAlgoritmo: grafos / caminho mínimo entre todos os pares

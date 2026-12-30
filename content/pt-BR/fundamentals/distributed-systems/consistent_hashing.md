@@ -12,7 +12,6 @@ quando_evitar:
   - Poucos nós e carga pequena
   - Quando a distribuição precisa ser perfeitamente uniforme e simples
 status: rascunho
-publico: false
 fonte_ids:
   - karger_1997
   - ddia

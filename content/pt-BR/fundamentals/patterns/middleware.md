@@ -17,7 +17,6 @@ quando_evitar:
   - Colocar regra de negócio específica em uma camada transversal
   - Esconder a política de autorização em uma cadeia difícil de observar ou testar
 status: rascunho
-publico: false
 fontes:
   - id: middleware_md
     tipo: artigo

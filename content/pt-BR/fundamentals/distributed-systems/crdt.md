@@ -12,7 +12,6 @@ quando_evitar:
   - Regra que exige invariante global imediata
   - Quando o custo de metadado e o histórico não compensam
 status: rascunho
-publico: false
 fonte_ids:
   - shapiro_crdt
 fontes:

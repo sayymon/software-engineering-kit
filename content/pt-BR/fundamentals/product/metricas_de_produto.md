@@ -12,7 +12,6 @@ quando_evitar:
   - Como painel de vaidade sem decisão associada
   - Para medir pessoa em vez de comportamento agregado
 status: rascunho
-publico: false
 fonte_ids:
   - lean_analytics
   - trustworthy_metrics

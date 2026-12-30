@@ -62,7 +62,6 @@ fontes:
     status_revisao: revisada
     proxima_revisao: 2027-11-23
 status: rascunho
-publico: false
 raias:
   - id: jav_orq
     nome: Orquestração do projeto Java

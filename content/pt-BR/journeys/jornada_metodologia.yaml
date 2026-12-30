@@ -6,7 +6,6 @@ papeis:
   - '[[pm|PM]]'
 nome: Escolhendo a metodologia
 descricao: Scrum, Kanban, Scrumban, Shape Up e Waterfall por contexto
-publico: false
 cargoDestino:
   cargo: '[[tech_lead_cargo|Tech lead]]'
   nivel: senior

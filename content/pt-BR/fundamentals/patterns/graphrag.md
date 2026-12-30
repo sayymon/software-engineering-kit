@@ -17,7 +17,6 @@ quando_evitar:
   - Perguntas pontuais respondidas por um trecho
   - Corpora pequenos ou sem entidades claras, em que o custo de indexação não se paga
 status: rascunho
-publico: false
 fontes:
   - id: arxiv_graphrag
     tipo: artigo

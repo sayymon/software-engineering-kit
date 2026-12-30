@@ -40,7 +40,6 @@ fontes:
 fonte_ids:
   - skill_research
 status: rascunho
-publico: true
 aliases:
   - research
 tags:

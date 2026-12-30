@@ -3,7 +3,6 @@ id: analista_de_service_desk
 tipo: cargo
 nome: Analista de service desk
 descricao: Atende usuários internos, registra e resolve chamados de primeiro nível.
-publico: false
 trilha: suporte
 nomesDeMercado:
 - Analista de service desk

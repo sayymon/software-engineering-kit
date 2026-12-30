@@ -15,7 +15,6 @@ quando_evitar:
   - Intervalo de chaves muito grande
   - Chaves não inteiras sem mapeamento para inteiros
 status: rascunho
-publico: false
 area: ordenacao
 subarea: sem comparação
 classeDoAlgoritmo: ordenação / sem comparação

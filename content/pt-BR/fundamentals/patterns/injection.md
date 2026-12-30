@@ -7,7 +7,6 @@ fonte_ids:
   - owasp_sqli
   - owasp_secure_coding
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 dataVerificacao: 2026-11-28
 tags:

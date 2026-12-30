@@ -6,7 +6,6 @@ demandas:
   descricao: "Manter um produto no ar depois da entrega: receber a passagem, operar, evoluir e revisar o ciclo de vida."
   sigla: sus
   eixos_aceitos: [plantao, ia_produto]
-  publico: false
   estrategia_de_branch:
     porque: 'A sustentação trabalha direto na main, em ramos curtos: cada correção ou melhoria sai num PR pequeno, e a correção urgente sai numa versão de correção a partir da última versão em produção.'
     passos:
@@ -37,7 +36,6 @@ artefatos:
   tipo: documento
   subtipo: especificacao
   status: rascunho
-  publico: false
 - id: relatorio_de_operacao
   nome: Relatório de operação
   descricao: SLO e orçamento de erro do período, incidentes, defeitos abertos, custo de operar e a tendência de cada um
@@ -45,7 +43,6 @@ artefatos:
   tipo: documento
   subtipo: relatorio
   status: rascunho
-  publico: false
 - id: backlog_de_sustentacao
   nome: Backlog de sustentação
   descricao: Melhorias pedidas, débitos e ações corretivas de incidentes, priorizados, com a capacidade reservada para a sustentação
@@ -53,7 +50,6 @@ artefatos:
   tipo: documento
   subtipo: plano
   status: rascunho
-  publico: false
 - id: revisao_do_ciclo_de_vida
   nome: Revisão do ciclo de vida do produto
   descricao: Uso, valor e custo total do produto, as opções de manter, investir ou descontinuar com o custo de cada uma, e a decisão
@@ -62,7 +58,6 @@ artefatos:
   tipo: documento
   subtipo: relatorio
   status: rascunho
-  publico: false
 raias:
 - id: sus_orq
   nome: 'Orquestração: sustentação de produto'
@@ -70,15 +65,11 @@ raias:
   responsabilidade: Manter um produto entregue funcionando, com o nível de serviço combinado, evoluindo dentro da capacidade reservada e revendo seu lugar no ciclo de vida
   cor: '#607D8B'
   orquestradora: true
-  status: rascunho
-  publico: false
 - id: sus_pas
   nome: Passagem para a sustentação
   demanda: sustentacao_de_produto
   responsabilidade: Receber o produto de quem o construiu, com dono, runbook, painel e nível de serviço, e decidir se a passagem está completa
   cor: '#332288'
-  status: rascunho
-  publico: false
   entradas:
   - estrutura_do_time
 - id: sus_ope
@@ -86,8 +77,6 @@ raias:
   demanda: sustentacao_de_produto
   responsabilidade: Operar o produto, responder a alertas e relatos, e medir o nível de serviço de cada período
   cor: '#117733'
-  status: rascunho
-  publico: false
   entradas:
   - pacote_de_passagem
 - id: sus_evo
@@ -95,8 +84,6 @@ raias:
   demanda: sustentacao_de_produto
   responsabilidade: Priorizar melhorias, débitos e ações corretivas dentro da capacidade reservada para a sustentação
   cor: '#CC6677'
-  status: rascunho
-  publico: false
   entradas:
   - pacote_de_passagem
   - relatorio_de_operacao
@@ -106,8 +93,6 @@ raias:
   demanda: sustentacao_de_produto
   responsabilidade: Comparar uso, valor e custo do produto e decidir entre manter, investir num projeto ou descontinuar
   cor: '#DDAA33'
-  status: rascunho
-  publico: false
   entradas:
   - relatorio_de_operacao
   - backlog_de_sustentacao
@@ -123,8 +108,6 @@ decisoes:
     condicao: ''
   estado: {}
   playbook: pb_sus_orq_s0
-  status: rascunho
-  publico: false
 - id: sus_orq_c1
   raia: sus_orq
   tipo: chamada
@@ -138,8 +121,6 @@ decisoes:
     condicao: passagem_incompleta
   estado: {}
   playbook: pb_sus_orq_c1
-  status: rascunho
-  publico: false
 - id: sus_orq_c2
   raia: sus_orq
   tipo: chamada
@@ -155,8 +136,6 @@ decisoes:
   entradas:
   - pacote_de_passagem
   playbook: pb_sus_orq_c2
-  status: rascunho
-  publico: false
 - id: sus_orq_c5
   raia: sus_orq
   tipo: chamada
@@ -172,8 +151,6 @@ decisoes:
   saidas:
   - registro_de_drift
   playbook: pb_sus_orq_c5
-  status: rascunho
-  publico: false
 - id: sus_orq_c3
   raia: sus_orq
   tipo: chamada
@@ -190,8 +167,6 @@ decisoes:
   - pacote_de_passagem
   - relatorio_de_operacao
   playbook: pb_sus_orq_c3
-  status: rascunho
-  publico: false
 - id: sus_orq_c4
   raia: sus_orq
   tipo: chamada
@@ -210,8 +185,6 @@ decisoes:
   - relatorio_de_operacao
   - backlog_de_sustentacao
   playbook: pb_sus_orq_c4
-  status: rascunho
-  publico: false
 - id: sus_orq_e1
   raia: sus_orq
   tipo: fim
@@ -223,8 +196,6 @@ decisoes:
   entradas:
   - revisao_do_ciclo_de_vida
   playbook: pb_sus_orq_e1
-  status: rascunho
-  publico: false
 - id: sus_orq_e2
   raia: sus_orq
   tipo: fim
@@ -236,8 +207,6 @@ decisoes:
   entradas:
   - pacote_de_passagem
   playbook: pb_sus_orq_e2
-  status: rascunho
-  publico: false
 - id: sus_orq_e3
   raia: sus_orq
   tipo: fim
@@ -249,8 +218,6 @@ decisoes:
   entradas:
   - revisao_do_ciclo_de_vida
   playbook: pb_sus_orq_e3
-  status: rascunho
-  publico: false
 - id: sus_pas_s0
   raia: sus_pas
   tipo: inicio
@@ -261,8 +228,6 @@ decisoes:
     condicao: ''
   estado: {}
   playbook: pb_sus_pas_s0
-  status: rascunho
-  publico: false
 - id: sus_pas_t1
   raia: sus_pas
   tipo: tarefa
@@ -289,7 +254,6 @@ decisoes:
       uso: recomendada
       porque: sem runbook e dono, o primeiro incidente volta para quem construiu e já saiu do produto
     exemplo: Runbook de falha do gateway, painel de latência e de erros, alertas no plantão e um débito conhecido na retentativa do cadastro.
-    status: rascunho
   - id: sus_pas_t1_st2
     categorias_ferramenta:
     - cf_gestao_de_incidentes
@@ -306,10 +270,7 @@ decisoes:
       uso: recomendada
       porque: o ensaio mostra se quem sustenta consegue seguir o runbook sem ajuda de quem construiu
     exemplo: 'Gateway derrubado no ambiente de testes: o time de pagamentos restaurou em 12 minutos seguindo o runbook; um passo faltava e entrou no documento.'
-    status: rascunho
   playbook: pb_sus_pas_t1
-  status: rascunho
-  publico: false
 - id: sus_pas_t2
   raia: sus_pas
   tipo: tarefa
@@ -340,7 +301,6 @@ decisoes:
       uso: recomendada
       porque: o SLO diz o que é funcionar bem antes da primeira discussão sobre se o produto está bem
     exemplo: 'SLI: pagamentos aprovados sem erro do sistema. SLO: 99,9% em 28 dias, com base nos três meses de projeto.'
-    status: rascunho
   - id: sus_pas_t2_st2
     categorias_ferramenta:
     - cf_observabilidade
@@ -358,7 +318,6 @@ decisoes:
       uso: recomendada
       porque: a regra combinada antes evita a briga entre entregar melhoria e cuidar da estabilidade
     exemplo: 'Orçamento gasto: as melhorias param e o time trabalha só em confiabilidade até o orçamento voltar.'
-    status: rascunho
   - id: sus_pas_t2_st3
     categorias_ferramenta:
     - cf_gestao_de_incidentes
@@ -375,10 +334,7 @@ decisoes:
       uso: recomendada
       porque: produto fora do plantão é produto que ninguém atende de madrugada
     exemplo: O checkout entra no plantão de pagamentos, com quatro pessoas em rodízio semanal.
-    status: rascunho
   playbook: pb_sus_pas_t2
-  status: rascunho
-  publico: false
 - id: sus_pas_g1
   raia: sus_pas
   tipo: bifurcacao
@@ -406,8 +362,6 @@ decisoes:
     apoio: []
     exemplo: 'Sozinha, a pessoa passa o produto para si mesma no futuro: escreve o runbook como se outra pessoa fosse ler e só considera a passagem completa depois de seguir o runbook do começo ao fim.'
   playbook: pb_sus_pas_g1
-  status: rascunho
-  publico: false
 - id: sus_pas_e1
   raia: sus_pas
   tipo: fim
@@ -419,8 +373,6 @@ decisoes:
   saidas:
   - pacote_de_passagem
   playbook: pb_sus_pas_e1
-  status: rascunho
-  publico: false
 - id: sus_pas_e2
   raia: sus_pas
   tipo: fim
@@ -432,8 +384,6 @@ decisoes:
   saidas:
   - pacote_de_passagem
   playbook: pb_sus_pas_e2
-  status: rascunho
-  publico: false
 - id: sus_ope_s0
   raia: sus_ope
   tipo: inicio
@@ -444,8 +394,6 @@ decisoes:
     condicao: ''
   estado: {}
   playbook: pb_sus_ope_s0
-  status: rascunho
-  publico: false
 - id: sus_ope_t1
   raia: sus_ope
   tipo: tarefa
@@ -487,7 +435,6 @@ decisoes:
       uso: recomendada
       porque: alerta ligado ao SLO acorda o plantão pelo que afeta o usuário, não por qualquer métrica
     exemplo: 'Alerta de queima rápida do orçamento de erro às 21h: o plantão abriu um incidente e seguiu o runbook do gateway.'
-    status: rascunho
   - id: sus_ope_t1_st2
     categorias_ferramenta:
     - cf_suporte_e_atendimento
@@ -504,10 +451,7 @@ decisoes:
       uso: recomendada
       porque: o relato com passos mínimos vira bug que o time consegue corrigir, em vez de uma reclamação solta
     exemplo: 'Cliente relata cobrança duplicada ao voltar da tela do banco: reproduzido em três passos e aberto como bug.'
-    status: rascunho
   playbook: pb_sus_ope_t1
-  status: rascunho
-  publico: false
 - id: sus_ope_t2
   raia: sus_ope
   tipo: tarefa
@@ -538,7 +482,6 @@ decisoes:
       uso: recomendada
       porque: o orçamento de erro do período diz se o produto está bem com um número só, ligado à regra combinada
     exemplo: 'Março: 99,93%, 30% do orçamento gasto num incidente; custo de nuvem 6% maior no pico de vendas.'
-    status: rascunho
   - id: sus_ope_t2_st2
     categorias_ferramenta:
     - cf_integracao_e_entrega_continuas
@@ -555,10 +498,7 @@ decisoes:
       uso: opcional
       porque: tempo de restauração e taxa de falha das mudanças mostram se a sustentação está ficando mais segura ou mais frágil
     exemplo: Tempo médio de restauração caiu de 55 para 40 minutos; taxa de falha das mudanças estável em 8%.
-    status: rascunho
   playbook: pb_sus_ope_t2
-  status: rascunho
-  publico: false
 - id: sus_ope_g1
   raia: sus_ope
   tipo: bifurcacao
@@ -576,8 +516,6 @@ decisoes:
   apoio:
   - tech_lead
   playbook: pb_sus_ope_g1
-  status: rascunho
-  publico: false
 - id: sus_ope_e1
   raia: sus_ope
   tipo: fim
@@ -589,8 +527,6 @@ decisoes:
   saidas:
   - relatorio_de_operacao
   playbook: pb_sus_ope_e1
-  status: rascunho
-  publico: false
 - id: sus_ope_e2
   raia: sus_ope
   tipo: fim
@@ -602,8 +538,6 @@ decisoes:
   saidas:
   - relatorio_de_operacao
   playbook: pb_sus_ope_e2
-  status: rascunho
-  publico: false
 - id: sus_evo_s0
   raia: sus_evo
   tipo: inicio
@@ -614,8 +548,6 @@ decisoes:
     condicao: ''
   estado: {}
   playbook: pb_sus_evo_s0
-  status: rascunho
-  publico: false
 - id: sus_evo_t1
   raia: sus_evo
   tipo: tarefa
@@ -649,7 +581,6 @@ decisoes:
       uso: recomendada
       porque: a ação corretiva que não entra no backlog volta como o próximo incidente
     exemplo: Limite de retentativa (ação corretiva), boleto no checkout novo (atendimento) e troca de biblioteca sem suporte (débito).
-    status: rascunho
   - id: sus_evo_t1_st2
     categorias_ferramenta:
     - cf_rastreio_de_tarefas
@@ -666,10 +597,7 @@ decisoes:
       uso: recomendada
       porque: na capacidade curta da sustentação, o primeiro item é o que mais perde valor esperando
     exemplo: 'Limite de retentativa: WSJF 4. Boleto: 2. Troca de biblioteca: 1,5, mas com prazo de fim de suporte em seis meses.'
-    status: rascunho
   playbook: pb_sus_evo_t1
-  status: rascunho
-  publico: false
 - id: sus_evo_t2
   raia: sus_evo
   tipo: tarefa
@@ -713,7 +641,6 @@ decisoes:
       uso: recomendada
       porque: capacidade reservada e limite de trabalho em andamento impedem que a sustentação engula o time ou suma dele
     exemplo: 30% do time de pagamentos para a sustentação, no máximo dois itens ao mesmo tempo.
-    status: rascunho
   - id: sus_evo_t2_st2
     categorias_ferramenta:
     - cf_rastreio_de_tarefas
@@ -730,10 +657,7 @@ decisoes:
       uso: recomendada
       porque: cada item segue o fluxo da sua demanda, com o que precisa para começar
     exemplo: Limite de retentativa vira dívida técnica; boleto no checkout vira feature.
-    status: rascunho
   playbook: pb_sus_evo_t2
-  status: rascunho
-  publico: false
 - id: sus_evo_g1
   raia: sus_evo
   tipo: bifurcacao
@@ -757,8 +681,6 @@ decisoes:
     aprova: null
     exemplo: Sozinha, a pessoa reserva um dia por semana para a sustentação e só aceita o que cabe nele; o que não cabe vai para a revisão do produto.
   playbook: pb_sus_evo_g1
-  status: rascunho
-  publico: false
 - id: sus_evo_e1
   raia: sus_evo
   tipo: fim
@@ -770,8 +692,6 @@ decisoes:
   saidas:
   - backlog_de_sustentacao
   playbook: pb_sus_evo_e1
-  status: rascunho
-  publico: false
 - id: sus_evo_e2
   raia: sus_evo
   tipo: fim
@@ -783,8 +703,6 @@ decisoes:
   saidas:
   - backlog_de_sustentacao
   playbook: pb_sus_evo_e2
-  status: rascunho
-  publico: false
 - id: sus_rev_s0
   raia: sus_rev
   tipo: inicio
@@ -795,8 +713,6 @@ decisoes:
     condicao: ''
   estado: {}
   playbook: pb_sus_rev_s0
-  status: rascunho
-  publico: false
 - id: sus_rev_t1
   raia: sus_rev
   tipo: tarefa
@@ -828,7 +744,6 @@ decisoes:
       uso: recomendada
       porque: a tendência de uso diz se o produto cresce, estabiliza ou perde lugar, antes de discutir investimento
     exemplo: Uso estável em 40 mil pagamentos por dia; 2% ainda passam pelo checkout antigo.
-    status: rascunho
   - id: sus_rev_t1_st2
     categorias_ferramenta:
     - cf_custos_de_nuvem
@@ -846,10 +761,7 @@ decisoes:
       uso: recomendada
       porque: o custo total, com pessoas e nuvem, mostra quanto o produto custa para continuar como está
     exemplo: 'Pessoas: 30% de um time. Nuvem: 15% acima do previsto por causa do gateway antigo ainda ligado.'
-    status: rascunho
   playbook: pb_sus_rev_t1
-  status: rascunho
-  publico: false
 - id: sus_rev_t2
   raia: sus_rev
   tipo: tarefa
@@ -891,7 +803,6 @@ decisoes:
       uso: recomendada
       porque: comparar as três opções lado a lado evita manter por inércia
     exemplo: 'Manter: custo atual. Investir: projeto de três meses para trocar o gateway, que se paga em um ano. Descontinuar: não há alternativa para os clientes.'
-    status: rascunho
   - id: sus_rev_t2_st2
     categorias_ferramenta:
     - cf_comunicacao_da_equipe
@@ -908,10 +819,7 @@ decisoes:
       uso: opcional
       porque: quem usa e quem opera precisam saber o que muda e quando
     exemplo: 'Atendimento: nada muda para o cliente. Plataforma: o gateway antigo será desligado ao fim do projeto.'
-    status: rascunho
   playbook: pb_sus_rev_t2
-  status: rascunho
-  publico: false
 - id: sus_rev_g1
   raia: sus_rev
   tipo: bifurcacao
@@ -938,8 +846,6 @@ decisoes:
     apoio: []
     exemplo: Sozinha, a pessoa decide pelos números da revisão e registra a decisão com a data da próxima revisão.
   playbook: pb_sus_rev_g1
-  status: rascunho
-  publico: false
 - id: sus_rev_e1
   raia: sus_rev
   tipo: fim
@@ -951,8 +857,6 @@ decisoes:
   saidas:
   - revisao_do_ciclo_de_vida
   playbook: pb_sus_rev_e1
-  status: rascunho
-  publico: false
 - id: sus_rev_e2
   raia: sus_rev
   tipo: fim
@@ -964,8 +868,6 @@ decisoes:
   saidas:
   - revisao_do_ciclo_de_vida
   playbook: pb_sus_rev_e2
-  status: rascunho
-  publico: false
 - id: sus_rev_e3
   raia: sus_rev
   tipo: fim
@@ -977,51 +879,29 @@ decisoes:
   saidas:
   - revisao_do_ciclo_de_vida
   playbook: pb_sus_rev_e3
-  status: rascunho
-  publico: false
 playbooks:
 - id: pb_sus_orq_s0
   resumo: Um produto foi entregue, em geral pelo encerramento de um projeto, e precisa de quem o opere e o evolua. A sustentação recebe a passagem, opera com um nível de serviço combinado, evolui dentro
     da capacidade reservada e revê o produto quando a operação ou a evolução não cabem mais.
-  status: rascunho
-  publico: false
 - id: pb_sus_orq_c1
   resumo: Conferir o pacote de passagem e combinar o nível de serviço. Passagem incompleta volta para quem construiu, com o que falta.
-  status: rascunho
-  publico: false
 - id: pb_sus_orq_c2
   resumo: Operar e medir o período. SLO cumprido segue para a evolução; SLO violado de forma recorrente leva à revisão do ciclo de vida.
-  status: rascunho
-  publico: false
 - id: pb_sus_orq_c5
   exemplo: "A rodada da semana achou uma permissão dada à mão; ela saiu no mesmo dia."
   resumo: Chama a raia comum de drift, como rotina de cada período de operação.
-  status: rascunho
-  publico: false
 - id: pb_sus_orq_c3
   resumo: Priorizar o backlog de sustentação na capacidade reservada. Se cabe, volta à operação; se não cabe, leva à revisão do ciclo de vida.
-  status: rascunho
-  publico: false
 - id: pb_sus_orq_c4
   resumo: Decidir entre manter, investir num projeto ou descontinuar. Manter volta à operação.
-  status: rascunho
-  publico: false
 - id: pb_sus_orq_e1
   resumo: 'Produto descontinuado: a revisão registra o motivo e a demanda de descontinuação cuida da retirada.'
-  status: rascunho
-  publico: false
 - id: pb_sus_orq_e2
   resumo: 'Passagem pendente: o pacote registra o que falta (dono, runbook, painel ou SLO) e volta para quem construiu.'
-  status: rascunho
-  publico: false
 - id: pb_sus_orq_e3
   resumo: O produto volta a receber investimento num projeto; no encerramento, o projeto devolve a sustentação com uma nova passagem.
-  status: rascunho
-  publico: false
 - id: pb_sus_pas_s0
   resumo: Início da raia Passagem para a sustentação. Receber o produto de quem o construiu, com dono, runbook, painel e nível de serviço, e decidir se a passagem está completa.
-  status: rascunho
-  publico: false
 - id: pb_sus_pas_t1
   exemplo: Runbook ensaiado com o time de pagamentos; um passo que faltava entrou no documento.
   resumo: 'Objetivo: saber se quem vai sustentar consegue operar o produto sozinho.'
@@ -1037,8 +917,6 @@ playbooks:
   tecnicas:
   - tec_runbook
   - tec_game_day
-  status: rascunho
-  publico: false
 - id: pb_sus_pas_t2
   exemplo: SLO de 99,9%, regra do orçamento de erro e checkout no plantão de pagamentos.
   resumo: 'Objetivo: combinar o que é funcionar bem, o que fazer quando não funciona e quem atende.'
@@ -1056,25 +934,15 @@ playbooks:
   - tec_slo_sli
   - tec_error_budget
   - tec_oncall_rotation
-  status: rascunho
-  publico: false
 - id: pb_sus_pas_g1
   exemplo: O painel não mostrava os erros do gateway; o gerente segurou a passagem uma semana até o painel ficar pronto, e o projeto encerrou depois disso.
   resumo: Passagem completa segue para a operação; passagem incompleta volta para quem construiu, com o que falta.
-  status: rascunho
-  publico: false
 - id: pb_sus_pas_e1
   resumo: 'Retorno «passagem completa»: o pacote segue para a operação.'
-  status: rascunho
-  publico: false
 - id: pb_sus_pas_e2
   resumo: 'Retorno «passagem incompleta»: o pacote registra o que falta e volta para quem construiu.'
-  status: rascunho
-  publico: false
 - id: pb_sus_ope_s0
   resumo: Início da raia Operação contínua. Operar o produto, responder a alertas e relatos, e medir o nível de serviço de cada período.
-  status: rascunho
-  publico: false
 - id: pb_sus_ope_t1
   exemplo: Um incidente de 40 minutos no gateway e dois bugs abertos a partir de relatos.
   resumo: 'Objetivo: responder a cada falha pelo fluxo certo, incidente ou bug, e registrar tudo no período.'
@@ -1090,8 +958,6 @@ playbooks:
   tecnicas:
   - tec_alertas
   - tec_reproducao_minima
-  status: rascunho
-  publico: false
 - id: pb_sus_ope_t2
   exemplo: SLO cumprido em março, com um incidente que gastou 30% do orçamento.
   resumo: 'Objetivo: saber, a cada período, se o produto cumpre o nível de serviço e para onde ele vai.'
@@ -1107,25 +973,15 @@ playbooks:
   tecnicas:
   - tec_error_budget
   - tec_metricas_dora_e_fluxo
-  status: rascunho
-  publico: false
 - id: pb_sus_ope_g1
   exemplo: O SLO foi violado em dois meses seguidos pelo gateway antigo; o SRE levou o produto à revisão do ciclo de vida em vez de mais uma rodada de correções.
   resumo: SLO cumprido segue para a evolução; violação recorrente leva à revisão do ciclo de vida.
-  status: rascunho
-  publico: false
 - id: pb_sus_ope_e1
   resumo: 'Retorno «SLO cumprido»: o relatório segue para a evolução.'
-  status: rascunho
-  publico: false
 - id: pb_sus_ope_e2
   resumo: 'Retorno «SLO violado»: o relatório registra os períodos e a causa provável.'
-  status: rascunho
-  publico: false
 - id: pb_sus_evo_s0
   resumo: Início da raia Evolução do produto. Priorizar melhorias, débitos e ações corretivas dentro da capacidade reservada para a sustentação.
-  status: rascunho
-  publico: false
 - id: pb_sus_evo_t1
   exemplo: Três itens priorizados; a ação corretiva do incidente vem primeiro.
   resumo: 'Objetivo: ter numa lista só, priorizada, tudo o que a sustentação pode fazer pelo produto.'
@@ -1141,8 +997,6 @@ playbooks:
   tecnicas:
   - tec_acoes_corretivas
   - tec_wsjf
-  status: rascunho
-  publico: false
 - id: pb_sus_evo_t2
   exemplo: 30% do time reservado; a retentativa vira dívida técnica e o boleto vira feature.
   resumo: 'Objetivo: fazer o backlog andar dentro da capacidade combinada, cada item no fluxo certo.'
@@ -1158,25 +1012,15 @@ playbooks:
   tecnicas:
   - tec_wip_limits
   - tec_definition_of_ready
-  status: rascunho
-  publico: false
 - id: pb_sus_evo_g1
   exemplo: A troca do gateway antigo pedia três meses do time inteiro; o gerente não aprovou dentro da sustentação e o produto foi para a revisão do ciclo de vida.
   resumo: Backlog que cabe volta para a operação com as demandas acionadas; o que excede a capacidade leva à revisão do ciclo de vida.
-  status: rascunho
-  publico: false
 - id: pb_sus_evo_e1
   resumo: 'Retorno «melhorias planejadas»: as demandas foram acionadas e a operação segue.'
-  status: rascunho
-  publico: false
 - id: pb_sus_evo_e2
   resumo: 'Retorno «excede capacidade»: o backlog registra o que não cabe e quanto custaria.'
-  status: rascunho
-  publico: false
 - id: pb_sus_rev_s0
   resumo: Início da raia Revisão do ciclo de vida. Comparar uso, valor e custo do produto e decidir entre manter, investir num projeto ou descontinuar.
-  status: rascunho
-  publico: false
 - id: pb_sus_rev_t1
   exemplo: Uso estável e custo 15% acima do previsto pelo gateway antigo.
   resumo: 'Objetivo: saber quanto o produto vale e quanto custa, para decidir o seu futuro com números.'
@@ -1192,8 +1036,6 @@ playbooks:
   tecnicas:
   - tec_an_lise_de_dados
   - tec_tco
-  status: rascunho
-  publico: false
 - id: pb_sus_rev_t2
   exemplo: Proposta de investir num projeto de troca do gateway, que se paga em um ano.
   resumo: 'Objetivo: levar ao patrocinador uma decisão com opções e custos, e avisar quem é afetado.'
@@ -1209,25 +1051,15 @@ playbooks:
   tecnicas:
   - tec_caso_de_negocio
   - tec_mapa_de_interessados
-  status: rascunho
-  publico: false
 - id: pb_sus_rev_g1
   exemplo: O patrocinador aprovou o projeto de troca do gateway, que se pagava em um ano; a sustentação segue até o projeto devolver o produto com uma nova passagem.
   resumo: Manter volta para a operação; investir abre um projeto; descontinuar aciona a descontinuação.
-  status: rascunho
-  publico: false
 - id: pb_sus_rev_e1
   resumo: 'Retorno «Manter o produto»: a revisão registra a decisão e a data da próxima.'
-  status: rascunho
-  publico: false
 - id: pb_sus_rev_e2
   resumo: 'Retorno «Investir num projeto»: a revisão registra o objetivo do projeto.'
-  status: rascunho
-  publico: false
 - id: pb_sus_rev_e3
   resumo: 'Retorno «Descontinuar o produto»: a revisão registra o motivo e a alternativa para quem usa.'
-  status: rascunho
-  publico: false
 celulas:
 - demanda: sustentacao_de_produto
   requisito: funcional
@@ -1237,7 +1069,6 @@ celulas:
   padroes: []
   estrategias: []
   categorias_ferramenta: []
-  publico: false
 - demanda: sustentacao_de_produto
   requisito: nao_funcional
   perguntas_chave: []
@@ -1246,7 +1077,6 @@ celulas:
   padroes: []
   estrategias: []
   categorias_ferramenta: []
-  publico: false
 - demanda: sustentacao_de_produto
   requisito: restricao
   perguntas_chave: []
@@ -1255,7 +1085,6 @@ celulas:
   padroes: []
   estrategias: []
   categorias_ferramenta: []
-  publico: false
 - demanda: sustentacao_de_produto
   requisito: probabilistico_ia
   perguntas_chave: []
@@ -1264,7 +1093,6 @@ celulas:
   padroes: []
   estrategias: []
   categorias_ferramenta: []
-  publico: false
 perguntas:
 - id: pq_sus_pas_t1_1
   responde_com:
@@ -1274,8 +1102,6 @@ perguntas:
   texto: O que quem sustenta recebe, e o que ainda falta?
   depende_de:
   - sus_pas_t1
-  status: rascunho
-  publico: false
 - id: pq_sus_pas_t1_2
   responde_com:
   - tec_game_day
@@ -1284,8 +1110,6 @@ perguntas:
   texto: Quem vai sustentar consegue seguir o runbook sem ajuda?
   depende_de:
   - sus_pas_t1
-  status: rascunho
-  publico: false
 - id: pq_sus_pas_t2_1
   responde_com:
   - tec_slo_sli
@@ -1294,8 +1118,6 @@ perguntas:
   texto: Que nível de serviço o produto promete, medido como?
   depende_de:
   - sus_pas_t2
-  status: rascunho
-  publico: false
 - id: pq_sus_pas_t2_2
   responde_com:
   - tec_error_budget
@@ -1304,8 +1126,6 @@ perguntas:
   texto: O que acontece quando o orçamento de erro acaba?
   depende_de:
   - sus_pas_t2
-  status: rascunho
-  publico: false
 - id: pq_sus_pas_t2_3
   responde_com:
   - tec_oncall_rotation
@@ -1314,8 +1134,6 @@ perguntas:
   texto: Quem atende o produto fora do horário?
   depende_de:
   - sus_pas_t2
-  status: rascunho
-  publico: false
 - id: pq_sus_ope_t1_1
   responde_com:
   - tec_alertas
@@ -1324,8 +1142,6 @@ perguntas:
   texto: Esta falha afeta muitos usuários agora (incidente) ou é um defeito a corrigir (bug)?
   depende_de:
   - sus_ope_t1
-  status: rascunho
-  publico: false
 - id: pq_sus_ope_t1_2
   responde_com:
   - tec_reproducao_minima
@@ -1334,8 +1150,6 @@ perguntas:
   texto: O relato tem passos mínimos para reproduzir?
   depende_de:
   - sus_ope_t1
-  status: rascunho
-  publico: false
 - id: pq_sus_ope_t2_1
   responde_com:
   - tec_error_budget
@@ -1344,8 +1158,6 @@ perguntas:
   texto: O produto cumpriu o SLO no período, e quanto do orçamento de erro sobrou?
   depende_de:
   - sus_ope_t2
-  status: rascunho
-  publico: false
 - id: pq_sus_ope_t2_2
   responde_com:
   - tec_metricas_dora_e_fluxo
@@ -1354,8 +1166,6 @@ perguntas:
   texto: A sustentação está restaurando mais rápido e quebrando menos?
   depende_de:
   - sus_ope_t2
-  status: rascunho
-  publico: false
 - id: pq_sus_evo_t1_1
   responde_com:
   - tec_acoes_corretivas
@@ -1364,8 +1174,6 @@ perguntas:
   texto: Que melhorias, débitos e ações corretivas o produto tem hoje?
   depende_de:
   - sus_evo_t1
-  status: rascunho
-  publico: false
 - id: pq_sus_evo_t1_2
   responde_com:
   - tec_wsjf
@@ -1374,8 +1182,6 @@ perguntas:
   texto: O que perde mais valor esperando?
   depende_de:
   - sus_evo_t1
-  status: rascunho
-  publico: false
 - id: pq_sus_evo_t2_1
   responde_com:
   - tec_wip_limits
@@ -1384,8 +1190,6 @@ perguntas:
   texto: Quanto do time fica para a sustentação, e quantos itens correm ao mesmo tempo?
   depende_de:
   - sus_evo_t2
-  status: rascunho
-  publico: false
 - id: pq_sus_evo_t2_2
   responde_com:
   - tec_definition_of_ready
@@ -1394,8 +1198,6 @@ perguntas:
   texto: Cada item está pronto para entrar no fluxo da sua demanda?
   depende_de:
   - sus_evo_t2
-  status: rascunho
-  publico: false
 - id: pq_sus_rev_t1_1
   responde_com:
   - tec_an_lise_de_dados
@@ -1404,8 +1206,6 @@ perguntas:
   texto: O uso do produto cresce, estabiliza ou cai?
   depende_de:
   - sus_rev_t1
-  status: rascunho
-  publico: false
 - id: pq_sus_rev_t1_2
   responde_com:
   - tec_tco
@@ -1414,8 +1214,6 @@ perguntas:
   texto: Quanto custa manter o produto como está, com pessoas e nuvem?
   depende_de:
   - sus_rev_t1
-  status: rascunho
-  publico: false
 - id: pq_sus_rev_t2_1
   responde_com:
   - tec_caso_de_negocio
@@ -1424,8 +1222,6 @@ perguntas:
   texto: 'Manter, investir ou descontinuar: quanto custa e quanto rende cada opção?'
   depende_de:
   - sus_rev_t2
-  status: rascunho
-  publico: false
 - id: pq_sus_rev_t2_2
   responde_com:
   - tec_mapa_de_interessados
@@ -1434,5 +1230,3 @@ perguntas:
   texto: Quem é afetado pela decisão, e o que muda para cada um?
   depende_de:
   - sus_rev_t2
-  status: rascunho
-  publico: false

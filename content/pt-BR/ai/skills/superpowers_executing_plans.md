@@ -40,7 +40,6 @@ fontes:
 fonte_ids:
   - skill_superpowers_executing_plans
 status: rascunho
-publico: true
 aliases:
   - superpowers:executing-plans
 tags:

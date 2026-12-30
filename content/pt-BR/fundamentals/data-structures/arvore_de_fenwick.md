@@ -16,7 +16,6 @@ quando_evitar:
   - A operação não é invertível (mínimo e máximo pedem árvore de segmentos)
   - Atualizações de intervalo complexas
 status: rascunho
-publico: false
 familia: especializada
 operacoes:
   - nome: construir

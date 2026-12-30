@@ -3,7 +3,6 @@ id: service_designer
 tipo: cargo
 nome: Designer de serviço
 descricao: Desenha o serviço de ponta a ponta, incluindo bastidores.
-publico: false
 trilha: design
 nomesDeMercado:
 - Designer de serviço

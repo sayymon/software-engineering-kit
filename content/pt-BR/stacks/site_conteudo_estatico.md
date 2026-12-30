@@ -12,7 +12,6 @@ quando_usar:
 quando_evitar:
   - Páginas totalmente personalizadas por usuário e em tempo real pedem uma aplicação com servidor.
 status: rascunho
-publico: false
 fontes:
   - id: jamstack_org
     tipo: artigo

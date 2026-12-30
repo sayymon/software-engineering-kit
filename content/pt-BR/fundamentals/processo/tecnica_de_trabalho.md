@@ -13,7 +13,6 @@ quando_usar:
 quando_evitar:
   - "Quando a técnica custa mais do que o problema"
 status: rascunho
-publico: false
 tags:
   - fundamentos
   - processo

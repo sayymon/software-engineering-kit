@@ -2,7 +2,6 @@ id: competencia_soft_skills
 tipo: competencia
 nome: "Soft Skills: transversais (nunca expiram)"
 descricao: O multiplicador. 1 ponto de comunicação rende mais que 3 pontos de técnica nova.
-publico: false
 area: "Soft Skills: transversais (nunca expiram)"
 meiaVida: nunca expira
 estudo: "O multiplicador. 1 ponto de comunicação rende mais que 3 pontos de técnica nova. O mesmo método vale aqui: [[estudo_de_tecnologia|como estudar tecnologia sem esquecer]]."

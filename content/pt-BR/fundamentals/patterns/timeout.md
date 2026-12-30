@@ -17,7 +17,6 @@ quando_usar:
 quando_evitar:
   - Operações de longa duração legítimas, que pedem modelo assíncrono em vez de um timeout longo
 status: rascunho
-publico: false
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[gateway_api_service_mesh|Gateway de API]]"

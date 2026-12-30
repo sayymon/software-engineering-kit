@@ -12,7 +12,6 @@ quando_evitar:
   - Como dogma aplicado sem contexto
   - Para justificar abstração antes de existir o segundo caso real
 status: rascunho
-publico: false
 fonte_ids:
   - ousterhout
   - martin_design

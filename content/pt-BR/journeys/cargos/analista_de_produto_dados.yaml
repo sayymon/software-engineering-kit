@@ -3,7 +3,6 @@ id: analista_de_produto_dados
 tipo: cargo
 nome: Analista de produto
 descricao: Mede uso e impacto do produto e apoia decisões de produto.
-publico: false
 trilha: dados
 nomesDeMercado:
 - Analista de produto

@@ -3,7 +3,6 @@ id: ia_no_engenheiro_de_ia
 tipo: ia_no_papel
 nome: "IA no trabalho de Engenharia de IA"
 descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem constrói com modelos e agentes."
-publico: false
 papel: engenheiro_de_ia
 verificado_em: '2026-12-12'
 tarefas:

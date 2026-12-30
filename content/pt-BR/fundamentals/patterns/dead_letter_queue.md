@@ -19,7 +19,6 @@ quando_evitar:
   - Dados descartáveis em que a falha pode ser ignorada
   - Quando ninguém monitora nem reprocessa a DLQ, o que a transforma em lixeira silenciosa
 status: rascunho
-publico: false
 fontes:
   - id: eip_dlq
     tipo: artigo

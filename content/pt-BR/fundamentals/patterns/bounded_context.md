@@ -14,7 +14,6 @@ quando_evitar:
   - "Um time, um vocabulário e poucas regras"
   - "Divisão feita só para ter mais serviços"
 status: rascunho
-publico: false
 fonte_ids:
   - fowler_bounded_context
   - azure_analise_de_dominio

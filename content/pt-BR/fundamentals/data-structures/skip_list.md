@@ -16,7 +16,6 @@ quando_evitar:
   - Pior caso determinístico é exigido (a garantia é probabilística)
   - Memória é muito restrita (ponteiros extras por nível)
 status: rascunho
-publico: false
 familia: especializada
 operacoes:
   - nome: busca

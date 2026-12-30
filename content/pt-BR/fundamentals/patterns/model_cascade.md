@@ -20,7 +20,6 @@ quando_evitar:
   - Cenários em que toda requisição é difícil
   - Quando a confiança do modelo barato é mal calibrada e não há como validá-la
 status: rascunho
-publico: false
 categorias:
   - "[[modelo_decisao|Modelo de decisão]]"
   - "[[orquestracao_llm|Orquestração de LLM]]"

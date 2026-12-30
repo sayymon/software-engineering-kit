@@ -19,7 +19,6 @@ quando_evitar:
   - CRUDs simples e protótipos descartáveis
   - Equipes pequenas em que a indireção de portas e adaptadores supera o benefício
 status: rascunho
-publico: false
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[frameworks_testes|Frameworks de testes]]"

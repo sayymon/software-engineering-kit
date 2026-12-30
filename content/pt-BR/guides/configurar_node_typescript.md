@@ -48,7 +48,6 @@ fontes:
     status_revisao: revisada
     proxima_revisao: 2027-11-23
 status: rascunho
-publico: false
 raias:
   - id: nod_orq
     nome: Orquestração da stack Node.js e TypeScript

@@ -12,7 +12,6 @@ quando_evitar:
   - Como substituto de medir o plano e o volume real; índices e transações dependem da carga.
   - Para justificar micro-otimização antes de entender o modelo e o acesso.
 status: rascunho
-publico: false
 fonte_ids:
   - ddia
   - sql_performance

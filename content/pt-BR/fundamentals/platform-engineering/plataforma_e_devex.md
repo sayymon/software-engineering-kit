@@ -12,7 +12,6 @@ quando_evitar:
   - Como desculpa para centralizar toda decisão e criar dependência de um time.
   - Antes de entender a jornada real de quem desenvolve e os gargalos que mais doem.
 status: rascunho
-publico: false
 fonte_ids:
   - accelerate
   - team_topologies

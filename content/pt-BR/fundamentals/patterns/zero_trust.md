@@ -6,7 +6,6 @@ descricao: 'Nenhum acesso é confiável pela posição na rede: cada requisiçã
 fonte_ids:
 - nist_zero_trust
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 fontes:
 - id: nist_zero_trust

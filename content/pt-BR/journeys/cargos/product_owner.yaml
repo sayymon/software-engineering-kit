@@ -3,7 +3,6 @@ id: product_owner
 tipo: cargo
 nome: Product Owner
 descricao: No Scrum, responde por maximizar o valor do produto resultante do trabalho do time. No Brasil também aparece como cargo.
-publico: false
 trilha: produto
 nomesDeMercado:
 - Product Owner

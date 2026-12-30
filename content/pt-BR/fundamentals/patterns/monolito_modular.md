@@ -18,7 +18,6 @@ quando_evitar:
   - Times grandes que precisam de deploy e escala independentes por módulo
   - Módulos com requisitos de runtime radicalmente diferentes
 status: rascunho
-publico: false
 fontes:
   - id: fowler_monolith_first
     tipo: artigo

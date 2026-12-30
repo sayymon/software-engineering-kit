@@ -12,7 +12,6 @@ quando_evitar:
   - Como etapa final de polimento
   - Como checklist automático sem teste com pessoa e tecnologia assistiva
 status: rascunho
-publico: false
 fonte_ids:
   - wcag
   - w3c_i18n

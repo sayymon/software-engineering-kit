@@ -43,7 +43,6 @@ fontes:
 fonte_ids:
   - skill_grill_with_docs
 status: rascunho
-publico: true
 aliases:
   - grill-with-docs
 tags:

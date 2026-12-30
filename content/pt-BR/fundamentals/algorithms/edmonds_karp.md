@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Redes muito grandes (use Dinic ou push-relabel)
 status: rascunho
-publico: false
 area: grafos
 subarea: fluxo em redes
 classeDoAlgoritmo: grafos / fluxo em redes

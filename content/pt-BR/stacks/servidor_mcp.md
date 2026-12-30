@@ -11,7 +11,6 @@ quando_usar:
 quando_evitar:
   - Uma integração usada por um único agente simples pode ser uma função local dentro dele.
 status: rascunho
-publico: false
 fontes: []
 categorias:
   - "[[mcp_integracoes|MCP e integrações]]"

@@ -10,7 +10,6 @@ quando_usar:
 quando_evitar:
   - Como substituto de controle de acesso ou para esconder segredos no cliente.
 status: rascunho
-publico: false
 fonte_ids:
   - mastg
 dataVerificacao: '2026-11-29'

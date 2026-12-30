@@ -13,7 +13,6 @@ quando_usar:
 quando_evitar:
   - Uma aplicação com um único banco e poucos fluxos pode usar o monolito com banco relacional e ficar mais simples.
 status: rascunho
-publico: false
 fontes:
   - id: spring_boot_kafka
     tipo: artigo

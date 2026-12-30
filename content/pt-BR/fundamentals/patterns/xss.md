@@ -6,7 +6,6 @@ descricao: Conteúdo controlado pelo atacante é interpretado como script no nav
 fonte_ids:
   - owasp_xss
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 fontes:
   - id: owasp_xss

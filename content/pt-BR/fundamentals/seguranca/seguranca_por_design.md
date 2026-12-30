@@ -12,7 +12,6 @@ quando_evitar:
   - Como substituto de teste, revisão especializada ou resposta a incidente.
   - Para tratar segurança como checklist único no fim do projeto.
 status: rascunho
-publico: false
 fonte_ids:
   - nist_ssdf
   - owasp_asvs

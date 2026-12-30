@@ -3,7 +3,6 @@ id: analytics_engineer
 tipo: cargo
 nome: Analytics engineer
 descricao: Modela dados para consumo analítico, entre a engenharia de dados e a análise.
-publico: false
 trilha: dados
 nomesDeMercado:
 - Engenheiro de analytics

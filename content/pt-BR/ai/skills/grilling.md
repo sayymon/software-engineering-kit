@@ -41,7 +41,6 @@ fontes:
 fonte_ids:
   - skill_grilling
 status: rascunho
-publico: true
 aliases:
   - grilling
 tags:

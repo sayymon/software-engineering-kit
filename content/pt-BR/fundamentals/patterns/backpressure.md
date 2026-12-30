@@ -18,7 +18,6 @@ quando_evitar:
   - Fluxos de baixo volume, em que o buffer simples basta
   - Cenários em que descartar dados é a política correta (use Load Shedding)
 status: rascunho
-publico: false
 fontes:
   - id: reactive_manifesto
     tipo: artigo

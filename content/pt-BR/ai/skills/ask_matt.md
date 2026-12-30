@@ -39,7 +39,6 @@ fontes:
 fonte_ids:
   - skill_ask_matt
 status: rascunho
-publico: true
 aliases:
   - ask-matt
 tags:

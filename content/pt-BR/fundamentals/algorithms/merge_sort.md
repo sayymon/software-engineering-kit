@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Memória muito limitada em arrays (prefira Heap Sort)
 status: rascunho
-publico: false
 area: ordenacao
 subarea: divisão e conquista
 classeDoAlgoritmo: ordenação / divisão e conquista

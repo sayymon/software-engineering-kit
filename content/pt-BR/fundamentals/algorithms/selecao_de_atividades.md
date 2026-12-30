@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Atividades com pesos ou valores diferentes (use programação dinâmica)
 status: rascunho
-publico: false
 area: guloso
 subarea: escalonamento
 classeDoAlgoritmo: algoritmos gulosos / escalonamento

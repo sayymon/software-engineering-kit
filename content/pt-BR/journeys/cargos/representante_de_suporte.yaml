@@ -3,7 +3,6 @@ id: representante_de_suporte
 tipo: cargo
 nome: Representante de atendimento ao cliente
 descricao: Primeiro contato com o cliente, triagem e encaminhamento.
-publico: false
 trilha: suporte
 nomesDeMercado:
 - Representante de atendimento ao cliente

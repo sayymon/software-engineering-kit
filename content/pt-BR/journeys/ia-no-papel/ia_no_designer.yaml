@@ -3,7 +3,6 @@ id: ia_no_designer
 tipo: ia_no_papel
 nome: "IA no trabalho de Design"
 descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem desenha a experiência."
-publico: false
 papel: designer
 verificado_em: '2026-12-12'
 tarefas:

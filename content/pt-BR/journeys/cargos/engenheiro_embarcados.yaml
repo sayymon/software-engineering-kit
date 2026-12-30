@@ -3,7 +3,6 @@ id: engenheiro_embarcados
 tipo: cargo
 nome: Desenvolvedor de sistemas embarcados
 descricao: Desenvolve software para dispositivos e hardware.
-publico: false
 trilha: engenharia
 nomesDeMercado:
 - Desenvolvedor de sistemas embarcados

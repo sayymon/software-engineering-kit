@@ -28,7 +28,6 @@ corrigidoPor:
   - "[[bounded_context|Contexto delimitado]]"
   - "[[arquitetura_hexagonal|Arquitetura Hexagonal]]"
 status: rascunho
-publico: false
 fonte_ids:
   - foote_yoder_lama
 fontes:

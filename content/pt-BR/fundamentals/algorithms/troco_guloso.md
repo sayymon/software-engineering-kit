@@ -13,7 +13,6 @@ quando_usar:
 quando_evitar:
   - Sistemas de moedas arbitrários (use programação dinâmica)
 status: rascunho
-publico: false
 area: guloso
 subarea: otimização com capacidade
 classeDoAlgoritmo: algoritmos gulosos / otimização com capacidade

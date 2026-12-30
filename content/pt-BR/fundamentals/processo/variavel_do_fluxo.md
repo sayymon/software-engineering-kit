@@ -13,7 +13,6 @@ quando_usar:
 quando_evitar:
   - "Para guardar um dado que não muda nenhuma escolha"
 status: rascunho
-publico: false
 fonte_ids:
   - bpmn_primer
 dataVerificacao: 2026-12-29

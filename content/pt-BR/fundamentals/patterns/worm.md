@@ -6,7 +6,6 @@ descricao: Malware capaz de se propagar entre sistemas sem depender de anexar-se
 fonte_ids:
   - nist_worm
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 fontes:
   - id: nist_worm

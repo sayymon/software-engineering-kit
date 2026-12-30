@@ -3,7 +3,6 @@ id: analista_de_testes
 tipo: cargo
 nome: Analista de testes
 descricao: Planeja e executa testes, registra defeitos com evidência.
-publico: false
 trilha: qualidade
 nomesDeMercado:
 - Analista de testes

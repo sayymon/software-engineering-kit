@@ -19,7 +19,6 @@ quando_evitar:
   - Tarefas curtas ou muito exploratórias, em que o plano muda a cada observação
   - Cenários com passos totalmente fixos (um workflow simples basta)
 status: rascunho
-publico: false
 fontes:
   - id: arxiv_plan_solve
     tipo: artigo
