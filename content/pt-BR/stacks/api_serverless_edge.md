@@ -3,7 +3,8 @@ id: api_serverless_edge
 tipo: stack
 nome: API serverless e edge
 descricao: API composta por funções executadas sob demanda em plataformas serverless ou na borda da rede, com banco acessível por HTTP, cache de chave-valor e gateway que aplica limites e autenticação.
-fonte_ids: []
+fonte_ids:
+  - aws_serverless_lens
 exemplo: Uma API de webhooks que recebe eventos de pagamento, valida a assinatura e grava o resultado, escalando de zero a milhares de execuções.
 quando_usar:
   - O tráfego é irregular e o custo por uso é mais vantajoso do que servidores ligados o tempo todo.
@@ -37,7 +38,7 @@ slots:
   - id: runtime
     papel: Execução serverless e de borda
     categoria: "[[serverless_edge|Serverless e edge]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[cloudflare_workers|Cloudflare Workers]]"
       - tabela:deno-deploy
@@ -50,7 +51,8 @@ slots:
   - id: framework
     papel: Framework de rotas
     categoria: "[[frameworks_backend|Frameworks de backend]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "A API tem muitas rotas ou regras comuns a elas. Poucas funções usam o roteamento da própria plataforma."
     maisBarata:
       - "[[hono|Hono]]"
     custoBeneficio:
@@ -60,7 +62,8 @@ slots:
   - id: banco
     papel: Banco acessível por HTTP
     categoria: "[[banco_relacional|Banco relacional]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "A API guarda dados relacionais. Precisa aceitar muitas conexões curtas, por HTTP ou por um agrupador."
     maisBarata:
       - tabela:turso
     custoBeneficio:
@@ -72,7 +75,11 @@ slots:
   - id: kv
     papel: Chave-valor e cache
     categoria: "[[chave_valor_cache|Chave-valor e cache]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Há leitura repetida, sessão, limite por cliente ou chave de idempotência para guardar."
+    padroes:
+      - "[[rate_limiting|Rate Limiting (padrão)]]"
+      - "[[inbox_idempotent_consumer|Idempotência]]"
     maisBarata:
       - "[[redis|Redis (ferramenta)]]"
     custoBeneficio:
@@ -83,7 +90,11 @@ slots:
   - id: gateway
     papel: Gateway de API
     categoria: "[[gateway_api_service_mesh|Gateway de API e service mesh]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Há mais de um consumidor ou serviço, e limite, autenticação e rota precisam ficar num lugar só."
+    padroes:
+      - "[[api_gateway|API Gateway (padrão)]]"
+      - "[[rate_limiting|Rate Limiting (padrão)]]"
     maisBarata:
       - "[[nginx|NGINX]]"
     custoBeneficio:
@@ -94,7 +105,7 @@ slots:
   - id: obs
     papel: Observabilidade e erros
     categoria: "[[observabilidade_apm|Observabilidade e APM]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[opentelemetry|OpenTelemetry]]"
     custoBeneficio:
@@ -105,7 +116,7 @@ slots:
   - id: iac
     papel: Infraestrutura como código
     categoria: "[[infraestrutura_como_codigo|Infraestrutura como código]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[opentofu|OpenTofu]]"
     custoBeneficio:
@@ -117,7 +128,7 @@ slots:
   - id: cicd
     papel: Pipeline de entrega
     categoria: "[[ci_cd_deploy|CI-CD e deploy]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[woodpecker_ci|Woodpecker CI]]"
     custoBeneficio:
@@ -460,7 +471,7 @@ ferramentas:
   - "[[woodpecker_ci|Woodpecker CI]]"
   - "[[github_actions|GitHub Actions]]"
   - "[[harness|Harness]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

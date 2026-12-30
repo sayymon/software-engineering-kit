@@ -4,6 +4,7 @@ tipo: stack
 nome: Aplicação web full-stack em JavaScript e TypeScript
 descricao: Aplicação web em que cliente e servidor compartilham a mesma linguagem e os mesmos tipos, com framework de interface, camada de API tipada, acesso a dados por ORM e hospedagem em plataforma de aplicações.
 fonte_ids:
+  - fowler_layering
   - mongodb_mern
   - mongodb_mean
   - create_t3_intro
@@ -54,7 +55,7 @@ slots:
   - id: frontend
     papel: Framework de interface
     categoria: "[[frameworks_frontend_web|Frameworks de frontend web]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - tabela:solidjs
     custoBeneficio:
@@ -66,7 +67,7 @@ slots:
   - id: backend
     papel: Servidor e rotas de API
     categoria: "[[frameworks_backend|Frameworks de backend]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[hono|Hono]]"
       - "[[express|Express]]"
@@ -79,7 +80,8 @@ slots:
   - id: orm
     papel: Acesso a dados
     categoria: "[[orm_acesso_dados|ORM e acesso a dados]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "A aplicação acessa um banco relacional e o time quer os tipos gerados do esquema."
     maisBarata:
       - "[[drizzle_orm|Drizzle ORM]]"
     custoBeneficio:
@@ -90,7 +92,7 @@ slots:
   - id: validacao
     papel: Validação de entradas e esquemas
     categoria: "[[validacao_schemas|Validação e schemas]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[zod|Zod]]"
     custoBeneficio:
@@ -101,7 +103,8 @@ slots:
   - id: banco
     papel: Banco relacional
     categoria: "[[banco_relacional|Banco relacional]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "A aplicação guarda dados próprios. Se só consome APIs de outros, este papel sai."
     maisBarata:
       - tabela:sqlite
       - "[[postgresql|PostgreSQL]]"
@@ -113,7 +116,8 @@ slots:
   - id: auth
     papel: Autenticação
     categoria: "[[autenticacao_autorizacao_libs|Autenticação e autorização]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "A aplicação tem conta de usuário."
     maisBarata:
       - "[[auth_js|Auth.js]]"
       - tabela:better-auth
@@ -125,7 +129,8 @@ slots:
   - id: hospedagem
     papel: Hospedagem e deploy
     categoria: "[[paas_aplicacoes|PaaS de aplicações]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O time não quer cuidar de servidor. Com infraestrutura própria já operada, este papel sai."
     maisBarata:
       - "[[coolify|Coolify]]"
     custoBeneficio:
@@ -137,7 +142,7 @@ slots:
   - id: testes
     papel: Testes ponta a ponta
     categoria: "[[testes_qa|Testes e QA]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[playwright|Playwright]]"
     custoBeneficio:
@@ -522,7 +527,7 @@ ferramentas:
   - "[[browserstack|BrowserStack]]"
   - "[[mongodb|MongoDB (ferramenta)]]"
   - "[[tailwind_css|Tailwind CSS]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

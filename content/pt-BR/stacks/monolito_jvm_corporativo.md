@@ -4,6 +4,8 @@ tipo: stack
 nome: Monólito JVM corporativo
 descricao: Monólito corporativo sobre a JVM em Java ou Kotlin, com domínio transacional em camadas, ORM maduro sobre banco relacional, log estruturado e integração com o ecossistema corporativo, empacotado em um único artefato implantável.
 fonte_ids:
+  - fowler_layering
+  - fowler_monolith_first
   - spring_boot_sql
   - maven_welcome
   - junit5_user_guide
@@ -59,7 +61,7 @@ slots:
   - id: backend
     papel: Framework de backend
     categoria: "[[frameworks_backend|Frameworks de backend]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[vertx|Eclipse Vert.x]]"
     custoBeneficio:
@@ -69,7 +71,7 @@ slots:
   - id: banco
     papel: Banco relacional
     categoria: "[[banco_relacional|Banco relacional]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[postgresql|PostgreSQL]]"
     custoBeneficio: []
@@ -78,7 +80,8 @@ slots:
   - id: orm
     papel: Mapeamento objeto-relacional
     categoria: "[[orm_acesso_dados|ORM e acesso a dados]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O domínio tem muitas entidades e relações. Consultas simples ficam em SQL direto."
     maisBarata: []
     custoBeneficio: []
     qualidadeMaxima:
@@ -87,7 +90,7 @@ slots:
   - id: testes
     papel: Testes automatizados
     categoria: "[[frameworks_testes|Frameworks de testes]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[junit5|JUnit 5]]"
     custoBeneficio: []
@@ -96,7 +99,7 @@ slots:
   - id: build
     papel: Build e dependências
     categoria: "[[build_lint_formatacao|Build, lint e formatação]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata: []
     custoBeneficio:
       - "[[maven|Maven]]"
@@ -106,7 +109,8 @@ slots:
   - id: serializacao
     papel: Serialização de JSON
     categoria: "[[validacao_schemas|Validação e schemas]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O sistema expõe ou consome JSON."
     maisBarata: []
     custoBeneficio:
       - "[[jackson|Jackson]]"
@@ -115,7 +119,8 @@ slots:
   - id: http
     papel: Cliente HTTP para integrações
     categoria: "[[clientes_http_api|Clientes HTTP e API]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "O sistema chama serviços de outros times ou empresas."
     maisBarata: []
     custoBeneficio: []
     qualidadeMaxima:
@@ -124,7 +129,7 @@ slots:
   - id: logs
     papel: Logs estruturados
     categoria: "[[logs_estruturados|Logs estruturados]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata: []
     custoBeneficio:
       - "[[logback|Logback]]"
@@ -133,7 +138,10 @@ slots:
   - id: cache
     papel: Cache e sessões
     categoria: "[[chave_valor_cache|Chave-valor e cache]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "A mesma leitura pesa no banco, ou a sessão precisa ser vista por mais de uma instância."
+    padroes:
+      - "[[cache_aside|Cache-aside]]"
     maisBarata:
       - "[[redis|Redis]]"
     custoBeneficio: []
@@ -142,7 +150,8 @@ slots:
   - id: identidade
     papel: Identidade e acesso
     categoria: "[[autenticacao_identidade|Autenticação e identidade]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "O sistema controla o próprio acesso. Se a empresa já tem um provedor de identidade, use o dela."
     maisBarata:
       - "[[keycloak|Keycloak]]"
     custoBeneficio: []
@@ -151,7 +160,8 @@ slots:
   - id: proxy
     papel: Proxy reverso e borda
     categoria: "[[gateway_api_service_mesh|Gateway de API e service mesh]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Há mais de uma instância, ou é preciso cuidar de TLS e limites fora da aplicação."
     maisBarata:
       - "[[nginx|NGINX]]"
       - "[[traefik|Traefik]]"
@@ -161,7 +171,7 @@ slots:
   - id: obs
     papel: Observabilidade e erros
     categoria: "[[observabilidade_apm|Observabilidade e APM]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[opentelemetry|OpenTelemetry]]"
     custoBeneficio: []
@@ -170,7 +180,7 @@ slots:
   - id: cicd
     papel: Pipeline de entrega
     categoria: "[[ci_cd_deploy|CI-CD e deploy]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[jenkins|Jenkins]]"
     custoBeneficio:
@@ -180,7 +190,8 @@ slots:
   - id: containers
     papel: Empacotamento e execução
     categoria: "[[containers_orquestracao|Containers e orquestração]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O ambiente de produção roda contêineres. Um servidor de aplicação já operado pela empresa também serve."
     maisBarata: []
     custoBeneficio:
       - "[[docker_desktop|Docker Desktop]]"
@@ -522,7 +533,7 @@ ferramentas:
   - "[[github_actions|GitHub Actions]]"
   - "[[docker_desktop|Docker Desktop]]"
   - "[[kubernetes|Kubernetes]]"
-dataVerificacao: 2026-11-27
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

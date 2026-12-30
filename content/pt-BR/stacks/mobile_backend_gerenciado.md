@@ -3,7 +3,9 @@ id: mobile_backend_gerenciado
 tipo: stack
 nome: App mobile com backend gerenciado
 descricao: Aplicativo móvel multiplataforma ou nativo que usa um backend como serviço para autenticação, banco, armazenamento e funções, com analytics, flags de funcionalidade, rastreio de falhas e entrega contínua para as lojas.
-fonte_ids: []
+fonte_ids:
+  - android_offline_first
+  - owasp_mobile_2024
 exemplo: Um app de entregas com login, sincronização de pedidos em tempo real, notificações e liberação gradual de funcionalidades.
 quando_usar:
   - Time pequeno que precisa lançar rápido sem operar servidores próprios.
@@ -36,7 +38,7 @@ slots:
   - id: mobile
     papel: Framework do aplicativo
     categoria: "[[frameworks_mobile|Frameworks de mobile]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[capacitor|Capacitor]]"
       - tabela:expo
@@ -50,7 +52,7 @@ slots:
   - id: baas
     papel: Backend como serviço
     categoria: "[[baas_backend_pronto|BaaS e backend pronto]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[pocketbase|PocketBase]]"
       - tabela:appwrite
@@ -63,7 +65,8 @@ slots:
   - id: auth
     papel: Autenticação
     categoria: "[[autenticacao_identidade|Autenticação e identidade]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O aplicativo tem conta de usuário e o serviço de backend escolhido não cobre o login de que ele precisa."
     maisBarata:
       - "[[keycloak|Keycloak]]"
     custoBeneficio:
@@ -74,7 +77,8 @@ slots:
   - id: analytics
     papel: Analytics de produto
     categoria: "[[analytics_produto_web|Analytics de produto e web]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Alguma decisão de produto depende de saber o que as pessoas usam."
     maisBarata:
       - tabela:matomo
     custoBeneficio:
@@ -86,7 +90,8 @@ slots:
   - id: flags
     papel: Flags de funcionalidade
     categoria: "[[feature_flags_experimentacao|Feature flags e experimentação]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "É preciso ligar, desligar ou liberar aos poucos uma função sem esperar a aprovação das lojas."
     maisBarata:
       - "[[growthbook|GrowthBook]]"
     custoBeneficio:
@@ -97,7 +102,7 @@ slots:
   - id: obs
     papel: Rastreio de falhas
     categoria: "[[observabilidade_apm|Observabilidade e APM]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[opentelemetry|OpenTelemetry]]"
     custoBeneficio:
@@ -108,7 +113,8 @@ slots:
   - id: testes
     papel: Testes de interface móvel
     categoria: "[[testes_qa|Testes e QA]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Os fluxos críticos já não cabem na conferência à mão a cada versão."
     maisBarata:
       - tabela:maestro
     custoBeneficio:
@@ -119,7 +125,7 @@ slots:
   - id: cicd
     papel: Build e publicação nas lojas
     categoria: "[[ci_cd_deploy|CI-CD e deploy]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[woodpecker_ci|Woodpecker CI]]"
     custoBeneficio:
@@ -454,7 +460,7 @@ ferramentas:
   - "[[woodpecker_ci|Woodpecker CI]]"
   - "[[github_actions|GitHub Actions]]"
   - "[[buildkite|Buildkite]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---
