@@ -366,7 +366,7 @@ function stack(ctx: Ctx, page: Page): Html {
       inline(ctx, String(s.categoria)),
       s.necessario === 'sempre'
         ? html`${ctx.t('stack.sempre')}`
-        : html`${inline(ctx, String(s.quando))}${Array.isArray(s.padroes) && s.padroes.length > 0 ? linkList(ctx, s.padroes) : null}`,
+        : html`${inline(ctx, String(s.quando))}${Array.isArray(s.padroes) && s.padroes.length > 0 ? tier(s.padroes) : null}`,
       ...(comSelos ? [tier(s.maisBarata), tier(s.custoBeneficio), tier(s.qualidadeMaxima)] : []),
       s.lacuna ? inline(ctx, String(s.lacuna)) : html``,
     ]),

@@ -99,7 +99,7 @@ slots:
     custoBeneficio: []
     qualidadeMaxima:
       - "[[confluent_cloud|Confluent Cloud]]"
-    lacuna: "custoBeneficio: nenhuma ferramenta de captura do kit tem critério verificado para esta faixa. A captura é opcional: um processo que lê a tabela de saída também publica os eventos."
+    lacuna: "custoBeneficio: nenhuma ferramenta de captura do kit tem critério verificado para esta faixa."
   - id: event_store
     papel: Eventos como fonte da verdade
     categoria: "[[event_store|Event store]]"
