@@ -9,7 +9,7 @@ fonte_ids:
   - ms_outbox
   - aws_pg_outbox
   - book_richardson
-exemplo: Um serviço de pedidos grava o pedido e o evento PedidoCriado na mesma transação e o Debezium publica a linha da outbox no Kafka.
+exemplo: Um serviço grava o pedido e o evento PedidoCriado na mesma transação, e um processo separado publica a linha da tabela de saída no broker.
 quando_usar:
   - Serviço que persiste dados e precisa notificar outros serviços de forma confiável
   - Domínios em que perder um evento gera inconsistência financeira ou de estoque

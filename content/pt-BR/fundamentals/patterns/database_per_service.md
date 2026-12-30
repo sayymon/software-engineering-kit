@@ -9,7 +9,7 @@ fonte_ids:
   - ms_db_per_service
   - aws_pg_db_per_service
   - fowler_microservices
-exemplo: O serviço de catálogo usa MongoDB e o de pagamentos usa PostgreSQL, e nenhum lê o banco do outro.
+exemplo: O serviço de catálogo usa um banco de documentos e o de pagamentos usa um relacional, e nenhum lê o banco do outro.
 quando_usar:
   - Microsserviços que precisam de autonomia de deploy e de escolha de tecnologia de dados
   - Domínios com requisitos de armazenamento diferentes por contexto

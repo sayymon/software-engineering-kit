@@ -9,7 +9,7 @@ fonte_ids:
   - fowler_monolith_first
   - book_richardson
   - fowler_microservices
-exemplo: Um aplicativo Spring Boot com módulos pedidos, estoque e cobrança que só se comunicam por interfaces e eventos internos.
+exemplo: Um aplicativo com módulos de pedidos, estoque e cobrança que só se comunicam por interfaces e eventos internos.
 quando_usar:
   - Produtos novos ou em evolução rápida com um time pequeno ou médio
   - Ponto de partida antes de extrair microsserviços

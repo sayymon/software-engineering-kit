@@ -10,7 +10,7 @@ fonte_ids:
   - azure_cache_aside
   - azure_patterns_index
   - aws_reliability
-exemplo: A API busca o produto no Redis, e em caso de miss lê do PostgreSQL e grava no Redis por 10 minutos.
+exemplo: A API busca o produto no cache. Se não acha, lê do banco e grava no cache por 10 minutos.
 quando_usar:
   - Leituras frequentes de dados que mudam pouco
   - Reduzir carga e custo no banco principal

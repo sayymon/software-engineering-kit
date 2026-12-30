@@ -10,7 +10,7 @@ fonte_ids:
   - ms_log_tailing
   - book_richardson
   - azure_patterns_index
-exemplo: O Debezium lê o WAL do PostgreSQL e publica cada alteração da tabela de clientes em um tópico Kafka.
+exemplo: Um conector lê o log de transações do banco e publica cada alteração da tabela de clientes em um tópico.
 quando_usar:
   - Publicar eventos de uma tabela outbox sem polling
   - Replicar dados para busca, cache ou data lake em quase tempo real

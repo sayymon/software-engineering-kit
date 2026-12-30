@@ -2,8 +2,7 @@
 id: event_sourcing
 tipo: padrao
 nome: Event Sourcing
-aliases:
-  - Event Store
+aliases: []
 descricao: Persiste cada mudança de estado como um evento imutável em um log. O estado atual é a reprodução desses eventos, o que entrega histórico completo e auditoria nativa.
 fonte_ids:
   - ms_event_sourcing
@@ -38,7 +37,6 @@ fontes:
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
-  - "[[captura_mudancas_event_store|Captura de mudanças (CDC)]]"
   - "[[event_store|Event store]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"
 familia: distribuido-arquitetura
@@ -48,6 +46,7 @@ tradeoffs:
   - "Ganha: auditoria e reprocessamento completos; paga: curva de aprendizado e consultas só via projeções"
   - "Ganha: log como fonte de verdade; paga: evolução de esquema de eventos exige versionamento"
 consequencias:
+  - "Não é o mesmo que Change Data Capture: aqui o evento é a fonte da verdade, e lá a mudança é lida do log de um banco que guarda o estado atual"
   - Snapshots são necessários para streams longos
   - Corrigir erros significa gravar eventos compensatórios, sem editar o passado
 sinais:
@@ -73,7 +72,7 @@ casosDeUso:
 variacoes:
   - arq-escolha-dados
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2026-12-30
 tags:
   - padrao
 ---
