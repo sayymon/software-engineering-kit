@@ -386,14 +386,6 @@ variaveis:
     tipo: enum
     valores: [necessidade_de_usuario, oportunidade_de_negocio, objetivo_estrategico, regulatoria, melhoria_interna]
     status: rascunho
-  - id: tipo_de_feature
-    nome: "Tipo de feature"
-    descricao: "Variante da feature. Não muda o fluxo: só pré-preenche as variáveis genéricas que as raias comuns leem (performance, experimento, integração, acessibilidade, segurança reforçada e comportamento existente). A spec confirma ou ajusta cada uma."
-    exemplo: "melhoria_funcional (o checkout já existe e ganha o cupom de recompra)"
-    tipo: enum
-    valores: [nova_funcionalidade, melhoria_funcional, performance, acessibilidade, seguranca, integracao, experimento]
-    inicial: nova_funcionalidade
-    status: rascunho
   - id: tem_requisito_de_acessibilidade
     nome: "Tem requisito de acessibilidade"
     descricao: "A entrega precisa atender a um nível de conformidade de acessibilidade ou corrige uma barreira de acesso"

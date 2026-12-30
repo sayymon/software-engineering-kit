@@ -41,7 +41,7 @@
    "item_id": "var_sem_uso",
    "message": "'var_sem_uso' não é referenciado por nenhum nó, subtarefa, raia, estado ou condição (some da aba Catálogo)",
    "nivel": "aviso",
-   "path": "variaveis[97]"
+   "path": "variaveis[96]"
   }
  ],
  "LACUNA_DE_DADOS sem consumidor": [

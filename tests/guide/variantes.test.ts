@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Variants of the real guide (spec variantes-e-fluxos-3d): every combination of the axes of each demand, the two cases of the
+// Variants of the real guide (spec variantes-e-fluxos-3d): the combinations of the axes of each demand (all of them, or pairs and a sample when they are too many), the two cases of the
 // exercise (modelo-de-trabalho.md), and one planted defect per rule of the validator.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -23,9 +23,34 @@ const respostas = (e: EixoDeVariante): string[][] =>
     ? [[], ...e.opcoes.map((o) => [o.id])]
     : Array.from({ length: 2 ** e.opcoes.length }, (_, b) => e.opcoes.filter((_o, i) => (b >> i) & 1).map((o) => o.id));
 
-describe('every combination of the axes of a demand', () => {
+/** Above this, every combination takes minutes: the test runs every pair of answers, plus a fixed sample of whole sets of choices. */
+const LISTA_COMPLETA_ATE = 5000;
+const AMOSTRA = 1500;
+
+/** Every pair of answers of two axes, everything chosen at once, and `AMOSTRA` whole sets drawn with a fixed seed. */
+function combinacoesPorPares(eixos: EixoDeVariante[]): Record<string, string[]>[] {
+  const pares = eixos.flatMap((a, i) =>
+    eixos.slice(i + 1).flatMap((b) => respostas(a).flatMap((ra) => respostas(b).map((rb) => ({ [a.id]: ra, [b.id]: rb })))),
+  );
+  const tudo = Object.fromEntries(eixos.map((e) => [e.id, respostas(e).at(-1) as string[]]));
+  let semente = 1;
+  const sorteio = (n: number): number => {
+    semente = (semente * 48271) % 2147483647;
+    return semente % n;
+  };
+  const amostra = Array.from({ length: AMOSTRA }, () => Object.fromEntries(eixos.map((e) => [e.id, respostas(e)[sorteio(respostas(e).length)]])));
+  return [...pares, tudo, ...amostra];
+}
+
+function combinacoesDe(eixos: EixoDeVariante[]): Record<string, string[]>[] {
+  const total = eixos.reduce((n, e) => n * respostas(e).length, 1);
+  if (total > LISTA_COMPLETA_ATE) return combinacoesPorPares(eixos);
+  return eixos.reduce<Record<string, string[]>[]>((acc, e) => acc.flatMap((c) => respostas(e).map((r) => ({ ...c, [e.id]: r }))), [{}]);
+}
+
+describe('the combinations of the axes of a demand', () => {
   it.each([
-    ['feature', 3456, 116, 141],
+    ['feature', 4696, 116, 141],
     ['bug', 1152, 76, 81],
     ['incidente', 1920, 57, 60],
     ['seguranca', 1920, 56, 57],
@@ -46,7 +71,7 @@ describe('every combination of the axes of a demand', () => {
     const desfecho = doc.demandas.find((d: D) => d.id === id).desfecho_principal;
     const fins: string[] = desfecho ? [desfecho] : [...aplicar(id, {}).fins];
     expect(fins.length).toBeGreaterThan(0);
-    const combinacoes = eixosDe(id).reduce<Record<string, string[]>[]>((acc, e) => acc.flatMap((c) => respostas(e).map((r) => ({ ...c, [e.id]: r }))), [{}]);
+    const combinacoes = combinacoesDe(eixosDe(id));
     const protegidos = doc.decisoes.filter((n: D) => n.indispensavel).map((n: D) => n.id);
     const tamanhos: number[] = [];
     const problemas = combinacoes.flatMap((c) => {
@@ -69,6 +94,11 @@ describe('axes of a single demand', () => {
   it.each([
     ['feature', 'ponto_de_partida'],
     ['feature', 'alcance'],
+    ['feature', 'natureza_da_mudanca'],
+    ['feature', 'tipo_de_dado'],
+    ['feature', 'exposicao_e_acesso'],
+    ['feature', 'requisito_nao_funcional'],
+    ['feature', 'requisito_funcional'],
     ['bug', 'origem_do_defeito'],
     ['incidente', 'plantao'],
     ['seguranca', 'origem_da_falha'],
@@ -103,6 +133,16 @@ describe('bug', () => {
       ['bug_tri_t9', 'antes_de_publicar_e_volta_no_mobile'],
       ['bug_tri_t6', 'antes_de_publicar_e_hotfix_no_mobile'],
     ]);
+  });
+});
+
+describe('who approves', () => {
+  it('regulated data and payment ask for security once, with both origins, also with agents reviewing first', () => {
+    const escolha = { tipo_de_dado: ['dado_regulado'], exposicao_e_acesso: ['pagamento'] };
+    const origens = ['tipo_de_dado:dado_regulado', 'exposicao_e_acesso:pagamento'];
+    expect(rodar(escolha).mudancas.get('com_rev_g1')).toMatchObject([{ aprova: 'seguranca', origens }]);
+    const comAgentes = rodar({ ...escolha, modo_ia: ['agent_driven'] }).mudancas.get('com_rev_g1');
+    expect(comAgentes).toMatchObject([{ aprova: 'seguranca', origens: ['modo_ia:agent_driven', ...origens] }]);
   });
 });
 
@@ -157,8 +197,11 @@ describe('planted defects', () => {
     [
       'VARIANTE_SEM_FIM',
       (d) => {
-        // Only the feature: in other demands the same cut also takes out steps that other axes use.
-        for (const x of d.demandas) if (x.id !== 'feature') delete x.eixos_aceitos;
+        // Only this axis of the feature: the same cut also takes out steps that other axes and demands use.
+        for (const x of d.demandas) {
+          if (x.id === 'feature') x.eixos_aceitos = ['ia_produto'];
+          else delete x.eixos_aceitos;
+        }
         opcao(d, 'ia_produto', 'sem_ia').deltas.push({ responde: 'com_mon_g1', segue_por: 'com_mon_t2', ...m });
       },
     ],
