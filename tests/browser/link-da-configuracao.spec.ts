@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Link da configuração (spec variantes-e-fluxos-3d): quem abre vê a mesma tela, sem depender do que o próprio navegador guardou.
+import { escolherPerspectiva } from './helpers/perspectiva';
 import { expect, test, type Page } from '@playwright/test';
 
 const FLUXO = '/pt-BR/flows/chore/';
@@ -20,7 +21,7 @@ test('o link copiado abre a mesma configuração em outro navegador', async ({ p
   const pagina = await outro.newPage();
   await pagina.goto(`${FLUXO}#persp=mermaid`);
   await pronto(pagina);
-  await pagina.locator('.flow-persp select').selectOption('texto');
+  await escolherPerspectiva(pagina, 'texto');
   await expect(pagina.locator('[data-flow-stage]')).toHaveAttribute('data-perspectiva', 'texto');
   await pagina.goto('about:blank');
   await pagina.goto(link);

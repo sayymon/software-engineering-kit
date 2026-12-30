@@ -68,7 +68,7 @@ const DADOS = {
 };
 const pagina = (id: string): string =>
   `<main><article><div data-island="flow" data-flow-id="${id}" data-flow-base="" data-flow-locale="">` +
-  '<div data-flow-controls hidden><div class="flow-toolbar"><select data-flow-select></select></div>' +
+  '<div data-flow-controls hidden><div data-flow-acoes></div>' +
   '<div data-flow-tabs role="tablist"><button role="tab" id="t0" data-view="geral"></button><button role="tab" id="t1" data-view="raia:a"></button><button role="tab" id="t2" data-view="raia:b"></button></div>' +
   '<div id="flow-panel" role="tabpanel" data-flow-stage></div></div>' +
   `<div data-contexto id="menu"><p data-contexto-aviso hidden></p><ul data-contexto-escolhas></ul><p data-contexto-resumo></p><button type="button" data-contexto-limpar></button><script type="application/json" data-variantes-dados>${JSON.stringify(DADOS).replace(/</g, '\\u003c')}</script>` +
@@ -77,6 +77,7 @@ const pagina = (id: string): string =>
   '<div data-variantes-etapa hidden></div><p data-variantes-contradicao hidden></p><section data-mudancas hidden></section></div></div></article></main>';
 
 const original = PERSPECTIVAS.mermaid as Renderizador;
+delete PERSPECTIVAS['3d']; // these tests draw with a stand-in: without the 3D the flow opens on it
 let desenhos = 0;
 let controlador: ControladorDaIlha;
 const tick = async (ms = 0): Promise<void> => {

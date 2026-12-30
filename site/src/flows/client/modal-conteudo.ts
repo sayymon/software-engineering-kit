@@ -17,6 +17,7 @@ import { botaoDestacar, detalheDoItem, secaoDeRitos } from './modal-itens';
 import { categoriasNoMapa, mapaDaTarefa } from './modal-mapa';
 import { diagramaDaTarefa } from './modal-diagrama';
 import { CORES, marcarMencao } from './lente';
+import { juntarDados, juntarRaci, resumoDaRaia } from './resumo-da-raia';
 import { letraRaci, ligarTermos, type TermosDoPainel } from './termos';
 
 export { semWikilinks };
@@ -342,11 +343,36 @@ function navegacao(
   return nav;
 }
 
-function conteudoDoNo(doc: Document, ctx: ContextoDoModal, f: FluxoJson, no: NoDoGrafo, mudancas?: { sai: boolean; blocos: Node[] }): Node[] {
+/** A step that calls a lane has no roles or artifacts of its own: it shows the ones of the lane, without the steps the variants took out. */
+function comARaiaChamada(ctx: ContextoDoModal, f: FluxoJson, no: NoDoGrafo, api: NoApi | undefined, sai: (id: string) => boolean): NoApi | undefined {
+  if (!api || !no.raiaChamada) return api;
+  const r = resumoDaRaia(ctx.grafo, f, no.raiaChamada, (id) => !sai(id));
+  return {
+    ...api,
+    raci: juntarRaci(api.raci, r.raci),
+    entradas: juntarDados(api.entradas, r.entradas),
+    saidas: juntarDados(api.saidas, r.saidas),
+  };
+}
+
+function conteudoDoNo(
+  doc: Document,
+  ctx: ContextoDoModal,
+  f: FluxoJson,
+  no: NoDoGrafo,
+  mudancasDoPasso: NonNullable<OpcoesDoConteudo['mudancasDoPasso']> = () => undefined,
+): Node[] {
+  const mudancas = mudancasDoPasso(no.id);
   const decisao = f.decisoes.find((d) => d.id === no.id);
   const idDoPlaybook = decisao?.playbook ?? f.comuns?.decisoes.find((d) => d.id === no.id)?.playbook;
   const pb = idDoPlaybook ? [...f.playbooks, ...(f.comuns?.playbooks ?? [])].find((p) => p.id === idDoPlaybook) : undefined;
-  const api: NoApi | undefined = f.nos.find((n) => n.id === no.id);
+  const api = comARaiaChamada(
+    ctx,
+    f,
+    no,
+    f.nos.find((n) => n.id === no.id),
+    (id) => mudancasDoPasso(id)?.sai ?? false,
+  );
   const gateway = no.tipo === 'bifurcacao';
   // A task shows its map (spec fluxo-de-demanda, 3): questions, techniques, artifacts and tools linked, then the Subtarefas.
   const mapa = no.tipo === 'tarefa' ? mapaDaTarefa(doc, ctx, f, pb, api) : [];
@@ -456,7 +482,7 @@ export function criarRenderizadorDeConteudo(opcoes: OpcoesDoConteudo): Renderiza
               nos.push(
                 ...(achado.subtarefa
                   ? conteudoDaSubtarefa(doc, ctx, f, achado.no, achado.subtarefa)
-                  : conteudoDoNo(doc, ctx, f, achado.no, opcoes.mudancasDoPasso?.(achado.no.id))),
+                  : conteudoDoNo(doc, ctx, f, achado.no, opcoes.mudancasDoPasso)),
               );
           } else {
             nos.push(...detalheDoItem(doc, ctx, f, item, { carregarFatos: opcoes.carregarFatos }));

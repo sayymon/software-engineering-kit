@@ -13,6 +13,7 @@ const folder = createHash('sha256')
   .digest()
   .readUInt16BE(0);
 const port = Number(process.env.KIT_TEST_PORT) || 4400 + (folder % 1000);
+const origin = `http://127.0.0.1:${port}`;
 export default defineConfig({
   testDir: 'tests/browser',
   projects: [
@@ -25,10 +26,16 @@ export default defineConfig({
   // In CI a test that fails once and passes on retry is reported as flaky instead of failing the job (load spikes, DT-09).
   retries: process.env.CI ? 1 : 0,
   reporter: [['list']],
-  use: { baseURL: `http://127.0.0.1:${port}`, browserName: 'chromium' },
+  use: {
+    baseURL: origin,
+    browserName: 'chromium',
+    // The flow opens in 3D. Most specs are about the 2D drawing, so they start as somebody who chose it before; the ones about the
+    // default start with an empty storage (perspectiva.spec.ts, fluxo-3d.spec.ts).
+    storageState: { cookies: [], origins: [{ origin, localStorage: [{ name: 'software-engineering-kit:flow:perspectiva', value: 'mermaid' }] }] },
+  },
   webServer: {
     command: `npx tsx tests/browser/serve.ts ${port}`,
-    url: `http://127.0.0.1:${port}/`,
+    url: `${origin}/`,
     reuseExistingServer: false,
   },
 });

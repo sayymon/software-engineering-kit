@@ -13,7 +13,7 @@
 //    entry with `replaceState`, dropping `no`.
 // The island owns the history writes; this module only asks for them through `gravar` and `recuar`.
 import type { ModeloDeGrafo, NoDoGrafo, SubtarefaGrafo } from '@lib/flows/schema/grafo';
-import { EVENTO_ABRIR_NO } from './interaction';
+import { EVENTO_ABRIR_ITEM, EVENTO_ABRIR_NO } from './interaction';
 
 export const TIPO_NO = 'no';
 
@@ -277,8 +277,7 @@ export function montarModal(opcoes: OpcoesDoModal): ModalMontado {
     if (pilha.length <= 1) return;
     pilha.pop();
     mostrar();
-    const no = noDaUrl();
-    if (no) opcoes.gravar(no, 'replace');
+    opcoes.gravar(noDaUrl(), 'replace');
     corpo.scrollTop = 0;
     // The back button hides when the stack is down to one item: the focus must not be lost with it.
     if (botaoVoltar.hidden) botaoFechar.focus();
@@ -324,6 +323,16 @@ export function montarModal(opcoes: OpcoesDoModal): ModalMontado {
     const id = (ev as CustomEvent<{ id: string }>).detail?.id;
     if (id) abrir(id);
   };
+  /** An item opened from the drawing. The fragment only names a Nó, so the address stays as it is. */
+  const aoAbrirItem = (ev: Event): void => {
+    const item = (ev as CustomEvent<ItemDoModal>).detail;
+    if (!item?.id || aberto) return;
+    pilha = [item];
+    origem = doc.activeElement && doc.activeElement !== doc.body ? (doc.activeElement as Focavel) : null;
+    empurrou = false;
+    abrirDialogo();
+    mostrar();
+  };
   const aoCancelar = (ev: Event): void => {
     ev.preventDefault(); // the native close would skip the history and focus rules above
     fechar();
@@ -357,6 +366,7 @@ export function montarModal(opcoes: OpcoesDoModal): ModalMontado {
   const aoVoltar = (): void => voltar();
 
   raiz.addEventListener(EVENTO_ABRIR_NO, aoAbrirNo);
+  raiz.addEventListener(EVENTO_ABRIR_ITEM, aoAbrirItem);
   dialogo.addEventListener('cancel', aoCancelar);
   dialogo.addEventListener('keydown', aoTeclar);
   botaoFechar.addEventListener('click', aoFechar);
@@ -376,6 +386,7 @@ export function montarModal(opcoes: OpcoesDoModal): ModalMontado {
     sincronizar,
     destruir() {
       raiz.removeEventListener(EVENTO_ABRIR_NO, aoAbrirNo);
+      raiz.removeEventListener(EVENTO_ABRIR_ITEM, aoAbrirItem);
       dialogo.removeEventListener('cancel', aoCancelar);
       dialogo.removeEventListener('keydown', aoTeclar);
       botaoFechar.removeEventListener('click', aoFechar);

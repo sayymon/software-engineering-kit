@@ -91,14 +91,19 @@ describe('lente fora do desenho', () => {
     for (const k of ['outras', 'contagem', 'contagem.um', 'escolhido']) expect(CHAVES_DO_CLIENTE).toContain(`flow.lente.${k}`);
   });
 
-  it('o botão de escolher papéis fica ao lado da demanda mesmo sem papel, e sai com a ilha', () => {
-    const select = document.createElement('select');
-    select.dataset.flowSelect = '';
-    document.querySelector('#raiz')!.prepend(select);
+  it('o botão de escolher papéis flutua mesmo sem papel, conta os escolhidos e sai com a ilha', async () => {
+    const lugar = document.createElement('div');
+    lugar.dataset.flowAtalhos = '';
+    document.querySelector('#raiz')!.append(lugar);
     const { l } = lente([]);
-    expect(select.nextElementSibling!.textContent).toBe('Escolher papéis');
+    const botao = lugar.querySelector('button')!;
+    const conta = lugar.querySelector<HTMLElement>('.flow-atalho__conta')!;
+    expect(botao.getAttribute('aria-label')).toBe('Escolher papéis');
+    expect(conta.hidden).toBe(true);
+    await l.aplicar(['dev', 'qa']);
+    expect([conta.hidden, conta.textContent]).toEqual([false, '2']);
     l.destruir();
-    expect(select.nextElementSibling!.textContent).not.toBe('Escolher papéis');
+    expect(lugar.childElementCount).toBe(0);
   });
 });
 
