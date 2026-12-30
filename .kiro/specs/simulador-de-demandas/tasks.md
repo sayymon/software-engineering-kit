@@ -14,8 +14,10 @@ As tarefas marcadas com **(dono)** dependem de conta, credencial, dinheiro ou ju
 
 Não depende do simulador. Cada tarefa termina com as áreas `mcp` ou `plugin` passando.
 
-- [ ] 3.1 Tipo `step` na `suggest`, opções certas no formulário da issue e teste que confere os tipos contra o formulário. _(R10)_
-- [ ] 3.2 Ferramenta `feedback` com `note`, `list` e `discard`, gravação local e testes. Casos em `mcp/evals/casos.json`, README e `llms.txt`. _(R10)_
+- [x] 3.0.2 **(dono)** Aprovar o desenho do feedback, com uma issue por anotação. Feito em 2026-12-30.
+- [x] 3.0.3 Id de cada passo no texto do `read_flow` e da `guide_demand`. _(R10)_
+- [x] 3.1 Tipo `step` na `suggest`, opções certas no formulário da issue e teste que confere os tipos contra o formulário. O link deixa de pedir rótulo. _(R10)_
+- [x] 3.2 Ferramenta `feedback` com `note`, `list` e `discard`, gravação local com um arquivo por anotação e testes. Casos em `mcp/evals/casos.json`, README e `llms.txt`. _(R10)_
 - [ ] 3.3 **(dono)** Release do `sek-mcp` com a ferramenta.
 - [ ] 3.4 Três casos de eval do plugin, e depois a `run-demand` com o feedback e a versão nova do `sek-mcp`. _(R10)_
 - [ ] 3.5 **(dono)** Conduzir com o SEK as fases 0 e 1 desta spec, com o feedback ligado, e decidir o que vira issue. _(R11)_

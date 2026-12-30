@@ -6,6 +6,12 @@ Prioridade: **alta** atrapalha o trabalho diário ou pode esconder defeito; **m�
 
 ## Abertas
 
+### DT-45 · `npm run mcp:local` falha no Windows
+- **Prioridade:** baixa
+- **Observado em:** 2026-12-30, ao testar a ferramenta `feedback` com o conteúdo real
+- **Evidência:** `tools/mcp/local.ts` chama `execFileSync('npm', …)`, e no Windows isso dá `spawnSync npm ENOENT`. O cache é preparado, mas o pacote não é compilado, e um `mcp/dist` antigo continua valendo sem aviso.
+- **Proposta:** chamar o npm de um jeito que funcione no Windows, ou compilar pelo `tsc` direto. Até lá, rodar `npm run build -w mcp` depois.
+
 ### DT-44 · Aviso ao cliente não tem destinatário próprio
 - **Prioridade:** baixa
 - **Observado em:** 2026-12-29, área de suporte da spec `lacunas-por-papel`

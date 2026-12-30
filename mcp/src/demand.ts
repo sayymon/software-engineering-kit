@@ -239,7 +239,7 @@ export function guideDemand(
       .map(([k, who]) => `${k}: ${who.map((w) => roleName.get(w) ?? w).join(', ')}`)
       .join('; ');
     const lane = lanes.find((x) => x.id === s.raia);
-    out.push(`- ${s.rotulo ?? s.id} [${s.tipo ?? 'step'}, ${lane?.nome ?? s.raia}]${raci ? ` (${raci})` : ''}`);
+    out.push(`- ${s.rotulo ?? s.id} [${s.tipo ?? 'step'}, ${lane?.nome ?? s.raia}, id: ${s.id}]${raci ? ` (${raci})` : ''}`);
     for (const rule of arr<ContextRule>(s.por_contexto)) {
       const applies = evaluate(rule.quando, profile);
       if (applies === true && rule.exemplo) {
@@ -287,7 +287,7 @@ export function guideDemand(
     out.push('', '## Steps your context can skip', 'A recommendation of the kit for this context; the team decides. Tell the user each risk before skipping.');
     for (const { s, rule } of skipped) {
       out.push(
-        `- ${s.rotulo ?? s.id} (${describe(rule.quando)})`,
+        `- ${s.rotulo ?? s.id} [id: ${s.id}] (${describe(rule.quando)})`,
         `  - Why: ${rule.motivo}`,
         `  - Risk: ${rule.risco}`,
         `  - Do instead: ${rule.recomendacao}`,

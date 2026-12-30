@@ -1,6 +1,6 @@
 # Design: simulador de demandas
 
-Segue o [requirements.md](requirements.md) e as decisões do dono de 2026-12-29.
+Segue o [requirements.md](requirements.md) e as decisões do dono de 2026-12-29 e 2026-12-30.
 
 ## Visão geral
 
@@ -46,22 +46,39 @@ Sai antes do simulador e não depende dele.
 ```mermaid
 flowchart LR
   U[Demanda real<br/>com a run-demand] --> A[feedback: note]
-  A --> J[(feedback.json<br/>na máquina)]
+  A --> J[(feedback/<br/>na máquina)]
   J --> F[Lista no fim<br/>da demanda]
   F --> E{A pessoa escolhe}
-  E -- vira sugestão --> S[suggest: link da issue]
+  E -- vira sugestão --> S[suggest: uma issue<br/>por anotação]
   E -- descarta --> X[feedback: discard]
   S --> T[Triagem do dono]
 ```
 
 | Ação | Recebe | Faz |
 |---|---|---|
-| `note` | Tipo, id do alvo, demanda e uma frase | Confere se o id existe e grava |
+| `note` | Tipo, id do alvo, demanda e uma frase de até 300 caracteres | Confere se o id existe e grava com data e versão do kit |
 | `list` | Demanda ou tipo, opcional | Mostra as anotações, agrupadas por passo |
-| `discard` | Ids das anotações | Apaga |
+| `discard` | Ids das anotações | Apaga só essas |
+
+Nomes e valores ficam em inglês, como nas outras ferramentas:
+
+| No requisito | Na ferramenta |
+|---|---|
+| ajudou | `helped` |
+| faltou | `missing` |
+| sobrou | `extra` |
+| confundiu | `confusing` |
+| errado | `wrong` |
+
 
 - **Ferramenta própria, e não mais uma ação da `suggest`:** a `suggest` é declarada como só leitura e não grava nada. Misturar as duas obrigaria a mudar essa garantia.
-- **Nada sai da máquina.** O `feedback.json` fica ao lado do `assessments.json`, e o caminho até o GitHub continua sendo o link que a pessoa abre.
+- **Nada sai da máquina.** As anotações ficam na pasta `feedback/`, ao lado do `assessments.json`, e o caminho até o GitHub continua sendo o link que a pessoa abre.
+- **Um arquivo por anotação.** Duas sessões abertas não apagam a anotação uma da outra, e um arquivo corrompido não leva o resto. Apagar o perfil não apaga as anotações.
+- **O id do passo aparece no texto.** Até a 2.17.0, `read_flow` e `guide_demand` mostravam só o nome do passo, e o modelo teria que adivinhar o alvo.
+- **Uma issue por anotação.** Custa mais cliques a quem envia, e cada lacuna é triada e fechada sozinha.
+- **O link sai sem rótulo.** A [documentação do GitHub](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue), lida em 2026-12-30, diz que um parâmetro sem permissão pode levar a uma página 404. Não foi testado com outra conta. O campo de origem já identifica a issue.
+- **Permissão do cliente.** O cliente pode pedir confirmação na primeira anotação. O plugin não pré-aprova ferramenta (ADR 0014), então quem não quer a pausa escolhe "sempre permitir".
+- **"Ajudou" vai aparecer menos do que acontece,** porque só chega ao dono se a pessoa enviar.
 - **A `suggest` ganha o tipo `step`,** e o formulário da issue ganha a opção "Flow step / Passo de fluxo". O tipo `improvement` passa a preencher uma opção de melhoria, e não "Nova nota".
 - **Ordem de publicação:** a skill só pode citar ferramenta que a versão fixada do `sek-mcp` tem. Primeiro sai a release com `feedback`, e depois o PR que sobe a versão no plugin e muda a `run-demand`.
 - **Risco principal:** o modelo anotar demais ou de menos. Os evals do plugin ganham três casos: uma correção que deve virar anotação, uma demanda sem problema, que não deve gerar nenhuma, e um projeto com dado confidencial, que não pode aparecer no texto.

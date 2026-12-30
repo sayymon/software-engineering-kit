@@ -112,7 +112,7 @@ describe('guide_demand com variantes', () => {
   });
 
   it('o papel trocado vale na lista de passos do papel', () => {
-    expect(guiar(['modo:sem'], FLUXO, { role: 'qa' }).text).toContain('- Testar [tarefa, Orquestração] (R: QA');
+    expect(guiar(['modo:sem'], FLUXO, { role: 'qa' }).text).toContain('- Testar [tarefa, Orquestração, id: x_t2] (R: QA');
     expect(guiar(['modo:sem'], FLUXO, { role: 'dev' }).steps).toBe(0);
     expect(guiar([], FLUXO, { role: 'dev' }).steps).toBe(1);
   });

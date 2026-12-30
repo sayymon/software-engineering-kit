@@ -59,7 +59,7 @@ const TECNICA = {
   pitfalls: ['Memorized answers'],
 };
 
-const FERRAMENTAS = ['assess', 'get_relations', 'guide_demand', 'profile', 'read_flow', 'read_note', 'roleplay', 'search', 'suggest', 'sync'];
+const FERRAMENTAS = ['assess', 'feedback', 'get_relations', 'guide_demand', 'profile', 'read_flow', 'read_note', 'roleplay', 'search', 'suggest', 'sync'];
 const PROMPTS = ['mock_interview', 'simulate_conversation', 'simulate_rite'];
 
 let raiz: string;
@@ -131,6 +131,8 @@ describe('servidor por stdio', () => {
       { kind: 'tool', title: 'New tool', description: 'A useful new tool for the kit.', sources: [] },
       'https://github.com/sayymon/software-engineering-kit/issues/new?',
     ],
+    ['feedback', { action: 'note', kind: 'helped', target: 'cqrs', text: 'The note was clear.', locale: 'en' }, 'Noted on this machine: [helped]'],
+    ['feedback', { action: 'list' }, 'The note was clear.'],
     ['assess', { action: 'checklist', locale: 'en' }, 'Profile: Engenheiro de software, pleno'],
   ])('%s responde com o conteúdo do cache (%j)', async (name, args, esperado) => {
     const r = await cliente.callTool({ name, arguments: args });
