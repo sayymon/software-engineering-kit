@@ -146,6 +146,7 @@ test('abas contam os passos, e o papel fica marcado no resumo da raia e no paine
   await abas.first().click();
   await page.getByRole('button', { name: 'Informações da demanda' }).click();
   await expect(page.locator('.flow-raia-resumo:visible [data-papel-resumo="dev"][data-papel-escolhido]').first()).toBeVisible();
+  await page.locator('[data-flow-info-fechar]').click(); // the panel floats over the page and may cover the next button
   await page.getByRole('button', { name: 'Ver tudo' }).click();
   await expect(page.locator('.flow-tab__conta')).toHaveCount(0);
 });
