@@ -8791,5 +8791,185 @@
       "desenvolvimento-software"
     ],
     "nota": "Registro de schemas gerenciado na AWS, sem custo extra."
+  },
+  {
+    "id": "harbor",
+    "nome": "Harbor",
+    "categorias": [
+      "Registro de artefatos"
+    ],
+    "empresa": "Cloud Native Computing Foundation",
+    "url": "https://goharbor.io/",
+    "plataformas": [
+      "self-hosted",
+      "web"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "devops-infra"
+    ],
+    "nota": "Registro aberto de imagens de contêiner, com controle de acesso por papel, varredura e assinatura de imagens."
+  },
+  {
+    "id": "docker-hub",
+    "nome": "Docker Hub",
+    "categorias": [
+      "Registro de artefatos"
+    ],
+    "empresa": "Docker",
+    "url": "https://hub.docker.com/",
+    "plataformas": [
+      "cloud",
+      "web"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "freelance",
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "devops-infra"
+    ],
+    "nota": "Registro hospedado de imagens de contêiner, público e privado."
+  },
+  {
+    "id": "github-container-registry",
+    "nome": "GitHub Container Registry",
+    "categorias": [
+      "Registro de artefatos"
+    ],
+    "empresa": "GitHub",
+    "url": "https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry",
+    "plataformas": [
+      "cloud",
+      "web"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "freelance",
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "devops-infra"
+    ],
+    "nota": "Registro de imagens ligado à conta e às permissões do GitHub."
+  },
+  {
+    "id": "jfrog-artifactory",
+    "nome": "JFrog Artifactory",
+    "categorias": [
+      "Registro de artefatos"
+    ],
+    "empresa": "JFrog",
+    "url": "https://jfrog.com/artifactory/",
+    "plataformas": [
+      "cloud",
+      "web",
+      "self-hosted"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "devops-infra"
+    ],
+    "nota": "Repositório de pacotes, imagens e binários de várias linguagens, em nuvem ou servidor próprio."
+  },
+  {
+    "id": "sonatype-nexus-repository",
+    "nome": "Sonatype Nexus Repository",
+    "categorias": [
+      "Registro de artefatos"
+    ],
+    "empresa": "Sonatype Inc",
+    "url": "https://www.sonatype.com/products/sonatype-nexus-repository",
+    "plataformas": [
+      "cloud",
+      "web",
+      "self-hosted"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "devops-infra"
+    ],
+    "nota": "Repositório de pacotes e imagens, com edição própria gratuita e versão em nuvem."
+  },
+  {
+    "id": "quay",
+    "nome": "Quay",
+    "categorias": [
+      "Registro de artefatos"
+    ],
+    "empresa": "Red Hat",
+    "url": "https://quay.io/",
+    "plataformas": [
+      "cloud",
+      "web",
+      "self-hosted"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "devops-infra"
+    ],
+    "nota": "Registro de imagens de contêiner, hospedado ou em servidor próprio, com código aberto."
+  },
+  {
+    "id": "dagger-ci",
+    "nome": "Dagger (pipelines)",
+    "categorias": [
+      "CI-CD e deploy"
+    ],
+    "empresa": "Dagger",
+    "url": "https://dagger.io/",
+    "plataformas": [
+      "cli",
+      "linux",
+      "macos",
+      "windows",
+      "cloud"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "pequena",
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "devops-infra"
+    ],
+    "nota": "Motor de pipeline escrito em código, que roda igual na máquina local e no servidor de integração."
   }
 ]

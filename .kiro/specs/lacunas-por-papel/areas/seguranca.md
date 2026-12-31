@@ -191,7 +191,7 @@ T5 a T8 dependem de T3 e T4. T9 é independente e pode ir em PR próprio. T6 mud
 
 ## Decisões para o dono
 
-Estado em 2026-12-05, segundo `docs/registros/decisoes-do-dono-2026-12-05.md`: as decisões 2, 3 e 4 estão decididas; as demais seguem abertas. O histórico das opções fica abaixo.
+Estado em 2026-12-05, segundo `docs/registros/decisoes-do-dono-2026-12-05.md`: as decisões 2, 3 e 4 estão decididas. As decisões 1, 5, 6 e 7 foram respondidas em 2026-12-30 (D61 a D64), todas com a proposta do agente. O histórico das opções fica abaixo.
 
 1. Nível do padrão de verificação: básico para toda feature e intermediário com `exige_seguranca_reforcada` (proposta), ou só quando a feature expõe interface externa?
 2. Paralelo da avaliação de dados pessoais: (a) raia chamada logo após a triagem, com o paralelo explicado no playbook (proposta, sem mudar o esquema); ou (b) nó paralelo novo no esquema `flows.schema.json`, que vale para todos os fluxos e muda o renderizador. E a raia fica comum (`com_dpd`, chamada por segurança e incidente) ou em `seguranca.yaml` com o incidente chamando uma raia de outra demanda?
