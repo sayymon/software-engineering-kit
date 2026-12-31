@@ -12,6 +12,12 @@ Prioridade: **alta** atrapalha o trabalho diário ou pode esconder defeito; **m�
 - **Evidência:** os testes simulam a tela e o toque do celular no computador, com o WebGL por software. O 3D é o padrão das demandas desde a 2.19.0, e ninguém mediu os quadros por segundo num aparelho.
 - **Proposta:** o dono abre a feature num celular e observa a fluidez. Se travar, a tela estreita passa a abrir no 2D.
 
+### DT-47 · Um teste do `sek-mcp` falha de vez em quando com a máquina ocupada
+- **Prioridade:** baixa
+- **Observado em:** 2026-12-30, ao juntar a `main` na branch do plugin
+- **Evidência:** em `tests/mcp/feedback.test.ts`, o teste "suggest com kind step pede o alvo e recusa o que não existe" recebeu "GitHub is not reachable" do servidor local de teste. Foi uma falha em 295 testes, com a validação e o Biome rodando ao mesmo tempo. Sozinho, o arquivo passou 3 de 3 vezes. A causa não foi confirmada: `download`, em `mcp/src/network.ts`, troca qualquer erro de rede pela mesma mensagem.
+- **Proposta:** mostrar o erro original no teste e confirmar a causa. A primeira suspeita é uma conexão reaproveitada que o servidor de `tests/mcp/github-falso.ts` já fechou.
+
 ### DT-45 · `npm run mcp:local` falha no Windows
 - **Prioridade:** baixa
 - **Observado em:** 2026-12-30, ao testar a ferramenta `feedback` com o conteúdo real
