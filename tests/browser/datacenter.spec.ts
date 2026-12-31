@@ -238,6 +238,22 @@ test.describe('cena 3D', () => {
     await expect(page).toHaveURL(/\/datacenter\/#sala=coworking$/, { timeout: 20_000 });
   });
 
+  test('um toque na campainha pergunta da visita guiada e só começa com o sim', async ({ page }) => {
+    await page.goto(URL_PT);
+    await comCena(page);
+    await expect(page.locator('#dc-pular')).toBeHidden({ timeout: 15_000 });
+    await clicarEm(page, 'campainha', faixa(0.36, 0.42, 0.01), faixa(0.4, 0.6, 0.02));
+    await expect(page.locator('#dc-linha')).toContainText('visita guiada pelas salas?');
+    // Longer than the bot used to wait before starting by itself.
+    await page.waitForTimeout(3500);
+    await expect(page).toHaveURL(/\/datacenter\/$/);
+    await page.getByRole('button', { name: 'Agora não' }).click();
+    await expect(page.locator('#dc-linha')).toContainText('O que você procura agora?');
+    await clicarEm(page, 'campainha', faixa(0.36, 0.42, 0.01), faixa(0.4, 0.6, 0.02));
+    await page.getByRole('button', { name: 'Sim, vamos' }).click();
+    await expect(page).toHaveURL(/#sala=coworking$/);
+  });
+
   test('a campainha tocada mais de três vezes chama o segurança, que leva à página inicial', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(URL_PT);

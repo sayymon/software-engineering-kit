@@ -17,7 +17,7 @@ A primeira cena da fase 2, uma maquete vista de cima com rótulos em HTML, foi r
 - **Três níveis de qualidade:** com brilho e reflexo; só com reflexo; e o mais leve, usado também quando não há placa de vídeo. A cena desce de nível sozinha quando os quadros atrasam.
 - **Cliques:** porta, rack, gaveta e piso andam. O corpo do bot abre o SEK AI Bot. A antena e as redes neurais (`segredo` em `oficina.ts`) levam a `/ecossistema/`, e só valem quando nada as esconde. São surpresa, então não têm dica; pelo teclado, o Ecossistema segue nos links do SEK AI Bot.
 - **Atrás da pessoa:** `avesso.ts` desenha a página inicial com os textos do site num plano visto pelas costas, com circuitos e partículas além do vidro. A porta das salas é a mesma peça das portas do corredor. O giro dá a volta completa.
-- **Campainha:** cada toque adia a visita em 2,6 segundos, para dar tempo do próximo. No quarto, `expulsar` em `renderer-3d.ts` monta o robô segurança (`criarRobo` com outras cores), vira a câmera e atravessa a página inicial. Com menos movimento, a fala aparece e a página troca sem caminhada.
+- **Campainha:** o primeiro toque oferece a visita, com os botões de sim e não, e os dois seguintes mostram impaciência. No quarto, `expulsar` em `renderer-3d.ts` monta o robô segurança (`criarRobo` com outras cores), vira a câmera e atravessa a página inicial. Com menos movimento, a fala aparece e a página troca sem caminhada.
 - **Visita pedida de fora:** o painel do SEK AI Bot dispara `sek:visita` no data center, ou abre `/datacenter/?visita`.
 - **Não medido:** quadros por segundo num celular real (tarefas 0.3 e 5.3).
 

@@ -135,6 +135,7 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
 
   async function perguntar(texto: string): Promise<void> {
     pararVisita();
+    toques = 0;
     campo.value = texto;
     dizer(t('dc.ui.procurando'), 'pensando');
     opcoes.replaceChildren();
@@ -247,7 +248,7 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
     history.replaceState(history.state, '', endereco);
   }
 
-  // ---- the bell: rings for the tour, and too many rings get the person thrown out ----
+  // ---- the bell: offers the tour, and too many rings get the person thrown out ----
   function somDoSino(): void {
     try {
       const audio = new AudioContext();
@@ -277,7 +278,15 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
     }
     const quieto = menosMovimento();
     dizer(t(quieto && toques === 1 ? 'dc.ui.outraVez' : `dc.ui.sino${toques}`), toques === 1 ? 'feliz' : 'serio');
-    if (!quieto) espera = window.setTimeout(iniciarVisita, 2600);
+    // The tour only starts when the person says yes.
+    if (!quieto)
+      opcoes.replaceChildren(
+        chip(t('dc.ui.simVisita'), iniciarVisita),
+        chip(t('dc.ui.naoVisita'), () => {
+          toques = 0;
+          abrirBusca();
+        }),
+      );
   }
   function expulsar(): void {
     form.hidden = passos.hidden = true;
