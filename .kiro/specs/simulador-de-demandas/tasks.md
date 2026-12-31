@@ -21,7 +21,8 @@ Não depende do simulador. Cada tarefa termina com as áreas `mcp` ou `plugin` p
 - [x] 3.3 **(dono)** Release do `sek-mcp` com a ferramenta. Saiu na 2.18.0, em 2026-12-30.
 - [x] 3.4 Quatro casos de eval do plugin e a `run-demand` com o feedback, que só vale quando o servidor tem a ferramenta. _(R10)_
 - [x] 3.4.1 Plugin 0.2.0, com um `sek-mcp` que já tem a ferramenta (2.18.0 ou mais novo). _(R10)_
-- [ ] 3.4.2 **(dono)** Evals do plugin com três execuções por caso, antes do merge. _(R10)_
+- [x] 3.4.2 Evals dos quatro casos de feedback, três execuções cada, só com o plugin: 12 de 12 em 2026-12-30, por US$ 2,13. _(R10)_
+- [ ] 3.4.3 **(dono)** Evals de todos os casos do plugin, com e sem ele, para o critério completo de publicação. _(R10)_
 - [ ] 3.5 **(dono)** Conduzir com o SEK as fases 0 e 1 desta spec, com o feedback ligado, e decidir o que vira issue. _(R11)_
 
 ## Fase 0: base do simulador
