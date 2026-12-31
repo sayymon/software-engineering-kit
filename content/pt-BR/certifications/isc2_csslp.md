@@ -24,7 +24,7 @@ dataVerificacao: 2026-12-29
 observacoes: "Oito domínios no exame. Formato, preço e renovação não aparecem nas páginas oficiais lidas."
 ferramentas: []
 categorias:
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
 habilidadesRelacionadas: []
 tags:
   - "certificacao"

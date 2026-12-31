@@ -72,7 +72,7 @@ describe('Areas (Requirement 1)', () => {
   });
 
   it('renders each Area home with group totals and links to canonical pages, in both locales', () => {
-    const routes = new Set(siteRoutes(index).map((r) => r.slug));
+    const routes = new Set([...siteRoutes(index).map((r) => r.slug), 'datacenter']); // the data center has a page of its own
     for (const locale of ['pt-BR', 'en'] as const) {
       const ctx = ctxOf(locale);
       for (const area of AREAS) {

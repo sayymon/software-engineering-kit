@@ -10,7 +10,8 @@ aliases:
   - SonarQube
 website: https://www.sonarsource.com/products/sonarqube/
 categorias:
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
+  - "[[varredura_de_infraestrutura|Varredura de infraestrutura como código]]"
 funcionalidades: []
 casosDeUso:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
@@ -72,7 +73,7 @@ destaques:
 - **Tipos:** SOFTWARE, SAAS
 - **Empresa/Fabricante:** [[sonar_source_sarl|SonarSource Sàrl]]
 - **Website:** https://www.sonarsource.com/products/sonarqube/
-- **Categorias:** [[seguranca_codigo|Segurança de código]]
+- **Categorias:** [[seguranca_codigo|Análise estática de segurança (SAST)]], [[varredura_de_infraestrutura|Varredura de infraestrutura como código]]
 - **Modelo de contratação:** open-source, free, subscription, enterprise
 - **Preço (USD):** Community Build gratuita (LGPL-3.0); planos pagos a partir de $34/mês (Team, até 100k LOC); Enterprise sob consulta (página oficial lida em 2026-11-27)
 - **Data de verificação:** 2026-11-27
@@ -80,7 +81,7 @@ destaques:
 ## Descrição
 Plataforma de verificação contínua de código: análise estática que encontra bugs, vulnerabilidades e hotspots de segurança em mais de 40 linguagens. O repositório open-source guarda o Community Build (edição gratuita); as edições comerciais SonarQube Server (self-hosted) e SonarQube Cloud (SaaS) adicionam SCA, SAST avançado, análise de branch e pull request e relatórios de compliance.
 ## Quando Utilizar
-- Outra opção na faixa melhor custo-benefício em [[seguranca_codigo|Segurança de código]].
+- Outra opção na faixa melhor custo-benefício em [[seguranca_codigo|Análise estática de segurança (SAST)]].
 - Quality gates automáticos em cada pull request, quando o time quer qualidade e segurança verificadas antes do merge.
 - Análise self-hosted sem custo de licença: a Community Build é gratuita e open-source.
 ### Quando NÃO utilizar
@@ -112,7 +113,7 @@ Plataforma de verificação contínua de código: análise estática que encontr
 - https://docs.sonarsource.com/
 ## Relacionamentos
 - **Empresa:** [[sonar_source_sarl|SonarSource Sàrl]]
-- **Categorias:** [[seguranca_codigo|Segurança de código]]
+- **Categorias:** [[seguranca_codigo|Análise estática de segurança (SAST)]]
 - **Casos de uso:** [[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]
 - **Mapa:** [[hub_tools|Mapa de Ferramentas de Engenharia]]
 

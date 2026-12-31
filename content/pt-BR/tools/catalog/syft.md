@@ -9,8 +9,8 @@ aliases:
 - Syft
 website: https://github.com/anchore/syft
 categorias:
-- '[[sca_resposta_cve|SCA e resposta a CVE]]'
-- '[[seguranca_codigo|Segurança de código]]'
+  - "[[cadeia_de_suprimentos_sbom|Cadeia de suprimentos e SBOM]]"
+  - "[[sca_resposta_cve|SCA e resposta a CVE]]"
 funcionalidades: []
 casosDeUso: []
 modelos: []
@@ -52,5 +52,5 @@ Gere e guarde o inventário a cada build.
 - [[sbom_provenance|SBOM e proveniência]]
 - [[dependency_supply_chain_security|Segurança de dependências e supply chain]]
 ## Relacionamentos
-- **Categorias:** [[sca_resposta_cve|SCA e resposta a CVE]]
+- **Categorias:** [[cadeia_de_suprimentos_sbom|Cadeia de suprimentos e SBOM]], [[sca_resposta_cve|SCA e resposta a CVE]]
 - **Mapa:** [[hub_seguranca|Mapa de Segurança]]

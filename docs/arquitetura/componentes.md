@@ -40,6 +40,7 @@ As regras estão no `.dependency-cruiser.cjs` e, desde a tarefa 4.6, são todas 
 | `home/progresso.ts` | `experience/home/` | Feito na 4.3. Progresso de rolagem da home imersiva. |
 | `home/layouts.ts`, `layouts-cena.ts`, `qualidade.ts` | `common/palco/` | Feito na 4.3. O mapa dizia `experience/home`, mas o palco é usado também pelos palcos dos fluxos, das notas e da página de erro. |
 | `ecossistema/` | `experience/ecosystem/` | Feito na 4.3. A URL segue `/ecossistema/` até a spec do ADR 0011. Usa o `catalog` por `lib/catalog/navegador.ts`, a entrada leve para código de navegador, sem os schemas. |
+| (novo) | `experience/datacenter/` | Spec `catalogo-data-center-3d`. `salas.ts` diz em que sala mora cada item do catálogo, `payload.ts` monta os racks e o arquivo de cada sala, e `estado.ts` lê e escreve o endereço. |
 | `ids/`, `routes/`, `terms/`, `wikilinks/` | `common/` | Feito na tarefa 4.2. `common/texto` (normalização de busca) entrou na 4.3. |
 | (novo) | `common/content/cache.ts` | Spec `cache-de-conteudo` (2026-12-09 e 2026-12-10). Cache do parse em disco, em `node_modules/.cache/kit-conteudo/parse.json`: um arquivo só, com caminho, sha256 e resultado de cada nota, overlay e YAML do guia. A chave inclui o formato e as versões de `yaml` e `gray-matter`; erro de parse nunca entra; arquivo quebrado vale como vazio; escrita atômica por temporário e rename. Um cache por repositório e processo (`cacheDoRepositorio`), gravado ao fim de cada `loadContent`. `KIT_CACHE=0` desliga e `KIT_CACHE_ARQUIVO` aponta outro arquivo. |
 | (novo) | `kit/` | Feito na 4.2b. Raiz de composição: `TYPES`, `Tipo`, `Entity`, `loadContent(root, locale)` e `FsContentRepository` já ligados aos tipos e ao derivador do guia. |
@@ -71,6 +72,7 @@ Um tipo tem um dono só. Os casos ambíguos foram decididos pelo dono em 2026-12
 | `home/`, `scripts/hero-title.ts`, `styles/home.css` | `experience/home/` (feito na 4.3) |
 | `home/particulas.ts`, `circuito.ts`, `titulo.ts`, `termos.ts`, `icones.ts` | `common/palco/` (feito na 4.3): motor do palco, usado pela home, pelos fluxos, pelas notas e pela página de erro |
 | `ecossistema/`, `styles/ecossistema.css` | `experience/ecosystem/` (feito na 4.3). Na 4.5, o `main.ts` ficou com a orquestração, e o painel, a legenda e a busca foram para `painel.ts`, `legenda.ts` e `busca.ts`. |
+| (novo) | `experience/datacenter/` (spec `catalogo-data-center-3d`). A página `/datacenter/` em lista: `main.ts` mostra um nível por vez. O HTML das salas sai de `experience/render/datacenter.ts`. |
 | `render/api.ts` (`ecossistemaJson`, `ecossistemaShards`, `ecossistemaFatos`) | `experience/render/api.ts` (spec `arrumacao-pos-arquitetura`): os endpoints do Ecossistema saem do `common`, porque só a experiência os usa. |
 | `layouts/Base.astro` | `layouts/` (fica fora de `common`: monta as ilhas de todos os contextos, então é composição de página, como `pages/`) |
 | `components/Header.astro`, `Footer.astro`, `PalcoDeFundo.astro`, `Diagram.astro`, `ListaBusca.astro`, `SomAmbiente.astro` | `common/components/` |

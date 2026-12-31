@@ -235,7 +235,7 @@ padroes:
   - '[[prompt_injection|Injeção de prompt]]'
 categorias:
   - '[[engenharia_reversa_ferramentas|Engenharia reversa]]'
-  - '[[seguranca_codigo|Segurança de código]]'
+  - '[[seguranca_codigo|Análise estática de segurança (SAST)]]'
   - '[[agente_codigo|Agente de código]]'
 aliases:
   - Engenharia reversa na prática
