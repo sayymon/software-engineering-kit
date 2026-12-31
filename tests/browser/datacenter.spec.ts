@@ -9,9 +9,8 @@ const titulo = (page: Page) => page.locator('.dc h2:visible');
 const violacoes = async (page: Page) =>
   (await new AxeBuilder({ page }).include('.dc').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()).violations.map((v) => v.id);
 
-test('do catálogo até um produto em três escolhas, só com teclado, e de volta com Esc', async ({ page }) => {
-  await page.goto('/pt-BR/catalog/');
-  await page.getByRole('link', { name: 'Ver por salas, no data center' }).click();
+test('da recepção até um produto em três escolhas, só com teclado, e de volta com Esc', async ({ page }) => {
+  await page.goto(URL_PT);
   await pronta(page);
   await page.getByRole('link', { name: 'Armazenamento', exact: true }).press('Enter');
   await expect(titulo(page)).toHaveText('Armazenamento');

@@ -1966,7 +1966,6 @@
   "dc.item": "{n} item",
   "dc.itens": "{n} itens",
   "dc.faixa": "{nome} ({de} a {ate})",
-  "dc.link": "Ver por salas, no data center",
   "dc.sala.coworking": "Coworking",
   "dc.frase.coworking": "Ferramentas de desenvolvimento, frameworks, bibliotecas e stacks",
   "dc.sala.biblioteca": "Biblioteca",

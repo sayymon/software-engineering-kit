@@ -59,7 +59,7 @@ Cofre, Estúdio e Bancada não estavam na ideia original. O dono as aprovou (dec
 - WHEN a pessoa escolhe um rack, THE página SHALL mostrar a categoria com a descrição e os itens dela.
 - WHEN a pessoa escolhe um item, THE página SHALL mostrar o resumo e o link da nota.
 - THE página SHALL oferecer "Ver na lista", que abre o catálogo atual já filtrado pela categoria ou pelo tipo.
-- THE catálogo em lista SHALL ter um link para o data center.
+- THE catálogo em lista SHALL NOT ter atalho para o data center (decisão 8).
 - THE câmera SHALL ir sozinha ao destino escolhido. A pessoa SHALL NOT precisar andar com teclas nem mirar para chegar a um item.
 
 ### 2. SEK Bot como guia
@@ -125,13 +125,14 @@ Cofre, Estúdio e Bancada não estavam na ideia original. O dono as aprovou (dec
 
 ## Decisões do dono (2026-12-30)
 
-1. **A lista continua sendo a entrada do catálogo.** O data center fica em página própria, com link nos dois sentidos.
+1. **A lista continua sendo a entrada do catálogo.** O data center fica em página própria. O link nos dois sentidos foi revisto pela decisão 8.
 2. **As salas Cofre, Estúdio e Bancada entram.**
 3. **Servidores guarda SaaS e plataformas de negócio.** Ferramentas de desenvolvimento, frameworks e bibliotecas ficam no Coworking.
 4. **Câmera guiada,** com giro livre ao arrastar. Não há movimento em primeira pessoa.
 5. **Visual em formas simples geradas por código,** sem modelos 3D prontos.
 6. **A spec `catalogo-tela-inicial-por-grupos` continua,** com as mesmas salas no lugar dos 16 grupos.
 7. **Os fluxos em 3D (`variantes-e-fluxos-3d`) vêm antes.** Esta spec começa depois deles, ao contrário da recomendação, que era fazer primeiro o protótipo do data center. Eles saíram na 2.19.0, no mesmo dia, e o dono liberou o protótipo.
+8. **O catálogo em lista não tem atalho para o data center** (2026-12-31). A lista segue como o catálogo original, e o data center passa a ser a experiência em 3D. O "Ver na lista" do data center continua.
 
 ## O que o protótipo mostrou (2026-12-30)
 
