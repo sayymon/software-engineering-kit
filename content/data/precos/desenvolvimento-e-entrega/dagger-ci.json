@@ -1,0 +1,21 @@
+{
+  "produto": "dagger-ci",
+  "planos": [
+    {
+      "cobranca": "gratuito",
+      "valorUSD": 0,
+      "observacao": "Fonte de apoio: licença Apache-2.0 declarada no repositório; vale para o código aberto, e serviço hospedado, suporte ou camada comercial não entram",
+      "fonte": "https://github.com/dagger/dagger",
+      "data": "2026-12-30"
+    },
+    {
+      "cobranca": "assinatura",
+      "valorUSD": 20,
+      "unidade": "mes",
+      "aPartirDe": true,
+      "observacao": "Dagger Cloud, plano Starter, para 1 pessoa; paga o plano ou o uso, o que for maior",
+      "fonte": "https://dagger.io/pricing",
+      "data": "2026-12-30"
+    }
+  ]
+}

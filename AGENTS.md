@@ -27,6 +27,7 @@ Software Engineering Kit (repositório `software-engineering-kit`) é o guia de 
 npm ci
 npm run validate     # valida conteúdo e esquemas
 npm run relatorio:nivel  # referências fora do nível e nomes sem link
+npm run relatorio:catalogo # linha de base do catálogo: porte sem distinção, texto de modelo repetido, linhas com a mesma página e repositórios (-- --json)
 npm run relatorio:destaques # destaques com e sem critério, por alvo, nível, dono e categoria mais usada nos fluxos (-- --json)
 npm run relatorio:editorial # o que falta para cada nota sair de rascunho e o que revisar primeiro (-- --lote <n> ou --json)
 npm run relatorio:fluxos # completude dos fluxos de demanda por demanda: objetivo, perguntas-chave, subtarefas, RACI, artefatos, categorias de ferramenta e gates (-- --json)

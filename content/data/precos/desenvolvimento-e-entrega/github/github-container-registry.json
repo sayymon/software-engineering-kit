@@ -1,0 +1,12 @@
+{
+  "produto": "github-container-registry",
+  "planos": [
+    {
+      "cobranca": "gratuito",
+      "valorUSD": 0,
+      "observacao": "armazenamento e tráfego de imagens hoje sem cobrança; a página promete aviso de um mês antes de mudar",
+      "fonte": "https://docs.github.com/en/billing/concepts/product-billing/github-packages",
+      "data": "2026-12-30"
+    }
+  ]
+}
