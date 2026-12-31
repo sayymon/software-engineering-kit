@@ -200,6 +200,21 @@ test.describe('cena 3D', () => {
     await expect(page).toHaveURL(/\/pt-BR\/ecossistema\/$/);
   });
 
+  test('atrás da pessoa fica a página inicial pelo avesso, na recepção, e a porta de entrada, na sala', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`${URL_PT}#sala=cofre`);
+    await comCena(page);
+    for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Olhar à esquerda' }).click();
+    await expect.poll(() => desenhos(page)).toBeGreaterThan(5);
+    await clicarEm(page, 'saida', faixa(0.4, 0.6, 0.05), faixa(0.15, 0.4, 0.05));
+    await expect(page).toHaveURL(/\/pt-BR\/datacenter\/$/);
+    await expect(page.locator('#dc-linha')).toContainText('De volta à recepção');
+    await expect(page.getByRole('button', { name: 'Avançar' })).toBeHidden();
+    for (let i = 0; i < 2; i++) await page.getByRole('button', { name: 'Olhar à esquerda' }).click();
+    await clicarEm(page, 'inicio', faixa(0.4, 0.6, 0.05), faixa(0.15, 0.4, 0.05));
+    await expect(page).toHaveURL(/\/pt-BR\/$/);
+  });
+
   test('um link direto para a sala já abre com ela desenhada', async ({ page }) => {
     await page.goto(`${URL_PT}#sala=cofre`);
     await comCena(page);

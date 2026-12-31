@@ -1985,6 +1985,7 @@
   "dc.ui.naoAchei": "Não achei “{texto}” em nenhuma sala. Tente outra palavra ou converse com o SEK AI Bot.",
   "dc.ui.assistente": "Conversar com o SEK AI Bot",
   "dc.ui.segredo": "Você achou uma passagem secreta. Segura firme, vou abrir o mapa do kit inteiro.",
+  "dc.ui.inicio": "Voltar à página inicial",
   "dc.ui.fica": "Sala {sala}",
   "dc.ui.vamos": "Vamos lá, eu mostro o caminho. Fica na sala {sala}.",
   "dc.ui.outra": "Procurar outra coisa",

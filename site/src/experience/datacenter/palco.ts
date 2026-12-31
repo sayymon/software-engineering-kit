@@ -176,7 +176,9 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
     campo.value = '';
     form.hidden = e.nivel !== 'recepcao';
     fala.dataset.nivel = e.nivel === 'sala' && e.rack ? 'rack' : e.nivel;
-    passos.hidden = e.nivel !== 'sala' || !!e.rack;
+    // In the lobby there is only turning around, to see the home page from behind.
+    passos.hidden = e.nivel === 'sala' && !!e.rack;
+    porId('dc-avancar').hidden = porId('dc-recuar').hidden = e.nivel === 'recepcao';
     if (e.nivel === 'recepcao') {
       dizer(t(jaFalou ? 'dc.ui.deVolta' : 'dc.ui.oi'), 'feliz');
       if (!jaFalou) cena?.acenar();
@@ -255,11 +257,23 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
       const { criarCena } = await import('./renderer-3d');
       cena = criarCena(tela, porId('dc-veu'), {
         bot: t('dc.ui.assistente'),
+        recepcao: t('dc.ui.recepcao'),
+        voltar: t('dc.ui.sair'),
+        inicio: {
+          titulo: t('site.title'),
+          sobre: t('site.tagline'),
+          frase: t('home.lede'),
+          busca: t('home.search.placeholder'),
+          buscar: t('search.button'),
+          nome: t('dc.ui.inicio'),
+        },
         perdeu: () => semCena(),
         escolher(tipo, id) {
           pararVisita();
           if (tipo === 'bot') void abrirAssistente();
           else if (tipo === 'segredo') abrirPassagem();
+          else if (tipo === 'saida') irPelaCena({});
+          else if (tipo === 'inicio') location.assign(`${host.dataset.base}/${host.dataset.locale}/`);
           else if (tipo === 'porta') irPelaCena({ sala: id as SalaId });
           else if (estado?.nivel === 'sala') irPelaCena(tipo === 'rack' ? { sala: estado.sala, rack: id } : { sala: estado.sala, rack: estado.rack, item: id });
         },
@@ -320,10 +334,11 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
       fazer();
     };
   };
+  const volta = () => (estado?.nivel === 'recepcao' ? Math.PI / 2 : Math.PI / 4);
   mover('dc-avancar', () => cena?.andar(1));
   mover('dc-recuar', () => cena?.andar(-1));
-  mover('dc-esquerda', () => cena?.virar(0.7));
-  mover('dc-direita', () => cena?.virar(-0.7));
+  mover('dc-esquerda', () => cena?.virar(volta()));
+  mover('dc-direita', () => cena?.virar(-volta()));
   cheia.hidden = !document.fullscreenEnabled;
   cheia.onclick = () => void (document.fullscreenElement ? document.exitFullscreen() : tela.requestFullscreen()).catch(() => {});
   document.addEventListener('fullscreenchange', () => {

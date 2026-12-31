@@ -140,6 +140,8 @@ Cofre, Estúdio e Bancada não estavam na ideia original. O dono as aprovou (dec
 
 10. **O data center é a entrada do Catálogo** (2026-12-31). "Catálogo" no menu e os botões 3D da página inicial e do menu abrem o data center, que tem o link para a lista. A lista segue em `/catalog/`, com os filtros e os links que já existiam. A visão 3D do Ecossistema virou surpresa: abre na antena do SEK Bot e nas redes neurais das salas. Clicar no corpo do bot abre o SEK AI Bot. O contorno de luz em volta do que está sob o ponteiro saiu, porque atrapalhava a cena.
 
+11. **O que fica atrás da pessoa** (2026-12-31). Na recepção, quem se vira vê a página inicial do site pelo avesso, com o texto espelhado, como se tivesse entrado por ela; um clique volta para lá. Em toda sala, a parede de trás tem a porta por onde a pessoa entrou, e um clique nela volta à recepção.
+
 ## O que o protótipo mostrou (2026-12-30)
 
 Ele fica fora do repositório, em `private/prototipo-data-center/`. Tem a recepção, as 11 salas com móveis próprios, o bot, a lista e o painel do item, com dados reais.

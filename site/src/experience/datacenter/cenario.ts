@@ -16,6 +16,7 @@ import {
   SALA,
 } from '@lib/experience/datacenter/planta';
 import type { SalaId } from '@lib/experience/datacenter/salas';
+import { type Avesso, criarAvesso, type Inicio } from './avesso';
 import { espelhar, type Materiais, Oficina, soltar, type Vivo } from './oficina';
 import { criarPlacas, type Placa } from './placas';
 import type { Destino, RackNaCena } from './renderer';
@@ -36,12 +37,22 @@ export interface Cenario {
   soltar(): void;
 }
 export interface Predio extends Cenario {
+  /** Home page seen from behind, at the back of the lobby. */
+  avesso: Avesso;
   portas: ReadonlyMap<string, { indice: number; folha: Object3D }>;
 }
 export interface Salao extends Cenario {
+  /** Leaf of the door the person came in by. */
+  porta: Object3D;
   planta: PlantaDaSala;
   racks: ReadonlyMap<string, number>;
 }
+
+/** Id of the way out of a room, among its racks. */
+export const ID_DA_SAIDA = 'recepcao';
+
+/** How far behind the entrance of a room its door is. */
+const ATRAS = 2.6;
 
 const semDesenho = new MeshBasicMaterial();
 function alvo(id: string, tamanho: [number, number, number], x: number, y: number, z: number): Mesh {
@@ -52,7 +63,33 @@ function alvo(id: string, tamanho: [number, number, number], x: number, y: numbe
   return m;
 }
 
-export function montarPredio(materiais: Materiais, telas: Telas, portas: readonly Destino[]): Predio {
+/** Lit frame, reader and glass leaf of a door, facing +z. `mover` gets the leaf, which slides along x. */
+function porta(o: Oficina, cor: number, mover: (folha: Object3D) => void = () => {}): void {
+  const { largura: lp, altura: ap } = PORTA;
+  for (const s of [-1, 1])
+    o.caixa([s * (lp / 2 + 0.06), 0, -0.1], [0.14, ap + 0.1, 0.34], 0x3f4c80, { r: 0.02, m: 'metal' }).caixa(
+      [s * (lp / 2 + 0.005), 0, 0.075],
+      [0.035, ap, 0.02],
+      cor,
+      { m: 'luz' },
+    );
+  o.caixa([0, ap, -0.1], [lp + 0.26, 0.14, 0.34], 0x3f4c80, { r: 0.02, m: 'metal' }).caixa([0, ap - 0.02, 0.075], [lp, 0.035, 0.02], cor, { m: 'luz' });
+  // Reader by the door.
+  o.caixa([lp / 2 + 0.3, 1.15, 0.03], [0.16, 0.28, 0.05], 0x11162a, { r: 0.02 }).caixa([lp / 2 + 0.3, 1.3, 0.057], [0.09, 0.09, 0.006], cor, { m: 'luz' });
+  o.vivo(
+    [0, 0, -0.1],
+    0,
+    (f) => {
+      for (const s of [-1, 1]) f.caixa([s * (lp / 2 - 0.13), 0.02, 0], [0.26, ap - 0.04, 0.07], 0x56669f, { m: 'metal' });
+      f.caixa([0, 0.02, 0], [lp - 0.5, 0.75, 0.07], 0x56669f, { m: 'metal' }).caixa([0, ap - 0.32, 0], [lp - 0.5, 0.3, 0.07], 0x56669f, { m: 'metal' });
+      f.caixa([0, 0.77, 0], [lp - 0.5, ap - 1.09, 0.03], 0x1c2540, { m: 'polido' }).caixa([0, 0.62, 0.04], [lp - 0.5, 0.025, 0.01], cor, { m: 'luz' });
+      f.caixa([-lp / 2 + 0.16, 0.95, 0.055], [0.035, 0.6, 0.04], 0xe8eefc, { m: 'metal', r: 0.015 });
+    },
+    mover,
+  );
+}
+
+export function montarPredio(materiais: Materiais, telas: Telas, portas: readonly Destino[], inicio: Inicio, estreito: boolean): Predio {
   const o = new Oficina(materiais, telas);
   const { largura, frente, fundo, altura } = ATRIO;
   const comprido = frente - fundo;
@@ -97,6 +134,11 @@ export function montarPredio(materiais: Materiais, telas: Telas, portas: readonl
     { m: 'luz' },
   );
   o.tela('marca', [0, 4.28, fundo + 0.2], [4.4, 1.1]);
+  // Frame of the glass where the home page is.
+  o.caixa([0, altura - 0.1, frente - 0.1], [largura, 0.1, 0.16], 0x11162a, { m: 'metal' }).caixa([0, 0, frente - 0.1], [largura, 0.06, 0.16], 0x7ab8ff, {
+    m: 'luz',
+  });
+  for (const s of [-1, 1]) o.caixa([s * (largura / 2 - 0.14), 0, frente - 0.1], [0.06, altura, 0.1], s < 0 ? 0xc58bff : 0x5fa8ff, { m: 'luz' });
   // Ring of light over the counter.
   o.aro([0, 4.25, 0.4], 2.1, 0.05, 0xcfe0ff, { m: 'luz', rx: Math.PI / 2 }).aro([0, 4.33, 0.4], 2.1, 0.075, 0x11162a, { rx: Math.PI / 2 });
   for (let i = 0; i < 3; i++)
@@ -202,27 +244,7 @@ export function montarPredio(materiais: Materiais, telas: Telas, portas: readonl
     const { largura: lp, altura: ap } = PORTA;
     o.em(x, 0, z, -lado * (Math.PI / 2), () => {
       o.caixa([0, ap, -0.12], [lp + 0.24, CORREDOR.altura - ap, 0.24], 0x2c365c).caixa([0, 0, -0.5], [lp + 0.3, ap + 0.2, 0.04], cor, { m: 'luz' });
-      for (const s of [-1, 1])
-        o.caixa([s * (lp / 2 + 0.06), 0, -0.1], [0.14, ap + 0.1, 0.34], 0x3f4c80, { r: 0.02, m: 'metal' }).caixa(
-          [s * (lp / 2 + 0.005), 0, 0.075],
-          [0.035, ap, 0.02],
-          cor,
-          { m: 'luz' },
-        );
-      o.caixa([0, ap, -0.1], [lp + 0.26, 0.14, 0.34], 0x3f4c80, { r: 0.02, m: 'metal' }).caixa([0, ap - 0.02, 0.075], [lp, 0.035, 0.02], cor, { m: 'luz' });
-      // Reader by the door.
-      o.caixa([lp / 2 + 0.3, 1.15, 0.03], [0.16, 0.28, 0.05], 0x11162a, { r: 0.02 }).caixa([lp / 2 + 0.3, 1.3, 0.057], [0.09, 0.09, 0.006], cor, { m: 'luz' });
-      o.vivo(
-        [0, 0, -0.1],
-        0,
-        (f) => {
-          for (const s of [-1, 1]) f.caixa([s * (lp / 2 - 0.13), 0.02, 0], [0.26, ap - 0.04, 0.07], 0x56669f, { m: 'metal' });
-          f.caixa([0, 0.02, 0], [lp - 0.5, 0.75, 0.07], 0x56669f, { m: 'metal' }).caixa([0, ap - 0.32, 0], [lp - 0.5, 0.3, 0.07], 0x56669f, { m: 'metal' });
-          f.caixa([0, 0.77, 0], [lp - 0.5, ap - 1.09, 0.03], 0x1c2540, { m: 'polido' }).caixa([0, 0.62, 0.04], [lp - 0.5, 0.025, 0.01], cor, { m: 'luz' });
-          f.caixa([-lp / 2 + 0.16, 0.95, 0.055], [0.035, 0.6, 0.04], 0xe8eefc, { m: 'metal', r: 0.015 });
-        },
-        () => {},
-      );
+      porta(o, cor);
     });
     // Flag sign seen by who walks, and the name over the door.
     placas.push(
@@ -241,11 +263,20 @@ export function montarPredio(materiais: Materiais, telas: Telas, portas: readonl
   });
   portas.forEach((d, i) => achadas.set(d.id, { indice: i, folha: folhas[i]! }));
   const letreiro = criarPlacas(placas, [1.2, 0.36]);
-  grupo.add(letreiro.malha);
+  const avesso = criarAvesso(
+    inicio,
+    portas.map((p) => p.nome),
+    estreito,
+  );
+  grupo.add(letreiro.malha, avesso.pagina);
+  const refletir = espelhar(grupo);
+  // Beyond the glass there is no floor to reflect in.
+  grupo.add(avesso.alem);
   return {
     grupo,
-    refletir: espelhar(grupo),
-    vivos: [],
+    avesso,
+    refletir,
+    vivos: [avesso.mover],
     alvos,
     portas: achadas,
     longe: 0x0a0f22,
@@ -255,12 +286,13 @@ export function montarPredio(materiais: Materiais, telas: Telas, portas: readonl
     soltar() {
       soltar(grupo);
       letreiro.soltar();
+      avesso.soltar();
       for (const a of alvos) a.geometry.dispose();
     },
   };
 }
 
-export function montarSalao(materiais: Materiais, telas: Telas, sala: SalaId, racks: readonly RackNaCena[]): Salao {
+export function montarSalao(materiais: Materiais, telas: Telas, sala: SalaId, racks: readonly RackNaCena[], recepcao: string): Salao {
   const tema = TEMAS[sala];
   const o = new Oficina(materiais, telas);
   const p = plantaDaSala(racks.length);
@@ -268,14 +300,40 @@ export function montarSalao(materiais: Materiais, telas: Telas, sala: SalaId, ra
   const c = p.comprimento;
 
   // ---- shell ----
-  o.caixa([0, -0.1, -c / 2], [meia * 2 + 3.4, 0.1, c], tema.piso, { m: 'chao' }).caixa([0, altura, -c / 2], [meia * 2 + 3.4, 0.1, c], tema.teto);
-  o.caixa([0, 0, 0.5], [meia * 2 + 3.4, altura, 0.1], tema.parede);
+  o.caixa([0, -0.1, (ATRAS - c) / 2], [meia * 2 + 3.4, 0.1, c + ATRAS], tema.piso, { m: 'chao' }).caixa(
+    [0, altura, (ATRAS - c) / 2],
+    [meia * 2 + 3.4, 0.1, c + ATRAS],
+    tema.teto,
+  );
+  o.caixa([0, 0, ATRAS], [meia * 2 + 3.4, altura, 0.1], tema.parede);
+  // The door the person came in by, on the wall behind them, with the light of the corridor in it.
+  let folha!: Object3D;
+  o.em(0, 0, ATRAS - 0.2, Math.PI, () => {
+    // The corridor seen through it: frames of light, each one farther.
+    o.caixa([0, 0, -0.149], [PORTA.largura, PORTA.altura, 0.004], 0x1a2444);
+    for (const [k, forca] of [
+      [0.78, 0x6f97e0],
+      [0.52, 0x4d6fb8],
+      [0.32, 0x3a5490],
+      [0.18, 0xbfd4ff],
+    ] as const) {
+      const l = PORTA.largura * k;
+      const a = PORTA.altura * k;
+      const y = 1.35 - a * 0.52;
+      for (const s of [-1, 1]) o.caixa([(s * l) / 2, y, -0.145], [0.025, a, 0.004], forca, { m: 'luz' });
+      o.caixa([0, y + a, -0.145], [l, 0.025, 0.004], forca, { m: 'luz' }).caixa([0, y, -0.145], [l, 0.02, 0.004], forca, { m: 'luz' });
+    }
+    porta(o, tema.cor, (f) => {
+      folha = f;
+    });
+    o.caixa([0, 2.86, 0], [1.3, 0.46, 0.06], 0x11162a, { r: 0.02 });
+  });
   for (let z = -1.5; z > -c + SALA.fim; z -= 3) o.caixa([0, 0.001, z], [meia * 2, 0.003, 0.02], tema.cor);
   for (const s of [-1, 1] as const) {
-    o.caixa([s * 2.7, 0.002, -c / 2], [0.035, 0.006, c - 1], tema.cor, { m: 'luz' });
-    o.caixa([s * (meia - 0.1), altura - 0.12, -c / 2], [0.09, 0.05, c], tema.cor, { m: 'luz' });
+    o.caixa([s * 2.7, 0.002, (ATRAS - c) / 2], [0.035, 0.006, c + ATRAS - 1], tema.cor, { m: 'luz' });
+    o.caixa([s * (meia - 0.1), altura - 0.12, (ATRAS - c) / 2], [0.09, 0.05, c + ATRAS], tema.cor, { m: 'luz' });
     // Wall between bays.
-    let de = 0.5;
+    let de: number = ATRAS;
     const muro = (ate: number) => {
       if (de - ate > 0.01) o.caixa([s * (meia + 0.12), 0, (de + ate) / 2], [0.24, altura, de - ate], tema.parede);
     };
@@ -333,12 +391,16 @@ export function montarSalao(materiais: Materiais, telas: Telas, sala: SalaId, ra
 
   const grupo = o.construir();
   const letreiro = placas.length ? criarPlacas(placas, [1.26, 0.27]) : undefined;
+  const saida = criarPlacas([{ nome: recepcao, cor: tema.cor, x: 0, y: 3.09, z: ATRAS - 0.238, ry: Math.PI }], [1.2, 0.36]);
+  grupo.add(saida.malha);
+  alvos.push(alvo(ID_DA_SAIDA, [PORTA.largura + 0.3, 3.35, 0.3], 0, 1.67, ATRAS - 0.2));
   if (letreiro) grupo.add(letreiro.malha);
   return {
     grupo,
     refletir: espelhar(grupo),
     vivos: o.vivos,
     alvos,
+    porta: folha,
     planta: p,
     racks: indices,
     longe: tema.longe,
@@ -348,6 +410,7 @@ export function montarSalao(materiais: Materiais, telas: Telas, sala: SalaId, ra
     soltar() {
       soltar(grupo);
       letreiro?.soltar();
+      saida.soltar();
       for (const x of alvos) x.geometry.dispose();
     },
   };

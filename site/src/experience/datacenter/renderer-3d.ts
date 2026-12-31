@@ -47,7 +47,7 @@ import {
   RACK,
   RECEPCAO,
 } from '@lib/experience/datacenter/planta';
-import { type Cenario, montarPredio, montarSalao, type Predio, type Salao } from './cenario';
+import { type Cenario, ID_DA_SAIDA, montarPredio, montarSalao, type Predio, type Salao } from './cenario';
 import { criarMateriais } from './oficina';
 import type { Cena, Destino, Estado, Saida } from './renderer';
 import { criarRobo } from './robo';
@@ -208,17 +208,17 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
       const velho = salao;
       salao = undefined;
       salaMontada = undefined;
-      predio = montarPredio(materiais, telas, portas);
+      predio = montarPredio(materiais, telas, portas, saida.inicio, host.clientWidth < host.clientHeight);
       por(predio);
       velho.soltar();
-    } else if (!predio) por((predio = montarPredio(materiais, telas, portas)));
+    } else if (!predio) por((predio = montarPredio(materiais, telas, portas, saida.inicio, host.clientWidth < host.clientHeight)));
     frente.visible = false;
     return predio!;
   }
   function irASala(e: Extract<Estado, { nivel: 'sala' }>): Salao {
     if (salao && salaMontada === e.sala) return salao;
     const velho = lugar;
-    salao = montarSalao(materiais, telas, e.sala, e.racks);
+    salao = montarSalao(materiais, telas, e.sala, e.racks, saida.recepcao);
     salaMontada = e.sala;
     predio = undefined;
     por(salao);
@@ -295,18 +295,33 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     else roboVai.copy(naFrente(o, 3.7, largo ? 1.75 : 0.4, 1.1));
   }
 
-  function abrirPorta(id: string): Passo {
+  function abrirPorta(qual: () => Object3D | undefined): Passo {
+    let f: Object3D | undefined;
     let x = 0;
     return {
       dura: 0.6,
       comeca() {
-        x = predio!.portas.get(id)!.folha.position.x;
+        f = qual();
+        x = f?.position.x ?? 0;
       },
       faz(k) {
-        const f = predio?.portas.get(id)?.folha;
         if (f) f.position.x = x + suave(k) * PORTA.largura * 0.97;
       },
     };
+  }
+
+  /** Out by the door the person came in, when they are near it. From deep in the room, the way back is only a cut. */
+  function sairPelaPorta(): void {
+    if (eu.z < -7) return;
+    const parada = andar(() => [], { x: 0, y: RECEPCAO.y, z: 0.2, giro: Math.PI, sobe: 0 });
+    const fim = parada.fim!;
+    parada.fim = () => {
+      fim();
+      roboVai.set(-1.9, 1.2, 1.2);
+    };
+    correr(parada);
+    correr(abrirPorta(() => salao?.porta));
+    correr(andar(() => [], { x: 0, y: RECEPCAO.y, z: 1.7, giro: Math.PI, sobe: 0 }));
   }
 
   /** From wherever the person is to the door of a room and through it. */
@@ -328,7 +343,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
         { seguir: true, robo: true },
       ),
     );
-    correr(abrirPorta(e.sala));
+    correr(abrirPorta(() => predio?.portas.get(e.sala)?.folha));
     const dentro = { ...parada, x: porta.x - porta.lado * 0.2 };
     const passa = andar(() => [], dentro);
     const faz = passa.faz!;
@@ -361,12 +376,16 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     passos = [];
     if (atual) atual = undefined;
     veuEm(0);
+    // The walk starts from where the person is looking, after any number of turns.
+    eu.giro = perto(0, eu.giro + desvio.giro);
+    desvio.giro = 0;
     desvio.alvoGiro = desvio.alvoSobe = 0;
     robo.apontar(false);
 
     if (novo.nivel === 'recepcao') {
       if (velho?.nivel === 'sala' && salao) {
         const i = novo.portas.findIndex((p) => p.id === velho.sala);
+        sairPelaPorta();
         correr(escurecer());
         correr({
           dura: 0,
@@ -646,7 +665,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     // A slow device walks with fewer frames, not in slow motion.
     caminhar(Math.min(0.4, passou));
     moverRobo(anima ? dt : 10);
-    pintar(dt);
+    // Changing the size clears the picture, so it comes before drawing.
     if (passou > 0.055) {
       lentos += passou > 0.2 ? 5 : 1;
       if (lentos > 14 && nivel > 0) {
@@ -655,6 +674,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
         qualidade();
       }
     } else lentos = Math.max(0, lentos - 1);
+    pintar(dt);
     if (anima) quadro = requestAnimationFrame(laco);
     else antes = 0;
   }
@@ -666,7 +686,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
   const raio = new Raycaster();
   const ponteiro = new Vector2();
   interface Alvo {
-    tipo: 'porta' | 'rack' | 'item' | 'chao' | 'bot' | 'segredo';
+    tipo: 'porta' | 'rack' | 'item' | 'chao' | 'bot' | 'segredo' | 'inicio' | 'saida';
     id: string;
     nome: string;
     z?: number;
@@ -698,6 +718,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     const caixa = raio.intersectObjects(lugar?.alvos ?? [], false)[0];
     if (caixa) {
       const id = caixa.object.userData.id as string;
+      if (salao && id === ID_DA_SAIDA) vale(caixa.distance, { tipo: 'saida', id: '', nome: saida.voltar });
       const d = (salao && estado.nivel === 'sala' ? estado.racks : estado.portas).find((x) => x.id === id);
       if (d) vale(caixa.distance, { tipo: salao ? 'rack' : 'porta', id, nome: d.nome });
     }
@@ -707,6 +728,8 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
       const primeiro = raio.intersectObjects(partes).find((t) => !t.object.userData.passa);
       if (primeiro?.object.userData.segredo) vale(rede.distance, { tipo: 'segredo', id: '', nome: '' });
     }
+    const pagina = predio && raio.intersectObject(predio.avesso.alvo)[0];
+    if (pagina) vale(pagina.distance, { tipo: 'inicio', id: '', nome: saida.inicio.nome });
     if (achado) return achado;
     // A click on the floor of the hall walks there.
     const { origin, direction } = raio.ray;
@@ -723,7 +746,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
       if (!arrasto.moveu && Math.hypot(dx, dy) < 7) return;
       if (!arrasto.moveu) canvas.setPointerCapture(e.pointerId);
       arrasto.moveu = true;
-      desvio.alvoGiro = Math.max(-2.6, Math.min(2.6, arrasto.giro + dx * 0.0042));
+      desvio.alvoGiro = arrasto.giro + dx * 0.0042;
       if (e.pointerType === 'mouse') desvio.alvoSobe = Math.max(-0.5, Math.min(0.6, arrasto.sobe + dy * 0.003));
       saida.apontar(undefined, 0, 0);
       return pedir();
@@ -749,6 +772,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     }
     const s = sob(e);
     if (!s) return;
+    saida.apontar(undefined, 0, 0);
     if (s.tipo === 'chao') passo(s.z!);
     else saida.escolher(s.tipo, s.id);
   };
@@ -797,7 +821,8 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     andar: (n) => passo(eu.z - n * 4.2),
     passear: () => passo(-1000, 2.1),
     virar(r) {
-      desvio.alvoGiro = Math.max(-3, Math.min(3, desvio.alvoGiro + r));
+      // Stops at the eighths of a turn, so the walls and the door come out straight.
+      desvio.alvoGiro = Math.round((eu.giro + desvio.alvoGiro + r) / (Math.PI / 4)) * (Math.PI / 4) - eu.giro;
       pedir();
     },
     humor(h, falarPor) {

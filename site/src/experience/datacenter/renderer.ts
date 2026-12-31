@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // What the data center asks of a scene (spec catalogo-data-center-3d). The page talks to this; renderer-3d.ts draws it.
 import type { SalaId } from '@lib/experience/datacenter/salas';
+import type { Inicio } from './avesso';
 import type { Humor } from './robo';
 
 /** Something the person can go to: a door, a rack or an item. */
@@ -45,8 +46,13 @@ export interface Cena {
 export interface Saida {
   /** Name shown with the pointer over the bot. */
   bot: string;
-  /** A click on a door, a rack, a drawer, the bot, or a secret passage (its antenna and the neural networks on the walls). */
-  escolher(tipo: 'porta' | 'rack' | 'item' | 'bot' | 'segredo', id: string): void;
+  /** Sign over the way out of a room, and its name with the pointer over it. */
+  recepcao: string;
+  voltar: string;
+  /** Words of the home page, seen from behind in the lobby. */
+  inicio: Inicio;
+  /** A click on a door, a rack, a drawer, the bot, the home page behind the lobby, the way out of a room, or a secret passage (its antenna and the neural networks on the walls). */
+  escolher(tipo: 'porta' | 'rack' | 'item' | 'bot' | 'segredo' | 'inicio' | 'saida', id: string): void;
   /** What is under the pointer, with its position in the stage. */
   apontar(nome: string | undefined, x: number, y: number): void;
   /** Walking or stopped. */

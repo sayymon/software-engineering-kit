@@ -16,7 +16,7 @@ interface Desenho {
 }
 
 const MONO = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
-const TEXTO = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+export const TEXTO = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 /** Repeatable noise from 0 to 1. */
 export const acaso = (n: number): number => {
   const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;

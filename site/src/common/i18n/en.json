@@ -1985,6 +1985,7 @@
   "dc.ui.naoAchei": "I didn't find “{texto}” in any room. Try another word or talk to SEK AI Bot.",
   "dc.ui.assistente": "Talk to SEK AI Bot",
   "dc.ui.segredo": "You found a secret passage. Hold on, I am opening the map of the whole kit.",
+  "dc.ui.inicio": "Back to the home page",
   "dc.ui.fica": "{sala} room",
   "dc.ui.vamos": "Let's go, I'll show you the way. It's in the {sala} room.",
   "dc.ui.outra": "Look for something else",

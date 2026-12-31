@@ -14,7 +14,9 @@ export function getStaticPaths() {
 const locale = Astro.params.locale as 'pt-BR' | 'en';
 const ctx = ctxFor(locale);
 const t = ctx.t;
-const textos = Object.fromEntries(Object.entries(messages[locale]).filter(([k]) => k.startsWith('dc.ui.') || k.startsWith('tipo.')));
+/** Words of the home page, seen from behind at the back of the lobby. */
+const DO_INICIO = ['site.title', 'site.tagline', 'home.lede', 'home.search.placeholder', 'search.button'];
+const textos = Object.fromEntries(Object.entries(messages[locale]).filter(([k]) => k.startsWith('dc.ui.') || k.startsWith('tipo.') || DO_INICIO.includes(k)));
 ---
 <Base locale={locale} title={t('dc.titulo')} slug={DATACENTER_SLUG} base={ctx.base} description={t('dc.lede')} layer="site" tipo="datacenter" area="catalog">
   <div class="dc" data-island="datacenter" data-base={ctx.base} data-locale={locale}>
