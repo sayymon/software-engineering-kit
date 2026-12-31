@@ -31,6 +31,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import {
+  ATRIO,
   caminhoAtePorta,
   type Celula,
   celulas,
@@ -47,10 +48,10 @@ import {
   RACK,
   RECEPCAO,
 } from '@lib/experience/datacenter/planta';
-import { type Cenario, ID_DA_SAIDA, montarPredio, montarSalao, type Predio, type Salao } from './cenario';
+import { type Cenario, ID_DA_CAMPAINHA, ID_DA_SAIDA, montarPredio, montarSalao, type Predio, type Salao, SINO } from './cenario';
 import { criarMateriais } from './oficina';
 import type { Cena, Destino, Estado, Saida } from './renderer';
-import { criarRobo } from './robo';
+import { criarRobo, type Robo } from './robo';
 import { TEMAS } from './salas';
 import { criarTelas, escrever } from './telas';
 
@@ -121,6 +122,18 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
   const chao = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({ map: new CanvasTexture(mancha), transparent: true, depthWrite: false, opacity: 0.3 }));
   chao.rotation.x = -Math.PI / 2;
   cena.add(chao);
+  // The same soft light, golden, flashes when the bell rings.
+  const clarao = new Mesh(chao.geometry, (chao.material as MeshBasicMaterial).clone());
+  (clarao.material as MeshBasicMaterial).color.setRGB(2.4, 1.5, 0.5);
+  clarao.position.set(SINO.x, SINO.y, SINO.z + 0.12);
+  clarao.visible = false;
+  cena.add(clarao);
+  let toque = 0;
+  /** Security bot: only made when it is called. */
+  let guarda: Robo | undefined;
+  const guardaVai = new Vector3();
+  let expulsando = false;
+  let fora = 0;
 
   // Front of the rack with the names of the items.
   const frente = new Group();
@@ -371,6 +384,10 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
   function mostrar(novo: Estado, animar: boolean): void {
     const velho = estado;
     estado = novo;
+    expulsando = false;
+    clearTimeout(fora);
+    if (guarda) guarda.corpo.visible = false;
+    portasNoPiso(true);
     anima = animar && !parado;
     // A walk under way is dropped where it is; a half closed veil opens at the end of the new one.
     passos = [];
@@ -536,6 +553,70 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     gaveta.visible = true;
   }
 
+  /** With two bots in view, the reflection of the doors of the corridor gives them its draw calls. */
+  function portasNoPiso(sim: boolean): void {
+    for (const p of predio?.grupo.getObjectByName('espelho')?.children ?? []) if (p instanceof Group && !p.userData.fica) p.visible = sim;
+  }
+  /** Anger at the counter, the guard comes from the side, turns the person around and walks them out through the glass of the home page. */
+  function expulsar(chegou: () => void, saiu: () => void): void {
+    if (expulsando || !predio) return;
+    guarda ??= criarRobo(saida.guarda.slice(0, 3).toUpperCase());
+    guarda.humor('serio');
+    guarda.corpo.scale.setScalar(1.3);
+    guarda.corpo.position.set(5, 1.5, 0.6);
+    guarda.corpo.visible = true;
+    cena.add(guarda.corpo);
+    guardaVai.copy(guarda.corpo.position);
+    expulsando = true;
+    portasNoPiso(false);
+    desvio.alvoGiro = desvio.alvoSobe = 0;
+    roboVai.set(0, 1.5, -0.5);
+    const entra = (): void => {
+      guardaVai.set(1.2, 1.3, 1.5);
+    };
+    if (!anima) {
+      entra();
+      chegou();
+      fora = window.setTimeout(saiu, 3200);
+      pedir();
+      return;
+    }
+    const aoLado = (): void => {
+      guardaVai.copy(naFrente(eu, 3.3, 2.3, 1.3));
+      guardaVai.z = Math.min(ATRIO.frente - 0.9, guardaVai.z);
+    };
+    correr({ dura: 2 });
+    correr({ dura: 1.1, comeca: entra });
+    correr({
+      dura: 2.6,
+      comeca() {
+        chegou();
+        guarda?.falar(2.2);
+      },
+      fim: () => guarda?.apontar(true),
+    });
+    const vira = andar(() => [], { x: 0, y: RECEPCAO.y, z: RECEPCAO.z, giro: Math.PI, sobe: 0.05 });
+    const sai = andar(() => [], { x: 0, y: RECEPCAO.y + 0.3, z: ATRIO.frente - 0.6, giro: Math.PI, sobe: 0.12 });
+    for (const p of [vira, sai]) {
+      const faz = p.faz!;
+      p.faz = (k) => {
+        faz(k);
+        aoLado();
+        if (p === sai) veuEm(Math.max(0, k * 2 - 1));
+      };
+    }
+    correr(vira);
+    correr(sai);
+    correr({
+      dura: 0,
+      fim() {
+        veuEm(1);
+        saiu();
+      },
+    });
+    pedir();
+  }
+
   function terminar(): void {
     if (atual) {
       atual.p.faz?.(1);
@@ -590,6 +671,13 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     robo.olhar(alvoDoOlhar.set(eu.x, eu.y, eu.z));
     robo.atualizar(relogio, dt, velocidade);
     chao.position.set(corpo.position.x, 0.02, corpo.position.z);
+    if (guarda?.corpo.visible) {
+      const g = guarda.corpo;
+      g.position.lerp(guardaVai, 1 - Math.exp(-dt * 4));
+      g.rotation.y = Math.atan2(eu.x - g.position.x, eu.z - g.position.z);
+      guarda.olhar(alvoDoOlhar);
+      guarda.atualizar(relogio, dt, 0);
+    }
   }
 
   function enquadrar(): void {
@@ -628,6 +716,10 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
       gaveta.position.set(u.x, u.y, 0.09 + suave(u.k) * 0.22);
       gaveta.scale.setScalar(0.32 + suave(u.k) * 0.16);
     }
+    toque = Math.max(0, toque - dt * 2.2);
+    clarao.visible = toque > 0 && !!predio;
+    (clarao.material as MeshBasicMaterial).opacity = toque;
+    clarao.scale.setScalar(1.5 - toque * 0.9);
     for (const v of lugar?.vivos ?? []) v(relogio);
     const espelho = lugar?.grupo.getObjectByName('espelho');
     if (espelho) espelho.visible = nivel > 0;
@@ -686,7 +778,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
   const raio = new Raycaster();
   const ponteiro = new Vector2();
   interface Alvo {
-    tipo: 'porta' | 'rack' | 'item' | 'chao' | 'bot' | 'segredo' | 'inicio' | 'saida';
+    tipo: 'porta' | 'rack' | 'item' | 'chao' | 'bot' | 'segredo' | 'inicio' | 'saida' | 'campainha';
     id: string;
     nome: string;
     z?: number;
@@ -718,6 +810,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     const caixa = raio.intersectObjects(lugar?.alvos ?? [], false)[0];
     if (caixa) {
       const id = caixa.object.userData.id as string;
+      if (id === ID_DA_CAMPAINHA) vale(caixa.distance, { tipo: 'campainha', id: '', nome: saida.campainha });
       if (salao && id === ID_DA_SAIDA) vale(caixa.distance, { tipo: 'saida', id: '', nome: saida.voltar });
       const d = (salao && estado.nivel === 'sala' ? estado.racks : estado.portas).find((x) => x.id === id);
       if (d) vale(caixa.distance, { tipo: salao ? 'rack' : 'porta', id, nome: d.nome });
@@ -764,7 +857,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
   const soltou = (e: PointerEvent): void => {
     const a = arrasto;
     arrasto = undefined;
-    if (e.type !== 'pointerup' || !a || a.moveu) return;
+    if (e.type !== 'pointerup' || !a || a.moveu || expulsando) return;
     // During a walk, a click takes the person to its end.
     if (andava) {
       pular();
@@ -831,6 +924,11 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
       pedir();
     },
     acenar: () => robo.acenar(),
+    tocar() {
+      toque = 1;
+      pedir();
+    },
+    expulsar,
     cobrir(x, y) {
       coberto.alvoX = x;
       coberto.alvoY = y;
@@ -850,10 +948,12 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
       vista.disconnect();
       document.removeEventListener('visibilitychange', voltou);
       lugar?.soltar();
+      clearTimeout(fora);
       robo.soltar();
+      guarda?.soltar();
       telas.soltar();
       for (const m of Object.values(materiais)) m.dispose();
-      const soltos: Object3D[] = [chao, folha, gaveta];
+      const soltos: Object3D[] = [chao, clarao, folha, gaveta];
       for (const x of soltos)
         if (x instanceof Mesh) {
           x.geometry.dispose();

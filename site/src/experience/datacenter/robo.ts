@@ -23,7 +23,7 @@ import {
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
-export type Humor = 'calmo' | 'feliz' | 'pensando' | 'surpreso';
+export type Humor = 'calmo' | 'feliz' | 'pensando' | 'surpreso' | 'serio' | 'bravo';
 export interface Robo {
   corpo: Group;
   /** Never drawn: a target around the antenna, large enough for a finger. */
@@ -44,19 +44,20 @@ const CASCA = 0xf2f5ff;
 const AZUL = 0x3b6bd0;
 const ROXO = 0x8e55a3;
 
-export function criarRobo(): Robo {
+/** With `guarda` (the letters of its badge) it is the security bot: dark, with red lights, amber face and a cap. */
+export function criarRobo(guarda = ''): Robo {
   const geometrias: BufferGeometry[] = [];
   const materiais: Material[] = [];
   const m = <T extends Material>(x: T): T => {
     materiais.push(x);
     return x;
   };
-  const casca = m(new MeshStandardMaterial({ color: CASCA, roughness: 0.22, metalness: 0.05 }));
-  const azul = m(new MeshStandardMaterial({ color: AZUL, roughness: 0.28, metalness: 0.25 }));
-  const roxo = m(new MeshStandardMaterial({ color: ROXO, roughness: 0.28, metalness: 0.25 }));
+  const casca = m(new MeshStandardMaterial({ color: guarda ? 0x252a3a : CASCA, roughness: 0.22, metalness: 0.05 }));
+  const azul = m(new MeshStandardMaterial({ color: guarda ? 0x0d101a : AZUL, roughness: 0.28, metalness: 0.25 }));
+  const roxo = m(new MeshStandardMaterial({ color: guarda ? 0xb3261e : ROXO, roughness: 0.28, metalness: 0.25 }));
   const grafite = m(new MeshStandardMaterial({ color: 0x1c2136, roughness: 0.4, metalness: 0.6 }));
   const visor = m(new MeshStandardMaterial({ color: 0x070a18, roughness: 0.08, metalness: 0.4 }));
-  const brilho = m(new MeshBasicMaterial({ color: new Color(0x7fd4ff).multiplyScalar(1.8) }));
+  const brilho = m(new MeshBasicMaterial({ color: new Color(guarda ? 0xff5a3d : 0x7fd4ff).multiplyScalar(1.8) }));
   const malha = (g: BufferGeometry, mat: Material, x: number, y: number, z: number, pai: Group): Mesh => {
     geometrias.push(g);
     const o = new Mesh(g, mat);
@@ -86,6 +87,12 @@ export function criarRobo(): Robo {
   const barra = malha(new CapsuleGeometry(0.016, 0.09, 4, 10), roxo, 0, 0.385, 0, cabeca);
   barra.rotation.z = Math.PI / 2;
   const bolinha = malha(new SphereGeometry(0.036, 16, 12), brilho, 0, 0.425, 0, cabeca);
+
+  if (guarda) {
+    malha(new CylinderGeometry(0.31, 0.33, 0.11, 28), azul, 0, 0.27, 0, cabeca);
+    malha(new CylinderGeometry(0.335, 0.335, 0.03, 28), roxo, 0, 0.215, 0, cabeca);
+    malha(new CylinderGeometry(0.27, 0.27, 0.02, 28), azul, 0, 0.21, 0.17, cabeca);
+  }
 
   // ---- face ----
   const papel = document.createElement('canvas');
@@ -118,7 +125,7 @@ export function criarRobo(): Robo {
   cc.font = '800 38px system-ui, sans-serif';
   cc.textAlign = 'center';
   cc.fillStyle = '#9fdcff';
-  cc.fillText('SEK', 64, 46);
+  cc.fillText(guarda || 'SEK', 64, 46);
   const texturaDoCracha = new CanvasTexture(cracha);
   texturaDoCracha.colorSpace = SRGBColorSpace;
   malha(new PlaneGeometry(0.15, 0.075), m(new MeshBasicMaterial({ map: texturaDoCracha, transparent: true })), 0, 0.115, 0.206, tronco).rotation.x = -0.28;
@@ -174,6 +181,11 @@ export function criarRobo(): Robo {
   antena.visible = false;
 
   let humor: Humor = 'calmo';
+  let raiva = 0;
+  const luzCalma = brilho.color.clone();
+  const luzBrava = new Color(3, 0.25, 0.15);
+  const cascaCalma = casca.color.clone();
+  const cascaBrava = new Color(0xff7466);
   let falaAte = 0;
   let acenoAte = 0;
   let aponta = 0;
@@ -191,15 +203,21 @@ export function criarRobo(): Robo {
     if (chave === pintado) return;
     pintado = chave;
     c.clearRect(0, 0, 320, 208);
-    c.strokeStyle = c.fillStyle = '#8fe3ff';
-    c.shadowColor = '#3fb8ff';
+    c.strokeStyle = c.fillStyle = humor === 'bravo' ? '#ff5a48' : guarda ? '#ffc861' : '#8fe3ff';
+    c.shadowColor = humor === 'bravo' ? '#ff1f0f' : guarda ? '#ff8a1f' : '#3fb8ff';
     c.shadowBlur = 16;
     c.lineCap = 'round';
     c.lineWidth = 13;
     for (const x of [98, 222]) {
       c.beginPath();
       if (humor === 'feliz') c.arc(x, 92, 24, Math.PI * 1.08, Math.PI * 1.92);
-      else if (pisca) {
+      else if (humor === 'bravo') {
+        const dentro = Math.sign(160 - x);
+        c.moveTo(x - dentro * 26, 50);
+        c.lineTo(x + dentro * 24, 78);
+        c.moveTo(x, 98);
+        c.lineTo(x, 102);
+      } else if (pisca || humor === 'serio') {
         c.moveTo(x - 17, 80);
         c.lineTo(x + 17, 80);
       } else {
@@ -222,6 +240,13 @@ export function criarRobo(): Robo {
     } else if (boca >= 0) {
       c.roundRect(134 - boca, 150 - boca * 1.5, 52 + boca * 2, 9 + boca * 3, 12);
       c.fill();
+    } else if (humor === 'serio') {
+      c.moveTo(138, 154);
+      c.lineTo(182, 154);
+      c.stroke();
+    } else if (humor === 'bravo') {
+      c.arc(160, 182, 34, Math.PI * 1.2, Math.PI * 1.8);
+      c.stroke();
     } else if (humor === 'surpreso') {
       c.arc(160, 154, 12, 0, 7);
       c.stroke();
@@ -260,7 +285,10 @@ export function criarRobo(): Robo {
       const sobe = Math.max(-0.45, Math.min(0.45, Math.atan2(local.y - 0.55, Math.hypot(local.x, local.z))));
       cabeca.rotation.y += (giro - cabeca.rotation.y) * suave;
       cabeca.rotation.x += (-sobe - flutua.rotation.x - cabeca.rotation.x) * suave;
-      cabeca.rotation.z = Math.sin(t * 0.9) * 0.035 + (humor === 'pensando' ? 0.14 : 0);
+      cabeca.rotation.z = Math.sin(t * 0.9) * 0.035 + (humor === 'pensando' ? 0.14 : 0) + raiva * Math.sin(t * 38) * 0.035;
+      raiva += ((humor === 'bravo' ? 1 : 0) - raiva) * suave;
+      brilho.color.lerpColors(luzCalma, luzBrava, raiva);
+      casca.color.lerpColors(cascaCalma, cascaBrava, raiva);
       aponta += (quer - aponta) * suave;
       const fala = t < falaAte ? Math.sin(t * 5) * 0.16 : 0;
       esquerdo.ombro.rotation.set(-0.12 - fala, 0, -0.32 + Math.sin(t * 1.9) * 0.05);

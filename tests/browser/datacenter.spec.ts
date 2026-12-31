@@ -224,10 +224,36 @@ test.describe('cena 3D', () => {
   test('a visita guiada entra na primeira sala e para quando a pessoa pede', async ({ page }) => {
     await page.goto(URL_PT);
     await comCena(page);
-    await page.getByRole('button', { name: 'Fazer a visita guiada' }).click();
+    await page.locator('.guia__abrir').click();
+    await page.getByRole('button', { name: 'Visita guiada' }).click();
     await expect(page).toHaveURL(/#sala=coworking$/);
     await page.getByRole('button', { name: 'Parar a visita' }).click();
-    await expect(page.getByRole('button', { name: 'Fazer a visita guiada' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Parar a visita' })).toBeHidden();
+  });
+
+  test('de outra página, a visita guiada do SEK AI Bot começa no data center', async ({ page }) => {
+    await page.goto('/pt-BR/flows/');
+    await page.locator('.guia__abrir').click();
+    await page.getByRole('button', { name: 'Visita guiada' }).click();
+    await expect(page).toHaveURL(/\/datacenter\/#sala=coworking$/, { timeout: 20_000 });
+  });
+
+  test('a campainha tocada mais de três vezes chama o segurança, que leva à página inicial', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(URL_PT);
+    await comCena(page);
+    await expect.poll(() => desenhos(page)).toBeGreaterThan(10);
+    await clicarEm(page, 'campainha', faixa(0.36, 0.42, 0.01), faixa(0.4, 0.6, 0.02));
+    for (const fala of ['Eu ouvi da primeira vez', 'eu chamo a segurança']) {
+      await page.mouse.down();
+      await page.mouse.up();
+      await expect(page.locator('#dc-linha')).toContainText(fala);
+    }
+    await page.mouse.down();
+    await page.mouse.up();
+    await expect(page.locator('.dc-fala__nome')).toHaveText('Segurança');
+    await expect(page.locator('#dc-linha')).toContainText('A visita acabou');
+    await expect(page).toHaveURL(/\/pt-BR\/$/, { timeout: 10_000 });
   });
 
   test('a escolha de ver só a lista fica guardada e não carrega a cena', async ({ page }) => {
@@ -257,6 +283,8 @@ test.describe('cena 3D', () => {
     await page.goto(`${URL_PT}#sala=coworking`);
     await comCena(page);
     await expect(page.getByRole('button', { name: 'Pausar o movimento' })).toBeHidden();
-    await expect(page.getByRole('button', { name: 'Fazer a visita guiada' })).toBeHidden();
+    await page.locator('.guia__abrir').click();
+    await expect(page.getByRole('button', { name: 'Sobre mim' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Visita guiada' })).toHaveCount(0);
   });
 });

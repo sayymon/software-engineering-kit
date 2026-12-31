@@ -54,6 +54,10 @@ export const ID_DA_SAIDA = 'recepcao';
 /** How far behind the entrance of a room its door is. */
 const ATRAS = 2.6;
 
+/** The bell on the counter. */
+export const ID_DA_CAMPAINHA = 'campainha';
+export const SINO = { x: -0.9, y: 1.1, z: 0.3 } as const;
+
 const semDesenho = new MeshBasicMaterial();
 function alvo(id: string, tamanho: [number, number, number], x: number, y: number, z: number): Mesh {
   const m = new Mesh(new BoxGeometry(...tamanho), semDesenho);
@@ -255,6 +259,9 @@ export function montarPredio(materiais: Materiais, telas: Telas, portas: readonl
     o.caixa([x - lado * 0.72, 3.16, z + 1.105], [1.24, 0.04, 0.05], 0x11162a);
     alvos.push(alvo(d.id, [0.6, ap + 0.7, lp + 0.3], x, (ap + 0.7) / 2, z), alvo(d.id, [1.24, 0.42, 0.1], x - lado * 0.72, 2.95, z + 1.1));
   });
+
+  // The bell is small, so its target is larger than it.
+  alvos.push(alvo(ID_DA_CAMPAINHA, [0.3, 0.26, 0.26], SINO.x, SINO.y + 0.05, SINO.z));
 
   const grupo = o.construir();
   // The leaves are the last moving pieces, in the order of the doors.

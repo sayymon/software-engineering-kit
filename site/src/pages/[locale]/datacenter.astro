@@ -35,9 +35,9 @@ const textos = Object.fromEntries(Object.entries(messages[locale]).filter(([k]) 
         <div id="dc-hud"></div>
         <div class="dc-controles" role="group" aria-label={t('dc.controles')}>
           <button type="button" id="dc-pular" hidden>{t('dc.pular')}</button>
-          <button type="button" id="dc-visita"></button>
-          <button type="button" id="dc-pausa">{t('dc.ui.pausar')}</button>
-          <button type="button" id="dc-cheia">{t('dc.ui.telaCheia')}</button>
+          <button type="button" id="dc-visita" hidden>{t('dc.ui.pararVisita')}</button>
+          <button type="button" class="dc-icone" id="dc-pausa" aria-label={t('dc.ui.pausar')} title={t('dc.ui.pausar')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /><path d="M8 5.500l10 6.500-10 6.500z" /></svg></button>
+          <button type="button" class="dc-icone" id="dc-cheia" aria-label={t('dc.ui.telaCheia')} title={t('dc.ui.telaCheia')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" /></svg></button>
         </div>
         <div class="dc-passos" id="dc-passos" role="group" aria-label={t('dc.passos')} hidden>
           <button type="button" id="dc-esquerda" aria-label={t('dc.girarEsquerda')} title={t('dc.girarEsquerda')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6" /></svg></button>

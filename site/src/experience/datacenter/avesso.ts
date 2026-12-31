@@ -185,6 +185,7 @@ export function criarAvesso(inicio: Inicio, termos: readonly string[], estreito:
   });
 
   const pagina = new Group();
+  pagina.userData.fica = true;
   const folhaDoTexto = plano(texto, frente - 0.12, new Color(1.1, 1.1, 1.1));
   const vermelho = plano(nome, frente - 0.3, new Color(0.9, 0.12, 0.1), true);
   const ciano = plano(nome, frente - 0.31, new Color(0.05, 0.4, 0.95), true);

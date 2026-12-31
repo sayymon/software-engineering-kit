@@ -76,6 +76,11 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
   /** Guided tour: what the next stop of the camera means. */
   let visita: 'entrando' | 'passeando' | undefined;
   let espera = 0;
+  let visitaPedida = false;
+  /** Rings of the bell since the person came to the lobby. */
+  let toques = 0;
+  const quem = fala.querySelector<HTMLElement>('.dc-fala__nome')!;
+  const paginaInicial = `${host.dataset.base}/${host.dataset.locale}/`;
 
   const botao = () => {
     trocar.textContent = t(querCena ? 'dc.ui.soLista' : 'dc.ui.verCena');
@@ -173,6 +178,9 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
 
   function conversar(e: Estado): void {
     delete tela.dataset.viagem;
+    delete tela.dataset.bravo;
+    quem.textContent = 'SEK Bot';
+    toques = 0;
     campo.value = '';
     form.hidden = e.nivel !== 'recepcao';
     fala.dataset.nivel = e.nivel === 'sala' && e.rack ? 'rack' : e.nivel;
@@ -208,20 +216,86 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
 
   // ---- guided tour: enters each room, walks to its end and goes on to the next ----
   const rotuloDaVisita = () => {
-    visitar.textContent = t(visita ? 'dc.ui.pararVisita' : 'dc.ui.visita');
+    visitar.hidden = !visita;
   };
   function pararVisita(): void {
     clearTimeout(espera);
     visita = undefined;
     rotuloDaVisita();
   }
-  visitar.onclick = () => {
-    if (visita) return pararVisita();
+  visitar.onclick = pararVisita;
+  /** Asked at the panel of the SEK AI Bot, in any page, or by the bell. */
+  function iniciarVisita(): void {
+    if (!querCena) trocar.click();
+    if (!cena) {
+      visitaPedida = true;
+      return;
+    }
+    if (visita || menosMovimento()) return;
+    if (parado) pausa.click();
+    palco.scrollIntoView({ block: 'nearest' });
     visita = 'entrando';
     rotuloDaVisita();
     if (estado?.nivel === 'sala' && !estado.rack) seguirVisita();
     else irNaVisita(estado?.nivel === 'sala' ? estado.sala : SALAS[0]);
-  };
+  }
+  addEventListener('sek:visita', iniciarVisita);
+  const endereco = new URL(location.href);
+  if (endereco.searchParams.has('visita')) {
+    visitaPedida = true;
+    endereco.searchParams.delete('visita');
+    history.replaceState(history.state, '', endereco);
+  }
+
+  // ---- the bell: rings for the tour, and too many rings get the person thrown out ----
+  function somDoSino(): void {
+    try {
+      const audio = new AudioContext();
+      for (const [nota, forca] of [
+        [2093, 0.09],
+        [5274, 0.03],
+      ] as const) {
+        const o = audio.createOscillator();
+        const g = audio.createGain();
+        o.frequency.value = nota;
+        g.gain.setValueAtTime(forca, audio.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 1.1);
+        o.connect(g).connect(audio.destination);
+        o.start();
+        o.stop(audio.currentTime + 1.1);
+      }
+      setTimeout(() => void audio.close(), 1300);
+    } catch {}
+  }
+  function tocarSino(): void {
+    toques++;
+    somDoSino();
+    cena?.tocar();
+    if (toques > 3) {
+      expulsar();
+      return;
+    }
+    const quieto = menosMovimento();
+    dizer(t(quieto && toques === 1 ? 'dc.ui.outraVez' : `dc.ui.sino${toques}`), toques === 1 ? 'feliz' : 'serio');
+    if (!quieto) espera = window.setTimeout(iniciarVisita, 2600);
+  }
+  function expulsar(): void {
+    form.hidden = passos.hidden = true;
+    opcoes.replaceChildren();
+    tela.dataset.bravo = 'true';
+    dizer(t('dc.ui.bravo'), 'bravo');
+    cena?.expulsar(
+      () => {
+        quem.textContent = t('dc.ui.guarda');
+        linha.textContent = t('dc.ui.fora');
+      },
+      () => location.assign(paginaInicial),
+    );
+  }
+  // Coming back by the button of the browser, the page starts over instead of showing its last instant.
+  addEventListener('pageshow', (e) => {
+    if (e.persisted && tela.dataset.bravo) location.reload();
+  });
   function irNaVisita(sala: SalaId | undefined): void {
     visita = sala ? 'entrando' : undefined;
     rotuloDaVisita();
@@ -258,6 +332,8 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
       cena = criarCena(tela, porId('dc-veu'), {
         bot: t('dc.ui.assistente'),
         recepcao: t('dc.ui.recepcao'),
+        campainha: t('dc.ui.campainha'),
+        guarda: t('dc.ui.guarda'),
         voltar: t('dc.ui.sair'),
         inicio: {
           titulo: t('site.title'),
@@ -271,9 +347,10 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
         escolher(tipo, id) {
           pararVisita();
           if (tipo === 'bot') void abrirAssistente();
+          else if (tipo === 'campainha') tocarSino();
           else if (tipo === 'segredo') abrirPassagem();
           else if (tipo === 'saida') irPelaCena({});
-          else if (tipo === 'inicio') location.assign(`${host.dataset.base}/${host.dataset.locale}/`);
+          else if (tipo === 'inicio') location.assign(paginaInicial);
           else if (tipo === 'porta') irPelaCena({ sala: id as SalaId });
           else if (estado?.nivel === 'sala') irPelaCena(tipo === 'rack' ? { sala: estado.sala, rack: id } : { sala: estado.sala, rack: estado.rack, item: id });
         },
@@ -290,7 +367,7 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
         },
       });
       const quieto = menosMovimento();
-      pausa.hidden = visitar.hidden = quieto;
+      pausa.hidden = quieto;
       cena.pausar(parado || quieto);
       if (estado) {
         cena.mostrar(estado, !quieto);
@@ -298,6 +375,7 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
       }
       cena.acenar();
       tela.dataset.pronta = 'true';
+      if (visitaPedida) iniciarVisita();
     } catch (e) {
       semCena(e);
     }
@@ -320,11 +398,16 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
     if (querCena && !cena) pedirCena();
     else if (querCena && estado) cena?.mostrar(estado, false);
   };
+  /** Name and icon of a button that has two states. */
+  const rotular = (b: HTMLButtonElement, ligado: boolean, sim: string, nao: string): void => {
+    b.dataset.ligado = String(ligado);
+    b.title = t(ligado ? sim : nao);
+    b.setAttribute('aria-label', b.title);
+  };
   pausa.onclick = () => {
     parado = !parado;
     if (parado) pararVisita();
-    pausa.textContent = t(parado ? 'dc.ui.retomar' : 'dc.ui.pausar');
-    visitar.hidden = parado;
+    rotular(pausa, parado, 'dc.ui.retomar', 'dc.ui.pausar');
     cena?.pausar(parado);
   };
   pular.onclick = () => cena?.pular();
@@ -342,7 +425,7 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
   cheia.hidden = !document.fullscreenEnabled;
   cheia.onclick = () => void (document.fullscreenElement ? document.exitFullscreen() : tela.requestFullscreen()).catch(() => {});
   document.addEventListener('fullscreenchange', () => {
-    cheia.textContent = t(document.fullscreenElement ? 'dc.ui.sairDaTelaCheia' : 'dc.ui.telaCheia');
+    rotular(cheia, !!document.fullscreenElement, 'dc.ui.sairDaTelaCheia', 'dc.ui.telaCheia');
   });
   return {
     mostrar(novo: Estado): void {
