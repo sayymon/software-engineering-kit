@@ -23,7 +23,7 @@ dataVerificacao: 2026-12-29
 observacoes: "Preço de uma tentativa, sem curso."
 ferramentas: []
 categorias:
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
 habilidadesRelacionadas: []
 tags:
   - "certificacao"

@@ -1044,8 +1044,8 @@ artefatos:
     status: rascunho
   - id: politica_de_prazos_de_correcao
     nome: "Política de prazos de correção"
-    descricao: "Tabela com o prazo máximo de correção por severidade ajustada e quem pode aceitar o risco em cada faixa. O time define os prazos com quem responde pelo negócio"
-    exemplo: "Uma linha por faixa, de crítica a baixa: prazo combinado, quem é avisado quando ele vence e quem aprova uma exceção"
+    descricao: "Tabela com o prazo máximo de correção por severidade ajustada e quem pode aceitar o risco em cada faixa. Os valores do exemplo são um ponto de partida, e o time ajusta com quem responde pelo negócio"
+    exemplo: "Crítica: conter em 24 horas e corrigir em 30 dias. Alta: 30 dias. Média: 90 dias. Baixa: 180 dias. O prazo conta da descoberta ou da correção disponível, o que vier depois. Falha já explorada é tratada como crítica"
     tipo: documento
     subtipo: especificacao
     status: rascunho

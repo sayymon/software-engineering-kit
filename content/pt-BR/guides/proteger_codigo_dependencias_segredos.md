@@ -121,7 +121,7 @@ nos:
           custo_total: 3
           dependencia_fornecedor: 2
           risco: 3
-      categoria: "[[seguranca_codigo|Segurança de código]]"
+      categoria: "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
   - id: seg_orq_e2
     raia: seg_orq
     tipo: fim
@@ -155,7 +155,7 @@ nos:
           custo_total: 3
           dependencia_fornecedor: 2
           risco: 3
-      categoria: "[[seguranca_codigo|Segurança de código]]"
+      categoria: "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
   - id: seg_orq_e3
     raia: seg_orq
     tipo: fim
@@ -426,7 +426,7 @@ padroes:
   - "[[rate_limiting|Rate Limiting (padrão)]]"
   - "[[anti_corruption_layer|Anti-Corruption Layer]]"
 categorias:
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
   - "[[senhas_segredos|Gerenciador de senhas]]"
   - "[[deteccao_de_segredos|Detecção de segredos vazados]]"
   - "[[gerenciamento_de_segredos|Gerenciamento de segredos e chaves]]"

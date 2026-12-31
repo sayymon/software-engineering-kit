@@ -10,7 +10,12 @@ funcionalidadesNecessarias:
   - "[[raciocinio|Raciocínio]]"
   - "[[geracao_de_codigo|Geração de código]]"
 categorias:
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
+  - "[[sca_resposta_cve|SCA e resposta a CVE]]"
+  - "[[deteccao_de_segredos|Detecção de segredos vazados]]"
+  - "[[teste_dinamico_de_seguranca|Teste dinâmico de segurança (DAST)]]"
+  - "[[cadeia_de_suprimentos_sbom|Cadeia de suprimentos e SBOM]]"
+  - "[[varredura_de_infraestrutura|Varredura de infraestrutura como código]]"
   - "[[skills_seguranca|Skills de segurança]]"
   - "[[autenticacao_autorizacao_libs|Autenticação e autorização]]"
 criteriosDesempate:

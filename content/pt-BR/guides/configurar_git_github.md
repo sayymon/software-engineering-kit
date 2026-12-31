@@ -659,7 +659,7 @@ categorias:
   - "[[controle_versao_colaboracao|Controle de versão e colaboração]]"
   - "[[ci_cd_deploy|CI-CD e deploy]]"
   - "[[revisao_codigo_pr|Revisão de código e PR]]"
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
   - "[[senhas_segredos|Gerenciador de senhas]]"
   - "[[deteccao_de_segredos|Detecção de segredos vazados]]"
   - "[[gerenciamento_de_segredos|Gerenciamento de segredos e chaves]]"
