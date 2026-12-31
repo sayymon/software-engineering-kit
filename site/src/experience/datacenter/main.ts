@@ -295,4 +295,8 @@ function iniciar(host: HTMLElement): void {
     if (!location.hash && atual.sala) void ir();
   });
   void ir(true);
+  // The address is also the id of the room in the list, and the browser goes to it when the page finishes loading. The open scene comes first.
+  addEventListener('load', () => {
+    if (atual.sala && palco.aberto()) requestAnimationFrame(() => palco.palco.scrollIntoView({ block: 'start' }));
+  });
 }

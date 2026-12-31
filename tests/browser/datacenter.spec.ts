@@ -72,6 +72,55 @@ test('os itens só são baixados ao abrir um rack, uma vez por sala, e a falha t
   expect(pedidos).toEqual(['redes.json', 'redes.json']);
 });
 
+/** Status pages of the providers, answered here: the test never depends on the health of a real cloud. */
+async function provedoresDeTeste(page: Page): Promise<string[]> {
+  const pedidos: string[] = [];
+  await page.route(
+    (u) => u.hostname !== 'localhost' && u.hostname !== '127.0.0.1',
+    (r) => {
+      const url = r.request().url();
+      pedidos.push(url);
+      const json = (dados: unknown) => r.fulfill({ json: dados, headers: { 'access-control-allow-origin': '*' } });
+      if (url.includes('sentry')) return r.abort();
+      if (url.endsWith('all.rss')) return r.fulfill({ body: '<rss><channel></channel></rss>', headers: { 'access-control-allow-origin': '*' } });
+      if (url.includes('status.cloud.google.com')) return json([]);
+      if (url.endsWith('/incidents.json'))
+        return json({
+          incidents: [{ name: 'Falha de teste', status: 'investigating', impact: 'major', created_at: new Date().toISOString(), resolved_at: null }],
+        });
+      return json({ status: { indicator: url.includes('github') ? 'major' : 'none' } });
+    },
+  );
+  return pedidos;
+}
+const saude = (page: Page) => page.getByRole('region', { name: 'Saúde dos provedores' });
+
+test('o painel de saúde abre pela lista, só com teclado, e só então lê os provedores', async ({ page }) => {
+  const pedidos = await provedoresDeTeste(page);
+  await page.addInitScript(() => localStorage.setItem('software-engineering-kit:datacenter-vista', 'lista'));
+  await page.goto(URL_PT);
+  await pronta(page);
+  expect(pedidos).toEqual([]);
+  const abrir = page.getByRole('button', { name: 'Saúde dos provedores' });
+  await abrir.press('Enter');
+  await expect(saude(page).locator('.sd-resumo')).toContainText('1 de 16 provedores com problema aberto');
+  await expect(saude(page).locator('[data-provedor="github"]')).toContainText('Interrupção');
+  await expect(saude(page).locator('[data-provedor="aws"]')).toContainText('Sem incidentes');
+  await expect(saude(page).locator('.sd-lista li', { has: page.getByRole('link', { name: 'Sentry', exact: true }) })).toContainText('Sem resposta');
+  await saude(page).locator('[data-provedor="github"]').press('Enter');
+  await expect(saude(page).locator('.sd-incidentes')).toContainText('Falha de teste');
+  expect(await violacoes(page)).toEqual([]);
+  await saude(page).locator('[data-provedor="azure"]').press('Enter');
+  await expect(saude(page).locator('.sd-detalhe')).toContainText('não permite que outros sites leiam');
+  await expect(saude(page).getByRole('link', { name: 'Página oficial de status' })).toHaveAttribute('href', /azure\.status\.microsoft/);
+  await saude(page).getByRole('button', { name: 'Status e monitoramento de disponibilidade' }).click();
+  await saude(page).getByLabel('Filtrar ferramentas').fill('downdet');
+  await expect(saude(page).locator('.sd-lista li:visible')).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await expect(saude(page)).toBeHidden();
+  await expect(abrir).toBeFocused();
+});
+
 test('"Ver na lista do catálogo" abre o catálogo com o filtro', async ({ page }) => {
   await page.goto(`${URL_PT}#sala=armazenamento&rack=banco_relacional`);
   await page.getByRole('link', { name: 'Ver na lista do catálogo' }).click();
@@ -237,6 +286,30 @@ test.describe('cena 3D', () => {
     await page.getByRole('button', { name: 'Visita guiada' }).click();
     await expect(page).toHaveURL(/\/datacenter\/#sala=coworking$/, { timeout: 20_000 });
   });
+
+  test('o link direto de uma sala abre com a cena à vista', async ({ page }) => {
+    await page.goto(`${URL_PT}#sala=servidores`);
+    await comCena(page);
+    await expect.poll(() => page.locator('#dc-tela').evaluate((e) => Math.abs(e.getBoundingClientRect().top))).toBeLessThan(200);
+  });
+
+  for (const [lugar, hash, xs, ys] of [
+    ['da recepção', '', [0.14, 0.32], [0.2, 0.36]],
+    ['do fundo da Sala de Servidores', '#sala=servidores', [0.54, 0.64], [0.32, 0.4]],
+  ] as const)
+    test(`o painel ${lugar} abre a saúde dos provedores, e Esc volta para a sala`, async ({ page }) => {
+      await provedoresDeTeste(page);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(`${URL_PT}${hash}`);
+      await comCena(page);
+      await expect.poll(() => desenhos(page)).toBeGreaterThan(10);
+      await clicarEm(page, 'painel', faixa(xs[0], xs[1], 0.015), faixa(ys[0], ys[1], 0.02));
+      await expect(saude(page).locator('.sd-resumo')).toContainText('1 de 16');
+      await expect(page.locator('#dc-fala')).toBeHidden();
+      await page.keyboard.press('Escape');
+      await expect(saude(page)).toBeHidden();
+      await expect(page.locator('#dc-fala')).toBeVisible();
+    });
 
   test('um toque na campainha pergunta da visita guiada e só começa com o sim', async ({ page }) => {
     await page.goto(URL_PT);

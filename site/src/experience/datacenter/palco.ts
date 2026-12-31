@@ -47,6 +47,7 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
   const moveis = [
     [porId('dc-trilha'), porId('dc-hud')],
     [porId('dc-painel'), tela],
+    [porId('dc-saude'), tela],
   ].map(([no, dentro]) => {
     const marca = document.createComment('');
     no!.before(marca);
@@ -131,6 +132,42 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
   function abrirPassagem(): void {
     dizer(t('dc.ui.segredo'), 'surpreso');
     window.setTimeout(() => location.assign(`${host.dataset.base}/${host.dataset.locale}/ecossistema/`), 1100);
+  }
+
+  // ---- health board: the dashboards of the lobby and of the server room open the same one ----
+  const saude = porId('dc-saude');
+  const verSaude = porId('dc-saude-abrir');
+  verSaude.hidden = false;
+  verSaude.onclick = () => abrirSaude();
+  function abrirSaude(): void {
+    if (tela.dataset.saude || tela.dataset.bravo) return;
+    pararVisita();
+    tela.dataset.saude = 'indo';
+    if (cena && querCena) {
+      palco.scrollIntoView({ block: 'nearest' });
+      cena.olharPainel(() => void mostrarSaude(), !menosMovimento());
+    } else void mostrarSaude();
+  }
+  async function mostrarSaude(): Promise<void> {
+    try {
+      const { abrir } = await import('./saude');
+      // Closed while the file was coming.
+      if (!tela.dataset.saude) return;
+      tela.dataset.saude = 'aberta';
+      abrir(saude, { t, base: host.dataset.base!, locale: host.dataset.locale!, fechar: () => fecharSaude(true) });
+    } catch (e) {
+      console.warn(e);
+      fecharSaude(true);
+      dizer(t('dc.ui.falha'), 'surpreso');
+    }
+  }
+  function fecharSaude(voltar = false): void {
+    if (!tela.dataset.saude) return;
+    delete tela.dataset.saude;
+    saude.hidden = true;
+    if (!voltar) return;
+    if (cena && querCena && estado) cena.mostrar(estado, !menosMovimento());
+    (cena && querCena ? fala : verSaude).focus({ preventScroll: true });
   }
 
   async function perguntar(texto: string): Promise<void> {
@@ -233,6 +270,7 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
       return;
     }
     if (visita || menosMovimento()) return;
+    fecharSaude();
     if (parado) pausa.click();
     palco.scrollIntoView({ block: 'nearest' });
     visita = 'entrando';
@@ -342,6 +380,7 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
         bot: t('dc.ui.assistente'),
         recepcao: t('dc.ui.recepcao'),
         campainha: t('dc.ui.campainha'),
+        painel: t('dc.ui.saude.titulo'),
         guarda: t('dc.ui.guarda'),
         voltar: t('dc.ui.sair'),
         inicio: {
@@ -357,6 +396,7 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
           pararVisita();
           if (tipo === 'bot') void abrirAssistente();
           else if (tipo === 'campainha') tocarSino();
+          else if (tipo === 'painel') abrirSaude();
           else if (tipo === 'segredo') abrirPassagem();
           else if (tipo === 'saida') irPelaCena({});
           else if (tipo === 'inicio') location.assign(paginaInicial);
@@ -438,6 +478,7 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
   });
   return {
     mostrar(novo: Estado): void {
+      fecharSaude();
       const outraSala = novo.nivel === 'sala' && !!estado && !(estado.nivel === 'sala' && estado.sala === novo.sala);
       estado = novo;
       if (visita && (novo.nivel !== 'sala' || novo.rack)) pararVisita();

@@ -54,6 +54,8 @@ export const ID_DA_SAIDA = 'recepcao';
 /** How far behind the entrance of a room its door is. */
 const ATRAS = 2.6;
 
+/** Dashboard with the health of the providers: the one of the lobby and the one at the end of the server room. */
+export const ID_DO_PAINEL = 'painel-de-saude';
 /** The bell on the counter. */
 export const ID_DA_CAMPAINHA = 'campainha';
 export const SINO = { x: -0.9, y: 1.1, z: 0.3 } as const;
@@ -261,7 +263,7 @@ export function montarPredio(materiais: Materiais, telas: Telas, portas: readonl
   });
 
   // The bell is small, so its target is larger than it.
-  alvos.push(alvo(ID_DA_CAMPAINHA, [0.3, 0.26, 0.26], SINO.x, SINO.y + 0.05, SINO.z));
+  alvos.push(alvo(ID_DA_CAMPAINHA, [0.3, 0.26, 0.26], SINO.x, SINO.y + 0.05, SINO.z), alvo(ID_DO_PAINEL, [2.1, 1.05, 0.06], -4.9, 2.5, fundo + 0.17));
 
   const grupo = o.construir();
   // The leaves are the last moving pieces, in the order of the doors.
@@ -395,6 +397,8 @@ export function montarSalao(materiais: Materiais, telas: Telas, sala: SalaId, ra
     alvos.push(alvo(r.id, [0.7, a + 0.35, l], x - lado * 0.1, (a + 0.35) / 2, z));
     indices.set(r.id, i);
   });
+
+  if (sala === 'servidores') alvos.push(alvo(ID_DO_PAINEL, [4.4, 2.2, 0.06], 0, 2.55, -c + 0.13));
 
   const grupo = o.construir();
   const letreiro = placas.length ? criarPlacas(placas, [1.26, 0.27]) : undefined;

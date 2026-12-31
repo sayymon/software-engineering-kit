@@ -44,6 +44,7 @@ export const SEM_TERMO: Readonly<Record<string, string>> = {
   'v.subtipo.': 'valor de campo, ligado à nota do tipo de artefato',
   'mcp.ferramenta.': 'descrição de ferramenta do servidor',
   'facet.': 'título de filtro da busca',
+  'dc.ui.saude.': 'aviso ou nome de botão do painel de saúde, que já aponta para a página oficial',
   'node.': 'tipo do passo ao lado do nome, na versão sem JavaScript',
   'ia_no_papel.intro.1': 'texto de abertura',
   'guia.q.contribuir': 'resposta do guia de uso',

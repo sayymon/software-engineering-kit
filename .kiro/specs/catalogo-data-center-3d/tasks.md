@@ -51,6 +51,7 @@ Já é útil sozinha: a página funciona sem WebGL.
 - [x] 4.4 Entrada do Catálogo e dos botões 3D, conversa pelo clique no bot e passagens para o Ecossistema. _Decisão 10_
 - [x] 4.5 Página inicial pelo avesso na recepção e porta de saída em todas as salas. _Decisão 11_
 - [x] 4.6 Visita guiada no SEK AI Bot e na campainha, robô segurança e controles em ícones. _Decisão 12_
+- [x] 4.7 Painel de saúde dos provedores na recepção, na Sala de Servidores e na lista. _Decisão 13_
 
 ### Fase 5: fechamento
 

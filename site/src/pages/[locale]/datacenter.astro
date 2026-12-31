@@ -24,7 +24,7 @@ const textos = Object.fromEntries(Object.entries(messages[locale]).filter(([k]) 
       <h1>{t('dc.titulo')}</h1>
       <p class="lede">{t('dc.lede')}</p>
       <p><a href={ctx.href('catalog')}>{t('dc.catalogo')}</a></p>
-      <p class="dc-acoes"><button type="button" id="dc-vista" hidden></button></p>
+      <p class="dc-acoes"><button type="button" id="dc-vista" hidden></button><button type="button" id="dc-saude-abrir" hidden>{t('dc.ui.saude.titulo')}</button></p>
     </header>
     <nav class="dc-trilha" id="dc-trilha" aria-label={t('dc.trilha')} data-pagefind-ignore hidden><ol></ol></nav>
     <p class="banner" id="dc-aviso" role="status" data-pagefind-ignore hidden></p>
@@ -58,6 +58,7 @@ const textos = Object.fromEntries(Object.entries(messages[locale]).filter(([k]) 
         <span id="dc-dica" aria-hidden="true" hidden></span>
       </div>
     </div>
+    <section id="dc-saude" aria-labelledby="sd-titulo" data-pagefind-ignore hidden></section>
     <Fragment set:html={String(renderDatacenter(ctx, siteIndex('pt-BR')))} />
     <section id="dc-painel" data-pagefind-ignore hidden></section>
   </div>

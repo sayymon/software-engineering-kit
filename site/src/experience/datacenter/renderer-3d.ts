@@ -2,6 +2,7 @@
 // First person view of the data center. The only entry to three.js of the page, loaded on demand. The camera walks at eye height by
 // the route of lib/experience/datacenter/planta; the bot goes ahead showing the way.
 import {
+  type BoxGeometry,
   CanvasTexture,
   CatmullRomCurve3,
   Color,
@@ -48,7 +49,7 @@ import {
   RACK,
   RECEPCAO,
 } from '@lib/experience/datacenter/planta';
-import { type Cenario, ID_DA_CAMPAINHA, ID_DA_SAIDA, montarPredio, montarSalao, type Predio, type Salao, SINO } from './cenario';
+import { type Cenario, ID_DA_CAMPAINHA, ID_DA_SAIDA, ID_DO_PAINEL, montarPredio, montarSalao, type Predio, type Salao, SINO } from './cenario';
 import { criarMateriais } from './oficina';
 import type { Cena, Destino, Estado, Saida } from './renderer';
 import { criarRobo, type Robo } from './robo';
@@ -617,6 +618,23 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     pedir();
   }
 
+  function olharPainel(chegou: () => void, animar: boolean): void {
+    terminar();
+    const tela = lugar?.alvos.find((a) => a.userData.id === ID_DO_PAINEL);
+    if (tela && !expulsando) {
+      anima = animar && !parado;
+      eu.giro = perto(0, eu.giro + desvio.giro);
+      desvio.giro = desvio.alvoGiro = desvio.alvoSobe = 0;
+      const { x, y, z } = tela.position;
+      const { width, height } = (tela.geometry as BoxGeometry).parameters;
+      const longe = Math.max(height, width / camera.aspect) / 2 / Math.tan((camera.fov * Math.PI) / 360);
+      correr(andar(() => [], { x, y, z: z + longe, giro: 0, sobe: 0 }));
+    }
+    correr({ dura: 0, fim: chegou });
+    if (!anima || !tela) terminar();
+    pedir();
+  }
+
   function terminar(): void {
     if (atual) {
       atual.p.faz?.(1);
@@ -778,7 +796,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
   const raio = new Raycaster();
   const ponteiro = new Vector2();
   interface Alvo {
-    tipo: 'porta' | 'rack' | 'item' | 'chao' | 'bot' | 'segredo' | 'inicio' | 'saida' | 'campainha';
+    tipo: 'porta' | 'rack' | 'item' | 'chao' | 'bot' | 'segredo' | 'inicio' | 'saida' | 'campainha' | 'painel';
     id: string;
     nome: string;
     z?: number;
@@ -811,6 +829,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     if (caixa) {
       const id = caixa.object.userData.id as string;
       if (id === ID_DA_CAMPAINHA) vale(caixa.distance, { tipo: 'campainha', id: '', nome: saida.campainha });
+      if (id === ID_DO_PAINEL) vale(caixa.distance, { tipo: 'painel', id: '', nome: saida.painel });
       if (salao && id === ID_DA_SAIDA) vale(caixa.distance, { tipo: 'saida', id: '', nome: saida.voltar });
       const d = (salao && estado.nivel === 'sala' ? estado.racks : estado.portas).find((x) => x.id === id);
       if (d) vale(caixa.distance, { tipo: salao ? 'rack' : 'porta', id, nome: d.nome });
@@ -929,6 +948,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
       pedir();
     },
     expulsar,
+    olharPainel,
     cobrir(x, y) {
       coberto.alvoX = x;
       coberto.alvoY = y;

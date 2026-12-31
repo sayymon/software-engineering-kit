@@ -37,6 +37,8 @@ export interface Cena {
   pular(): void;
   humor(h: Humor, falarPor?: number): void;
   acenar(): void;
+  /** Walks up to the dashboard of the place, until it takes the view; without one, `chegou` comes at once. */
+  olharPainel(chegou: () => void, animar: boolean): void;
   /** Flash of light over the bell. */
   tocar(): void;
   /** The bell rang too much: the security bot comes (`chegou`) and takes the person out through the home page (`saiu`). */
@@ -53,13 +55,14 @@ export interface Saida {
   /** Sign over the way out of a room, the bell, and its name with the pointer over it. */
   recepcao: string;
   campainha: string;
+  painel: string;
   /** Name of the security bot: the first letters go on its badge. */
   guarda: string;
   voltar: string;
   /** Words of the home page, seen from behind in the lobby. */
   inicio: Inicio;
   /** A click on a door, a rack, a drawer, the bot, the home page behind the lobby, the way out of a room, or a secret passage (its antenna and the neural networks on the walls). */
-  escolher(tipo: 'porta' | 'rack' | 'item' | 'bot' | 'segredo' | 'inicio' | 'saida' | 'campainha', id: string): void;
+  escolher(tipo: 'porta' | 'rack' | 'item' | 'bot' | 'segredo' | 'inicio' | 'saida' | 'campainha' | 'painel', id: string): void;
   /** What is under the pointer, with its position in the stage. */
   apontar(nome: string | undefined, x: number, y: number): void;
   /** Walking or stopped. */

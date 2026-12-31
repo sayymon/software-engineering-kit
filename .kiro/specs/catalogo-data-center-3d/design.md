@@ -19,6 +19,7 @@ A primeira cena da fase 2, uma maquete vista de cima com rótulos em HTML, foi r
 - **Atrás da pessoa:** `avesso.ts` desenha a página inicial com os textos do site num plano visto pelas costas, com circuitos e partículas além do vidro. A porta das salas é a mesma peça das portas do corredor. O giro dá a volta completa.
 - **Campainha:** o primeiro toque oferece a visita, com os botões de sim e não, e os dois seguintes mostram impaciência. No quarto, `expulsar` em `renderer-3d.ts` monta o robô segurança (`criarRobo` com outras cores), vira a câmera e atravessa a página inicial. Com menos movimento, a fala aparece e a página troca sem caminhada.
 - **Visita pedida de fora:** o painel do SEK AI Bot dispara `sek:visita` no data center, ou abre `/datacenter/?visita`.
+- **Painel de saúde:** `lib/experience/datacenter/saude.ts` tem os provedores e a leitura de cada formato (Statuspage, RSS da AWS e JSON do Google Cloud), sem dependências. `site/src/experience/datacenter/saude.ts` desenha o painel e só é baixado no clique, fora do peso inicial. `api/saude.json` traz as ferramentas de monitoramento do catálogo e os links dos provedores, e o build falha se um deles sair do catálogo. A leitura se repete a cada 2 minutos com o painel aberto. Resposta em formato desconhecido vira "Sem resposta", nunca "Sem incidentes".
 - **Não medido:** quadros por segundo num celular real (tarefas 0.3 e 5.3).
 
 ## Ideia em uma frase
