@@ -16,19 +16,12 @@ quando_usar:
 quando_evitar:
   - Quando a ordem dos wrappers causa efeitos difíceis de prever
   - Quando uma configuração simples basta
-status: revisado
-publico: false
+status: rascunho
 fontes:
   - id: gof_decorator
     tipo: artigo
     titulo: Decorator (refactoring.guru)
     link: https://refactoring.guru/design-patterns/decorator
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_gof
-    tipo: livro
-    titulo: "Design Patterns: Elements of Reusable Object-Oriented Software (Gamma, Helm, Johnson, Vlissides)"
-    link: https://www.pearson.com/en-us/subject-catalog/p/design-patterns-elements-of-reusable-object-oriented-software/P200000009480
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

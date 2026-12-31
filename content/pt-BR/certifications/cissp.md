@@ -23,7 +23,7 @@ dataVerificacao: 2026-11-22
 observacoes: A partir de 2027-04-15 o exame segue um novo outline, segundo a página oficial. Preço não apareceu no trecho lido.
 ferramentas: []
 categorias:
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
 habilidadesRelacionadas: []
 tags:
   - certificacao
@@ -34,5 +34,5 @@ tags:
 ## Relacionamentos
 - **Mapa:** [[hub_certifications|Mapa de Certificações]]
 - **Ferramentas:** nenhuma nota de ferramenta correspondente
-- **Categorias:** [[seguranca_codigo|Segurança de código]]
+- **Categorias:** [[seguranca_codigo|Análise estática de segurança (SAST)]]
 - **Habilidades:** Habilidades

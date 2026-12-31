@@ -5,7 +5,6 @@ papeis:
   - '[[tech_lead|Tech Lead]]'
 nome: Ciclo de desenvolvimento com IA
 descricao: Spec, delegação, review humano e ship com observabilidade
-publico: false
 cargoDestino:
   cargo: '[[engenheiro_de_software|Engenheiro de software]]'
   nivel: pleno
@@ -13,3 +12,9 @@ etapas:
   - id: foco
     titulo: Foco da jornada
     descricao: Spec, delegação, review humano e ship com observabilidade
+certificacoes:
+  - "[[aws_certified_machine_learning_engineer_associate|AWS Certified Machine Learning Engineer Associate]]"
+  - "[[databricks_certified_generative_ai_engineer_associate|Databricks Certified Generative AI Engineer Associate]]"
+  - "[[google_professional_machine_learning_engineer|Google Professional Machine Learning Engineer]]"
+competencias:
+  - "[[competencia_era_ia|Era IA: meia-vida ~6 meses]]"

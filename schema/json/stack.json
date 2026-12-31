@@ -23,10 +23,6 @@
     "descricao": {
       "type": "string"
     },
-    "publico": {
-      "default": false,
-      "type": "boolean"
-    },
     "fontes": {
       "type": "array",
       "items": {
@@ -42,7 +38,14 @@
               "livro",
               "artigo",
               "curso",
-              "video"
+              "video",
+              "site",
+              "guia",
+              "framework",
+              "norma",
+              "newsletter",
+              "ferramenta",
+              "comparador"
             ]
           },
           "titulo": {
@@ -95,6 +98,9 @@
       "items": {
         "type": "string"
       }
+    },
+    "glossario": {
+      "type": "boolean"
     },
     "dataVerificacao": {
       "type": "string",
@@ -180,8 +186,23 @@
             "type": "string",
             "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
           },
-          "obrigatorio": {
-            "type": "boolean"
+          "necessario": {
+            "type": "string",
+            "enum": [
+              "sempre",
+              "quando"
+            ]
+          },
+          "quando": {
+            "type": "string",
+            "minLength": 1
+          },
+          "padroes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
+            }
           },
           "maisBarata": {
             "maxItems": 3,
@@ -215,7 +236,7 @@
           "id",
           "papel",
           "categoria",
-          "obrigatorio",
+          "necessario",
           "maisBarata",
           "custoBeneficio",
           "qualidadeMaxima"
@@ -291,6 +312,10 @@
                 "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
               }
             },
+            "porque": {
+              "type": "string",
+              "minLength": 1
+            },
             "semAlternativa": {
               "type": "string"
             }
@@ -326,6 +351,10 @@
                 "type": "string",
                 "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
               }
+            },
+            "porque": {
+              "type": "string",
+              "minLength": 1
             },
             "semAlternativa": {
               "type": "string"
@@ -363,6 +392,10 @@
                 "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
               }
             },
+            "porque": {
+              "type": "string",
+              "minLength": 1
+            },
             "semAlternativa": {
               "type": "string"
             }
@@ -398,6 +431,10 @@
                 "type": "string",
                 "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
               }
+            },
+            "porque": {
+              "type": "string",
+              "minLength": 1
             },
             "semAlternativa": {
               "type": "string"
@@ -435,6 +472,10 @@
                 "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
               }
             },
+            "porque": {
+              "type": "string",
+              "minLength": 1
+            },
             "semAlternativa": {
               "type": "string"
             }
@@ -471,6 +512,10 @@
                 "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
               }
             },
+            "porque": {
+              "type": "string",
+              "minLength": 1
+            },
             "semAlternativa": {
               "type": "string"
             }
@@ -506,6 +551,10 @@
                 "type": "string",
                 "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
               }
+            },
+            "porque": {
+              "type": "string",
+              "minLength": 1
             },
             "semAlternativa": {
               "type": "string"

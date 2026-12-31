@@ -1,0 +1,7 @@
+id: eng_practices_code_review
+tipo: fonte-guia
+source_hash: ad277ae9303933794a66b1fa36356f5f796fc2846146fbaf97a11b3161878d27
+nome: Engineering Practices, Code Review Developer Guide
+descricao: Code review guide in two parts, for the reviewer and for the author of the change.
+diferencial: Clear approval criterion and depth by situation.
+uso_no_kit: Source of the code review technique.

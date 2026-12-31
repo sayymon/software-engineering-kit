@@ -27,7 +27,7 @@ linguagens:
   - javascript
   - typescript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -69,7 +69,7 @@ Framework de testes E2E e de componentes para web.
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** javascript, typescript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

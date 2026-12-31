@@ -203,8 +203,8 @@ describe('tarefa (Requirement 6.1)', () => {
     expect(noMapa).toContain('ADRs');
     expect(secao('tecnicas')).toBeNull();
     const papeis = [...(secao('papeis')!.querySelectorAll('li') ?? [])].map((li) => [
-      [...li.querySelectorAll('abbr')].map((a) => a.textContent).join(''),
-      li.querySelector('button')?.textContent,
+      [...li.querySelectorAll('[data-raci]')].map((a) => a.textContent).join(''),
+      li.querySelector('.flow-modal__item')?.textContent,
     ]);
     expect(papeis).toEqual([
       ['RC', 'PM'],
@@ -243,7 +243,7 @@ describe('tarefa (Requirement 6.1)', () => {
 
   it('turns a related item into a button that pushes it on the history', async () => {
     await abrir('a_t1');
-    (secao('papeis')!.querySelector('button') as HTMLButtonElement).click();
+    (secao('papeis')!.querySelector('.flow-modal__item') as HTMLButtonElement).click();
     expect(modal.pilha().map((i) => `${i.tipo}:${i.id}`)).toEqual(['no:a_t1', 'papel:pm']);
     await tick();
     expect(dialogo().querySelector('h2')?.textContent).toBe('PM'); // the heading takes the name of the item once the content loads
@@ -396,6 +396,7 @@ describe('loader do conteúdo', () => {
 
 describe('ilha: botão de abrir a raia chamada (Requirement 4.2)', () => {
   const original = PERSPECTIVAS.mermaid as Renderizador;
+  delete PERSPECTIVAS['3d']; // these tests draw with a stand-in: without the 3D the flow opens on it
   let controlador: ControladorDaIlha;
   afterEach(() => {
     controlador?.destruir();

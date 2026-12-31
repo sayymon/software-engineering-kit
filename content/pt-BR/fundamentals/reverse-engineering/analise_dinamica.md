@@ -11,16 +11,8 @@ quando_evitar:
   - Em produção ou com dados reais.
   - Com amostra suspeita fora de um ambiente isolado.
 status: rascunho
-publico: false
 fonte_ids:
   - mastg
-fontes:
-  - id: mastg
-    tipo: artigo
-    titulo: OWASP Mobile Application Security Testing Guide
-    link: https://mas.owasp.org/MASTG/
-    status_revisao: pendente
-    proxima_revisao: '2027-11-29'
 dataVerificacao: '2026-11-29'
 tags:
   - engenharia-reversa

@@ -3,6 +3,7 @@
 // cobre a viewport e sai com Esc, o Modal_de_Playbook segue legível no visual "vidro" (fundo opaco, artefatos como chips coloridos por
 // tipo, "Retornos possíveis" ao lado das "Saídas") e a Perspectiva "Fluxo em texto" desenha o mesmo estado como texto clicável.
 // O fluxo abre pela raia orquestradora (a regra do dono). Requires a built site: npm run build.
+import { escolherPerspectiva } from './helpers/perspectiva';
 import { expect, test, type Page } from '@playwright/test';
 import { coletarErros, palco, pronto } from './helpers/demandas';
 
@@ -97,7 +98,7 @@ test('a Perspectiva "Fluxo em texto" desenha o mesmo estado como texto clicável
   await page.goto(`${URL_FEATURE}#view=geral&exp=feat_ent`);
   await page.reload();
   await pronto(page);
-  await page.locator('[data-flow-persp-select]').selectOption('texto');
+  await escolherPerspectiva(page, 'texto');
   await pronto(page);
 
   // The Visão geral shows the expanded lane as text and a summary with "Expandir" per collapsed lane (26 raias no grafo da feature).

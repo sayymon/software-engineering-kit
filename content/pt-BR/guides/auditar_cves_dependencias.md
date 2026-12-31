@@ -13,7 +13,7 @@ quando_evitar:
 fonte_ids:
 - cvss
 - kev
-- epss
+- first_epss
 - nvd
 - osv
 fontes:
@@ -29,12 +29,6 @@ fontes:
   link: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
   status_revisao: pendente
   proxima_revisao: '2027-11-30'
-- id: epss
-  tipo: artigo
-  titulo: 'FIRST: EPSS'
-  link: https://www.first.org/epss/
-  status_revisao: pendente
-  proxima_revisao: '2027-11-30'
 - id: nvd
   tipo: artigo
   titulo: NIST National Vulnerability Database
@@ -48,7 +42,6 @@ fontes:
   status_revisao: pendente
   proxima_revisao: '2027-11-30'
 status: rascunho
-publico: false
 raias:
 - id: cve_orq
   nome: Orquestração da auditoria
@@ -246,7 +239,7 @@ padroes:
 - '[[defense_in_depth|Defesa em profundidade]]'
 categorias:
 - '[[sca_resposta_cve|SCA e resposta a CVE]]'
-- '[[seguranca_codigo|Segurança de código]]'
+- '[[seguranca_codigo|Análise estática de segurança (SAST)]]'
 - '[[ci_cd_deploy|CI-CD e deploy]]'
 aliases:
 - Auditoria de vulnerabilidades em dependências

@@ -14,7 +14,7 @@
    "item_id": "com_set_t1_st4",
    "message": "condição de 'com_set_t1_st4': 'em' exige uma lista com ao menos um valor para 'acao_preventiva'",
    "nivel": "erro",
-   "path": "decisoes[1].subtarefas[3].quando.todos[0].em"
+   "path": "decisoes[1].subtarefas[4].quando.todos[0].em"
   }
  ],
  "CONDICAO_INVALIDA com dois operadores": [
@@ -23,7 +23,7 @@
    "item_id": "com_set_t1_st4",
    "message": "condição de 'com_set_t1_st4': o termo sobre 'acao_preventiva' deve ter exatamente um operador entre igual, diferente, em, maior_que, maior_ou_igual, menor_que, menor_ou_igual (encontrados: igual, diferente)",
    "nivel": "erro",
-   "path": "decisoes[1].subtarefas[3].quando.todos[0]"
+   "path": "decisoes[1].subtarefas[4].quando.todos[0]"
   }
  ],
  "CONDICAO_INVALIDA operador numérico em variável não inteira": [
@@ -32,7 +32,7 @@
    "item_id": "com_set_t1_st4",
    "message": "condição de 'com_set_t1_st4': o operador 'maior_que' só vale para variável inteira; 'acao_preventiva' é texto",
    "nivel": "erro",
-   "path": "decisoes[1].subtarefas[3].quando.todos[0].maior_que"
+   "path": "decisoes[1].subtarefas[4].quando.todos[0].maior_que"
   }
  ],
  "CONDICAO_INVALIDA sem operador": [
@@ -41,7 +41,7 @@
    "item_id": "com_set_t1_st4",
    "message": "condição de 'com_set_t1_st4': o termo sobre 'acao_preventiva' deve ter exatamente um operador entre igual, diferente, em, maior_que, maior_ou_igual, menor_que, menor_ou_igual",
    "nivel": "erro",
-   "path": "decisoes[1].subtarefas[3].quando.todos[0]"
+   "path": "decisoes[1].subtarefas[4].quando.todos[0]"
   }
  ],
  "CONDICAO_INVALIDA valor de \"em\" fora do domínio do enum": [
@@ -50,7 +50,7 @@
    "item_id": "com_set_t1_st4",
    "message": "condição de 'com_set_t1_st4': valor de 'em' fora do domínio: 'fora' não está em ['agente', 'pessoa', 'hibrida'] (variável 'alocacao')",
    "nivel": "erro",
-   "path": "decisoes[1].subtarefas[3].quando.todos[0].em[1]"
+   "path": "decisoes[1].subtarefas[4].quando.todos[0].em[1]"
   }
  ],
  "CONDICAO_INVALIDA valor de tipo incompatível com inteiro": [
@@ -59,7 +59,7 @@
    "item_id": "com_set_t1_st4",
    "message": "condição de 'com_set_t1_st4': o valor 'dois' é incompatível com o tipo inteiro de 'tentativas_iteracao'",
    "nivel": "erro",
-   "path": "decisoes[1].subtarefas[3].quando.todos[0].igual"
+   "path": "decisoes[1].subtarefas[4].quando.todos[0].igual"
   }
  ],
  "CONDICAO_INVALIDA valor fora do domínio booleano": [
@@ -68,7 +68,7 @@
    "item_id": "com_set_t1_st4",
    "message": "condição de 'com_set_t1_st4': valor fora do domínio: 'talvez' não está em ['sim', 'nao'] (variável 'contencao_restrita')",
    "nivel": "erro",
-   "path": "decisoes[1].subtarefas[3].quando.todos[0].igual"
+   "path": "decisoes[1].subtarefas[4].quando.todos[0].igual"
   }
  ],
  "CONDICAO_INVALIDA valor fora do domínio do enum": [
@@ -77,7 +77,7 @@
    "item_id": "com_set_t1_st4",
    "message": "condição de 'com_set_t1_st4': valor fora do domínio: 'valor_que_nao_existe' não está em ['agente', 'pessoa', 'hibrida'] (variável 'alocacao')",
    "nivel": "erro",
-   "path": "decisoes[1].subtarefas[3].quando.todos[0].igual"
+   "path": "decisoes[1].subtarefas[4].quando.todos[0].igual"
   }
  ],
  "CONTEXTO_DUPLICADO": [
@@ -86,7 +86,7 @@
    "item_id": "com_hml_g2",
    "message": "'com_hml_g2' repete a mesma condição em `por_contexto`",
    "nivel": "erro",
-   "path": "decisoes[90].por_contexto[3].quando"
+   "path": "decisoes[106].por_contexto[3].quando"
   }
  ],
  "CONTEXTO_FORA_DE_GATEWAY": [
@@ -111,7 +111,7 @@
    "item_id": "com_hml_g2",
    "message": "o gateway 'com_hml_g2' varia por 'estrutura_do_time', mas não lê essa variável nas `entradas`",
    "nivel": "erro",
-   "path": "decisoes[90].entradas"
+   "path": "decisoes[106].entradas"
   }
  ],
  "CONTEXTO_VARIAVEL_NAO_CONTEXTUAL": [
@@ -120,7 +120,7 @@
    "item_id": "com_hml_g2",
    "message": "'com_hml_g2': 'alocacao' não é variável de contexto (`contexto: true`) e não pode variar o gateway",
    "nivel": "erro",
-   "path": "decisoes[90].por_contexto[0].quando.todos[0].var"
+   "path": "decisoes[106].por_contexto[0].quando.todos[0].var"
   }
  ],
  "DISPENSA_DE_INDISPENSAVEL no próprio passo": [
@@ -129,7 +129,7 @@
    "item_id": "inf_pla_g4",
    "message": "'inf_pla_g4' não pode ser dispensado: 'inf_pla_g4' é indispensável",
    "nivel": "erro",
-   "path": "decisoes[513].dispensavel_quando"
+   "path": "decisoes[542].dispensavel_quando"
   }
  ],
  "DISPENSA_DE_INDISPENSAVEL pela raia chamada": [
@@ -138,7 +138,7 @@
    "item_id": "feat_orq_c15",
    "message": "'feat_orq_c15' não pode ser dispensado: 'com_hml_g1' é indispensável",
    "nivel": "erro",
-   "path": "decisoes[156].dispensavel_quando"
+   "path": "decisoes[172].dispensavel_quando"
   }
  ],
  "DISPENSA_DE_PROTECAO": [
@@ -147,7 +147,7 @@
    "item_id": "inf_pla_g4",
    "message": "'inf_pla_g4' é decidido ou aprovado por segurança, privacidade ou jurídico e não pode ser dispensado",
    "nivel": "erro",
-   "path": "decisoes[513].dispensavel_quando"
+   "path": "decisoes[542].dispensavel_quando"
   }
  ],
  "DISPENSA_SEM_SAIDA": [
@@ -156,7 +156,7 @@
    "item_id": "inf_pla_g4",
    "message": "'inf_pla_g4' dispensado precisa seguir por uma das suas saídas: inf_pla_e1, inf_pla_t1",
    "nivel": "erro",
-   "path": "decisoes[513].dispensavel_quando[0].segue_por"
+   "path": "decisoes[542].dispensavel_quando[0].segue_por"
   }
  ],
  "DISPENSA_VARIAVEL_NAO_CONTEXTUAL": [
@@ -165,7 +165,7 @@
    "item_id": "inf_pla_g4",
    "message": "'inf_pla_g4': 'alocacao' não é variável de contexto (`contexto: true`)",
    "nivel": "erro",
-   "path": "decisoes[513].dispensavel_quando[0].quando.todos[0].var"
+   "path": "decisoes[542].dispensavel_quando[0].quando.todos[0].var"
   }
  ],
  "SUBTAREFA_EM_NAO_TAREFA": [
@@ -192,7 +192,7 @@
    "item_id": "registro_da_necessidade",
    "message": "o artefato 'registro_da_necessidade' repete o nome de variante 'PRD'",
    "nivel": "erro",
-   "path": "artefatos[67].variantes[5].nome"
+   "path": "artefatos[70].variantes[5].nome"
   }
  ],
  "VARIAVEL_ENUM_SEM_VALORES": [

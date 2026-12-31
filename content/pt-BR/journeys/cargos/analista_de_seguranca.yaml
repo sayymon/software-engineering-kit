@@ -3,7 +3,6 @@ id: analista_de_seguranca
 tipo: cargo
 nome: Analista de segurança da informação
 descricao: Opera controles, monitora eventos, conformidade e antiabuso.
-publico: false
 trilha: seguranca
 nomesDeMercado:
 - Analista de segurança da informação

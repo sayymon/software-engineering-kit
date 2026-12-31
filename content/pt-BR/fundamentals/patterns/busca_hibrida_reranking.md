@@ -17,24 +17,12 @@ quando_usar:
 quando_evitar:
   - Bases pequenas em que a busca vetorial simples já acerta
   - Cenários de latência muito baixa sem espaço para uma segunda etapa
-status: revisado
-publico: false
-fontes:
-  - id: arxiv_rag
-    tipo: artigo
-    titulo: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al.)
-    link: https://arxiv.org/abs/2005.11401
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: gcp_agentic_patterns
-    tipo: artigo
-    titulo: Choose a design pattern for your agentic AI system (Google Cloud Architecture Center)
-    link: https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
+status: rascunho
 categorias:
   - "[[rag_categoria|Ferramentas de RAG]]"
   - "[[vector_store|Vector store]]"
+  - "[[modelo_de_embedding|Modelo de embedding]]"
+  - "[[reranking|Reranking]]"
 familia: ia
 subfamilia: RAG
 problema: A busca só vetorial erra termos exatos, siglas e códigos, e a ordem dos resultados nem sempre coloca o trecho mais útil no topo.

@@ -16,19 +16,12 @@ quando_usar:
 quando_evitar:
   - Quando há um único tipo concreto estável
   - Quando uma função fábrica simples resolve sem hierarquia de classes
-status: revisado
-publico: false
+status: rascunho
 fontes:
   - id: gof_factory_method
     tipo: artigo
     titulo: Factory Method (refactoring.guru)
     link: https://refactoring.guru/design-patterns/factory-method
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_gof
-    tipo: livro
-    titulo: "Design Patterns: Elements of Reusable Object-Oriented Software (Gamma, Helm, Johnson, Vlissides)"
-    link: https://www.pearson.com/en-us/subject-catalog/p/design-patterns-elements-of-reusable-object-oriented-software/P200000009480
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

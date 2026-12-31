@@ -10,8 +10,9 @@ aliases:
   - Snyk
 website: https://snyk.io
 categorias:
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
   - "[[sca_resposta_cve|SCA e resposta a CVE]]"
+  - "[[varredura_de_infraestrutura|Varredura de infraestrutura como código]]"
 funcionalidades: []
 casosDeUso:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
@@ -28,7 +29,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -76,7 +77,7 @@ destaques:
 - **Tipos:** UTILITARIO, SAAS
 - **Empresa/Fabricante:** [[snyk_ltd|Snyk Ltd]]
 - **Website:** https://snyk.io
-- **Categorias:** [[seguranca_codigo|Segurança de código]]
+- **Categorias:** [[seguranca_codigo|Análise estática de segurança (SAST)]], [[sca_resposta_cve|SCA e resposta a CVE]], [[varredura_de_infraestrutura|Varredura de infraestrutura como código]]
 - **Modelo de contratação:** free, subscription, enterprise
 - **Preço (USD):** Free $0/mês; Team a partir de $25/mês (times de até 10 desenvolvedores); Enterprise sob consulta por créditos (página oficial lida em 2026-11-27)
 - **Data de verificação:** 2026-11-27
@@ -84,7 +85,7 @@ destaques:
 ## Descrição
 Plataforma comercial de segurança de código (SAST, SCA, container, IaC, DAST e segredos) com plano free para desenvolvedores e integrações de IDE, CLI e repositório. O CLI oficial é open-source; a plataforma opera como SaaS.
 ## Quando Utilizar
-- Outra opção na faixa melhor custo-benefício em [[seguranca_codigo|Segurança de código]].
+- Outra opção na faixa melhor custo-benefício em [[seguranca_codigo|Análise estática de segurança (SAST)]].
 - Correção orientada a desenvolvedor: o Snyk aponta a vulnerabilidade na dependência e sugere o fix, dentro do fluxo de PR.
 - Começar sem custo (plano Free) e escalar para times pagando por capacidade.
 ### Quando NÃO utilizar
@@ -94,7 +95,7 @@ Plataforma comercial de segurança de código (SAST, SCA, container, IaC, DAST e
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, web
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - plano Free com 5 projetos e limites de testes por produto (ex.: Snyk Code 100 testes/mês)
@@ -114,7 +115,7 @@ Plataforma comercial de segurança de código (SAST, SCA, container, IaC, DAST e
 - **Fonte:** https://snyk.io/plans/
 ## Relacionamentos
 - **Empresa:** [[snyk_ltd|Snyk Ltd]]
-- **Categorias:** [[seguranca_codigo|Segurança de código]]
+- **Categorias:** [[seguranca_codigo|Análise estática de segurança (SAST)]]
 - **Casos de uso:** [[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]
 - **Mapa:** [[hub_tools|Mapa de Ferramentas de Engenharia]]
 

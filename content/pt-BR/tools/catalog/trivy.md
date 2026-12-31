@@ -9,8 +9,10 @@ aliases:
   - Trivy
 website: https://trivy.dev
 categorias:
-  - "[[seguranca_codigo|Segurança de código]]"
   - "[[sca_resposta_cve|SCA e resposta a CVE]]"
+  - "[[varredura_de_infraestrutura|Varredura de infraestrutura como código]]"
+  - "[[deteccao_de_segredos|Detecção de segredos vazados]]"
+  - "[[cadeia_de_suprimentos_sbom|Cadeia de suprimentos e SBOM]]"
 funcionalidades: []
 casosDeUso:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
@@ -26,7 +28,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -41,7 +43,7 @@ tags:
   - ferramenta
   - seguranca-codigo
 destaques:
-  - categoria: seguranca_codigo
+  - categoria: sca_resposta_cve
     nivel: essencial
     criterio: não verificado
 ---
@@ -50,7 +52,7 @@ destaques:
 - **Tipos:** UTILITARIO
 - **Empresa/Fabricante:** [[aqua_security_software_ltd|Aqua Security Software Ltd]]
 - **Website:** https://trivy.dev
-- **Categorias:** [[seguranca_codigo|Segurança de código]]
+- **Categorias:** [[sca_resposta_cve|SCA e resposta a CVE]], [[varredura_de_infraestrutura|Varredura de infraestrutura como código]], [[deteccao_de_segredos|Detecção de segredos vazados]], [[cadeia_de_suprimentos_sbom|Cadeia de suprimentos e SBOM]]
 - **Modelo de contratação:** open-source, free
 - **Preço (USD):** Gratuito, licença Apache-2.0 (arquivo de licença do repositório lido em 2026-11-27)
 - **Data de verificação:** 2026-11-27
@@ -58,7 +60,7 @@ destaques:
 ## Descrição
 Scanner all-in-one de segurança: encontra vulnerabilidades (CVE) e misconfigurações (IaC) em repositórios de código, artefatos binários, imagens de container e clusters [[kubernetes|Kubernetes]] (descrição do site oficial).
 ## Quando Utilizar
-- Outra opção na faixa mais barata em [[seguranca_codigo|Segurança de código]]; também consta nos essenciais da categoria.
+- Outra opção na faixa mais barata em [[seguranca_codigo|Análise estática de segurança (SAST)]]; também consta nos essenciais da categoria.
 - Escanear imagens de container e dependências no pipeline, sem custo de licença.
 - Gerar SBOM e checar segredos, licenças e misconfigurações com uma ferramenta só.
 ### Quando NÃO utilizar
@@ -67,7 +69,7 @@ Scanner all-in-one de segurança: encontra vulnerabilidades (CVE) e misconfigura
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, web
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas
@@ -85,7 +87,7 @@ Scanner all-in-one de segurança: encontra vulnerabilidades (CVE) e misconfigura
 - **Fonte:** https://github.com/aquasecurity/trivy
 ## Relacionamentos
 - **Empresa:** [[aqua_security_software_ltd|Aqua Security Software Ltd]]
-- **Categorias:** [[seguranca_codigo|Segurança de código]]
+- **Categorias:** [[seguranca_codigo|Análise estática de segurança (SAST)]]
 - **Casos de uso:** [[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]
 - **Mapa:** [[hub_tools|Mapa de Ferramentas de Engenharia]]
 

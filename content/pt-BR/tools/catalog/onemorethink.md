@@ -19,7 +19,7 @@ plataformas:
 linguagens:
 - agnostica
 porte:
-- pessoa-fisica
+- freelance
 - pequena
 - media
 - grande
@@ -28,7 +28,6 @@ segmentos:
 restricoes:
 - preço e termos de uso não verificado; confirme antes de reutilizar o material
 dataVerificacao: '2026-11-24'
-publico: false
 tags:
 - ferramenta
 - web-3d

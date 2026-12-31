@@ -50,6 +50,36 @@ eixos_de_variante:
       texto: O autor confere o código gerado antes de pedir a revisão
       motivo: Código gerado pode parecer certo e estar errado.
       fontes: [tec_checklist_revisao]
+    - complementa: bug_cor_t1
+      item: tecnica
+      texto: O agente sugere hipóteses, e a pessoa confirma cada uma com a reprodução
+      motivo: A explicação do agente pode parecer certa e estar errada.
+      fontes: [tec_agente_de_codigo]
+    - complementa: dvt_pla_t1
+      item: tecnica
+      texto: O agente sugere os casos, e a pessoa confirma que eles descrevem o comportamento atual
+      motivo: O agente pode descrever o que o código deveria fazer, e não o que faz.
+      fontes: [tec_agente_de_codigo]
+    - complementa: inc_mit_t3
+      item: tecnica
+      texto: O agente lê registros e sugere hipóteses, e a pessoa confirma antes de agir
+      motivo: Sob pressão, uma hipótese bem escrita parece certa.
+      fontes: [responder_incidente]
+    - complementa: tqa_est_t1
+      item: tecnica
+      texto: O agente lista o que não tem teste, e a pessoa diz o que tem risco
+      motivo: O agente vê o código sem teste, mas não sabe o que dói para o negócio.
+      fontes: [tec_risk_based_testing]
+    - complementa: spk_poc_t1
+      item: tecnica
+      texto: O agente monta a prova, e a pessoa confere se ela responde à pergunta
+      motivo: Um agente faz a prova parecer mais pronta do que está.
+      fontes: [tec_poc]
+    - complementa: doc_esc_t1
+      item: tecnica
+      texto: O agente escreve o rascunho, e quem conhece o assunto confere cada afirmação
+      motivo: O agente escreve bem até o que está errado.
+      fontes: [tec_agente_de_codigo]
   - id: agent_driven
     nome: Agent Driven
     descricao: Os agentes executam as tarefas. As pessoas decidem, revisam e aprovam.
@@ -82,3 +112,73 @@ eixos_de_variante:
       texto: Permissão mínima e teste de abuso dos agentes
       motivo: Um agente com acesso é mais um caminho de ataque.
       fontes: [tec_red_teaming_de_agentes]
+    - complementa: bug_rep_t1
+      item: artefato
+      texto: Reprodução que o agente roda sozinho, com dados e resultado esperado
+      motivo: O agente só confirma a correção se conseguir ver a falha.
+      fontes: [tec_reproducao_minima]
+    - muda: [bug_cor_t1, bug_cor_t2]
+      item: papel
+      texto: O agente isola a causa e escreve a correção, e uma pessoa confirma a causa
+      motivo: Muda quem executa.
+      fontes: [tec_matriz_de_alocacao]
+    - complementa: cho_ent_t1
+      item: artefato
+      texto: Critério de pronto que uma máquina consegue verificar
+      motivo: O agente só acerta o que está escrito.
+      fontes: [tec_spec_driven_development]
+    - complementa: dvt_pla_t2
+      item: artefato
+      texto: Limite de arquivos e critério verificável em cada passo
+      motivo: Um passo pequeno é fácil de revisar e de desfazer.
+      fontes: [tec_spec_driven_development]
+    - complementa: mig_ava_t1
+      item: tecnica
+      texto: O agente levanta os usos no código, e uma pessoa confere quem consome de fora
+      motivo: O agente só enxerga o código a que tem acesso.
+      fontes: [migrar_banco_ou_sistema]
+    - muda: inf_pla_t2
+      item: passo
+      texto: O agente simula a mudança, e só uma pessoa autoriza a aplicação
+      motivo: Uma mudança errada de infraestrutura pode apagar o que não volta.
+      fontes: [tec_menor_privilegio]
+    - muda: sec_cor_t2
+      item: papel
+      texto: O agente propõe a correção, e segurança confere a causa
+      motivo: Uma correção pode esconder o sintoma e manter a falha.
+      fontes: [tec_matriz_de_alocacao]
+    - muda: inc_mit_t1
+      item: papel
+      texto: O agente propõe a ação, e uma pessoa aprova antes de mexer em produção
+      motivo: Em produção, uma ação errada aumenta o dano.
+      fontes: [responder_incidente]
+    - complementa: tqa_est_t2
+      item: artefato
+      texto: Resultado esperado de cada teste, escrito antes por uma pessoa
+      motivo: Um teste escrito a partir do código aprova o próprio defeito.
+      fontes: [tec_criterios_aceitacao]
+    - complementa: dsc_ava_t1
+      item: tecnica
+      texto: O agente levanta os usos no código, e uma pessoa confere quem consome de fora
+      motivo: O agente só enxerga o código a que tem acesso.
+      fontes: [tec_agente_de_codigo]
+    - muda: spk_poc_t1
+      item: passo
+      texto: Agentes constroem mais de uma prova ao mesmo tempo, no mesmo prazo
+      motivo: Com o custo baixo, dá para comparar em vez de apostar.
+      fontes: [tec_poc]
+    - muda: doc_esc_t1
+      item: papel
+      texto: O agente escreve, e quem conhece o assunto responde pelo conteúdo
+      motivo: Muda quem escreve, e não quem responde.
+      fontes: [tec_matriz_de_alocacao]
+    - complementa: ftm_nec_t2
+      item: artefato
+      texto: Quem revisa o trabalho dos agentes e quanto cabe por dia
+      motivo: A revisão vira o gargalo quando os agentes produzem mais.
+      fontes: [tec_matriz_de_alocacao]
+    - complementa: ftm_int_t2
+      item: artefato
+      texto: O que os agentes podem fazer sozinhos e o que pede aprovação
+      motivo: Sem limite combinado, cada pessoa usa os agentes de um jeito.
+      fontes: [tec_menor_privilegio]

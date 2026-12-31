@@ -3,12 +3,14 @@
 // contract, owned by each context. The list lives in tools, above lib/experience, because the Ecossistema uses lib/kit:
 // a registry in lib/kit would close a cycle (kit -> experience -> kit). `npm run schema:gen` writes schema/api/<nome>.v<versao>.json,
 // and the smoke validates every JSON of the build against the schema of its endpoint.
+import { GlossarioApiSchema } from '@lib/common/glossario/api';
 import { GuiaApiSchema } from '@lib/common/guia/indice';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
-import { CatalogoApiSchema, CategoriasApiSchema, FacetasApiSchema } from '@lib/catalog/api';
+import { CatalogoApiSchema, CategoriasApiSchema, FacetasApiSchema, ModelosApiSchema } from '@lib/catalog/api';
 import { GraphApiSchema, IndexApiSchema } from '@lib/common/api';
+import { SalaSchema } from '@lib/experience/datacenter/payload';
 import { FatosSchema } from '@lib/experience/ecosystem/fatos';
 import { PayloadSchema, ShardSchema } from '@lib/experience/ecosystem/payload';
 import { ModeloDeGrafo } from '@lib/flows';
@@ -30,12 +32,15 @@ export const ENDPOINTS_DA_API: readonly EndpointDaApi[] = [
   { nome: 'catalog', versao: 1, caminho: 'catalog.json', schema: CatalogoApiSchema },
   { nome: 'facets', versao: 1, caminho: 'facets.json', schema: FacetasApiSchema },
   { nome: 'categorias', versao: 1, caminho: 'categorias.json', schema: CategoriasApiSchema },
+  { nome: 'modelos', versao: 1, caminho: 'ai/modelos.json', schema: ModelosApiSchema },
   { nome: 'guia', versao: 1, caminho: 'guia.json', schema: GuiaApiSchema },
+  { nome: 'glossario', versao: 1, caminho: 'glossario.json', schema: GlossarioApiSchema },
   { nome: 'flow-graph', versao: 1, caminho: 'flows/*.graph.json', schema: ModeloDeGrafo },
   { nome: 'flow', versao: 1, caminho: 'flows/*.json', schema: FluxoApiSchema },
   { nome: 'ecossistema', versao: 1, caminho: 'ecossistema/index.json', schema: PayloadSchema },
   { nome: 'ecossistema-detalhe', versao: 1, caminho: 'ecossistema/detalhe/*.json', schema: ShardSchema },
   { nome: 'ecossistema-fatos', versao: 1, caminho: 'ecossistema/fatos/*.json', schema: FatosSchema },
+  { nome: 'datacenter', versao: 1, caminho: 'datacenter/*.json', schema: SalaSchema },
 ];
 
 /** `flows/*.json` -> /^flows\/[^/]+\.json$/: every regex metacharacter of the path is escaped, and `*` is one segment. */

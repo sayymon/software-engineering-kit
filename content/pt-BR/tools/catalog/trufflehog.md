@@ -8,7 +8,6 @@ empresa: "[[truffle_security|Truffle Security]]"
 aliases:
   - TruffleHog
 categorias:
-  - "[[seguranca_codigo|Segurança de código]]"
   - "[[deteccao_de_segredos|Detecção de segredos vazados]]"
 funcionalidades: []
 casosDeUso:
@@ -28,7 +27,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -47,7 +46,7 @@ tags:
 - **Tipos:** SOFTWARE
 - **Empresa/Fabricante:** [[truffle_security|Truffle Security]]
 - **Website:** https://trufflesecurity.com/trufflehog
-- **Categorias:** [[seguranca_codigo|Segurança de código]], [[senhas_segredos|Gerenciador de senhas e segredos]]
+- **Categorias:** [[deteccao_de_segredos|Detecção de segredos vazados]]
 - **Modelo de contratação:** open-source, free, enterprise
 - **Preço (USD):** Gratuito, licença AGPL-3.0 (campo license da API do [[github|GitHub]], lido em 2026-11-23)
 - **Data de verificação:** 2026-11-23
@@ -62,7 +61,7 @@ Varre repositórios Git, históricos, buckets e outras fontes em busca de segred
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** seguranca
 ## Restrições e Especificações
 - a edição enterprise tem preço sob consulta (não verificado)
@@ -77,7 +76,7 @@ Varre repositórios Git, históricos, buckets e outras fontes em busca de segred
 - https://github.com/trufflesecurity/trufflehog
 ## Relacionamentos
 - **Empresa:** [[truffle_security|Truffle Security]]
-- **Categorias:** [[seguranca_codigo|Segurança de código]], [[senhas_segredos|Gerenciador de senhas e segredos]]
+- **Categorias:** [[seguranca_codigo|Análise estática de segurança (SAST)]], [[senhas_segredos|Gerenciador de senhas e segredos]]
 - **Casos de uso:** [[gestao_de_segredos_e_credenciais|Gestão de segredos e credenciais]], [[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]], [[resposta_a_incidentes|Resposta a incidentes]]
 - **Mapa:** [[hub_tools|Mapa de Ferramentas de Engenharia]]
 

@@ -26,7 +26,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -69,7 +69,7 @@ Serviço que gera apresentação, documento, site e post a partir de texto, com 
 ## Compatibilidade e Plataformas
 - **Plataformas:** web
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, midia-criadores, educacao
 ## Restrições e Especificações
 - Crédito do plano gratuito não recarrega

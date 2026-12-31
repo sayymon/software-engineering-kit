@@ -111,10 +111,8 @@ function gerarRaia(g: Draw, raia: D, demanda: string, chamados: Array<[string, s
       ...extra,
     };
     opt(g, d, 'rotulo', docText());
-    opt(g, d, 'status', STATUS);
     if (bool(g)) d.demanda = demanda;
     if (bool(g)) d.layout = { coluna: int(g, 0, 20) };
-    opt(g, d, 'publico', fc.boolean());
     nos.push(d);
   });
   // Swap the destination index for the real id, now that every id of the lane is known.
@@ -170,7 +168,6 @@ export function gerarVariaveis(g: Draw, ids: readonly string[]): D[] {
     opt(g, v, 'descricao', docText());
     if (bool(g)) v.inicial = tipo === 'enum' ? v.valores[0] : ({ booleano: 'sim', inteiro: 0, texto: 'x' } as D)[tipo];
     opt(g, v, 'status', STATUS);
-    opt(g, v, 'publico', fc.boolean());
     return v;
   });
 }
@@ -204,7 +201,6 @@ function gerarArtefatos(g: Draw, ids: readonly string[]): D[] {
     opt(g, a, 'subtipo', docText());
     opt(g, a, 'exemplo', docText());
     opt(g, a, 'status', STATUS);
-    opt(g, a, 'publico', fc.boolean());
     return a;
   });
 }
@@ -236,7 +232,6 @@ function anotarDados(g: Draw, decisoes: D[], raias: D[], variaveis: D[], dados: 
         opt(g, sub, 'descricao', docText());
         opt(g, sub, 'exemplo', docText());
         opt(g, sub, 'responsavel', fc.constantFrom('agente', 'pessoa', 'ambos'));
-        opt(g, sub, 'status', STATUS);
         if (variaveis.length && bool(g)) {
           // Conditional subtask: `quando` and, sometimes, `porque`.
           sub.quando = gerarCondicao(g, variaveis);
@@ -378,7 +373,6 @@ function gerarDoc(g: Draw): D {
   const eixo = (id: string): D => {
     const e: D = { id, nome: texto(g) };
     if (id in siglas) e.sigla = siglas[id];
-    opt(g, e, 'publico', fc.boolean());
     return e;
   };
   const conceitual = (id: string, estrategia = false): D => {
@@ -391,7 +385,6 @@ function gerarDoc(g: Draw): D {
     const fontes = subset(g, fonIds);
     if (fontes.length) e.fonte_ids = fontes;
     if (estrategia) for (const campo of ['custo', 'beneficio', 'dependencia_fornecedor']) opt(g, e, campo, NIVEL);
-    opt(g, e, 'publico', fc.boolean());
     return e;
   };
 
@@ -413,8 +406,6 @@ function gerarDoc(g: Draw): D {
       if (k === 0)
         raia.orquestradora = true; // the first of the list orchestrates (calls the others, directly or not)
       else if (bool(g)) raia.orquestradora = false;
-      opt(g, raia, 'status', STATUS);
-      opt(g, raia, 'publico', fc.boolean());
       return raia;
     });
   });
@@ -478,7 +469,6 @@ function gerarDoc(g: Draw): D {
     opt(g, c, 'perguntas_chave', fc.array(docText(), { maxLength: 3 }));
     opt(g, c, 'status', STATUS);
     refs(c);
-    opt(g, c, 'publico', fc.boolean());
     celulas.push(c);
   }
 
@@ -488,8 +478,6 @@ function gerarDoc(g: Draw): D {
     for (const campo of ['fazer', 'evitar']) opt(g, p, campo, fc.array(docText(), { maxLength: 3 }));
     opt(g, p, 'exemplo', docText());
     refs(p);
-    opt(g, p, 'status', STATUS);
-    opt(g, p, 'publico', fc.boolean());
     return p;
   });
 
@@ -497,23 +485,23 @@ function gerarDoc(g: Draw): D {
     const cat: D = { id: cid, nome: texto(g), custo: g(NIVEL), beneficio: g(NIVEL), dependencia_fornecedor: g(NIVEL) };
     opt(g, cat, 'descricao', docText());
     opt(g, cat, 'status', STATUS);
-    opt(g, cat, 'publico', fc.boolean());
     return cat;
   });
 
-  const citaveis = [...demIds, ...reqIds, ...decisoes.map((d) => d.id as string), ...pbIds, ...Object.values(concIds).flat(), ...catIds];
   const fontes: D[] = fonIds.map((fid) => {
     const f: D = {
       id: fid,
-      tipo: pick(g, ['curso', 'artigo', 'livro']),
+      tipo: pick(g, ['curso', 'artigo', 'livro', 'site', 'norma']),
       titulo: texto(g),
+      publicador: texto(g),
       link: `https://exemplo.com/${g(fc.stringMatching(/^[a-z0-9]{1,8}$/))}`,
       status_revisao: pick(g, ['pendente', 'em_revisao', 'revisada']),
       proxima_revisao: g(isoDay),
+      consultado_em: g(isoDay),
+      acesso: pick(g, ['livre', 'pago', 'misto', 'não verificado']),
+      licenca: texto(g),
+      papel_no_kit: pick(g, ['citada', 'comparacao']),
     };
-    const itens = subset(g, citaveis);
-    if (itens.length) f.itens = itens;
-    opt(g, f, 'publico', fc.boolean());
     return f;
   });
 
@@ -662,7 +650,7 @@ const CAMPOS_OBRIGATORIOS: Record<string, string[]> = {
   padroes: ['id', 'nome'],
   estrategias: ['id', 'nome'],
   categorias_ferramenta: ['id', 'nome', 'custo', 'beneficio', 'dependencia_fornecedor'],
-  fontes: ['id', 'tipo', 'titulo', 'link', 'status_revisao', 'proxima_revisao'],
+  fontes: ['id', 'tipo', 'titulo', 'publicador', 'link', 'consultado_em', 'acesso', 'licenca', 'papel_no_kit', 'status_revisao', 'proxima_revisao'],
 };
 const TOPO_OBRIGATORIOS = [
   'versao',

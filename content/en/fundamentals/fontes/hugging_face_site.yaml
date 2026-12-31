@@ -1,0 +1,7 @@
+id: hugging_face_site
+tipo: fonte-guia
+source_hash: e7d9740c8a1051f724fed936ca5c6cb8929391ede4b867c87053f4bfd5a732ac
+nome: Hugging Face
+descricao: Hub of models, datasets and demos.
+diferencial: Model card and license at the origin.
+uso_no_kit: Reading the license of open models.

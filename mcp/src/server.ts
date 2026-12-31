@@ -6,10 +6,12 @@ import type { Cache } from './cache.js';
 import { Content } from './content.js';
 import { SOURCE, type Source } from './network.js';
 import type { Options } from './options.js';
+import { FeedbackStore } from './feedback.js';
 import { ProfileStore } from './profile.js';
 import { AssessmentStore } from './assess/store.js';
 import { StarHint } from './star-hint.js';
 import { registerAssess } from './tools/assess.js';
+import { registerFeedback } from './tools/feedback.js';
 import { registerProfile } from './tools/profile.js';
 import { registerRead } from './tools/read.js';
 import { registerGuideDemand } from './tools/guide-demand.js';
@@ -32,5 +34,6 @@ export function createServer(cache: Cache, options: Options, source: Source = SO
   registerAssess(server, content, profiles, new AssessmentStore(cache), star, () => new Date());
   registerGuideDemand(server, content, profiles, star);
   registerRoleplay(server, content, profiles, star);
+  registerFeedback(server, content, new FeedbackStore(cache), () => new Date());
   return server;
 }

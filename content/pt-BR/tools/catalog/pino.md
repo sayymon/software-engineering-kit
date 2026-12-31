@@ -25,7 +25,7 @@ linguagens:
   - javascript
   - typescript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -66,7 +66,7 @@ Logger JSON de baixo overhead para Node.js: eventos estruturados com child logge
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** javascript, typescript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

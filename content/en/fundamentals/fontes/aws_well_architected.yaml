@@ -1,0 +1,7 @@
+id: aws_well_architected
+tipo: fonte-guia
+source_hash: cd8f90230c5a547a61b94123dd6f1a41fc744db1c83f9be04c22c33060098fb0
+nome: AWS Well-Architected Framework
+descricao: Six pillars to review an architecture.
+diferencial: Periodic review with questions per pillar and marked risks.
+uso_no_kit: Comparison with the questions of the architecture lane.

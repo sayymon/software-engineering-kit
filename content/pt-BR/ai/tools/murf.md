@@ -23,7 +23,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -67,7 +67,7 @@ Editor de síntese de voz com mais de 200 vozes, controle de ênfase e estilo, d
 ## Compatibilidade e Plataformas
 - **Plataformas:** web
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, midia-criadores, educacao
 ## Restrições e Especificações
 - Plano gratuito tem 10 minutos no total e sem uso comercial

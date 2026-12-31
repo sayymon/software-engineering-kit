@@ -6,6 +6,7 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { createServer } from 'node:net';
+import { gzipSync } from 'node:zlib';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { FsContentRepository, LOCALES, type Locale } from '@lib/kit';
@@ -107,6 +108,7 @@ function probes(index: SiteIndex): Probe[] {
   };
   const tool = first('ferramenta');
   const pattern = first('padrao');
+  const antipattern = first('antipadrao');
   const algo = first('algoritmo');
   const stack = first('stack');
   const guide = first('guia-pratico', (id) => id === 'criar_site');
@@ -129,6 +131,7 @@ function probes(index: SiteIndex): Probe[] {
     { kind: 'tool', route: tool.route, expect: [`<h1>`, 'data-tipo="ferramenta"'] },
     { kind: 'category', route: category.route, expect: ['data-tipo="categoria"'] },
     { kind: 'pattern', route: pattern.route, expect: ['data-tipo="padrao"'] },
+    { kind: 'antipattern', route: antipattern.route, expect: ['data-tipo="antipadrao"'] },
     { kind: 'algorithm', route: algo.route, expect: ['class="complexity"', '<pre'] },
     { kind: 'stack', route: stack.route, expect: ['class="checklist"'] },
     { kind: 'guide', route: guide.route, expect: ['data-island="mermaid"', 'vendor/mermaid/mermaid.min.js', 'mermaid-source'] },
@@ -247,6 +250,32 @@ function checkSeo(): void {
   const erros = conferirSeo(outDir, base);
   for (const erro of erros.slice(0, 20)) fail(`seo: ${erro}`);
   if (!erros.length) pass('sitemap.xml lists only canonical pages that exist in the build');
+}
+
+/** Weight of the 3D flow (spec variantes-e-fluxos-3d, design-3d.md): what opening it downloads, and nothing of it before that. */
+const LIMITE_3D_KB = 200;
+function checkFluxo3d(): void {
+  const pasta = join(outDir, '_astro');
+  const arquivo = readdirSync(pasta).find((f) => /^cena-3d\..*\.js$/.test(f));
+  if (!arquivo) {
+    fail('3D flow: its scenery is not in a file of its own, so every flow page would download three.js');
+    return;
+  }
+  const comImports = (inicio: string): Set<string> => {
+    const vistos = new Set<string>();
+    const fila = [inicio];
+    for (let f = fila.pop(); f; f = fila.pop()) {
+      if (vistos.has(f)) continue;
+      vistos.add(f);
+      const codigo = readFileSync(join(pasta, f), 'utf8');
+      for (const m of codigo.matchAll(/(?:from|import)\s*["']\.\/([^"']+\.js)["']/g)) fila.push(m[1] as string);
+    }
+    return vistos;
+  };
+  const arquivos = comImports(arquivo);
+  const kb = [...arquivos].reduce((s, f) => s + gzipSync(readFileSync(join(pasta, f))).length, 0) / 1000;
+  if (kb > LIMITE_3D_KB) fail(`3D flow: ${kb.toFixed(0)} kB of JavaScript with gzip, over the limit of ${LIMITE_3D_KB} kB`);
+  else pass(`3D flow: ${kb.toFixed(0)} kB of JavaScript with gzip on demand (limit ${LIMITE_3D_KB} kB)`);
 }
 
 /** Content assets of the release for the MCP server (spec servidor-mcp): built from this build, valid against format 1. */
@@ -461,6 +490,7 @@ async function main() {
     checkApiContract();
     checkLlmsTxt();
     checkSeo();
+    checkFluxo3d();
     checkMcpAssets();
   } finally {
     stop();

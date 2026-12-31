@@ -23,7 +23,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -66,11 +66,12 @@ Padrão de infraestrutura como código multicloud com HCL.
 - Referência da faixa melhor custo-benefício em [[infraestrutura_como_codigo|Infraestrutura como código]].
 - Escolha para o melhor equilíbrio entre custo, capacidade e esforço de adoção.
 ### Quando NÃO utilizar
-- Quando o orçamento precisa ser zero ou o requisito é o máximo de recursos corporativos.
+- Quando a política exige licença aberta: a atual tem restrição de uso. Veja [[opentofu|OpenTofu]].
+- Quando o time prefere descrever a infraestrutura numa linguagem de programação.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, cloud
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - licença Business Source License: código disponível, mas fora da definição de código aberto da OSI

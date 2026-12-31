@@ -1,0 +1,15 @@
+/* SPDX-License-Identifier: MIT */
+/* Data center of the catalog, as a list. Cards come from the listings (common/styles/stage.css). */
+.dc [hidden] { display: none; }
+.dc h2 { scroll-margin-top: 6rem; }
+.dc h2:focus { outline: none; }
+.dc-sala { scroll-margin-top: 6rem; }
+.dc-trilha ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.dc-trilha li + li::before { content: '›' / ''; margin-right: 0.5rem; color: var(--color-muted); }
+.dc-trilha a { display: inline-block; padding: 0.3rem 0; }
+.dc-trilha [aria-current] { font-weight: 700; }
+.dc-acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; padding: 0; }
+.dc-acoes :is(a, button) { min-height: 2.6rem; padding: 0.5rem 1rem; font: inherit; font-weight: 600; color: var(--color-text); text-decoration: none; background: rgba(255, 255, 255, 0.07); border: 1px solid var(--color-border); border-radius: 999px; cursor: pointer; }
+.dc-acoes .dc-principal { color: #fff; background: var(--gradiente-destaque); }
+.dc-acoes :is(a, button):hover { border-color: var(--color-accent); }
+.dc-resumo { max-width: 70ch; }

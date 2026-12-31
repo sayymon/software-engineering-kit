@@ -3,7 +3,7 @@ id: proteger_contas_e_navegacao_pessoais
 tipo: caso-de-uso
 nome: Proteger contas, autenticação e navegação pessoais
 aliases:
-  - privacidade-e-seguranca-digital-pessoa-fisica
+  - privacidade-e-seguranca-digital-freelance
   - Privacidade e segurança digital (pessoa física)
 descricao: Proteger contas, autenticação em dois fatores e navegação com ferramentas abertas e confiáveis em todos os dispositivos.
 funcionalidadesNecessarias:
@@ -22,7 +22,7 @@ criteriosDesempate:
   - lock-in
 criterioPadrao: privacidade-de-dados
 porte:
-  - pessoa-fisica
+  - freelance
 segmentos:
   - geral
 nicho: proteção de contas e dados pessoais

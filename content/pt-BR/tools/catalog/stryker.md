@@ -29,7 +29,7 @@ linguagens:
   - javascript
   - typescript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -72,7 +72,7 @@ Framework de teste de mutação para JavaScript e TypeScript que altera o códig
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, linux, macos, windows
 - **Linguagens:** javascript, typescript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, desenvolvimento-software
 ## Restrições e Especificações
 - Roda a suíte por mutante; limite o escopo e o tempo

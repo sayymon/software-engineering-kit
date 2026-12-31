@@ -20,14 +20,7 @@ fontes:
     link: https://dora.dev/capabilities/continuous-integration/
     status_revisao: revisada
     proxima_revisao: 2027-11-23
-  - id: dora_cd
-    tipo: artigo
-    titulo: Continuous delivery (DORA Capabilities)
-    link: https://dora.dev/capabilities/continuous-delivery/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 status: rascunho
-publico: false
 raias:
   - id: cic_orq
     nome: Orquestração do pipeline
@@ -383,7 +376,7 @@ padroes:
 categorias:
   - "[[ci_cd_deploy|CI-CD e deploy]]"
   - "[[containers_orquestracao|Containers e orquestração]]"
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
   - "[[infraestrutura_como_codigo|Infraestrutura como código]]"
 aliases:
   - Como configurar CI/CD

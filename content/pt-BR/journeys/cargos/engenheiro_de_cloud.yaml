@@ -3,7 +3,6 @@ id: engenheiro_de_cloud
 tipo: cargo
 nome: Engenheiro de cloud
 descricao: Projeta e opera infraestrutura em nuvem e contêineres.
-publico: false
 trilha: infraestrutura
 nomesDeMercado:
 - Engenheiro de cloud

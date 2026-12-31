@@ -1,0 +1,51 @@
+# Eixo de variantes: requisitos não funcionais. Preenche `tem_requisito_de_performance` e `tem_requisito_de_acessibilidade`.
+eixos_de_variante:
+- id: requisito_nao_funcional
+  nome: Requisitos não funcionais
+  pergunta: Qual qualidade a entrega precisa provar?
+  selecao: varias
+  opcoes:
+  - id: desempenho
+    nome: Desempenho
+    descricao: Há meta de tempo de resposta ou de volume.
+    preenche:
+      tem_requisito_de_performance: sim
+    deltas:
+    - responde: com_prf_g1
+      segue_por: com_prf_t1
+      motivo: Há meta de performance.
+      fontes: [tec_teste_de_carga]
+    - complementa: [feat_spc_t2, com_mon_t1]
+      item: artefato
+      texto: Meta medida em percentil
+      motivo: A média esconde quem espera mais.
+      fontes: [tec_slo_sli]
+  - id: disponibilidade
+    nome: Disponibilidade
+    descricao: Uma parada custa caro para quem usa ou para o negócio.
+    deltas:
+    - complementa: [feat_spc_t4, com_hml_t1]
+      item: tecnica
+      texto: Redundância, falha controlada e liberação gradual
+      motivo: Uma parada custa mais do que a entrega.
+      fontes: [tec_failover_dr]
+  - id: acessibilidade
+    nome: Acessibilidade
+    descricao: A entrega precisa atender a um nível de acessibilidade.
+    preenche:
+      tem_requisito_de_acessibilidade: sim
+    deltas:
+    - complementa: [feat_spc_t6, com_e2e_t1]
+      item: tecnica
+      texto: Teclado, leitor de tela e contraste
+      motivo: A barreira nasce no desenho.
+      fontes: [acessibilidade_e_i18n]
+  - id: custo
+    nome: Custo
+    descricao: Há um teto de gasto para construir ou para manter.
+    deltas:
+    - complementa: [com_dcs_t1, com_mon_t1]
+      item: artefato
+      texto: Teto de gasto e alerta
+      motivo: O gasto aparece depois da entrega.
+      fontes: [tec_tco]

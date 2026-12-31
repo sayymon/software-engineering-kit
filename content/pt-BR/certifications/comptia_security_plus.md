@@ -24,7 +24,7 @@ dataVerificacao: 2026-11-22
 observacoes: O preço do exame só apareceu em fontes de terceiros, por isso fica não verificado. A CompTIA indica a versão v7 como em aposentadoria, versão vigente não verificada. Taxa de renovação lida em help.comptia.org.
 ferramentas: []
 categorias:
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
 habilidadesRelacionadas: []
 tags:
   - certificacao
@@ -35,5 +35,5 @@ tags:
 ## Relacionamentos
 - **Mapa:** [[hub_certifications|Mapa de Certificações]]
 - **Ferramentas:** nenhuma nota de ferramenta correspondente
-- **Categorias:** [[seguranca_codigo|Segurança de código]]
+- **Categorias:** [[seguranca_codigo|Análise estática de segurança (SAST)]]
 - **Habilidades:** Habilidades

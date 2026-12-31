@@ -17,25 +17,12 @@ quando_usar:
 quando_evitar:
   - Poucos serviços, em que uma biblioteca resolve
   - Equipes sem capacidade de operar a malha e o cluster
-status: revisado
-publico: false
+status: rascunho
 fontes:
   - id: ms_service_mesh
     tipo: artigo
     titulo: "Pattern: Service mesh (microservices.io)"
     link: https://microservices.io/patterns/deployment/service-mesh.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_sidecar
-    tipo: artigo
-    titulo: Sidecar pattern (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/sidecar
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
@@ -52,6 +39,14 @@ tradeoffs:
 consequencias:
   - A malha vira dependência crítica e precisa de upgrades planejados
   - Custos de CPU e memória dos proxies entram no capacity planning
+sinais:
+  compensa:
+    - "Muitos serviços, em linguagens diferentes, repetem a mesma lógica de rede"
+    - "É obrigatório cifrar e identificar toda chamada interna"
+    - "Existe um time de plataforma para operar"
+  nao_compensa:
+    - "São poucos serviços, que uma biblioteca atende"
+    - "Ninguém tem tempo para manter mais uma camada"
 padroes:
   - "[[api_gateway|API Gateway (padrão)]]"
   - "[[circuit_breaker|Circuit Breaker]]"

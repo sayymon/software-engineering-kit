@@ -3,7 +3,6 @@ id: engenheiro_mobile
 tipo: cargo
 nome: Desenvolvedor mobile
 descricao: Desenvolve aplicativos para celulares e tablets, nas plataformas móveis.
-publico: false
 trilha: engenharia
 nomesDeMercado:
 - Desenvolvedor mobile

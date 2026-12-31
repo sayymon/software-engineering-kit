@@ -26,7 +26,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -61,7 +61,7 @@ Cliente de API offline com coleções em arquivos versionáveis no Git.
 ## Compatibilidade e Plataformas
 - **Plataformas:** windows, macos, linux, web
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

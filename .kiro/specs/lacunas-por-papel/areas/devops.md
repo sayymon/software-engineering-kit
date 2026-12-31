@@ -61,30 +61,41 @@ Contagens feitas com scripts de leitura sobre `content/pt-BR/tools`, `content/da
 
 ## Decisões para o dono
 
-Estado em 2026-12-05, segundo `docs/registros/decisoes-do-dono-2026-12-05.md` (seção 3.3, lote D19): as decisões 3 e 5 estão decididas; 1, 2 e 4 seguem abertas. O histórico das opções fica abaixo.
+Estado em 2026-12-05, segundo `docs/registros/decisoes-do-dono-2026-12-05.md` (seção 3.3, lote D19): as decisões 3 e 5 estão decididas. As decisões 1, 2 e 4 foram respondidas em 2026-12-30 (D58, D59 e D60). O histórico das opções fica abaixo.
 
 1. Registro de artefatos: uma categoria só (imagens e pacotes) ou duas (registro de contêiner e repositório de artefatos).
+   - **Decidido em 2026-12-30 (D58):** uma categoria só.
 2. Dagger: id e nome do motor de pipeline (por exemplo `dagger-ci`) e renomear ou não a linha de injeção de dependência.
+   - **Decidido em 2026-12-30 (D59):** `dagger-ci`, sem renomear a linha de injeção de dependência.
 3. Drift: tarefa dentro do fluxo `infraestrutura` ou raia comum de operação usada também por SRE (modo plantão, change freeze).
    - **Decidido em 2026-12-05 (lote D19):** raia comum de operação, compartilhada por DevOps e SRE.
 4. Limiares do critério de repositório: 12 meses de atividade e "mais de um mantenedor" bastam, ou entra número de estrelas.
+   - **Decidido em 2026-12-30 (D60):** 12 meses de atividade e mais de um mantenedor, sem estrelas.
 5. O aviso de porte e "Quando NÃO utilizar" vale para todo o catálogo de uma vez ou cresce por categoria.
    - **Decidido em 2026-12-05 (lote D19):** começar pelas categorias de DevOps e crescer depois.
 
 ## Tarefas
 
-- [ ] D1. Linha de base: script de leitura que reproduz as contagens desta seção (categorias, duplicatas por URL, porte, linhas de modelo, repositórios) e conferência dos 5 pares de URL. _DO3, DO5, DO6_
-- [ ] D2. Categoria `registro_de_artefatos` e as seis ferramentas, com plano ou motivo, fonte e data; ids travados. _DO1_
-- [ ] D3. Azure Pipelines, Google Cloud Build, TeamCity, Semaphore e Dagger em `ci_cd_deploy`, com plano ou motivo, fonte e data. _DO2_
-- [ ] D4. Fundir as duas linhas do Drone, renomear `flux-ci-cd-e-depl`, redirecionamentos; check `duplicates` por URL com lista de exceções e caso plantado no `--self-test`. _DO3_
-- [ ] D5. Página de categoria e grupos de preço só com quem declara a categoria; conferir no build que `kiro_ide` sai de IaC e que nenhuma categoria perde item declarado. _DO3_
-- [ ] D6. Técnicas `tec_gitops` e `tec_deteccao_de_drift` e a stack `entrega_continua_gitops`, com "Quando NÃO usar" concreto. _DO4_
-- [ ] D7. Verificação pós-aplicação, gate de simulação vazia e tarefa de drift na raia comum de operação (decisão 3, lote D19; a infraestrutura e o SRE a chamam), com RACI (DevOps responsável, SRE consultado), entradas, saídas, perguntas e playbook; retorno da validação renomeado; `plano_de_mudanca` com o critério. `npm run guide:expected` e `relatorio:fluxos` conferidos. _DO7_
+- [x] D1. Linha de base: script de leitura que reproduz as contagens desta seção (categorias, duplicatas por URL, porte, linhas de modelo, repositórios) e conferência dos 5 pares de URL. _DO3, DO5, DO6_ **Feito em** 2026-12-31, com `npm run relatorio:catalogo`. São 612 notas e 1.095 linhas; declaram todos os portes 533 notas e 967 linhas; 596 notas têm "Quando NÃO utilizar", com 210 textos distintos, e as três linhas de modelo mais comuns aparecem 135, 115 e 110 vezes; 51 produtos em repositórios. Dos 5 pares de página repetida restam 2, os dois de propósito.
+- [x] D2. Categoria `registro_de_artefatos` e as seis ferramentas, com plano ou motivo, fonte e data; ids travados. _DO1_ **Feito em** 2026-12-30, com preço lido no dia. O caso de uso ficou como variação de `pipelines_de_ci_e_cd`. A página de planos do Quay hospedado abriu sem conteúdo, então só o código aberto tem plano. O guia não tem técnica de assinatura de artefato nem de varredura de imagem para a categoria apontar.
+- [x] D3. Azure Pipelines, Google Cloud Build, TeamCity, Semaphore e Dagger em `ci_cd_deploy`, com plano ou motivo, fonte e data. _DO2_ Em 2026-12-29 entraram Azure Pipelines, Google Cloud Build, TeamCity e Semaphore, com preço lido no dia. O Dagger entrou em 2026-12-30 como `dagger-ci` (D59).
+- [x] D4. Fundir as duas linhas do Drone, renomear `flux-ci-cd-e-depl`, redirecionamentos; check `duplicates` por URL com lista de exceções e caso plantado no `--self-test`. _DO3_
+- [x] D5. Página de categoria e grupos de preço só com quem declara a categoria; conferir no build que `kiro_ide` sai de IaC e que nenhuma categoria perde item declarado. _DO3_
+- [x] D6. Técnicas `tec_gitops` e `tec_deteccao_de_drift` e a stack `entrega_continua_gitops`, com "Quando NÃO usar" concreto. _DO4_ **Feito em** 2026-12-30. As técnicas já existiam desde a tarefa D7; a stack tem nove escolhas, e o Argo Rollouts entrou para cobrir a entrega progressiva.
+- [x] D7. Verificação pós-aplicação, gate de simulação vazia e tarefa de drift na raia comum de operação (decisão 3, lote D19; a infraestrutura e o SRE a chamam), com RACI (DevOps responsável, SRE consultado), entradas, saídas, perguntas e playbook; retorno da validação renomeado; `plano_de_mudanca` com o critério. `npm run guide:expected` e `relatorio:fluxos` conferidos. _DO7_
 - [ ] D8. Critério de repositório escrito no contrato de conteúdo, campos na linha de tabela e conferência dos 47. _DO6_
-- [ ] D9. Aviso de porte e "Quando NÃO utilizar" de modelo; reescrita das notas de CI/CD, IaC, contêineres, registro e segredos. _DO5_
+- [x] D9. Aviso de porte e "Quando NÃO utilizar" de modelo; reescrita das notas de CI/CD, IaC, contêineres, registro e segredos. _DO5_ Em 2026-12-29: 14 notas ganharam motivos próprios e o check `estilo` recusa a volta do texto de modelo nas cinco categorias. O aviso de porte entrou em 2026-12-31, porque o vocabulário único (P6) já estava pronto: o check `estilo` conta as ferramentas de DevOps com todos os portes (17 nesta data) e não falha. As categorias de registro de artefatos entram com a D2.
 - [ ] D10. `npm run validate`, `npm run test:area -- conteudo` e `npm run test:area -- flows` verdes; painel do fluxo de infraestrutura conferido no navegador. _todos_
 
 D4 e D5 independem das outras. D7 usa a técnica de D6. D9 espera a decisão 5, já respondida em 2026-12-05 (começa pelas categorias de DevOps). Os planos de preço das ferramentas novas seguem as unidades da spec `precos-revisao-dos-mecanismos` se ela entrar antes.
+
+## Notas da execução (2026-12-29)
+
+- **D4:** o Drone já era uma linha só e o check `duplicates` já comparava a URL (`correcoes-da-avaliacao`, D24). Faltava o id do Flux, que virou `flux-cd` (`flux` já é outro id travado). Linha de tabela não tem página própria, então não há redirecionamento.
+- **D5:** só quem declara a categoria aparece na página e nos grupos de preço. Conferido antes: toda nota de ferramenta declara ao menos uma categoria, e nenhuma página fica vazia.
+- **D6:** as técnicas `tec_gitops` e `tec_deteccao_de_drift` estão prontas. A stack `entrega_continua_gitops` espera a decisão 1, porque um dos seus lugares é o registro de artefatos.
+- **D7:** a conferência é a raia `inf_ver`, entre a implantação e o monitoramento. O drift é a raia comum `com_drf`, chamada pela infraestrutura e pela sustentação de produto, que é onde o SRE opera.
+- **Retorno renomeado:** `com_mon` devolve `mudanca_validada` para todas as demandas. O retorno `feature_validada` continua só no fim da própria feature.
 
 ## Fora do escopo
 

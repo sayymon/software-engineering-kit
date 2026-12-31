@@ -2,6 +2,10 @@
 id: confiabilidade_e_dr
 tipo: abordagem
 nome: Confiabilidade e recuperação de desastre
+glossario: true
+aliases:
+  - "RTO"
+  - "RPO"
 descricao: Definir o nível de serviço, preparar a falha e provar que o sistema volta dentro do tempo e da perda de dado aceitos.
 exemplo: Um serviço com objetivo de 99,9% mantém margem de erro, ensaia a queda de uma região e mede o tempo real de retorno.
 quando_usar:
@@ -12,7 +16,6 @@ quando_evitar:
   - Como promessa de disponibilidade sem medir e sem orçamento
   - Para justificar redundância cara em serviço interno de baixo impacto
 status: rascunho
-publico: false
 fonte_ids:
   - google_sre
   - nist_800_34

@@ -5,7 +5,6 @@ demandas:
   nome: Criação de unidade
   descricao: "Criar uma área na organização: justificar, desenhar, implantar e revisar o mandato."
   sigla: cun
-  publico: false
   estrategia_de_branch:
     porque: 'A criação de unidade não tem código próprio: o mandato, o desenho e o plano de implantação vivem versionados, e cada revisão do mandato é uma versão.'
     passos:
@@ -35,7 +34,6 @@ artefatos:
   tipo: documento
   subtipo: especificacao
   status: rascunho
-  publico: false
 - id: desenho_da_unidade
   nome: Desenho da unidade
   descricao: Os times agrupados pelos fluxos de valor, a liderança e quem decide o quê, as interfaces com as unidades vizinhas e o orçamento
@@ -44,7 +42,6 @@ artefatos:
   tipo: documento
   subtipo: especificacao
   status: rascunho
-  publico: false
 - id: plano_de_implantacao
   nome: Plano de implantação da unidade
   descricao: A ordem das mudanças (liderança, times, acessos, custos, ritos), a comunicação a cada área afetada e o que não pode parar durante a mudança
@@ -53,7 +50,6 @@ artefatos:
   tipo: documento
   subtipo: plano
   status: rascunho
-  publico: false
 - id: revisao_do_mandato
   nome: Revisão do mandato da unidade
   descricao: Os resultados da unidade contra o mandato depois de um ciclo, o fluxo entre os times, o que a estrutura nova atrapalha e os ajustes propostos
@@ -62,7 +58,6 @@ artefatos:
   tipo: documento
   subtipo: relatorio
   status: rascunho
-  publico: false
 raias:
 - id: cun_orq
   nome: 'Orquestração: criação de unidade'
@@ -70,22 +65,16 @@ raias:
   responsabilidade: Criar uma estrutura organizacional (departamento, área, business unit ou tribo) com mandato claro, desenhá-la, implantá-la e rever se ela cumpre o mandato
   cor: '#607D8B'
   orquestradora: true
-  status: rascunho
-  publico: false
 - id: cun_jus
   nome: Justificativa da unidade
   demanda: criacao_de_unidade
   responsabilidade: Definir o mandato, o tipo de unidade e os resultados, e decidir se a unidade é necessária
   cor: '#332288'
-  status: rascunho
-  publico: false
 - id: cun_des
   nome: Desenho da unidade
   demanda: criacao_de_unidade
   responsabilidade: Agrupar os times, definir a liderança, as interfaces e o orçamento, e conferir que o desenho cobre o mandato
   cor: '#117733'
-  status: rascunho
-  publico: false
   entradas:
   - mandato_da_unidade
   - tipo_de_unidade
@@ -94,8 +83,6 @@ raias:
   demanda: criacao_de_unidade
   responsabilidade: Nomear a liderança, mover e formar os times, ajustar acessos e custos, comunicar e instalar os ritos
   cor: '#CC6677'
-  status: rascunho
-  publico: false
   entradas:
   - mandato_da_unidade
   - desenho_da_unidade
@@ -104,8 +91,6 @@ raias:
   demanda: criacao_de_unidade
   responsabilidade: Depois de um ciclo, comparar os resultados com o mandato e ajustar a estrutura, o mandato ou o orçamento
   cor: '#DDAA33'
-  status: rascunho
-  publico: false
   entradas:
   - mandato_da_unidade
   - desenho_da_unidade
@@ -121,8 +106,6 @@ decisoes:
     condicao: ''
   estado: {}
   playbook: pb_cun_orq_s0
-  status: rascunho
-  publico: false
 - id: cun_orq_c1
   raia: cun_orq
   tipo: chamada
@@ -136,8 +119,6 @@ decisoes:
     condicao: unidade_nao_necessaria
   estado: {}
   playbook: pb_cun_orq_c1
-  status: rascunho
-  publico: false
 - id: cun_orq_c2
   raia: cun_orq
   tipo: chamada
@@ -153,8 +134,6 @@ decisoes:
   entradas:
   - mandato_da_unidade
   playbook: pb_cun_orq_c2
-  status: rascunho
-  publico: false
 - id: cun_orq_c3
   raia: cun_orq
   tipo: chamada
@@ -171,8 +150,6 @@ decisoes:
   - mandato_da_unidade
   - desenho_da_unidade
   playbook: pb_cun_orq_c3
-  status: rascunho
-  publico: false
 - id: cun_orq_c4
   raia: cun_orq
   tipo: chamada
@@ -190,8 +167,6 @@ decisoes:
   - desenho_da_unidade
   - plano_de_implantacao
   playbook: pb_cun_orq_c4
-  status: rascunho
-  publico: false
 - id: cun_orq_e1
   raia: cun_orq
   tipo: fim
@@ -203,8 +178,6 @@ decisoes:
   entradas:
   - revisao_do_mandato
   playbook: pb_cun_orq_e1
-  status: rascunho
-  publico: false
 - id: cun_orq_e2
   raia: cun_orq
   tipo: fim
@@ -216,8 +189,6 @@ decisoes:
   entradas:
   - mandato_da_unidade
   playbook: pb_cun_orq_e2
-  status: rascunho
-  publico: false
 - id: cun_jus_s0
   raia: cun_jus
   tipo: inicio
@@ -228,8 +199,6 @@ decisoes:
     condicao: ''
   estado: {}
   playbook: pb_cun_jus_s0
-  status: rascunho
-  publico: false
 - id: cun_jus_t1
   raia: cun_jus
   tipo: tarefa
@@ -258,7 +227,6 @@ decisoes:
       uso: recomendada
       porque: a unidade desenhada em volta de um domínio de negócio toma suas decisões sem pedir licença a cada passo
     exemplo: 'Domínio de pagamentos: conversão e custo de processar. Antifraude é outro domínio e fica com Risco.'
-    status: rascunho
   - id: cun_jus_t1_st2
     categorias_ferramenta:
     - cf_base_de_conhecimento
@@ -276,10 +244,7 @@ decisoes:
       uso: recomendada
       porque: uma business unit responde por receita e custo, uma área por um resultado; o caso diz se a autonomia a mais vale o custo de gestão
     exemplo: 'Área, e não business unit: pagamentos não tem receita própria, responde por conversão e custo.'
-    status: rascunho
   playbook: pb_cun_jus_t1
-  status: rascunho
-  publico: false
 - id: cun_jus_t2
   raia: cun_jus
   tipo: tarefa
@@ -310,7 +275,6 @@ decisoes:
       uso: recomendada
       porque: resultado medido diz na revisão se a unidade cumpre o mandato
     exemplo: Conversão de 82% para 87% e custo por transação 20% menor em um ano.
-    status: rascunho
   - id: cun_jus_t2_st2
     categorias_ferramenta:
     - cf_comunicacao_da_equipe
@@ -327,10 +291,7 @@ decisoes:
       uso: recomendada
       porque: quem perde times, orçamento ou decisões para a unidade nova precisa estar na conversa antes da implantação
     exemplo: Checkout cede dois times, Finanças perde a conciliação automática, Risco ganha uma interface nova.
-    status: rascunho
   playbook: pb_cun_jus_t2
-  status: rascunho
-  publico: false
 - id: cun_jus_g1
   raia: cun_jus
   tipo: bifurcacao
@@ -350,8 +311,6 @@ decisoes:
   - pm
   aprova: stakeholder
   playbook: pb_cun_jus_g1
-  status: rascunho
-  publico: false
 - id: cun_jus_e1
   raia: cun_jus
   tipo: fim
@@ -363,8 +322,6 @@ decisoes:
   saidas:
   - mandato_da_unidade
   playbook: pb_cun_jus_e1
-  status: rascunho
-  publico: false
 - id: cun_jus_e2
   raia: cun_jus
   tipo: fim
@@ -376,8 +333,6 @@ decisoes:
   saidas:
   - mandato_da_unidade
   playbook: pb_cun_jus_e2
-  status: rascunho
-  publico: false
 - id: cun_des_s0
   raia: cun_des
   tipo: inicio
@@ -388,8 +343,6 @@ decisoes:
     condicao: ''
   estado: {}
   playbook: pb_cun_des_s0
-  status: rascunho
-  publico: false
 - id: cun_des_t1
   raia: cun_des
   tipo: tarefa
@@ -422,7 +375,6 @@ decisoes:
       uso: recomendada
       porque: times agrupados pelo fluxo de valor dependem menos uns dos outros e entregam sem coordenação a cada passo
     exemplo: 'Checkout, carteira e conciliação: cada um entrega sozinho; a única dependência interna é o cadastro de cartões, que fica com a carteira.'
-    status: rascunho
   - id: cun_des_t1_st2
     categorias_ferramenta:
     - cf_rastreio_de_tarefas
@@ -440,10 +392,7 @@ decisoes:
       uso: recomendada
       porque: a matriz mostra quem lidera cada time e onde falta liderança antes de anunciar a unidade
     exemplo: Gerente de engenharia e PM líder para a área; um tech lead por time; a conciliação ainda sem tech lead.
-    status: rascunho
   playbook: pb_cun_des_t1
-  status: rascunho
-  publico: false
 - id: cun_des_t2
   raia: cun_des
   tipo: tarefa
@@ -475,7 +424,6 @@ decisoes:
       uso: recomendada
       porque: o mapa de contextos mostra a relação com cada unidade vizinha e quem se adapta a quem
     exemplo: 'Risco é fornecedor: responde a consultas em 200 ms. Finanças é cliente: recebe o arquivo de conciliação diário.'
-    status: rascunho
   - id: cun_des_t2_st2
     categorias_ferramenta:
     - cf_custos_de_nuvem
@@ -493,10 +441,7 @@ decisoes:
       uso: recomendada
       porque: o custo total da unidade, com o que ela herda dos times, mostra o orçamento real que o patrocinador aprova
     exemplo: 18 pessoas, a nuvem atual dos três times e uma contratação de tech lead.
-    status: rascunho
   playbook: pb_cun_des_t2
-  status: rascunho
-  publico: false
 - id: cun_des_g1
   raia: cun_des
   tipo: bifurcacao
@@ -517,8 +462,6 @@ decisoes:
   - arquiteto
   aprova: stakeholder
   playbook: pb_cun_des_g1
-  status: rascunho
-  publico: false
 - id: cun_des_e1
   raia: cun_des
   tipo: fim
@@ -530,8 +473,6 @@ decisoes:
   saidas:
   - desenho_da_unidade
   playbook: pb_cun_des_e1
-  status: rascunho
-  publico: false
 - id: cun_des_e2
   raia: cun_des
   tipo: fim
@@ -543,8 +484,6 @@ decisoes:
   saidas:
   - desenho_da_unidade
   playbook: pb_cun_des_e2
-  status: rascunho
-  publico: false
 - id: cun_imp_s0
   raia: cun_imp
   tipo: inicio
@@ -555,8 +494,6 @@ decisoes:
     condicao: ''
   estado: {}
   playbook: pb_cun_imp_s0
-  status: rascunho
-  publico: false
 - id: cun_imp_t1
   raia: cun_imp
   tipo: tarefa
@@ -593,7 +530,6 @@ decisoes:
       uso: recomendada
       porque: a sequência no tempo mostra quando cada time muda e protege as entregas que estão no meio
     exemplo: 'Semana 1: liderança. Semanas 2 a 4: um time por semana. Semana 5: primeiro planejamento conjunto.'
-    status: rascunho
   - id: cun_imp_t1_st2
     categorias_ferramenta:
     - cf_seguranca_da_nuvem
@@ -610,10 +546,7 @@ decisoes:
       uso: recomendada
       porque: a mudança de estrutura é a hora de revogar o acesso que ficou para trás e dar só o que a nova unidade precisa
     exemplo: Grupos de acesso da área criados; acessos antigos de checkout revogados; custos de nuvem com a etiqueta da área.
-    status: rascunho
   playbook: pb_cun_imp_t1
-  status: rascunho
-  publico: false
 - id: cun_imp_t2
   raia: cun_imp
   tipo: tarefa
@@ -646,7 +579,6 @@ decisoes:
       uso: recomendada
       porque: cada área afetada ouve o que muda para ela antes do anúncio geral
     exemplo: 'Checkout: dois times saem na semana 2. Finanças: o arquivo de conciliação passa a vir da área. Risco: nova interface de consulta.'
-    status: rascunho
   - id: cun_imp_t2_st2
     categorias_ferramenta:
     - cf_comunicacao_da_equipe
@@ -663,10 +595,7 @@ decisoes:
       uso: recomendada
       porque: os ritos dão à unidade um lugar para ver o resultado junto e corrigir a estrutura com quem trabalha nela
     exemplo: Planejamento conjunto trimestral, revisão mensal dos resultados e retrospectiva da área a cada trimestre.
-    status: rascunho
   playbook: pb_cun_imp_t2
-  status: rascunho
-  publico: false
 - id: cun_imp_g1
   raia: cun_imp
   tipo: bifurcacao
@@ -685,8 +614,6 @@ decisoes:
   - tech_lead
   aprova: gerente_de_engenharia
   playbook: pb_cun_imp_g1
-  status: rascunho
-  publico: false
 - id: cun_imp_e1
   raia: cun_imp
   tipo: fim
@@ -698,8 +625,6 @@ decisoes:
   saidas:
   - plano_de_implantacao
   playbook: pb_cun_imp_e1
-  status: rascunho
-  publico: false
 - id: cun_imp_e2
   raia: cun_imp
   tipo: fim
@@ -711,8 +636,6 @@ decisoes:
   saidas:
   - plano_de_implantacao
   playbook: pb_cun_imp_e2
-  status: rascunho
-  publico: false
 - id: cun_rev_s0
   raia: cun_rev
   tipo: inicio
@@ -723,8 +646,6 @@ decisoes:
     condicao: ''
   estado: {}
   playbook: pb_cun_rev_s0
-  status: rascunho
-  publico: false
 - id: cun_rev_t1
   raia: cun_rev
   tipo: tarefa
@@ -756,7 +677,6 @@ decisoes:
       uso: recomendada
       porque: os resultados do mandato dizem se a unidade existe pelo motivo certo
     exemplo: 'Seis meses: conversão em 85% (meta: 87% em um ano), custo por transação 12% menor (meta: 20%).'
-    status: rascunho
   - id: cun_rev_t1_st2
     categorias_ferramenta:
     - cf_integracao_e_entrega_continuas
@@ -773,10 +693,7 @@ decisoes:
       uso: recomendada
       porque: o fluxo mostra se a estrutura nova reduziu as esperas entre times ou criou outras
     exemplo: 'Tempo de ciclo da conciliação dobrou: toda entrega espera uma aprovação de Finanças.'
-    status: rascunho
   playbook: pb_cun_rev_t1
-  status: rascunho
-  publico: false
 - id: cun_rev_t2
   raia: cun_rev
   tipo: tarefa
@@ -808,7 +725,6 @@ decisoes:
       uso: recomendada
       porque: quem trabalha na estrutura vê o atrito que o organograma não mostra
     exemplo: 'Finanças e o time de conciliação: a aprovação diária é o maior atrito.'
-    status: rascunho
   - id: cun_rev_t2_st2
     categorias_ferramenta:
     - cf_base_de_conhecimento
@@ -826,10 +742,7 @@ decisoes:
       uso: recomendada
       porque: o ajuste com custo e ganho chega ao patrocinador como decisão, não como queixa
     exemplo: 'Levar a conciliação contábil para a área, com uma pessoa de Finanças no time: custo de uma vaga, ganho de metade do tempo de ciclo.'
-    status: rascunho
   playbook: pb_cun_rev_t2
-  status: rascunho
-  publico: false
 - id: cun_rev_g1
   raia: cun_rev
   tipo: bifurcacao
@@ -848,8 +761,6 @@ decisoes:
   apoio:
   - gerente_de_engenharia
   playbook: pb_cun_rev_g1
-  status: rascunho
-  publico: false
 - id: cun_rev_e1
   raia: cun_rev
   tipo: fim
@@ -861,8 +772,6 @@ decisoes:
   saidas:
   - revisao_do_mandato
   playbook: pb_cun_rev_e1
-  status: rascunho
-  publico: false
 - id: cun_rev_e2
   raia: cun_rev
   tipo: fim
@@ -874,42 +783,24 @@ decisoes:
   saidas:
   - revisao_do_mandato
   playbook: pb_cun_rev_e2
-  status: rascunho
-  publico: false
 playbooks:
 - id: pb_cun_orq_s0
   resumo: 'Um programa ou uma liderança precisa de uma estrutura que responda por um resultado de negócio: um departamento, uma área, uma business unit ou uma tribo. A criação define o mandato, desenha
     a unidade, implanta sem parar as entregas e só termina quando a unidade cumpre o mandato.'
-  status: rascunho
-  publico: false
 - id: pb_cun_orq_c1
   resumo: Definir o mandato, o tipo de unidade e os resultados. Se uma unidade que já existe pode assumir o mandato, a unidade nova não é criada.
-  status: rascunho
-  publico: false
 - id: pb_cun_orq_c2
   resumo: Agrupar os times, definir liderança, interfaces e orçamento. Se o desenho não cobre o mandato, o mandato volta para a justificativa.
-  status: rascunho
-  publico: false
 - id: pb_cun_orq_c3
   resumo: Nomear a liderança, mover e formar os times, comunicar e instalar os ritos. Se a implantação mostra um problema no desenho, volta para o desenho.
-  status: rascunho
-  publico: false
 - id: pb_cun_orq_c4
   resumo: Depois de um ciclo, comparar os resultados com o mandato. Mandato cumprido encerra a criação; unidade que precisa de ajuste volta para o desenho.
-  status: rascunho
-  publico: false
 - id: pb_cun_orq_e1
   resumo: 'Unidade criada: o mandato e a revisão registram a estrutura, os resultados e os ajustes feitos.'
-  status: rascunho
-  publico: false
 - id: pb_cun_orq_e2
   resumo: 'Unidade não criada: o mandato registra que unidade existente assume o resultado e por quê.'
-  status: rascunho
-  publico: false
 - id: pb_cun_jus_s0
   resumo: Início da raia Justificativa da unidade. Definir o mandato, o tipo de unidade e os resultados, e decidir se a unidade é necessária.
-  status: rascunho
-  publico: false
 - id: pb_cun_jus_t1
   exemplo: Área de Pagamentos, com conversão e custo de processar; antifraude fora.
   resumo: 'Objetivo: saber por que resultado a unidade responde, o que fica fora dela e quanta autonomia ela precisa.'
@@ -925,8 +816,6 @@ playbooks:
   tecnicas:
   - tec_ddd_estrategico
   - tec_caso_de_negocio
-  status: rascunho
-  publico: false
 - id: pb_cun_jus_t2
   exemplo: Dois resultados com prazo e três áreas afetadas mapeadas.
   resumo: 'Objetivo: medir o resultado esperado e saber quem a unidade nova afeta.'
@@ -942,25 +831,15 @@ playbooks:
   tecnicas:
   - tec_okrs
   - tec_mapa_de_interessados
-  status: rascunho
-  publico: false
 - id: pb_cun_jus_g1
   exemplo: Produto queria uma business unit; o patrocinador aprovou uma área, porque pagamentos não tem receita própria.
   resumo: Mandato que nenhuma unidade atual cobre segue para o desenho; mandato que cabe numa unidade existente vai para ela e a decisão fica registrada.
-  status: rascunho
-  publico: false
 - id: pb_cun_jus_e1
   resumo: 'Retorno «unidade necessária»: o mandato segue para o desenho.'
-  status: rascunho
-  publico: false
 - id: pb_cun_jus_e2
   resumo: 'Retorno «unidade não necessária»: o mandato registra que unidade assume e por quê.'
-  status: rascunho
-  publico: false
 - id: pb_cun_des_s0
   resumo: Início da raia Desenho da unidade. Agrupar os times, definir a liderança, as interfaces e o orçamento, e conferir que o desenho cobre o mandato.
-  status: rascunho
-  publico: false
 - id: pb_cun_des_t1
   exemplo: Três times por fluxo de valor; falta um tech lead na conciliação.
   resumo: 'Objetivo: ter times que entregam sozinhos e uma liderança com nome para cada parte.'
@@ -976,8 +855,6 @@ playbooks:
   tecnicas:
   - tec_analise_de_dependencias
   - tec_matriz_de_alocacao
-  status: rascunho
-  publico: false
 - id: pb_cun_des_t2
   exemplo: Interfaces com Risco e Finanças combinadas; orçamento de 18 pessoas e uma contratação.
   resumo: 'Objetivo: saber como a unidade conversa com as vizinhas e quanto ela custa.'
@@ -993,25 +870,15 @@ playbooks:
   tecnicas:
   - tec_ddd_estrategico
   - tec_tco
-  status: rascunho
-  publico: false
 - id: pb_cun_des_g1
   exemplo: O desenho pedia um quarto time de dados; o patrocinador aprovou com três times e dados compartilhados com Finanças no primeiro ano.
   resumo: Desenho que cobre o mandato e cabe no orçamento segue para a implantação; desenho que não cobre leva o mandato de volta à justificativa.
-  status: rascunho
-  publico: false
 - id: pb_cun_des_e1
   resumo: 'Retorno «desenho aprovado»: o desenho segue para a implantação.'
-  status: rascunho
-  publico: false
 - id: pb_cun_des_e2
   resumo: 'Retorno «rever mandato»: o desenho registra o que não cabe e por quê.'
-  status: rascunho
-  publico: false
 - id: pb_cun_imp_s0
   resumo: Início da raia Implantação da unidade. Nomear a liderança, mover e formar os times, ajustar acessos e custos, comunicar e instalar os ritos.
-  status: rascunho
-  publico: false
 - id: pb_cun_imp_t1
   exemplo: Um time por semana, acessos revisados e custos com a etiqueta da área.
   resumo: 'Objetivo: mudar a estrutura sem parar o que os times entregam e sem deixar acesso para trás.'
@@ -1027,8 +894,6 @@ playbooks:
   tecnicas:
   - tec_gantt
   - tec_menor_privilegio
-  status: rascunho
-  publico: false
 - id: pb_cun_imp_t2
   exemplo: Áreas afetadas avisadas antes do anúncio; ritos trimestrais e mensais instalados.
   resumo: 'Objetivo: todos sabem o que mudou, e a unidade tem onde olhar o resultado junto.'
@@ -1044,25 +909,15 @@ playbooks:
   tecnicas:
   - tec_mapa_de_interessados
   - tec_retrospectiva
-  status: rascunho
-  publico: false
 - id: pb_cun_imp_g1
   exemplo: A conciliação mudou sem tech lead e travou duas entregas; o gerente aprovou a implantação depois que a contratação chegou e o time voltou ao ritmo.
   resumo: Implantação concluída segue para a revisão do mandato depois de um ciclo; problema de desenho volta para o desenho.
-  status: rascunho
-  publico: false
 - id: pb_cun_imp_e1
   resumo: 'Retorno «Unidade implantada»: a unidade roda e a revisão acontece depois de um ciclo.'
-  status: rascunho
-  publico: false
 - id: pb_cun_imp_e2
   resumo: 'Retorno «rever desenho»: o plano registra o que a implantação mostrou.'
-  status: rascunho
-  publico: false
 - id: pb_cun_rev_s0
   resumo: Início da raia Revisão do mandato. Depois de um ciclo, comparar os resultados com o mandato e ajustar a estrutura, o mandato ou o orçamento.
-  status: rascunho
-  publico: false
 - id: pb_cun_rev_t1
   exemplo: Resultados no caminho, mas a conciliação espera Finanças em toda entrega.
   resumo: 'Objetivo: saber se a unidade cumpre o mandato e se a estrutura ajuda ou atrapalha o fluxo.'
@@ -1078,8 +933,6 @@ playbooks:
   tecnicas:
   - tec_okrs
   - tec_metricas_dora_e_fluxo
-  status: rascunho
-  publico: false
 - id: pb_cun_rev_t2
   exemplo: Proposta de levar a conciliação contábil para a área.
   resumo: 'Objetivo: corrigir a estrutura com quem trabalha nela, com o custo de cada ajuste.'
@@ -1095,21 +948,13 @@ playbooks:
   tecnicas:
   - tec_retrospectiva
   - tec_caso_de_negocio
-  status: rascunho
-  publico: false
 - id: pb_cun_rev_g1
   exemplo: O patrocinador viu os resultados no caminho, mas aprovou o ajuste da conciliação antes de dar a unidade por criada.
   resumo: Mandato cumprido encerra a criação; unidade que precisa de ajuste volta para o desenho com o ajuste aprovado.
-  status: rascunho
-  publico: false
 - id: pb_cun_rev_e1
   resumo: 'Retorno «mandato cumprido»: a unidade segue com os ritos e o mandato.'
-  status: rascunho
-  publico: false
 - id: pb_cun_rev_e2
   resumo: 'Retorno «ajustar unidade»: a revisão registra o ajuste aprovado.'
-  status: rascunho
-  publico: false
 celulas:
 - demanda: criacao_de_unidade
   requisito: funcional
@@ -1119,7 +964,6 @@ celulas:
   padroes: []
   estrategias: []
   categorias_ferramenta: []
-  publico: false
 - demanda: criacao_de_unidade
   requisito: nao_funcional
   perguntas_chave: []
@@ -1128,7 +972,6 @@ celulas:
   padroes: []
   estrategias: []
   categorias_ferramenta: []
-  publico: false
 - demanda: criacao_de_unidade
   requisito: restricao
   perguntas_chave: []
@@ -1137,7 +980,6 @@ celulas:
   padroes: []
   estrategias: []
   categorias_ferramenta: []
-  publico: false
 - demanda: criacao_de_unidade
   requisito: probabilistico_ia
   perguntas_chave: []
@@ -1146,7 +988,6 @@ celulas:
   padroes: []
   estrategias: []
   categorias_ferramenta: []
-  publico: false
 perguntas:
 - id: pq_cun_jus_t1_1
   responde_com:
@@ -1156,8 +997,6 @@ perguntas:
   texto: Por que resultado de negócio a unidade responde, e o que fica com outras?
   depende_de:
   - cun_jus_t1
-  status: rascunho
-  publico: false
 - id: pq_cun_jus_t1_2
   responde_com:
   - tec_caso_de_negocio
@@ -1166,8 +1005,6 @@ perguntas:
   texto: Que tipo de unidade, e com quanta autonomia?
   depende_de:
   - cun_jus_t1
-  status: rascunho
-  publico: false
 - id: pq_cun_jus_t2_1
   responde_com:
   - tec_okrs
@@ -1176,8 +1013,6 @@ perguntas:
   texto: Que resultados, e até quando, mostram que a unidade cumpre o mandato?
   depende_de:
   - cun_jus_t2
-  status: rascunho
-  publico: false
 - id: pq_cun_jus_t2_2
   responde_com:
   - tec_mapa_de_interessados
@@ -1186,8 +1021,6 @@ perguntas:
   texto: Que áreas perdem ou ganham com a unidade nova?
   depende_de:
   - cun_jus_t2
-  status: rascunho
-  publico: false
 - id: pq_cun_des_t1_1
   responde_com:
   - tec_analise_de_dependencias
@@ -1196,8 +1029,6 @@ perguntas:
   texto: Que times, agrupados por qual fluxo de valor, e com que dependências entre eles?
   depende_de:
   - cun_des_t1
-  status: rascunho
-  publico: false
 - id: pq_cun_des_t1_2
   responde_com:
   - tec_matriz_de_alocacao
@@ -1206,8 +1037,6 @@ perguntas:
   texto: Quem lidera a unidade e cada time?
   depende_de:
   - cun_des_t1
-  status: rascunho
-  publico: false
 - id: pq_cun_des_t2_1
   responde_com:
   - tec_ddd_estrategico
@@ -1216,8 +1045,6 @@ perguntas:
   texto: Como a unidade conversa com cada vizinha, e quem se adapta a quem?
   depende_de:
   - cun_des_t2
-  status: rascunho
-  publico: false
 - id: pq_cun_des_t2_2
   responde_com:
   - tec_tco
@@ -1226,8 +1053,6 @@ perguntas:
   texto: Quanto a unidade custa, com pessoas, ferramentas e nuvem?
   depende_de:
   - cun_des_t2
-  status: rascunho
-  publico: false
 - id: pq_cun_imp_t1_1
   responde_com:
   - tec_gantt
@@ -1236,8 +1061,6 @@ perguntas:
   texto: Em que ordem a liderança e os times mudam, sem parar as entregas?
   depende_de:
   - cun_imp_t1
-  status: rascunho
-  publico: false
 - id: pq_cun_imp_t1_2
   responde_com:
   - tec_menor_privilegio
@@ -1246,8 +1069,6 @@ perguntas:
   texto: Que acessos e custos mudam com a estrutura nova?
   depende_de:
   - cun_imp_t1
-  status: rascunho
-  publico: false
 - id: pq_cun_imp_t2_1
   responde_com:
   - tec_mapa_de_interessados
@@ -1256,8 +1077,6 @@ perguntas:
   texto: O que muda para cada área afetada, e quem avisa?
   depende_de:
   - cun_imp_t2
-  status: rascunho
-  publico: false
 - id: pq_cun_imp_t2_2
   responde_com:
   - tec_retrospectiva
@@ -1266,8 +1085,6 @@ perguntas:
   texto: Que ritos a unidade tem, e o que cada um decide?
   depende_de:
   - cun_imp_t2
-  status: rascunho
-  publico: false
 - id: pq_cun_rev_t1_1
   responde_com:
   - tec_okrs
@@ -1276,8 +1093,6 @@ perguntas:
   texto: A unidade está cumprindo o mandato?
   depende_de:
   - cun_rev_t1
-  status: rascunho
-  publico: false
 - id: pq_cun_rev_t1_2
   responde_com:
   - tec_metricas_dora_e_fluxo
@@ -1286,8 +1101,6 @@ perguntas:
   texto: A estrutura nova reduziu ou criou esperas entre os times?
   depende_de:
   - cun_rev_t1
-  status: rascunho
-  publico: false
 - id: pq_cun_rev_t2_1
   responde_com:
   - tec_retrospectiva
@@ -1296,8 +1109,6 @@ perguntas:
   texto: O que a estrutura nova atrapalha, segundo quem trabalha nela?
   depende_de:
   - cun_rev_t2
-  status: rascunho
-  publico: false
 - id: pq_cun_rev_t2_2
   responde_com:
   - tec_caso_de_negocio
@@ -1306,5 +1117,3 @@ perguntas:
   texto: Que ajuste resolve, a que custo?
   depende_de:
   - cun_rev_t2
-  status: rascunho
-  publico: false

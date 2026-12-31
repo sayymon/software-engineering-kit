@@ -26,7 +26,7 @@ plataformas:
 linguagens:
   - typescript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -59,7 +59,7 @@ CRM open source moderno, alternativa ao [[salesforce|Salesforce]].
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, android, ios, self-hosted
 - **Linguagens:** typescript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

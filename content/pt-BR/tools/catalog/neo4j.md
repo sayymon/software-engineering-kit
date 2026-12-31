@@ -36,7 +36,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -76,7 +76,7 @@ destaques:
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli, self-hosted, cloud
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** dados-analytics
 ## Restrições e Especificações
 - a edição Community é GPLv3; recursos de cluster e segurança avançada ficam na edição Enterprise (preço não verificado)

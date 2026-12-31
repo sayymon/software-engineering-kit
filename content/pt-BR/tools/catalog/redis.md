@@ -37,7 +37,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -74,7 +74,7 @@ Armazenamento em memória para cache, filas leves e estruturas de dados.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cloud, self-hosted, linux, cli
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

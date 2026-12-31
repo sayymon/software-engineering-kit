@@ -73,6 +73,9 @@ export function llmsTxt(pt: Ctx, en: Ctx | undefined, e: LlmsEntrada): string {
     `- \`${api(pt, 'index.json')}\` lists every id with type, name, description, page url and \`fonte\`, the source path in the repository: https://raw.githubusercontent.com/${e.repo}/${e.tag}/<fonte>`,
     `- \`${api(pt, 'graph.json')}\` has the relations between ids, and \`api/flows/<id>.json\` has a flow with lanes, steps, key questions, RACI, artifacts and gates.`,
   );
+  linhas.push(
+    `- \`${api(pt, 'ai/modelos.json')}\` compares AI models: price, context, measured latency and benchmarks, with the independent results marked apart from vendor claims. The page is ${abs(pt.href('ai/models/compare'))}. null means not verified.`,
+  );
   if (en) linhas.push(`- English: \`${api(en, 'index.json')}\` (same ids; notes without translation keep the pt-BR text and say \`fallback: true\`).`);
   linhas.push('- The contract of every JSON file is in `docs/arquitetura/api.md` and `schema/api/` of the repository.');
   linhas.push('', '## Demand flows', '');

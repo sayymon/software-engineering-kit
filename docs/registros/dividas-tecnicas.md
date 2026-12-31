@@ -6,6 +6,36 @@ Prioridade: **alta** atrapalha o trabalho diário ou pode esconder defeito; **m�
 
 ## Abertas
 
+### DT-46 · Fluidez do 3D não medida num celular real
+- **Prioridade:** média
+- **Observado em:** 2026-12-30, no fechamento da spec `variantes-e-fluxos-3d`
+- **Evidência:** os testes simulam a tela e o toque do celular no computador, com o WebGL por software. O 3D é o padrão das demandas desde a 2.19.0, e ninguém mediu os quadros por segundo num aparelho.
+- **Proposta:** o dono abre a feature num celular e observa a fluidez. Se travar, a tela estreita passa a abrir no 2D.
+
+### DT-47 · Um teste do `sek-mcp` falha de vez em quando com a máquina ocupada
+- **Prioridade:** baixa
+- **Observado em:** 2026-12-30, ao juntar a `main` na branch do plugin
+- **Evidência:** em `tests/mcp/feedback.test.ts`, o teste "suggest com kind step pede o alvo e recusa o que não existe" recebeu "GitHub is not reachable" do servidor local de teste. Foi uma falha em 295 testes, com a validação e o Biome rodando ao mesmo tempo. Sozinho, o arquivo passou 3 de 3 vezes. A causa não foi confirmada: `download`, em `mcp/src/network.ts`, troca qualquer erro de rede pela mesma mensagem.
+- **Proposta:** mostrar o erro original no teste e confirmar a causa. A primeira suspeita é uma conexão reaproveitada que o servidor de `tests/mcp/github-falso.ts` já fechou.
+
+### DT-45 · `npm run mcp:local` falha no Windows
+- **Prioridade:** baixa
+- **Observado em:** 2026-12-30, ao testar a ferramenta `feedback` com o conteúdo real
+- **Evidência:** `tools/mcp/local.ts` chama `execFileSync('npm', …)`, e no Windows isso dá `spawnSync npm ENOENT`. O cache é preparado, mas o pacote não é compilado, e um `mcp/dist` antigo continua valendo sem aviso.
+- **Proposta:** chamar o npm de um jeito que funcione no Windows, ou compilar pelo `tsc` direto. Até lá, rodar `npm run build -w mcp` depois.
+
+### DT-44 · Aviso ao cliente não tem destinatário próprio
+- **Prioridade:** baixa
+- **Observado em:** 2026-12-29, área de suporte da spec `lacunas-por-papel`
+- **Evidência:** `destinatarios` em `schema/flows.schema.json` só aceita papéis. `resposta_ao_relator` vai para o cliente, mas registra `[suporte]`, que é quem envia.
+- **Proposta:** um campo para público externo (cliente, autoridade), usado também pela notificação formal do incidente.
+
+### DT-42 · Ameaças gravadas como padrão
+- **Prioridade:** média
+- **Observado em:** 2026-12-29, área de arquitetura da spec `lacunas-por-papel`
+- **Evidência:** 24 notas com `tipo: padrao` e `familia: distribuido-arquitetura` são ameaças ou listas de risco (`worm`, `injection`, `owasp_top_10_2025` e outras em `content/pt-BR/fundamentals/patterns`). Elas não têm problema, `tradeoffs` nem `sinais`, então nunca cumprem o critério editorial de padrão, e o critério não pode cobrar `sinais` da família.
+- **Proposta:** dar a elas um tipo próprio (`ameaca`) ou uma família separada, na área de segurança da mesma spec, e então cobrar `tradeoffs` e `sinais` de todo padrão de arquitetura.
+
 ### DT-40 · O dependency-cruiser não aceita o TypeScript 7.0
 - **Prioridade:** média
 - **Observado em:** 2026-12-24
@@ -172,6 +202,13 @@ Prioridade: **alta** atrapalha o trabalho diário ou pode esconder defeito; **m�
   - lista da categoria só pelo campo `categorias`, com os outros links sob "Citada em".
 
 ## Pagas
+
+### DT-43 · Manutenção e migração não passam pelos testes de segurança
+- **Prioridade:** média
+- **Observado em:** 2026-12-29, área de segurança da spec `lacunas-por-papel`
+- **Evidência:** `content/guide/demandas/chore.yaml` e `migracao.yaml` não chamam a raia `com_seg`. Atualizar dependência é uma manutenção típica, e a análise de dependências só aparece no pipeline preparado em outra demanda. Feature, bug, infraestrutura e segurança já chamam a raia.
+- **Proposta:** decisão 7 de `areas/seguranca.md`: chamar `com_seg` nas duas demandas, ou só a parte de código, dependências e segredos na manutenção.
+- **Paga em:** 2026-12-30, branch `feat/categorias-de-seguranca`. As duas demandas perguntam se a mudança mexe em dependência, acesso ou dado e, se sim, chamam `com_seg` (D64).
 
 ### DT-41 · Sessões simultâneas do `sek-mcp` falham com o cache vazio
 - **Prioridade:** alta

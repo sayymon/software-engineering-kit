@@ -8,27 +8,19 @@ descricao: Garante que uma classe tenha uma única instância e fornece um ponto
 fonte_ids:
   - gof_singleton
   - book_gof
-exemplo: Em Spring, os beans têm escopo singleton por padrão e uma única instância atende a aplicação.
+exemplo: A classe de configuração tem construtor privado e um método estático que cria a instância na primeira chamada e devolve sempre a mesma.
 quando_usar:
-  - Recursos compartilhados únicos por processo
-  - Objetos caros de criar que todos reutilizam
-  - Contêineres de injeção de dependência gerenciam o escopo singleton
+  - A própria classe precisa garantir que só exista uma instância no processo
+  - Um recurso compartilhado, caro de criar, precisa de um ponto de acesso único e não há injeção de dependência
 quando_evitar:
   - Quando o estado global dificulta testes e paralelismo
-  - Quando uma instância injetada resolve sem acesso global
-status: revisado
-publico: false
+  - "Quando há contêiner de injeção de dependência: ele cria uma instância só e a entrega a quem precisa, sem que a classe controle isso nem haja acesso global"
+status: rascunho
 fontes:
   - id: gof_singleton
     tipo: artigo
     titulo: Singleton (refactoring.guru)
     link: https://refactoring.guru/design-patterns/singleton
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_gof
-    tipo: livro
-    titulo: "Design Patterns: Elements of Reusable Object-Oriented Software (Gamma, Helm, Johnson, Vlissides)"
-    link: https://www.pearson.com/en-us/subject-catalog/p/design-patterns-elements-of-reusable-object-oriented-software/P200000009480
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
@@ -40,7 +32,7 @@ tradeoffs:
   - "Ganha: instância e acesso controlados; paga: estado global oculto que complica testes"
   - "Ganha: economia de recursos; paga: acoplamento e dificuldade em ambientes concorrentes ou com vários processos"
 consequencias:
-  - Prefira o escopo singleton do contêiner de DI ao Singleton clássico
+  - "Escopo único de um contêiner de injeção é outra coisa: a instância é única por contêiner, e a classe continua comum e fácil de testar"
   - Em ambientes distribuídos, singleton vale por processo, não por cluster
 padroes:
   - "[[abstract_factory|Abstract Factory (GoF)]]"
@@ -54,7 +46,7 @@ casosDeUso:
   - "[[depuracao_e_correcao_de_bugs|Depuração e correção de bugs]]"
 variacoes: []
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2026-12-30
 tags:
   - padrao
 ---

@@ -135,6 +135,8 @@ export function ligarPrimeiraMencao(texto: string, idx: Map<string, Termo>, ja: 
 
 ## 4. Interface
 
+Ajuste na implementação (2026-12-29): a dica das letras abre no próprio painel, por botão, sem `popover`. No meio do texto só viram link as siglas, os nomes de duas palavras ou mais e o jargão listado em `lib/common/glossario/index.ts`; as palavras comuns ligadas em todo parágrafo atrapalhariam a leitura. A regra 4 do check segue o mesmo critério e também cobra o rótulo que é um termo inteiro. A base da catraca guarda a lista das siglas.
+
 - `site/src/common/i18n/termos.ts`: `export const TERMOS: Record<string, string>` (chave de i18n para id) e `export const SEM_TERMO: Record<string, string>` (chave para motivo, por exemplo `"home.scene.apresentacao": "texto de cena"`).
 - Render do servidor: um helper `rotulo(ctx, chave)` devolve o texto com link quando a chave está em `TERMOS`. Os pontos de troca são os cabeçalhos de coluna e de seção de `site/src/flows/render/`, os selos de tipo de `site/src/common/render/entity.ts` e a legenda do diagrama.
 - Painel da tarefa (`site/src/flows/client/modal-conteudo.ts`): as letras R, A, C e I viram `<button aria-expanded>` que abre a dica com a `descricao` de `matriz_raci` e o link. A dica usa o atributo `popover` do HTML com fallback para `<details>` (suporte do `popover` nos navegadores: não verificado nesta spec, conferir na tarefa 5 com a matriz de navegadores do projeto). A legenda do diagrama segue o mesmo componente.

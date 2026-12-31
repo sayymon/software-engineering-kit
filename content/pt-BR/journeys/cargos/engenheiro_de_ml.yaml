@@ -3,7 +3,6 @@ id: engenheiro_de_ml
 tipo: cargo
 nome: Engenheiro de machine learning
 descricao: 'Leva modelos para produção: treino, avaliação, servir e monitorar.'
-publico: false
 trilha: ia
 nomesDeMercado:
 - Engenheiro de machine learning

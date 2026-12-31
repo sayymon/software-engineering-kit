@@ -26,7 +26,7 @@ linguagens:
   - javascript
   - typescript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -70,7 +70,7 @@ Linter plugável para [[javascript|JavaScript]] e JSX que analisa o código esta
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** javascript, typescript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** desenvolvimento-software
 ## Restrições e Especificações
 - sem restrições relevantes registradas

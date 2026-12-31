@@ -6,15 +6,16 @@ descricao: Verifica controles e regressões com testes proporcionais ao risco e 
 fonte_ids:
   - owasp_asvs
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
-fontes:
-  - id: owasp_asvs
-    tipo: artigo
-    titulo: OWASP Application Security Verification Standard
-    link: https://owasp.org/www-project-application-security-verification-standard/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-28
+tradeoffs:
+  - "Ganha: falha encontrada antes de publicar; paga: tempo no pipeline e triagem de falso positivo"
+  - "Ganha: cobertura contínua de erro conhecido; paga: não substitui revisão nem teste por pessoa"
+sinais:
+  compensa:
+    - "O código publica com frequência"
+    - "A mesma falha já voltou depois de corrigida"
+  nao_compensa:
+    - "Os achados atuais não são tratados: mais uma varredura só aumenta a fila"
 dataVerificacao: 2026-11-28
 tags:
   - categoria:defesa

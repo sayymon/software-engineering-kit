@@ -7,8 +7,9 @@ import { idDoGuiaDoPapel } from '@lib/common/papel';
 import { renderArea } from '../../common/render/areas';
 import { type Html, html, juntar } from '../../common/render/html';
 import { NAO_VERIFICADO } from '@lib/common/verificacao';
-import { NIVEIS_DE_CARGO, TRILHAS_DE_CARGO } from '@lib/kit';
+import { MODALIDADES_DE_FORMACAO, NIVEIS_DE_CARGO, NIVEIS_DE_FORMACAO, TRILHAS_DE_CARGO } from '@lib/kit';
 import { rotaDaTrilha } from './carreira';
+import { itemDeCompetencia, nomeDoCodigo, prontoQuando } from './notas';
 import { type Ctx, anchor, dl, inline, label, linkList, section, val } from '../../common/render/util';
 
 type RegraInvestimento = Array<{ camada: string; regra: string }>;
@@ -33,7 +34,7 @@ function textoDeBusca(d: Record<string, unknown>): string {
   for (const a of Array.isArray(d.nomesDeMercado) ? (d.nomesDeMercado as unknown[]) : []) partes.push(String(a));
   for (const e of Array.isArray(d.etapas) ? (d.etapas as Array<Record<string, unknown>>) : []) partes.push(String(e.titulo ?? ''), String(e.descricao ?? ''));
   for (const i of Array.isArray(d.itens) ? (d.itens as Array<Record<string, unknown>>) : []) partes.push(String(i.nome ?? ''), String(i.detalhe ?? ''));
-  for (const k of ['estudo', 'oQueComprova', 'paraQuem']) if (d[k]) partes.push(String(d[k]));
+  for (const k of ['estudo', 'oQueComprova', 'oQueEstuda', 'paraQuem']) if (d[k]) partes.push(String(d[k]));
   // A [[id|label]] inside the text is searched by its label, never by the markup.
   return normalizarTexto(replaceWikilinks(partes.join('\n'), (l) => l.label ?? l.id));
 }
@@ -132,7 +133,7 @@ export function renderJourneys(ctx: Ctx): Html {
       (e) =>
         html`<li><strong>${String(e.titulo)}</strong>${e.descricao ? html`<p>${inline(ctx, String(e.descricao))}</p>` : null}${
           Array.isArray(e.itens) && e.itens.length > 0 && linkList(ctx, e.itens)
-        }</li>`,
+        }${prontoQuando(ctx, e)}</li>`,
     );
     return html`<article class="variant jornada-card" data-jornadas-item data-tipo="jornada" data-papeis="${papeisDe(d)}" data-q="${textoDeBusca(d)}"><h3>${anchor(ctx, j)}</h3>${
       d.descricao ? html`<p>${inline(ctx, String(d.descricao))}</p>` : null
@@ -153,24 +154,11 @@ export function renderJourneys(ctx: Ctx): Html {
       [label(ctx, 'estudo'), d.estudo ? inline(ctx, String(d.estudo)) : html``],
     ])}${
       itens.length > 0 &&
-      html`<details class="jornada-mais"><summary>${label(ctx, 'itens')} <span class="count">${itens.length}</span></summary><ul class="links">${itens.map(
-        (i) => html`<li><strong>${String(i.nome)}</strong>${i.detalhe && html`: ${i.detalhe}`}</li>`,
-      )}</ul></details>`
+      html`<details class="jornada-mais"><summary>${label(ctx, 'itens')} <span class="count">${itens.length}</span></summary><ul class="links">${itens.map((i) => itemDeCompetencia(ctx, i))}</ul></details>`
     }${relDaEntidade(ctx, d, 'habilidades')}${relDaEntidade(ctx, d, 'certificacoes')}</article>`;
   });
 
   const citadas = new Map(certificacoes.map((c) => [c.id, citadasPor(ctx, c)]));
-  // Today no journey or competency cites a certification (the explicit relation fields are a future specification):
-  // the page says so instead of inventing links, and the note disappears on its own when the content declares them.
-  const semRelacoes = certificacoes.every((c) => (citadas.get(c.id) ?? []).length === 0);
-  const notaPendencia =
-    semRelacoes &&
-    html`<p class="muted">${tx(
-      ctx,
-      'jornadas.relFuturas',
-      'Nenhuma certificação é citada por uma jornada ou competência hoje: as ligações explícitas entre elas ainda não foram declaradas no conteúdo (relação futura), por isso todas aparecem com o marcador abaixo.',
-      'No certification is cited by a journey or competency today: the explicit links between them are not declared in the content yet (future relation), so all of them show the marker below.',
-    )}</p>`;
   const certHtml = certificacoes.map((c) => {
     const d = c.entity.data;
     const quem = citadas.get(c.id) ?? [];
@@ -194,6 +182,33 @@ export function renderJourneys(ctx: Ctx): Html {
     }</li>`;
   });
 
+  const formacoes = ctx.index.ofTipo('formacao').sort((a, b) => a.nome.localeCompare(b.nome, ctx.locale));
+  const modalidadesDe = (p: Page): string[] => (Array.isArray(p.entity.data.modalidade) ? (p.entity.data.modalidade as string[]) : []);
+  const formacaoHtml = NIVEIS_DE_FORMACAO.map((nivel) => {
+    const doNivel = formacoes.filter((f) => f.entity.data.nivel === nivel);
+    if (doNivel.length === 0) return html``;
+    const itens = doNivel.map((f) => {
+      const d = f.entity.data;
+      return html`<li data-jornadas-item data-tipo="formacao" data-nivel="${nivel}" data-pais="${String(d.pais)}" data-modalidade="${modalidadesDe(f).join(' ')}" data-papeis="${papeisDe(d)}" data-q="${textoDeBusca(d)}">${anchor(ctx, f)}<span class="muted">${inline(ctx, String(d.instituicao))}, ${nomeDoCodigo(ctx, 'region', String(d.pais))}</span>${modalidadesDe(
+        f,
+      ).map(
+        (m) => html`<span class="badge">${ctx.t(`v.modalidade.${m}`)}</span>`,
+      )}<span class="muted">${label(ctx, 'duracao')}: ${dadoComFonte(ctx, d.duracao, d.dataVerificacao, 'duracao')}</span></li>`;
+    });
+    return html`<h3>${ctx.t(`v.nivel.${nivel}`)} <span class="count">${doNivel.length}</span></h3><ul class="cards jornadas-cargos">${itens}</ul>`;
+  });
+  // Options of the filters of this group, with the label of each value, in the order they show.
+  const opcoesDeFormacao = {
+    nivel: NIVEIS_DE_FORMACAO.filter((n) => formacoes.some((f) => f.entity.data.nivel === n)).map((id) => ({ id, nome: ctx.t(`v.nivel.${id}`) })),
+    pais: [...new Set(formacoes.map((f) => String(f.entity.data.pais)))]
+      .map((id) => ({ id, nome: nomeDoCodigo(ctx, 'region', id) }))
+      .sort((a, b) => a.nome.localeCompare(b.nome, ctx.locale)),
+    modalidade: MODALIDADES_DE_FORMACAO.filter((m) => formacoes.some((f) => modalidadesDe(f).includes(m))).map((id) => ({
+      id,
+      nome: ctx.t(`v.modalidade.${id}`),
+    })),
+  };
+
   const secao = (id: string, titulo: string, total: number, corpo: Html): Html =>
     html`<section class="block" id="jc-${id}" data-jornadas-secao="${id}" data-jornadas-total="${total}"><h2>${titulo} <span class="count" data-jornadas-count>${ctx.t(
       'count.items',
@@ -202,13 +217,13 @@ export function renderJourneys(ctx: Ctx): Html {
 
   // Mount point of the Filtros island (Requirements 12.5, 12.6). Hidden and empty without JavaScript: the static
   // lists below are the fallback.
-  const usados = new Set([...jornadas, ...certificacoes, ...cargos].flatMap((p) => papeisDe(p.entity.data).split(' ')));
+  const usados = new Set([...jornadas, ...certificacoes, ...formacoes, ...cargos].flatMap((p) => papeisDe(p.entity.data).split(' ')));
   const papeis = ctx.index
     .ofTipo('papel')
     .map((p) => ({ id: idDoGuiaDoPapel(p.id), nome: p.nome }))
     .filter((p) => usados.has(p.id))
     .sort((a, b) => a.nome.localeCompare(b.nome, ctx.locale));
-  const ilha = html`<div data-island="jornadas" data-jornadas-root data-papeis-opcoes="${JSON.stringify(papeis)}" hidden></div>`;
+  const ilha = html`<div data-island="jornadas" data-jornadas-root data-papeis-opcoes="${JSON.stringify(papeis)}" data-formacao-opcoes="${JSON.stringify(opcoesDeFormacao)}" hidden></div>`;
 
   const rules = (comp.regraInvestimento ?? []).map((r) => html`<li><strong>${r.camada}</strong>: ${r.regra}</li>`);
   return renderArea(ctx, 'journeys', {
@@ -225,7 +240,7 @@ export function renderJourneys(ctx: Ctx): Html {
       ctx.t('s.selecao'),
       etapas.length,
       html`<p class="muted">${ctx.t('selecao.lede')}</p><ul class="cards jornadas-cargos">${etapasHtml}</ul>`,
-    )}${iaNoPapel.length > 0 ? secao('ia_no_papel', ctx.t('s.ia_no_papel'), iaNoPapel.length, html`<p class="muted">${ctx.t('ia_no_papel.lede')}</p><ul class="cards jornadas-cargos">${iaNoPapelHtml}</ul>`) : null}${secao('certificacoes', label(ctx, 'certificacoes'), certificacoes.length, html`${notaPendencia}<ul class="cards jornadas-certs">${certHtml}</ul>`)}${section(
+    )}${iaNoPapel.length > 0 ? secao('ia_no_papel', ctx.t('s.ia_no_papel'), iaNoPapel.length, html`<p class="muted">${ctx.t('ia_no_papel.lede')}</p><ul class="cards jornadas-cargos">${iaNoPapelHtml}</ul>`) : null}${secao('certificacoes', label(ctx, 'certificacoes'), certificacoes.length, html`<ul class="cards jornadas-certs">${certHtml}</ul>`)}${formacoes.length > 0 ? secao('formacao', ctx.t('s.formacao'), formacoes.length, html`<p class="muted">${ctx.t('formacao.lede')}</p>${formacaoHtml}`) : null}${section(
       ctx.t('s.investmentRule'),
       rules.length ? html`<ul class="links">${rules}</ul>` : html``,
     )}`,

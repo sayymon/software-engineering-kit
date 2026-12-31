@@ -26,7 +26,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -73,7 +73,7 @@ Plataforma de automação residencial local e de código aberto, com milhares de
 ## Compatibilidade e Plataformas
 - **Plataformas:** casa, self-hosted, android, ios
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Compatibilidade depende de protocolo (Matter, Zigbee, Z-Wave, Wi-Fi) e do fabricante dos dispositivos

@@ -27,7 +27,7 @@ plataformas:
 linguagens:
   - dart
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -80,7 +80,7 @@ Linguagem otimizada para apps de cliente, com tipagem forte, sound null safety e
 ## Compatibilidade e Plataformas
 - **Plataformas:** android, ios, web, linux, macos, windows, cli
 - **Linguagens:** dart
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

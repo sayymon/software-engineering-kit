@@ -13,20 +13,6 @@ quando_usar:
 quando_evitar:
   - Sistema canônico em que o guloso basta e é mais simples
 status: rascunho
-publico: false
-fontes:
-  - id: clrs
-    tipo: livro
-    titulo: Introduction to Algorithms, 4th edition (Cormen, Leiserson, Rivest, Stein), MIT Press
-    link: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: mit6006
-    tipo: curso
-    titulo: MIT 6.006 Introduction to Algorithms (OpenCourseWare)
-    link: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 area: programacao-dinamica
 subarea: otimização com capacidade
 classeDoAlgoritmo: programação dinâmica / otimização com capacidade

@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -57,7 +57,7 @@ Loja de aplicativos Android de código aberto, com builds verificáveis.
 ## Compatibilidade e Plataformas
 - **Plataformas:** android
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Disponível somente no Android, confira a versão mínima do sistema na loja

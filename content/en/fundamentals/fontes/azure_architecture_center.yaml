@@ -1,0 +1,7 @@
+id: azure_architecture_center
+tipo: fonte-guia
+source_hash: 7c37fad663ebee2602749bf2cd1afefe32aff9b4a693d31bcf3b2a0292680d89
+nome: Azure Architecture Center
+descricao: Reference architectures, choice guides and cloud patterns.
+diferencial: Decision trees by type of service.
+uso_no_kit: Source of cloud patterns.

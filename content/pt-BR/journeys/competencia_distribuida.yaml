@@ -2,7 +2,6 @@ id: competencia_distribuida
 tipo: competencia
 nome: "Engenharia Distribuída: meia-vida ~5 anos"
 descricao: Pratique em produção. É onde se ganha confiança de Staff.
-publico: false
 area: "Engenharia Distribuída: meia-vida ~5 anos"
 meiaVida: ~5 anos
 estudo: "Pratique em produção. É onde se ganha confiança de Staff. Sem produção à mão, pratique num projeto impossível: [[estudo_de_tecnologia|como estudar tecnologia sem esquecer]]."
@@ -21,3 +20,43 @@ itens:
     detalhe: Circuit breaker, retry, rate limiting, idempotência
   - nome: API design
     detalhe: REST/GraphQL, versionamento, contratos
+niveis:
+  - nivel: fundamental
+    descricao: "Publica e observa um serviço simples."
+    evidencias:
+      - "Empacota um serviço em contêiner e o publica"
+      - "Lê métricas e logs para confirmar que o serviço está saudável"
+      - "Descreve o que acontece quando uma dependência fica lenta"
+  - nivel: intermediario
+    descricao: "Opera serviços com objetivo de nível de serviço e entrega gradual."
+    evidencias:
+      - "Define um objetivo de nível de serviço e o alerta correspondente"
+      - "Publica com entrega gradual e volta atrás quando o indicador piora"
+      - "Aplica nova tentativa, disjuntor e idempotência onde fazem falta"
+  - nivel: avancado
+    descricao: "Desenha sistemas distribuídos e responde pelos trade-offs."
+    evidencias:
+      - "Registra decisões de arquitetura com as alternativas descartadas"
+      - "Conduz a migração de um sistema sem parar o serviço"
+      - "Reduz custo ou risco de uma plataforma e mostra a medida"
+certificacoes:
+  - "[[aws_certified_cloud_practitioner_clf_c02|AWS Certified Cloud Practitioner (CLF-C02)]]"
+  - "[[aws_certified_developer_associate_dva_c02|AWS Certified Developer Associate (DVA-C02)]]"
+  - "[[aws_certified_cloudops_engineer_associate|AWS Certified CloudOps Engineer Associate]]"
+  - "[[aws_certified_devops_engineer_professional|AWS Certified DevOps Engineer Professional]]"
+  - "[[aws_certified_solutions_architect_associate_saa_c03|AWS Certified Solutions Architect Associate (SAA-C03)]]"
+  - "[[aws_certified_solutions_architect_professional_sap_c02|AWS Certified Solutions Architect Professional (SAP-C02)]]"
+  - "[[microsoft_azure_fundamentals_az_900|Microsoft Azure Fundamentals (AZ-900)]]"
+  - "[[microsoft_azure_administrator_associate_az_104|Microsoft Azure Administrator Associate (AZ-104)]]"
+  - "[[microsoft_azure_solutions_architect_expert_az_305|Microsoft Azure Solutions Architect Expert (AZ-305)]]"
+  - "[[google_cloud_digital_leader|Google Cloud Digital Leader]]"
+  - "[[google_associate_cloud_engineer|Google Associate Cloud Engineer]]"
+  - "[[google_professional_cloud_architect|Google Professional Cloud Architect]]"
+  - "[[google_professional_cloud_devops_engineer|Google Professional Cloud DevOps Engineer]]"
+  - "[[kubernetes_and_cloud_native_associate_kcna|Kubernetes and Cloud Native Associate (KCNA)]]"
+  - "[[certified_kubernetes_application_developer_ckad|Certified Kubernetes Application Developer (CKAD)]]"
+  - "[[certified_kubernetes_administrator_cka|Certified Kubernetes Administrator (CKA)]]"
+  - "[[hashicorp_terraform_associate|HashiCorp Terraform Associate]]"
+  - "[[linux_foundation_certified_system_administrator_lfcs|Linux Foundation Certified System Administrator (LFCS)]]"
+  - "[[isaqb_cpsa_foundation_level|iSAQB CPSA Foundation Level (CPSA-F)]]"
+  - "[[togaf_enterprise_architecture_foundation|TOGAF Enterprise Architecture Foundation]]"

@@ -1,0 +1,222 @@
+{
+  "title": "formacao",
+  "x-translatable": [
+    "nome",
+    "descricao",
+    "body",
+    "duracao",
+    "cargaHoraria",
+    "preRequisitos",
+    "oQueEstuda",
+    "paraQuem",
+    "observacoes"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+    },
+    "nome": {
+      "type": "string",
+      "minLength": 1
+    },
+    "descricao": {
+      "type": "string"
+    },
+    "fontes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "livro",
+              "artigo",
+              "curso",
+              "video",
+              "site",
+              "guia",
+              "framework",
+              "norma",
+              "newsletter",
+              "ferramenta",
+              "comparador"
+            ]
+          },
+          "titulo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "link": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status_revisao": {
+            "type": "string",
+            "enum": [
+              "pendente",
+              "em_revisao",
+              "revisada"
+            ]
+          },
+          "proxima_revisao": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "id",
+          "tipo",
+          "titulo",
+          "link",
+          "status_revisao",
+          "proxima_revisao"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "fonte_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "glossario": {
+      "type": "boolean"
+    },
+    "dataVerificacao": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "guia_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+      }
+    },
+    "tipo": {
+      "type": "string",
+      "const": "formacao"
+    },
+    "papeis": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
+      }
+    },
+    "nivel": {
+      "type": "string",
+      "enum": [
+        "graduacao",
+        "especializacao",
+        "mestrado",
+        "curso",
+        "trilha"
+      ]
+    },
+    "instituicao": {
+      "type": "string",
+      "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
+    },
+    "pais": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "modalidade": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "presencial",
+          "hibrido",
+          "online_ao_vivo",
+          "online"
+        ]
+      }
+    },
+    "idioma": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{2}$"
+      }
+    },
+    "duracao": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cargaHoraria": {
+      "type": "string",
+      "minLength": 1
+    },
+    "preRequisitos": {
+      "type": "string",
+      "minLength": 1
+    },
+    "oQueEstuda": {
+      "type": "string",
+      "minLength": 1
+    },
+    "paraQuem": {
+      "type": "string",
+      "minLength": 1
+    },
+    "website": {
+      "type": "string",
+      "pattern": "^https:\\/\\/\\S+$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ativa",
+        "encerrada"
+      ]
+    },
+    "observacoes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "nome",
+    "dataVerificacao",
+    "tipo",
+    "nivel",
+    "instituicao",
+    "pais",
+    "modalidade",
+    "idioma",
+    "duracao",
+    "cargaHoraria",
+    "preRequisitos",
+    "oQueEstuda",
+    "paraQuem",
+    "website",
+    "status"
+  ],
+  "additionalProperties": false
+}

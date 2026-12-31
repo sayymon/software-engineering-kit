@@ -22,7 +22,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -55,7 +55,7 @@ Captura de tela, gravação e envio automático para dezenas de destinos, no Win
 ## Compatibilidade e Plataformas
 - **Plataformas:** windows
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Requer Windows 10 ou 11, confira os requisitos de cada edição

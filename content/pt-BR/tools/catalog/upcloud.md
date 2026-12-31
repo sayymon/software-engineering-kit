@@ -23,7 +23,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -60,7 +60,7 @@ VPS de alto desempenho com SLA de 100 por cento.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cloud, linux, web, api
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - preço não verificado nas páginas oficiais; confirme antes de contratar

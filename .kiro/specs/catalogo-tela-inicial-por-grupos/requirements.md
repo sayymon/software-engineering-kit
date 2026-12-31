@@ -56,6 +56,10 @@ Sem os selos (D18), a tela inicial do catálogo, sem busca nem filtro, passou a 
 ### 8. Licença e dados pessoais
 - THE código novo SHALL ter cabeçalho SPDX MIT, os textos novos SHALL existir em pt-BR e en, sem travessões nem emojis.
 
+## Decisão do dono (2026-12-30): salas no lugar dos grupos
+
+A entrada usa as salas da spec `catalogo-data-center-3d` no lugar dos 16 grupos (decisão 6 de lá). Onde esta spec diz "grupo", leia "sala". O mapa das salas é a tarefa 1.1 daquela spec, e quem começar primeiro a faz. O design e as tarefas daqui ainda descrevem os grupos e precisam ser revistos antes do código, inclusive o painel de categorias, que agrupa por `grupo`.
+
 ## Decisões para o dono
 
 Mudam comportamento visível, então voltam ao dono uma a uma (D19).

@@ -12,7 +12,6 @@ quando_evitar:
   - Poucos nós e carga pequena
   - Quando a distribuição precisa ser perfeitamente uniforme e simples
 status: rascunho
-publico: false
 fonte_ids:
   - karger_1997
   - ddia
@@ -21,12 +20,6 @@ fontes:
     tipo: artigo
     titulo: Consistent Hashing and Random Trees
     link: https://doi.org/10.1145/258533.258660
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-  - id: ddia
-    tipo: livro
-    titulo: Designing Data-Intensive Applications
-    link: https://dataintensive.net/
     status_revisao: pendente
     proxima_revisao: 2027-12-02
 dataVerificacao: 2026-12-02

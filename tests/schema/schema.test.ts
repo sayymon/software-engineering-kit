@@ -8,7 +8,19 @@ describe('entity schemas', () => {
   it('has a fixture for every type and no stray fixtures', () => {
     expect(Object.keys(valid).sort()).toEqual([...TIPOS].sort());
     expect(Object.keys(invalidMutations).sort()).toEqual([...TIPOS].sort());
-    expect(TIPOS).toHaveLength(42);
+    expect(TIPOS).toHaveLength(44);
+  });
+
+  it('a stack slot says when it is needed, and only then', () => {
+    const com = (slot: Record<string, unknown>) => {
+      const s = structuredClone(valid.stack) as { slots: Record<string, unknown>[] };
+      s.slots[0] = { ...s.slots[0], ...slot };
+      return validateEntity(s).ok;
+    };
+    expect(com({ necessario: 'quando', quando: 'O processo atravessa mais de um serviço' })).toBe(true);
+    expect(com({ necessario: 'quando' })).toBe(false);
+    expect(com({ necessario: 'sempre', quando: 'Depende' })).toBe(false);
+    expect(com({ obrigatorio: true })).toBe(false);
   });
 
   for (const tipo of TIPOS) {

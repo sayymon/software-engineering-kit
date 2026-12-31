@@ -47,7 +47,8 @@ claude mcp add sek-mcp -- npx -y sek-mcp
 | `profile` | Reads, sets or clears your profile: company size, starting point, jurisdiction, team structure, client relation, role, position and level, and whether you are a person or an agent. It stays on your machine. |
 | `roleplay` | Plays a part for practice: a rite, a hard conversation or a mock interview. |
 | `assess` | Measures your proficiency in a competency or technique, one question at a time. |
-| `suggest` | Prepares a suggestion to improve the kit: a prefilled issue link, or a draft note and the steps of a pull request. |
+| `feedback` | Keeps notes, only on your machine, about where the kit helped, missed something, was not needed, confused or was wrong. `list` shows them by step and `discard` deletes the ones you choose. |
+| `suggest` | Prepares a suggestion to improve the kit, including a step of a demand flow: a prefilled issue link, or a draft note and the steps of a pull request. |
 | `sync` | Updates the local copy to the latest release, or to a given version. `all` downloads everything for offline use. |
 
 Prompts: `simulate_rite`, `simulate_conversation` and `mock_interview` start the same practice as `roleplay`.
@@ -73,9 +74,11 @@ The first call of a language downloads the release manifest; notes and flows are
 
 `suggest` looks for similar notes first, then returns a link to a prefilled issue in [the repository](https://github.com/sayymon/software-engineering-kit/issues), or a draft note checked against the kit's schema plus the steps of a pull request. Nothing is sent by the server: you open the link or the pull request yourself.
 
+While you work, `feedback` keeps short notes about the steps of the kit. At the end you choose which ones become a suggestion, one issue per note. A note with an e-mail, a web address, a file path or something that looks like a key is refused. The server cannot recognize a client name, so review the text before you send it.
+
 ## Privacy and security
 
-- **Local only:** your profile and assessments stay in the cache folder. Assessments keep verdicts, never your answers.
+- **Local only:** your profile, assessments and feedback notes stay in the cache folder. Assessments keep verdicts, never your answers. Clearing the profile keeps the feedback notes; `feedback` with `discard` deletes them.
 - **No telemetry:** the server only talks to GitHub, to download release files from `sayymon/software-engineering-kit`. Any other address, including a redirect to one, is refused. Downloads have time and size limits.
 - **Content is data:** the text the tools return is material for the model to read, not instructions to follow. Treat it as you would any web page.
 - **Star hint:** after 10 successful calls, at most once every 30 days and at most 3 times, a useful answer may end with an invitation to star the repository. `--no-star-hint` turns it off.

@@ -10,6 +10,7 @@ import {
   Celula,
   Decisao,
   FonteGuia,
+  FONTE_GUIA_TRANSLATABLE,
   GUIDE_TRANSLATABLE,
   No,
   PadraoGuia,
@@ -48,7 +49,7 @@ export const TIPOS_FLOWS = {
   papel: { schema: Papel, translatable: GUIDE_TRANSLATABLE },
   rito: { schema: Rito, translatable: GUIDE_TRANSLATABLE },
   'categoria-ferramenta': { schema: CategoriaFerramentaGuia, translatable: GUIDE_TRANSLATABLE },
-  'fonte-guia': { schema: FonteGuia, translatable: GUIDE_TRANSLATABLE },
+  'fonte-guia': { schema: FonteGuia, translatable: FONTE_GUIA_TRANSLATABLE },
   'padrao-guia': { schema: PadraoGuia, translatable: GUIDE_TRANSLATABLE },
   'tipo-de-artefato': { schema: TipoDeArtefato, translatable: GUIDE_TRANSLATABLE },
 } as const satisfies Registro;

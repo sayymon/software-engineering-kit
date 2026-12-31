@@ -1,0 +1,7 @@
+id: incident_io_guide
+tipo: fonte-guia
+source_hash: 3652bc4da76c308b9d87227f2fd489a155f70b4aa2757ec88741db8cfd807ab7
+nome: Incident Management Guide
+descricao: Guide to on-call, severity, response, communication and learning.
+diferencial: Communication during the incident and learning from data.
+uso_no_kit: Comparison with the incident flow.

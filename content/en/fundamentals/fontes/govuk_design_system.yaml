@@ -1,0 +1,7 @@
+id: govuk_design_system
+tipo: fonte-guia
+source_hash: 110d5601e1af1bc902378a48588fae780c1e4b5a4f49daea93c4d5be2e1caf77
+nome: GOV.UK Design System
+descricao: Styles, accessible components and patterns for common tasks.
+diferencial: Patterns backed by research with people.
+uso_no_kit: Source of the accessibility testing technique.

@@ -3,7 +3,6 @@ id: engenheiro_de_plataforma
 tipo: cargo
 nome: Engenheiro de plataforma
 descricao: Constrói a plataforma interna (ferramentas, ambientes, caminhos padrão) usada pelos times de produto.
-publico: false
 trilha: infraestrutura
 nomesDeMercado:
 - Engenheiro de plataforma

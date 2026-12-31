@@ -4,7 +4,7 @@ demandas:
     nome: Documentação
     descricao: "Registrar o que outras pessoas precisam saber: planejar, escrever, publicar e divulgar."
     sigla: doc
-    publico: false
+    eixos_aceitos: [publico_do_documento, modo_ia]
     estrategia_de_branch:
       porque: "Documentação como código: escrita num ramo e revisada no PR por quem conhece o assunto."
       passos:
@@ -31,7 +31,6 @@ artefatos:
     subtipo: plano
     exemplo: Guia de uso da API de cupons para times parceiros, no portal de desenvolvedores, gerado a partir do contrato
     status: rascunho
-    publico: false
   - id: documentacao_escrita
     nome: Documentação escrita
     descricao: Texto ou diagrama pronto para revisão
@@ -39,7 +38,6 @@ artefatos:
     subtipo: guia
     exemplo: Guia com autenticação, três exemplos de chamada e a tabela de erros
     status: rascunho
-    publico: false
   - id: documentacao_validada
     nome: Documentação validada
     descricao: Documento ajustado depois de alguém do público usar
@@ -47,7 +45,6 @@ artefatos:
     subtipo: guia
     exemplo: Uma pessoa de um time parceiro integrou seguindo só o guia; dois passos foram reescritos
     status: rascunho
-    publico: false
   - id: aviso_de_documentacao
     nome: Aviso de documentação
     descricao: Mensagem com o link e o que mudou
@@ -58,7 +55,6 @@ artefatos:
       - times_dependentes
       - suporte
     status: rascunho
-    publico: false
   - id: levantamento_de_documentacao_existente
     nome: "Levantamento de documentação existente"
     descricao: "O que já está documentado sobre o assunto, onde mora e se está atualizado, para não criar documento duplicado ou concorrente"
@@ -66,7 +62,6 @@ artefatos:
     tipo: documento
     subtipo: analise
     status: rascunho
-    publico: false
 raias:
   - id: doc_orq
     nome: 'Orquestração: documentação'
@@ -74,31 +69,23 @@ raias:
     responsabilidade: Conduzir a demanda de documentação do início ao fim, delegando cada etapa a uma raia
     cor: '#607D8B'
     orquestradora: true
-    status: rascunho
-    publico: false
   - id: doc_pla
     nome: Planejamento da documentação
     demanda: documentacao
     responsabilidade: Definir o público, o tipo de documento e a fonte de verdade
     cor: '#332288'
-    status: rascunho
-    publico: false
   - id: doc_esc
     nome: Escrita da documentação
     demanda: documentacao
     responsabilidade: Escrever a documentação e validar com quem vai usar
     cor: '#117733'
     entradas: [plano_da_documentacao]
-    status: rascunho
-    publico: false
   - id: doc_pub
     nome: Publicação e divulgação
     demanda: documentacao
     responsabilidade: Publicar no lugar certo e avisar quem precisa saber
     cor: '#CC6677'
     entradas: [documentacao_validada]
-    status: rascunho
-    publico: false
 decisoes:
   - id: doc_pla_s0
     raia: doc_pla
@@ -110,8 +97,6 @@ decisoes:
       condicao: ''
     estado: {}
     playbook: pb_doc_pla_s0
-    status: rascunho
-    publico: false
   - id: doc_pla_t2
     raia: doc_pla
     tipo: tarefa
@@ -130,7 +115,6 @@ decisoes:
         apoio: [tech_lead]
         saidas: [levantamento_de_documentacao_existente]
         exemplo: "A busca por \"reembolso\" achou 3 páginas na base de conhecimento e um README no repositório de cobrança."
-        status: rascunho
       - id: doc_pla_t2_st2
         categorias_ferramenta: [cf_documentacao_e_diagramas]
         rotulo: "Registrar o que cada documento cobre e se está atualizado"
@@ -142,10 +126,7 @@ decisoes:
             uso: recomendada
             porque: "compara cada documento com o comportamento atual"
         exemplo: "Uma página cobre o fluxo de reembolso por completo; a de prazos cita uma regra que mudou em agosto."
-        status: rascunho
     playbook: pb_doc_pla_t2
-    status: rascunho
-    publico: false
   - id: doc_pla_g1
     raia: doc_pla
     tipo: bifurcacao
@@ -164,8 +145,6 @@ decisoes:
     apoio: [dev]
     consultado: [pm]
     playbook: pb_doc_pla_g1
-    status: rascunho
-    publico: false
   - id: doc_pla_t1
     raia: doc_pla
     tipo: tarefa
@@ -190,7 +169,6 @@ decisoes:
             uso: obrigatoria
             porque: "diz quem vai ler e o que cada um precisa"
         exemplo: "Público: o time de atendimento. Precisa conseguir explicar a um cliente como pedir reembolso parcial."
-        status: rascunho
       - id: doc_pla_t1_st2
         sem_ferramenta: true
         rotulo: "Escolher o tipo: tutorial, guia, referência ou explicação"
@@ -202,7 +180,6 @@ decisoes:
             uso: recomendada
             porque: "parte do que a pessoa quer realizar, não do que o sistema faz"
         exemplo: "Guia passo a passo, porque o atendimento executa uma tarefa; a regra de prazos vai numa referência à parte."
-        status: rascunho
       - id: doc_pla_t1_st3
         categorias_ferramenta: [cf_base_de_conhecimento]
         rotulo: "Decidir onde mora a fonte de verdade e quem a mantém"
@@ -215,10 +192,7 @@ decisoes:
             uso: recomendada
             porque: "dá um lugar e um dono ao documento"
         exemplo: "Fica na base de conhecimento do atendimento; o time de cobrança mantém e revisa a cada versão."
-        status: rascunho
     playbook: pb_doc_pla_t1
-    status: rascunho
-    publico: false
   - id: doc_pla_e1
     raia: doc_pla
     tipo: fim
@@ -230,8 +204,6 @@ decisoes:
     saidas:
       - plano_da_documentacao
     playbook: pb_doc_pla_e1
-    status: rascunho
-    publico: false
   - id: doc_pla_e2
     raia: doc_pla
     tipo: fim
@@ -242,8 +214,6 @@ decisoes:
     retorno: ja_documentado
     saidas: [levantamento_de_documentacao_existente]
     playbook: pb_doc_pla_e2
-    status: rascunho
-    publico: false
   - id: doc_esc_s0
     raia: doc_esc
     tipo: inicio
@@ -254,8 +224,6 @@ decisoes:
         condicao: ''
     estado: {}
     playbook: pb_doc_esc_s0
-    status: rascunho
-    publico: false
   - id: doc_esc_t1
     raia: doc_esc
     tipo: tarefa
@@ -280,7 +248,6 @@ decisoes:
             uso: obrigatoria
             porque: "dá estrutura comum ao texto"
         exemplo: "Guia em 6 passos, cada um com a tela ou o comando e o resultado esperado."
-        status: rascunho
       - id: doc_esc_t1_st2
         categorias_ferramenta: [cf_diagramas]
         rotulo: "Desenhar os diagramas de que o texto precisa"
@@ -292,7 +259,6 @@ decisoes:
             uso: recomendada
             porque: "escolhe o nível de detalhe certo para o público"
         exemplo: "Diagrama do fluxo de reembolso, do pedido à devolução do valor, em texto versionado."
-        status: rascunho
       - id: doc_esc_t1_st3
         sem_ferramenta: true
         rotulo: "Conferir exemplos, comandos e links"
@@ -304,10 +270,7 @@ decisoes:
             uso: obrigatoria
             porque: "exemplo que não roda faz o leitor desconfiar do resto"
         exemplo: "Os 4 comandos foram executados e os 7 links abrem; um exemplo estava desatualizado e foi trocado."
-        status: rascunho
     playbook: pb_doc_esc_t1
-    status: rascunho
-    publico: false
   - id: doc_esc_t2
     raia: doc_esc
     tipo: tarefa
@@ -332,7 +295,6 @@ decisoes:
             uso: obrigatoria
             porque: "ver a pessoa usar mostra onde o texto falha"
         exemplo: "Uma pessoa do atendimento seguiu o guia sozinha, enquanto o autor só observava."
-        status: rascunho
       - id: doc_esc_t2_st2
         categorias_ferramenta: [cf_documentacao_e_diagramas]
         rotulo: "Registrar onde a pessoa travou e ajustar o texto"
@@ -344,10 +306,7 @@ decisoes:
             uso: obrigatoria
             porque: "cada trava vira um ajuste no texto"
         exemplo: "Travou no passo 4, que citava um menu que mudou de nome; o texto foi corrigido e o passo ganhou uma imagem."
-        status: rascunho
     playbook: pb_doc_esc_t2
-    status: rascunho
-    publico: false
   - id: doc_esc_g1
     raia: doc_esc
     tipo: bifurcacao
@@ -365,8 +324,6 @@ decisoes:
     consultado: [stakeholder]
     aprova: tech_lead
     playbook: pb_doc_esc_g1
-    status: rascunho
-    publico: false
   - id: doc_esc_e1
     raia: doc_esc
     tipo: fim
@@ -378,8 +335,6 @@ decisoes:
     saidas:
       - documentacao_validada
     playbook: pb_doc_esc_e1
-    status: rascunho
-    publico: false
   - id: doc_pub_s0
     raia: doc_pub
     tipo: inicio
@@ -390,8 +345,6 @@ decisoes:
         condicao: ''
     estado: {}
     playbook: pb_doc_pub_s0
-    status: rascunho
-    publico: false
   - id: doc_pub_t1
     raia: doc_pub
     tipo: tarefa
@@ -415,7 +368,6 @@ decisoes:
             uso: recomendada
             porque: "mantém um só lugar para a versão oficial"
         exemplo: "Guia publicado na base de conhecimento do atendimento, com o link permanente."
-        status: rascunho
       - id: doc_pub_t1_st2
         categorias_ferramenta: [cf_comunicacao_da_equipe]
         rotulo: "Redigir o aviso com o link e o que mudou"
@@ -428,7 +380,6 @@ decisoes:
             uso: obrigatoria
             porque: "diz quem precisa saber e o que muda para cada um"
         exemplo: "Aviso curto: o que mudou no reembolso parcial, o link e quem procurar em caso de dúvida."
-        status: rascunho
       - id: doc_pub_t1_st3
         categorias_ferramenta: [cf_base_de_conhecimento]
         rotulo: "Remover ou redirecionar as versões antigas"
@@ -440,10 +391,7 @@ decisoes:
             uso: recomendada
             porque: "lista cada versão antiga e o que foi feito com ela"
         exemplo: "As 3 páginas antigas apontam agora para o guia novo e a de prazos foi arquivada."
-        status: rascunho
     playbook: pb_doc_pub_t1
-    status: rascunho
-    publico: false
   - id: doc_pub_e1
     raia: doc_pub
     tipo: fim
@@ -455,8 +403,6 @@ decisoes:
     saidas:
       - aviso_de_documentacao
     playbook: pb_doc_pub_e1
-    status: rascunho
-    publico: false
   - id: doc_orq_s0
     raia: doc_orq
     tipo: inicio
@@ -467,8 +413,6 @@ decisoes:
         condicao: ''
     estado: {}
     playbook: pb_doc_orq_s0
-    status: rascunho
-    publico: false
   - id: doc_orq_c1
     raia: doc_orq
     tipo: chamada
@@ -483,8 +427,6 @@ decisoes:
     estado: {}
     saidas: [plano_da_documentacao]
     playbook: pb_doc_orq_c1
-    status: rascunho
-    publico: false
   - id: doc_orq_c2
     raia: doc_orq
     tipo: chamada
@@ -500,8 +442,6 @@ decisoes:
     saidas:
       - documentacao_validada
     playbook: pb_doc_orq_c2
-    status: rascunho
-    publico: false
   - id: doc_orq_c3
     raia: doc_orq
     tipo: chamada
@@ -524,8 +464,6 @@ decisoes:
       recomendacao: "Releia o texto no dia seguinte, siga cada passo descrito e peça a revisão de um agente. Se tratar de segurança ou de dados pessoais, procure uma pessoa de fora."
       fontes: [tec_checklist_revisao, tec_code_review]
       segue_por: doc_orq_c4
-    status: rascunho
-    publico: false
   - id: doc_orq_c4
     raia: doc_orq
     tipo: chamada
@@ -539,8 +477,6 @@ decisoes:
     saidas:
       - aviso_de_documentacao
     playbook: pb_doc_orq_c4
-    status: rascunho
-    publico: false
   - id: doc_orq_e1
     raia: doc_orq
     tipo: fim
@@ -550,8 +486,6 @@ decisoes:
     proximo: []
     estado: {}
     playbook: pb_doc_orq_e1
-    status: rascunho
-    publico: false
     entradas:
       - aviso_de_documentacao
   - id: doc_orq_e2
@@ -564,14 +498,10 @@ decisoes:
     retorno: ja_documentado
     saidas: [levantamento_de_documentacao_existente]
     playbook: pb_doc_orq_e2
-    status: rascunho
-    publico: false
 playbooks:
   - id: pb_doc_pla_s0
     exemplo: "A raia Planejamento da documentação começa; o primeiro passo é «Definir público, tipo e fonte de verdade»."
     resumo: 'Início da raia Planejamento da documentação. Responsabilidade: definir o público, o tipo de documento e a fonte de verdade.'
-    status: rascunho
-    publico: false
   - id: pb_doc_pla_t1
     exemplo: "Público: o time de atendimento. Precisa conseguir explicar a um cliente como pedir reembolso parcial. Guia passo a passo, porque o atendimento executa uma tarefa; a regra de prazos vai numa referência à parte. Fica na base de conhecimento do atendimento; o time de cobrança mantém e revisa a cada versão."
     resumo: "Objetivo: definir para quem é o documento, que tipo ele é e onde mora a fonte de verdade."
@@ -584,18 +514,12 @@ playbooks:
     - "Documento para todo mundo, sem público definido"
     - "Duas fontes de verdade para o mesmo assunto"
     tecnicas: [tec_mapa_de_interessados, tec_jobs_to_be_done, tec_design_docs]
-    status: rascunho
-    publico: false
   - id: pb_doc_pla_e1
     exemplo: "A raia Planejamento da documentação devolve «Plano definido» entregando Plano da documentação; em Planejamento da documentação (doc_orq_c1), o fluxo segue para «Escrita da documentação». Por exemplo, Plano da documentação: Guia de uso da API de cupons para times parceiros, no portal de desenvolvedores, gerado a partir do contrato."
     resumo: Retorno «Plano definido» da raia Planejamento da documentação. Quem chamou a raia segue por este retorno.
-    status: rascunho
-    publico: false
   - id: pb_doc_esc_s0
     exemplo: "A raia Escrita da documentação começa; o primeiro passo é «Escrever a documentação»."
     resumo: 'Início da raia Escrita da documentação. Responsabilidade: escrever a documentação e validar com quem vai usar.'
-    status: rascunho
-    publico: false
   - id: pb_doc_esc_t1
     exemplo: "Guia em 6 passos, cada um com a tela ou o comando e o resultado esperado. Diagrama do fluxo de reembolso, do pedido à devolução do valor, em texto versionado. Os 4 comandos foram executados e os 7 links abrem; um exemplo estava desatualizado e foi trocado."
     resumo: "Objetivo: escrever o texto e os diagramas no formato do tipo escolhido, com exemplos que rodam."
@@ -608,8 +532,6 @@ playbooks:
     - "Exemplo copiado sem testar"
     - "Texto que explica o sistema quando o público quer fazer uma tarefa"
     tecnicas: [tec_design_docs, tec_modelo_c4, tec_checklist_revisao]
-    status: rascunho
-    publico: false
   - id: pb_doc_esc_t2
     exemplo: "Uma pessoa do atendimento seguiu o guia sozinha, enquanto o autor só observava. Travou no passo 4, que citava um menu que mudou de nome; o texto foi corrigido e o passo ganhou uma imagem."
     resumo: "Objetivo: ver uma pessoa do público usar o documento e ajustar o texto onde ela travou."
@@ -622,18 +544,12 @@ playbooks:
     - "Validar só com quem escreveu"
     - "Ajudar a pessoa quando ela trava"
     tecnicas: [tec_gemba_observa_o]
-    status: rascunho
-    publico: false
   - id: pb_doc_esc_e1
     exemplo: "A raia Escrita da documentação devolve «Documentação pronta» entregando Documentação validada; em Escrita da documentação (doc_orq_c2), o fluxo segue para «Review humano». Por exemplo, Documentação validada: Uma pessoa de um time parceiro integrou seguindo só o guia; dois passos foram reescritos."
     resumo: Retorno «Documentação pronta» da raia Escrita da documentação. Quem chamou a raia segue por este retorno.
-    status: rascunho
-    publico: false
   - id: pb_doc_pub_s0
     exemplo: "A raia Publicação e divulgação começa; o primeiro passo é «Publicar e avisar os interessados»."
     resumo: 'Início da raia Publicação e divulgação. Responsabilidade: publicar no lugar certo e avisar quem precisa saber.'
-    status: rascunho
-    publico: false
   - id: pb_doc_pub_t1
     exemplo: "Guia publicado na base de conhecimento do atendimento, com o link permanente. Aviso curto: o que mudou no reembolso parcial, o link e quem procurar em caso de dúvida. As 3 páginas antigas apontam agora para o guia novo e a de prazos foi arquivada."
     resumo: "Objetivo: publicar no lugar da fonte de verdade e avisar quem precisa saber, com o link e o que mudou."
@@ -646,51 +562,35 @@ playbooks:
     - "Publicar em dois lugares"
     - "Avisar sem dizer o que mudou"
     tecnicas: [tec_design_docs, tec_mapa_de_interessados, tec_checklist_revisao]
-    status: rascunho
-    publico: false
   - id: pb_doc_pub_e1
     exemplo: "A raia Publicação e divulgação devolve «Documentação publicada» entregando Aviso de documentação; em Publicação e divulgação (doc_orq_c4), o fluxo segue para «Documentação publicada e divulgada». Por exemplo, Aviso de documentação: Mensagem no canal dos times parceiros: guia novo da API de cupons publicado, com o link."
     resumo: Retorno «Documentação publicada» da raia Publicação e divulgação. Quem chamou a raia segue por este retorno.
-    status: rascunho
-    publico: false
   - id: pb_doc_orq_s0
     exemplo: "A raia Orquestração: documentação começa; o primeiro passo é «Planejamento da documentação»."
     resumo: 'Documentação é legado: escreva para quem vem depois. Defina o público e a fonte de verdade antes de escrever.'
-    status: rascunho
-    publico: false
   - id: pb_doc_orq_c1
     exemplo: "Chama a raia Planejamento da documentação; «Plano definido» leva a «Escrita da documentação». Por exemplo, Plano da documentação: Guia de uso da API de cupons para times parceiros, no portal de desenvolvedores, gerado a partir do contrato."
     resumo: Chama a raia Planejamento da documentação. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: plano_definido'
-    status: rascunho
-    publico: false
   - id: pb_doc_orq_c2
     exemplo: "Chama a raia Escrita da documentação; «Documentação pronta» leva a «Review humano». Por exemplo, Documentação validada: Uma pessoa de um time parceiro integrou seguindo só o guia; dois passos foram reescritos."
     resumo: Chama a raia Escrita da documentação. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: documentacao_pronta'
-    status: rascunho
-    publico: false
   - id: pb_doc_orq_c3
     exemplo: "Chama a raia Review humano; «Entrega aprovada pelo humano» leva a «Publicação e divulgação»; «Ajustes solicitados no review» leva a «Escrita da documentação». Por exemplo, Documentação validada: Uma pessoa de um time parceiro integrou seguindo só o guia; dois passos foram reescritos."
     resumo: Chama a raia Review humano. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: aprovado_pelo_humano, ajustes_solicitados'
-    status: rascunho
-    publico: false
   - id: pb_doc_orq_c4
     exemplo: "Chama a raia Publicação e divulgação; «Documentação publicada» leva a «Documentação publicada e divulgada». Por exemplo, Aviso de documentação: Mensagem no canal dos times parceiros: guia novo da API de cupons publicado, com o link."
     resumo: Chama a raia Publicação e divulgação. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: documentacao_publicada'
-    status: rascunho
-    publico: false
   - id: pb_doc_orq_e1
     exemplo: "A demanda termina em «Documentação publicada e divulgada»: documentação publicada e divulgada, com Aviso de documentação. Por exemplo, Aviso de documentação: Mensagem no canal dos times parceiros: guia novo da API de cupons publicado, com o link."
     resumo: Documentação publicada e divulgada. Fim da demanda.
-    status: rascunho
-    publico: false
   - id: pb_doc_pla_t2
     exemplo: "A busca por \"reembolso\" achou 3 páginas na base de conhecimento e um README no repositório de cobrança. Uma página cobre o fluxo de reembolso por completo; a de prazos cita uma regra que mudou em agosto."
     resumo: "Objetivo: descobrir o que já está documentado sobre o assunto, onde mora e se ainda vale, antes de planejar um documento novo."
@@ -701,28 +601,18 @@ playbooks:
     evitar:
     - "Criar documento novo sem procurar o que já existe"
     tecnicas: [tec_checklist_revisao]
-    status: rascunho
-    publico: false
   - id: pb_doc_pla_g1
     exemplo: "O tech lead confere o Levantamento de documentação existente: «cobre por completo» leva a «Já documentado»; «cobre em parte» e «não existe» levam a «Definir público, tipo e fonte de verdade»."
     resumo: "Evita documento duplicado ou concorrente com outra fonte de verdade: se já cobre por completo, termina aqui."
-    status: rascunho
-    publico: false
   - id: pb_doc_pla_e2
     exemplo: "A raia devolve «Já documentado» entregando o Levantamento de documentação existente."
     resumo: "Retorno «Já documentado» da raia de planejamento: o assunto já está coberto por documento existente. Quem chamou a raia encerra sem escrever nada novo."
-    status: rascunho
-    publico: false
   - id: pb_doc_orq_e2
     exemplo: "O fluxo termina em «Já documentado» entregando o Levantamento de documentação existente."
     resumo: "A documentação já existia e cobre o assunto: nada a escrever, só apontar para ela."
-    status: rascunho
-    publico: false
   - id: pb_doc_esc_g1
     exemplo: "O PM decide com a Documentação escrita e validada: «sim, sem pedir ajuda» leva a «Documentação pronta»; «não, travou ou pediu ajuda» volta a «Escrever a documentação». Por exemplo, a pessoa do atendimento parou no passo 4."
     resumo: "A validação só termina quando a pessoa do público consegue usar o documento sozinha: voltar agora é mais barato do que depois do review humano."
-    status: rascunho
-    publico: false
 celulas:
   - demanda: documentacao
     requisito: funcional
@@ -732,7 +622,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: documentacao
     requisito: nao_funcional
     perguntas_chave: []
@@ -741,7 +630,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: documentacao
     requisito: restricao
     perguntas_chave: []
@@ -750,7 +638,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: documentacao
     requisito: probabilistico_ia
     perguntas_chave: []
@@ -759,96 +646,69 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
 perguntas:
   - id: pq_doc_pla_t1_1
     responde_com: [tec_mapa_de_interessados]
     registra_em: [plano_da_documentacao]
     texto: "Para quem é o documento e o que a pessoa precisa conseguir fazer?"
     depende_de: [doc_pla_t1]
-    status: rascunho
-    publico: false
   - id: pq_doc_esc_t1_1
     responde_com: [tec_design_docs]
     registra_em: [documentacao_escrita]
     texto: "O texto segue o formato do tipo escolhido?"
     depende_de: [doc_esc_t1]
-    status: rascunho
-    publico: false
   - id: pq_doc_esc_t2_1
     responde_com: [tec_gemba_observa_o]
     registra_em: [documentacao_validada]
     texto: "A pessoa do público seguiu o documento sem ajuda?"
     depende_de: [doc_esc_t2]
-    status: rascunho
-    publico: false
   - id: pq_doc_pub_t1_1
     responde_com: [tec_design_docs]
     registra_em: [aviso_de_documentacao]
     texto: "Onde ficou publicado, e é o único lugar da versão oficial?"
     depende_de: [doc_pub_t1]
-    status: rascunho
-    publico: false
   - id: pq_doc_pla_t2_1
     responde_com: [tec_checklist_revisao]
     registra_em: [levantamento_de_documentacao_existente]
     texto: "Que documentos já tratam deste assunto, e onde estão?"
     depende_de: [doc_pla_t2]
-    status: rascunho
-    publico: false
   - id: pq_doc_pla_t2_2
     responde_com: [tec_checklist_revisao]
     registra_em: [levantamento_de_documentacao_existente]
     texto: "Eles estão atualizados ou contradizem o comportamento atual?"
     depende_de: [doc_pla_t2]
-    status: rascunho
-    publico: false
   - id: pq_doc_pla_t1_2
     responde_com: [tec_jobs_to_be_done]
     registra_em: [plano_da_documentacao]
     texto: "É tutorial, guia, referência ou explicação, e por quê?"
     depende_de: [doc_pla_t1]
-    status: rascunho
-    publico: false
   - id: pq_doc_pla_t1_3
     responde_com: [tec_design_docs]
     registra_em: [plano_da_documentacao]
     texto: "Onde mora a fonte de verdade e quem a mantém?"
     depende_de: [doc_pla_t1]
-    status: rascunho
-    publico: false
   - id: pq_doc_esc_t1_2
     responde_com: [tec_modelo_c4]
     registra_em: [documentacao_escrita]
     texto: "Cada diagrama ajuda o público, no nível de detalhe certo?"
     depende_de: [doc_esc_t1]
-    status: rascunho
-    publico: false
   - id: pq_doc_esc_t1_3
     responde_com: [tec_checklist_revisao]
     registra_em: [documentacao_escrita]
     texto: "Os exemplos, comandos e links foram executados e abrem?"
     depende_de: [doc_esc_t1]
-    status: rascunho
-    publico: false
   - id: pq_doc_esc_t2_2
     responde_com: [tec_gemba_observa_o]
     registra_em: [documentacao_validada]
     texto: "Onde ela travou e o que foi mudado no texto?"
     depende_de: [doc_esc_t2]
-    status: rascunho
-    publico: false
   - id: pq_doc_pub_t1_2
     responde_com: [tec_mapa_de_interessados]
     registra_em: [aviso_de_documentacao]
     texto: "Quem precisa saber, e o que mudou para cada um?"
     depende_de: [doc_pub_t1]
-    status: rascunho
-    publico: false
   - id: pq_doc_pub_t1_3
     responde_com: [tec_checklist_revisao]
     registra_em: [aviso_de_documentacao]
     texto: "O que foi feito com cada versão antiga?"
     depende_de: [doc_pub_t1]
-    status: rascunho
-    publico: false

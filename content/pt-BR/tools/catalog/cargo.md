@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - rust
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -64,7 +64,7 @@ Gerenciador de pacotes e build do [[rust|Rust]]; executa também a suíte de tes
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** rust
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** desenvolvimento-software
 ## Restrições e Especificações
 - Ferramenta embutida no toolchain padrão do Rust, instalada junto com o compilador; não é uma decisão de adoção separada

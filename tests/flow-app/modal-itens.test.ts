@@ -273,7 +273,7 @@ describe('papel, técnica, rito e pergunta (Requirements 6.5, 6.8)', () => {
     await tick();
     expect(dialogo().querySelector('h2')?.textContent).toBe('PM');
     const linhas = [...(secao('atua-em')?.querySelectorAll('li') ?? [])].map(
-      (l) => `${l.querySelector('abbr')?.textContent}:${l.querySelector('button')?.textContent}`,
+      (l) => `${l.querySelector('[data-raci]')?.textContent}:${l.querySelector('.flow-modal__item')?.textContent}`,
     );
     expect(linhas).toEqual(['R:Nó a_t1', 'C:Nó b_t1']);
     expect(dialogo().querySelector('a.flow-modal__pagina')?.getAttribute('href')).toBe('/p/pm/');
@@ -427,6 +427,7 @@ describe('planejarDestaque (Requirement 8.4)', () => {
 
 describe('ilha: destacar no Diagrama (Requirements 8.3, 8.4)', () => {
   const original = PERSPECTIVAS.mermaid as Renderizador;
+  delete PERSPECTIVAS['3d']; // these tests draw with a stand-in: without the 3D the flow opens on it
   let controlador: ControladorDaIlha;
   let estados: EstadoDiagrama[];
   let focos: string[];

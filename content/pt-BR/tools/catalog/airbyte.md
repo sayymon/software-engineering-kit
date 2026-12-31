@@ -10,7 +10,7 @@ aliases:
   - Airbyte
 website: https://airbyte.com
 categorias:
-  - "[[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]"
+  - "[[ingestao_integracao_dados|Ingestão e integração de dados]]"
 funcionalidades: []
 casosDeUso: []
 modelos: []
@@ -41,7 +41,7 @@ tags:
   - dados
   - elt
 destaques:
-  - categoria: pipelines_orquestracao_dados
+  - categoria: ingestao_integracao_dados
     nivel: custo-beneficio
     criterio: conectores de ELT com execução local, licença Elastic-2.0 lida em 2026-12-02
 ---
@@ -50,7 +50,7 @@ destaques:
 - **Tipos:** SOFTWARE, PLATAFORMA
 - **Empresa/Fabricante:** [[airbyte_inc|Airbyte]]
 - **Website:** https://airbyte.com
-- **Categorias:** [[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]
+- **Categorias:** [[ingestao_integracao_dados|Ingestão e integração de dados]]
 - **Modelo de contratação:** free, subscription
 - **Preço (USD):** núcleo gratuito, Elastic-2.0; serviço gerenciado à parte
 - **Data de verificação:** 2026-12-02
@@ -81,4 +81,4 @@ Plataforma de movimentação de dados com conectores para extrair de API, banco 
 - **Fonte:** https://github.com/airbytehq/airbyte
 ## Relacionamentos
 - **Empresa:** [[airbyte_inc|Airbyte]]
-- **Categorias:** [[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]
+- **Categorias:** [[ingestao_integracao_dados|Ingestão e integração de dados]]

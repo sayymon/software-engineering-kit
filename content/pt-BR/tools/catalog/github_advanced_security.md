@@ -9,7 +9,9 @@ empresa: "[[github_inc|GitHub Inc]]"
 aliases:
   - GitHub Advanced Security
 categorias:
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
+  - "[[sca_resposta_cve|SCA e resposta a CVE]]"
+  - "[[deteccao_de_segredos|Detecção de segredos vazados]]"
 funcionalidades: []
 casosDeUso:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
@@ -25,7 +27,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -66,7 +68,7 @@ destaques:
 - **Tipos:** UTILITARIO, SAAS
 - **Empresa/Fabricante:** [[github_inc|GitHub Inc]]
 - **Website:** https://github.com/security/advanced-security
-- **Categorias:** [[seguranca_codigo|Segurança de código]]
+- **Categorias:** [[seguranca_codigo|Análise estática de segurança (SAST)]], [[sca_resposta_cve|SCA e resposta a CVE]], [[deteccao_de_segredos|Detecção de segredos vazados]]
 - **Modelo de contratação:** subscription
 - **Preço (USD):** não verificado (página oficial: https://github.com/security/advanced-security)
 - **Data de verificação:** 2026-11-21
@@ -74,14 +76,14 @@ destaques:
 ## Descrição
 Varredura de código, segredos e dependências integrada ao [[github|GitHub]].
 ## Quando Utilizar
-- Referência da faixa melhor custo-benefício em [[seguranca_codigo|Segurança de código]].
+- Referência da faixa melhor custo-benefício em [[seguranca_codigo|Análise estática de segurança (SAST)]].
 - Escolha para o melhor equilíbrio entre custo, capacidade e esforço de adoção.
 ### Quando NÃO utilizar
 - Quando o orçamento precisa ser zero ou o requisito é o máximo de recursos corporativos.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, web
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - preço não verificado nas páginas oficiais; confirme antes de contratar
@@ -99,7 +101,7 @@ Varredura de código, segredos e dependências integrada ao [[github|GitHub]].
 - **Fonte:** não verificado
 ## Relacionamentos
 - **Empresa:** [[github_inc|GitHub Inc]]
-- **Categorias:** [[seguranca_codigo|Segurança de código]]
+- **Categorias:** [[seguranca_codigo|Análise estática de segurança (SAST)]]
 - **Mapa:** [[hub_tools|Mapa de Ferramentas de Engenharia]]
 
 ## Fundamentos que apoia

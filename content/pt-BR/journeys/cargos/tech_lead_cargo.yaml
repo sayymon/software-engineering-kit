@@ -3,7 +3,6 @@ id: tech_lead_cargo
 tipo: cargo
 nome: Tech lead
 descricao: Define a direção técnica e a execução de um time, delegando e destravando. Em várias escadas é papel, não nível.
-publico: false
 trilha: engenharia
 nomesDeMercado:
 - Líder técnico

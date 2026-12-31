@@ -3,7 +3,6 @@ id: pesquisador_de_vulnerabilidades
 tipo: cargo
 nome: Pesquisador de vulnerabilidades
 descricao: Pesquisa falhas novas e técnicas de exploração.
-publico: false
 trilha: seguranca
 nomesDeMercado:
 - Pesquisador de vulnerabilidades

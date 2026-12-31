@@ -3,7 +3,7 @@ id: controlar_financas_pessoais
 tipo: caso-de-uso
 nome: Controlar receitas, despesas e metas pessoais
 aliases:
-  - financas-pessoais-pessoa-fisica
+  - financas-pessoais-freelance
   - Finanças pessoais (pessoa física)
 descricao: Controlar receitas, despesas e metas financeiras com planilhas, bancos de dados simples e apoio de IA, mantendo os dados sob controle.
 funcionalidadesNecessarias:
@@ -23,7 +23,7 @@ criteriosDesempate:
   - lock-in
 criterioPadrao: privacidade-de-dados
 porte:
-  - pessoa-fisica
+  - freelance
 segmentos:
   - geral
 nicho: organização financeira pessoal

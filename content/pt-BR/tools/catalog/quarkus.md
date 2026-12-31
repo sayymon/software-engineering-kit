@@ -29,7 +29,7 @@ linguagens:
   - java
   - kotlin
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -64,7 +64,7 @@ Framework [[java|Java]] nativo de nuvem com inicialização rápida e baixo cons
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** java, kotlin
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - foco em Java e [[kotlin|Kotlin]]

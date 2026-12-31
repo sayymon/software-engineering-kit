@@ -3,7 +3,6 @@ id: quality_engineer
 tipo: cargo
 nome: Engenheiro de qualidade
 descricao: Define estratégia de qualidade e testes de um produto ou sistema.
-publico: false
 trilha: qualidade
 nomesDeMercado:
 - Engenheiro de qualidade

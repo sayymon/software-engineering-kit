@@ -4,6 +4,8 @@ tipo: stack
 nome: Monolito web com banco relacional
 descricao: Aplicação web em um único deploy, com camada de apresentação, regras de negócio e acesso a dados no mesmo código, apoiada em um banco relacional e em jobs em background para o trabalho assíncrono.
 fonte_ids:
+  - fowler_monolith_first
+  - fowler_layering
   - ubuntu_apache_lamp
   - rails_doctrine
 exemplo: Um sistema de gestão com telas renderizadas no servidor, um banco PostgreSQL e uma fila de jobs para e-mails e relatórios.
@@ -13,7 +15,6 @@ quando_usar:
 quando_evitar:
   - Partes do sistema com escala e ciclo de release muito diferentes pedem a separação em serviços.
 status: rascunho
-publico: false
 fontes:
   - id: ubuntu_apache_lamp
     tipo: artigo
@@ -52,7 +53,7 @@ slots:
   - id: backend
     papel: Framework web
     categoria: "[[frameworks_backend|Frameworks de backend]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[laravel|Laravel]]"
       - "[[django|Django]]"
@@ -66,7 +67,7 @@ slots:
   - id: banco
     papel: Banco relacional
     categoria: "[[banco_relacional|Banco relacional]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[postgresql|PostgreSQL]]"
       - tabela:mariadb
@@ -78,7 +79,10 @@ slots:
   - id: cache
     papel: Cache
     categoria: "[[chave_valor_cache|Chave-valor e cache]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "Uma leitura repetida pesa no banco mesmo com índice."
+    padroes:
+      - "[[cache_aside|Cache-aside]]"
     maisBarata:
       - "[[redis|Redis (ferramenta)]]"
     custoBeneficio:
@@ -89,7 +93,8 @@ slots:
   - id: jobs
     papel: Jobs em background
     categoria: "[[filas_jobs_background|Filas e jobs em background]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Alguma tarefa é lenta ou depende de outro sistema e não pode prender a resposta, como enviar e-mail ou gerar arquivo."
     maisBarata:
       - tabela:celery
       - "[[bullmq|BullMQ]]"
@@ -101,7 +106,8 @@ slots:
   - id: frontend
     papel: Interface web
     categoria: "[[frameworks_frontend_web|Frameworks de frontend web]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "A tela tem muita interação no navegador. Formulários e listas ficam bem com páginas geradas no servidor."
     maisBarata:
       - "[[svelte|Svelte]]"
     custoBeneficio:
@@ -113,7 +119,8 @@ slots:
   - id: hospedagem
     papel: Hospedagem de aplicação
     categoria: "[[paas_aplicacoes|PaaS de aplicações]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O time não quer cuidar de servidor. Com servidor próprio já operado, este papel sai."
     maisBarata:
       - "[[coolify|Coolify]]"
     custoBeneficio:
@@ -126,7 +133,8 @@ slots:
   - id: email
     papel: E-mail transacional
     categoria: "[[email_transacional_marketing|E-mail transacional e marketing]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "O sistema envia mensagens, como confirmação de conta e recuperação de senha."
     maisBarata:
       - "[[amazon_ses|Amazon SES]]"
     custoBeneficio:
@@ -137,7 +145,7 @@ slots:
   - id: obs
     papel: Observabilidade e erros
     categoria: "[[observabilidade_apm|Observabilidade e APM]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[opentelemetry|OpenTelemetry]]"
     custoBeneficio:
@@ -148,7 +156,7 @@ slots:
   - id: testes
     papel: Testes automatizados
     categoria: "[[frameworks_testes|Frameworks de testes]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[pytest|pytest]]"
       - "[[junit5|JUnit 5]]"
@@ -161,7 +169,7 @@ slots:
   - id: cicd
     papel: Pipeline de entrega
     categoria: "[[ci_cd_deploy|CI-CD e deploy]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[woodpecker_ci|Woodpecker CI]]"
     custoBeneficio:
@@ -194,6 +202,7 @@ condicoes:
       - Muitos times alterando o mesmo código com ritmos de release diferentes.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "Cada time publica o próprio serviço quando quiser."
   escala_volume:
     favorece:
       - Carga previsível, atendida por escala vertical e por réplicas do mesmo processo.
@@ -201,6 +210,7 @@ condicoes:
       - Partes do sistema com picos muito distintos do restante.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "Só a parte com pico cresce, e o resto fica como está."
   orcamento:
     favorece:
       - Poucas peças de infraestrutura reduzem o custo fixo.
@@ -208,6 +218,7 @@ condicoes:
       - Orçamento que não comporta nem o banco gerenciado, caso em que um site estático basta.
     preferir:
       - "[[site_conteudo_estatico|Site de conteúdo estático]]"
+    porque: "Página pronta não precisa de servidor nem de banco."
   latencia:
     favorece:
       - Chamadas em memória entre módulos mantêm a latência baixa.
@@ -215,6 +226,7 @@ condicoes:
       - Usuários distribuídos globalmente que pedem execução próxima da borda.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "O código roda perto de cada pessoa."
   compliance_dados:
     favorece:
       - Um único banco simplifica controles de acesso, auditoria e retenção.
@@ -222,6 +234,7 @@ condicoes:
       - Isolamento por regulação entre domínios, que pede fronteiras físicas.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "Cada domínio vira um serviço, com banco e acesso próprios."
   prazo_entrega:
     favorece:
       - Convenções do framework aceleram as primeiras entregas.
@@ -229,6 +242,7 @@ condicoes:
       - Prazo curto para um conteúdo que quase não muda, caso do site estático.
     preferir:
       - "[[site_conteudo_estatico|Site de conteúdo estático]]"
+    porque: "Não há servidor nem banco para montar."
   lock_in:
     favorece:
       - Frameworks e bancos abertos mantêm a portabilidade entre provedores.
@@ -532,7 +546,7 @@ ferramentas:
   - "[[github_actions|GitHub Actions]]"
   - "[[harness|Harness]]"
   - tabela:mysql
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

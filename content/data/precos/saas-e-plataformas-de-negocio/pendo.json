@@ -1,0 +1,13 @@
+{
+  "produto": "pendo",
+  "planos": [
+    {
+      "nome": "Pendo Free",
+      "cobranca": "gratuito",
+      "valorUSD": 0,
+      "observacao": "até 500 pessoas ativas por mês",
+      "fonte": "https://www.pendo.io/pricing/",
+      "data": "2026-12-29"
+    }
+  ]
+}

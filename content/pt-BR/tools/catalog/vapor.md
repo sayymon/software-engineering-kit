@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - swift
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -64,7 +64,7 @@ Framework web server-side em [[swift|Swift]] para APIs, backends e servidores HT
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, cli
 - **Linguagens:** swift
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

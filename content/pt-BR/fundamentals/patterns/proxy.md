@@ -8,7 +8,7 @@ descricao: Fornece um substituto ou representante de outro objeto que controla o
 fonte_ids:
   - gof_proxy
   - book_gof
-exemplo: O Spring cria um proxy em volta do bean para abrir a transação antes do método @Transactional e confirmá-la depois.
+exemplo: Um objeto no lugar do serviço abre a transação antes de repassar a chamada e a confirma depois.
 quando_usar:
   - Lazy loading de objetos caros
   - Controle de acesso, cache e logging transparentes
@@ -16,19 +16,12 @@ quando_usar:
 quando_evitar:
   - Quando o acesso direto é suficiente
   - Quando a indireção esconde custos de rede que o cliente deveria enxergar
-status: revisado
-publico: false
+status: rascunho
 fontes:
   - id: gof_proxy
     tipo: artigo
     titulo: Proxy (refactoring.guru)
     link: https://refactoring.guru/design-patterns/proxy
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_gof
-    tipo: livro
-    titulo: "Design Patterns: Elements of Reusable Object-Oriented Software (Gamma, Helm, Johnson, Vlissides)"
-    link: https://www.pearson.com/en-us/subject-catalog/p/design-patterns-elements-of-reusable-object-oriented-software/P200000009480
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

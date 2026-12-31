@@ -4,6 +4,7 @@ tipo: stack
 nome: Site de conteúdo estático
 descricao: Site cujas páginas são geradas em tempo de build e servidas por uma rede de distribuição, com conteúdo vindo de arquivos ou de um CMS e funcionalidades dinâmicas chamadas por APIs.
 fonte_ids:
+  - webdev_rendering
   - jamstack_org
 exemplo: Um blog e uma documentação pública gerados a cada alteração do CMS e publicados em uma CDN.
 quando_usar:
@@ -12,7 +13,6 @@ quando_usar:
 quando_evitar:
   - Páginas totalmente personalizadas por usuário e em tempo real pedem uma aplicação com servidor.
 status: rascunho
-publico: false
 fontes:
   - id: jamstack_org
     tipo: artigo
@@ -42,7 +42,7 @@ slots:
   - id: gerador
     papel: Gerador de site
     categoria: "[[frameworks_frontend_web|Frameworks de frontend web]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - tabela:astro
       - "[[svelte|Svelte]]"
@@ -54,7 +54,8 @@ slots:
   - id: cms
     papel: Gestão de conteúdo
     categoria: "[[cms|CMS]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Quem escreve não usa Git, ou o conteúdo passa por aprovação. Arquivos no repositório atendem a times técnicos."
     maisBarata:
       - tabela:ghost
       - tabela:strapi
@@ -66,7 +67,7 @@ slots:
   - id: cdn
     papel: Armazenamento e distribuição
     categoria: "[[objetos_cdn|Armazenamento de objetos e CDN]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[cloudflare_r2|Cloudflare R2]]"
     custoBeneficio:
@@ -78,7 +79,8 @@ slots:
   - id: dns
     papel: DNS e domínio
     categoria: "[[dns_dominios|DNS e domínios]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O site usa domínio próprio."
     maisBarata:
       - "[[cloudflare_dns|Cloudflare DNS]]"
     custoBeneficio:
@@ -89,7 +91,8 @@ slots:
   - id: hospedagem
     papel: Hospedagem com deploy automático
     categoria: "[[paas_aplicacoes|PaaS de aplicações]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "O time quer publicação e prévia automáticas sem montar o envio para a rede de distribuição."
     maisBarata:
       - "[[coolify|Coolify]]"
     custoBeneficio:
@@ -100,7 +103,8 @@ slots:
   - id: analytics
     papel: Métricas de audiência
     categoria: "[[analytics_produto_web|Analytics de produto e web]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Alguma decisão depende de saber o que é lido."
     maisBarata:
       - "[[umami|Umami]]"
       - tabela:plausible
@@ -112,7 +116,7 @@ slots:
   - id: cicd
     papel: Build e publicação
     categoria: "[[ci_cd_deploy|CI-CD e deploy]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[woodpecker_ci|Woodpecker CI]]"
     custoBeneficio:
@@ -137,6 +141,7 @@ condicoes:
       - Fluxos de edição que exigem lógica de aplicação própria.
     preferir:
       - "[[web_fullstack_js_ts|Aplicação web full-stack em JavaScript e TypeScript]]"
+    porque: "A aplicação tem servidor, onde a regra de edição pode ficar."
   escala_volume:
     favorece:
       - Pico de acessos absorvido pela CDN sem custo de computação.
@@ -144,6 +149,7 @@ condicoes:
       - Milhões de páginas com regeneração completa lenta.
     preferir:
       - "[[web_fullstack_js_ts|Aplicação web full-stack em JavaScript e TypeScript]]"
+    porque: "Cada página é gerada quando alguém pede, e não todas de uma vez."
   orcamento:
     favorece:
       - Hospedagem estática gratuita ou de centavos por mês.
@@ -158,6 +164,7 @@ condicoes:
       - Dados que mudam a cada segundo.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "A função busca o dado na hora do pedido."
   compliance_dados:
     favorece:
       - Superfície de ataque pequena e sem banco exposto.
@@ -165,6 +172,7 @@ condicoes:
       - Dados pessoais coletados por formulários, que exigem um serviço com controles próprios.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "O dado fica num banco seu, com controle de acesso e prazo para apagar."
   prazo_entrega:
     favorece:
       - Publicação em horas com um gerador pronto e um tema.
@@ -172,6 +180,7 @@ condicoes:
       - Funcionalidades interativas complexas, que levam ao full-stack.
     preferir:
       - "[[web_fullstack_js_ts|Aplicação web full-stack em JavaScript e TypeScript]]"
+    porque: "Tela e servidor no mesmo projeto evitam juntar peças soltas."
   lock_in:
     favorece:
       - Arquivos e HTML são portáveis entre provedores.
@@ -440,7 +449,7 @@ ferramentas:
   - "[[woodpecker_ci|Woodpecker CI]]"
   - "[[github_actions|GitHub Actions]]"
   - "[[harness|Harness]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

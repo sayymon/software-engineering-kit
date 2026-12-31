@@ -1,0 +1,7 @@
+id: statuspage_site
+tipo: fonte-guia
+source_hash: ca57f4b8fd15b391ea30ac0e825b8c2f07fc59f17558688b5709734153ab6e2b
+nome: Statuspage
+descricao: Status page tool.
+diferencial: Message templates by phase.
+uso_no_kit: Comparison for the incident messages.

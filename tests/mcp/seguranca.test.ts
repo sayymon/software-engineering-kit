@@ -140,6 +140,8 @@ describe('ferramentas', () => {
     ['assess', { action: 'answer', session: 'nao-e-uuid', question: 'x', verdict: 'correct' }],
     ['assess', { action: 'answer', session: '00000000-0000-4000-8000-000000000000', question: 'q'.repeat(500), verdict: 'correct' }],
     ['assess', { action: 'answer', session: '00000000-0000-4000-8000-000000000000', question: 'x', verdict: 'correct', beyond_kit: 'b'.repeat(700) }],
+    ['feedback', { action: 'note', kind: 'wrong', target: '../../x', text: 'Um texto.' }],
+    ['feedback', { action: 'discard', ids: ['../profile'] }],
     ['guide_demand', { demand: 'x'.repeat(201) }],
     ['guide_demand', { demand: 'bug', role: '../admin' }],
     ['roleplay', { mode: 'interview', segment: 'cassino' }],
@@ -251,8 +253,7 @@ describe('link de issue da suggest', () => {
     const u = new URL(url);
     expect(`${u.origin}${u.pathname}`).toBe('https://github.com/sayymon/software-engineering-kit/issues/new');
     expect(u.searchParams.get('title')).toBe('[fix] A & B #1 100% ?x=y');
-    expect(u.searchParams.get('labels')).toBe('via-mcp');
     expect(u.hash).toBe('');
-    expect([...u.searchParams.keys()].sort()).toEqual(['kind', 'labels', 'origin', 'proposal', 'template', 'title']);
+    expect([...u.searchParams.keys()].sort()).toEqual(['kind', 'origin', 'proposal', 'template', 'title']);
   });
 });

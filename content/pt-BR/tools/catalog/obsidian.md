@@ -40,7 +40,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -119,7 +119,7 @@ Notas locais em Markdown com grafo, plugins e links bidirecionais.
 ## Compatibilidade e Plataformas
 - **Plataformas:** macos, windows, linux, ios, android
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

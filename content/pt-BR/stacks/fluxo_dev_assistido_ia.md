@@ -3,7 +3,9 @@ id: fluxo_dev_assistido_ia
 tipo: stack
 nome: Fluxo de desenvolvimento assistido por IA
 descricao: Fluxo de trabalho em que a pessoa engenheira combina IDE com IA, agentes de código, skills, servidores MCP e revisão automatizada, mantendo testes, revisão humana, controle de versão e segurança como portões de qualidade.
-fonte_ids: []
+fonte_ids:
+  - dora_ai_2025
+  - dora_cd
 exemplo: Uma equipe que abre issues, delega a implementação a um agente em branch própria, revisa o pull request com apoio de IA e só funde com testes e varreduras verdes.
 quando_usar:
   - O time quer acelerar implementação, testes e revisão sem perder controle de qualidade.
@@ -11,7 +13,6 @@ quando_usar:
 quando_evitar:
   - Código com restrições regulatórias severas pede políticas explícitas de uso de IA antes de qualquer adoção.
 status: rascunho
-publico: false
 fontes: []
 categorias:
   - "[[ide_ia|IDE com IA]]"
@@ -20,7 +21,7 @@ categorias:
   - "[[skills_codigo_revisao|Skills de código e revisão]]"
   - "[[mcp_codigo_repositorio|MCP de código e repositório]]"
   - "[[controle_versao_colaboracao|Controle de versão e colaboração]]"
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
   - "[[ci_cd_deploy|CI-CD e deploy]]"
 aliases:
   - Desenvolvimento com IA
@@ -33,7 +34,8 @@ slots:
   - id: ide
     papel: IDE com IA
     categoria: "[[ide_ia|IDE com IA]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "A pessoa trabalha com sugestões dentro do editor. Quem usa agente no terminal pode manter o editor que já tem."
     maisBarata:
       - tabela:zed
       - "[[visual_studio_code|Visual Studio Code]]"
@@ -47,7 +49,10 @@ slots:
   - id: agente
     papel: Agente de código
     categoria: "[[agente_codigo|Agente de código]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "A tarefa é delegada em etapas, com leitura do repositório, edição e testes."
+    padroes:
+      - "[[orchestrator_workers|Orchestrator-Workers]]"
     maisBarata:
       - "[[opencode|OpenCode]]"
       - "[[aider|Aider]]"
@@ -60,7 +65,10 @@ slots:
   - id: revisao
     papel: Revisão automatizada de PR
     categoria: "[[revisao_codigo_pr|Revisão de código e PR]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O volume de mudanças passa do que a revisão humana olha com calma. Ela soma à revisão humana e não a substitui."
+    padroes:
+      - "[[evaluator_optimizer|Evaluator-Optimizer]]"
     maisBarata:
       - "[[qodo_pr_agent|Qodo PR-Agent]]"
     custoBeneficio:
@@ -71,7 +79,8 @@ slots:
   - id: skills
     papel: Skills e instruções reutilizáveis
     categoria: "[[skills_codigo_revisao|Skills de código e revisão]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "A mesma instrução é repetida em várias tarefas ou por várias pessoas."
     maisBarata:
       - "[[superpowers|Superpowers]]"
     custoBeneficio:
@@ -82,7 +91,8 @@ slots:
   - id: mcp
     papel: Contexto por MCP
     categoria: "[[mcp_codigo_repositorio|MCP de código e repositório]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O agente precisa de dados que não estão no repositório, como tickets, documentação ou métricas."
     maisBarata:
       - "[[mcp_filesystem|MCP Filesystem]]"
     custoBeneficio:
@@ -94,7 +104,7 @@ slots:
   - id: vcs
     papel: Controle de versão e colaboração
     categoria: "[[controle_versao_colaboracao|Controle de versão e colaboração]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[forgejo|Forgejo]]"
     custoBeneficio:
@@ -103,11 +113,10 @@ slots:
       - "[[github_enterprise|GitHub Enterprise]]"
     lacuna: ""
   - id: seguranca
-    papel: Segurança de código
-    categoria: "[[seguranca_codigo|Segurança de código]]"
-    obrigatorio: true
+    papel: Análise estática de segurança
+    categoria: "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
+    necessario: sempre
     maisBarata:
-      - "[[gitleaks|Gitleaks (ferramenta)]]"
       - "[[semgrep_oss|Semgrep OSS]]"
     custoBeneficio:
       - "[[sonarqube|SonarQube]]"
@@ -117,7 +126,7 @@ slots:
   - id: cicd
     papel: Pipeline de qualidade
     categoria: "[[ci_cd_deploy|CI-CD e deploy]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[woodpecker_ci|Woodpecker CI]]"
     custoBeneficio:
@@ -132,8 +141,8 @@ condicoes:
       - Time com testes automatizados e hábito de revisão.
     contra:
       - Time sem testes, em que o código gerado não tem como ser validado.
-    preferir:
-      - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    preferir: []
+    semAlternativa: "Outra stack não cria os testes que faltam. Escreva antes os testes do comportamento atual e só depois use a IA nessa parte."
   escala_volume:
     favorece:
       - Vários repositórios com convenções compartilhadas por skills.
@@ -162,6 +171,7 @@ condicoes:
       - Código proprietário enviado a serviços sem contrato adequado.
     preferir:
       - "[[inferencia_llm_autohospedada|Inferência de LLM auto-hospedada]]"
+    porque: "O modelo roda na sua infraestrutura, e o código não sai dela."
   prazo_entrega:
     favorece:
       - Ganho imediato de produtividade em tarefas repetitivas.
@@ -492,7 +502,7 @@ ferramentas:
   - "[[woodpecker_ci|Woodpecker CI]]"
   - "[[github_actions|GitHub Actions]]"
   - "[[harness|Harness]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

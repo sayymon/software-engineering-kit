@@ -17,12 +17,16 @@ import { montarContexto } from './contexto';
 import { criarCopiarLink } from './copiar-link';
 import { CORES, montarLente, soDoCaminho } from './lente';
 import { htmlDosPassos } from './passos';
+import { detalhesDoFluxo, type Detalhes } from './perspectives/detalhes-3d';
+import { PERSPECTIVA_3D } from './perspectives/3d';
 import { carregarFatos, carregarFluxo, carregarGrafo, type FatosDaPagina, type FluxoJson } from './loader';
 import { planejarDestaque } from './destaque';
 import { EVENTO_ABRIR_RAIA, EVENTO_EXPANDIR_RAIA, montarInteracao, PERSPECTIVA_TEXTO } from './interaction';
+import { montarInfo } from './info';
 import { montarMenu } from './menu';
 import { montarModal } from './modal';
 import { criarRenderizadorDeConteudo } from './modal-conteudo';
+import { carregarTermos, type TermosDoPainel } from './termos';
 import { criarBarraDeRaias } from './raias';
 import { criarSeletorDePerspectiva, OPCAO_PASSOS, fragmentoTemPersp, guardarPerspectiva, perspectivaEfetiva } from './perspectiva';
 import { criarBarraDeSubtarefas } from './subtarefas';
@@ -191,15 +195,23 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
     const controles = raiz.querySelector<HTMLElement>('[data-flow-controls]');
     const palco = raiz.querySelector<HTMLElement>('[data-flow-stage]');
     const abas = raiz.querySelector<HTMLElement>('[data-flow-tabs]');
-    const seletor = raiz.querySelector<HTMLSelectElement>('[data-flow-select]');
+    // The selector sits in the breadcrumb, above the island; it takes the place of the name written by the server.
+    const seletor = (raiz.closest('article') ?? raiz).querySelector<HTMLSelectElement>('[data-flow-select]');
     if (!controles || !palco || !abas) return;
     controles.hidden = false;
+    if (seletor) {
+      seletor.hidden = false;
+      const nome = seletor.parentElement?.querySelector<HTMLElement>('[data-flow-atual]');
+      if (nome) nome.hidden = true;
+    }
     const corpo = raiz.querySelector<HTMLElement>('[data-flow-corpo]');
     if (corpo) corpo.hidden = false;
     palco.dataset.rendered = 'false';
     rota = win.location.pathname;
 
     const base = `${raiz.dataset.flowBase ?? ''}/${raiz.dataset.flowLocale ?? ''}`;
+    /** Terms of the glossary, read once when the first panel opens. */
+    let termos: Promise<TermosDoPainel> | undefined;
     let grafo: ModeloDeGrafo;
     /** As the guide writes it: the variants and the minimum path compare the raw returns. */
     let doGuia: ModeloDeGrafo;
@@ -289,15 +301,22 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       void desenhar(empurrar({ persp: id, vista: undefined }));
     });
     const copiar = criarCopiarLink(doc, t, () => linkDaConfiguracao(win.location.href, lerDaUrl(grafo, win), { view: viewInicial(grafo), persp: perspectiva }));
-    const toolbar = raiz.querySelector<HTMLElement>('.flow-toolbar');
-    if (toolbar) toolbar.append(seletorPersp.elemento, copiar.elemento);
+    const lugarDaPersp = raiz.closest('article')?.querySelector<HTMLElement>('[data-flow-persp-lugar]');
+    if (lugarDaPersp) lugarDaPersp.append(seletorPersp.elemento);
     else abas.before(seletorPersp.elemento);
+    const acoes = raiz.querySelector<HTMLElement>('[data-flow-acoes]');
+    acoes?.append(copiar.elemento);
+    const info = montarInfo(raiz, t);
 
     // "Meus passos": a list in place of the stage, chosen in the Perspectiva selector; its state lives in the URL (`vista=passos`).
     const passos = doc.createElement('section');
     passos.hidden = true;
     passos.setAttribute('aria-label', t('flow.passos.titulo'));
     palco.before(passos);
+    const detalhes = async (): Promise<Detalhes> => {
+      const fluxo = await (deps.carregarFluxo ?? carregarFluxo)(raiz.dataset.flowId ?? '', base);
+      return detalhesDoFluxo(grafo, contexto.ajustar(fluxo, false), contexto.ajustar(fluxo, true));
+    };
     const desenharPassos = async (papel: string, min: boolean, meu: number): Promise<void> => {
       palco.hidden = true;
       passos.hidden = false;
@@ -376,7 +395,7 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       if (!instancia || perspectiva !== escolhida) {
         instancia?.destruir();
         perspectiva = escolhida;
-        const nova = await perspectivaDe(escolhida).montar(palco, grafo, diagrama, { t, mostrarAlternativaTextual });
+        const nova = await perspectivaDe(escolhida).montar(palco, grafo, diagrama, { t, mostrarAlternativaTextual, detalhes });
         if (!vivo) return nova.destruir();
         instancia = nova;
       } else {
@@ -433,6 +452,10 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       renderizar: criarRenderizadorDeConteudo({
         carregar: async () => contexto.ajustar(await (deps.carregarFluxo ?? carregarFluxo)(raiz.dataset.flowId ?? '', base), false),
         mudancasDoPasso: (id) => contexto.mudancasDoPasso(id),
+        carregarTermos: () => {
+          termos ??= carregarTermos(`${base}/api/glossario.json`);
+          return termos;
+        },
         carregarFatos: (url) => (deps.carregarFatos ?? carregarFatos)(url),
         papeisDaLente: () => lerSelecao(lerDaUrl(grafo, win).papel),
       }),
@@ -579,13 +602,14 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
       alternarMin: () => {
         const estado = empurrar({ min: lerDaUrl(grafo, win).min ? undefined : true });
         voltar.atualizar(historico.podeVoltar);
-        if (estado.vista && estado.papel) void desenhar(estado);
+        // The 3D view writes the roles and the artifacts of each step, so it is drawn again; the camera stays where it is.
+        if ((estado.vista && estado.papel) || perspectiva === PERSPECTIVA_3D) void desenhar(estado);
         else void lente.aplicar(lerSelecao(estado.papel), estado.min);
       },
     });
     const secaoDoMenu = raiz.querySelector<HTMLElement>('[data-contexto]');
     const menu = secaoDoMenu ? montarMenu(secaoDoMenu, t, win) : undefined;
-    if (menu) toolbar?.append(menu.botoes.barra);
+    if (menu) acoes?.append(menu.botoes.barra);
     const contexto = montarContexto(secaoDoMenu, raiz, palco, grafo, {
       t,
       doGuia,
@@ -648,6 +672,7 @@ export function criarControlador(deps: DependenciasDaIlha = dependenciasPadrao, 
         barra.destruir();
         barraSub.destruir();
         seletorPersp.destruir();
+        info?.destruir();
         voltar.destruir();
         modal.destruir();
         interacao.destruir();

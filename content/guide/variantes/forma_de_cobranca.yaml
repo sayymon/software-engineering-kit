@@ -1,0 +1,58 @@
+# Eixo de variantes: como o trabalho é cobrado. Muda quem fica com o risco da estimativa.
+eixos_de_variante:
+- id: forma_de_cobranca
+  nome: Forma de cobrança
+  pergunta: Como o cliente vai pagar?
+  selecao: uma
+  opcoes:
+  - id: preco_fechado
+    nome: Preço fechado
+    descricao: Um valor combinado para um escopo combinado.
+    deltas:
+    - complementa: prp_esc_t1
+      item: artefato
+      texto: Critério de aceite de cada entrega e como tratar pedido novo
+      motivo: No preço fechado, o que não está escrito vira discussão.
+      fontes: [tec_criterios_aceitacao]
+    - complementa: prp_pre_t1
+      item: artefato
+      texto: Reserva calculada pela faixa da estimativa
+      motivo: O risco da estimativa fica com quem vende.
+      fontes: [tec_estimativa_tres_pontos]
+  - id: por_tempo
+    nome: Por tempo
+    descricao: O cliente paga as horas ou o time por mês.
+    deltas:
+    - complementa: prp_pre_t2
+      item: artefato
+      texto: Teto de gasto e resumo do que foi feito em cada período
+      motivo: O risco fica com o cliente, que precisa enxergar o gasto.
+      fontes: [tec_timebox]
+  - id: por_resultado
+    nome: Por resultado
+    descricao: O pagamento depende de um número combinado.
+    deltas:
+    - complementa: prp_ent_t1
+      item: artefato
+      texto: Valor de hoje do número que vai ser medido
+      motivo: Sem a medida de hoje, não há como provar a melhora.
+      fontes: [tec_guardrail_metrics]
+    - complementa: prp_aco_t2
+      item: artefato
+      texto: Como medir, quem mede e o que não conta
+      motivo: O número pode mudar por causa de terceiros.
+      fontes: [tec_guardrail_metrics]
+  - id: assinatura
+    nome: Assinatura
+    descricao: O cliente paga um valor por mês enquanto usar.
+    deltas:
+    - complementa: prp_pre_t1
+      item: artefato
+      texto: Custo mensal de atender um cliente
+      motivo: O custo continua todo mês, e o cliente pode sair.
+      fontes: [tec_tco]
+    - complementa: prp_aco_t2
+      item: artefato
+      texto: Nível de serviço, reajuste e como sair
+      motivo: O serviço continua depois da entrega.
+      fontes: [tec_sla]

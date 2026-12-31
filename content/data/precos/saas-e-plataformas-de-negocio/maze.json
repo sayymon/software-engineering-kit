@@ -1,0 +1,13 @@
+{
+  "produto": "maze",
+  "planos": [
+    {
+      "nome": "Free",
+      "cobranca": "gratuito",
+      "valorUSD": 0,
+      "observacao": "para uma pessoa começar",
+      "fonte": "https://maze.co/pricing/",
+      "data": "2026-12-29"
+    }
+  ]
+}

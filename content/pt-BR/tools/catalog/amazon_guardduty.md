@@ -9,8 +9,8 @@ aliases:
 - Amazon GuardDuty
 website: https://aws.amazon.com/guardduty/
 categorias:
-- '[[seguranca_nuvem|Segurança de nuvem]]'
-- '[[seguranca_codigo|Segurança de código]]'
+  - "[[seguranca_nuvem|Segurança de nuvem]]"
+  - "[[deteccao_em_execucao|Detecção em execução]]"
 funcionalidades: []
 casosDeUso: []
 modelos: []
@@ -23,7 +23,7 @@ plataformas:
 linguagens:
 - agnostica
 porte:
-- pessoa-fisica
+- freelance
 - pequena
 - media
 - grande
@@ -53,5 +53,5 @@ Detecção de ameaças que monitora atividade maliciosa e anômala em contas, ca
 ## Restrições e Especificações
 - O serviço precisa ser configurado: ativá-lo não garante proteção.
 ## Relacionamentos
-- **Categorias:** [[seguranca_nuvem|Segurança de nuvem]]
+- **Categorias:** [[seguranca_nuvem|Segurança de nuvem]], [[deteccao_em_execucao|Detecção em execução]]
 - **Mapa:** [[hub_seguranca|Mapa de Segurança]]

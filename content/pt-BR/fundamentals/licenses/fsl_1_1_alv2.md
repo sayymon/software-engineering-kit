@@ -45,12 +45,6 @@ fontes:
   link: https://spdx.org/licenses/FSL-1.1-ALv2.html
   status_revisao: revisada
   proxima_revisao: '2027-11-27'
-- id: fsl_site
-  tipo: artigo
-  titulo: Functional Source License (site oficial)
-  link: https://fsl.software/
-  status_revisao: revisada
-  proxima_revisao: '2027-11-27'
 - id: fsl_texto_alv2
   tipo: artigo
   titulo: FSL-1.1-ALv2 (texto-modelo oficial)
@@ -58,7 +52,6 @@ fontes:
   status_revisao: revisada
   proxima_revisao: '2027-11-27'
 status: rascunho
-publico: false
 dataVerificacao: '2026-11-27'
 tags:
 - licenca

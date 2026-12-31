@@ -4,6 +4,7 @@ tipo: stack
 nome: Aplicação web full-stack em JavaScript e TypeScript
 descricao: Aplicação web em que cliente e servidor compartilham a mesma linguagem e os mesmos tipos, com framework de interface, camada de API tipada, acesso a dados por ORM e hospedagem em plataforma de aplicações.
 fonte_ids:
+  - fowler_layering
   - mongodb_mern
   - mongodb_mean
   - create_t3_intro
@@ -14,7 +15,6 @@ quando_usar:
 quando_evitar:
   - Processamento intensivo de CPU ou ecossistemas de dados em outras linguagens pedem serviços separados.
 status: rascunho
-publico: false
 fontes:
   - id: mongodb_mern
     tipo: artigo
@@ -55,7 +55,7 @@ slots:
   - id: frontend
     papel: Framework de interface
     categoria: "[[frameworks_frontend_web|Frameworks de frontend web]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - tabela:solidjs
     custoBeneficio:
@@ -67,7 +67,7 @@ slots:
   - id: backend
     papel: Servidor e rotas de API
     categoria: "[[frameworks_backend|Frameworks de backend]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[hono|Hono]]"
       - "[[express|Express]]"
@@ -80,7 +80,8 @@ slots:
   - id: orm
     papel: Acesso a dados
     categoria: "[[orm_acesso_dados|ORM e acesso a dados]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "A aplicação acessa um banco relacional e o time quer os tipos gerados do esquema."
     maisBarata:
       - "[[drizzle_orm|Drizzle ORM]]"
     custoBeneficio:
@@ -91,7 +92,7 @@ slots:
   - id: validacao
     papel: Validação de entradas e esquemas
     categoria: "[[validacao_schemas|Validação e schemas]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[zod|Zod]]"
     custoBeneficio:
@@ -102,7 +103,8 @@ slots:
   - id: banco
     papel: Banco relacional
     categoria: "[[banco_relacional|Banco relacional]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "A aplicação guarda dados próprios. Se só consome APIs de outros, este papel sai."
     maisBarata:
       - tabela:sqlite
       - "[[postgresql|PostgreSQL]]"
@@ -114,7 +116,8 @@ slots:
   - id: auth
     papel: Autenticação
     categoria: "[[autenticacao_autorizacao_libs|Autenticação e autorização]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "A aplicação tem conta de usuário."
     maisBarata:
       - "[[auth_js|Auth.js]]"
       - tabela:better-auth
@@ -126,7 +129,8 @@ slots:
   - id: hospedagem
     papel: Hospedagem e deploy
     categoria: "[[paas_aplicacoes|PaaS de aplicações]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O time não quer cuidar de servidor. Com infraestrutura própria já operada, este papel sai."
     maisBarata:
       - "[[coolify|Coolify]]"
     custoBeneficio:
@@ -138,7 +142,7 @@ slots:
   - id: testes
     papel: Testes ponta a ponta
     categoria: "[[testes_qa|Testes e QA]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[playwright|Playwright]]"
     custoBeneficio:
@@ -187,6 +191,7 @@ condicoes:
       - Time com especialistas separados de backend em outra linguagem.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "Cada pessoa trabalha na linguagem que já domina."
   escala_volume:
     favorece:
       - Escala horizontal de processos sem estado atrás de um balanceador.
@@ -194,6 +199,7 @@ condicoes:
       - Carga de CPU contínua que bloqueia o laço de eventos.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "O trabalho pesado vai para uma fila, e outro processo cuida dele."
   orcamento:
     favorece:
       - Camadas gratuitas de hospedagem cobrem a validação do produto.
@@ -201,13 +207,15 @@ condicoes:
       - Faturas de plataformas gerenciadas crescem com o tráfego.
     preferir:
       - "[[site_conteudo_estatico|Site de conteúdo estático]]"
+    porque: "Se o conteúdo quase não muda, a página pronta custa pouco mesmo com muito acesso."
   latencia:
     favorece:
       - Renderização no servidor e cache de borda cobrem a maioria das telas.
     contra:
       - Operações em tempo real que exigem latência previsível de poucos milissegundos.
     preferir:
-      - "[[api_serverless_edge|API serverless e edge]]"
+      - "[[servico_rust_alto_desempenho|Serviço Rust de alto desempenho]]"
+    porque: "O tempo de resposta varia pouco, porque não há pausa para limpar a memória."
   compliance_dados:
     favorece:
       - Validação com esquemas compartilhados reduz entradas inválidas.
@@ -215,6 +223,7 @@ condicoes:
       - Dados regulados que exigem hospedagem própria e controles além da plataforma.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "A aplicação e o banco rodam no servidor que você escolher."
   prazo_entrega:
     favorece:
       - Pré-visualização por pull request e convenções de framework aceleram entregas.
@@ -222,6 +231,7 @@ condicoes:
       - Prazo curto para conteúdo quase fixo, que o site estático atende.
     preferir:
       - "[[site_conteudo_estatico|Site de conteúdo estático]]"
+    porque: "Não há servidor nem banco para montar."
   lock_in:
     favorece:
       - TypeScript e SQL mantêm a base portável entre provedores.
@@ -517,7 +527,7 @@ ferramentas:
   - "[[browserstack|BrowserStack]]"
   - "[[mongodb|MongoDB (ferramenta)]]"
   - "[[tailwind_css|Tailwind CSS]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

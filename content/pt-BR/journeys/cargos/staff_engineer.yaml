@@ -4,7 +4,6 @@ tipo: cargo
 nome: Staff engineer
 descricao: 'Multiplicador técnico de um ou mais times: lidera problemas complexos e pouco definidos e define a direção técnica de um domínio.
   Costuma atuar como líder técnico, arquiteto, solucionador ou braço direito de uma liderança.'
-publico: false
 trilha: engenharia
 nomesDeMercado:
 - Engenheiro staff

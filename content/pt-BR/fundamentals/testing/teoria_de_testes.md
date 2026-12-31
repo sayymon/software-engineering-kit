@@ -12,7 +12,6 @@ quando_evitar:
   - Como meta de cobertura ou quantidade; teste sem risco coberto é custo.
   - Para substituir revisão, teste exploratório ou validação em produção quando o risco pede.
 status: rascunho
-publico: false
 fonte_ids:
   - myers
   - goos

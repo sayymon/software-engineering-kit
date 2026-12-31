@@ -3,7 +3,6 @@ id: engenheiro_de_monitoramento
 tipo: cargo
 nome: Engenheiro de monitoramento e observabilidade
 descricao: Cuida de métricas, logs, alertas e observabilidade.
-publico: false
 trilha: infraestrutura
 nomesDeMercado:
 - Engenheiro de monitoramento e observabilidade

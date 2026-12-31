@@ -25,7 +25,7 @@ linguagens:
   - java
   - kotlin
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -66,7 +66,7 @@ Toolkit de interface rica para JavaSE dentro do projeto OpenJFX do [[java|OpenJD
 ## Compatibilidade e Plataformas
 - **Plataformas:** windows, macos, linux, desktop
 - **Linguagens:** java, kotlin
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - licença GPL-2.0 com Classpath Exception: distribuições seguem a GPL-2.0, com a exceção permitindo ligar módulos independentes de licença arbitrária

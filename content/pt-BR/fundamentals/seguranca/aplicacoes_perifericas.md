@@ -12,23 +12,9 @@ quando_evitar:
   - Como justificativa para proibir toda autonomia local; o objetivo é dar caminho seguro, não bloquear a necessidade.
   - Como substituto de teste de penetração autorizado, revisão de código ou avaliação de fornecedor.
 status: rascunho
-publico: false
 fonte_ids:
   - owasp_asvs
   - nist_ssdf
-fontes:
-  - id: owasp_asvs
-    tipo: artigo
-    titulo: OWASP Application Security Verification Standard
-    link: https://owasp.org/www-project-application-security-verification-standard/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-  - id: nist_ssdf
-    tipo: artigo
-    titulo: NIST Secure Software Development Framework
-    link: https://csrc.nist.gov/Projects/ssdf
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
 dataVerificacao: 2026-12-02
 tags:
   - seguranca

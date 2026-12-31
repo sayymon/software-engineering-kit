@@ -10,7 +10,8 @@
     "subfamilia",
     "problema",
     "tradeoffs",
-    "consequencias"
+    "consequencias",
+    "sinais"
   ],
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
@@ -25,10 +26,6 @@
     },
     "descricao": {
       "type": "string"
-    },
-    "publico": {
-      "default": false,
-      "type": "boolean"
     },
     "fontes": {
       "type": "array",
@@ -45,7 +42,14 @@
               "livro",
               "artigo",
               "curso",
-              "video"
+              "video",
+              "site",
+              "guia",
+              "framework",
+              "norma",
+              "newsletter",
+              "ferramenta",
+              "comparador"
             ]
           },
           "titulo": {
@@ -98,6 +102,9 @@
       "items": {
         "type": "string"
       }
+    },
+    "glossario": {
+      "type": "boolean"
     },
     "dataVerificacao": {
       "type": "string",
@@ -177,6 +184,32 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "sinais": {
+      "type": "object",
+      "properties": {
+        "compensa": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "nao_compensa": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "compensa",
+        "nao_compensa"
+      ],
+      "additionalProperties": false
     },
     "padroes": {
       "type": "array",

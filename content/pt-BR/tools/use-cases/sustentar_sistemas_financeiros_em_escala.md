@@ -18,7 +18,7 @@ categorias:
   - "[[senhas_segredos|Gerenciador de senhas]]"
   - "[[deteccao_de_segredos|Detecção de segredos vazados]]"
   - "[[gerenciamento_de_segredos|Gerenciamento de segredos e chaves]]"
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
   - "[[observabilidade_apm|Observabilidade e APM]]"
   - "[[containers_orquestracao|Containers e orquestração]]"
 criteriosDesempate:
@@ -83,7 +83,7 @@ Sustentar sistemas financeiros em escala com análise de dados, identidade corpo
 - [[mensageria_streaming|Mensageria e streaming]] - eventos entre sistemas
 - [[autenticacao_identidade|Autenticação e identidade]] - identidade corporativa
 - [[senhas_segredos|Gerenciador de senhas e segredos]] - segredos auditáveis
-- [[seguranca_codigo|Segurança de código]] - conformidade no desenvolvimento
+- [[seguranca_codigo|Análise estática de segurança (SAST)]] - conformidade no desenvolvimento
 - [[observabilidade_apm|Observabilidade e APM]] - continuidade dos serviços
 - [[containers_orquestracao|Containers e orquestração]] - plataforma de execução
 ## Critérios de desempate

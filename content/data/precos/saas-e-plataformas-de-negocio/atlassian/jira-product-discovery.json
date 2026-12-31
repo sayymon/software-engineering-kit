@@ -1,0 +1,22 @@
+{
+  "produto": "jira-product-discovery",
+  "planos": [
+    {
+      "nome": "Free",
+      "cobranca": "gratuito",
+      "valorUSD": 0,
+      "observacao": "até 3 criadores",
+      "fonte": "https://www.atlassian.com/software/jira/product-discovery/pricing",
+      "data": "2026-12-29"
+    },
+    {
+      "nome": "Standard",
+      "cobranca": "assinatura",
+      "valorUSD": 10.5,
+      "unidade": "usuario-mes",
+      "observacao": "por criador, na cobrança mensal",
+      "fonte": "https://www.atlassian.com/software/jira/product-discovery/pricing",
+      "data": "2026-12-29"
+    }
+  ]
+}

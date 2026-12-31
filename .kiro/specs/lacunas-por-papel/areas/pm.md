@@ -90,18 +90,27 @@ Conferido nas páginas oficiais em 2026-12-04, só para categoria (preço segue 
 
 ## Tarefas
 
-- [ ] PM.1 Técnicas `tec_entrevista_com_usuario` e `tec_teste_de_usabilidade` no catálogo, agnósticas, com fontes do catálogo. _Requirement PM-1_
-- [ ] PM.2 Ligar `tec_opportunity_solution_tree`, `tec_entrevista_com_usuario`, `tec_story_mapping` e `tec_rice` às subtarefas `feat_ent_t3_st2`, `feat_lev_t1_st5`, `feat_lev_t2_st1`, `feat_cls_t2_st1` e `feat_cls_t1_st2`, com `porque`. `relatorio:fluxos` sem perda. _Requirement PM-1_
-- [ ] PM.3 Subtarefa de validar protótipo com `tec_teste_de_usabilidade` no caminho "muda a interface". _Requirement PM-1_
-- [ ] PM.4 Artefato `prd` em `artefatos.yaml`, saída do entendimento ou levantamento e entrada de `feat_spc`; ligação ao template quando `artefatos-utilizaveis` o entregar. _Requirement PM-2_
-- [ ] PM.5 Gate de resultado só na feature, depois de `feat_orq_c18` (D31), com as quatro saídas, variável `decisao_pos_validacao`, artefato `decisao_de_produto`, técnica `tec_criterio_de_parada`, ligações para `feat_orq_s0` (iterar) e para demanda nova de evolução começando em `feat_ent_s0` (pivotar, D30), e ligação para `descontinuacao` (encerrar). `npm run guide:expected` revisado só em `feature`. _Requirement PM-3_
-- [ ] PM.6 Notas de fundamentos de produto (oito) com `npm run ids:lock`, ligadas a `metricas_de_produto`. _Requirement PM-4_
-- [ ] PM.7 Categorias de ferramenta de produto e as `cf_` correspondentes, citadas nas subtarefas de PM.2, PM.3 e PM.5. _Requirement PM-5_
-- [ ] PM.8 Notas de Productboard, Dovetail, Maze, Jira Product Discovery, Pendo, Hotjar e Mixpanel, com empresa, plano ou motivo em `sem-plano.json`, e links nas menções de Mixpanel. _Requirement PM-5_
-- [ ] PM.9 Correções do Amplitude, revisão de PostHog e Umami, achado de categoria duplicada repassado a `correcoes-da-avaliacao`. _Requirement PM-6_
-- [ ] PM.10 `npm run validate`, `npm run test:area -- flows`, `-- catalog` e `-- conteudo`, e a suíte completa antes do PR. _Requirements PM-1 a PM-6_
+- [x] PM.1 Técnicas `tec_entrevista_com_usuario` e `tec_teste_de_usabilidade` no catálogo, agnósticas, com fontes do catálogo. _Requirement PM-1_
+- [x] PM.2 Ligar `tec_opportunity_solution_tree`, `tec_entrevista_com_usuario`, `tec_story_mapping` e `tec_rice` às subtarefas `feat_ent_t3_st2`, `feat_lev_t1_st5`, `feat_lev_t2_st1`, `feat_cls_t2_st1` e `feat_cls_t1_st2`, com `porque`. `relatorio:fluxos` sem perda. _Requirement PM-1_
+- [x] PM.3 Subtarefa de validar protótipo com `tec_teste_de_usabilidade` no caminho "muda a interface". _Requirement PM-1_
+- [x] PM.4 Artefato `prd` em `artefatos.yaml`, saída do entendimento ou levantamento e entrada de `feat_spc`; ligação ao template quando `artefatos-utilizaveis` o entregar. _Requirement PM-2_
+- [x] PM.5 Gate de resultado só na feature, depois de `feat_orq_c18` (D31), com as quatro saídas, variável `decisao_pos_validacao`, artefato `decisao_de_produto`, técnica `tec_criterio_de_parada`, ligações para `feat_orq_s0` (iterar) e para demanda nova de evolução começando em `feat_ent_s0` (pivotar, D30), e ligação para `descontinuacao` (encerrar). `npm run guide:expected` revisado só em `feature`. _Requirement PM-3_
+- [x] PM.6 Notas de fundamentos de produto (oito) com `npm run ids:lock`, ligadas a `metricas_de_produto`. _Requirement PM-4_
+- [x] PM.7 Categorias de ferramenta de produto e as `cf_` correspondentes, citadas nas subtarefas de PM.2, PM.3 e PM.5. _Requirement PM-5_
+- [x] PM.8 Notas de Productboard, Dovetail, Maze, Jira Product Discovery, Pendo, Hotjar e Mixpanel, com empresa, plano ou motivo em `sem-plano.json`, e links nas menções de Mixpanel. _Requirement PM-5_
+- [x] PM.9 Correções do Amplitude, revisão de PostHog e Umami, achado de categoria duplicada repassado a `correcoes-da-avaliacao`. _Requirement PM-6_
+- [x] PM.10 `npm run validate`, `npm run test:area -- flows`, `-- catalog` e `-- conteudo`, e a suíte completa antes do PR. _Requirements PM-1 a PM-6_
 
 PM.1 vem antes de PM.2 e PM.3. PM.7 vem antes de PM.8. PM.9 é independente e pode ir primeiro, porque corrige erro publicado.
+
+## Notas da execução (2026-12-29)
+
+- "Iterar" e "pivotar" fecham a demanda em fins próprios (`feat_orq_e6` e `feat_orq_e7`), sem `ligacoes`: o validador não aceita ligação para a própria demanda. O playbook diz onde a demanda nova começa. "Encerrar" tem a ligação `aciona` para `descontinuacao`.
+- O gate é o `feat_orq_g1`. Com a meta atingida, segue para o `feat_orq_e1`, que já existia.
+- Pesquisa com usuário e teste de usabilidade ficaram numa categoria só, porque as ferramentas lidas fazem as duas coisas.
+- As seis ferramentas novas entraram como linha da tabela, sem nota longa. O Mixpanel já tinha linha. O Hotjar está com a Contentsquare, para onde o site leva. O Productboard não mostra o valor no texto da página: motivo em `sem-plano.json`.
+- `analytics_de_produto` e `analytics_produto_web` são categorias diferentes (dentro do produto e audiência de site). O erro era o link no corpo das notas, com o nome antigo. Não há duplicação para repassar.
+- Amplitude, PostHog, Umami e Mixpanel saíram de `gestao_de_redes_sociais`.
 
 ## Perguntas para o dono
 

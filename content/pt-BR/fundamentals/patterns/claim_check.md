@@ -16,19 +16,12 @@ quando_usar:
 quando_evitar:
   - Mensagens pequenas, em que a indireção só adiciona latência
   - Fluxos sem um armazenamento durável e acessível a todos os consumidores
-status: revisado
-publico: false
+status: rascunho
 fontes:
   - id: azure_claim_check
     tipo: artigo
     titulo: Claim-Check pattern (Azure Architecture Center)
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/claim-check
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_eip
-    tipo: livro
-    titulo: Enterprise Integration Patterns (Gregor Hohpe e Bobby Woolf)
-    link: https://www.enterpriseintegrationpatterns.com/
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
@@ -44,6 +37,13 @@ tradeoffs:
 consequencias:
   - Expiração do objeto antes do consumo causa falhas
   - Permissões de leitura precisam cobrir todos os consumidores
+sinais:
+  compensa:
+    - "O conteúdo passa do tamanho aceito pela mensageria"
+    - "Mensagens grandes atrasam as pequenas"
+  nao_compensa:
+    - "As mensagens cabem com folga no limite"
+    - "O armazenamento externo seria mais um ponto de falha sem ganho"
 padroes:
   - "[[competing_consumers|Competing Consumers]]"
   - "[[event_carried_state_transfer|Event-Carried State Transfer]]"

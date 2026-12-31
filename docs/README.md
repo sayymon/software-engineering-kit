@@ -28,6 +28,8 @@ Organizada pelo que você quer fazer. Para rodar o projeto e mexer no conteúdo,
 | Documento | O que tem |
 |---|---|
 | [como-trabalhar-no-kit.md](operacao/como-trabalhar-no-kit.md) | Rodar, ver o preview, adicionar conteúdo e testar antes do pull request |
+| [criterio-de-publicacao.md](operacao/criterio-de-publicacao.md) | Tirar uma nota de rascunho |
+| [criterios-de-recomendacao.md](operacao/criterios-de-recomendacao.md) | Propor ou revisar um destaque de ferramenta ou modelo |
 | [guia-de-engenharia.md](operacao/guia-de-engenharia.md) | Editar uma demanda do guia, validar e ver a página |
 | [publicacao.md](operacao/publicacao.md) | Como uma versão chega ao ar |
 | [github-pages.md](operacao/github-pages.md) | Configuração do GitHub Pages |

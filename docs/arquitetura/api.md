@@ -10,11 +10,14 @@ O build publica, por idioma, arquivos JSON em `/{locale}/api/`, gerados do mesmo
 | `graph` | `graph.json` | 1 | `schema/api/graph.v1.json` | `lib/common/api.ts` | Nenhuma ilha hoje; agentes e o servidor MCP |
 | `catalog` | `catalog.json` | 1 | `schema/api/catalog.v1.json` | `lib/catalog/api.ts` | Ilha do Catálogo |
 | `facets` | `facets.json` | 1 | `schema/api/facets.v1.json` | `lib/catalog/api.ts` | Ilha do Catálogo |
+| `modelos` | `ai/modelos.json` | 1 | `schema/api/modelos.v1.json` | `lib/catalog/api.ts` | Agentes que comparam modelos de IA; a página `ai/models/compare` sai do mesmo construtor |
+| `glossario` | `glossario.json` | 1 | `schema/api/glossario.v1.json` | `lib/common/glossario/api.ts` | Busca (bloco "Definição") |
 | `flow` | `flows/<id>.json` | 1 | `schema/api/flow.v1.json` | `lib/flows/api.ts`; `raias`, `decisoes` e `playbooks` seguem `schema/flows.schema.json` | Ilha dos Fluxos |
 | `flow-graph` | `flows/<id>.graph.json` | 1 | `schema/api/flow-graph.v1.json` | `lib/flows/schema/grafo.ts` (Modelo_de_Grafo) | Nenhuma ilha hoje; é o mesmo grafo que gera o Mermaid |
 | `ecossistema` | `ecossistema/index.json` | 1 | `schema/api/ecossistema.v1.json` | `lib/experience/ecosystem/payload.ts` | Ecossistema 3D |
 | `ecossistema-detalhe` | `ecossistema/detalhe/<demanda>.json` | 1 | `schema/api/ecossistema-detalhe.v1.json` | `lib/experience/ecosystem/payload.ts` | Ecossistema 3D, ao abrir uma demanda |
 | `ecossistema-fatos` | `ecossistema/fatos/<tipo>.json` | 1 | `schema/api/ecossistema-fatos.v1.json` | `lib/experience/ecosystem/fatos.ts` | Painel lateral do Ecossistema |
+| `datacenter` | `datacenter/<sala>.json` | 1 | `schema/api/datacenter.v1.json` | `lib/experience/datacenter/payload.ts` | Data center do catálogo, ao abrir um rack da sala |
 
 A lista fica em `tools/schema/api.ts` (`ENDPOINTS_DA_API`) e junta os contratos dos contextos. Ela não fica no `lib/kit` porque o Ecossistema, que usa o `kit`, também tem endpoints: o `kit` importar o Ecossistema fecharia um ciclo, e a regra `sem-ciclo-de-tipo` acusou isso.
 

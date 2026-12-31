@@ -1,0 +1,7 @@
+id: thoughtworks_radar
+tipo: fonte-guia
+source_hash: ffb1699fd69b8b92a9238af905d771b8ce1a21757073a40603d1b2c738b43146
+nome: Technology Radar
+descricao: Opinionated snapshot, twice a year, of techniques, platforms, tools and languages.
+diferencial: Clear opinion, with a short reason for each item.
+uso_no_kit: External signal. The text is not copied, because the license does not allow it.

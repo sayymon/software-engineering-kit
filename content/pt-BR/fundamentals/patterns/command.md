@@ -17,19 +17,12 @@ quando_usar:
 quando_evitar:
   - Chamadas simples sem necessidade de histórico ou fila
   - Quando funções de primeira classe resolvem sem objetos de comando
-status: revisado
-publico: false
+status: rascunho
 fontes:
   - id: gof_command
     tipo: artigo
     titulo: Command (refactoring.guru)
     link: https://refactoring.guru/design-patterns/command
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_gof
-    tipo: livro
-    titulo: "Design Patterns: Elements of Reusable Object-Oriented Software (Gamma, Helm, Johnson, Vlissides)"
-    link: https://www.pearson.com/en-us/subject-catalog/p/design-patterns-elements-of-reusable-object-oriented-software/P200000009480
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

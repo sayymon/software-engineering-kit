@@ -30,7 +30,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -68,7 +68,7 @@ Editor de imagens raster de código aberto, alternativa gratuita ao Photoshop.
 ## Compatibilidade e Plataformas
 - **Plataformas:** windows, macos, linux
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Recursos de IA generativa usam créditos ou limites mensais em vários planos

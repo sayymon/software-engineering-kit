@@ -9,8 +9,7 @@ aliases:
 - Dependabot
 website: https://github.com/dependabot/dependabot-core
 categorias:
-- '[[sca_resposta_cve|SCA e resposta a CVE]]'
-- '[[seguranca_codigo|Segurança de código]]'
+  - "[[sca_resposta_cve|SCA e resposta a CVE]]"
 funcionalidades: []
 casosDeUso: []
 modelos: []
@@ -22,7 +21,7 @@ plataformas:
 linguagens:
 - agnostica
 porte:
-- pessoa-fisica
+- freelance
 - pequena
 - media
 - grande

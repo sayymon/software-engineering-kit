@@ -1,0 +1,86 @@
+# Eixo de variantes: como o plantão funciona. Responde quem assume o comando do incidente.
+eixos_de_variante:
+- id: plantao
+  nome: Como o plantão funciona
+  pergunta: Quem atende quando algo cai?
+  selecao: uma
+  opcoes:
+  - id: dedicado
+    nome: Plantão dedicado
+    descricao: Um time de confiabilidade ou de plataforma fica de sobreaviso.
+    preenche:
+      modelo_de_plantao: oncall_dedicado
+      tem_oncall: sim
+    deltas:
+    - responde: inc_cmd_g2
+      segue_por: inc_cmd_t2
+      motivo: Já existe escala, e o plantão assume o comando.
+      fontes: [tec_oncall_rotation]
+    - complementa: sus_pas_t2
+      item: artefato
+      texto: Roteiro de resposta para cada alerta, testado por quem vai atender
+      motivo: Quem atende não construiu o produto.
+      fontes: [tec_runbook]
+  - id: dono_do_servico
+    nome: Quem constrói também opera
+    descricao: O time do serviço atende, sem escala formal.
+    preenche:
+      modelo_de_plantao: you_build_you_run
+      tem_oncall: nao
+    deltas:
+    - responde: inc_cmd_g2
+      segue_por: inc_cmd_t3
+      motivo: Quem conhece o serviço assume o comando.
+      fontes: [tec_incident_command]
+    - complementa: inc_pos_t2
+      item: rito
+      texto: Rever o rodízio e a carga de quem atendeu
+      motivo: Sem escala, o cansaço recai sempre nas mesmas pessoas.
+      fontes: [tec_oncall_rotation]
+    - complementa: sus_evo_t2
+      item: artefato
+      texto: Horas de plantão descontadas da capacidade do time
+      motivo: O plantão consome o tempo de quem evolui o produto.
+      fontes: [tec_oncall_rotation]
+  - id: horario_comercial
+    nome: Time pequeno, em horário comercial
+    descricao: Fora do horário, ninguém está de sobreaviso.
+    preenche:
+      modelo_de_plantao: pequeno_horario_comercial
+      tem_oncall: nao
+    deltas:
+    - responde: inc_cmd_g2
+      segue_por: inc_cmd_t4
+      motivo: Num time pequeno, a liderança técnica comanda.
+      fontes: [tec_incident_command]
+    - complementa: inc_tri_t1
+      item: artefato
+      texto: Hora em que a falha começou, e não só a do primeiro aviso
+      motivo: A falha pode ter começado horas antes.
+      fontes: [tec_alertas]
+    - complementa: sus_pas_t2
+      item: artefato
+      texto: Horário de atendimento escrito no nível de serviço
+      motivo: O cliente espera atendimento que não existe à noite.
+      fontes: [tec_sla]
+  - id: segue_o_sol
+    nome: Segue o sol
+    descricao: Times em fusos diferentes se revezam.
+    preenche:
+      modelo_de_plantao: follow_the_sun
+      tem_oncall: sim
+    deltas:
+    - responde: inc_cmd_g2
+      segue_por: inc_cmd_t5
+      motivo: O responsável do turno comanda e passa o bastão.
+      fontes: [tec_follow_the_sun]
+    - complementa: inc_mit_t3
+      item: artefato
+      texto: Resumo do que foi tentado, para a troca de turno
+      motivo: Quem assume não viu o que já foi tentado.
+      fontes: [tec_handoff_de_turno]
+    - complementa: sus_ope_t1
+      item: artefato
+      texto: Passagem de turno com o que está aberto
+      motivo: Quem assume não viu o que já foi tentado.
+      fontes: [tec_handoff_de_turno]

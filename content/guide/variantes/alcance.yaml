@@ -1,0 +1,40 @@
+# Eixo de variantes: alcance.
+# Não preenche `jurisdicao`, que é texto livre e pede a lista dos países.
+eixos_de_variante:
+- id: alcance
+  nome: Alcance
+  pergunta: Quem vai usar está em mais de um país?
+  selecao: uma
+  opcoes:
+  - id: nacional
+    nome: Um país só
+    descricao: Todas as pessoas que vão usar estão no mesmo país.
+    deltas:
+    - complementa: com_etg_g1
+      item: tecnica
+      texto: Feriados e datas críticas do país
+      motivo: A data de maior uso não é boa para publicar.
+      fontes: [tec_calendario_eventos_criticos]
+  - id: internacional
+    nome: Internacional
+    descricao: Pessoas de mais de um país, idioma ou fuso vão usar.
+    deltas:
+    - complementa: [feat_spc_t2, feat_spc_t6]
+      item: artefato
+      texto: Idioma, moeda, fuso e formato de data e número
+      motivo: O texto cresce e a data muda de ordem.
+      fontes: [acessibilidade_e_i18n]
+    - complementa: feat_lev_t3
+      item: artefato
+      texto: Lista das leis que valem em cada país
+      motivo: Cada país tem a sua regra, e o texto oficial é a fonte.
+      fontes: [lgpd_lei_13709]
+    - responde: com_lib_g1
+      segue_por: com_lib_t2
+      motivo: A liberação é por região.
+      fontes: [tec_deploy_gradual]
+    - complementa: [com_etg_g1, com_mon_t1]
+      item: tecnica
+      texto: Datas críticas e horários de cada região
+      motivo: A madrugada de um país é o pico de outro.
+      fontes: [tec_calendario_eventos_criticos]

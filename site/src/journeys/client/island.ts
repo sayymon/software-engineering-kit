@@ -11,7 +11,7 @@ import { normalizarTexto } from '@lib/common/texto';
 import { lerSelecao } from '@lib/common/papel';
 import { lerPapel } from '../../common/scripts/preferencias';
 import { el } from './dom';
-import { atualizarEstado, escreverEstado, lerDaUrl, type EstadoDasJornadas, type ModeloDoEstado } from './state';
+import { atualizarEstado, escreverEstado, FILTROS_DE_FORMACAO, lerDaUrl, type EstadoDasJornadas, type FiltroDeFormacao, type ModeloDoEstado } from './state';
 
 export type Traduzir = (chave: string, vars?: Record<string, string | number>) => string;
 
@@ -71,9 +71,13 @@ export interface ItemDaPagina {
   q: string;
   emissor?: string;
   area?: string;
+  /** Values of a degree or course for its three filters; `undefined` for the other groups. */
+  formacao?: Record<FiltroDeFormacao, string[]>;
   /** Roles of the item (jornada, certificação, cargo); `undefined` for groups the role does not filter. */
   papeis?: string[];
 }
+
+type Opcao = { id: string; nome: string };
 
 export interface ControladorDasJornadas {
   montar(raiz: HTMLElement, config?: ConfigDaIlha): Promise<void>;
@@ -91,6 +95,10 @@ function lerPagina(doc: Document, raiz: HTMLElement): { itens: ItemDaPagina[]; e
     q: normalizarTexto(elemento.dataset.q ?? ''),
     emissor: elemento.dataset.emissor,
     area: elemento.dataset.area,
+    formacao:
+      elemento.dataset.tipo === 'formacao'
+        ? (Object.fromEntries(FILTROS_DE_FORMACAO.map((f) => [f, (elemento.dataset[f] ?? '').split(' ')])) as Record<FiltroDeFormacao, string[]>)
+        : undefined,
     papeis: elemento.dataset.papeis === undefined ? undefined : elemento.dataset.papeis.split(' ').filter(Boolean),
   }));
   const emissores = [...new Set(itens.filter((i) => i.emissor).map((i) => i.emissor!))].sort((a, b) => a.localeCompare(b));
@@ -114,7 +122,19 @@ export function criarControlador(win: Window = window): ControladorDasJornadas {
     } catch {
       // Without the list there is no role selector.
     }
-    const modelo: ModeloDoEstado = { emissores: pagina.emissores, areas: pagina.areas, papeis: papeis.map((p) => p.id), grupos: [] };
+    let opcoesDeFormacao: Partial<Record<FiltroDeFormacao, Opcao[]>> = {};
+    try {
+      opcoesDeFormacao = JSON.parse(raiz.dataset.formacaoOpcoes ?? '{}') as typeof opcoesDeFormacao;
+    } catch {
+      // Without the options these filters stay hidden.
+    }
+    const modelo: ModeloDoEstado = {
+      emissores: pagina.emissores,
+      areas: pagina.areas,
+      papeis: papeis.map((p) => p.id),
+      grupos: [],
+      formacao: Object.fromEntries(FILTROS_DE_FORMACAO.map((f) => [f, (opcoesDeFormacao[f] ?? []).map((o) => o.id)])),
+    };
     // The groups of the page are the categories of the left panel.
     const gruposDaPagina = [...(raiz.parentElement ?? doc).querySelectorAll<HTMLElement>('[data-jornadas-secao]')].map((s) => ({
       id: s.dataset.jornadasSecao!,
@@ -143,7 +163,7 @@ export function criarControlador(win: Window = window): ControladorDasJornadas {
     buscaEl.value = inicial.busca ?? '';
 
     const seletores: HTMLSelectElement[] = [];
-    const selecao = (chave: string, rotulo: string, vazio: string, valores: string[], corrente?: string): HTMLSelectElement => {
+    const selecao = (chave: string, rotulo: string, vazio: string, valores: Array<string | Opcao>, corrente?: string): HTMLSelectElement => {
       const s = doc.createElement('select');
       s.dataset.jornadasSelect = chave;
       s.setAttribute('aria-label', rotulo);
@@ -153,8 +173,8 @@ export function criarControlador(win: Window = window): ControladorDasJornadas {
       s.append(vazia);
       for (const v of valores) {
         const o = doc.createElement('option');
-        o.value = v;
-        o.textContent = v;
+        o.value = typeof v === 'string' ? v : v.id;
+        o.textContent = typeof v === 'string' ? v : v.nome;
         s.append(o);
       }
       s.value = corrente ?? '';
@@ -164,13 +184,12 @@ export function criarControlador(win: Window = window): ControladorDasJornadas {
     const emissorEl = selecao('emissor', tr('jornadas.emissor.label'), tr('jornadas.emissor.todos'), pagina.emissores, inicial.emissor);
     const areaEl = selecao('area', tr('jornadas.area.label'), tr('jornadas.area.todas'), pagina.areas, inicial.area);
 
-    const papelEl = selecao('papel', tr('jornadas.papel.label'), tr('jornadas.papel.todos'), [], undefined);
-    for (const p of papeis) {
-      const o = doc.createElement('option');
-      o.value = p.id;
-      o.textContent = p.nome;
-      papelEl.append(o);
-    }
+    const papelEl = selecao('papel', tr('jornadas.papel.label'), tr('jornadas.papel.todos'), papeis);
+    const formacaoEls = FILTROS_DE_FORMACAO.map((f) => {
+      const s = selecao(f, tr(`jornadas.${f}.label`), tr(`jornadas.${f}.todos`), opcoesDeFormacao[f] ?? [], inicial[f]);
+      s.hidden = !opcoesDeFormacao[f]?.length;
+      return s;
+    });
     papelEl.value = papelDe(inicial) ?? '';
     papelEl.hidden = papeis.length === 0;
     /** The order the server rendered, to give it back when the role is cleared. */
@@ -225,7 +244,7 @@ export function criarControlador(win: Window = window): ControladorDasJornadas {
     });
     painelDeGrupos.append(lista);
     const painelDeFiltros = flutuante('filtros', tr('jornadas.filtros'));
-    for (const s of [papelEl, emissorEl, areaEl]) {
+    for (const s of [papelEl, emissorEl, areaEl, ...formacaoEls]) {
       const rotulo = el(doc, 'label', 'atalho__campo', s.getAttribute('aria-label') ?? '');
       rotulo.hidden = s.hidden;
       rotulo.append(s);
@@ -278,6 +297,7 @@ export function criarControlador(win: Window = window): ControladorDasJornadas {
           (!estado.grupo || item.elemento.closest<HTMLElement>('[data-jornadas-secao]')?.dataset.jornadasSecao === estado.grupo) &&
           (!estado.emissor || item.tipo !== 'certificacao' || item.emissor === estado.emissor) &&
           (!estado.area || item.tipo !== 'competencia' || item.area === estado.area) &&
+          FILTROS_DE_FORMACAO.every((f) => !estado[f] || !item.formacao || item.formacao[f].includes(estado[f])) &&
           (!papel || !item.papeis || item.papeis.length === 0 || item.papeis.includes(papel));
         item.elemento.hidden = !ok;
         if (ok) visiveis++;
@@ -290,7 +310,7 @@ export function criarControlador(win: Window = window): ControladorDasJornadas {
       }
       contagem.textContent = tr('jornadas.count', { n: visiveis, m: M });
       for (const b of botoesDeGrupo) b.setAttribute('aria-pressed', String(b.dataset.grupo === (estado.grupo ?? '')));
-      limpar.hidden = !estado.busca && !estado.emissor && !estado.area && !papel && !estado.grupo;
+      limpar.hidden = !estado.busca && !estado.emissor && !estado.area && !papel && !estado.grupo && FILTROS_DE_FORMACAO.every((f) => !estado[f]);
       raiz.dispatchEvent(new CustomEvent('jornadas:estado', { detail: { visiveis, total: M } }));
     }
 
@@ -319,11 +339,9 @@ export function criarControlador(win: Window = window): ControladorDasJornadas {
         if (!vivo) return;
         const chave = s.dataset.jornadasSelect;
         const mudanca: Partial<EstadoDasJornadas> =
-          chave === 'emissor'
-            ? { emissor: s.value || undefined }
-            : chave === 'papel'
-              ? { papel: s.value || (preferido ? 'todos' : undefined) }
-              : { area: s.value || undefined };
+          chave === 'papel'
+            ? { papel: s.value || (preferido ? 'todos' : undefined) }
+            : { [chave as 'emissor' | 'area' | FiltroDeFormacao]: s.value || undefined };
         aplicar(atualizarEstado(modelo, mudanca, 'push', win));
       };
     const ouvintesSelecao = seletores.map((s) => {
@@ -339,7 +357,16 @@ export function criarControlador(win: Window = window): ControladorDasJornadas {
       aplicar(
         atualizarEstado(
           modelo,
-          { busca: undefined, emissor: undefined, area: undefined, grupo: undefined, papel: preferido ? 'todos' : undefined },
+          {
+            busca: undefined,
+            emissor: undefined,
+            area: undefined,
+            nivel: undefined,
+            pais: undefined,
+            modalidade: undefined,
+            grupo: undefined,
+            papel: preferido ? 'todos' : undefined,
+          },
           'push',
           win,
         ),
@@ -359,6 +386,9 @@ export function criarControlador(win: Window = window): ControladorDasJornadas {
       buscaEl.value = estado.busca ?? '';
       emissorEl.value = estado.emissor ?? '';
       areaEl.value = estado.area ?? '';
+      FILTROS_DE_FORMACAO.forEach((f, i) => {
+        formacaoEls[i]!.value = estado[f] ?? '';
+      });
       papelEl.value = papelDe(estado) ?? '';
       aplicar(estado);
     };

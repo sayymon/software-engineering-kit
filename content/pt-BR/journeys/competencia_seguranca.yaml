@@ -1,0 +1,51 @@
+id: competencia_seguranca
+tipo: competencia
+nome: "Segurança: meia-vida ~5 anos"
+descricao: "Os princípios duram; os ataques e as ferramentas mudam. Aprenda a pensar como quem ataca para construir como quem defende."
+area: "Segurança: meia-vida ~5 anos"
+meiaVida: ~5 anos
+estudo: "Comece pelos princípios e pratique só em ambiente seu ou autorizado. Para fixar: [[estudo_de_tecnologia|Como estudar tecnologia sem esquecer]]."
+itens:
+  - nome: Riscos de aplicação e modelagem de ameaças
+    detalhe: OWASP Top 10, limites de confiança, abuso de caso de uso
+  - nome: Verificação do código e das dependências
+    detalhe: Análise estática, dinâmica e de composição, inventário de componentes
+  - nome: Identidade, acesso e segredos
+    detalhe: Menor privilégio, autenticação, rotação de segredos
+  - nome: Resposta a incidentes
+    detalhe: Detecção, contenção, comunicação e aprendizado
+  - nome: Ataque para defender
+    detalhe: Laboratórios e desafios de captura da bandeira, sempre com autorização
+niveis:
+  - nivel: fundamental
+    descricao: "Reconhece os riscos comuns e não os introduz no próprio código."
+    evidencias:
+      - "Explica os riscos do OWASP Top 10 com um exemplo de cada"
+      - "Mantém segredos fora do repositório"
+      - "Corrige uma dependência vulnerável e mostra que o alerta fechou"
+  - nivel: intermediario
+    descricao: "Modela ameaças de uma funcionalidade e põe a verificação no caminho da entrega."
+    evidencias:
+      - "Conduz a modelagem de ameaças de uma funcionalidade e registra as decisões"
+      - "Mantém verificação de código, dependências e segredos na integração contínua"
+      - "Participa de um incidente e escreve o que mudou depois dele"
+  - nivel: avancado
+    descricao: "Define controles para vários times e decide com base em risco."
+    evidencias:
+      - "Define a linha de base de segurança de uma plataforma ou produto"
+      - "Prioriza vulnerabilidades por risco real, com prazo e responsável"
+      - "Conduz um exercício de resposta a incidentes e acompanha as melhorias"
+certificacoes:
+  - "[[comptia_security_plus|CompTIA Security+]]"
+  - "[[cissp|CISSP]]"
+  - "[[isaca_cism|CISM]]"
+  - "[[isaca_cisa|CISA]]"
+  - "[[isc2_csslp|CSSLP]]"
+  - "[[isc2_ccsp|CCSP]]"
+  - "[[ine_ejpt|eJPT (Junior Penetration Tester)]]"
+  - "[[offsec_oscp|OSCP e OSCP+]]"
+  - "[[giac_gcih|GIAC Certified Incident Handler (GCIH)]]"
+  - "[[giac_gweb|GIAC Certified Web Application Defender (GWEB)]]"
+  - "[[aws_certified_security_specialty|AWS Certified Security Specialty]]"
+  - "[[certified_kubernetes_security_specialist_cks|Certified Kubernetes Security Specialist (CKS)]]"
+  - "[[iapp_cipt|CIPT]]"

@@ -18,14 +18,6 @@ quando_evitar:
   - Muitos recursos e sujeitos com regras repetidas difíceis de administrar
   - Políticas que dependem de atributos contextuais ou de relações complexas
 status: rascunho
-publico: false
-fontes:
-  - id: owasp_authorization
-    tipo: artigo
-    titulo: Authorization Cheat Sheet
-    link: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
 categorias:
   - "[[autenticacao_autorizacao_libs|Autenticação e autorização]]"
 familia: distribuido-arquitetura
@@ -37,6 +29,13 @@ tradeoffs:
 consequencias:
   - Entradas de permissão e negação precisam de proprietário, expiração quando aplicável e revisão
   - A ausência de uma entrada deve ter comportamento definido e seguro pelo sistema
+sinais:
+  compensa:
+    - "Cada recurso tem a sua própria lista de quem acessa, como um documento compartilhado"
+    - "São poucos recursos ou o dono de cada um cuida da lista"
+  nao_compensa:
+    - "A mesma lista se repete em muitos recursos"
+    - "É preciso responder rápido a tudo que uma pessoa acessa"
 padroes:
   - "[[rbac|RBAC]]"
   - "[[abac|ABAC]]"

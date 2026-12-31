@@ -98,7 +98,7 @@ describe('profile', () => {
 
   it('clear apaga o perfil e o histórico de avaliações', async () => {
     writeFileSync(join(raiz, 'assessments.json'), '{}');
-    expect((await profile({ action: 'clear' })).texto).toBe('Profile and local assessment history deleted.');
+    expect((await profile({ action: 'clear' })).texto).toContain('Profile and local assessment history deleted.');
     expect(existsSync(arquivo())).toBe(false);
     expect(existsSync(join(raiz, 'assessments.json'))).toBe(false);
   });

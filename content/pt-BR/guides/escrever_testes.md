@@ -20,7 +20,6 @@ fontes:
     status_revisao: revisada
     proxima_revisao: 2027-11-23
 status: rascunho
-publico: false
 raias:
   - id: tst_orq
     nome: Orquestração dos testes
@@ -292,6 +291,7 @@ perguntasDecisao:
     eixo: prazo_entrega
 objetivo: Proteger os comportamentos críticos com testes rápidos, estáveis e distribuídos em camadas, com o ferramental (assinar ou construir) que atende ao controle de dados e à necessidade de cobertura de navegadores e dispositivos.
 preRequisitos:
+  - "Saber o que cada tipo de teste responde: [[teoria_de_testes|Teoria de testes]]."
   - Lista dos comportamentos críticos e dos riscos conhecidos.
   - Um ambiente de integração contínua que roda a suíte em cada mudança.
   - Dados de teste anonimizados ou sintéticos.
@@ -397,6 +397,9 @@ tags:
   - guia-pratico
 ---
 # Como escrever testes
+
+## Se é a primeira vez
+Escolha uma função sua que faz uma conta. Escreva um teste para o caso comum, um para o limite e um para o erro. Mude a função para quebrar de propósito e veja o teste falhar. Integração contínua e testes de navegador vêm depois. Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
 
 ## Relacionamentos
 - **Hub:** [[hub_guides|Mapa de Guias Práticos]], [[hub_stacks|Mapa de Stacks de Engenharia]], [[hub_tools|Mapa de Ferramentas de Engenharia]] e [[hub_patterns|Mapa de Padrões de Engenharia]]

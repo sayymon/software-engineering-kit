@@ -27,7 +27,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -69,7 +69,7 @@ Hospedagem de repositório Git com revisão, permissão e pipeline integrado, vo
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, cloud, self-hosted
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, desenvolvimento-software
 ## Restrições e Especificações
 - Plano gratuito tem limite de usuário, armazenamento e minuto de pipeline

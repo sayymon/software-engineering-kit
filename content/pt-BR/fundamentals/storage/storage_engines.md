@@ -12,17 +12,10 @@ quando_evitar:
   - Como detalhe interno sem impacto na carga real
   - Para justificar troca de banco sem medir o padrão de acesso
 status: rascunho
-publico: false
 fonte_ids:
   - ddia
   - lsm_paper
 fontes:
-  - id: ddia
-    tipo: livro
-    titulo: Designing Data-Intensive Applications
-    link: https://dataintensive.net/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
   - id: lsm_paper
     tipo: artigo
     titulo: The Log-Structured Merge-Tree

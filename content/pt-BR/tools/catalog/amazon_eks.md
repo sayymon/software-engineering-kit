@@ -67,7 +67,8 @@ destaques:
 - Referência da faixa qualidade máxima em [[containers_orquestracao|Containers e orquestração]].
 - Escolha quando a qualidade, a escala ou o suporte máximos justificam o custo.
 ### Quando NÃO utilizar
-- Quando o orçamento é restrito e as faixas mais baratas já resolvem o problema.
+- Quando são poucos serviços: o cluster exige alguém para cuidar de versões, rede e permissões.
+- Quando trocar de nuvem é um requisito: rede, disco e identidade ficam ligados à AWS.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cloud
 - **Linguagens:** agnostica

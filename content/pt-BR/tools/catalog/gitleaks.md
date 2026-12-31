@@ -9,7 +9,7 @@ empresa: "[[gitleaks_comunidade|Gitleaks (comunidade)]]"
 aliases:
   - Gitleaks
 categorias:
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[deteccao_de_segredos|Detecção de segredos vazados]]"
 funcionalidades: []
 casosDeUso:
   - "[[gestao_de_segredos_e_credenciais|Gestão de segredos e credenciais]]"
@@ -25,7 +25,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -40,7 +40,7 @@ tags:
   - ferramenta
   - seguranca-codigo
 destaques:
-  - categoria: seguranca_codigo
+  - categoria: deteccao_de_segredos
     nivel: essencial
     criterio: não verificado
 ---
@@ -49,7 +49,7 @@ destaques:
 - **Tipos:** UTILITARIO, SAAS
 - **Empresa/Fabricante:** [[gitleaks_comunidade|Gitleaks (comunidade)]]
 - **Website:** https://github.com/gitleaks/gitleaks
-- **Categorias:** [[seguranca_codigo|Segurança de código]]
+- **Categorias:** [[deteccao_de_segredos|Detecção de segredos vazados]]
 - **Modelo de contratação:** open-source, free
 - **Preço (USD):** Gratuito, licença MIT (arquivo de licença do repositório lido em 2026-11-21)
 - **Data de verificação:** 2026-11-21
@@ -57,14 +57,14 @@ destaques:
 ## Descrição
 Detecta segredos em repositórios e históricos Git.
 ## Quando Utilizar
-- Referência da faixa mais barata em [[seguranca_codigo|Segurança de código]].
+- Referência da faixa mais barata em [[seguranca_codigo|Análise estática de segurança (SAST)]].
 - Escolha quando o custo precisa ficar o mais baixo possível (gratuito ou código aberto).
 ### Quando NÃO utilizar
 - Quando suporte dedicado, SLA ou recursos corporativos forem requisito.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, web
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas
@@ -82,7 +82,7 @@ Detecta segredos em repositórios e históricos Git.
 - **Fonte:** https://github.com/gitleaks/gitleaks
 ## Relacionamentos
 - **Empresa:** [[gitleaks_comunidade|Gitleaks (comunidade)]]
-- **Categorias:** [[seguranca_codigo|Segurança de código]]
+- **Categorias:** [[seguranca_codigo|Análise estática de segurança (SAST)]]
 - **Nota anterior:** [[gitleaks|GitLeaks]]
 - **Mapa:** [[hub_tools|Mapa de Ferramentas de Engenharia]]
 

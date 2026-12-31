@@ -3,7 +3,6 @@ id: cto
 tipo: cargo
 nome: CTO (diretor de tecnologia)
 descricao: Responde pela tecnologia da empresa e pela estratégia técnica no nível executivo.
-publico: false
 trilha: gestao_de_engenharia
 nomesDeMercado:
 - Diretor de tecnologia

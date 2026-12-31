@@ -1,0 +1,11 @@
+{
+  "produto": "flux-cd",
+  "planos": [
+    {
+      "cobranca": "gratuito",
+      "valorUSD": 0,
+      "fonte": "https://github.com/fluxcd/flux2",
+      "data": "2026-11-23"
+    }
+  ]
+}

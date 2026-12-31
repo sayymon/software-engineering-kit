@@ -2,6 +2,7 @@
 // Notes of the catalog tipos (tools, categories, use cases, models, fundamentals, stacks, practical guides, licenses, skills).
 // Registered in site/src/notas.ts; the skeleton is site/src/common/render/entity.ts (task 4.5).
 import { classificar } from '@lib/catalog/precos/classificacao-preco';
+import { COMPARAR_SLUG } from './modelos';
 import type { TabelaRow } from '@lib/catalog/schema/tabela';
 import type { Destaque } from '@lib/catalog/schema/destaques';
 import { NAO_VERIFICADO } from '@lib/common/verificacao';
@@ -52,6 +53,7 @@ const CAMPOS: Record<string, Campos> = {
   },
   funcionalidade: { facts: [], rels: [] },
   padrao: { facts: ['familia', 'subfamilia', 'problema'], rels: ['categorias', 'padroes', 'casosDeUso', 'notaCompleta'] },
+  antipadrao: { facts: ['exemplo'], rels: ['corrigidoPor'] },
   algoritmo: {
     facts: ['area', 'subarea', 'classeDoAlgoritmo', 'entrada', 'saida'],
     rels: ['estruturasDeDados', 'algoritmosRelacionados', 'padroes'],
@@ -242,17 +244,28 @@ function casoDeUso(ctx: Ctx, page: Page): Html {
 function benchmark(ctx: Ctx, page: Page): Html {
   const d = page.entity.data;
   const results = Array.isArray(d.resultados) ? (d.resultados as Array<Record<string, string | number>>) : [];
+  const margem = d.margem as { pontos: number } | undefined;
   const rows = results.map((r) => [
     inline(ctx, String(r.modelo)),
-    html`${val(ctx, r.valor, 'valor')}${r.unidade ? html` ${r.unidade}` : null}`,
-    html`${r.origem === NAO_VERIFICADO ? ctx.t('unverified') : String(r.origem)}`,
+    html`${val(ctx, r.valor, 'valor')}${r.unidade ? html` ${r.unidade}` : null}${typeof r.erroPadrao === 'number' ? html` (± ${val(ctx, r.erroPadrao)})` : null}`,
+    html`${r.origem === NAO_VERIFICADO ? ctx.t('unverified') : val(ctx, r.origem, 'origem')}${r.quemMediu ? html`, ${r.quemMediu}` : null}${r.configuracao ? html`<br><small class="muted">${r.configuracao}</small>` : null}`,
     inline(ctx, String(r.fonte)),
     html`${String(r.data)}`,
   ]);
   return html`${facts(ctx, d, CAMPOS.benchmark.facts)}${relations(ctx, d, CAMPOS.benchmark.rels)}${section(
     label(ctx, 'resultados'),
-    table([label(ctx, 'modelo'), label(ctx, 'valor'), label(ctx, 'origem'), label(ctx, 'fonte'), label(ctx, 'data')], rows),
+    html`${margem && html`<p>${ctx.t('benchmark.margem', { n: margem.pontos.toLocaleString(ctx.locale === 'en' ? 'en-US' : 'pt-BR') })} <a href="${ctx.href(COMPARAR_SLUG)}">${ctx.t('cmp.abrir')}</a></p>`}${table([label(ctx, 'modelo'), label(ctx, 'valor'), label(ctx, 'origem'), label(ctx, 'fonte'), label(ctx, 'data')], rows)}`,
   )}`;
+}
+
+/** Two lists that help decide: what shows that the pattern already pays off, and what shows that it does not yet. */
+function sinaisDoPadrao(ctx: Ctx, d: Record<string, unknown>): Html {
+  const s = d.sinais as { compensa: string[]; nao_compensa: string[] } | undefined;
+  if (!s) return html``;
+  return section(
+    label(ctx, 'sinais'),
+    html`<h3>${ctx.t('sinais.compensa')}</h3>${val(ctx, s.compensa)}<h3>${ctx.t('sinais.nao_compensa')}</h3>${val(ctx, s.nao_compensa)}`,
+  );
 }
 
 function padrao(ctx: Ctx, page: Page): Html {
@@ -260,7 +273,14 @@ function padrao(ctx: Ctx, page: Page): Html {
   return html`${facts(ctx, d, CAMPOS.padrao.facts)}${conceitual(ctx, d)}${section(label(ctx, 'tradeoffs'), val(ctx, d.tradeoffs))}${section(
     label(ctx, 'consequencias'),
     val(ctx, d.consequencias),
-  )}${section(label(ctx, 'variacoes'), variacoesLigadas(ctx, d.variacoes))}${relations(ctx, d, CAMPOS.padrao.rels)}`;
+  )}${sinaisDoPadrao(ctx, d)}${section(label(ctx, 'variacoes'), variacoesLigadas(ctx, d.variacoes))}${relations(ctx, d, CAMPOS.padrao.rels)}`;
+}
+
+function antipadrao(ctx: Ctx, page: Page): Html {
+  const d = page.entity.data;
+  return html`${['sintomas', 'causas', 'consequencias', 'saida'].map((k) =>
+    section(k === 'saida' ? ctx.t('antipadrao.saida') : label(ctx, k), val(ctx, d[k])),
+  )}${facts(ctx, d, CAMPOS.antipadrao.facts)}${relations(ctx, d, CAMPOS.antipadrao.rels)}`;
 }
 
 function implementacao(ctx: Ctx, d: Record<string, unknown>): Html {
@@ -337,14 +357,16 @@ function stack(ctx: Ctx, page: Page): Html {
     [
       label(ctx, 'papel'),
       label(ctx, 'categoria'),
-      label(ctx, 'obrigatorio'),
+      label(ctx, 'necessario'),
       ...(comSelos ? [label(ctx, 'maisBarata'), label(ctx, 'custoBeneficio'), label(ctx, 'qualidadeMaxima')] : []),
       label(ctx, 'lacuna'),
     ],
     slots.map((s) => [
       html`${String(s.papel)}`,
       inline(ctx, String(s.categoria)),
-      val(ctx, s.obrigatorio),
+      s.necessario === 'sempre'
+        ? html`${ctx.t('stack.sempre')}`
+        : html`${inline(ctx, String(s.quando))}${Array.isArray(s.padroes) && s.padroes.length > 0 ? tier(s.padroes) : null}`,
       ...(comSelos ? [tier(s.maisBarata), tier(s.custoBeneficio), tier(s.qualidadeMaxima)] : []),
       s.lacuna ? inline(ctx, String(s.lacuna)) : html``,
     ]),
@@ -355,7 +377,7 @@ function stack(ctx: Ctx, page: Page): Html {
       html`<article class="axis"><h3>${ctx.t(`axis.${axis}`)}</h3><h4>${label(ctx, 'favorece')}</h4>${val(ctx, e.favorece)}<h4>${label(ctx, 'contra')}</h4>${val(
         ctx,
         e.contra,
-      )}${Array.isArray(e.preferir) && e.preferir.length > 0 && html`<h4>${label(ctx, 'preferir')}</h4>${linkList(ctx, e.preferir)}`}${
+      )}${Array.isArray(e.preferir) && e.preferir.length > 0 && html`<h4>${label(ctx, 'preferir')}</h4>${linkList(ctx, e.preferir)}${e.porque ? html`<p>${inline(ctx, String(e.porque))}</p>` : null}`}${
         e.semAlternativa ? html`<p class="muted">${inline(ctx, String(e.semAlternativa))}</p>` : null
       }</article>`,
   );
@@ -482,6 +504,7 @@ export const NOTAS_CATALOG: NotasPorTipo = {
   benchmark: { campos: CAMPOS.benchmark, corpo: benchmark },
   funcionalidade: { campos: CAMPOS.funcionalidade },
   padrao: { campos: CAMPOS.padrao, corpo: padrao },
+  antipadrao: { campos: CAMPOS.antipadrao, corpo: antipadrao },
   algoritmo: { campos: CAMPOS.algoritmo, corpo: algoritmo },
   'estrutura-de-dados': { campos: CAMPOS['estrutura-de-dados'], corpo: estrutura },
   stack: { campos: CAMPOS.stack, corpo: stack },

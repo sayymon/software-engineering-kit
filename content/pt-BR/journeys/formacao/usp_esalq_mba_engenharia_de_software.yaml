@@ -1,0 +1,22 @@
+id: usp_esalq_mba_engenharia_de_software
+tipo: formacao
+nome: "MBA em Engenharia de Software (USP/Esalq)"
+descricao: "MBA a distância que vai da base de engenharia de software à arquitetura, à nuvem e à IA aplicada."
+papeis:
+  - "[[dev|Dev]]"
+  - "[[tech_lead|Tech Lead]]"
+  - "[[arquiteto|Arquiteto de Software]]"
+nivel: especializacao
+instituicao: "[[usp|Universidade de São Paulo (USP)]]"
+pais: BR
+modalidade: [online_ao_vivo]
+idioma: [pt]
+duracao: "18 meses"
+cargaHoraria: "não verificado"
+preRequisitos: "não verificado"
+oQueEstuda: "Arquitetura, nuvem, custo de nuvem, orquestração de agentes e IA aplicada"
+paraQuem: "Engenheiros de software, desenvolvedores e especialistas que querem reforçar a base ou ir para liderança técnica"
+website: https://mbauspesalq.com/cursos/mba-em-engenharia-de-software
+status: ativa
+dataVerificacao: 2026-12-29
+observacoes: "Aulas ao vivo, gravadas e legendadas, com provas on-line. A aprovação pede no mínimo 75% nas provas de cada disciplina, e o trabalho final é defendido por videoconferência. Carga horária e pré-requisito não aparecem no trecho lido."

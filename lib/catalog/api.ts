@@ -125,3 +125,55 @@ export type FacetasApi = z.infer<typeof FacetasApiSchema>;
 export const CategoriasApiSchema = z.object({
   categorias: z.array(z.object({ id: z.string(), nome: z.string(), grupo: z.string() })),
 });
+
+const texto = z.string().nullable();
+const numeroOuNulo = z.number().nullable();
+const ligacao = z.object({ id: z.string(), nome: z.string(), url: z.string() });
+
+/** `api/ai/modelos.json`: the AI models side by side (spec lacunas-por-papel, IA6). null means "not verified". */
+export const ModeloComparadoSchema = ligacao.extend({
+  empresa: ligacao.nullable(),
+  estado: texto,
+  /** US dollars per million tokens. */
+  preco: z.object({ entradaUSD: numeroOuNulo, saidaUSD: numeroOuNulo, cacheUSD: numeroOuNulo, fonte: texto, data: texto }),
+  contextoTokens: numeroOuNulo,
+  saidaMaxTokens: numeroOuNulo,
+  modalidades: z.object({ entrada: z.array(z.string()), saida: z.array(z.string()) }),
+  disponibilidade: z.array(z.string()),
+  licenca: texto,
+  casosDeUso: z.array(z.string()),
+  resultados: z.array(
+    z.object({
+      benchmark: ligacao,
+      casosDeUso: z.array(z.string()),
+      valor: z.number(),
+      unidade: z.string(),
+      /** `independente` only when whoever measured does not sell the model. */
+      origem: z.enum(['independente', 'fornecedor', 'nao-verificado']),
+      quemMediu: texto,
+      configuracao: texto,
+      erroPadrao: numeroOuNulo,
+      medidoEm: texto,
+      fonte: texto,
+      data: z.string(),
+    }),
+  ),
+  latencia: z.array(
+    z.object({
+      /** Id of the provider, or `varios` when the measurement mixes providers. */
+      provedor: z.string(),
+      ttftMs: numeroOuNulo,
+      tokensPorSegundo: numeroOuNulo,
+      percentil: z.string(),
+      metodo: z.string(),
+      quemMediu: z.string(),
+      licenca: z.string(),
+      fonte: z.string(),
+      data: z.string(),
+      /** Older than 180 days. */
+      vencida: z.boolean(),
+    }),
+  ),
+});
+export type ModeloComparado = z.infer<typeof ModeloComparadoSchema>;
+export const ModelosApiSchema = z.object({ locale: Locale, modelos: z.array(ModeloComparadoSchema) });

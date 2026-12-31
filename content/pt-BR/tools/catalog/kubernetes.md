@@ -38,7 +38,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -92,11 +92,12 @@ Orquestrador padrão de containers em produção.
 - Referência da faixa melhor custo-benefício em [[containers_orquestracao|Containers e orquestração]].
 - Escolha para o melhor equilíbrio entre custo, capacidade e esforço de adoção.
 ### Quando NÃO utilizar
-- Quando o orçamento precisa ser zero ou o requisito é o máximo de recursos corporativos.
+- Quando são um ou dois serviços: um serviço gerenciado de contêiner dá menos trabalho.
+- Quando ninguém no time vai cuidar de atualização, rede e permissões do cluster.
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

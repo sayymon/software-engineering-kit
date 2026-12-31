@@ -15,27 +15,7 @@ fonte_ids:
   - mastg
   - dmca_1201
   - lei_9609
-fontes:
-  - id: mastg
-    tipo: artigo
-    titulo: OWASP Mobile Application Security Testing Guide
-    link: https://mas.owasp.org/MASTG/
-    status_revisao: pendente
-    proxima_revisao: '2027-11-29'
-  - id: dmca_1201
-    tipo: artigo
-    titulo: 17 U.S.C. 1201 (Cornell LII)
-    link: https://www.law.cornell.edu/uscode/text/17/1201
-    status_revisao: revisada
-    proxima_revisao: '2027-11-29'
-  - id: lei_9609
-    tipo: artigo
-    titulo: Lei 9.609/1998 (Câmara dos Deputados)
-    link: https://www2.camara.leg.br/legin/fed/lei/1998/lei-9609-19-fevereiro-1998-364738-publicacaooriginal-1-pl.html
-    status_revisao: revisada
-    proxima_revisao: '2027-11-29'
 status: rascunho
-publico: false
 raias:
   - id: eng_orq
     nome: Orquestração da análise
@@ -255,7 +235,7 @@ padroes:
   - '[[prompt_injection|Injeção de prompt]]'
 categorias:
   - '[[engenharia_reversa_ferramentas|Engenharia reversa]]'
-  - '[[seguranca_codigo|Segurança de código]]'
+  - '[[seguranca_codigo|Análise estática de segurança (SAST)]]'
   - '[[agente_codigo|Agente de código]]'
 aliases:
   - Engenharia reversa na prática

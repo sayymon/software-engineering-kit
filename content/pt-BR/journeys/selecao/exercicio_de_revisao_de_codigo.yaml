@@ -3,7 +3,6 @@ id: exercicio_de_revisao_de_codigo
 tipo: etapa_de_selecao
 nome: Exercício de revisão de código
 descricao: A pessoa candidata recebe uma mudança de código com antecedência, revisa como faria no time e depois discute e melhora o código ao vivo.
-publico: false
 aliases:
 - Code review interview
 - Revisão de pull request

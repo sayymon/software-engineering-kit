@@ -10,7 +10,6 @@ aliases:
 website: https://github.com/uber-go/zap
 categorias:
   - "[[logs_estruturados|Logs estruturados]]"
-  - "[[seguranca_ofensiva|Segurança ofensiva]]"
 funcionalidades: []
 tecnicas:
   - "[[tec_dast|Teste dinâmico de segurança (DAST)]]"
@@ -27,7 +26,7 @@ plataformas:
 linguagens:
   - go
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -68,7 +67,7 @@ Logger estruturado de alta performance para Go, sem reflexão: encoder JSON sem 
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** go
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

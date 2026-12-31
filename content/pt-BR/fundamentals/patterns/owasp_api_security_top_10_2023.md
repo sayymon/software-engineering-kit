@@ -6,7 +6,6 @@ descricao: Referência oficial da edição 2023, usada como mapa de riscos e nã
 fonte_ids:
   - owasp_api_2023
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 fontes:
   - id: owasp_api_2023

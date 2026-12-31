@@ -31,6 +31,14 @@ export const cases: Case[] = [
     d.entradas = [a.id];
     return [{ code: 'ENTRADA_SEM_PRODUTOR', path: `decisoes[${i}].entradas[0]`, itemId: d.id }];
   }],
+  // The output of a rito only counts for a step with the same `quando` as the rito (spec lacunas-por-papel, area of scale).
+  ['ENTRADA_SEM_PRODUTOR em subtarefa que lê a saída de um rito sem a condição dele', false, (doc) => {
+    const i = find(doc.decisoes, (d: D) => d.subtarefas?.some((s: D) => s.id === 'feat_ent_t3_st6'));
+    const k = find(doc.decisoes[i].subtarefas, (s: D) => s.id === 'feat_ent_t3_st6');
+    const sub = doc.decisoes[i].subtarefas[k];
+    delete sub.quando;
+    return [{ code: 'ENTRADA_SEM_PRODUTOR', path: `decisoes[${i}].subtarefas[${k}].entradas[${sub.entradas.indexOf('objetivos_do_pi')}]`, itemId: sub.id }];
+  }],
   ['ENTRADA_SEM_PRODUTOR em subtarefa', false, (doc) => {
     const a = novoArtefato(doc, 'art_sem_produtor_sub');
     const i = idxTarefaComSubs(doc);

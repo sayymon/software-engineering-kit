@@ -28,7 +28,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -71,7 +71,7 @@ Serviço de geração de imagem por IA com boa renderização de texto, consist�
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, ios
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, midia-criadores, design-criativo
 ## Restrições e Especificações
 - Imagem do plano gratuito é pública

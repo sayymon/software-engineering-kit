@@ -35,7 +35,7 @@ linguagens:
   - php
   - rust
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -81,7 +81,7 @@ Controle de acesso com modelos [[rbac|RBAC]] e [[abac|ABAC]] em várias linguage
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** go, java, javascript, typescript, python, csharp, php, rust
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

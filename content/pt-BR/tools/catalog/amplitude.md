@@ -12,14 +12,12 @@ categorias:
   - "[[analytics_de_produto|Analytics de produto]]"
 funcionalidades: []
 casosDeUso:
-  - "[[gestao_de_redes_sociais|Gestão de redes sociais]]"
   - "[[marketing_e_anuncios|Marketing e anúncios]]"
 modelos: []
 modeloContratacao:
   - subscription
 plataformas:
   - web
-  - self-hosted
   - api
 linguagens:
   - agnostica
@@ -30,16 +28,12 @@ segmentos:
   - geral
 restricoes:
   - plano gratuito verificado; consumo acima do incluído é cobrado (plano gratuito com 2 milhões de eventos por mês)
-dataVerificacao: 2026-11-21
+dataVerificacao: 2026-12-29
 tags:
   - ferramenta
   - analytics-de-produto
 destaques:
   - categoria: analytics_de_produto
-    nivel: qualidade-maxima
-    criterio: não verificado
-  - casoDeUso: gestao_de_redes_sociais
-    variacao: analise-desempenho
     nivel: qualidade-maxima
     criterio: não verificado
   - casoDeUso: marketing_e_anuncios
@@ -52,20 +46,18 @@ destaques:
 - **Tipos:** SAAS, PLATAFORMA
 - **Empresa/Fabricante:** [[amplitude_inc|Amplitude Inc]]
 - **Website:** https://amplitude.com
-- **Categorias:** [[analytics_produto_web|Analytics de produto e web]]
+- **Categorias:** [[analytics_de_produto|Analytics de produto]]
 - **Modelo de contratação:** subscription
-- **Preço (USD):** US$ 0 por plano gratuito com 2 milhões de eventos por mês (plano Starter, página oficial consultada em 2026-11-21)
-- **Data de verificação:** 2026-11-21
-- **Fonte do preço:** https://amplitude.com/pricing
+- **Data de verificação:** 2026-12-29
 ## Descrição
-Analytics de produto com funis e coortes.
+Analytics de produto com funis, coortes, gravação de sessão, sinalizadores e experimentos. Todo plano traz a plataforma inteira; o que muda é o volume.
 ## Quando Utilizar
-- Referência da faixa qualidade máxima em [[analytics_produto_web|Analytics de produto e web]].
+- Referência da faixa qualidade máxima em [[analytics_de_produto|Analytics de produto]].
 - Escolha quando a qualidade, a escala ou o suporte máximos justificam o custo.
 ### Quando NÃO utilizar
 - Quando o orçamento é restrito e as faixas mais baratas já resolvem o problema.
 ## Compatibilidade e Plataformas
-- **Plataformas:** web, self-hosted, api
+- **Plataformas:** web, api
 - **Linguagens:** agnostica
 - **Porte:** media, grande
 - **Segmentos:** geral
@@ -78,12 +70,9 @@ Analytics de produto com funis e coortes.
 - [[posthog|PostHog]]
 - Google Analytics
 - Fathom Analytics
-- Mixpanel
+- Mixpanel (na tabela de [[analytics_de_produto|Analytics de produto]])
 - Heap
-## Custo e Contratação
-- US$ 0 por plano gratuito com 2 milhões de eventos por mês (plano Starter, página oficial consultada em 2026-11-21)
-- **Fonte:** https://amplitude.com/pricing
 ## Relacionamentos
 - **Empresa:** [[amplitude_inc|Amplitude Inc]]
-- **Categorias:** [[analytics_produto_web|Analytics de produto e web]]
+- **Categorias:** [[analytics_de_produto|Analytics de produto]]
 - **Mapa:** [[hub_tools|Mapa de Ferramentas de Engenharia]]

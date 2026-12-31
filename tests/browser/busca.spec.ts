@@ -6,7 +6,8 @@ import { expect, test, type Page } from '@playwright/test';
 async function buscar(page: Page, q: string) {
   await page.goto(`/pt-BR/search/?q=${encodeURIComponent(q)}`);
   const status = page.locator('#search-status');
-  await expect(status).toHaveAttribute('data-casamento', /.+/);
+  // The first search of a page loads the index: on a busy machine that alone passes the default 5 s.
+  await expect(status).toHaveAttribute('data-casamento', /.+/, { timeout: 20_000 });
   return {
     casamento: await status.getAttribute('data-casamento'),
     texto: (await status.textContent()) ?? '',

@@ -8,7 +8,6 @@ empresa: "[[gitguardian_sas|GitGuardian SAS]]"
 aliases:
   - GitGuardian
 categorias:
-  - "[[seguranca_codigo|Segurança de código]]"
   - "[[deteccao_de_segredos|Detecção de segredos vazados]]"
 funcionalidades: []
 casosDeUso:
@@ -28,7 +27,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -53,7 +52,7 @@ destaques:
 - **Tipos:** PLATAFORMA
 - **Empresa/Fabricante:** [[gitguardian_sas|GitGuardian SAS]]
 - **Website:** https://www.gitguardian.com/
-- **Categorias:** [[seguranca_codigo|Segurança de código]], [[senhas_segredos|Gerenciador de senhas e segredos]]
+- **Categorias:** [[deteccao_de_segredos|Detecção de segredos vazados]]
 - **Modelo de contratação:** free, subscription, enterprise
 - **Preço (USD):** Plano gratuito com até 25 desenvolvedores (página de preços lida em 2026-11-23); planos Growth e Enterprise sob consulta (não verificado)
 - **Data de verificação:** 2026-11-23
@@ -68,7 +67,7 @@ Plataforma de detecção e remediação de segredos em repositórios, CI/CD e co
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, cli, api, cloud
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** seguranca
 ## Restrições e Especificações
 - plano gratuito limitado a 25 desenvolvedores e 10 mil chamadas de API por mês
@@ -85,7 +84,7 @@ Plataforma de detecção e remediação de segredos em repositórios, CI/CD e co
 - https://docs.gitguardian.com/
 ## Relacionamentos
 - **Empresa:** [[gitguardian_sas|GitGuardian SAS]]
-- **Categorias:** [[seguranca_codigo|Segurança de código]], [[senhas_segredos|Gerenciador de senhas e segredos]]
+- **Categorias:** [[seguranca_codigo|Análise estática de segurança (SAST)]], [[senhas_segredos|Gerenciador de senhas e segredos]]
 - **Casos de uso:** [[gestao_de_segredos_e_credenciais|Gestão de segredos e credenciais]], [[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]], [[resposta_a_incidentes|Resposta a incidentes]]
 - **Mapa:** [[hub_tools|Mapa de Ferramentas de Engenharia]]
 

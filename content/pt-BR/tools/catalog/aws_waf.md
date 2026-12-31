@@ -9,8 +9,8 @@ aliases:
 - AWS WAF
 website: https://aws.amazon.com/waf/
 categorias:
-- '[[seguranca_nuvem|Segurança de nuvem]]'
-- '[[seguranca_codigo|Segurança de código]]'
+  - "[[seguranca_nuvem|Segurança de nuvem]]"
+  - "[[firewall_de_aplicacao_web|Firewall de aplicação web]]"
 funcionalidades: []
 casosDeUso: []
 modelos: []
@@ -23,7 +23,7 @@ plataformas:
 linguagens:
 - agnostica
 porte:
-- pessoa-fisica
+- freelance
 - pequena
 - media
 - grande
@@ -53,5 +53,5 @@ Firewall de aplicação web gerenciado contra bots, explorações e ataques de c
 ## Restrições e Especificações
 - O serviço precisa ser configurado: ativá-lo não garante proteção.
 ## Relacionamentos
-- **Categorias:** [[seguranca_nuvem|Segurança de nuvem]]
+- **Categorias:** [[seguranca_nuvem|Segurança de nuvem]], [[firewall_de_aplicacao_web|Firewall de aplicação web]]
 - **Mapa:** [[hub_seguranca|Mapa de Segurança]]

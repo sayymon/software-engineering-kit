@@ -34,7 +34,6 @@ fontes:
     status_revisao: revisada
     proxima_revisao: 2027-11-23
 status: rascunho
-publico: false
 raias:
   - id: ext_orq
     nome: Orquestração da extensão
@@ -450,7 +449,7 @@ categorias:
   - "[[extensoes_navegador|Extensões de navegador]]"
   - "[[frameworks_frontend_web|Frameworks de frontend web]]"
   - "[[testes_qa|Testes e QA]]"
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
   - "[[ci_cd_deploy|CI-CD e deploy]]"
 aliases:
   - Criar uma extensão

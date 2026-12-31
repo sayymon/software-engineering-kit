@@ -59,7 +59,6 @@ fontes:
   status_revisao: revisada
   proxima_revisao: '2027-11-27'
 status: rascunho
-publico: false
 dataVerificacao: '2026-11-27'
 tags:
 - licenca

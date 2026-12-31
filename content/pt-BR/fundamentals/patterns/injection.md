@@ -7,21 +7,7 @@ fonte_ids:
   - owasp_sqli
   - owasp_secure_coding
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
-fontes:
-  - id: owasp_sqli
-    tipo: artigo
-    titulo: "OWASP SQL Injection Prevention"
-    link: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
-    status_revisao: pendente
-    proxima_revisao: 2027-11-29
-  - id: owasp_secure_coding
-    tipo: artigo
-    titulo: OWASP Secure Coding Practices Quick Reference Guide
-    link: https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-28
 dataVerificacao: 2026-11-28
 tags:
   - categoria:ataque

@@ -17,25 +17,12 @@ quando_usar:
 quando_evitar:
   - Serviços únicos em que a biblioteca é mais simples
   - Ambientes com restrições severas de memória e CPU por instância
-status: revisado
-publico: false
+status: rascunho
 fontes:
-  - id: azure_sidecar
-    tipo: artigo
-    titulo: Sidecar pattern (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/sidecar
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
   - id: ms_sidecar
     tipo: artigo
     titulo: "Pattern: Service mesh / Sidecar (microservices.io)"
     link: https://microservices.io/patterns/deployment/sidecar.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
@@ -51,6 +38,13 @@ tradeoffs:
 consequencias:
   - O ciclo de vida do sidecar precisa acompanhar o do serviço
   - Atualizar o sidecar significa reiniciar os pods
+sinais:
+  compensa:
+    - "A mesma função de apoio é necessária em serviços de linguagens diferentes"
+    - "Ela precisa mudar sem publicar o serviço"
+  nao_compensa:
+    - "Todos os serviços usam a mesma linguagem, e uma biblioteca basta"
+    - "O consumo extra por instância pesa no custo"
 padroes:
   - "[[anti_corruption_layer|Anti-Corruption Layer]]"
   - "[[circuit_breaker|Circuit Breaker]]"

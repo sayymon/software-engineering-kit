@@ -20,14 +20,7 @@ fontes:
     link: https://www.finops.org/wg/finops-for-ai-overview/
     status_revisao: revisada
     proxima_revisao: 2027-11-23
-  - id: anthropic_prompt_caching
-    tipo: artigo
-    titulo: Prompt caching (Claude Platform Docs)
-    link: https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 status: rascunho
-publico: false
 raias:
   - id: cus_orq
     nome: Orquestração do controle de custo

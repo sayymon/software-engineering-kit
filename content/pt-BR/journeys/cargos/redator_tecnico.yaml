@@ -3,7 +3,6 @@ id: redator_tecnico
 tipo: cargo
 nome: Redator técnico
 descricao: Escreve e mantém documentação de produto e técnica.
-publico: false
 trilha: design
 nomesDeMercado:
 - Redator técnico

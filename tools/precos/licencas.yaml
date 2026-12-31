@@ -2,4 +2,12 @@
 # `github: dono/repo` lê o GitHub; `hf: dono/modelo` lê o Hugging Face. Licença personalizada, ausente ou "other" não gera plano.
 - { produto: microsoft-agent-framework, github: microsoft/agent-framework }
 - { produto: openai-sdk, github: openai/openai-python }
+- { produto: bge-m3, hf: BAAI/bge-m3 }
+- { produto: bge-reranker-v2-m3, hf: BAAI/bge-reranker-v2-m3 }
+- { produto: apicurio-registry, github: Apicurio/apicurio-registry }
+- { produto: karapace, github: Aiven-Open/karapace }
+- { produto: harbor, github: goharbor/harbor }
+- { produto: argo-rollouts, github: argoproj/argo-rollouts }
+- { produto: quay, github: quay/quay }
+- { produto: dagger-ci, github: dagger/dagger }
 # Modelos (deepseek_r1, gpt_oss_120b, whisper_large_v3) ficam de fora: nota de modelo não tem arquivo de plano, o preço dela vive em fontePreco.

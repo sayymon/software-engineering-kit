@@ -25,7 +25,7 @@ plataformas:
 linguagens:
   - csharp
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -68,7 +68,7 @@ Motor de jogos e experiências 3D em tempo real, com editor, física, animação
 ## Compatibilidade e Plataformas
 - **Plataformas:** macos, windows, linux
 - **Linguagens:** csharp
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, desenvolvimento-software, design-criativo
 ## Restrições e Especificações
 - Elegibilidade do Personal depende de receita e financiamento

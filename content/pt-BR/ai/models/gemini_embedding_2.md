@@ -27,8 +27,7 @@ disponibilidade:
 ferramentas:
   - "[[gemini|Gemini]]"
 categorias:
-  - "[[modelo_fundacional|Modelo fundacional]]"
-  - "[[rag_categoria|Ferramentas de RAG]]"
+  - "[[modelo_de_embedding|Modelo de embedding]]"
 funcionalidades:
   - "[[geracao_de_embeddings|Geração de embeddings]]"
   - "[[busca_semantica|Busca semântica]]"
@@ -51,7 +50,7 @@ tags:
   - ia
   - llm
 destaques:
-  - categoria: rag_categoria
+  - categoria: modelo_de_embedding
     nivel: qualidade-maxima
     criterio: não verificado
   - casoDeUso: atendimento_e_suporte
@@ -113,7 +112,7 @@ Entrada de texto a US$ 0,20 por 1M tokens; imagem a US$ 0,45 (US$ 0,00012 por im
 ## Casos de uso e funcionalidades
 - **Casos de uso:** [[geracao_de_embeddings_para_busca|Geração de embeddings para busca]], [[busca_semantica_em_acervos|Busca semântica em acervos]], [[rag_sobre_base_de_conhecimento|RAG sobre base de conhecimento]]
 - **Funcionalidades:** [[geracao_de_embeddings|Geração de embeddings]], [[busca_semantica|Busca semântica]], [[multimodal|Multimodal]]
-- **Categorias:** [[modelo_fundacional|Modelo fundacional]], [[rag_categoria|Ferramentas de RAG]]
+- **Categorias:** [[modelo_de_embedding|Modelo de embedding]]
 ## Alternativas
 - [[text_embedding_3_large|text-embedding-3-large]] - alternativa de outro fornecedor
 - [[qwen3_8_27b|Qwen3.8-27B]] - alternativa de outro fornecedor

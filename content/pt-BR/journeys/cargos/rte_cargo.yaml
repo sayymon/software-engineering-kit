@@ -4,7 +4,6 @@ tipo: cargo
 nome: Release train engineer (RTE)
 descricao: 'Líder servidor e coach de um trem de entregas com vários times: facilita o planejamento de incremento, apoia a execução e otimiza
   o fluxo.'
-publico: false
 trilha: agilidade
 nomesDeMercado:
 - Release Train Engineer
