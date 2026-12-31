@@ -1,0 +1,14 @@
+{
+  "produto": "jfrog-artifactory",
+  "planos": [
+    {
+      "cobranca": "assinatura",
+      "valorUSD": 150,
+      "unidade": "mes",
+      "aPartirDe": true,
+      "observacao": "plano Pro em nuvem, com 25 GB de consumo por mês; o excedente é cobrado por GB. A página mostrava oferta temporária de 50 por mês",
+      "fonte": "https://jfrog.com/pricing/",
+      "data": "2026-12-30"
+    }
+  ]
+}

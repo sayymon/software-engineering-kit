@@ -3,6 +3,7 @@
 // Since correcoes-da-avaliacao D01 (lote 0 da sessao-editorial): no Obsidian Dataview expression either, the site does not run it.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
+import { PORTES_DO_CATALOGO } from '@lib/catalog/schema/porte';
 import { fail, na, ok, type Check } from '../types';
 
 const EXT = new Set(['.md', '.yaml', '.yml', '.json']);
@@ -30,6 +31,14 @@ export function soTextoDeModelo(nota: string): boolean {
   return linhas.length > 0 && linhas.every((l) => NAO_UTILIZAR_DE_MODELO.includes(l.slice(2)));
 }
 
+/** True when a tool of those categories declares every company size, so the field separates nothing. Warning only: some tools do fit all. */
+export function porteSemDistincao(nota: string): boolean {
+  const frente = nota.split(/^---\r?$/m)[1] ?? '';
+  if (!/^tipo: ferramenta\r?$/m.test(frente) || !COM_MOTIVO_PROPRIO.test(frente)) return false;
+  const porte = /^porte:\r?\n((?: {2}- .*(?:\r?\n|$))+)/m.exec(frente)?.[1] ?? '';
+  return PORTES_DO_CATALOGO.every((p) => new RegExp(`^ {2}- ${p}\\r?$`, 'm').test(porte));
+}
+
 function arquivos(dir: string, out: string[] = []): string[] {
   for (const nome of readdirSync(dir).sort()) {
     const caminho = join(dir, nome);
@@ -41,14 +50,17 @@ function arquivos(dir: string, out: string[] = []): string[] {
 
 export const estilo: Check = {
   name: 'estilo',
-  description: 'no em or en dash, no emoji and no Dataview expression in content/; a DevOps tool says when not to use it in its own terms',
+  description:
+    'no em or en dash, no emoji and no Dataview expression in content/; a DevOps tool says when not to use it in its own terms, and the ones that declare every company size are counted (warning only)',
   run(ctx) {
     if (!existsSync(ctx.contentRoot)) return na('no content folder');
     const lista = arquivos(ctx.contentRoot);
     const problemas: string[] = [];
+    const portes: string[] = [];
     for (const arquivo of lista) {
       const texto = readFileSync(arquivo, 'utf8');
       if (arquivo.endsWith('.md') && soTextoDeModelo(texto)) problemas.push(`${relative(ctx.root, arquivo)} "Quando NÃO utilizar" só tem texto de modelo`);
+      if (arquivo.endsWith('.md') && porteSemDistincao(texto)) portes.push(relative(ctx.root, arquivo));
       texto.split('\n').forEach((linha, i) => {
         const onde = `${relative(ctx.root, arquivo)}:${i + 1}`;
         if (TRAVESSAO.test(linha)) problemas.push(`${onde} travessão`);
@@ -56,6 +68,8 @@ export const estilo: Check = {
         if (DATAVIEW.test(linha)) problemas.push(`${onde} expressão Dataview`);
       });
     }
-    return problemas.length ? fail(problemas) : ok(`${lista.length} files`);
+    return problemas.length
+      ? fail(problemas)
+      : ok(`${lista.length} files${portes.length ? `; aviso: ${portes.length} ferramenta(s) de DevOps com todos os portes` : ''}`);
   },
 };

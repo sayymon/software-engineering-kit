@@ -18,7 +18,7 @@ A direct request, such as fixing a bug in a function, does not start any of them
 You need Node.js 22 or newer for the local server that reads the kit. Download it first, in a terminal:
 
 ```bash
-npx -y -p sek-mcp@2.20.0 node -v
+npx -y -p sek-mcp@2.20.1 node -v
 ```
 
 Then install the plugin and open a new session:
@@ -34,6 +34,7 @@ Without the first command, the download happens while the agent waits for the se
 
 - The plugin guides your agent. It does not approve, publish, deploy or write to outside systems on its own.
 - It has no hooks, no telemetry and no credentials. The server `sek-mcp` runs on your machine and only downloads the kit from GitHub. Your demand is not sent to the kit.
+- With a server that has the `feedback` tool, `run-demand` keeps short notes on your machine about where the kit helped or got in the way. Nothing is sent: at the end you choose which notes become a suggestion, and you open the issue yourself. Tell the agent to stop if you do not want the notes.
 - Without the server, the skills read a reduced version from the web, and say so.
 - The content comes in Portuguese and English. Some notes exist only in Portuguese.
 

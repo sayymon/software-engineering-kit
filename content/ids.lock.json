@@ -5419,6 +5419,7 @@
     "registro_da_mitigacao",
     "registro_da_necessidade",
     "registro_das_decisoes",
+    "registro_de_artefatos",
     "registro_de_desvio",
     "registro_de_drift",
     "registro_de_quarentena",
