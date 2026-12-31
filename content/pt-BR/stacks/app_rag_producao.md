@@ -4,6 +4,7 @@ tipo: stack
 nome: App RAG de produção
 descricao: "Aplicação que responde com base em documentos próprios: ingere e converte conteúdo, indexa em um vector store, recupera trechos com busca híbrida e reranking, gera respostas com modelo fundacional e mede qualidade com avaliações contínuas."
 fonte_ids:
+  - azure_rag_guide
   - arxiv_rag
   - owasp_llm_2026
   - anthropic_define_success_evals
@@ -14,7 +15,6 @@ quando_usar:
 quando_evitar:
   - Bases pequenas cabem no contexto do modelo, e uma consulta direta dispensa o índice.
 status: rascunho
-publico: false
 fontes: []
 categorias:
   - "[[modelo_fundacional|Modelo fundacional]]"
@@ -40,7 +40,7 @@ slots:
   - id: modelo
     papel: Modelo fundacional
     categoria: "[[modelo_fundacional|Modelo fundacional]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[gemma_4|Gemma 4]]"
       - "[[claude_haiku_5_5|Claude Haiku 5.5]]"
@@ -53,7 +53,8 @@ slots:
   - id: extracao
     papel: Extração e conversão de documentos
     categoria: "[[extracao_conversao_documentos|Extração e conversão de documentos]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "As fontes são PDF, imagem, planilha ou página com formatação. Texto puro ou Markdown dispensa a conversão."
     maisBarata:
       - "[[markitdown|MarkItDown]]"
       - tabela:docling
@@ -65,7 +66,10 @@ slots:
   - id: vetores
     papel: Índice vetorial
     categoria: "[[vector_store|Vector store]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "A recuperação usa significado. Se a busca por palavras já acerta, ou o banco atual guarda vetores, não precisa de um serviço à parte."
+    padroes:
+      - "[[rag|RAG (padrão)]]"
     maisBarata:
       - "[[pgvector|pgvector]]"
       - "[[qdrant|Qdrant]]"
@@ -78,7 +82,10 @@ slots:
   - id: embedding
     papel: Modelo de embedding
     categoria: "[[modelo_de_embedding|Modelo de embedding]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O índice é vetorial."
+    padroes:
+      - "[[rag|RAG (padrão)]]"
     maisBarata:
       - tabela:bge-m3
     custoBeneficio:
@@ -89,7 +96,10 @@ slots:
   - id: reranker
     papel: Reranking dos trechos
     categoria: "[[reranking|Reranking]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "A avaliação mostra que o trecho certo é recuperado, mas não chega entre os primeiros."
+    padroes:
+      - "[[busca_hibrida_reranking|Busca Híbrida e Reranking]]"
     maisBarata:
       - tabela:bge-reranker-v2-m3
     custoBeneficio: []
@@ -99,7 +109,8 @@ slots:
   - id: rag
     papel: Framework de RAG
     categoria: "[[rag_categoria|Ferramentas de RAG]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O fluxo tem várias fontes ou etapas de recuperação. Um caminho único cabe em poucas funções próprias."
     maisBarata:
       - "[[llamaindex|LlamaIndex]]"
     custoBeneficio:
@@ -110,7 +121,10 @@ slots:
   - id: busca
     papel: Busca lexical
     categoria: "[[busca_analitico|Busca e analítico]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "As perguntas trazem códigos, siglas ou nomes exatos, que a busca por significado erra."
+    padroes:
+      - "[[busca_hibrida_reranking|Busca Híbrida e Reranking]]"
     maisBarata:
       - "[[opensearch|OpenSearch]]"
       - tabela:meilisearch
@@ -122,7 +136,8 @@ slots:
   - id: orquestracao
     papel: Orquestração de chamadas ao modelo
     categoria: "[[orquestracao_llm|Orquestração de LLM]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Há mais de um modelo ou provedor, ou é preciso trocar de um para outro quando falha."
     maisBarata:
       - tabela:litellm
     custoBeneficio:
@@ -133,7 +148,7 @@ slots:
   - id: evals
     papel: Avaliação e rastreio
     categoria: "[[evals_observabilidade|Evals e observabilidade]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[promptfoo|Promptfoo]]"
       - tabela:ragas
@@ -145,7 +160,7 @@ slots:
   - id: guardrails
     papel: Proteções de entrada e saída
     categoria: "[[guardrails_seguranca_llm|Guardrails e segurança de LLM]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - tabela:guardrails-ai
     custoBeneficio:
@@ -547,7 +562,7 @@ ferramentas:
   - tabela:guardrails-ai
   - "[[llama_guard|Llama Guard]]"
   - "[[amazon_bedrock_guardrails|Amazon Bedrock Guardrails]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

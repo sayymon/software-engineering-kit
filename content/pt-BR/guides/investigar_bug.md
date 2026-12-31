@@ -13,7 +13,6 @@ quando_evitar:
 fonte_ids:
   - sre_book_troubleshooting
 status: rascunho
-publico: false
 raias:
   - id: dbg_orq
     nome: Orquestração da investigação

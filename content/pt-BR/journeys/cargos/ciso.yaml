@@ -3,7 +3,6 @@ id: ciso
 tipo: cargo
 nome: CISO (diretor de segurança da informação)
 descricao: Responde pela segurança da empresa no nível executivo.
-publico: false
 trilha: seguranca
 nomesDeMercado:
 - Diretor de segurança da informação

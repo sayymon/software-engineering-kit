@@ -2,7 +2,6 @@ id: carnegie_mellon_mse
 tipo: formacao
 nome: "Master of Software Engineering (Carnegie Mellon)"
 descricao: "Mestrado profissional em engenharia de software, com projeto de estúdio patrocinado pela indústria."
-publico: false
 nivel: mestrado
 instituicao: "[[carnegie_mellon|Carnegie Mellon University]]"
 pais: US

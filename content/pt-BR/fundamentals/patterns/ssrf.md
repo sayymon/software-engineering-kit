@@ -7,7 +7,6 @@ fonte_ids:
   - owasp_ssrf
   - owasp_top10
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 fontes:
   - id: owasp_ssrf

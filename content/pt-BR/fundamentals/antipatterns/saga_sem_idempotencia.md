@@ -24,7 +24,6 @@ corrigidoPor:
   - "[[saga_orquestrada|SAGA Orquestrada]]"
   - "[[saga_coreografada|SAGA Coreografada]]"
 status: rascunho
-publico: false
 fonte_ids:
   - azure_transacao_compensatoria
 fontes:

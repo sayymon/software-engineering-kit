@@ -23,10 +23,6 @@
     "descricao": {
       "type": "string"
     },
-    "publico": {
-      "default": false,
-      "type": "boolean"
-    },
     "fontes": {
       "type": "array",
       "items": {
@@ -190,8 +186,23 @@
             "type": "string",
             "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
           },
-          "obrigatorio": {
-            "type": "boolean"
+          "necessario": {
+            "type": "string",
+            "enum": [
+              "sempre",
+              "quando"
+            ]
+          },
+          "quando": {
+            "type": "string",
+            "minLength": 1
+          },
+          "padroes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
+            }
           },
           "maisBarata": {
             "maxItems": 3,
@@ -225,7 +236,7 @@
           "id",
           "papel",
           "categoria",
-          "obrigatorio",
+          "necessario",
           "maisBarata",
           "custoBeneficio",
           "qualidadeMaxima"

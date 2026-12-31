@@ -17,7 +17,6 @@ quando_evitar:
   - Quando é possível alterar a interface original
   - Quando o adaptador só repassa chamadas sem traduzir nada
 status: rascunho
-publico: false
 fontes:
   - id: gof_adapter
     tipo: artigo

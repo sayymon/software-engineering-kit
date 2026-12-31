@@ -2,7 +2,8 @@
 // Seletor de Perspectiva (Requirement 19.1, 19.3, 19.4, 19.5). Lists the registered Perspectivas (open registry, so a new one shows up
 // without touching this file), keeps the choice in the Fragmento_de_Estado (`persp`) and in `localStorage`.
 // Precedence: valid `persp` in the URL, then the stored choice, then the default. An unknown `persp` in the URL falls to the default.
-import { PERSPECTIVAS, PERSPECTIVA_PADRAO } from './renderer';
+import { icone } from './info';
+import { PERSPECTIVAS, perspectivaPadrao } from './renderer';
 
 /** Namespaced key: other pages of the same origin never read or clash with it. */
 export const CHAVE_PERSPECTIVA = 'software-engineering-kit:flow:perspectiva';
@@ -52,8 +53,8 @@ export function fragmentoTemPersp(hash: string): boolean {
  */
 export function perspectivaEfetiva(doEstado: string | undefined, urlNomeou: boolean, win: Window = window): string {
   if (doEstado && doEstado in PERSPECTIVAS) return doEstado;
-  if (urlNomeou) return PERSPECTIVA_PADRAO;
-  return lerPerspectivaGuardada(win) ?? PERSPECTIVA_PADRAO;
+  if (urlNomeou) return perspectivaPadrao(win.document);
+  return lerPerspectivaGuardada(win) ?? perspectivaPadrao(win.document);
 }
 
 /** Option of the same selector that is not a drawing engine: the "Meus passos" list (`vista=passos`). It comes before "Texto". */
@@ -67,44 +68,55 @@ export interface SeletorDePerspectiva {
   destruir(): void;
 }
 
+/** Order of the icons: the ones not named here (a new engine) come at the end. */
+const ORDEM = ['3d', 'mermaid', OPCAO_PASSOS, 'texto'];
+
 /**
- * `<label>` + `<select>` with every registered Perspectiva. It stays visible with a single option (Requirement 19.1 asks for the
- * selector with `mermaid`). Native select: Tab focuses it, arrows change the option.
+ * One icon per registered Perspectiva, beside the name of the demand (owner request, 2026-12-30). They are native radios: Tab enters the
+ * group and the arrows change the option. The chosen one also shows its name; the others have it as a hint and for screen readers.
  */
 export function criarSeletorDePerspectiva(doc: Document, t: (chave: string) => string, aoEscolher: (id: string) => void): SeletorDePerspectiva {
-  const raiz = doc.createElement('div');
+  const raiz = doc.createElement('fieldset');
   raiz.className = 'flow-persp';
   raiz.dataset.flowPersp = '';
-  const rotulo = doc.createElement('label');
-  rotulo.htmlFor = 'flow-perspectiva';
-  rotulo.textContent = t('flow.persp.label');
-  const select = doc.createElement('select');
-  select.id = 'flow-perspectiva';
-  select.dataset.flowPerspSelect = '';
-  const ids = Object.keys(PERSPECTIVAS);
-  const antesDoTexto = ids.indexOf('texto');
-  ids.splice(antesDoTexto < 0 ? ids.length : antesDoTexto, 0, OPCAO_PASSOS);
+  const titulo = doc.createElement('legend');
+  titulo.className = 'sr-only';
+  titulo.textContent = t('flow.persp.label');
+  raiz.append(titulo);
+  const posicao = (id: string): number => (ORDEM.includes(id) ? ORDEM.indexOf(id) : ORDEM.length);
+  const ids = [...Object.keys(PERSPECTIVAS), OPCAO_PASSOS].sort((a, b) => posicao(a) - posicao(b));
+  const opcoes = new Map<string, HTMLInputElement>();
   for (const id of ids) {
-    const o = doc.createElement('option');
-    o.value = id;
     const nome = t(`flow.persp.${id}`);
-    o.textContent = nome === `flow.persp.${id}` ? id : nome;
-    select.appendChild(o);
+    const rotulo = doc.createElement('label');
+    const radio = doc.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'flow-perspectiva';
+    radio.value = id;
+    const texto = doc.createElement('span');
+    texto.textContent = nome === `flow.persp.${id}` ? id : nome;
+    rotulo.title = texto.textContent;
+    rotulo.append(radio, icone(doc, id), texto);
+    raiz.append(rotulo);
+    opcoes.set(id, radio);
   }
-  const aoMudar = (): void => aoEscolher(select.value);
-  select.addEventListener('change', aoMudar);
-  raiz.append(rotulo, select);
+  const aoMudar = (ev: Event): void => aoEscolher((ev.target as HTMLInputElement).value);
+  raiz.addEventListener('change', aoMudar);
   return {
     elemento: raiz,
     atualizar(id) {
-      select.value = id;
+      const o = opcoes.get(id);
+      if (o) o.checked = true;
     },
     permitirPassos(sim) {
-      const o = select.querySelector<HTMLOptionElement>(`option[value="${OPCAO_PASSOS}"]`);
-      if (o) o.disabled = !sim;
+      const o = opcoes.get(OPCAO_PASSOS);
+      if (!o) return;
+      o.disabled = !sim;
+      const nome = t('flow.persp.passos');
+      o.parentElement!.title = sim ? nome : `${nome}: ${t('flow.persp.passos.sem_papel')}`;
     },
     destruir() {
-      select.removeEventListener('change', aoMudar);
+      raiz.removeEventListener('change', aoMudar);
       raiz.remove();
     },
   };

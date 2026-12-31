@@ -28,7 +28,6 @@ fontes:
   status_revisao: revisada
   proxima_revisao: 2027-06-08
 status: rascunho
-publico: false
 raias:
 - id: ail_orq
   nome: Orquestração do assistente

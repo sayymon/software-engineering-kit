@@ -31,7 +31,6 @@ ritos:
     perguntas: [pq_rito_refinamento_1, pq_rito_refinamento_2, pq_rito_refinamento_3]
     exemplo: "Três histórias do cupom de recompra refinadas em 45 minutos; a de relatório foi fatiada em duas."
     status: rascunho
-    publico: false
   - id: rito_planning
     nome: "Sprint/Iteration Planning"
     nivel: time
@@ -62,7 +61,6 @@ ritos:
     perguntas: [pq_rito_planning_1, pq_rito_planning_2, pq_rito_planning_3]
     exemplo: "Objetivo: comprador recorrente paga em um clique; 34 pontos para 40 de capacidade, com folga para o plantão."
     status: rascunho
-    publico: false
   - id: rito_reposicao
     nome: "Reposição do quadro"
     nivel: time
@@ -94,7 +92,6 @@ ritos:
     exemplo: "Há duas vagas no quadro: entram o ajuste fiscal, com data fixa, e o cupom por e-mail. O relatório novo espera a próxima vaga."
     fonte_ids: [kanban_guide, kanban_cadences]
     status: rascunho
-    publico: false
   - id: rito_daily
     nome: "Daily Scrum"
     nivel: time
@@ -123,7 +120,6 @@ ritos:
     perguntas: [pq_rito_daily_1, pq_rito_daily_2, pq_rito_daily_3]
     exemplo: "Daily de 12 minutos: o teste de contrato travou na integração com cupons; a tech lead assume o contato com o outro time."
     status: rascunho
-    publico: false
   - id: rito_desenvolvimento
     nome: "Desenvolvimento e integração"
     nivel: time
@@ -152,7 +148,6 @@ ritos:
     perguntas: [pq_rito_desenvolvimento_1, pq_rito_desenvolvimento_2]
     exemplo: "8 PRs pequenos integrados na semana, todos revisados; uma quebra no pipeline resolvida em 20 minutos."
     status: rascunho
-    publico: false
   - id: rito_review_demo
     nome: "Sprint Review / System Demo"
     nivel: time
@@ -184,7 +179,6 @@ ritos:
     perguntas: [pq_rito_review_demo_1, pq_rito_review_demo_2, pq_rito_review_demo_3]
     exemplo: "Demo do pagamento em um clique para a área comercial; aceite registrado e um ajuste no texto do botão."
     status: rascunho
-    publico: false
   - id: rito_revisao_da_entrega
     nome: "Revisão da entrega do serviço"
     nivel: time
@@ -216,7 +210,6 @@ ritos:
     exemplo: "85% dos itens saem em 9 dias, dentro dos 10 combinados. Um item está aberto há 21 dias por falta de ambiente: vira ação com dono."
     fonte_ids: [kanban_guide, kanban_cadences]
     status: rascunho
-    publico: false
   - id: rito_retrospectiva
     nome: "Sprint/Iteration Retrospective"
     nivel: time
@@ -245,7 +238,6 @@ ritos:
     perguntas: [pq_rito_retrospectiva_1, pq_rito_retrospectiva_2, pq_rito_retrospectiva_3]
     exemplo: "Ação: testes de contrato rodam no pipeline do outro time também; dona é a QA; revisar na próxima retro."
     status: rascunho
-    publico: false
   - id: rito_pre_pi
     nome: "Pre-PI Planning"
     nivel: programa
@@ -277,7 +269,6 @@ ritos:
     perguntas: [pq_rito_pre_pi_1, pq_rito_pre_pi_2, pq_rito_pre_pi_3]
     exemplo: "Backlog do programa com 14 features ordenadas por custo do atraso; 3 dependências com o time de pagamentos já mapeadas."
     status: rascunho
-    publico: false
   - id: rito_pi_planning
     nome: "PI Planning"
     glossario: true
@@ -312,7 +303,6 @@ ritos:
     perguntas: [pq_rito_pi_planning_1, pq_rito_pi_planning_2, pq_rito_pi_planning_3, pq_rito_pi_planning_4]
     exemplo: "PI de 10 semanas: 5 times, 23 objetivos, 11 dependências no quadro e confiança média de 4."
     status: rascunho
-    publico: false
   - id: rito_iteracoes_time
     nome: "Iterações do time"
     nivel: programa
@@ -341,7 +331,6 @@ ritos:
     perguntas: [pq_rito_iteracoes_time_1, pq_rito_iteracoes_time_2]
     exemplo: "Iteração 3 do PI: o time de checkout fecha o objetivo do pagamento em um clique."
     status: rascunho
-    publico: false
   - id: rito_art_sync
     nome: "ART Sync / Scrum of Scrums / PO Sync"
     nivel: programa
@@ -372,7 +361,6 @@ ritos:
     perguntas: [pq_rito_art_sync_1, pq_rito_art_sync_2, pq_rito_art_sync_3]
     exemplo: "ART Sync: a API de cupons atrasou uma semana; o time de checkout reordena e o risco passa de aceito para mitigado."
     status: rascunho
-    publico: false
   - id: rito_solution_demo
     nome: "Solution Demo"
     nivel: programa
@@ -403,7 +391,6 @@ ritos:
     perguntas: [pq_rito_solution_demo_1, pq_rito_solution_demo_2]
     exemplo: "Solution demo do PI 3: compra recorrente com cupom, pagamento e nota fiscal integrados; 82% do valor planejado."
     status: rascunho
-    publico: false
   - id: rito_inspect_adapt
     nome: "Inspect & Adapt"
     glossario: true
@@ -436,7 +423,6 @@ ritos:
     perguntas: [pq_rito_inspect_adapt_1, pq_rito_inspect_adapt_2, pq_rito_inspect_adapt_3]
     exemplo: "I&A: 82% do valor; maior problema é a espera por ambientes; ação de ambientes efêmeros entra no próximo PI."
     status: rascunho
-    publico: false
   - id: rito_pi_retro
     nome: "PI Retrospective"
     nivel: programa
@@ -466,7 +452,6 @@ ritos:
     perguntas: [pq_rito_pi_retro_1, pq_rito_pi_retro_2]
     exemplo: "Ação: o quadro do programa passa a ser atualizado na véspera do ART Sync; dono é o RTE."
     status: rascunho
-    publico: false
   - id: rito_revisao_arquitetura
     nome: "Revisão de arquitetura e ADRs"
     nivel: time
@@ -494,7 +479,6 @@ ritos:
     perguntas: [pq_rito_revisao_arquitetura_1, pq_rito_revisao_arquitetura_2]
     exemplo: "Revisão do cache de cupons: ADR aprovado com a ressalva de expiração por evento; SRE pediu métrica de acerto do cache."
     status: rascunho
-    publico: false
   - id: rito_war_room
     nome: "War room do incidente"
     nivel: operacao
@@ -525,7 +509,6 @@ ritos:
     perguntas: [pq_rito_war_room_1, pq_rito_war_room_2]
     exemplo: "War room do checkout: IC no plantonista, rollback em 10 minutos, comunicados a cada 30 minutos."
     status: rascunho
-    publico: false
   - id: rito_post_mortem
     nome: "Post-mortem"
     nivel: operacao
@@ -555,235 +538,188 @@ ritos:
     perguntas: [pq_rito_post_mortem_1, pq_rito_post_mortem_2]
     exemplo: "Post-mortem do checkout: causa no cálculo de frete sem flag; 3 ações com dono e prazo."
     status: rascunho
-    publico: false
 perguntas:
   - id: pq_rito_refinamento_1
     texto: "Cada item tem critério de aceite que o QA consegue testar?"
     depende_de: [rito_refinamento, tec_criterios_aceitacao]
     status: rascunho
-    publico: false
   - id: pq_rito_refinamento_2
     texto: "O item cabe numa iteração ou precisa ser fatiado?"
     depende_de: [rito_refinamento, com_pro_t1]
     status: rascunho
-    publico: false
   - id: pq_rito_refinamento_3
     texto: "Que dúvida ainda impede o time de estimar?"
     depende_de: [rito_refinamento, feat_lev_g1]
     status: rascunho
-    publico: false
   - id: pq_rito_planning_1
     texto: "Qual é o objetivo da iteração em uma frase?"
     depende_de: [rito_planning]
     status: rascunho
-    publico: false
   - id: pq_rito_planning_2
     texto: "A soma das estimativas cabe na capacidade real do time?"
     depende_de: [rito_planning, tec_planning_poker]
     status: rascunho
-    publico: false
   - id: pq_rito_planning_3
     texto: "Que ação da última retrospectiva entra nesta iteração?"
     depende_de: [rito_planning, rito_retrospectiva]
     status: rascunho
-    publico: false
   - id: pq_rito_daily_1
     texto: "Estamos mais perto do objetivo da iteração do que ontem?"
     depende_de: [rito_daily]
     status: rascunho
-    publico: false
   - id: pq_rito_daily_2
     texto: "Que impedimento precisa de ajuda hoje e quem cuida dele?"
     depende_de: [rito_daily]
     status: rascunho
-    publico: false
   - id: pq_rito_daily_3
     texto: "Alguma tarefa de agente está parada esperando decisão humana?"
     depende_de: [rito_daily, com_exe_g1]
     status: rascunho
-    publico: false
   - id: pq_rito_desenvolvimento_1
     texto: "O pipeline está verde depois de cada integração?"
     depende_de: [rito_desenvolvimento, tec_ci_cd]
     status: rascunho
-    publico: false
   - id: pq_rito_desenvolvimento_2
     texto: "Todo PR tem teste e passou por revisão?"
     depende_de: [rito_desenvolvimento, tec_code_review]
     status: rascunho
-    publico: false
   - id: pq_rito_review_demo_1
     texto: "O objetivo da iteração foi atingido?"
     depende_de: [rito_review_demo, rito_planning]
     status: rascunho
-    publico: false
   - id: pq_rito_review_demo_2
     texto: "O stakeholder aceitou ou pediu ajuste?"
     depende_de: [rito_review_demo, com_hml_g2]
     status: rascunho
-    publico: false
   - id: pq_rito_review_demo_3
     texto: "O que aprendemos muda a prioridade do backlog?"
     depende_de: [rito_review_demo]
     status: rascunho
-    publico: false
   - id: pq_rito_retrospectiva_1
     texto: "A ação da retrospectiva anterior funcionou?"
     depende_de: [rito_retrospectiva]
     status: rascunho
-    publico: false
   - id: pq_rito_retrospectiva_2
     texto: "Qual impedimento se repetiu e o que muda para não voltar?"
     depende_de: [rito_retrospectiva, rito_daily]
     status: rascunho
-    publico: false
   - id: pq_rito_retrospectiva_3
     texto: "Quais são as até três ações e quem cuida de cada uma?"
     depende_de: [rito_retrospectiva, tec_retrospectiva]
     status: rascunho
-    publico: false
   - id: pq_rito_reposicao_1
     texto: "Quantas vagas o limite de trabalho em andamento deixa abertas agora?"
     depende_de: [rito_reposicao, tec_wip_limits]
     status: rascunho
-    publico: false
   - id: pq_rito_reposicao_2
     texto: "Qual item perde mais valor se esperar a próxima reposição?"
     depende_de: [rito_reposicao, tec_classes_de_servi_o]
     status: rascunho
-    publico: false
   - id: pq_rito_revisao_da_entrega_1
     texto: "Qual item está aberto há mais tempo, e o que o segura?"
     depende_de: [rito_revisao_da_entrega, tec_metricas_dora_e_fluxo]
     status: rascunho
-    publico: false
   - id: pq_rito_revisao_da_entrega_2
     texto: "O prazo real está dentro do que foi combinado com quem pede?"
     depende_de: [rito_revisao_da_entrega]
     status: rascunho
-    publico: false
   - id: pq_rito_pre_pi_1
     texto: "As features do topo foram priorizadas pelo custo do atraso?"
     depende_de: [rito_pre_pi, tec_wsjf]
     status: rascunho
-    publico: false
   - id: pq_rito_pre_pi_2
     texto: "Que dependência entre times já sabemos que vai existir?"
     depende_de: [rito_pre_pi]
     status: rascunho
-    publico: false
   - id: pq_rito_pre_pi_3
     texto: "A capacidade somada comporta o que está no topo?"
     depende_de: [rito_pre_pi]
     status: rascunho
-    publico: false
   - id: pq_rito_pi_planning_1
     texto: "Cada time tem objetivos do PI com valor de negócio atribuído?"
     depende_de: [rito_pi_planning]
     status: rascunho
-    publico: false
   - id: pq_rito_pi_planning_2
     texto: "Todas as dependências entre times estão no quadro do programa?"
     depende_de: [rito_pi_planning]
     status: rascunho
-    publico: false
   - id: pq_rito_pi_planning_3
     texto: "Cada risco foi classificado no ROAM?"
     depende_de: [rito_pi_planning, tec_roam]
     status: rascunho
-    publico: false
   - id: pq_rito_pi_planning_4
     texto: "Qual a confiança do programa no plano (de 1 a 5)?"
     depende_de: [rito_pi_planning]
     status: rascunho
-    publico: false
   - id: pq_rito_iteracoes_time_1
     texto: "Esta iteração aproxima qual objetivo do PI?"
     depende_de: [rito_iteracoes_time, rito_planning]
     status: rascunho
-    publico: false
   - id: pq_rito_iteracoes_time_2
     texto: "O desvio do plano já foi levado ao ART Sync?"
     depende_de: [rito_iteracoes_time, rito_art_sync]
     status: rascunho
-    publico: false
   - id: pq_rito_art_sync_1
     texto: "Alguma dependência entre times está atrasada?"
     depende_de: [rito_art_sync]
     status: rascunho
-    publico: false
   - id: pq_rito_art_sync_2
     texto: "Que impedimento precisa de decisão fora dos times?"
     depende_de: [rito_art_sync, rito_daily]
     status: rascunho
-    publico: false
   - id: pq_rito_art_sync_3
     texto: "Algum risco do PI mudou de classificação no ROAM?"
     depende_de: [rito_art_sync, tec_roam]
     status: rascunho
-    publico: false
   - id: pq_rito_solution_demo_1
     texto: "A solução funciona de ponta a ponta entre os times?"
     depende_de: [rito_solution_demo, com_hml_t5]
     status: rascunho
-    publico: false
   - id: pq_rito_solution_demo_2
     texto: "Quanto do valor planejado dos objetivos do PI foi entregue?"
     depende_de: [rito_solution_demo, rito_pi_planning]
     status: rascunho
-    publico: false
   - id: pq_rito_inspect_adapt_1
     texto: "Quanto do valor planejado foi entregue e por quê?"
     depende_de: [rito_inspect_adapt, rito_solution_demo]
     status: rascunho
-    publico: false
   - id: pq_rito_inspect_adapt_2
     texto: "Qual é a causa raiz do maior problema do programa?"
     depende_de: [rito_inspect_adapt, tec_x5_whys]
     status: rascunho
-    publico: false
   - id: pq_rito_inspect_adapt_3
     texto: "Que melhoria entra no backlog do próximo PI?"
     depende_de: [rito_inspect_adapt]
     status: rascunho
-    publico: false
   - id: pq_rito_pi_retro_1
     texto: "Que acordo entre times precisa mudar no próximo PI?"
     depende_de: [rito_pi_retro]
     status: rascunho
-    publico: false
   - id: pq_rito_pi_retro_2
     texto: "A ação do PI anterior funcionou?"
     depende_de: [rito_pi_retro]
     status: rascunho
-    publico: false
   - id: pq_rito_revisao_arquitetura_1
     texto: "Os trade-offs de cada decisão estão no ADR?"
     depende_de: [rito_revisao_arquitetura, tec_adrs]
     status: rascunho
-    publico: false
   - id: pq_rito_revisao_arquitetura_2
     texto: "Segurança, confiabilidade e dados foram ouvidos?"
     depende_de: [rito_revisao_arquitetura]
     status: rascunho
-    publico: false
   - id: pq_rito_war_room_1
     texto: "Quem é o incident commander agora?"
     depende_de: [rito_war_room, inc_cmd_g2]
     status: rascunho
-    publico: false
   - id: pq_rito_war_room_2
     texto: "A mitigação mais reversível já foi tentada?"
     depende_de: [rito_war_room, inc_mit_t1]
     status: rascunho
-    publico: false
   - id: pq_rito_post_mortem_1
     texto: "Em qual barreira o problema deveria ter parado?"
     depende_de: [rito_post_mortem, bug_pre_t1]
     status: rascunho
-    publico: false
   - id: pq_rito_post_mortem_2
     texto: "Cada ação tem dono, prazo e critério de pronto?"
     depende_de: [rito_post_mortem, inc_pos_t2]
     status: rascunho
-    publico: false

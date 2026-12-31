@@ -18,7 +18,6 @@ quando_evitar:
   - Chamadas locais em memória
   - Operações idempotentes de baixíssima taxa em que o ruído estatístico impede decisões úteis
 status: rascunho
-publico: false
 fontes:
   - id: fowler_circuit_breaker
     tipo: artigo

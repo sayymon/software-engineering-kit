@@ -5,6 +5,7 @@
 import type { ConjuntoExpandido } from '@lib/flows/graph/expansao';
 import type { ModeloDeGrafo } from '@lib/flows/schema/grafo';
 import type { CacheDeSvg } from './cache-svg';
+import type { Detalhes } from './perspectives/detalhes-3d';
 
 /** What the Diagrama shows. `view` is `geral` | `raia:<id>` | `completo`; `expandidas` is empty in `geral` and every lane in `completo`. */
 export type EstadoDiagrama = {
@@ -31,6 +32,8 @@ export interface OpcoesDeMontagem {
   t?: (chave: string, vars?: Record<string, string | number>) => string;
   mostrarAlternativaTextual?: () => void;
   cache?: CacheDeSvg;
+  /** Who works on each step and its artifacts, already with the chosen variants. Undefined when they could not be loaded. */
+  detalhes?: () => Promise<Detalhes | undefined>;
 }
 
 export interface Renderizador {

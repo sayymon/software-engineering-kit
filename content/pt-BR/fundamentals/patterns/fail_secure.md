@@ -6,7 +6,6 @@ descricao: Quando um controle falha ou não consegue decidir, o resultado é neg
 fonte_ids:
 - owasp_fail_securely
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 fontes:
 - id: owasp_fail_securely

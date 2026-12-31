@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Memória auxiliar proibida (prefira Heap Sort)
 status: rascunho
-publico: false
 fontes:
   - id: py_sorting
     tipo: artigo

@@ -35,7 +35,6 @@ const docsRaias = (): fc.Arbitrary<D> =>
           cor: c[i],
           orquestradora: i === 0,
           status: 'rascunho',
-          publico: false,
         });
       }
       for (let i = 1; i < n; i++) {
@@ -61,7 +60,7 @@ const docsRaias = (): fc.Arbitrary<D> =>
         });
       }
       decisoes.push({ id: 'r0_e1', raia: 'r0', tipo: 'fim', retorno: 'pronto', rotulo: tx(), condicao: '', proximo: [], estado: {} });
-      return { versao: 1, demandas: [{ id: 'd1', nome: tx() || 'd', sigla: 'd1', publico: false }], raias, decisoes, playbooks: [] };
+      return { versao: 1, demandas: [{ id: 'd1', nome: tx() || 'd', sigla: 'd1' }], raias, decisoes, playbooks: [] };
     });
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

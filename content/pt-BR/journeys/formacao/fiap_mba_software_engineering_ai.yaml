@@ -2,7 +2,6 @@ id: fiap_mba_software_engineering_ai
 tipo: formacao
 nome: "MBA Software Engineering & AI (FIAP)"
 descricao: "MBA que liga arquitetura, plataformas, nuvem, dados, segurança e IA."
-publico: false
 papeis:
   - "[[dev|Dev]]"
   - "[[tech_lead|Tech Lead]]"

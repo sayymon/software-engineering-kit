@@ -3,7 +3,8 @@ id: inferencia_llm_autohospedada
 tipo: stack
 nome: Inferência de LLM auto-hospedada
 descricao: Serviço que roda modelos abertos em infraestrutura própria, com servidor de inferência, repositório de modelos, gateway com limites e autenticação, observabilidade de latência e custo e proteções de entrada e saída.
-fonte_ids: []
+fonte_ids:
+  - gke_inferencia
 exemplo: Um serviço interno com um modelo aberto servido por vLLM atrás de um gateway, usado por vários times com cotas por equipe.
 quando_usar:
   - Dados não podem sair da infraestrutura própria ou do país.
@@ -11,7 +12,6 @@ quando_usar:
 quando_evitar:
   - Volume baixo e irregular costuma custar menos em APIs gerenciadas.
 status: rascunho
-publico: false
 fontes: []
 categorias:
   - "[[inferencia_local|Inferência local]]"
@@ -34,7 +34,7 @@ slots:
   - id: runtime
     papel: Servidor de inferência
     categoria: "[[inferencia_local|Inferência local]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[ollama|Ollama]]"
       - tabela:llama-cpp
@@ -48,7 +48,7 @@ slots:
   - id: modelos
     papel: Origem dos modelos
     categoria: "[[repositorio_modelos|Repositório de modelos]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[hugging_face|Hugging Face]]"
       - tabela:modelscope
@@ -59,7 +59,8 @@ slots:
   - id: containers
     papel: Orquestração de execução
     categoria: "[[containers_orquestracao|Containers e orquestração]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Há mais de uma réplica, ou as máquinas são divididas com outros serviços. Uma máquina só dispensa a orquestração."
     maisBarata:
       - "[[podman|Podman]]"
       - tabela:k3s
@@ -71,7 +72,10 @@ slots:
   - id: gateway
     papel: Gateway de acesso ao modelo
     categoria: "[[gateway_api_service_mesh|Gateway de API e service mesh]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Mais de um time ou aplicação usa o modelo, e é preciso separar acesso, limite e custo."
+    padroes:
+      - "[[rate_limiting|Rate Limiting (padrão)]]"
     maisBarata:
       - "[[nginx|NGINX]]"
     custoBeneficio:
@@ -83,7 +87,7 @@ slots:
   - id: obs
     papel: Observabilidade e custo
     categoria: "[[observabilidade_apm|Observabilidade e APM]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[opentelemetry|OpenTelemetry]]"
       - "[[prometheus|Prometheus]]"
@@ -95,7 +99,8 @@ slots:
   - id: guardrails
     papel: Proteções de entrada e saída
     categoria: "[[guardrails_seguranca_llm|Guardrails e segurança de LLM]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O modelo recebe texto de fora do time, ou a resposta chega a clientes."
     maisBarata:
       - tabela:llm-guard
     custoBeneficio:
@@ -106,7 +111,7 @@ slots:
   - id: evals
     papel: Avaliação de qualidade
     categoria: "[[evals_observabilidade|Evals e observabilidade]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[promptfoo|Promptfoo]]"
     custoBeneficio:
@@ -117,7 +122,8 @@ slots:
   - id: iac
     papel: Infraestrutura como código
     categoria: "[[infraestrutura_como_codigo|Infraestrutura como código]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O ambiente precisa ser recriado, ou há mais de um."
     maisBarata:
       - "[[opentofu|OpenTofu]]"
       - tabela:ansible
@@ -509,7 +515,7 @@ ferramentas:
   - tabela:ansible
   - "[[terraform|Terraform]]"
   - "[[hcp_terraform|HCP Terraform]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

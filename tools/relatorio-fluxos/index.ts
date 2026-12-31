@@ -61,7 +61,7 @@ if (process.argv.includes('--json')) {
   const de = (m: MedicaoDemanda, n: number) => `${n}/${m.tarefas}`;
   tabela('Tarefas: texto do playbook', [
     ['tarefas', (m) => m.tarefas],
-    ['publicas', (m) => m.tarefasPublicas],
+    ['publicadas', (m) => m.tarefasPublicadas],
     ['resumo', (m) => de(m, m.comResumo)],
     ['objetivo', (m) => de(m, m.comObjetivo)],
     ['fazer', (m) => de(m, m.comFazer)],

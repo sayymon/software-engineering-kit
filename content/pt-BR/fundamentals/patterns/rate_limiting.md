@@ -21,7 +21,6 @@ quando_evitar:
   - Tráfego interno controlado por backpressure, em que o limite duplicaria o mecanismo
   - Quando a causa da sobrecarga é capacidade insuficiente e a ação correta é escalar
 status: rascunho
-publico: false
 categorias:
   - "[[gateway_api_service_mesh|Gateway de API]]"
   - "[[malha_de_servicos|Service mesh]]"

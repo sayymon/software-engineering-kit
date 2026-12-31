@@ -5,7 +5,6 @@ papeis:
   - '[[tech_lead|Tech Lead]]'
 nome: Ciclo de desenvolvimento com IA
 descricao: Spec, delegação, review humano e ship com observabilidade
-publico: false
 cargoDestino:
   cargo: '[[engenheiro_de_software|Engenheiro de software]]'
   nivel: pleno

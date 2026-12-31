@@ -3,7 +3,6 @@ id: group_product_manager
 tipo: cargo
 nome: Group product manager (GPM)
 descricao: Lidera vários PMs e uma área de produto.
-publico: false
 trilha: produto
 nomesDeMercado:
 - Gerente de grupo de produto

@@ -13,7 +13,6 @@ quando_usar:
 quando_evitar:
   - Sistema canônico em que o guloso basta e é mais simples
 status: rascunho
-publico: false
 area: programacao-dinamica
 subarea: otimização com capacidade
 classeDoAlgoritmo: programação dinâmica / otimização com capacidade

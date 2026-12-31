@@ -3,7 +3,6 @@ id: engenheiro_de_ia_cargo
 tipo: cargo
 nome: Engenheiro de IA
 descricao: Constrói aplicações e agentes sobre modelos de IA, com avaliação, custo e observabilidade.
-publico: false
 trilha: ia
 nomesDeMercado:
 - Engenheiro de IA

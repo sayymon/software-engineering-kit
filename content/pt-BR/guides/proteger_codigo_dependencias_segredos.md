@@ -15,7 +15,6 @@ fonte_ids:
   - owasp_secrets
   - nist_ssdf
 status: rascunho
-publico: false
 raias:
   - id: seg_orq
     nome: Orquestração da proteção

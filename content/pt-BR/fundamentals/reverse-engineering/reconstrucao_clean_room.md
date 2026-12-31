@@ -11,7 +11,6 @@ quando_evitar:
   - Quando a mesma pessoa ou o mesmo contexto de agente já leu o interior do original.
   - 'Como garantia jurídica: marcas, patentes e conteúdo têm regras próprias.'
 status: rascunho
-publico: false
 dataVerificacao: '2026-11-29'
 tags:
   - engenharia-reversa

@@ -12,7 +12,6 @@ quando_evitar:
   - Como marketing sem medição
   - Para cortar confiabilidade ou experiência em nome de número verde
 status: rascunho
-publico: false
 fonte_ids:
   - sci
   - green_principles

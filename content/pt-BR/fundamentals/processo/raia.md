@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - "Em um fluxo curto feito por uma pessoa só"
 status: rascunho
-publico: false
 fonte_ids:
   - omg_bpmn
   - bpmn_primer

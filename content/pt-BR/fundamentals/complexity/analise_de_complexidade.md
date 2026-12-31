@@ -12,7 +12,6 @@ quando_evitar:
   - Como única medida de desempenho; constantes, cache, I/O e distribuição também decidem.
   - Para entradas pequenas em que a diferença entre as classes é irrelevante.
 status: rascunho
-publico: false
 fonte_ids:
   - clrs
 dataVerificacao: 2026-12-02

@@ -38,7 +38,6 @@ fontes:
 fonte_ids:
   - skill_pptx
 status: rascunho
-publico: true
 aliases:
   - pptx
 tags:

@@ -5,7 +5,7 @@ import { loadGuideDoc, type GuideDoc } from '@lib/flows/guide/load';
 import { medirFluxos, passagensSemLigacao, somarMedicao } from '@lib/flows/medicao';
 
 const doc: GuideDoc = {
-  demandas: [{ id: 'a' }, { id: 'b' }],
+  demandas: [{ id: 'a', status: 'publicado' }, { id: 'b' }],
   raias: [
     { id: 'a_r', demanda: 'a' },
     { id: 'b_r', demanda: 'b' },
@@ -24,7 +24,6 @@ const doc: GuideDoc = {
       id: 't1',
       raia: 'a_r',
       tipo: 'tarefa',
-      publico: true,
       playbook: 'pb1',
       saidas: ['art_a'],
       categorias_ferramenta: ['cf_x'],
@@ -40,7 +39,7 @@ describe('medirFluxos', () => {
   const [a, b] = medirFluxos(doc);
 
   it('conta tarefas, gates e o texto do playbook por demanda', () => {
-    expect(a).toMatchObject({ demanda: 'a', nos: 2, tarefas: 1, gates: 1, tarefasPublicas: 1, comResumo: 1, comObjetivo: 1, comFazer: 1, comEvitar: 1 });
+    expect(a).toMatchObject({ demanda: 'a', nos: 2, tarefas: 1, gates: 1, tarefasPublicadas: 1, comResumo: 1, comObjetivo: 1, comFazer: 1, comEvitar: 1 });
     expect(b).toMatchObject({ demanda: 'b', nos: 2, tarefas: 1, comResumo: 1, comObjetivo: 0, comFazer: 0 });
   });
 

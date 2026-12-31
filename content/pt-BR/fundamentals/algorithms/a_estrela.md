@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Várias origens ou destinos sem heurística útil (use Dijkstra)
 status: rascunho
-publico: false
 area: grafos
 subarea: caminho mínimo com heurística
 classeDoAlgoritmo: grafos / caminho mínimo com heurística

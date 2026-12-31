@@ -20,7 +20,6 @@ quando_evitar:
   - Perguntas respondíveis só com conhecimento do modelo
   - Ações irreversíveis sem confirmação humana e sem permissões mínimas
 status: rascunho
-publico: false
 fontes:
   - id: arxiv_toolformer
     tipo: artigo

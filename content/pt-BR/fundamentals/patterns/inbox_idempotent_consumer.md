@@ -22,7 +22,6 @@ quando_evitar:
   - Operações naturalmente idempotentes, como definir um valor absoluto, em que a verificação extra não agrega
   - Fluxos descartáveis em que duplicatas não causam dano
 status: rascunho
-publico: false
 fontes:
   - id: ms_idempotent_consumer
     tipo: artigo

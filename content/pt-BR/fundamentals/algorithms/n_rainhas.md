@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Tamanhos grandes (use heurísticas ou solvers de restrições)
 status: rascunho
-publico: false
 area: backtracking
 subarea: satisfação de restrições
 classeDoAlgoritmo: backtracking / satisfação de restrições

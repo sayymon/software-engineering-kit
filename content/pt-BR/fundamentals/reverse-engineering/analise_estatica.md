@@ -10,7 +10,6 @@ quando_usar:
 quando_evitar:
   - 'Quando o código só aparece em tempo de execução, como em empacotadores: combine com a análise dinâmica.'
 status: rascunho
-publico: false
 fonte_ids:
   - mastg
 dataVerificacao: '2026-11-29'

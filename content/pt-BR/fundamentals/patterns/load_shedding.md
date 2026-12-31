@@ -18,7 +18,6 @@ quando_evitar:
   - Sistemas sem priorização possível, em que o descarte aleatório prejudica clientes de forma injusta
   - Cargas previsíveis atendidas por autoscaling a tempo
 status: rascunho
-publico: false
 categorias:
   - "[[gateway_api_service_mesh|Gateway de API]]"
   - "[[malha_de_servicos|Service mesh]]"

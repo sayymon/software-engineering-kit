@@ -3,7 +3,6 @@ id: senior_engineering_manager
 tipo: cargo
 nome: Gerente de engenharia sênior
 descricao: Lidera uma área de 2 a 4 times, normalmente com gestores abaixo.
-publico: false
 trilha: gestao_de_engenharia
 nomesDeMercado:
 - Gerente de engenharia sênior

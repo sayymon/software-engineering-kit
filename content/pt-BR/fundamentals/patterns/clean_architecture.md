@@ -9,7 +9,7 @@ fonte_ids:
   - martin_clean
   - cockburn_hexagonal
   - fowler_layering
-exemplo: Os casos de uso ficam em um módulo sem dependência de Spring, e o framework só aparece na camada externa.
+exemplo: Os casos de uso ficam em um módulo sem dependência do framework, que só aparece na camada externa.
 quando_usar:
   - Sistemas de longa vida com regras de negócio complexas
   - Equipes que querem independência de framework, banco e UI
@@ -18,7 +18,6 @@ quando_evitar:
   - Aplicações pequenas ou de curta vida
   - Quando a equipe ainda não domina a separação de camadas e a cerimônia atrasa a entrega
 status: rascunho
-publico: false
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"

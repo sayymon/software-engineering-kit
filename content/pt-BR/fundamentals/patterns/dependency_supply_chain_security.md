@@ -6,7 +6,6 @@ descricao: Governa dependências, artefatos, atualizações e integridade do pro
 fonte_ids:
   - nist_ssdf
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 tradeoffs:
   - "Ganha: vulnerabilidade de terceiro conhecida cedo; paga: fluxo contínuo de atualizações"

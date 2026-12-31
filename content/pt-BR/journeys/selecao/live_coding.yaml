@@ -3,7 +3,6 @@ id: live_coding
 tipo: etapa_de_selecao
 nome: Live coding
 descricao: Exercício de programação resolvido ao vivo, com a pessoa entrevistadora acompanhando o raciocínio enquanto o código nasce.
-publico: false
 aliases:
 - Coding interview
 - Exercício de código ao vivo

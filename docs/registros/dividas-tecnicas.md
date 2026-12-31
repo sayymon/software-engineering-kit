@@ -6,6 +6,12 @@ Prioridade: **alta** atrapalha o trabalho diário ou pode esconder defeito; **m�
 
 ## Abertas
 
+### DT-46 · Fluidez do 3D não medida num celular real
+- **Prioridade:** média
+- **Observado em:** 2026-12-30, no fechamento da spec `variantes-e-fluxos-3d`
+- **Evidência:** os testes simulam a tela e o toque do celular no computador, com o WebGL por software. O 3D é o padrão das demandas desde a 2.19.0, e ninguém mediu os quadros por segundo num aparelho.
+- **Proposta:** o dono abre a feature num celular e observa a fluidez. Se travar, a tela estreita passa a abrir no 2D.
+
 ### DT-45 · `npm run mcp:local` falha no Windows
 - **Prioridade:** baixa
 - **Observado em:** 2026-12-30, ao testar a ferramenta `feedback` com o conteúdo real

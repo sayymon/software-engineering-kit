@@ -3,7 +3,6 @@ id: grc_seguranca
 tipo: cargo
 nome: Analista de GRC em segurança
 descricao: Cuida de conformidade, auditorias e gestão de riscos de segurança.
-publico: false
 trilha: seguranca
 nomesDeMercado:
 - Analista de governança, risco e conformidade em segurança

@@ -2,7 +2,6 @@ id: cesar_school_engenharia_de_software_com_ia
 tipo: formacao
 nome: "Especialização em Engenharia de Software com Inteligência Artificial (CESAR School)"
 descricao: "Pós-graduação remota e ao vivo para construir software com IA dentro do sistema."
-publico: false
 papeis:
   - "[[dev|Dev]]"
   - "[[tech_lead|Tech Lead]]"

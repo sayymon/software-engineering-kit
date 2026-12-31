@@ -6,10 +6,10 @@ aliases:
   - Outbox Pattern
 descricao: Grava a mudança de estado e o evento a publicar na mesma transação local do banco, em uma tabela outbox. Um relay lê essa tabela e publica no broker, o que garante que o evento sai se, e somente se, a transação foi confirmada.
 fonte_ids:
-  - ms_outbox
+  - ms_transactional_outbox
   - aws_pg_outbox
   - book_richardson
-exemplo: Um serviço de pedidos grava o pedido e o evento PedidoCriado na mesma transação e o Debezium publica a linha da outbox no Kafka.
+exemplo: Um serviço grava o pedido e o evento PedidoCriado na mesma transação, e um processo separado publica a linha da tabela de saída no broker.
 quando_usar:
   - Serviço que persiste dados e precisa notificar outros serviços de forma confiável
   - Domínios em que perder um evento gera inconsistência financeira ou de estoque
@@ -18,14 +18,7 @@ quando_evitar:
   - Quando perder um evento ocasional é aceitável
   - Quando o broker já oferece transações atômicas com o banco usado
 status: rascunho
-publico: false
 fontes:
-  - id: ms_outbox
-    tipo: artigo
-    titulo: "Pattern: Transactional outbox (microservices.io)"
-    link: https://microservices.io/patterns/data/transactional-outbox.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
   - id: aws_pg_outbox
     tipo: artigo
     titulo: Transactional outbox pattern (AWS Prescriptive Guidance)

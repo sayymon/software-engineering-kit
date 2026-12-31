@@ -15,7 +15,6 @@ quando_evitar:
   - "Dado que não fala de pessoas"
   - "No lugar da avaliação jurídica"
 status: rascunho
-publico: false
 fonte_ids:
   - lgpd_lei_13709
   - owasp_privacy

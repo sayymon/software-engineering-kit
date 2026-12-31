@@ -15,7 +15,6 @@ quando_evitar:
   - Pesos negativos (use Bellman-Ford)
   - Pesos todos iguais (BFS é mais simples)
 status: rascunho
-publico: false
 area: grafos
 subarea: caminho mínimo
 classeDoAlgoritmo: grafos / caminho mínimo

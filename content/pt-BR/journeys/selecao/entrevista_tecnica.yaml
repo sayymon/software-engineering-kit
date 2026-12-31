@@ -3,7 +3,6 @@ id: entrevista_tecnica
 tipo: etapa_de_selecao
 nome: Entrevista técnica
 descricao: Conversa aprofundada sobre conhecimento técnico e projetos que a pessoa já fez, com perguntas que sobem de nível até achar o limite.
-publico: false
 aliases:
 - Technical interview
 - Technical deep dive

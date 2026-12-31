@@ -18,7 +18,6 @@ quando_evitar:
   - Tarefas com resposta objetiva verificável por código (teste automatizado é melhor)
   - Decisões de alto risco sem validação por humanos
 status: rascunho
-publico: false
 categorias:
   - "[[evals_observabilidade|Evals e observabilidade]]"
 familia: ia

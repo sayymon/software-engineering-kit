@@ -66,8 +66,6 @@ describe('contrato da API estática no smoke', () => {
       responsabilidade: 'Conduzir',
       cor: '#607D8B',
       orquestradora: true,
-      status: 'rascunho',
-      publico: false,
     };
     const fluxo = {
       id: 'x',

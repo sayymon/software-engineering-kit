@@ -9,7 +9,7 @@ descricao: Passa um pedido por uma cadeia de handlers, e cada um decide process�
 fonte_ids:
   - gof_chain_of_responsibility
   - book_gof
-exemplo: Uma requisição passa por middlewares de log, autenticação e validação antes de chegar ao controller.
+exemplo: Uma requisição passa por etapas de log, autenticação e validação antes de chegar a quem a atende.
 quando_usar:
   - Pipelines de middleware HTTP e filtros de segurança
   - Validações e autorizações em etapas
@@ -18,7 +18,6 @@ quando_evitar:
   - Quando um único tratador conhecido existe
   - Quando a ordem confusa dos handlers dificulta o rastreio de falhas
 status: rascunho
-publico: false
 fontes:
   - id: gof_chain_of_responsibility
     tipo: artigo
@@ -36,7 +35,7 @@ tradeoffs:
   - "Ganha: desacoplamento entre emissor e tratadores; paga: sem garantia de que o pedido seja tratado"
   - "Ganha: cadeia reconfigurável; paga: depurar o caminho percorrido é mais difícil"
 consequencias:
-  - Middlewares do Express, filtros do Spring Security e pipelines do ASP.NET Core implementam o padrão
+  - Middlewares e filtros de frameworks web implementam o padrão
   - A ordem dos elos faz parte do contrato
 padroes:
   - "[[command|Command (GoF)]]"

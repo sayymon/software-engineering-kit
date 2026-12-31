@@ -59,3 +59,15 @@ test.describe('sem JavaScript', () => {
     await expect(page.locator('#termo-raia')).toBeVisible();
   });
 });
+
+test('o link do glossário no meio do texto aparece, no lugar dele', async ({ page }) => {
+  await page.goto('/pt-BR/stacks/api_transacional_eventos/');
+  const link = page.locator('td a.termo', { hasText: 'Pipeline de entrega' });
+  await expect(link).toBeVisible();
+  // `toBeVisible` accepts opacity 0: the flying terms once hid these links by sharing their class.
+  const estilo = await link.evaluate((a) => {
+    const c = getComputedStyle(a);
+    return { opacidade: c.opacity, posicao: c.position };
+  });
+  expect(estilo).toEqual({ opacidade: '1', posicao: 'static' });
+});

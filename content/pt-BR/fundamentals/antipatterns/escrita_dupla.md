@@ -23,16 +23,9 @@ corrigidoPor:
   - "[[change_data_capture|Change Data Capture]]"
   - "[[inbox_idempotent_consumer|Idempotência]]"
 status: rascunho
-publico: false
 fonte_ids:
-  - ms_outbox
-fontes:
-  - id: ms_outbox
-    tipo: artigo
-    titulo: "Pattern: Transactional outbox (microservices.io)"
-    link: https://microservices.io/patterns/data/transactional-outbox.html
-    status_revisao: revisada
-    proxima_revisao: 2027-12-29
+  - ms_transactional_outbox
+fontes: []
 dataVerificacao: 2026-12-29
 tags:
   - antipadrao

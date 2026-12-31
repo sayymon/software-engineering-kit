@@ -22,10 +22,6 @@
     "descricao": {
       "type": "string"
     },
-    "publico": {
-      "default": false,
-      "type": "boolean"
-    },
     "fontes": {
       "type": "array",
       "items": {
@@ -154,6 +150,10 @@
     "tipo": {
       "type": "string",
       "const": "tecnica"
+    },
+    "publico": {
+      "type": "boolean",
+      "const": false
     },
     "como_aplicar": {
       "type": "array",

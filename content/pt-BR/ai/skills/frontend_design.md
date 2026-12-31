@@ -39,7 +39,6 @@ fontes:
 fonte_ids:
   - skill_frontend_design
 status: rascunho
-publico: true
 aliases:
   - frontend-design
 tags:

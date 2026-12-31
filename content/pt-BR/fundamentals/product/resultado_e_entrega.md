@@ -10,7 +10,6 @@ quando_usar:
 quando_evitar:
   - "Em tarefa obrigatória, em que entregar é a própria meta"
 status: rascunho
-publico: false
 fonte_ids:
   - svpg_times_de_produto
 dataVerificacao: 2026-12-29

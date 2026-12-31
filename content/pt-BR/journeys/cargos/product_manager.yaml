@@ -3,7 +3,6 @@ id: product_manager
 tipo: cargo
 nome: Product manager (PM)
 descricao: Define problema, público, métricas e prioridade; decide o quê e por quê.
-publico: false
 trilha: produto
 nomesDeMercado:
 - Gerente de produto

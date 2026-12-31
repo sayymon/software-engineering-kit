@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Poucos pontos (força bruta basta)
 status: rascunho
-publico: false
 area: divisao-e-conquista
 subarea: geometria computacional
 classeDoAlgoritmo: divisão e conquista / geometria computacional

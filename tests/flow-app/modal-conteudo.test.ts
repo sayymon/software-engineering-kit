@@ -396,6 +396,7 @@ describe('loader do conteúdo', () => {
 
 describe('ilha: botão de abrir a raia chamada (Requirement 4.2)', () => {
   const original = PERSPECTIVAS.mermaid as Renderizador;
+  delete PERSPECTIVAS['3d']; // these tests draw with a stand-in: without the 3D the flow opens on it
   let controlador: ControladorDaIlha;
   afterEach(() => {
     controlador?.destruir();

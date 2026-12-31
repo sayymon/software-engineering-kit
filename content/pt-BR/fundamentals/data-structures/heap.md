@@ -17,7 +17,6 @@ quando_evitar:
   - É necessário buscar um elemento arbitrário ou percorrer em ordem
   - Atualizações frequentes de prioridade sem suporte a decrease-key
 status: rascunho
-publico: false
 fontes:
   - id: java_pq
     tipo: artigo

@@ -427,6 +427,7 @@ describe('planejarDestaque (Requirement 8.4)', () => {
 
 describe('ilha: destacar no Diagrama (Requirements 8.3, 8.4)', () => {
   const original = PERSPECTIVAS.mermaid as Renderizador;
+  delete PERSPECTIVAS['3d']; // these tests draw with a stand-in: without the 3D the flow opens on it
   let controlador: ControladorDaIlha;
   let estados: EstadoDiagrama[];
   let focos: string[];

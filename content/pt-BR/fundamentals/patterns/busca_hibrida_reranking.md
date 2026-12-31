@@ -18,7 +18,6 @@ quando_evitar:
   - Bases pequenas em que a busca vetorial simples já acerta
   - Cenários de latência muito baixa sem espaço para uma segunda etapa
 status: rascunho
-publico: false
 categorias:
   - "[[rag_categoria|Ferramentas de RAG]]"
   - "[[vector_store|Vector store]]"

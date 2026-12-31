@@ -6,7 +6,6 @@ descricao: Entrada controlada altera o protótipo compartilhado de objetos e mud
 fonte_ids:
 - owasp_proto
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 fontes:
 - id: owasp_proto

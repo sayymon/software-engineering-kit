@@ -12,7 +12,6 @@ quando_evitar:
   - Quando o gargalo é o banco ou a rede e mais paralelismo só aumenta a contenção.
   - Quando a complexidade de coordenação custa mais do que o ganho de tempo.
 status: rascunho
-publico: false
 fonte_ids:
   - ostep
   - amdahl

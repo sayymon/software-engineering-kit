@@ -3,7 +3,6 @@ id: cientista_de_dados
 tipo: cargo
 nome: Cientista de dados
 descricao: Usa estatística e modelos para prever, explicar e otimizar.
-publico: false
 trilha: dados
 nomesDeMercado:
 - Cientista de dados

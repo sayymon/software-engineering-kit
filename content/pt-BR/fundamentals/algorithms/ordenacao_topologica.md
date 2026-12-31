@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Grafo com ciclos (resolva os ciclos primeiro com componentes fortemente conexos)
 status: rascunho
-publico: false
 area: grafos
 subarea: ordenação por dependência
 classeDoAlgoritmo: grafos / ordenação por dependência

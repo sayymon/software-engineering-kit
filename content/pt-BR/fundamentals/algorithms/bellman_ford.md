@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Pesos não negativos e desempenho importante (use Dijkstra)
 status: rascunho
-publico: false
 area: grafos
 subarea: caminho mínimo
 classeDoAlgoritmo: grafos / caminho mínimo

@@ -19,7 +19,6 @@ quando_evitar:
   - Uma única categoria de entrada
   - Quando o roteador erra com frequência e a classificação não pode ser validada
 status: rascunho
-publico: false
 categorias:
   - "[[orquestracao_llm|Orquestração de LLM]]"
   - "[[modelo_decisao|Modelo de decisão]]"

@@ -12,7 +12,6 @@ quando_evitar:
   - Como substituto de autorização por recurso no código
   - Para criar modelo próprio de identidade quando um padrão consolidado resolve
 status: rascunho
-publico: false
 fonte_ids:
   - nist_800_63
   - owasp_asvs

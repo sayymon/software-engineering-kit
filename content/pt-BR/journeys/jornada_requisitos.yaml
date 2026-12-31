@@ -6,7 +6,6 @@ papeis:
   - '[[qa|QA]]'
 nome: Do problema ao requisito pronto
 descricao: Elucidar, enriquecer e especificar requisitos
-publico: false
 cargoDestino:
   cargo: '[[engenheiro_de_software|Engenheiro de software]]'
   nivel: pleno

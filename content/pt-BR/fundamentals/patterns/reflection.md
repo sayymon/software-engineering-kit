@@ -19,7 +19,6 @@ quando_evitar:
   - Respostas simples em que a primeira tentativa basta
   - Quando não existe critério objetivo e o modelo reforça os próprios erros
 status: rascunho
-publico: false
 categorias:
   - "[[framework_agentes|Framework de agentes]]"
   - "[[evals_observabilidade|Evals e observabilidade]]"

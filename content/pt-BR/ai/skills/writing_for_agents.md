@@ -41,7 +41,6 @@ fontes:
 fonte_ids:
   - skill_writing_for_agents
 status: rascunho
-publico: true
 aliases:
   - writing-for-agents
 tags:

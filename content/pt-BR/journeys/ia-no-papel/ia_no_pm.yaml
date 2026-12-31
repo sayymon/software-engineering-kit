@@ -3,7 +3,6 @@ id: ia_no_pm
 tipo: ia_no_papel
 nome: "IA no trabalho de PM"
 descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem decide o que construir e por quê."
-publico: false
 papel: pm
 verificado_em: '2026-12-12'
 tarefas:

@@ -3,7 +3,6 @@ id: engineering_manager
 tipo: cargo
 nome: Gerente de engenharia
 descricao: Responde pelos resultados técnicos e de entrega de 1 a 2 times e pelo desenvolvimento das pessoas.
-publico: false
 trilha: gestao_de_engenharia
 nomesDeMercado:
 - Gerente de engenharia

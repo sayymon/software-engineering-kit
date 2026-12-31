@@ -16,7 +16,6 @@ quando_evitar:
   - Falso positivo é inaceitável (o teste de pertencimento exato é necessário)
   - Remoção de elementos é necessária (prefira Counting Bloom filter ou cuckoo filter)
 status: rascunho
-publico: false
 familia: especializada
 operacoes:
   - nome: inserir

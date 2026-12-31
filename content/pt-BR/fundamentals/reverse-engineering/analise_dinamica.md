@@ -11,7 +11,6 @@ quando_evitar:
   - Em produção ou com dados reais.
   - Com amostra suspeita fora de um ambiente isolado.
 status: rascunho
-publico: false
 fonte_ids:
   - mastg
 dataVerificacao: '2026-11-29'

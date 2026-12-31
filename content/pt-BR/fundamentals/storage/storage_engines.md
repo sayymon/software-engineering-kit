@@ -12,7 +12,6 @@ quando_evitar:
   - Como detalhe interno sem impacto na carga real
   - Para justificar troca de banco sem medir o padrão de acesso
 status: rascunho
-publico: false
 fonte_ids:
   - ddia
   - lsm_paper

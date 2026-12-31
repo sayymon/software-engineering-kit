@@ -3,7 +3,9 @@ id: servidor_mcp
 tipo: stack
 nome: Servidor MCP
 descricao: Serviço que expõe ferramentas, recursos e prompts a agentes pelo Model Context Protocol, com esquemas validados, autenticação, escopos mínimos, registro de uso e testes com clientes de referência.
-fonte_ids: []
+fonte_ids:
+  - mcp_arquitetura
+  - mcp_autorizacao
 exemplo: Um servidor MCP que oferece consulta e criação de tickets, com autenticação por OAuth e escopos separados para leitura e escrita.
 quando_usar:
   - Várias aplicações de IA precisam usar a mesma capacidade de forma padronizada.
@@ -11,7 +13,6 @@ quando_usar:
 quando_evitar:
   - Uma integração usada por um único agente simples pode ser uma função local dentro dele.
 status: rascunho
-publico: false
 fontes: []
 categorias:
   - "[[mcp_integracoes|MCP e integrações]]"
@@ -41,7 +42,7 @@ slots:
   - id: mcp
     papel: SDK e servidores de referência
     categoria: "[[mcp_integracoes|MCP e integrações]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - tabela:fastmcp
       - tabela:mcp-reference-servers
@@ -54,7 +55,8 @@ slots:
   - id: registro
     papel: Registro e gateway
     categoria: "[[registro_gateway_mcp|Registro e gateway de MCP]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Há vários servidores na empresa, e é preciso aprovar, localizar e limitar cada um."
     maisBarata:
       - "[[metamcp|MetaMCP]]"
       - tabela:mcp-proxy
@@ -66,7 +68,8 @@ slots:
   - id: auth
     papel: Autenticação e autorização
     categoria: "[[autenticacao_identidade|Autenticação e identidade]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O servidor atende por HTTP e dá acesso a dados ou ações protegidas. O que roda na máquina da pessoa usa a credencial do ambiente dela."
     maisBarata:
       - "[[keycloak|Keycloak]]"
     custoBeneficio:
@@ -77,7 +80,7 @@ slots:
   - id: validacao
     papel: Validação de esquemas
     categoria: "[[validacao_schemas|Validação e schemas]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[zod|Zod]]"
     custoBeneficio:
@@ -88,7 +91,8 @@ slots:
   - id: backend
     papel: Servidor HTTP
     categoria: "[[frameworks_backend|Frameworks de backend]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O servidor é remoto e atende por HTTP. O local conversa pela entrada e saída padrão."
     maisBarata:
       - "[[hono|Hono]]"
     custoBeneficio:
@@ -98,7 +102,7 @@ slots:
   - id: teste
     papel: Testes com clientes
     categoria: "[[testes_documentacao_apis|Testes e documentação de APIs]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - tabela:httpie
     custoBeneficio:
@@ -109,7 +113,8 @@ slots:
   - id: containers
     papel: Empacotamento
     categoria: "[[containers_orquestracao|Containers e orquestração]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O servidor é remoto, ou precisa de isolamento na máquina de quem usa."
     maisBarata:
       - "[[podman|Podman]]"
     custoBeneficio:
@@ -120,7 +125,8 @@ slots:
   - id: segredos
     papel: Segredos e credenciais
     categoria: "[[senhas_segredos|Gerenciador de senhas e segredos]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O servidor chama sistemas que exigem credencial."
     maisBarata:
       - tabela:infisical
     custoBeneficio:
@@ -511,7 +517,7 @@ ferramentas:
   - tabela:infisical
   - tabela:doppler
   - "[[hashicorp_vault|HashiCorp Vault]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

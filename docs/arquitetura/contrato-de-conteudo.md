@@ -15,8 +15,7 @@ Every entity has `id`, `tipo` and `nome`. The `tipo` values: `ferramenta`, `cate
 - `antipadrao`: `descricao`, `exemplo`, `sintomas` (2 or more), `causas`, `consequencias`, `saida` (2 or more steps) and `corrigidoPor`, the `[[id]]` of the notes that fix it. The fixing note shows the antipattern under "Referenciado por". Abstract level: no tool, company or version.
 - `padrao.sinais`: `{ compensa, nao_compensa }`, what can be observed when the pattern pays off and when it does not yet. A number needs a source of the note; without one the sign is qualitative.
 - `id`: lowercase ascii snake_case, regex `^[a-z][a-z0-9]*(_[a-z0-9]+)*$`, unique across all types.
-- `publico`: boolean. Kept as in the source (all `false` in Wave A).
-- `status`: editorial state `rascunho | revisado | publicado` on conceptual types. `modelo` and `certificacao` keep their own lifecycle `status` values.
+- `status`: editorial state `rascunho | revisado | publicado` on conceptual types. `modelo` and `certificacao` keep their own lifecycle `status` values. In the guide it is written on the demand and on the catalog items; lanes, nodes, subtasks, questions and playbooks inherit it from the demand. It is the only editorial field: `publico` was removed on 2026-12-30; a technique still accepts `publico: false`, ignored, because older `sek-mcp` drafts write it.
 - `fontes`: list of `Fonte` objects with exactly `id`, `tipo` (`livro | artigo | curso | video | site | guia | framework | norma | newsletter | ferramenta | comparador`), `titulo`, `link`, `status_revisao` (`pendente | em_revisao | revisada`) and `proxima_revisao` (ISO date). No other keys.
 - `fonte_ids`: ids of entries in the note's own `fontes`, or of references in `content/guide/catalogos/fontes.yaml`. A reference that is in the catalog is not repeated inline (check `fontes`).
 - Dates are ISO strings (`2026-11-22`). A fact that no official source confirmed is written `não verificado`.

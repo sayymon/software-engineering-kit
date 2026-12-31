@@ -4,6 +4,7 @@ tipo: stack
 nome: Pipeline de dados batch
 descricao: Fluxo que extrai dados de fontes, carrega em um armazém ou lakehouse e transforma por SQL versionado, com orquestração agendada, testes de qualidade e camada de BI para consumo.
 fonte_ids:
+  - azure_big_data_style
   - sre_workbook_pipelines_de_dados
   - dbt_modern_data_stack
 exemplo: Um pipeline diário que ingere pedidos e eventos, modela tabelas de negócio no warehouse e alimenta um painel de resultados.
@@ -13,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Dados que precisam reagir em segundos pedem processamento em streaming.
 status: rascunho
-publico: false
 fontes:
   - id: dbt_modern_data_stack
     tipo: artigo
@@ -46,7 +46,10 @@ slots:
   - id: orquestracao
     papel: Orquestração
     categoria: "[[orquestracao_pipelines_dados|Orquestração de pipelines de dados]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Há mais de uma etapa com dependência, ou é preciso reprocessar um período. Um agendamento simples atende a um passo só."
+    padroes:
+      - "[[retry_backoff_exponencial|Retry]]"
     maisBarata:
       - tabela:apache-airflow
       - tabela:dagster
@@ -58,7 +61,8 @@ slots:
   - id: ingestao
     papel: Ingestão por conectores
     categoria: "[[ingestao_integracao_dados|Ingestão e integração de dados]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "As fontes são muitas ou têm conector pronto. Uma ou duas fontes cabem em código próprio."
     maisBarata:
       - tabela:meltano
     custoBeneficio:
@@ -69,7 +73,7 @@ slots:
   - id: transformacao
     papel: Transformação em SQL versionado
     categoria: "[[transformacao_dados|Transformação de dados]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[dbt_core|dbt Core]]"
     custoBeneficio: []
@@ -78,7 +82,7 @@ slots:
   - id: qualidade
     papel: Testes e observabilidade de dados
     categoria: "[[qualidade_observabilidade_dados|Qualidade e observabilidade de dados]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - tabela:great-expectations
     custoBeneficio:
@@ -88,7 +92,8 @@ slots:
   - id: catalogo
     papel: Catálogo e linhagem
     categoria: "[[catalogo_metadados_linhagem|Catálogo, metadados e linhagem]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "Mais de um time usa os dados, ou é preciso provar de onde veio um número."
     maisBarata:
       - "[[openmetadata|OpenMetadata]]"
       - tabela:datahub
@@ -98,7 +103,7 @@ slots:
   - id: warehouse
     papel: Armazém de dados
     categoria: "[[warehouse_lakehouse|Data warehouse e lakehouse]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[clickhouse|ClickHouse]]"
       - tabela:duckdb
@@ -111,7 +116,8 @@ slots:
   - id: storage
     papel: Armazenamento de arquivos brutos
     categoria: "[[objetos_cdn|Armazenamento de objetos]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Os arquivos brutos precisam ser guardados para reprocessar ou auditar."
     maisBarata:
       - "[[cloudflare_r2|Cloudflare R2]]"
       - tabela:minio
@@ -122,7 +128,8 @@ slots:
   - id: analise
     papel: Análise e transformação em código
     categoria: "[[frameworks_analise_dados|Frameworks de análise de dados]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Parte da transformação não cabe em SQL, como estatística ou preparo para modelo."
     maisBarata:
       - "[[pandas|pandas]]"
     custoBeneficio:
@@ -133,7 +140,8 @@ slots:
   - id: bi
     papel: Painéis e BI
     categoria: "[[bi_dashboards|BI e dashboards]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Pessoas consomem os dados em painéis. Se o destino é outro sistema, este papel sai."
     maisBarata:
       - "[[metabase|Metabase]]"
     custoBeneficio:
@@ -145,7 +153,10 @@ slots:
   - id: cdc
     papel: Captura de mudanças de bancos
     categoria: "[[captura_mudancas_event_store|Captura de mudanças e event store]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "A carga por data de alteração perde exclusões ou pesa no banco de origem."
+    padroes:
+      - "[[change_data_capture|Change Data Capture]]"
     maisBarata:
       - "[[debezium|Debezium]]"
     custoBeneficio:
@@ -156,7 +167,7 @@ slots:
   - id: obs
     papel: Observabilidade do pipeline
     categoria: "[[observabilidade_apm|Observabilidade e APM]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[opentelemetry|OpenTelemetry]]"
     custoBeneficio:
@@ -167,7 +178,8 @@ slots:
   - id: iac
     papel: Infraestrutura como código
     categoria: "[[infraestrutura_como_codigo|Infraestrutura como código]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O ambiente precisa ser recriado, ou há mais de um."
     maisBarata:
       - "[[opentofu|OpenTofu]]"
     custoBeneficio:
@@ -565,7 +577,7 @@ ferramentas:
   - "[[opentofu|OpenTofu]]"
   - "[[terraform|Terraform]]"
   - "[[hcp_terraform|HCP Terraform]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

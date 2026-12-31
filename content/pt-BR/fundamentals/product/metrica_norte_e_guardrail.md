@@ -10,7 +10,6 @@ quando_usar:
 quando_evitar:
   - "Como meta individual de uma pessoa"
 status: rascunho
-publico: false
 fonte_ids:
   - trustworthy_metrics
 fontes:

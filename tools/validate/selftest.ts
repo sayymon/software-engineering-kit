@@ -11,13 +11,11 @@ import type { CheckStatus } from './types';
 type Files = Record<string, string>;
 
 const BLOCKLIST = '# test blocklist\nacme-internal\nre:tok_[0-9]{4}\n';
-const entity = (id: string, extra = '', body = 'Texto limpo.') =>
-  `---\nid: ${id}\ntipo: funcionalidade\nnome: Funcionalidade ${id}\npublico: false\n${extra}---\n${body}\n`;
+const entity = (id: string, extra = '', body = 'Texto limpo.') => `---\nid: ${id}\ntipo: funcionalidade\nnome: Funcionalidade ${id}\n${extra}---\n${body}\n`;
 
 /** A use case that requires audio in, and a model that only takes text (check `coerencia`). `extra` goes right after the modalities. */
-const CASO_DE_VOZ =
-  '---\nid: voz\ntipo: caso-de-uso\nnome: Voz\nnivel: caso\npublico: false\nmodalidadesExigidas:\n  entrada:\n    - audio\n---\nTexto limpo.\n';
-const modeloDeTexto = (extra: string) => `---\nid: m1\ntipo: modelo\nnome: M1\npublico: false\nmodalidadesEntrada:\n  - texto\n${extra}---\nTexto limpo.\n`;
+const CASO_DE_VOZ = '---\nid: voz\ntipo: caso-de-uso\nnome: Voz\nnivel: caso\nmodalidadesExigidas:\n  entrada:\n    - audio\n---\nTexto limpo.\n';
+const modeloDeTexto = (extra: string) => `---\nid: m1\ntipo: modelo\nnome: M1\nmodalidadesEntrada:\n  - texto\n${extra}---\nTexto limpo.\n`;
 
 function root(files: Files): string {
   const dir = mkdtempSync(join(tmpdir(), 'kit-selftest-'));
@@ -128,7 +126,7 @@ const SCENARIOS: Scenario[] = [
   {
     name: 'highlight with an unknown variation fails destaques',
     files: {
-      'content/pt-BR/tools/uc.md': '---\nid: uc\ntipo: caso-de-uso\nnome: Uc\npublico: false\nnivel: caso\n---\nTexto limpo.\n',
+      'content/pt-BR/tools/uc.md': '---\nid: uc\ntipo: caso-de-uso\nnome: Uc\nnivel: caso\n---\nTexto limpo.\n',
       'content/data/tabela/x.json': JSON.stringify([{ id: 'r', destaques: [{ casoDeUso: 'uc', variacao: 'sumiu', nivel: 'essencial', criterio: 'x' }] }]),
     },
     expect: { destaques: 'fail' },
@@ -145,35 +143,35 @@ const SCENARIOS: Scenario[] = [
   {
     name: 'abstract note linking to a tool fails nivel',
     files: {
-      'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\npublico: false\n---\nVeja [[ferr]].\n',
-      'content/pt-BR/tools/ferr.md': '---\nid: ferr\ntipo: ferramenta\nnome: Ferr\npublico: false\n---\nTexto limpo.\n',
+      'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\n---\nVeja [[ferr]].\n',
+      'content/pt-BR/tools/ferr.md': '---\nid: ferr\ntipo: ferramenta\nnome: Ferr\n---\nTexto limpo.\n',
     },
     expect: { nivel: 'fail' },
   },
   {
     name: 'tool linking to an abstract note passes nivel',
     files: {
-      'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\npublico: false\n---\nTexto limpo.\n',
-      'content/pt-BR/tools/ferr.md': '---\nid: ferr\ntipo: ferramenta\nnome: Ferr\npublico: false\n---\nVeja [[pat]].\n',
+      'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\n---\nTexto limpo.\n',
+      'content/pt-BR/tools/ferr.md': '---\nid: ferr\ntipo: ferramenta\nnome: Ferr\n---\nVeja [[pat]].\n',
     },
     expect: { nivel: 'ok' },
   },
   {
     name: 'note outside rascunho without a review batch fails publicacao',
-    files: { 'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\npublico: false\nstatus: publicado\n---\nTexto limpo.\n' },
+    files: { 'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\nstatus: publicado\n---\nTexto limpo.\n' },
     expect: { publicacao: 'fail' },
   },
   {
     name: 'batch that keeps an item in rascunho without the reason fails publicacao',
     files: {
-      'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\npublico: false\n---\nTexto limpo.\n',
+      'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\n---\nTexto limpo.\n',
       'content/data/editorial/lotes/01-x.yaml': 'lote: 1\nnome: x\ndata: 2026-12-10\npapel: arquiteto\nitens:\n- {id: pat, estado: rascunho}\n',
     },
     expect: { publicacao: 'fail' },
   },
   {
     name: 'draft without a batch passes publicacao',
-    files: { 'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\npublico: false\n---\nTexto limpo.\n' },
+    files: { 'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\n---\nTexto limpo.\n' },
     expect: { publicacao: 'ok' },
   },
   {
@@ -188,7 +186,7 @@ const SCENARIOS: Scenario[] = [
     name: 'glossary term that another conceptual note already explains fails glossario',
     files: {
       'content/pt-BR/tools/alfa.md': entity('alfa', 'descricao: Um.\nglossario: true\naliases: [SLA]\n'),
-      'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: SLA (acordo)\npublico: false\n---\nTexto limpo.\n',
+      'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: SLA (acordo)\n---\nTexto limpo.\n',
     },
     expect: { glossario: 'fail' },
   },
@@ -207,7 +205,7 @@ const SCENARIOS: Scenario[] = [
   },
   {
     name: 'fonte_ids outside the note and the catalog fails fontes',
-    files: { 'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\npublico: false\nfonte_ids: [sumiu]\n---\nTexto limpo.\n' },
+    files: { 'content/pt-BR/tools/pat.md': '---\nid: pat\ntipo: padrao\nnome: Pat\nfonte_ids: [sumiu]\n---\nTexto limpo.\n' },
     expect: { fontes: 'fail' },
   },
   {

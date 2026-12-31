@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Estabilidade ou pior caso garantido (prefira Merge Sort ou Timsort)
 status: rascunho
-publico: false
 area: ordenacao
 subarea: divisão e conquista
 classeDoAlgoritmo: ordenação / divisão e conquista

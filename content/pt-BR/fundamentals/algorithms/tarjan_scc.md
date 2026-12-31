@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Grafos não dirigidos (componentes conexos simples bastam)
 status: rascunho
-publico: false
 area: grafos
 subarea: conectividade
 classeDoAlgoritmo: grafos / conectividade

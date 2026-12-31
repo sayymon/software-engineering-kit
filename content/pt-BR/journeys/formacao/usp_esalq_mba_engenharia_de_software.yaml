@@ -2,7 +2,6 @@ id: usp_esalq_mba_engenharia_de_software
 tipo: formacao
 nome: "MBA em Engenharia de Software (USP/Esalq)"
 descricao: "MBA a distância que vai da base de engenharia de software à arquitetura, à nuvem e à IA aplicada."
-publico: false
 papeis:
   - "[[dev|Dev]]"
   - "[[tech_lead|Tech Lead]]"

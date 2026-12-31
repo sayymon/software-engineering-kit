@@ -12,7 +12,6 @@ quando_usar:
 quando_evitar:
   - Prompts, RAG e modelos prontos resolvem muitos casos com menor custo e manutenção.
 status: rascunho
-publico: false
 fontes:
   - id: google_mlops
     tipo: artigo
@@ -41,7 +40,7 @@ slots:
   - id: ml
     papel: Framework de treino
     categoria: "[[frameworks_ml|Frameworks de ML e deep learning]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[scikit_learn|scikit-learn]]"
       - tabela:xgboost
@@ -55,7 +54,7 @@ slots:
   - id: experimentos
     papel: Experimentos e registro de modelos
     categoria: "[[ml_framework|Framework de ML]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - tabela:mlflow
     custoBeneficio:
@@ -66,7 +65,8 @@ slots:
   - id: modelos
     papel: Modelos e datasets abertos
     categoria: "[[repositorio_modelos|Repositório de modelos]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O trabalho parte de um modelo ou de um conjunto de dados aberto."
     maisBarata:
       - "[[hugging_face|Hugging Face]]"
       - tabela:modelscope
@@ -79,7 +79,8 @@ slots:
   - id: pipeline
     papel: Pipeline de dados e treino
     categoria: "[[orquestracao_pipelines_dados|Orquestração de pipelines de dados]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O treino se repete, por agenda ou por dado novo. Um experimento único roda à mão."
     maisBarata:
       - tabela:dagster
       - tabela:apache-airflow
@@ -90,7 +91,7 @@ slots:
   - id: dados
     papel: Preparação de dados
     categoria: "[[frameworks_analise_dados|Frameworks de análise de dados]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[pandas|pandas]]"
     custoBeneficio:
@@ -101,7 +102,7 @@ slots:
   - id: storage
     papel: Armazenamento de dados e artefatos
     categoria: "[[objetos_cdn|Armazenamento de objetos e CDN]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[cloudflare_r2|Cloudflare R2]]"
       - tabela:minio
@@ -112,7 +113,7 @@ slots:
   - id: evals
     papel: Avaliação de modelos
     categoria: "[[evals_observabilidade|Evals e observabilidade]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[promptfoo|Promptfoo]]"
       - tabela:deepeval
@@ -125,7 +126,8 @@ slots:
   - id: containers
     papel: Execução em contêineres
     categoria: "[[containers_orquestracao|Containers e orquestração]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O treino sai da máquina de quem desenvolve, ou precisa ser repetido por outra pessoa."
     maisBarata:
       - "[[podman|Podman]]"
     custoBeneficio:
@@ -527,7 +529,7 @@ ferramentas:
   - "[[docker_desktop|Docker Desktop]]"
   - "[[kubernetes|Kubernetes (ferramenta)]]"
   - "[[amazon_eks|Amazon EKS]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

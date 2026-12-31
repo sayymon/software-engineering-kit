@@ -16,7 +16,6 @@ quando_evitar:
   - Como promessa de disponibilidade sem medir e sem orçamento
   - Para justificar redundância cara em serviço interno de baixo impacto
 status: rascunho
-publico: false
 fonte_ids:
   - google_sre
   - nist_800_34

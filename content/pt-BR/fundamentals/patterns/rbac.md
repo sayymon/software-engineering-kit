@@ -17,7 +17,6 @@ quando_evitar:
   - Regras que dependem principalmente de atributos dinâmicos do usuário, recurso ou contexto
   - Cenários em que a explosão de papéis torna as permissões difíceis de revisar
 status: rascunho
-publico: false
 fontes:
   - id: nist_rbac
     tipo: artigo

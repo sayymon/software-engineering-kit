@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Tamanho conhecido e alvo uniformemente espalhado (busca binária direta basta)
 status: rascunho
-publico: false
 area: busca
 subarea: em sequência ordenada
 classeDoAlgoritmo: busca / em sequência ordenada

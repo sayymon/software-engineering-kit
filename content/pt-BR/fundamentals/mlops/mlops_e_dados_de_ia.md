@@ -12,7 +12,6 @@ quando_evitar:
   - Como burocracia para protótipo descartável
   - Para prometer qualidade sem conjunto de avaliação e linha de base
 status: rascunho
-publico: false
 fonte_ids:
   - huyen_ml
   - ml_debt

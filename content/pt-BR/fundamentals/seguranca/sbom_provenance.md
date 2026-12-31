@@ -13,7 +13,6 @@ quando_usar:
 quando_evitar:
 - Gerar o inventário uma vez e não atualizá-lo a cada build.
 status: rascunho
-publico: false
 fonte_ids:
 - cisa_sbom
 - slsa

@@ -15,7 +15,6 @@ quando_evitar:
   - Itens divisíveis (use a mochila fracionária gulosa)
   - Capacidade enorme
 status: rascunho
-publico: false
 area: programacao-dinamica
 subarea: otimização com capacidade
 classeDoAlgoritmo: programação dinâmica / otimização com capacidade

@@ -16,7 +16,6 @@ quando_evitar:
   - Há prioridades distintas entre os itens (prefira fila de prioridade)
   - É necessário inserir ou remover nas duas pontas (prefira deque)
 status: rascunho
-publico: false
 familia: linear
 operacoes:
   - nome: enfileirar

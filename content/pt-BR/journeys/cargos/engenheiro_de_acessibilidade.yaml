@@ -3,7 +3,6 @@ id: engenheiro_de_acessibilidade
 tipo: cargo
 nome: Engenheiro de acessibilidade
 descricao: Garante conformidade e boas práticas de acessibilidade.
-publico: false
 trilha: design
 nomesDeMercado:
 - Engenheiro de acessibilidade

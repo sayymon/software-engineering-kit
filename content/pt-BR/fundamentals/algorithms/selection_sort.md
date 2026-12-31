@@ -15,7 +15,6 @@ quando_evitar:
   - Entradas médias e grandes
   - Estabilidade é requisito
 status: rascunho
-publico: false
 area: ordenacao
 subarea: comparação simples
 classeDoAlgoritmo: ordenação / comparação simples

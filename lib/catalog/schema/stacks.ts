@@ -5,16 +5,26 @@ import { CONCEITUAL_TRANSLATABLE, baseShape, conceitualShape, id, text, wikilink
 export const CHECKLIST_ID_RE = /^(amb|repo|cicd|iac|obs|seg|custo|dados|teste|rel|doc|ops|ia)\.[a-z][a-z0-9]*(_[a-z0-9]+)*$/;
 export const CONDICAO_EIXOS = ['time_maturidade', 'escala_volume', 'orcamento', 'latencia', 'compliance_dados', 'prazo_entrega', 'lock_in'] as const;
 
-const slot = z.strictObject({
-  id,
-  papel: text,
-  categoria: wikilink,
-  obrigatorio: z.boolean(),
-  maisBarata: z.array(wikilinkOrRow).max(3),
-  custoBeneficio: z.array(wikilinkOrRow).max(3),
-  qualidadeMaxima: z.array(wikilinkOrRow).max(3),
-  lacuna: z.string().optional(),
-});
+const slot = z
+  .strictObject({
+    id,
+    papel: text,
+    categoria: wikilink,
+    /** `sempre`: the archetype does not exist without it. `quando`: it depends on the context told in `quando`. */
+    necessario: z.enum(['sempre', 'quando']),
+    /** The sign that asks for this slot. */
+    quando: text.optional(),
+    /** Patterns that justify the slot. */
+    padroes: wikilinks.optional(),
+    maisBarata: z.array(wikilinkOrRow).max(3),
+    custoBeneficio: z.array(wikilinkOrRow).max(3),
+    qualidadeMaxima: z.array(wikilinkOrRow).max(3),
+    lacuna: z.string().optional(),
+  })
+  .refine((s) => (s.necessario === 'quando') === Boolean(s.quando), {
+    message: "'quando' is required when 'necessario' is 'quando', and only then",
+    path: ['quando'],
+  });
 
 const instancia = z.strictObject({
   nome: text,

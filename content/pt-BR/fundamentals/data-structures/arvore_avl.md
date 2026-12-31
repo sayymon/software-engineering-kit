@@ -16,7 +16,6 @@ quando_evitar:
   - Escrita pesada (a rubro-negra faz menos rotações por atualização)
   - Dados em disco (prefira B-tree)
 status: rascunho
-publico: false
 familia: arvore
 operacoes:
   - nome: busca

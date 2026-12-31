@@ -18,7 +18,6 @@ quando_evitar:
   - Dados sensíveis que não devem ser copiados entre contextos
   - Estados que mudam com tanta frequência que a replicação custa mais que a consulta
 status: rascunho
-publico: false
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"

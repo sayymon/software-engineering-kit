@@ -41,7 +41,6 @@ fontes:
 fonte_ids:
   - skill_skill_creator
 status: rascunho
-publico: true
 aliases:
   - skill-creator
 tags:

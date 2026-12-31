@@ -18,7 +18,6 @@ quando_evitar:
   - Um único tipo de cliente
   - Quando as diferenças entre clientes são pequenas e um gateway único as cobre
 status: rascunho
-publico: false
 fontes:
   - id: newman_bff
     tipo: artigo

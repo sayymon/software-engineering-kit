@@ -16,7 +16,6 @@ quando_evitar:
   - Dados em disco com acesso por página (prefira B-tree)
   - Cargas somente de leitura (AVL tem altura menor)
 status: rascunho
-publico: false
 familia: arvore
 operacoes:
   - nome: busca

@@ -3,7 +3,6 @@ id: ia_no_devops
 tipo: ia_no_papel
 nome: "IA no trabalho de DevOps e plataforma"
 descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem cuida de infraestrutura e entrega."
-publico: false
 papel: devops
 verificado_em: '2026-12-12'
 tarefas:

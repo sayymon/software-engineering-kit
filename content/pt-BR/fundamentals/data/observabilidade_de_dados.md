@@ -14,7 +14,6 @@ quando_evitar:
   - "Tabela que ninguém usa: apague em vez de vigiar"
   - "Alerta sem dono, que ninguém vai ler"
 status: rascunho
-publico: false
 fonte_ids:
   - sre_workbook_pipelines_de_dados
 dataVerificacao: 2026-12-29

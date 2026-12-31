@@ -9,7 +9,7 @@ fonte_ids:
   - fowler_monolith_first
   - book_richardson
   - fowler_microservices
-exemplo: Um aplicativo Spring Boot com módulos pedidos, estoque e cobrança que só se comunicam por interfaces e eventos internos.
+exemplo: Um aplicativo com módulos de pedidos, estoque e cobrança que só se comunicam por interfaces e eventos internos.
 quando_usar:
   - Produtos novos ou em evolução rápida com um time pequeno ou médio
   - Ponto de partida antes de extrair microsserviços
@@ -18,14 +18,7 @@ quando_evitar:
   - Times grandes que precisam de deploy e escala independentes por módulo
   - Módulos com requisitos de runtime radicalmente diferentes
 status: rascunho
-publico: false
-fontes:
-  - id: fowler_monolith_first
-    tipo: artigo
-    titulo: MonolithFirst (Martin Fowler)
-    link: https://martinfowler.com/bliki/MonolithFirst.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
+fontes: []
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"

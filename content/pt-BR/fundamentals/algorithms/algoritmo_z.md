@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Vários padrões simultâneos (use Aho-Corasick)
 status: rascunho
-publico: false
 area: strings
 subarea: busca de padrão
 classeDoAlgoritmo: strings / busca de padrão

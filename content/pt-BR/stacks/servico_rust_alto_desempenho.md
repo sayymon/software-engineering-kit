@@ -18,7 +18,6 @@ quando_evitar:
   - O produto é um CRUD comum com prazo curto, em que o tempo de resposta tolerante já basta.
   - A contratação fácil de pessoas importa mais do que o desempenho máximo por máquina.
 status: rascunho
-publico: false
 fontes:
   - id: axum_docs
     tipo: artigo
@@ -63,7 +62,7 @@ slots:
   - id: framework
     papel: Framework de rotas
     categoria: "[[frameworks_backend|Frameworks de backend]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[axum|axum]]"
     custoBeneficio:
@@ -73,7 +72,7 @@ slots:
   - id: runtime
     papel: Runtime assíncrono
     categoria: "[[frameworks_backend|Frameworks de backend]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata: []
     custoBeneficio:
       - "[[tokio|Tokio]]"
@@ -82,7 +81,8 @@ slots:
   - id: dados
     papel: Acesso a dados
     categoria: "[[orm_acesso_dados|ORM e acesso a dados]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O serviço guarda dados num banco."
     maisBarata:
       - "[[sqlx|sqlx]]"
     custoBeneficio:
@@ -92,7 +92,7 @@ slots:
   - id: serializacao
     papel: Serialização
     categoria: "[[validacao_schemas|Validação e schemas]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata: []
     custoBeneficio:
       - "[[serde|serde]]"
@@ -101,7 +101,7 @@ slots:
   - id: logs
     papel: Log estruturado
     categoria: "[[logs_estruturados|Logs estruturados]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata: []
     custoBeneficio:
       - "[[tracing_rust|tracing]]"
@@ -110,7 +110,7 @@ slots:
   - id: build
     papel: Build e testes
     categoria: "[[build_lint_formatacao|Build, lint e formatação]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata: []
     custoBeneficio:
       - "[[cargo|cargo]]"
@@ -119,7 +119,11 @@ slots:
   - id: http
     papel: Cliente HTTP
     categoria: "[[clientes_http_api|Clientes HTTP e API]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "O serviço chama outros serviços."
+    padroes:
+      - "[[timeout|Timeout]]"
+      - "[[circuit_breaker|Circuit Breaker]]"
     maisBarata: []
     custoBeneficio:
       - "[[reqwest|reqwest]]"
@@ -128,7 +132,8 @@ slots:
   - id: cache
     papel: Cache e chave-valor
     categoria: "[[chave_valor_cache|Chave-valor e cache]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "A mesma leitura se repete e a meta de latência não é atingida só com o banco."
     maisBarata: []
     custoBeneficio:
       - "[[redis|Redis]]"
@@ -137,7 +142,8 @@ slots:
   - id: banco
     papel: Banco relacional
     categoria: "[[banco_relacional|Banco relacional]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O serviço é dono de dados relacionais."
     maisBarata: []
     custoBeneficio:
       - "[[postgresql|PostgreSQL]]"
@@ -146,7 +152,11 @@ slots:
   - id: proxy
     papel: Proxy de entrada
     categoria: "[[gateway_api_service_mesh|Gateway de API e service mesh]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O serviço recebe tráfego direto da internet, sem um balanceador da nuvem na frente."
+    padroes:
+      - "[[api_gateway|API Gateway]]"
+      - "[[rate_limiting|Rate Limiting]]"
     maisBarata:
       - "[[nginx|NGINX]]"
     custoBeneficio:
@@ -156,7 +166,7 @@ slots:
   - id: cicd
     papel: Pipeline de entrega
     categoria: "[[ci_cd_deploy|CI-CD e deploy]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata: []
     custoBeneficio:
       - "[[github_actions|GitHub Actions]]"
@@ -165,7 +175,8 @@ slots:
   - id: orquestracao
     papel: Orquestração de contêineres
     categoria: "[[containers_orquestracao|Containers e orquestração]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "Há várias réplicas ou vários serviços para distribuir entre máquinas."
     maisBarata: []
     custoBeneficio:
       - "[[kubernetes|Kubernetes]]"
@@ -459,7 +470,7 @@ ferramentas:
   - "[[traefik|Traefik]]"
   - "[[github_actions|GitHub Actions]]"
   - "[[kubernetes|Kubernetes]]"
-dataVerificacao: 2026-11-27
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

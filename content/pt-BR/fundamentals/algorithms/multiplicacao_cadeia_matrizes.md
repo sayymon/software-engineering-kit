@@ -13,7 +13,6 @@ quando_usar:
 quando_evitar:
   - Cadeias muito longas (use heurísticas)
 status: rascunho
-publico: false
 area: programacao-dinamica
 subarea: parentização ótima
 classeDoAlgoritmo: programação dinâmica / parentização ótima

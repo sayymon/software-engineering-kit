@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Entradas grandes e desordenadas (prefira Merge Sort, Quick Sort ou Timsort)
 status: rascunho
-publico: false
 area: ordenacao
 subarea: comparação simples
 classeDoAlgoritmo: ordenação / comparação simples

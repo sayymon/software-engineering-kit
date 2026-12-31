@@ -3,7 +3,6 @@ id: cientista_aplicado
 tipo: cargo
 nome: Cientista aplicado
 descricao: Pesquisa e adapta métodos de ML para problemas do produto.
-publico: false
 trilha: ia
 nomesDeMercado:
 - Cientista aplicado

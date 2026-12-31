@@ -12,7 +12,6 @@ quando_evitar:
   - Como justificativa para proibir toda autonomia local; o objetivo é dar caminho seguro, não bloquear a necessidade.
   - Como substituto de teste de penetração autorizado, revisão de código ou avaliação de fornecedor.
 status: rascunho
-publico: false
 fonte_ids:
   - owasp_asvs
   - nist_ssdf

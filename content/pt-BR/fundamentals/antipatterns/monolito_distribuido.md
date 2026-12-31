@@ -28,7 +28,6 @@ corrigidoPor:
   - "[[database_per_service|Database per Service]]"
   - "[[arquitetura_orientada_a_eventos|Arquitetura Orientada a Eventos]]"
 status: rascunho
-publico: false
 fonte_ids:
   - gremlin_monolito_distribuido
   - dotnet_comunicacao

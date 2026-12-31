@@ -10,7 +10,6 @@ quando_usar:
 quando_evitar:
 - Como substituto de revisão humana ou de teste de autorização.
 status: rascunho
-publico: false
 fonte_ids:
 - owasp_vdm
 dataVerificacao: '2026-11-30'

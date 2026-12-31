@@ -12,7 +12,6 @@ quando_evitar:
   - Como justificativa para complexidade distribuída quando um banco único resolve.
   - Para prometer consistência forte sem medir o custo de coordenação e latência.
 status: rascunho
-publico: false
 fonte_ids:
   - ddia
   - cap

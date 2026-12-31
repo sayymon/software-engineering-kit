@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Sequências enormes sem otimização de espaço
 status: rascunho
-publico: false
 area: programacao-dinamica
 subarea: sequências
 classeDoAlgoritmo: programação dinâmica / sequências

@@ -15,7 +15,6 @@ quando_evitar:
   - "Em um time pequeno que já combina tudo na mesma conversa"
   - "Para tarefas de minutos"
 status: rascunho
-publico: false
 fonte_ids:
   - raci_chart
 fontes:

@@ -12,7 +12,6 @@ quando_evitar:
   - 'Como substituto de testes: a análise estática não prova que o comportamento está certo.'
   - Com regras demais ou opinativas sem acordo do time, que passam a ser desativadas linha a linha.
 status: rascunho
-publico: false
 fonte_ids:
   - owasp_source_code_analysis
   - eng_practices_looking_for

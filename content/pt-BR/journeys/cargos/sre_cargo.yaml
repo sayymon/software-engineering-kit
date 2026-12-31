@@ -3,7 +3,6 @@ id: sre_cargo
 tipo: cargo
 nome: SRE (engenheiro de confiabilidade)
 descricao: Garante disponibilidade, desempenho e resposta a incidentes com engenharia (SLOs, automação, plantão).
-publico: false
 trilha: infraestrutura
 nomesDeMercado:
 - Engenheiro de confiabilidade

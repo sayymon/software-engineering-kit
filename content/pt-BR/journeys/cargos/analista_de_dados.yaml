@@ -3,7 +3,6 @@ id: analista_de_dados
 tipo: cargo
 nome: Analista de dados
 descricao: Responde perguntas de negócio com dados, painéis e relatórios.
-publico: false
 trilha: dados
 nomesDeMercado:
 - Analista de dados

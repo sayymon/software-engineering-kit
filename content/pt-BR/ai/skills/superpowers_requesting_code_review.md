@@ -41,7 +41,6 @@ fontes:
 fonte_ids:
   - skill_superpowers_requesting_code_review
 status: rascunho
-publico: true
 aliases:
   - superpowers:requesting-code-review
 tags:

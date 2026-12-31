@@ -10,7 +10,6 @@ quando_usar:
 quando_evitar:
   - "Como decisão final: o time confirma no fluxo"
 status: rascunho
-publico: false
 fontes: []
 dataVerificacao: 2026-12-29
 tags:

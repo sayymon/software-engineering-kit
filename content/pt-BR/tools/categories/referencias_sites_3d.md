@@ -8,7 +8,6 @@ slug: referencias-sites-3d
 grupo: Sites úteis
 excecao: ''
 guia: []
-publico: false
 tags:
 - categoria
 - ferramenta

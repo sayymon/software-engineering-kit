@@ -16,7 +16,6 @@ quando_evitar:
   - "Sem um caminho para voltar atrás"
   - "Em horário de pico, quando dá para esperar"
 status: rascunho
-publico: false
 fonte_ids:
   - fowler_cd
 fontes:

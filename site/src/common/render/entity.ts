@@ -46,6 +46,10 @@ export type EstrategiaDeNota = {
   readonly depoisDasSkills?: (ctx: Ctx, page: Page) => Html;
   /** The page is its own content (a flow): no anchored items and no side index. */
   readonly soCorpo?: boolean;
+  /** Second step of the breadcrumb, in place of the name of the tipo. */
+  readonly migalha?: (ctx: Ctx, page: Page) => Html;
+  /** What stands beside the name of the page. */
+  readonly aoLadoDoNome?: (ctx: Ctx, page: Page) => Html;
 };
 
 export type NotasPorTipo = Readonly<Record<string, EstrategiaDeNota>>;
@@ -84,7 +88,7 @@ export const EXTRA_FIELD_KEYS = [
   'bibliotecaPadrao',
   'papel',
   'categoria',
-  'obrigatorio',
+  'necessario',
   'lacuna',
   'instancias',
   'nome',
@@ -158,7 +162,7 @@ function listagemDaNota(ctx: Ctx, page: Page): Html | string {
   return html`<a href="${ctx.href(dir)}">${titulo}</a>`;
 }
 
-function head(ctx: Ctx, page: Page): Html {
+function head(ctx: Ctx, page: Page, estrategia?: EstrategiaDeNota): Html {
   const d = page.entity.data;
   const tags = Array.isArray(d.tags) ? (d.tags as string[]) : [];
   // D12: an alias that only repeats the title (the slug or the name without accents) adds nothing to the reader or the excerpt.
@@ -170,9 +174,11 @@ function head(ctx: Ctx, page: Page): Html {
         .filter(Boolean)
         .every((w) => doTitulo.has(w)),
   );
+  const lado = estrategia?.aoLadoDoNome?.(ctx, page);
+  const titulo = lado ? html`<div class="entity-head__nome"><h1>${page.nome}</h1>${lado}</div>` : html`<h1>${page.nome}</h1>`;
   /** Hubs have no layer page of their own: link to the layer they map. */
   const parent = page.layer === 'hubs' ? String(d.camada ?? 'tools') : page.layer;
-  return html`<header class="entity-head"><p class="eyebrow" data-pagefind-ignore><a href="${ctx.href(parent)}">${ctx.t(`layer.${parent}`)}</a> / ${listagemDaNota(ctx, page)}</p><h1>${page.nome}</h1>${seloEditorial(ctx, page)}${
+  return html`<header class="entity-head"><p class="eyebrow" data-pagefind-ignore><a href="${ctx.href(parent)}">${ctx.t(`layer.${parent}`)}</a> / ${estrategia?.migalha?.(ctx, page) ?? listagemDaNota(ctx, page)}</p>${titulo}${seloEditorial(ctx, page)}${
     d.descricao ? html`<p class="lede">${inline(ctx, String(d.descricao))}</p>` : null
   }${aliases.length > 0 && html`<p class="muted">${ctx.t('aliases')}: ${aliases.join(', ')}</p>`}${
     tags.length > 0 && html`<ul class="chips" data-pagefind-ignore>${tags.map((tag) => html`<li>${tag}</li>`)}</ul>`
@@ -414,6 +420,6 @@ export function renderEntity(ctx: Ctx, page: Page, notas: Notas): Rendered {
   // The same HTML, escaped by the renderer: ligarNoHtml only wraps words of the text in links to the glossary.
   const comTermos = ctx.ligador ? raw(ligarNoHtml(texto.__html, ctx.ligador, new Set([page.id])), 'markdown') : texto;
   const corpo = html`<div class="entity-body">${comTermos}${fontes(ctx, page.entity.data)}${skills(ctx, page)}${estrategia?.depoisDasSkills?.(ctx, page)}${inbound(ctx, page)}${notas.secoesFinais.map((secao) => secao(ctx, page))}</div>`;
-  const pagina = html`${head(ctx, page)}${corpo}${!soCorpo && indiceDaNota(ctx, corpo)}`;
+  const pagina = html`${head(ctx, page, estrategia)}${corpo}${!soCorpo && indiceDaNota(ctx, corpo)}`;
   return { html: pagina.__html, diagrams, flow: meio.flow ?? false };
 }

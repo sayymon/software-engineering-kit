@@ -12,7 +12,6 @@ quando_evitar:
   - Como substituto de medição no caminho real; topologia e tráfego mudam o resultado.
   - Para justificar otimização de rede antes de medir o tempo de aplicação e de banco.
 status: rascunho
-publico: false
 fonte_ids:
   - kurose_ross
   - rfc_tcp

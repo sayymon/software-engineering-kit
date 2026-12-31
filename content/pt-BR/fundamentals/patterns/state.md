@@ -18,7 +18,6 @@ quando_evitar:
   - Poucos estados com transições triviais
   - Quando uma tabela de transições declarativa expressa melhor
 status: rascunho
-publico: false
 fontes:
   - id: gof_state
     tipo: artigo

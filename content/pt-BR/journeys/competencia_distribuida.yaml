@@ -2,7 +2,6 @@ id: competencia_distribuida
 tipo: competencia
 nome: "Engenharia Distribuída: meia-vida ~5 anos"
 descricao: Pratique em produção. É onde se ganha confiança de Staff.
-publico: false
 area: "Engenharia Distribuída: meia-vida ~5 anos"
 meiaVida: ~5 anos
 estudo: "Pratique em produção. É onde se ganha confiança de Staff. Sem produção à mão, pratique num projeto impossível: [[estudo_de_tecnologia|como estudar tecnologia sem esquecer]]."

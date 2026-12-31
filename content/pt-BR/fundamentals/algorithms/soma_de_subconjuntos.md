@@ -14,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Alvos grandes com muitos números (use programação dinâmica)
 status: rascunho
-publico: false
 area: backtracking
 subarea: enumeração
 classeDoAlgoritmo: backtracking / enumeração

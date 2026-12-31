@@ -13,7 +13,6 @@ quando_usar:
 quando_evitar:
   - "Para uma ação de minutos que cabe em uma linha da lista de tarefas"
 status: rascunho
-publico: false
 fonte_ids:
   - aa_backlog
 dataVerificacao: 2026-12-29

@@ -41,7 +41,6 @@ fontes:
 fonte_ids:
   - skill_pr
 status: rascunho
-publico: true
 aliases:
   - pr
 tags:

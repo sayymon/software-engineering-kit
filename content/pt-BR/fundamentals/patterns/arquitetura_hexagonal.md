@@ -10,7 +10,7 @@ fonte_ids:
   - cockburn_hexagonal
   - martin_clean
   - azure_patterns_index
-exemplo: O caso de uso CriarPedido depende da porta PedidoRepository, implementada por um adaptador JPA em produção e por um fake em memória nos testes.
+exemplo: O caso de uso CriarPedido depende da porta PedidoRepository, implementada por um adaptador de banco em produção e por um em memória nos testes.
 quando_usar:
   - Domínios ricos que precisam de testes rápidos sem infraestrutura
   - Serviços com várias entradas (HTTP, fila, CLI) para o mesmo núcleo
@@ -19,7 +19,6 @@ quando_evitar:
   - CRUDs simples e protótipos descartáveis
   - Equipes pequenas em que a indireção de portas e adaptadores supera o benefício
 status: rascunho
-publico: false
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[frameworks_testes|Frameworks de testes]]"

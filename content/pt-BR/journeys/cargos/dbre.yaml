@@ -3,7 +3,6 @@ id: dbre
 tipo: cargo
 nome: Engenheiro de confiabilidade de banco de dados
 descricao: SRE especializado em bancos de dados.
-publico: false
 trilha: infraestrutura
 nomesDeMercado:
 - Engenheiro de confiabilidade de banco de dados

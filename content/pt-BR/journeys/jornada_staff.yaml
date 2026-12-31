@@ -6,7 +6,6 @@ papeis:
   - '[[dev|Dev]]'
 nome: De executor a referência
 descricao: Externalizar, multiplicar, arquétipos e presença pública
-publico: false
 cargoDestino:
   cargo: '[[staff_engineer|Staff engineer]]'
   nivel: staff

@@ -14,7 +14,6 @@ quando_evitar:
   - "Banco que atende o sistema no dia a dia, com muitas gravações pequenas"
   - "Análise única, que ninguém vai repetir"
 status: rascunho
-publico: false
 fonte_ids:
   - kimball_modelagem_dimensional
 dataVerificacao: 2026-12-29

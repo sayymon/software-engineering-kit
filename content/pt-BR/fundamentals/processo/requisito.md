@@ -11,7 +11,6 @@ quando_usar:
 quando_evitar:
   - "Para descrever a solução; o requisito diz o que é preciso, e não como fazer"
 status: rascunho
-publico: false
 fonte_ids:
   - nist_requirement
 fontes:
