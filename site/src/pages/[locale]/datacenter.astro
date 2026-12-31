@@ -21,9 +21,20 @@ const textos = Object.fromEntries(Object.entries(messages[locale]).filter(([k]) 
       <h1>{t('dc.titulo')}</h1>
       <p class="lede">{t('dc.lede')}</p>
       <p><a href={ctx.href('catalog')}>{t('dc.catalogo')}</a></p>
+      <p class="dc-acoes"><button type="button" id="dc-vista" hidden></button></p>
     </header>
     <nav class="dc-trilha" id="dc-trilha" aria-label={t('dc.trilha')} data-pagefind-ignore hidden><ol></ol></nav>
     <p class="banner" id="dc-aviso" role="status" data-pagefind-ignore hidden></p>
+    <p class="banner" id="dc-semcena" role="status" data-pagefind-ignore hidden>{t('dc.semCena')}</p>
+    <div id="dc-palco" data-pagefind-ignore hidden>
+      <div id="dc-tela"><div id="dc-rotulos" aria-hidden="true"></div></div>
+      <div class="dc-acoes">
+        <button type="button" id="dc-esquerda">{t('dc.girarEsquerda')}</button>
+        <button type="button" id="dc-recentrar">{t('dc.recentrar')}</button>
+        <button type="button" id="dc-direita">{t('dc.girarDireita')}</button>
+        <button type="button" id="dc-pausa" hidden>{t('dc.ui.pausar')}</button>
+      </div>
+    </div>
     <Fragment set:html={String(renderDatacenter(ctx, siteIndex('pt-BR')))} />
     <section id="dc-painel" data-pagefind-ignore hidden></section>
   </div>

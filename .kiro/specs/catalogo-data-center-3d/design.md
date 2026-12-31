@@ -2,6 +2,16 @@
 
 Estado do design: proposta de 2026-12-30, ajustada às [decisões do dono](requirements.md#decisões-do-dono-2026-12-30). A fase 1 foi construída no mesmo dia, depois da avaliação do [protótipo](requirements.md#o-que-o-protótipo-mostrou-2026-12-30).
 
+## Revisão de 2026-12-31 (tarefa 0.1b) e o que a fase 2 decidiu
+
+Vieram dos fluxos em 3D o rótulo em HTML sobre a cena, a carga do Three.js só quando há cena e o `movimento.ts`. A câmera daqui é própria (`planta.ts`), porque enquadra uma caixa e não um grafo.
+
+- **A lista continua na página, abaixo da cena.** Ela é o caminho do teclado e do leitor de tela. Os rótulos da cena servem ao ponteiro e ficam fora da ordem de tabulação, o que ajusta a D4.
+- **Fileiras em degraus, até 7 por linha** (4 em tela estreita), e racks sem tampa: vistos de cima e no mesmo piso, as unidades e os nomes sumiam.
+- **Nome que cobriria outro fica escondido** até o rack acender, pelo ponteiro na cena ou pelo foco no cartão.
+- **A cena é composta como dados** (`composicao.ts`), e o `renderer-3d.ts` desenha uma malha instanciada por formato. Medido: 1 a 3 chamadas de desenho e cerca de 155 kB de JavaScript com gzip.
+- **Não medido:** quadros por segundo num celular real (tarefa 0.3).
+
 ## Ideia em uma frase
 
 Um mapa diz em que sala mora cada item. A cena, a lista de salas e o SEK Bot leem esse mesmo mapa.

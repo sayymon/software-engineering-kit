@@ -89,7 +89,7 @@ function cartaoDoRack(ctx: Ctx, r: Rack): Html {
   const lista = naLista(ctx, r);
   // Without JavaScript the link opens the note of the category, which lists its tools; the island points it at the rack.
   const nota = 'categoria' in r.de ? ctx.href(ctx.index.byId.get(r.de.categoria)!.route) : undefined;
-  return html`<li class="card-link"${lang(r.idioma)} data-rack="${r.id}" data-chave="${r.chave}"${lista && html` data-lista="${lista}"`}${nota && html` data-nota="${nota}"`}><a href="${nota ?? lista}">${nomeDoRack(ctx, r)}</a>${
+  return html`<li class="card-link"${lang(r.idioma)} data-rack="${r.id}" data-chave="${r.chave}" data-itens="${r.itens.length}"${lista && html` data-lista="${lista}"`}${nota && html` data-nota="${nota}"`}><a href="${nota ?? lista}">${nomeDoRack(ctx, r)}</a>${
     r.descricao && html`<span class="muted">${r.descricao}</span>`
   }<span class="count"${r.idioma && lang(ctx.locale)}>${ctx.t(r.itens.length === 1 ? 'dc.item' : 'dc.itens', { n: r.itens.length })}</span></li>`;
 }

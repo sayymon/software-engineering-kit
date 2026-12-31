@@ -4,6 +4,8 @@
 import { acima, ler, resolver, serializar, type Lugar, type RackDoEndereco } from '@lib/experience/datacenter/estado';
 import type { ItemDaSala, SalaApi } from '@lib/experience/datacenter/payload';
 import type { SalaId } from '@lib/experience/datacenter/salas';
+import { criarPalco } from './palco';
+import type { Destino, Estado } from './renderer';
 
 const raiz = document.querySelector<HTMLElement>('[data-island="datacenter"]');
 if (raiz) iniciar(raiz);
@@ -53,6 +55,41 @@ function iniciar(host: HTMLElement): void {
   }
   const racksDa = (sala: SalaId): readonly RackDoEndereco[] =>
     prontas.get(sala)?.racks ?? cartoes(sala).map((c) => ({ id: c.dataset.rack!, chave: c.dataset.chave! }));
+
+  // ---- scene ----
+  const palco = criarPalco(host, t);
+  const destino = (id: string, a: HTMLAnchorElement, para: Lugar, idioma?: string): Destino => ({
+    id,
+    nome: a.textContent!,
+    href: `#${serializar(para)}`,
+    ...(idioma ? { idioma } : {}),
+  });
+  /** What the scene shows for a place: the same rooms, racks and items the list has. */
+  function naCena(l: Lugar): Estado {
+    const sala = l.sala;
+    if (!sala)
+      return {
+        nivel: 'recepcao',
+        portas: [...recepcao.querySelectorAll<HTMLElement>('[data-porta]')].map((c) => {
+          const id = c.dataset.porta as SalaId;
+          return destino(id, c.querySelector('a')!, { sala: id });
+        }),
+      };
+    const dados = prontas.get(sala);
+    const ids = l.rack ? dados?.racks.find((r) => r.id === l.rack)?.itens : undefined;
+    const itens = new Map(dados?.itens.map((i) => [i.id, i]));
+    return {
+      nivel: 'sala',
+      sala,
+      racks: cartoes(sala).map((c) => ({
+        ...destino(c.dataset.rack!, c.querySelector('a')!, { sala, rack: c.dataset.rack }, c.lang),
+        itens: Number(c.dataset.itens),
+      })),
+      ...(l.rack ? { rack: l.rack } : {}),
+      ...(l.item ? { item: l.item } : {}),
+      ...(ids ? { unidades: ids.map((id) => ({ id, nome: itens.get(id)!.nome, href: `#${serializar({ sala, rack: l.rack, item: id })}` })) } : {}),
+    };
+  }
 
   // ---- drawing ----
   let atual: Lugar = {};
@@ -159,7 +196,8 @@ function iniciar(host: HTMLElement): void {
     else if (subiu) cartao = [...painel.querySelectorAll<HTMLElement>('[data-item]')].find((c) => c.dataset.item === antes.item)?.querySelector('a');
     const alvo = cartao ?? titulo(l.rack ? painel : l.sala ? secoes.get(l.sala)! : recepcao);
     alvo?.focus({ preventScroll: true });
-    alvo?.scrollIntoView({ block: cartao ? 'center' : 'start' });
+    // A step taken in the scene keeps the scene in view; the focus still moves, for the screen reader and the keyboard.
+    if (!palco.daCena()) alvo?.scrollIntoView({ block: cartao ? 'center' : 'start' });
   }
 
   async function ir(primeira = false): Promise<void> {
@@ -207,6 +245,7 @@ function iniciar(host: HTMLElement): void {
       }
     } else desenharTrilha(lugar, { sala: lugar.sala && titulo(secoes.get(lugar.sala)!).textContent! });
     atual = lugar;
+    palco.mostrar(naCena(lugar));
     const certo = serializar(lugar);
     if (perdido) {
       aviso.textContent = t('dc.ui.perdido');

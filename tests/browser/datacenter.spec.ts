@@ -98,3 +98,48 @@ for (const largura of [1280, 320])
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), hash).toBeLessThanOrEqual(0);
     }
   });
+
+test.describe('cena 3D', () => {
+  const comCena = (page: Page) => expect(page.locator('#dc-tela[data-pronta="true"]')).toBeVisible({ timeout: 20_000 });
+
+  test('pela porta se chega à sala, e o nome do rack abre o rack, com menos de 150 chamadas de desenho', async ({ page }) => {
+    await page.goto(URL_PT);
+    await comCena(page);
+    await page.locator('#dc-rotulos [data-de="armazenamento"]').click();
+    await expect(titulo(page)).toHaveText('Armazenamento');
+    await expect(page.locator('#dc-tela')).toBeInViewport();
+    await page.locator('#dc-rotulos [data-de="banco_relacional"]').click();
+    await expect(titulo(page)).toHaveText('Banco relacional');
+    await expect.poll(async () => Number(await page.locator('#dc-tela').getAttribute('data-desenhos'))).toBeGreaterThan(0);
+    expect(Number(await page.locator('#dc-tela').getAttribute('data-desenhos'))).toBeLessThanOrEqual(150);
+  });
+
+  test('a escolha de ver só a lista fica guardada e não carrega a cena', async ({ page }) => {
+    await page.goto(URL_PT);
+    await comCena(page);
+    await page.getByRole('button', { name: 'Ver só a lista' }).click();
+    await expect(page.locator('#dc-palco')).toBeHidden();
+    await page.reload();
+    await pronta(page);
+    await expect(page.locator('#dc-tela canvas')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Mostrar a cena 3D' }).click();
+    await comCena(page);
+  });
+
+  test('sem WebGL a página avisa e a lista segue funcionando', async ({ page }) => {
+    await page.addInitScript(() => {
+      HTMLCanvasElement.prototype.getContext = () => null;
+    });
+    await page.goto(`${URL_PT}#sala=armazenamento&rack=banco_relacional`);
+    await expect(page.locator('#dc-semcena')).toBeVisible();
+    await expect(page.locator('#dc-palco')).toBeHidden();
+    await expect(titulo(page)).toHaveText('Banco relacional');
+  });
+
+  test('com menos movimento não há o que pausar', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`${URL_PT}#sala=coworking`);
+    await comCena(page);
+    await expect(page.getByRole('button', { name: 'Pausar o movimento' })).toBeHidden();
+  });
+});

@@ -1,6 +1,6 @@
 # Requirements: catálogo como data center em 3D
 
-Estado: ativa desde 2026-12-30, com as decisões 1 a 7 tomadas pelo dono no mesmo dia. O dono avaliou o protótipo e confirmou os quatro pontos dele. A fase 1 (página com as salas em lista, sem 3D) está pronta. Falta a cena.
+Estado: ativa desde 2026-12-30, com as decisões 1 a 7 tomadas pelo dono no mesmo dia. O dono avaliou o protótipo e confirmou os quatro pontos dele. A fase 1 (página com as salas em lista, sem 3D) está pronta. A fase 2 (a cena 3D com a recepção, as salas e os racks) foi construída em 2026-12-31 e espera a avaliação do dono. Faltam o SEK Bot na cena, os cenários das demais salas e o fechamento.
 
 ## Ideia do dono
 

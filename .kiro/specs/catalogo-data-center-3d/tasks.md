@@ -9,7 +9,7 @@ Cada fase termina com algo que o dono pode abrir e avaliar. A fase 2 só começa
 ### Fase 0: decisões e protótipo
 
 - [x] 0.1 Levar as decisões 1 a 7 ao dono e registrar as respostas em `requirements.md` (2026-12-30). _Decisões 1 a 7_
-- [ ] 0.1b Rever o design com o que os fluxos em 3D entregaram: câmera, rótulos e medidas no celular. _Decisão 7_
+- [x] 0.1b Rever o design com o que os fluxos em 3D entregaram: câmera, rótulos e medidas no celular. _Decisão 7_
 - [x] 0.2 Protótipo descartável, fora de `site/`: recepção, sala de Armazenamento e o caminho do bot até um rack, com dados reais. Saiu com as 11 salas (2026-12-30). _Requirements 1, 2, 3_
 - [ ] 0.3 Medir no protótipo as chamadas de desenho, os quadros por segundo num celular real e quantas ações levam até um item. O dono decide se segue. O dono decidiu seguir em 2026-12-30. Falta medir no celular real; o resto está em `requirements.md`. _Requirement 7_
 
@@ -28,11 +28,11 @@ Já é útil sozinha: a página funciona sem WebGL.
 
 ### Fase 2: a cena
 
-- [ ] 2.1 `planta.ts`: posição de salas, racks e unidades, com teste de sobreposição. _Requirement 3_
-- [ ] 2.2 `renderer.ts` e `renderer-3d.ts`: recepção, esqueleto de sala, racks em instâncias, câmera e limpeza da memória. _Requirements 1, 3, 7_
-- [ ] 2.3 Rótulos em HTML, teclado, anúncio ao leitor de tela, pausa e menos movimento. _Requirement 5_
-- [ ] 2.4 Primeiras salas completas: Armazenamento, Biblioteca e Coworking. _Requirement 3_
-- [ ] 2.5 Troca entre cena e lista, falta de WebGL e falha de carga. _Requirement 6_
+- [x] 2.1 `planta.ts`: posição de salas, racks e unidades, com teste de sobreposição. _Requirement 3_
+- [x] 2.2 `renderer.ts` e `renderer-3d.ts`: recepção, esqueleto de sala, racks em instâncias, câmera e limpeza da memória. _Requirements 1, 3, 7_
+- [x] 2.3 Rótulos em HTML, teclado, anúncio ao leitor de tela, pausa e menos movimento. _Requirement 5_
+- [x] 2.4 Primeiras salas completas: Armazenamento, Biblioteca e Coworking. _Requirement 3_
+- [x] 2.5 Troca entre cena e lista, falta de WebGL e falha de carga. _Requirement 6_
 
 ### Fase 3: o SEK Bot na cena
 

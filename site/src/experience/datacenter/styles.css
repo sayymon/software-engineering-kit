@@ -13,3 +13,12 @@
 .dc-acoes .dc-principal { color: #fff; background: var(--gradiente-destaque); }
 .dc-acoes :is(a, button):hover { border-color: var(--color-accent); }
 .dc-resumo { max-width: 70ch; }
+/* The scene: canvas with the names over it. The list below stays as the way for keyboard and screen reader. */
+#dc-palco { margin-bottom: 1.5rem; scroll-margin-top: 5rem; }
+#dc-tela { position: relative; height: clamp(18rem, 66vh, 38rem); overflow: hidden; border: 1px solid var(--color-border); border-radius: 1rem; }
+#dc-tela canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+#dc-rotulos { position: absolute; inset: 0; pointer-events: none; }
+.dc-rotulo { position: absolute; top: 0; left: 0; width: max-content; max-width: 7.5rem; padding: 0.1rem 0.35rem; font-size: 0.7rem; line-height: 1.2; text-align: center; color: #fff; text-decoration: none; background: rgba(10, 14, 34, 0.86); border: 1px solid var(--color-border); border-radius: 0.5rem; pointer-events: auto; }
+.dc-rotulo.dc-aceso, .dc-rotulo:hover { z-index: 1; border-color: var(--color-accent); background: #0a0e22; }
+#dc-palco .dc-acoes { justify-content: center; margin: 0.6rem 0 0; }
+@media (max-width: 40rem) { #dc-tela { height: clamp(16rem, 48vh, 24rem); } }
