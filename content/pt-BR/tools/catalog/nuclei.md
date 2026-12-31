@@ -9,8 +9,8 @@ aliases:
 - Nuclei
 website: https://github.com/projectdiscovery/nuclei
 categorias:
-- '[[seguranca_ofensiva|Segurança ofensiva]]'
-- '[[seguranca_codigo|Segurança de código]]'
+  - "[[seguranca_ofensiva|Segurança ofensiva]]"
+  - "[[teste_dinamico_de_seguranca|Teste dinâmico de segurança (DAST)]]"
 funcionalidades: []
 casosDeUso: []
 modelos: []
@@ -52,5 +52,5 @@ Corrija e rode no próprio ambiente antes do atacante.
 - [[security_testing|Testes de segurança]]
 - [[security_misconfiguration|Configuração insegura]]
 ## Relacionamentos
-- **Categorias:** [[seguranca_ofensiva|Segurança ofensiva]]
+- **Categorias:** [[seguranca_ofensiva|Segurança ofensiva]], [[teste_dinamico_de_seguranca|Teste dinâmico de segurança (DAST)]]
 - **Mapa:** [[hub_seguranca|Mapa de Segurança]]

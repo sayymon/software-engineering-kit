@@ -492,12 +492,42 @@ decisoes:
     rotulo: Testes integrados
     condicao: ''
     proximo:
-      - para: mig_orq_c7
+      - para: mig_orq_g1
         condicao: testes_integrados_aprovados
       - para: mig_orq_c3
         condicao: reprovado
     estado: {}
     playbook: pb_mig_orq_c6
+  - id: mig_orq_g1
+    raia: mig_orq
+    tipo: bifurcacao
+    rotulo: "Mexe em dependência, acesso ou dado?"
+    condicao: "A mudança troca dependência, permissão, credencial ou dado guardado?"
+    proximo:
+      - para: mig_orq_c10
+        condicao: "sim: testar a segurança"
+      - para: mig_orq_c7
+        condicao: "não"
+    estado: {}
+    papel: tech_lead
+    consultado: [seguranca]
+    playbook: pb_mig_orq_g1
+  - id: mig_orq_c10
+    raia: mig_orq
+    tipo: chamada
+    raia_chamada: com_seg
+    rotulo: Testes de segurança da mudança
+    condicao: ''
+    proximo:
+      - para: mig_orq_c7
+        condicao: aprovado
+      - para: mig_orq_c7
+        condicao: aprovado_com_risco_aceito
+      - para: mig_orq_c3
+        condicao: reprovado
+    estado: {}
+    entradas: [entrega_integrada]
+    playbook: pb_mig_orq_c10
   - id: mig_orq_c7
     raia: mig_orq
     tipo: chamada
@@ -640,6 +670,20 @@ playbooks:
     resumo: Chama a raia Testes integrados. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: testes_integrados_aprovados, reprovado'
+  - id: pb_mig_orq_g1
+    resumo: "Migração quase sempre troca dependência, acesso ou dado, e então passa pelos testes de segurança antes de ir para produção. Só a que não toca em nenhum dos três segue direto."
+    perguntas_chave: [pq_mig_orq_g1_1]
+    fazer:
+      - Olhar a lista de arquivos mudados, e não só o título da tarefa
+      - Na dúvida, responder sim
+    evitar:
+      - Tratar atualização automática como mudança sem risco
+    exemplo: "Trocar o banco muda credencial e copia dado de cliente: passa pela segurança. Trocar o formatador de código não passa."
+  - id: pb_mig_orq_c10
+    resumo: "Roda a análise de código, de dependências e de segredos sobre o conjunto. O teste da aplicação em execução segue as condições da raia."
+    fazer:
+      - 'Retornos possíveis: aprovado, aprovado_com_risco_aceito, reprovado'
+    exemplo: "O usuário novo do banco tinha permissão de administrador. O teste reprovou, o time reduziu o acesso e a migração seguiu."
   - id: pb_mig_orq_c7
     exemplo: "Chama a raia Implantação; «Implantada e saudável em produção» leva a «Validação em produção e monitoramento»; «Implantação revertida» leva a «Execução das tarefas»."
     resumo: Chama a raia Implantação. O fluxo segue pelo retorno que a raia devolver.
@@ -727,6 +771,9 @@ celulas:
     estrategias: []
     categorias_ferramenta: []
 perguntas:
+  - id: pq_mig_orq_g1_1
+    texto: "A migração cria acesso novo, copia dado ou traz componente que o time ainda não avaliou?"
+    depende_de: [mig_orq_g1]
   - id: pq_mig_ava_t1_1
     responde_com: [tec_analise_de_dependencias]
     registra_em: [inventario_da_migracao]

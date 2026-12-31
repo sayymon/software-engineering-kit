@@ -9,8 +9,7 @@ aliases:
 - Renovate
 website: https://github.com/renovatebot/renovate
 categorias:
-- '[[sca_resposta_cve|SCA e resposta a CVE]]'
-- '[[seguranca_codigo|Segurança de código]]'
+  - "[[sca_resposta_cve|SCA e resposta a CVE]]"
 funcionalidades: []
 casosDeUso: []
 modelos: []

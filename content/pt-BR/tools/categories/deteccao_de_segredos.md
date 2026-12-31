@@ -5,7 +5,7 @@ nome: "Detecção de segredos vazados"
 aliases: []
 descricao: "Varredura de repositórios e históricos atrás de credenciais expostas."
 slug: deteccao-de-segredos-vazados
-grupo: SaaS e plataformas de negócio
+grupo: Desenvolvimento e entrega
 excecao: ""
 guia: []
 tags:

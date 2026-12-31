@@ -26,7 +26,7 @@ ferramentas:
   - "[[kubernetes|Kubernetes (ferramenta)]]"
 categorias:
   - "[[containers_orquestracao|Containers e orquestração]]"
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
 habilidadesRelacionadas: []
 tags:
   - certificacao
@@ -37,5 +37,5 @@ tags:
 ## Relacionamentos
 - **Mapa:** [[hub_certifications|Mapa de Certificações]]
 - **Ferramentas:** [[kubernetes|Kubernetes (ferramenta)]]
-- **Categorias:** [[containers_orquestracao|Containers e orquestração]], [[seguranca_codigo|Segurança de código]]
+- **Categorias:** [[containers_orquestracao|Containers e orquestração]], [[seguranca_codigo|Análise estática de segurança (SAST)]]
 - **Habilidades:** Habilidades

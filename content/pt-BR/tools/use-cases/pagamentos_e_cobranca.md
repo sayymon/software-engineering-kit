@@ -14,7 +14,7 @@ categorias:
   - "[[pagamentos|Pagamentos]]"
   - "[[cobranca_assinaturas_billing|Cobrança e assinaturas (billing)]]"
   - "[[planilhas_analise_dados|Planilhas e análise de dados]]"
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
   - "[[fiscal_contabilidade_brasil|Fiscal e contabilidade (Brasil)]]"
 criteriosDesempate:
   - custo

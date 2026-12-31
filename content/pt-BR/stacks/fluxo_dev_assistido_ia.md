@@ -21,7 +21,7 @@ categorias:
   - "[[skills_codigo_revisao|Skills de código e revisão]]"
   - "[[mcp_codigo_repositorio|MCP de código e repositório]]"
   - "[[controle_versao_colaboracao|Controle de versão e colaboração]]"
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
   - "[[ci_cd_deploy|CI-CD e deploy]]"
 aliases:
   - Desenvolvimento com IA
@@ -113,11 +113,10 @@ slots:
       - "[[github_enterprise|GitHub Enterprise]]"
     lacuna: ""
   - id: seguranca
-    papel: Segurança de código
-    categoria: "[[seguranca_codigo|Segurança de código]]"
+    papel: Análise estática de segurança
+    categoria: "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
     necessario: sempre
     maisBarata:
-      - "[[gitleaks|Gitleaks (ferramenta)]]"
       - "[[semgrep_oss|Semgrep OSS]]"
     custoBeneficio:
       - "[[sonarqube|SonarQube]]"

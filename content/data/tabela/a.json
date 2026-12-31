@@ -1558,7 +1558,7 @@
     "id": "checkmarx",
     "nome": "Checkmarx",
     "categorias": [
-      "Segurança de código"
+      "Análise estática de segurança (SAST)"
     ],
     "empresa": "Checkmarx Ltd",
     "url": "https://checkmarx.com",
@@ -1622,7 +1622,8 @@
     "id": "sonatype",
     "nome": "Sonatype",
     "categorias": [
-      "Segurança de código"
+      "SCA e resposta a CVE",
+      "Cadeia de suprimentos e SBOM"
     ],
     "empresa": "Sonatype Inc",
     "url": "https://www.sonatype.com",
@@ -1642,7 +1643,7 @@
     "nota": "Segurança da cadeia de suprimentos de software.",
     "destaques": [
       {
-        "categoria": "seguranca_codigo",
+        "categoria": "sca_resposta_cve",
         "nivel": "qualidade-maxima",
         "criterio": "não verificado"
       },

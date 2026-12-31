@@ -289,12 +289,42 @@ decisoes:
     rotulo: Testes automatizados
     condicao: ''
     proximo:
-      - para: cho_orq_c4
+      - para: cho_orq_g1
         condicao: testes_aprovados
       - para: cho_orq_c2
         condicao: testes_reprovados
     estado: {}
     playbook: pb_cho_orq_c3
+  - id: cho_orq_g1
+    raia: cho_orq
+    tipo: bifurcacao
+    rotulo: "Mexe em dependência, acesso ou dado?"
+    condicao: "A mudança troca dependência, permissão, credencial ou dado guardado?"
+    proximo:
+      - para: cho_orq_c6
+        condicao: "sim: testar a segurança"
+      - para: cho_orq_c4
+        condicao: "não"
+    estado: {}
+    papel: tech_lead
+    consultado: [seguranca]
+    playbook: pb_cho_orq_g1
+  - id: cho_orq_c6
+    raia: cho_orq
+    tipo: chamada
+    raia_chamada: com_seg
+    rotulo: Testes de segurança da mudança
+    condicao: ''
+    proximo:
+      - para: cho_orq_c4
+        condicao: aprovado
+      - para: cho_orq_c4
+        condicao: aprovado_com_risco_aceito
+      - para: cho_orq_c2
+        condicao: reprovado
+    estado: {}
+    entradas: [entrega_integrada]
+    playbook: pb_cho_orq_c6
   - id: cho_orq_c4
     raia: cho_orq
     tipo: chamada
@@ -484,6 +514,20 @@ playbooks:
     resumo: Chama a raia Testes automatizados. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: testes_aprovados, testes_reprovados'
+  - id: pb_cho_orq_g1
+    resumo: "Manutenção que só arruma texto, nome ou configuração local segue para o review. A que troca dependência, acesso ou dado passa antes pelos testes de segurança."
+    perguntas_chave: [pq_cho_orq_g1_1]
+    fazer:
+      - Olhar a lista de arquivos mudados, e não só o título da tarefa
+      - Na dúvida, responder sim
+    evitar:
+      - Tratar atualização automática como mudança sem risco
+    exemplo: "Atualizar a biblioteca de datas troca uma dependência: passa pela segurança. Corrigir o texto do README não passa."
+  - id: pb_cho_orq_c6
+    resumo: "Roda a análise de código, de dependências e de segredos sobre o conjunto. O teste da aplicação em execução segue as condições da raia."
+    fazer:
+      - 'Retornos possíveis: aprovado, aprovado_com_risco_aceito, reprovado'
+    exemplo: "A versão nova da biblioteca de datas não tem falha conhecida, e nenhum segredo entrou no histórico: a tarefa segue para o review."
   - id: pb_cho_orq_c4
     exemplo: "Chama a raia Review humano; «Entrega aprovada pelo humano» leva a «Implantação»; «Ajustes solicitados no review» leva a «Execução das tarefas»."
     resumo: Chama a raia Review humano. O fluxo segue pelo retorno que a raia devolver.
@@ -553,6 +597,9 @@ celulas:
     estrategias: []
     categorias_ferramenta: []
 perguntas:
+  - id: pq_cho_orq_g1_1
+    texto: "A mudança troca versão de dependência, permissão, credencial ou dado guardado?"
+    depende_de: [cho_orq_g1]
   - id: pq_cho_ent_t1_1
     responde_com: [tec_analise_de_dependencias]
     registra_em: [descricao_da_tarefa]
