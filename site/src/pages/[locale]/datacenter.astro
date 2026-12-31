@@ -1,0 +1,34 @@
+---
+// SPDX-License-Identifier: MIT
+// Data center of the catalog, phase 1 (spec catalogo-data-center-3d): rooms, racks and items as a list. The HTML has every room and
+// rack; the items of a room are downloaded when the person opens one of its racks.
+import '../../experience/datacenter/styles.css';
+import Base from '../../layouts/Base.astro';
+import { buildLocales, ctxFor, siteIndex } from '../../common/kit';
+import { messages } from '../../common/i18n';
+import { DATACENTER_SLUG, renderDatacenter } from '../../experience/render/datacenter';
+export function getStaticPaths() {
+  return buildLocales().map((locale) => ({ params: { locale } }));
+}
+const locale = Astro.params.locale as 'pt-BR' | 'en';
+const ctx = ctxFor(locale);
+const t = ctx.t;
+const textos = Object.fromEntries(Object.entries(messages[locale]).filter(([k]) => k.startsWith('dc.ui.') || k.startsWith('tipo.')));
+---
+<Base locale={locale} title={t('dc.titulo')} slug={DATACENTER_SLUG} base={ctx.base} description={t('dc.lede')} layer="site" tipo="datacenter" area="catalog">
+  <div class="dc" data-island="datacenter" data-base={ctx.base} data-locale={locale}>
+    <header class="entity-head">
+      <h1>{t('dc.titulo')}</h1>
+      <p class="lede">{t('dc.lede')}</p>
+      <p><a href={ctx.href('catalog')}>{t('dc.catalogo')}</a></p>
+    </header>
+    <nav class="dc-trilha" id="dc-trilha" aria-label={t('dc.trilha')} data-pagefind-ignore hidden><ol></ol></nav>
+    <p class="banner" id="dc-aviso" role="status" data-pagefind-ignore hidden></p>
+    <Fragment set:html={String(renderDatacenter(ctx, siteIndex('pt-BR')))} />
+    <section id="dc-painel" data-pagefind-ignore hidden></section>
+  </div>
+  <script type="application/json" id="dc-i18n" set:html={JSON.stringify(textos)}></script>
+  <script>
+    import '../../experience/datacenter/main';
+  </script>
+</Base>

@@ -68,7 +68,7 @@ const home = layer === 'home';
 const site = t('site.title');
 const seo = seoDaPagina({ site: Astro.site!, base, locale, slug, fallback, traduzida: localesComTexto(slug), redirecionaPara });
 /** Stage of the page (specs palco-nas-paginas and fluxo-de-demanda): full note, demand flow, Area home with an island, or a listing. */
-const PALCO_DE_LISTAGEM = new Set(['layer', 'section', 'licenses', 'carreira', 'search']);
+const PALCO_DE_LISTAGEM = new Set(['layer', 'section', 'licenses', 'carreira', 'search', 'datacenter']);
 const palco = nota
   ? 'nota'
   : tipo === 'demanda'
@@ -134,7 +134,7 @@ const palco = nota
     </script>
     {hasFlow && <FlowIsland />}
     {(palco === 'nota' || palco === 'lista' || palco === 'jornadas') && <PalcoDeFundo locale={locale} base={base} />}
-    {palco === 'lista' && <ListaBusca />}
+    {palco === 'lista' && tipo !== 'datacenter' && <ListaBusca />}
     {palco === 'fluxos' && <FluxosPalco locale={locale} base={base} />}
     {area === 'catalog' && tipo === 'area' && <CatalogIsland locale={locale} base={base} />}
     {area === 'journeys' && tipo === 'area' && <JourneysIsland locale={locale} base={base} />}

@@ -7,11 +7,20 @@ import { COMECE_SLUG } from '../common/render/comece';
 import { GLOSSARIO_SLUG } from '../common/render/glossario';
 import { MCP_SLUG } from '../common/render/mcp';
 import { siteRoutes } from '../common/render/routes';
+import { DATACENTER_SLUG } from '../experience/render/datacenter';
 import { type Seo, seoDaPagina, sitemapXml } from '../common/render/seo';
 
 export const GET: APIRoute = ({ site }) => {
   const paginas: Seo[] = buildLocales().flatMap((locale) => {
-    const slugs = ['', COMECE_SLUG, GLOSSARIO_SLUG, 'ecossistema', ...(mcpNoSite() ? [MCP_SLUG] : []), ...siteRoutes(siteIndex(locale)).map((r) => r.slug)];
+    const slugs = [
+      '',
+      COMECE_SLUG,
+      GLOSSARIO_SLUG,
+      'ecossistema',
+      DATACENTER_SLUG,
+      ...(mcpNoSite() ? [MCP_SLUG] : []),
+      ...siteRoutes(siteIndex(locale)).map((r) => r.slug),
+    ];
     return slugs.flatMap((slug) => {
       const traduzida = localesComTexto(slug);
       return traduzida.includes(locale) ? [seoDaPagina({ site: site!, base: siteBase(), locale, slug, traduzida })] : [];
