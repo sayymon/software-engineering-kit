@@ -11,6 +11,10 @@ updates:
     groups:
       npm-minor-patch:
         update-types: [minor, patch]
+    ignore:
+      # dependency-cruiser stops resolving the @lib alias with TypeScript 7.1
+      - dependency-name: typescript
+        versions: [">=7.1.0"]
   # Library of the SEK AI Bot (ADR 0013): the versions and hashes live in this folder's lockfile, not in the root.
   - package-ecosystem: npm
     directory: /tools/site/guia
@@ -28,3 +32,7 @@ updates:
     commit-message:
       prefix: "chore(deps)"
     labels: [dependencies]
+    groups:
+      # init and analyze must run the same version
+      codeql-action:
+        patterns: ["github/codeql-action*"]
