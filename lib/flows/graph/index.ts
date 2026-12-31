@@ -48,7 +48,7 @@ function ligacoes(ctx: Contexto, no: Item): LigacaoDoGrafo[] {
     .filter((l: unknown) => isMap(l))
     .map((l: Item) => ({
       rotulo: texto(l.rotulo, 'ligação'),
-      tipo: texto(l.tipo, ''),
+      tipo: texto(l.tipo, '').replaceAll('_', ' '),
       demandaDestino: texto(ctx.demandas.get(String(l.demanda_destino))?.nome, texto(l.demanda_destino, '')),
       para: texto(l.para, ''),
     }));
@@ -191,4 +191,5 @@ export { comRotulosLegiveis } from './rotulos';
 export { textoAcessivel } from './texto-acessivel';
 export type { NoTexto, RaiaTexto, TransicaoTexto } from './texto-acessivel';
 export { projetar, chaveDoConjunto, lerConjunto, normalizar } from './expansao';
+export { CARTAO, percurso, raiasQueChamam, type Percurso } from './percurso';
 export type { ArestaVisivel, ClusterDeRaia, ConjuntoExpandido, GrafoVisivel } from './expansao';

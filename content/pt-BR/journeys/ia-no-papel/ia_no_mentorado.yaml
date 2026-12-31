@@ -3,7 +3,6 @@ id: ia_no_mentorado
 tipo: ia_no_papel
 nome: "IA no trabalho de quem está sendo mentorado"
 descricao: "Como a IA muda o aprendizado, o valor e os caminhos de quem está se desenvolvendo com mentoria."
-publico: false
 papel: mentorado
 verificado_em: '2026-12-12'
 tarefas:

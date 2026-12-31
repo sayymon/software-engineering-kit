@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - go
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -65,7 +65,7 @@ Biblioteca Go para CLIs com subcomandos aninhados, flags POSIX e geração autom
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** go
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

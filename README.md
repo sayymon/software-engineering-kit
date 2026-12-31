@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/imagens/marca/sek-logo-escuro.svg">
+  <img src="docs/imagens/marca/sek-logo-claro.svg" alt="SEK" width="320">
+</picture>
+
 # Software Engineering Kit
 
 **O que usar, quando usar e como evoluir: um mapa aberto para decisões de engenharia de software e de IA.**
@@ -13,6 +18,8 @@
 - **Escolher uma ferramenta.** Mais de 600 no [catálogo](https://sayymon.github.io/software-engineering-kit/pt-BR/catalog/), com quando usar, quando evitar, alternativas e preço com fonte e data.
 - **Estudar e planejar a carreira.** Fundamentos, [jornadas, competências](https://sayymon.github.io/software-engineering-kit/pt-BR/journeys/) e [certificações](https://sayymon.github.io/software-engineering-kit/pt-BR/certifications/).
 
+![Uma feature percorre o fluxo do kit, do pedido à entrega, e para em três decisões de uma pessoa](docs/imagens/fluxo-feature.gif)
+
 Tudo é ligado entre si: dá para ver as relações no [Ecossistema 3D](https://sayymon.github.io/software-engineering-kit/pt-BR/ecossistema/).
 
 ## Use no seu agente de IA
@@ -24,6 +31,12 @@ claude mcp add sek-mcp -- npx -y sek-mcp
 ```
 
 Depois, peça: "me guie nesta feature pelo Software Engineering Kit".
+
+## Como funciona por dentro
+
+[![Contêineres do kit: o agente, o plugin e o sek-mcp na sua máquina; conteúdo, build, release e site no GitHub](docs/imagens/c4/conteineres.svg)](docs/arquitetura/diagramas-c4.md)
+
+Os [quatro diagramas C4](docs/arquitetura/diagramas-c4.md) mostram o contexto, os contêineres, o `sek-mcp` por dentro e o plugin em uso.
 
 ## In English
 

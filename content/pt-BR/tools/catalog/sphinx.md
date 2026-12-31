@@ -26,7 +26,7 @@ plataformas:
 linguagens:
   - python
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -68,7 +68,7 @@ Gerador de documentação técnica com referência cruzada, índice, domínio de
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, web, linux, macos, windows
 - **Linguagens:** python
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, desenvolvimento-software
 ## Restrições e Especificações
 - Estrutura e extensão precisam de dono

@@ -29,7 +29,11 @@ flowchart LR
     feat_orq_c16[["<small><b>feat_orq_c16</b></small><br/>Implantação"]]
     feat_orq_c17[["<small><b>feat_orq_c17</b></small><br/>Liberação e comunicação aos stakeholders"]]
     feat_orq_c18[["<small><b>feat_orq_c18</b></small><br/>Validação em produção e monitoramento"]]
+    feat_orq_g1{"<small><b>feat_orq_g1</b></small><br/>As metas foram<br/>atingidas?"}
     feat_orq_e1(["<small><b>feat_orq_e1</b></small><br/>Feature validada em produção<br/><i>retorno: feature_validada</i>"])
+    feat_orq_e6(["<small><b>feat_orq_e6</b></small><br/>Meta parcial, iterar numa demanda nova<br/><i>retorno: iterar</i>"])
+    feat_orq_e7(["<small><b>feat_orq_e7</b></small><br/>Pivotada, começar pelo entendimento<br/><i>retorno: pivotada</i>"])
+    feat_orq_e8(["<small><b>feat_orq_e8</b></small><br/>Encerrada, tirar do produto<br/><i>retorno: encerrada</i>"])
   end
   feat_orq_s0 --> feat_orq_c1
   feat_orq_c1 -->|"necessidade_entendida"| feat_orq_c2
@@ -60,6 +64,7 @@ flowchart LR
   feat_orq_c12 -->|"nao_aplicavel"| feat_orq_c13
   feat_orq_c12 -->|"reprovado"| feat_orq_c19
   feat_orq_c13 -->|"aprovado"| feat_orq_c14
+  feat_orq_c13 -->|"aprovado_com_risco_aceito"| feat_orq_c14
   feat_orq_c13 -->|"reprovado"| feat_orq_c19
   feat_orq_c14 -->|"aprovado_pelo_humano"| feat_orq_c15
   feat_orq_c14 -->|"ajustes_solicitados"| feat_orq_c19
@@ -68,10 +73,16 @@ flowchart LR
   feat_orq_c16 -->|"implantado"| feat_orq_c17
   feat_orq_c16 -->|"implantacao_revertida"| feat_orq_c19
   feat_orq_c17 -->|"liberado"| feat_orq_c18
-  feat_orq_c18 -->|"feature_validada"| feat_orq_e1
+  feat_orq_c18 -->|"mudanca_validada"| feat_orq_g1
   feat_orq_c18 -->|"incidente_acionado"| feat_orq_c19
+  feat_orq_g1 -->|"sim, metas atingidas"| feat_orq_e1
+  feat_orq_g1 -->|"em parte, e a hipótese se mantém: iterar"| feat_orq_e6
+  feat_orq_g1 -->|"não, mas o problema continua: pivotar"| feat_orq_e7
+  feat_orq_g1 -->|"não, e o problema não vale o custo: encerrar"| feat_orq_e8
   z_LIG_feat_orq_e4_0{{"<b>Feature pede spike</b><br/>demanda: Spike e prova de conceito<br/>nó: spk_orq_s0"}}
+  z_LIG_feat_orq_e8_0{{"<b>Feature encerrada vira descontinuação</b><br/>demanda: Descontinuação e deprecação<br/>nó: dsc_orq_s0"}}
   feat_orq_e4 -.->|"aciona"| z_LIG_feat_orq_e4_0
+  feat_orq_e8 -.->|"aciona"| z_LIG_feat_orq_e8_0
   classDef z_R_0 fill:#607D8B,stroke:#3A4B53,stroke-width:1px,color:#000000
   classDef z_R_1 fill:#332288,stroke:#1F1452,stroke-width:1px,color:#FFFFFF
   classDef z_R_2 fill:#117733,stroke:#0A471F,stroke-width:1px,color:#FFFFFF
@@ -162,6 +173,7 @@ flowchart LR
   class feat_orq_c16 z_C_0_17
   class feat_orq_c17 z_C_0_18
   class feat_orq_c18 z_C_0_19
-  class feat_orq_s0,feat_orq_e2,feat_orq_e3,feat_orq_e4,feat_orq_e5,feat_orq_e1 z_R_0
-  class z_LIG_feat_orq_e4_0 ponte
+  class feat_orq_s0,feat_orq_e2,feat_orq_e3,feat_orq_e4,feat_orq_e5,feat_orq_g1,feat_orq_e1,feat_orq_e6,feat_orq_e7,feat_orq_e8 z_R_0
+  class feat_orq_g1 gw
+  class z_LIG_feat_orq_e4_0,z_LIG_feat_orq_e8_0 ponte
   style z_SG_feat_orq fill:#E7ECEE,stroke:#607D8B,stroke-width:3px,color:#000000

@@ -17,27 +17,7 @@ quando_usar:
 quando_evitar:
   - Dados sensíveis que não devem ser copiados entre contextos
   - Estados que mudam com tanta frequência que a replicação custa mais que a consulta
-status: revisado
-publico: false
-fontes:
-  - id: fowler_event_driven
-    tipo: artigo
-    titulo: What do you mean by "Event-Driven"? (Martin Fowler)
-    link: https://martinfowler.com/articles/201701-event-driven.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_patterns_index
-    tipo: artigo
-    titulo: Cloud design patterns (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
+status: rascunho
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"
@@ -50,6 +30,13 @@ tradeoffs:
 consequencias:
   - Cada consumidor precisa tratar eventos fora de ordem e duplicados
   - Mudança de esquema do evento afeta todas as cópias
+sinais:
+  compensa:
+    - "O consumidor chama a origem a cada evento para buscar detalhes"
+    - "A origem fora do ar para o consumidor"
+  nao_compensa:
+    - "O dado muda muito e a cópia vive velha"
+    - "O dado é sensível e não deveria ser espalhado"
 padroes:
   - "[[arquitetura_orientada_a_eventos|Arquitetura Orientada a Eventos]]"
   - "[[claim_check|Claim Check]]"

@@ -25,7 +25,7 @@ plataformas:
 linguagens:
   - go
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -69,7 +69,7 @@ Linguagem compilada de código aberto apoiada pelo [[google|Google]] e mantida p
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** go
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

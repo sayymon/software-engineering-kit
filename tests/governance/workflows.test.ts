@@ -102,15 +102,15 @@ describe('workflows', () => {
     expect(wf.jobs.rotina.permissions).toEqual({ contents: 'write', 'pull-requests': 'write', issues: 'write', actions: 'write' });
   });
 
-  it('grants write scopes only to the release, deploy and npm publish jobs', () => {
+  it('grants write scopes only to the release, deploy, npm and registry publish jobs', () => {
     const wf = load('release.yml');
     for (const [id, job] of Object.entries(wf.jobs)) {
       const p = job.permissions ?? {};
-      expect(Object.values(p).includes('write'), id).toBe(id === 'release' || id === 'deploy-pages' || id === 'publish-mcp');
+      expect(Object.values(p).includes('write'), id).toBe(['release', 'deploy-pages', 'publish-mcp', 'publish-registry'].includes(id));
       if (id === 'release') expect(p.contents).toBe('write');
       if (id === 'deploy-pages') expect(p.pages).toBe('write');
       // Trusted publishing to npm: only the OIDC token, the repository stays read-only.
-      if (id === 'publish-mcp') expect(p).toEqual({ contents: 'read', 'id-token': 'write' });
+      if (id === 'publish-mcp' || id === 'publish-registry') expect(p).toEqual({ contents: 'read', 'id-token': 'write' });
     }
   });
 
@@ -132,6 +132,23 @@ describe('workflows', () => {
     // While mcp/package.json is private, every step after the check is skipped.
     const depois = job.steps?.slice((job.steps?.findIndex((s) => s.id === 'pacote') ?? 0) + 1) ?? [];
     for (const s of depois) expect(s.if, s.run ?? s.uses).toBe("steps.pacote.outputs.publicar == 'sim'");
+  });
+
+  it('lists sek-mcp in the official MCP registry after npm, with a verified binary, and nothing waits for it', () => {
+    const wf = load('release.yml');
+    const job = wf.jobs['publish-registry'];
+    expect(job.needs).toBe('publish-mcp');
+    expect(job.if).toContain("!contains(github.ref_name, '-')");
+    for (const [id, outro] of Object.entries(wf.jobs)) expect([outro.needs].flat(), id).not.toContain('publish-registry');
+    const passos = job.steps?.map((s) => s.run ?? '') ?? [];
+    const verifica = passos.findIndex((r) => r.includes('cosign verify-blob'));
+    const publica = passos.findIndex((r) => r.includes('mcp-publisher publish'));
+    expect(verifica).toBeGreaterThan(-1);
+    expect(publica).toBeGreaterThan(verifica);
+    // The signature is checked before the binary leaves the archive, and the version is never "latest".
+    expect(passos[verifica].indexOf('cosign verify-blob')).toBeLessThan(passos[verifica].indexOf('tar xzf'));
+    expect(raw('release.yml')).toMatch(/MCP_PUBLISHER_VERSION: v\d+\.\d+\.\d+/);
+    expect(passos[publica]).toContain('login github-oidc');
   });
 
   it('attaches the sek-mcp content assets and SBOM to the release', () => {

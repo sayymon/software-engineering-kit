@@ -4,6 +4,8 @@ tipo: stack
 nome: Pipeline de dados batch
 descricao: Fluxo que extrai dados de fontes, carrega em um armazém ou lakehouse e transforma por SQL versionado, com orquestração agendada, testes de qualidade e camada de BI para consumo.
 fonte_ids:
+  - azure_big_data_style
+  - sre_workbook_pipelines_de_dados
   - dbt_modern_data_stack
 exemplo: Um pipeline diário que ingere pedidos e eventos, modela tabelas de negócio no warehouse e alimenta um painel de resultados.
 quando_usar:
@@ -12,7 +14,6 @@ quando_usar:
 quando_evitar:
   - Dados que precisam reagir em segundos pedem processamento em streaming.
 status: rascunho
-publico: false
 fontes:
   - id: dbt_modern_data_stack
     tipo: artigo
@@ -21,14 +22,16 @@ fontes:
     status_revisao: revisada
     proxima_revisao: 2027-11-23
 categorias:
-  - "[[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]"
+  - "[[orquestracao_pipelines_dados|Orquestração de pipelines de dados]]"
+  - "[[ingestao_integracao_dados|Ingestão e integração de dados]]"
+  - "[[transformacao_dados|Transformação de dados]]"
+  - "[[qualidade_observabilidade_dados|Qualidade e observabilidade de dados]]"
+  - "[[catalogo_metadados_linhagem|Catálogo, metadados e linhagem]]"
   - "[[warehouse_lakehouse|Data warehouse e lakehouse]]"
   - "[[objetos_cdn|Armazenamento de objetos]]"
-  - "[[cdn_distribuicao_conteudo|CDN]]"
   - "[[frameworks_analise_dados|Frameworks de análise de dados]]"
   - "[[bi_dashboards|BI e dashboards]]"
   - "[[captura_mudancas_event_store|Captura de mudanças (CDC)]]"
-  - "[[event_store|Event store]]"
   - "[[observabilidade_apm|Observabilidade e APM]]"
   - "[[infraestrutura_como_codigo|Infraestrutura como código]]"
 aliases:
@@ -41,23 +44,66 @@ linguagens:
   - sql
 slots:
   - id: orquestracao
-    papel: Orquestração e transformação
-    categoria: "[[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]"
-    obrigatorio: true
+    papel: Orquestração
+    categoria: "[[orquestracao_pipelines_dados|Orquestração de pipelines de dados]]"
+    necessario: quando
+    quando: "Há mais de uma etapa com dependência, ou é preciso reprocessar um período. Um agendamento simples atende a um passo só."
+    padroes:
+      - "[[retry_backoff_exponencial|Retry]]"
     maisBarata:
       - tabela:apache-airflow
       - tabela:dagster
     custoBeneficio:
-      - "[[dbt_core|dbt Core]]"
+      - tabela:prefect
+      - tabela:kestra
+    qualidadeMaxima: []
+    lacuna: "qualidadeMaxima: nenhum orquestrador do kit tem critério verificado para esta faixa."
+  - id: ingestao
+    papel: Ingestão por conectores
+    categoria: "[[ingestao_integracao_dados|Ingestão e integração de dados]]"
+    necessario: quando
+    quando: "As fontes são muitas ou têm conector pronto. Uma ou duas fontes cabem em código próprio."
+    maisBarata:
+      - tabela:meltano
+    custoBeneficio:
       - "[[airbyte|Airbyte]]"
     qualidadeMaxima:
       - tabela:fivetran
-      - tabela:databricks
     lacuna: ""
+  - id: transformacao
+    papel: Transformação em SQL versionado
+    categoria: "[[transformacao_dados|Transformação de dados]]"
+    necessario: sempre
+    maisBarata:
+      - "[[dbt_core|dbt Core]]"
+    custoBeneficio: []
+    qualidadeMaxima: []
+    lacuna: "custoBeneficio e qualidadeMaxima: o kit tem uma só ferramenta nesta categoria."
+  - id: qualidade
+    papel: Testes e observabilidade de dados
+    categoria: "[[qualidade_observabilidade_dados|Qualidade e observabilidade de dados]]"
+    necessario: sempre
+    maisBarata:
+      - tabela:great-expectations
+    custoBeneficio:
+      - "[[soda|Soda]]"
+    qualidadeMaxima: []
+    lacuna: "qualidadeMaxima: nenhuma ferramenta do kit tem critério verificado para esta faixa."
+  - id: catalogo
+    papel: Catálogo e linhagem
+    categoria: "[[catalogo_metadados_linhagem|Catálogo, metadados e linhagem]]"
+    necessario: quando
+    quando: "Mais de um time usa os dados, ou é preciso provar de onde veio um número."
+    maisBarata:
+      - "[[openmetadata|OpenMetadata]]"
+      - tabela:datahub
+    custoBeneficio: []
+    qualidadeMaxima: []
+    lacuna: "custoBeneficio e qualidadeMaxima: o kit ainda não tem catálogo gerenciado."
   - id: warehouse
     papel: Armazém de dados
     categoria: "[[warehouse_lakehouse|Data warehouse e lakehouse]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[clickhouse|ClickHouse]]"
       - tabela:duckdb
@@ -69,19 +115,21 @@ slots:
     lacuna: ""
   - id: storage
     papel: Armazenamento de arquivos brutos
-    categoria: "[[objetos_cdn|Armazenamento de objetos e CDN]]"
-    obrigatorio: true
+    categoria: "[[objetos_cdn|Armazenamento de objetos]]"
+    necessario: quando
+    quando: "Os arquivos brutos precisam ser guardados para reprocessar ou auditar."
     maisBarata:
       - "[[cloudflare_r2|Cloudflare R2]]"
       - tabela:minio
     custoBeneficio:
       - "[[amazon_s3|Amazon S3 (ferramenta)]]"
     qualidadeMaxima: []
-    lacuna: "qualidadeMaxima: a camada de CDN não se aplica a arquivos brutos, e o armazenamento de objetos já cobre a durabilidade necessária."
+    lacuna: "qualidadeMaxima: o armazenamento de objetos das outras faixas já cobre a durabilidade necessária."
   - id: analise
     papel: Análise e transformação em código
     categoria: "[[frameworks_analise_dados|Frameworks de análise de dados]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Parte da transformação não cabe em SQL, como estatística ou preparo para modelo."
     maisBarata:
       - "[[pandas|pandas]]"
     custoBeneficio:
@@ -92,7 +140,8 @@ slots:
   - id: bi
     papel: Painéis e BI
     categoria: "[[bi_dashboards|BI e dashboards]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Pessoas consomem os dados em painéis. Se o destino é outro sistema, este papel sai."
     maisBarata:
       - "[[metabase|Metabase]]"
     custoBeneficio:
@@ -104,7 +153,10 @@ slots:
   - id: cdc
     papel: Captura de mudanças de bancos
     categoria: "[[captura_mudancas_event_store|Captura de mudanças e event store]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "A carga por data de alteração perde exclusões ou pesa no banco de origem."
+    padroes:
+      - "[[change_data_capture|Change Data Capture]]"
     maisBarata:
       - "[[debezium|Debezium]]"
     custoBeneficio:
@@ -115,7 +167,7 @@ slots:
   - id: obs
     papel: Observabilidade do pipeline
     categoria: "[[observabilidade_apm|Observabilidade e APM]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[opentelemetry|OpenTelemetry]]"
     custoBeneficio:
@@ -126,7 +178,8 @@ slots:
   - id: iac
     papel: Infraestrutura como código
     categoria: "[[infraestrutura_como_codigo|Infraestrutura como código]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O ambiente precisa ser recriado, ou há mais de um."
     maisBarata:
       - "[[opentofu|OpenTofu]]"
     custoBeneficio:
@@ -154,6 +207,7 @@ condicoes:
       - Time sem quem opere o orquestrador e os conectores.
     preferir:
       - "[[automacao_integracoes|Automação e integrações orquestradas]]"
+    porque: "A ferramenta de automação já traz agenda, conectores e tela de acompanhamento."
   escala_volume:
     favorece:
       - Terabytes por dia com janelas de processamento previsíveis.
@@ -161,13 +215,14 @@ condicoes:
       - Volume baixo, em que uma planilha ou um banco relacional bastam.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "Um banco comum guarda e consulta pouco dado, sem outra peça para cuidar."
   orcamento:
     favorece:
       - Armazéns que cobram por consulta mantêm custo proporcional ao uso.
     contra:
       - Consultas sem limite de custo em tabelas grandes.
-    preferir:
-      - "[[automacao_integracoes|Automação e integrações orquestradas]]"
+    preferir: []
+    semAlternativa: "Outra stack não limita a consulta. Defina um teto por consulta e por dia, e divida as tabelas por data."
   latencia:
     favorece:
       - Atualizações de horas ou de um dia atendem os consumidores.
@@ -175,13 +230,14 @@ condicoes:
       - Decisões que dependem de dados com segundos de atraso.
     preferir:
       - "[[pipeline_dados_streaming|Pipeline de dados em streaming]]"
+    porque: "O dado é tratado quando chega, sem esperar o próximo lote."
   compliance_dados:
     favorece:
       - Linhagem e catálogo documentam origem e uso dos dados.
     contra:
-      - Dados pessoais que exigem mascaramento e retenção por política.
+      - A stack não protege o dado pessoal sozinha. Mascarar, limitar o prazo e apagar as cópias são trabalho do time.
     preferir: []
-    semAlternativa: "Este eixo não aponta para outro arquétipo: a stack cobre o cenário sozinha."
+    semAlternativa: "Trocar de arquétipo não resolve: o cuidado com o dado pessoal é o mesmo em qualquer pipeline. A nota Privacidade no ciclo de vida do dado diz o que fazer em cada etapa."
   prazo_entrega:
     favorece:
       - Conectores prontos encurtam a ingestão de fontes comuns.
@@ -189,6 +245,7 @@ condicoes:
       - Fontes sem conector e sem API estável.
     preferir:
       - "[[automacao_integracoes|Automação e integrações orquestradas]]"
+    porque: "A automação lê arquivo, e-mail ou tela enquanto não há conector."
   lock_in:
     favorece:
       - Formatos abertos de tabela mantêm os dados portáveis.
@@ -362,7 +419,7 @@ checklist:
     verificacao: Cada tabela de negócio tem testes de unicidade, não nulidade e relacionamento, e a falha bloqueia a publicação.
     nivel: essencial
     slots:
-      - orquestracao
+      - qualidade
       - warehouse
     depende: []
   - id: dados.linhagem_documentada
@@ -371,7 +428,48 @@ checklist:
     verificacao: Cada tabela publicada mostra suas origens e consumidores num catálogo atualizado automaticamente.
     nivel: recomendado
     slots:
-      - orquestracao
+      - catalogo
+    depende: []
+  - id: dados.frescor_combinado
+    dominio: dados e migrações
+    titulo: Combinar o atraso máximo de cada tabela
+    verificacao: Cada tabela crítica tem um atraso máximo combinado com quem usa, e um alerta avisa quando passa.
+    nivel: essencial
+    slots:
+      - qualidade
+    depende: []
+  - id: dados.volume_esperado
+    dominio: dados e migrações
+    titulo: Avisar quando o volume sai do esperado
+    verificacao: Uma carga vazia ou fora da faixa histórica gera alerta para o dono do dado.
+    nivel: essencial
+    slots:
+      - qualidade
+    depende: []
+  - id: dados.mudanca_de_schema_detectada
+    dominio: dados e migrações
+    titulo: Detectar mudança de schema na origem
+    verificacao: Coluna removida, renomeada ou com outro tipo é percebida antes de o dado ser publicado.
+    nivel: essencial
+    slots:
+      - qualidade
+    depende: []
+  - id: dados.drift_de_distribuicao
+    dominio: dados e migrações
+    titulo: Vigiar a distribuição das colunas críticas
+    verificacao: Nulos, categorias novas e médias das colunas críticas são comparados com o histórico.
+    nivel: recomendado
+    slots:
+      - qualidade
+    depende: []
+  - id: dados.retencao_e_descarte
+    dominio: dados e migrações
+    titulo: Aplicar a retenção e o descarte
+    verificacao: Dado pessoal tem prazo definido, o descarte roda sozinho e um teste confirma que também saiu das cópias.
+    nivel: essencial
+    slots:
+      - warehouse
+      - storage
     depende: []
   - id: teste.piramide_de_testes
     dominio: testes e qualidade
@@ -479,7 +577,7 @@ ferramentas:
   - "[[opentofu|OpenTofu]]"
   - "[[terraform|Terraform]]"
   - "[[hcp_terraform|HCP Terraform]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

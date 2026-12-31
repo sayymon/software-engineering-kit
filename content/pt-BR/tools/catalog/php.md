@@ -25,7 +25,7 @@ plataformas:
 linguagens:
   - php
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -78,7 +78,7 @@ Linguagem de script server-side que roda grande parte da web, do [[wordpress|Wor
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** php
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

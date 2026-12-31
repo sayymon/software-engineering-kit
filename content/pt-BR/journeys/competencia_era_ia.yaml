@@ -2,7 +2,6 @@ id: competencia_era_ia
 tipo: competencia
 nome: "Era IA: meia-vida ~6 meses"
 descricao: Cultive aprender rápido, não memorizar. O que você sabe importa menos que quão rápido você reaprende.
-publico: false
 area: "Era IA: meia-vida ~6 meses"
 meiaVida: ~6 meses
 estudo: "Cultive aprender rápido, não memorizar. O que você sabe importa menos que quão rápido você reaprende. Estude pela necessidade, não pela moda: [[estudo_de_tecnologia|como estudar tecnologia sem esquecer]]."
@@ -23,3 +22,35 @@ itens:
     detalhe: Custo, caching semântico, observabilidade, drift
   - nome: MCP / tool-calling
     detalhe: Integração de agentes com sistemas externos
+niveis:
+  - nivel: fundamental
+    descricao: "Usa modelos no trabalho e confere o que eles entregam."
+    evidencias:
+      - "Escreve instruções com contexto, exemplos e critério de sucesso"
+      - "Aponta um erro do modelo e mostra como o encontrou"
+      - "Sabe que dado não pode sair para um modelo externo"
+  - nivel: intermediario
+    descricao: "Põe uma função com modelo em produção, com avaliação."
+    evidencias:
+      - "Mantém um conjunto de avaliação e roda a regressão a cada mudança"
+      - "Constrói uma busca com recuperação e mede a qualidade do que recupera"
+      - "Acompanha custo e latência por uso"
+  - nivel: avancado
+    descricao: "Desenha sistemas com agentes e responde por risco, custo e qualidade."
+    evidencias:
+      - "Define permissões, limites e pontos de aprovação humana de um agente"
+      - "Decide entre modelo, regra e código comum com medida"
+      - "Conduz a troca de modelo sem regressão"
+certificacoes:
+  - "[[aws_certified_ai_practitioner_aif_c01|AWS Certified AI Practitioner (AIF-C01)]]"
+  - "[[aws_certified_machine_learning_engineer_associate|AWS Certified Machine Learning Engineer Associate]]"
+  - "[[claude_academy_cursos_da_anthropic|Claude Academy (cursos da Anthropic)]]"
+  - "[[databricks_certified_generative_ai_engineer_associate|Databricks Certified Generative AI Engineer Associate]]"
+  - "[[databricks_certified_machine_learning_associate|Databricks Certified Machine Learning Associate]]"
+  - "[[deeplearning_ai_professional_certificates|DeepLearning.AI Professional Certificates]]"
+  - "[[google_generative_ai_leader|Google Generative AI Leader]]"
+  - "[[google_professional_machine_learning_engineer|Google Professional Machine Learning Engineer]]"
+  - "[[ibm_ai_engineering_professional_certificate|IBM AI Engineering Professional Certificate]]"
+  - "[[microsoft_azure_ai_apps_and_agents_developer_associate_ai_103|Microsoft Azure AI Apps and Agents Developer Associate (AI-103)]]"
+  - "[[microsoft_azure_ai_fundamentals_ai_901|Microsoft Azure AI Fundamentals (AI-901)]]"
+  - "[[nvidia_generative_ai_llm_associate_nca_genl|NVIDIA Generative AI LLM Associate (NCA-GENL)]]"

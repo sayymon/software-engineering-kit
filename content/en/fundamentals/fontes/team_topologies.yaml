@@ -1,0 +1,7 @@
+id: team_topologies
+tipo: fonte-guia
+source_hash: 706537a6a40deabe5dbec95ca540abfaa4fee7f152b6d7fa291189417f1d41ea
+nome: Team Topologies, key concepts
+descricao: Four types of team and three ways for them to interact.
+diferencial: Gives names to the dependencies between teams.
+uso_no_kit: Source for dependencies between teams.

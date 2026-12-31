@@ -1,0 +1,48 @@
+# Eixo de variantes: onde o defeito apareceu. Só faz sentido no bug.
+eixos_de_variante:
+- id: origem_do_defeito
+  nome: Onde o defeito apareceu
+  pergunta: O defeito já chegou a quem usa?
+  selecao: uma
+  opcoes:
+  - id: em_producao
+    nome: Em produção
+    descricao: Alguém que usa o sistema já pode ter sido afetado.
+    deltas:
+    - complementa: bug_rep_t1
+      item: artefato
+      texto: Horário, versão publicada e registros da falha
+      motivo: São as pistas que ligam o relato ao que o sistema registrou.
+      fontes: [tec_logs_e_rastreamento]
+    - precisa: bug_pre_t1
+      motivo: O defeito passou por todas as etapas, e uma delas pode melhorar.
+      fontes: [tec_escape_analysis]
+  - id: antes_de_publicar
+    nome: Antes de publicar
+    descricao: O time achou o defeito em desenvolvimento, em teste ou em homologação.
+    deltas:
+    - responde: bug_tri_g2
+      segue_por: bug_tri_g7
+      motivo: Ninguém que usa o sistema foi afetado.
+      fontes: [tec_matriz_severidade]
+    - responde: bug_tri_g8
+      segue_por: bug_tri_g3
+      motivo: A entrega ainda não foi publicada, então não há o que reverter.
+      fontes: [tec_rollback]
+    - responde: bug_tri_g3
+      segue_por: bug_tri_g5
+      motivo: A janela crítica protege o que está em produção.
+      fontes: [tec_calendario_eventos_criticos]
+    - responde: bug_tri_g5
+      segue_por: bug_tri_t7
+      motivo: Hotfix é para defeito já publicado.
+      fontes: [tec_hotfix]
+    - responde: bug_orq_g1
+      segue_por: bug_orq_c4
+      motivo: A correção segue o caminho normal, com regressão.
+      fontes: [tec_teste_regressao]
+    - muda: bug_pre_t1
+      item: passo
+      texto: Ver por que a etapa anterior não pegou o defeito
+      motivo: O defeito não escapou para produção, mas passou por alguma etapa.
+      fontes: [tec_escape_analysis]

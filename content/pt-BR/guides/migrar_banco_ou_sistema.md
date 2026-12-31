@@ -11,15 +11,9 @@ quando_usar:
 quando_evitar:
   - Quando o legado atende bem e o custo de migrar supera o benefício em um horizonte razoável.
 fonte_ids:
-  - fowler_strangler_fig
+  - fowler_strangler
   - fowler_evodb
 fontes:
-  - id: fowler_strangler_fig
-    tipo: artigo
-    titulo: Strangler Fig (Martin Fowler)
-    link: https://martinfowler.com/bliki/StranglerFigApplication.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
   - id: fowler_evodb
     tipo: artigo
     titulo: Evolutionary Database Design (Martin Fowler)
@@ -27,7 +21,6 @@ fontes:
     status_revisao: revisada
     proxima_revisao: 2027-11-23
 status: rascunho
-publico: false
 raias:
   - id: mgr_orq
     nome: Orquestração da migração

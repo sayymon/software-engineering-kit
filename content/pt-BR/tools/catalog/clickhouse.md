@@ -28,7 +28,7 @@ plataformas:
 linguagens:
   - sql
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -63,7 +63,7 @@ Banco colunar open source para análise em tempo real.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cloud, web, cli
 - **Linguagens:** sql
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

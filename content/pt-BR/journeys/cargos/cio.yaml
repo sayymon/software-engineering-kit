@@ -3,7 +3,6 @@ id: cio
 tipo: cargo
 nome: CIO (diretor de TI)
 descricao: Responde por TI corporativa, sistemas internos e infraestrutura do negócio.
-publico: false
 trilha: gestao_de_engenharia
 nomesDeMercado:
 - Diretor de tecnologia da informação

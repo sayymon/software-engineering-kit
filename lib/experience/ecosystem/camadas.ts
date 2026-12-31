@@ -22,11 +22,13 @@ export const CAMADA_DO_TIPO: Record<Tipo, Camada> = {
   benchmark: 'nucleo',
   funcionalidade: 'nucleo',
   padrao: 'nucleo',
+  antipadrao: 'nucleo',
   algoritmo: 'nucleo',
   'estrutura-de-dados': 'nucleo',
   stack: 'nucleo',
   'guia-pratico': 'nucleo',
   certificacao: 'nucleo',
+  formacao: 'nucleo',
   licenca: 'nucleo',
   hub: 'nucleo',
   demanda: 'nucleo',
@@ -86,6 +88,7 @@ export const GRUPO_DO_TIPO: Record<Tipo, Grupo> = {
   'categoria-ferramenta': 'catalogo',
   tecnica: 'fundamentos',
   padrao: 'fundamentos',
+  antipadrao: 'fundamentos',
   algoritmo: 'fundamentos',
   'estrutura-de-dados': 'fundamentos',
   licenca: 'fundamentos',
@@ -101,6 +104,7 @@ export const GRUPO_DO_TIPO: Record<Tipo, Grupo> = {
   ia_no_papel: 'aprendizado',
   etapa_de_selecao: 'aprendizado',
   certificacao: 'aprendizado',
+  formacao: 'aprendizado',
   hub: 'hubs',
 };
 
@@ -114,7 +118,7 @@ export const COR_DO_GRUPO: Record<Grupo, string> = {
   hubs: '#9aa3b2',
 };
 
-export type Forma = 'esfera' | 'cubo' | 'octaedro' | 'cone' | 'tetraedro' | 'anel' | 'dodecaedro' | 'icosaedro' | 'cilindro' | 'prisma';
+export type Forma = 'esfera' | 'cubo' | 'octaedro' | 'cone' | 'tetraedro' | 'anel' | 'dodecaedro' | 'icosaedro' | 'cilindro' | 'prisma' | 'capsula';
 
 /** Shape of each tipo. Within a visual group the tipos of the nucleo and fluxo layers never share a shape (checked by a test). */
 export const FORMA_DO_TIPO: Record<Tipo, Forma> = {
@@ -145,6 +149,7 @@ export const FORMA_DO_TIPO: Record<Tipo, Forma> = {
   'categoria-ferramenta': 'prisma',
   tecnica: 'cone',
   padrao: 'dodecaedro',
+  antipadrao: 'capsula',
   algoritmo: 'icosaedro',
   'estrutura-de-dados': 'cubo',
   licenca: 'cilindro',
@@ -159,6 +164,7 @@ export const FORMA_DO_TIPO: Record<Tipo, Forma> = {
   ia_no_papel: 'icosaedro',
   etapa_de_selecao: 'cubo',
   certificacao: 'dodecaedro',
+  formacao: 'cilindro',
   hub: 'anel',
 };
 

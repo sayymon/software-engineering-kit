@@ -35,20 +35,7 @@ fontes:
     link: https://aistudio.google.com/docs/prompting-strategies
     status_revisao: revisada
     proxima_revisao: 2027-11-23
-  - id: anthropic_define_success_evals
-    tipo: artigo
-    titulo: Define success criteria and build evaluations (Claude Platform Docs)
-    link: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: owasp_llm_top10
-    tipo: artigo
-    titulo: OWASP Top 10 for Large Language Model Applications
-    link: https://owasp.org/www-project-top-10-for-large-language-model-applications/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 status: rascunho
-publico: false
 raias:
   - id: prm_orq
     nome: Orquestração do prompt

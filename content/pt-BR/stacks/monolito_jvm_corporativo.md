@@ -4,6 +4,8 @@ tipo: stack
 nome: Monólito JVM corporativo
 descricao: Monólito corporativo sobre a JVM em Java ou Kotlin, com domínio transacional em camadas, ORM maduro sobre banco relacional, log estruturado e integração com o ecossistema corporativo, empacotado em um único artefato implantável.
 fonte_ids:
+  - fowler_layering
+  - fowler_monolith_first
   - spring_boot_sql
   - maven_welcome
   - junit5_user_guide
@@ -17,14 +19,7 @@ quando_evitar:
   - Time sem experiência em JVM ou que já vive em outra linguagem.
   - Escala a partir de zero sensível ao tempo de partida, em que a comparação com a stack serverless decide a escolha.
 status: rascunho
-publico: false
 fontes:
-  - id: spring_boot_sql
-    tipo: artigo
-    titulo: SQL Databases (Spring Boot Reference)
-    link: https://docs.spring.io/spring-boot/reference/data/sql.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-27
   - id: maven_welcome
     tipo: artigo
     titulo: Welcome to Apache Maven (Apache Maven Project)
@@ -66,7 +61,7 @@ slots:
   - id: backend
     papel: Framework de backend
     categoria: "[[frameworks_backend|Frameworks de backend]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[vertx|Eclipse Vert.x]]"
     custoBeneficio:
@@ -76,7 +71,7 @@ slots:
   - id: banco
     papel: Banco relacional
     categoria: "[[banco_relacional|Banco relacional]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[postgresql|PostgreSQL]]"
     custoBeneficio: []
@@ -85,7 +80,8 @@ slots:
   - id: orm
     papel: Mapeamento objeto-relacional
     categoria: "[[orm_acesso_dados|ORM e acesso a dados]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O domínio tem muitas entidades e relações. Consultas simples ficam em SQL direto."
     maisBarata: []
     custoBeneficio: []
     qualidadeMaxima:
@@ -94,7 +90,7 @@ slots:
   - id: testes
     papel: Testes automatizados
     categoria: "[[frameworks_testes|Frameworks de testes]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[junit5|JUnit 5]]"
     custoBeneficio: []
@@ -103,7 +99,7 @@ slots:
   - id: build
     papel: Build e dependências
     categoria: "[[build_lint_formatacao|Build, lint e formatação]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata: []
     custoBeneficio:
       - "[[maven|Maven]]"
@@ -113,7 +109,8 @@ slots:
   - id: serializacao
     papel: Serialização de JSON
     categoria: "[[validacao_schemas|Validação e schemas]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O sistema expõe ou consome JSON."
     maisBarata: []
     custoBeneficio:
       - "[[jackson|Jackson]]"
@@ -122,7 +119,8 @@ slots:
   - id: http
     papel: Cliente HTTP para integrações
     categoria: "[[clientes_http_api|Clientes HTTP e API]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "O sistema chama serviços de outros times ou empresas."
     maisBarata: []
     custoBeneficio: []
     qualidadeMaxima:
@@ -131,7 +129,7 @@ slots:
   - id: logs
     papel: Logs estruturados
     categoria: "[[logs_estruturados|Logs estruturados]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata: []
     custoBeneficio:
       - "[[logback|Logback]]"
@@ -140,7 +138,10 @@ slots:
   - id: cache
     papel: Cache e sessões
     categoria: "[[chave_valor_cache|Chave-valor e cache]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "A mesma leitura pesa no banco, ou a sessão precisa ser vista por mais de uma instância."
+    padroes:
+      - "[[cache_aside|Cache-aside]]"
     maisBarata:
       - "[[redis|Redis]]"
     custoBeneficio: []
@@ -149,7 +150,8 @@ slots:
   - id: identidade
     papel: Identidade e acesso
     categoria: "[[autenticacao_identidade|Autenticação e identidade]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "O sistema controla o próprio acesso. Se a empresa já tem um provedor de identidade, use o dela."
     maisBarata:
       - "[[keycloak|Keycloak]]"
     custoBeneficio: []
@@ -158,7 +160,8 @@ slots:
   - id: proxy
     papel: Proxy reverso e borda
     categoria: "[[gateway_api_service_mesh|Gateway de API e service mesh]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Há mais de uma instância, ou é preciso cuidar de TLS e limites fora da aplicação."
     maisBarata:
       - "[[nginx|NGINX]]"
       - "[[traefik|Traefik]]"
@@ -168,7 +171,7 @@ slots:
   - id: obs
     papel: Observabilidade e erros
     categoria: "[[observabilidade_apm|Observabilidade e APM]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[opentelemetry|OpenTelemetry]]"
     custoBeneficio: []
@@ -177,7 +180,7 @@ slots:
   - id: cicd
     papel: Pipeline de entrega
     categoria: "[[ci_cd_deploy|CI-CD e deploy]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[jenkins|Jenkins]]"
     custoBeneficio:
@@ -187,7 +190,8 @@ slots:
   - id: containers
     papel: Empacotamento e execução
     categoria: "[[containers_orquestracao|Containers e orquestração]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O ambiente de produção roda contêineres. Um servidor de aplicação já operado pela empresa também serve."
     maisBarata: []
     custoBeneficio:
       - "[[docker_desktop|Docker Desktop]]"
@@ -214,6 +218,7 @@ condicoes:
       - Time sem experiência em JVM, que pagará o imposto de aprendizado da plataforma.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "O time usa a linguagem que já conhece."
   escala_volume:
     favorece:
       - Carga previsível atendida por escala vertical e por réplicas do mesmo processo.
@@ -221,6 +226,7 @@ condicoes:
       - Escalabilidade horizontal extrema com orçamento de memória apertado por instância.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "Cada função sobe com pouca memória e só quando é chamada."
   orcamento:
     favorece:
       - Pilha open-source sem licença por nó e mercado de pessoas contratáveis reduzem o custo da equipe.
@@ -228,6 +234,7 @@ condicoes:
       - Orçamento de memória que não comporta o heap de centenas de MB por réplica.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "Há opções que rodam com bem menos memória por cópia."
   latencia:
     favorece:
       - Chamadas entre módulos em memória e JIT aquecido mantêm a latência baixa em regime contínuo.
@@ -235,6 +242,7 @@ condicoes:
       - Aquecimento de instâncias novas da JVM em dezenas de segundos penaliza a escala abrupta.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "As funções sobem mais rápido quando o uso cresce de repente."
   compliance_dados:
     favorece:
       - Um único banco e um único processo simplificam controles de acesso, auditoria e retenção fiscal.
@@ -242,6 +250,7 @@ condicoes:
       - Isolamento por regulação entre domínios, que pede fronteiras físicas.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "Cada domínio vira um serviço, com banco e acesso próprios."
   prazo_entrega:
     favorece:
       - Convenções maduras do framework e mercado de pessoas contratáveis aceleram as primeiras entregas.
@@ -249,6 +258,7 @@ condicoes:
       - Prazo curto com time que precisaria aprender a JVM do zero.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "O time começa na linguagem que já conhece."
   lock_in:
     favorece:
       - Padrões abertos de Java e Jakarta, SQL e HTTP mantêm a portabilidade entre provedores e runtimes.
@@ -523,7 +533,7 @@ ferramentas:
   - "[[github_actions|GitHub Actions]]"
   - "[[docker_desktop|Docker Desktop]]"
   - "[[kubernetes|Kubernetes]]"
-dataVerificacao: 2026-11-27
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

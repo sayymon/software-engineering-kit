@@ -12,22 +12,8 @@ quando_evitar:
   - Quando a tarefa é descartável, de uso único e sem risco, e uma conferência manual rápida resolve.
 fonte_ids:
   - anthropic_define_success_evals
-  - anthropic_building_effective_agents
-fontes:
-  - id: anthropic_define_success_evals
-    tipo: artigo
-    titulo: Define success criteria and build evaluations (Claude Platform Docs)
-    link: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: anthropic_building_effective_agents
-    tipo: artigo
-    titulo: Building effective agents (Anthropic)
-    link: https://www.anthropic.com/engineering/building-effective-agents
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
+  - anthropic_agents
 status: rascunho
-publico: false
 raias:
   - id: evl_orq
     nome: Orquestração da avaliação
@@ -414,7 +400,7 @@ passos:
   - id: prep.conjunto_de_casos
     titulo: Montar o conjunto de casos com respostas de referência
     descricao: Reunir casos reais anonimizados, incluindo casos difíceis, raros e adversariais, com a resposta de referência ou a regra de correção.
-    verificacao: O conjunto tem casos por tipo, ao menos cinquenta no total, e uma parte é reservada e não é usada para ajustar prompts.
+    verificacao: O conjunto tem casos por tipo, em número suficiente para a precisão da decisão (veja [[tec_evals|Evals de IA]]), e uma parte é reservada e não é usada para ajustar prompts.
     depende:
       - ctx.riscos_a_medir
   - id: exec.metricas_e_corretores

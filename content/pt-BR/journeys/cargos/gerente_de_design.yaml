@@ -3,7 +3,6 @@ id: gerente_de_design
 tipo: cargo
 nome: Gerente de design de produto
 descricao: Lidera designers e a qualidade de design de uma área.
-publico: false
 trilha: design
 nomesDeMercado:
 - Gerente de design de produto

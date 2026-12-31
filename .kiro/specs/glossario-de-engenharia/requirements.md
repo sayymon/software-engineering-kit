@@ -1,6 +1,6 @@
 # Requirements: glossário de engenharia
 
-Estado: rascunho.
+Estado: concluída em 2026-12-29. Página, API, notas, busca, rótulos com link, dica do painel, primeira menção no texto e catraca de siglas.
 
 Aberta em 2026-12-04 a partir da avaliação holística por papel (`docs/registros/reviews/avaliacao-holistica-por-papel.md`), problema 6 da tabela "Problemas que se repetem" e item 8 da "Direção do dono". Escrita pelo agente Dev, no lugar do dev júnior da avaliação.
 

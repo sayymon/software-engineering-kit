@@ -20,4 +20,5 @@ Hub dos guias práticos do kit. Um guia prático é uma tarefa comum de engenhar
 ## Relacionamentos
 - **Mapas:** [[hub_stacks|Mapa de Stacks de Engenharia]], [[hub_tools|Mapa de Ferramentas de Engenharia]], [[hub_ai_tools|Mapa de Ferramentas de IA]], [[hub_patterns|Mapa de Padrões de Engenharia]]
 - **Fundamentos:** [[hub_fundamentals|Mapa de Fundamentos de Engenharia]]
+- **Carreira:** [[hub_journeys|Mapa de Jornadas e Competências]]
 - **Área:** Engenharia de Software

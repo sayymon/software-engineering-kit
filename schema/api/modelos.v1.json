@@ -1,0 +1,333 @@
+{
+  "title": "api/ai/modelos.json v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "locale": {
+      "type": "string",
+      "enum": [
+        "pt-BR",
+        "en"
+      ]
+    },
+    "modelos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "empresa": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "nome": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "nome",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estado": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "preco": {
+            "type": "object",
+            "properties": {
+              "entradaUSD": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "saidaUSD": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "cacheUSD": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "fonte": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "data": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "entradaUSD",
+              "saidaUSD",
+              "cacheUSD",
+              "fonte",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          "contextoTokens": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "saidaMaxTokens": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "modalidades": {
+            "type": "object",
+            "properties": {
+              "entrada": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "saida": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "entrada",
+              "saida"
+            ],
+            "additionalProperties": false
+          },
+          "disponibilidade": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "licenca": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "casosDeUso": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "resultados": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "benchmark": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "nome": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "nome",
+                    "url"
+                  ],
+                  "additionalProperties": false
+                },
+                "casosDeUso": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "valor": {
+                  "type": "number"
+                },
+                "unidade": {
+                  "type": "string"
+                },
+                "origem": {
+                  "type": "string",
+                  "enum": [
+                    "independente",
+                    "fornecedor",
+                    "nao-verificado"
+                  ]
+                },
+                "quemMediu": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "configuracao": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "erroPadrao": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "medidoEm": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "fonte": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "data": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "benchmark",
+                "casosDeUso",
+                "valor",
+                "unidade",
+                "origem",
+                "quemMediu",
+                "configuracao",
+                "erroPadrao",
+                "medidoEm",
+                "fonte",
+                "data"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "latencia": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provedor": {
+                  "type": "string"
+                },
+                "ttftMs": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "tokensPorSegundo": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "percentil": {
+                  "type": "string"
+                },
+                "metodo": {
+                  "type": "string"
+                },
+                "quemMediu": {
+                  "type": "string"
+                },
+                "licenca": {
+                  "type": "string"
+                },
+                "fonte": {
+                  "type": "string"
+                },
+                "data": {
+                  "type": "string"
+                },
+                "vencida": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "provedor",
+                "ttftMs",
+                "tokensPorSegundo",
+                "percentil",
+                "metodo",
+                "quemMediu",
+                "licenca",
+                "fonte",
+                "data",
+                "vencida"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "nome",
+          "url",
+          "empresa",
+          "estado",
+          "preco",
+          "contextoTokens",
+          "saidaMaxTokens",
+          "modalidades",
+          "disponibilidade",
+          "licenca",
+          "casosDeUso",
+          "resultados",
+          "latencia"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "locale",
+    "modelos"
+  ],
+  "additionalProperties": false
+}

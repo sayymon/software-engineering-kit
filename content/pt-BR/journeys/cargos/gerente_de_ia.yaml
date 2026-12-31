@@ -3,7 +3,6 @@ id: gerente_de_ia
 tipo: cargo
 nome: Gerente de IA ou de engenharia de ML
 descricao: Lidera times de ML ou IA.
-publico: false
 trilha: ia
 nomesDeMercado:
 - Gerente de IA ou de engenharia de ML

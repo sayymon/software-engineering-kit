@@ -27,7 +27,7 @@ linguagens:
   - javascript
   - typescript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -63,7 +63,7 @@ Runner de testes rápido compatível com [[jest|Jest]], sobre Vite.
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** javascript, typescript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

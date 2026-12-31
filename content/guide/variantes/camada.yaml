@@ -1,0 +1,350 @@
+# Eixo de variantes: camada ou plataforma. Aceita várias opções na mesma demanda (por exemplo, back e mobile).
+eixos_de_variante:
+- id: camada
+  nome: Camada ou plataforma
+  pergunta: Onde a mudança acontece?
+  selecao: varias
+  opcoes:
+  - id: front
+    nome: Front
+    descricao: Tela ou componente que a pessoa usuária vê no navegador.
+    deltas:
+    - responde: feat_spc_g3
+      segue_por: feat_spc_t6
+      motivo: A mudança é na interface.
+      fontes: [tec_prototipacao]
+    - responde: com_e2e_g1
+      segue_por: com_e2e_t1
+      motivo: Mudar a tela afeta a jornada de quem usa.
+      fontes: [tec_prototipacao]
+    - complementa: feat_spc_t6
+      item: artefato
+      texto: 'Estados da tela: vazio, carregando, erro e sucesso'
+      motivo: São os estados que costumam faltar.
+      fontes: [tec_prototipacao]
+    - remove: feat_spc_t3
+      segue_por: feat_spc_t4
+      no_lugar:
+      - artefato: mapa_de_contextos
+        texto: O mapa de contextos que o serviço já tem
+      motivo: A regra de negócio fica no serviço e não muda.
+      fontes: [tec_ddd_estrategico]
+    - complementa: [com_val_t1, com_e2e_t1]
+      item: tecnica
+      texto: Teste de componente e de acessibilidade
+      motivo: O risco está no uso da tela.
+      fontes: [tec_teste_de_acessibilidade]
+    - complementa: bug_rep_t1
+      item: artefato
+      texto: Navegador, tamanho da tela e gravação do defeito
+      motivo: O mesmo código se comporta diferente em cada navegador.
+      fontes: [tec_reproducao_minima]
+    - complementa: bug_cor_t2
+      item: tecnica
+      texto: Teste de componente que falha com o defeito
+      motivo: O defeito volta quando a tela muda.
+      fontes: [tec_teste_regressao]
+    - complementa: dvt_pla_t1
+      item: tecnica
+      texto: Comparação visual das telas antes e depois
+      motivo: O teste de código não percebe uma tela que mudou de aparência.
+      fontes: [tec_teste_regressao]
+    - complementa: inc_mit_t2
+      item: tecnica
+      texto: Conferir a versão que as pessoas recebem, sem o cache
+      motivo: A tela antiga pode continuar guardada no navegador.
+      fontes: [responder_incidente]
+    - complementa: tqa_est_t1
+      item: tecnica
+      texto: Navegadores, tamanhos de tela e acessibilidade sem teste
+      motivo: O teste de código não percebe uma tela que ninguém consegue usar.
+      fontes: [tec_teste_de_acessibilidade]
+    - complementa: dsc_avi_t1
+      item: artefato
+      texto: Aviso na própria tela, com o caminho novo
+      motivo: Quem usa a tela não lê o aviso técnico.
+      fontes: [tec_comunicacao_incidente]
+    - complementa: spk_poc_t2
+      item: tecnica
+      texto: Teste da prova com pessoas que vão usar a tela
+      motivo: Quem construiu a tela não percebe onde ela confunde.
+      fontes: [tec_prototipacao]
+  - id: back
+    nome: Back
+    descricao: Serviço, API ou regra de negócio, sem tela nova.
+    deltas:
+    - responde: feat_spc_g3
+      segue_por: feat_spc_t2
+      motivo: A interface não muda.
+      fontes: [tec_design_docs]
+    - precisa: feat_spc_t3
+      motivo: A regra de negócio muda no serviço.
+      fontes: [tec_ddd_estrategico]
+    - complementa: [feat_spc_t4, com_val_t1]
+      item: artefato
+      texto: Contrato de API e teste de contrato
+      motivo: Quem consome depende do contrato.
+      fontes: [tec_contract_testing]
+    - complementa: bug_rep_t1
+      item: artefato
+      texto: Id de correlação e rastro da requisição que falhou
+      motivo: A mensagem da tela raramente mostra a causa no serviço.
+      fontes: [tec_logs_e_rastreamento]
+    - complementa: bug_cor_t2
+      item: tecnica
+      texto: Teste de contrato
+      motivo: A correção pode mudar a resposta que outros consomem.
+      fontes: [tec_contract_testing]
+    - complementa: [dvt_pla_t1, mig_ava_t2]
+      item: tecnica
+      texto: Teste de contrato das APIs envolvidas
+      motivo: Quem consome não pode perceber a troca.
+      fontes: [tec_contract_testing]
+    - complementa: inc_mit_t3
+      item: tecnica
+      texto: Seguir o rastro da requisição entre os serviços
+      motivo: A falha pode estar num serviço que este chama.
+      fontes: [tec_logs_e_rastreamento]
+    - complementa: spk_poc_t2
+      item: tecnica
+      texto: Medição com vários acessos ao mesmo tempo
+      motivo: Funcionar uma vez não mostra como fica com muita gente.
+      fontes: [tec_teste_de_carga]
+    - complementa: tqa_est_t2
+      item: tecnica
+      texto: Teste de contrato das APIs que outros consomem
+      motivo: O teste de cada lado passa mesmo quando o contrato quebra.
+      fontes: [tec_contract_testing]
+    - complementa: dsc_avi_t2
+      item: tecnica
+      texto: Chamadas ao caminho antigo, por consumidor
+      motivo: O registro de acesso mostra quem ainda chama.
+      fontes: [tec_logs_e_rastreamento]
+  - id: mobile
+    nome: Mobile
+    descricao: Aplicativo instalado no aparelho da pessoa.
+    deltas:
+    - responde: feat_spc_g3
+      segue_por: feat_spc_t6
+      motivo: A mudança é na interface.
+      fontes: [criar_app_mobile]
+    - precisa: feat_spc_t6
+      motivo: A tela do aplicativo precisa de protótipo.
+      fontes: [criar_app_mobile]
+    - responde: com_e2e_g1
+      segue_por: com_e2e_t1
+      motivo: Mudar a tela afeta a jornada de quem usa.
+      fontes: [criar_app_mobile]
+    - complementa: feat_spc_t4
+      item: tecnica
+      texto: Uso sem rede, versões antigas e permissões do aparelho
+      motivo: O aplicativo convive com versões que não atualizam.
+      fontes: [criar_app_mobile]
+    - complementa: com_e2e_t2
+      item: ferramenta
+      texto: Teste em aparelhos reais ou em nuvem de aparelhos
+      motivo: Tela, sistema e memória variam.
+      fontes: [criar_app_mobile]
+    - muda: [com_etg_t2, com_lib_t2]
+      item: passo
+      texto: A entrega passa pela loja, com revisão e liberação por fases
+      motivo: Quem publica depende do prazo da loja.
+      fontes: [criar_app_mobile]
+    - muda: com_etg_t4
+      item: tecnica
+      texto: Desligar por flag, porque a versão instalada não volta
+      motivo: Não dá para desinstalar do aparelho das pessoas.
+      fontes: [tec_feature_flags]
+    - complementa: com_seg_t2
+      item: tecnica
+      texto: Riscos próprios do aplicativo, como dado guardado no aparelho
+      motivo: O aparelho não é um ambiente confiável.
+      fontes: [owasp_mobile_top_10_2024]
+    - complementa: bug_rep_t1
+      item: artefato
+      texto: Versão do aplicativo, do sistema e modelo do aparelho
+      motivo: Várias versões convivem nos aparelhos.
+      fontes: [criar_app_mobile]
+    - muda: bug_tri_t9
+      item: passo
+      texto: Parar a liberação na loja e desligar a função por flag
+      motivo: A versão instalada não volta.
+      fontes: [tec_feature_flags]
+    - muda: bug_tri_t6
+      item: passo
+      texto: O hotfix passa pela revisão da loja, então contenha antes por flag
+      motivo: A correção urgente também depende do prazo da loja.
+      fontes: [criar_app_mobile]
+    - complementa: bug_ent_t5
+      item: tecnica
+      texto: Conferir a adoção da versão corrigida
+      motivo: Quem não atualizou continua com o defeito.
+      fontes: [criar_app_mobile]
+    - complementa: mig_ava_t1
+      item: artefato
+      texto: Versões instaladas que ainda usam o caminho antigo
+      motivo: Quem não atualiza continua usando o caminho antigo.
+      fontes: [criar_app_mobile]
+    - muda: mig_lim_t1
+      item: passo
+      texto: Só remover quando as versões antigas saírem de uso
+      motivo: Remover antes disso quebra o aplicativo de quem não atualizou.
+      fontes: [criar_app_mobile]
+    - muda: [inc_con_t1, inc_con_t2]
+      item: passo
+      texto: Conter no servidor ou por flag, sem esperar a loja
+      motivo: Uma versão nova passa pela loja e demora.
+      fontes: [tec_feature_flags]
+    - muda: sec_con_t1
+      item: passo
+      texto: Bloquear no servidor e exigir uma versão mínima
+      motivo: A versão instalada continua vulnerável.
+      fontes: [criar_app_mobile]
+    - complementa: spk_poc_t2
+      item: tecnica
+      texto: Medição num aparelho simples, com rede ruim
+      motivo: O emulador esconde demora, memória e bateria.
+      fontes: [criar_app_mobile]
+    - complementa: tqa_est_t1
+      item: artefato
+      texto: Aparelhos e versões de sistema que os clientes usam
+      motivo: O emulador esconde falha de aparelho, de rede e de bateria.
+      fontes: [criar_app_mobile]
+    - complementa: dsc_avi_t2
+      item: artefato
+      texto: Versões instaladas que ainda usam o que vai sair
+      motivo: Quem não atualiza continua usando o caminho antigo.
+      fontes: [criar_app_mobile]
+  - id: dados
+    nome: Dados
+    descricao: Pipeline, tabela ou relatório que outras áreas consomem.
+    deltas:
+    - complementa: [feat_spc_t3, feat_spc_t4]
+      item: artefato
+      texto: Contrato de dados, origem e linhagem
+      motivo: Quem consome precisa confiar no dado.
+      fontes: [tec_contrato_de_dados]
+    - muda: com_exp_t1
+      item: papel
+      texto: Engenharia de dados executa
+      papel: engenheiro_de_dados
+      motivo: A competência é outra.
+      fontes: [criar_pipeline_dados]
+    - complementa: com_val_t1
+      item: tecnica
+      texto: Teste de qualidade do dado e reprocessamento
+      motivo: O erro aparece no dado, e não no código.
+      fontes: [contratos_de_dados_e_lakehouse]
+    - muda: com_etg_t4
+      item: tecnica
+      texto: Corrigir o dado já gravado, além de voltar o código
+      motivo: O dado errado continua lá depois que o código volta.
+      fontes: [contratos_de_dados_e_lakehouse]
+    - complementa: bug_rep_t1
+      item: artefato
+      texto: Execução, período e linhagem do dado errado
+      motivo: O erro pode ter nascido várias etapas antes.
+      fontes: [tec_data_lineage]
+    - precisa: bug_cor_t3
+      motivo: O dado errado já foi gravado e consumido.
+      fontes: [contratos_de_dados_e_lakehouse]
+    - muda: [bug_cor_t1, bug_cor_t2]
+      item: papel
+      texto: Engenharia de dados executa
+      papel: engenheiro_de_dados
+      motivo: A competência é outra.
+      fontes: [criar_pipeline_dados]
+    - complementa: bug_ent_t5
+      item: tecnica
+      texto: Teste de qualidade do dado reprocessado
+      motivo: O código certo não prova que o dado está certo.
+      fontes: [contratos_de_dados_e_lakehouse]
+    - complementa: dvt_pla_t1
+      item: tecnica
+      texto: Comparar a saída antes e depois com os mesmos dados
+      motivo: O código pode estar certo e o número sair diferente.
+      fontes: [contratos_de_dados_e_lakehouse]
+    - complementa: mig_ava_t1
+      item: artefato
+      texto: Volume, qualidade e linhagem do que vai mudar
+      motivo: Dado ruim na origem chega ruim no destino.
+      fontes: [contratos_de_dados_e_lakehouse]
+    - precisa: mig_lim_t2
+      motivo: Só a comparação prova que nada se perdeu.
+      fontes: [migrar_banco_ou_sistema]
+    - complementa: inc_mit_t2
+      item: tecnica
+      texto: Conferir o dado processado durante a falha
+      motivo: O serviço pode voltar e o dado da falha continuar errado.
+      fontes: [contratos_de_dados_e_lakehouse]
+    - complementa: tqa_est_t2
+      item: tecnica
+      texto: 'Teste de qualidade do dado: volume, formato e valores esperados'
+      motivo: O código pode estar certo e o número sair errado.
+      fontes: [tec_contrato_de_dados]
+    - complementa: dsc_ava_t1
+      item: artefato
+      texto: Relatórios e cargas que leem este dado
+      motivo: Um relatório quebra sem que ninguém chame a API.
+      fontes: [tec_data_lineage]
+    - complementa: spk_poc_t2
+      item: artefato
+      texto: Medição com volume parecido com o de produção
+      motivo: Com poucos dados, quase toda solução parece rápida.
+      fontes: [criar_pipeline_dados]
+  - id: infraestrutura
+    nome: Infraestrutura
+    descricao: Rede, servidor, nuvem ou esteira, sem mudança no produto.
+    deltas:
+    - complementa: [feat_spc_t4, com_etg_t2]
+      item: artefato
+      texto: Simulação da mudança e caminho de volta
+      motivo: Um recurso apagado pode não voltar.
+      fontes: [tec_rollback]
+    - muda: com_exp_t1
+      item: papel
+      texto: DevOps executa
+      papel: devops
+      motivo: A competência é outra.
+      fontes: [tec_platform_engineering]
+    - complementa: bug_rep_t1
+      item: artefato
+      texto: Diferença entre o ambiente declarado e o real
+      motivo: Uma mudança manual pode ser a causa.
+      fontes: [tec_platform_engineering]
+    - muda: [bug_cor_t1, bug_cor_t2]
+      item: papel
+      texto: DevOps executa
+      papel: devops
+      motivo: A competência é outra.
+      fontes: [tec_platform_engineering]
+    - complementa: bug_tri_t9
+      item: tecnica
+      texto: Simular a volta antes de aplicar
+      motivo: Um recurso apagado pode não voltar.
+      fontes: [tec_rollback]
+    - complementa: mig_ava_t1
+      item: artefato
+      texto: Diferença entre o ambiente declarado e o real
+      motivo: Um recurso criado à mão não aparece no código.
+      fontes: [tec_platform_engineering]
+    - complementa: inc_mit_t1
+      item: tecnica
+      texto: Levar a mudança feita à mão de volta para o código
+      motivo: A próxima aplicação desfaz o que foi mudado à mão.
+      fontes: [tec_rollback]
+    - complementa: tqa_est_t2
+      item: tecnica
+      texto: Teste de falha do ambiente e de volta da cópia de segurança
+      motivo: O código pode estar certo e o ambiente falhar.
+      fontes: [tec_failover_dr]
+    - complementa: dsc_avi_t2
+      item: artefato
+      texto: Lista de recursos, acessos e endereços que saem junto
+      motivo: Recurso esquecido continua custando e continua exposto.
+      fontes: [tec_gestao_de_superficie_de_ataque]
+    - complementa: spk_poc_t2
+      item: artefato
+      texto: Custo por mês na escala esperada
+      motivo: O custo só aparece quando o uso cresce.
+      fontes: [tec_tco]

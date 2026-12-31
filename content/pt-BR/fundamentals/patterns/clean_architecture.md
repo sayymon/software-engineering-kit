@@ -9,7 +9,7 @@ fonte_ids:
   - martin_clean
   - cockburn_hexagonal
   - fowler_layering
-exemplo: Os casos de uso ficam em um módulo sem dependência de Spring, e o framework só aparece na camada externa.
+exemplo: Os casos de uso ficam em um módulo sem dependência do framework, que só aparece na camada externa.
 quando_usar:
   - Sistemas de longa vida com regras de negócio complexas
   - Equipes que querem independência de framework, banco e UI
@@ -17,27 +17,7 @@ quando_usar:
 quando_evitar:
   - Aplicações pequenas ou de curta vida
   - Quando a equipe ainda não domina a separação de camadas e a cerimônia atrasa a entrega
-status: revisado
-publico: false
-fontes:
-  - id: martin_clean
-    tipo: artigo
-    titulo: The Clean Architecture (Robert C. Martin)
-    link: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: cockburn_hexagonal
-    tipo: artigo
-    titulo: Hexagonal architecture (Alistair Cockburn)
-    link: https://alistair.cockburn.us/hexagonal-architecture
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: fowler_layering
-    tipo: artigo
-    titulo: PresentationDomainDataLayering (Martin Fowler)
-    link: https://martinfowler.com/bliki/PresentationDomainDataLayering.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
+status: rascunho
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"
@@ -51,6 +31,13 @@ tradeoffs:
 consequencias:
   - Os DTOs de fronteira entre círculos adicionam código de conversão
   - O limite entre caso de uso e adaptador precisa de disciplina da equipe
+sinais:
+  compensa:
+    - "A regra de negócio é rica e vai durar mais que o framework"
+    - "Várias entradas usam os mesmos casos de uso"
+  nao_compensa:
+    - "O sistema é de cadastro simples"
+    - "Cada campo novo exige alterar cinco arquivos que só copiam dados"
 padroes:
   - "[[arquitetura_em_camadas|Arquitetura em Camadas]]"
   - "[[arquitetura_hexagonal|Arquitetura Hexagonal]]"

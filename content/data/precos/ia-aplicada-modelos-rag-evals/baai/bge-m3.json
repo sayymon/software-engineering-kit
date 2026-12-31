@@ -1,0 +1,12 @@
+{
+  "produto": "bge-m3",
+  "planos": [
+    {
+      "cobranca": "gratuito",
+      "valorUSD": 0,
+      "observacao": "Fonte de apoio: licença mit declarada no Hugging Face; vale para baixar e usar os pesos, e rodar o modelo custa infraestrutura própria (o preço por token existe só em provedores que o hospedam)",
+      "fonte": "https://huggingface.co/BAAI/bge-m3",
+      "data": "2026-12-29"
+    }
+  ]
+}

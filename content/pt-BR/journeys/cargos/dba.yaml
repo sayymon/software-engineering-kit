@@ -3,7 +3,6 @@ id: dba
 tipo: cargo
 nome: DBA (administrador de banco de dados)
 descricao: Administra, ajusta e protege bancos de dados.
-publico: false
 trilha: dados
 nomesDeMercado:
 - Administrador de banco de dados

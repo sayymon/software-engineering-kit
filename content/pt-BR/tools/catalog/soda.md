@@ -11,7 +11,7 @@ aliases:
   - Soda Cloud
 website: https://www.soda.io
 categorias:
-  - "[[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]"
+  - "[[qualidade_observabilidade_dados|Qualidade e observabilidade de dados]]"
 funcionalidades: []
 casosDeUso: []
 modelos: []
@@ -42,7 +42,7 @@ tags:
   - dados
   - qualidade
 destaques:
-  - categoria: pipelines_orquestracao_dados
+  - categoria: qualidade_observabilidade_dados
     nivel: custo-beneficio
     criterio: contrato e qualidade de dados, licença Elastic-2.0 lida em 2026-12-02
 ---
@@ -51,7 +51,7 @@ destaques:
 - **Tipos:** BIBLIOTECA, PLATAFORMA
 - **Empresa/Fabricante:** [[soda_data|Soda Data]]
 - **Website:** https://www.soda.io
-- **Categorias:** [[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]
+- **Categorias:** [[qualidade_observabilidade_dados|Qualidade e observabilidade de dados]]
 - **Modelo de contratação:** free, subscription
 - **Preço (USD):** núcleo gratuito, Elastic-2.0; serviço gerenciado à parte
 - **Data de verificação:** 2026-12-02
@@ -82,4 +82,4 @@ Motor de contrato e qualidade de dados que executa verificações declarativas e
 - **Fonte:** https://github.com/sodadata/soda-core
 ## Relacionamentos
 - **Empresa:** [[soda_data|Soda Data]]
-- **Categorias:** [[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]
+- **Categorias:** [[qualidade_observabilidade_dados|Qualidade e observabilidade de dados]]

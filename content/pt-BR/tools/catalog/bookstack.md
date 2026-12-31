@@ -31,7 +31,7 @@ plataformas:
 linguagens:
   - php
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -66,7 +66,7 @@ Wiki open source organizada em livros, capítulos e páginas.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, self-hosted, android, ios
 - **Linguagens:** php
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

@@ -41,7 +41,6 @@ fontes:
 fonte_ids:
   - skill_webapp_testing
 status: rascunho
-publico: true
 aliases:
   - webapp-testing
 tags:

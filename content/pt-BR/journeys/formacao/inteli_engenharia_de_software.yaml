@@ -1,0 +1,18 @@
+id: inteli_engenharia_de_software
+tipo: formacao
+nome: "Bacharelado em Engenharia de Software (Inteli)"
+descricao: "Bacharelado com ensino por projetos para empresas parceiras do primeiro ao último ano."
+nivel: graduacao
+instituicao: "[[inteli|Inteli]]"
+pais: BR
+modalidade: [presencial]
+idioma: [pt]
+duracao: "4 anos"
+cargaHoraria: "4.000 horas"
+preRequisitos: "não verificado"
+oQueEstuda: "Engenharia de software em projetos com empresas, com base comum no primeiro ano"
+paraQuem: "Quem começa a carreira e quer aprender por projetos"
+website: https://www.inteli.edu.br/engenharia-de-software/
+status: ativa
+dataVerificacao: 2026-12-29
+observacoes: "A página informa conceito 5 no MEC (Portaria nº 1.124, de 05/10/2021). Os dois primeiros anos são em período integral."

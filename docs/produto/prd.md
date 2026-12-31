@@ -67,6 +67,8 @@ A métrica primária de utilidade para o mantenedor (lacunas abertas por mês) c
 
 Entra agora uma tool no servidor MCP que só lê o conteúdo e guia as demandas pelos fluxos (D13, decidido em 2026-12-05). O servidor MCP com escrita, evidências e acompanhamento de projetos continua abaixo, no fora do escopo.
 
+Entra também a distribuição gratuita do kit como plugin para agentes de código (decidido em 2026-12-26, spec `plugin-para-agentes`): skills que orientam o agente da própria pessoa a esclarecer e conduzir uma demanda, com o conteúdo vindo do servidor MCP local ou, onde ele não roda, do `llms.txt`, publicadas em marketplace próprio e nos diretórios das plataformas. O limite do D13 continua: o agente é da pessoa, que confirma o que é gravado no projeto dela e decide os gates. O plugin não aprova, não publica, não escreve em sistema externo e não exige conta do kit.
+
 Site visual, navegável, interativo e imersivo, com:
 
 - fluxos de demanda (tarefas, subtarefas, gateways, papéis e ritos);
@@ -84,6 +86,6 @@ Site visual, navegável, interativo e imersivo, com:
 
 ## Fora do escopo por enquanto
 
-- Um agente que executa o guia (D13, decidido em 2026-12-05: segue fora, como produto futuro), um módulo pago para equipes, agentes que acompanham projetos, integrações com Jira e clientes ou marketplaces de IA. Essas capacidades dependem de evidência de uso, definição de permissões, segurança, privacidade, contratos de plataforma e uma entrega futura própria. O conteúdo já nasce estruturado para que agentes possam consumi-lo.
+- Um agente que executa o guia (D13, decidido em 2026-12-05: segue fora, como produto futuro), um módulo pago para equipes, agentes que acompanham projetos, integrações com Jira e ofertas pagas em clientes ou marketplaces de IA. Essas capacidades dependem de evidência de uso, definição de permissões, segurança, privacidade, contratos de plataforma e uma entrega futura própria. O conteúdo já nasce estruturado para que agentes possam consumi-lo.
 - Contas de usuário, progresso salvo, cobrança, dados privados e backend. O site público continua estático até uma necessidade concreta de colaboração, personalização ou integração justificar esses componentes.
 - Publicidade ou afiliação sem uma política editorial, identificação explícita, critérios de qualidade e métricas que comprovem que a experiência do leitor permanece protegida.

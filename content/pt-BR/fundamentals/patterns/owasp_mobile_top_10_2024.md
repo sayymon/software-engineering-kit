@@ -6,15 +6,7 @@ descricao: Referência oficial da edição 2024, usada como mapa de riscos e nã
 fonte_ids:
   - owasp_mobile_2024
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
-fontes:
-  - id: owasp_mobile_2024
-    tipo: artigo
-    titulo: OWASP Mobile Top 10 (edição 2024)
-    link: https://owasp.org/www-project-mobile-top-10/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-28
 dataVerificacao: 2026-11-28
 tags:
   - categoria:referencia_owasp

@@ -25,7 +25,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -81,7 +81,7 @@ Varredura de código, segredos e dependências integrada ao [[github|GitHub]].
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, web
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - preço não verificado nas páginas oficiais; confirme antes de contratar

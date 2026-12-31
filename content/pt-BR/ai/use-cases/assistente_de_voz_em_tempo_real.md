@@ -12,13 +12,16 @@ funcionalidadesNecessarias:
 categorias:
   - "[[geracao_audio|Ferramentas de áudio e voz]]"
   - "[[modelo_fundacional|Modelo fundacional]]"
+modalidadesExigidas:
+  entrada:
+    - audio
 criteriosDesempate:
   - custo
   - privacidade-de-dados
   - lock-in
 criterioPadrao: custo
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande

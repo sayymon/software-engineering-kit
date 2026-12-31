@@ -24,6 +24,10 @@ export const IndexApiSchema = z.object({
        * Absent for pages with no file of their own. Read it at the release tag (spec servidor-mcp, ADR 0012).
        */
       fonte: z.string().optional(),
+      /** Editorial state, only for the types that have one (spec sessao-editorial). `rascunho`: nobody reviewed it yet. */
+      status: z.enum(['rascunho', 'revisado', 'publicado']).optional(),
+      /** Date of the review, when there is one. */
+      revisadoEm: z.string().optional(),
     }),
   ),
 });

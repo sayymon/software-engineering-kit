@@ -38,7 +38,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -80,7 +80,7 @@ Proxy L4 e L7 que sustenta service meshes e gateways modernos.
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli, self-hosted
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** devops-infra
 ## Restrições e Especificações
 - sem restrições relevantes registradas

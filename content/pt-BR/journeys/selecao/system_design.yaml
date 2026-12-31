@@ -3,7 +3,6 @@ id: system_design
 tipo: etapa_de_selecao
 nome: System design
 descricao: Desenho de um sistema a partir de um enunciado aberto, dos requisitos à arquitetura, com os trade-offs de cada escolha.
-publico: false
 aliases:
 - Design de sistemas
 - Entrevista de arquitetura

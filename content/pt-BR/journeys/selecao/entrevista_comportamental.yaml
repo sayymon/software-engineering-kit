@@ -3,7 +3,6 @@ id: entrevista_comportamental
 tipo: etapa_de_selecao
 nome: Entrevista comportamental (STAR)
 descricao: Perguntas sobre situações reais vividas pela pessoa, respondidas com contexto, tarefa, ação e resultado.
-publico: false
 aliases:
 - Behavioral interview
 - STAR

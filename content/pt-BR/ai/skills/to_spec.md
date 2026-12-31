@@ -41,7 +41,6 @@ fontes:
 fonte_ids:
   - skill_to_spec
 status: rascunho
-publico: true
 aliases:
   - to-spec
 tags:

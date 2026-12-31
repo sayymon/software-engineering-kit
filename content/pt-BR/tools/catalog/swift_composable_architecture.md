@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - swift
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -59,7 +59,7 @@ Arquitetura unidirecional testável para apps [[swift|Swift]].
 ## Compatibilidade e Plataformas
 - **Plataformas:** android, ios, macos, cli
 - **Linguagens:** swift
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

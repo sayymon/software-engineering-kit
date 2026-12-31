@@ -1,0 +1,21 @@
+{
+  "produto": "docker-hub",
+  "planos": [
+    {
+      "cobranca": "gratuito",
+      "valorUSD": 0,
+      "observacao": "plano individual, com 1 repositório privado e 100 downloads de imagem por hora",
+      "fonte": "https://www.docker.com/pricing/",
+      "data": "2026-12-30"
+    },
+    {
+      "cobranca": "assinatura",
+      "valorUSD": 15,
+      "unidade": "usuario-mes",
+      "aPartirDe": true,
+      "observacao": "plano de equipe, com repositórios privados sem limite; inclui os outros produtos da assinatura Docker",
+      "fonte": "https://www.docker.com/pricing/",
+      "data": "2026-12-30"
+    }
+  ]
+}

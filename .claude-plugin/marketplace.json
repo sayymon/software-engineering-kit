@@ -1,0 +1,12 @@
+{
+  "name": "software-engineering-kit",
+  "description": "Plugins of the Software Engineering Kit, a guide for people who build software in the age of AI.",
+  "owner": { "name": "Saymon Silva" },
+  "plugins": [
+    {
+      "name": "sek",
+      "source": "./plugins/sek",
+      "description": "Turns vague requests into clear demands and leads the work step by step, with the Software Engineering Kit."
+    }
+  ]
+}

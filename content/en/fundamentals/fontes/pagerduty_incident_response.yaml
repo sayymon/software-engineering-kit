@@ -1,0 +1,7 @@
+id: pagerduty_incident_response
+tipo: fonte-guia
+source_hash: 6dcebb44681602a6c722350926bbe5015b03deac9de746142884e19c607c2784
+nome: Incident Response Guide
+descricao: Open version of the internal incident response documentation of a company.
+diferencial: Checklists and roles ready to use.
+uso_no_kit: Comparison with the incident flow. The text is not copied.

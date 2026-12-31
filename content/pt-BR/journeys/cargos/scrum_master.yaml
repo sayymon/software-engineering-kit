@@ -3,7 +3,6 @@ id: scrum_master
 tipo: cargo
 nome: Scrum Master
 descricao: No Scrum, responde por estabelecer o Scrum como definido no guia, ajudando o time e a organização a entendê-lo e praticá-lo.
-publico: false
 trilha: agilidade
 nomesDeMercado:
 - Scrum Master

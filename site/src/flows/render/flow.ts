@@ -3,12 +3,14 @@
 // responsabilidade, playbooks and the build, buy or subscribe table read from the guide.
 import type { Page } from '@lib/kit';
 import { declaradoNaDemanda } from '@lib/flows/caminho';
+import { rotaDoPlantao, temPlantao } from './plantao';
 import { gerarGrafo, textoAcessivel } from '@lib/flows/graph';
 import { type Html, html, juntar } from '../../common/render/html';
-import { type Ctx, anchor, label, section, dl, val } from '../../common/render/util';
+import { type Ctx, anchor, label, rotulo, section, dl, val } from '../../common/render/util';
 import { gruposDeDemanda } from '../../common/render/areas';
 import { idDoGuiaDoPapel } from '@lib/common/papel';
 import { hierarquia, resumoDasRaias, type DestinoApi } from './api';
+import { secaoDeContexto } from './contexto';
 import { outrasDemandas } from './papel';
 import { gerarEstrategiaDeBranch, gerarLinhaDaDemanda } from '@lib/flows/mermaid/vistas';
 
@@ -33,6 +35,8 @@ export function textoAcessivelHtml(ctx: Ctx, demandaId: string): Html {
 
 /** UI strings the island needs on the client (progress and error messages of the redraw queue). Sent in the page, never bundled. */
 export const CHAVES_DO_CLIENTE = [
+  'flow.info.abrir',
+  'flow.persp.passos.sem_papel',
   'flow.passos.titulo',
   'flow.persp.passos',
   'flow.passos.vazio',
@@ -73,11 +77,21 @@ export const CHAVES_DO_CLIENTE = [
   'flow.error.graph',
   'flow.persp.label',
   'flow.persp.mermaid',
+  'flow.persp.3d',
+  'flow.persp.3d.sem',
+  'flow.persp.3d.tarefa',
+  'flow.persp.3d.tarefas',
+  'flow.persp.3d.papeis',
+  'flow.persp.3d.ligacoes',
+  'flow.persp.3d.quem_chama',
+  'flow.persp.3d.entra',
+  'flow.persp.3d.sai',
   'flow.persp.texto',
   'flow.text.to',
   'flow.text.cross',
   'flow.gestures.help',
   'flow.gestures.help.texto',
+  'flow.gestures.help.3d',
   'flow.expandir',
   'flow.expandir.rotulo',
   'flow.expandir.sair',
@@ -100,6 +114,57 @@ export const CHAVES_DO_CLIENTE = [
   'flow.raias.alternador.rotulo',
   'flow.voltar',
   'flow.voltar.rotulo',
+  'flow.copiar',
+  'flow.copiar.feito',
+  'flow.copiar.campo',
+  'flow.contexto.resumo',
+  'flow.contexto.aviso',
+  'flow.contexto.aviso.um',
+  'flow.contexto.resumo.um',
+  'flow.contexto.convite',
+  'flow.contexto.tirar',
+  'flow.variantes.convite',
+  'flow.variantes.resumo',
+  'flow.variantes.mudou',
+  'flow.variantes.mudou.etapa',
+  'flow.variantes.nada',
+  'flow.variantes.fora',
+  'flow.variantes.fora.por',
+  'flow.variantes.respondida',
+  'flow.variantes.resposta',
+  'flow.variantes.sai',
+  'flow.variantes.saem',
+  'flow.variantes.saem.um',
+  'flow.variantes.mais',
+  'flow.variantes.mais.um',
+  'flow.variantes.mudam',
+  'flow.variantes.mudam.um',
+  'flow.variantes.conflito',
+  'flow.variantes.conflito.um',
+  'flow.variantes.item.artefato',
+  'flow.variantes.item.tecnica',
+  'flow.variantes.item.ferramenta',
+  'flow.variantes.item.rito',
+  'flow.variantes.item.papel',
+  'flow.variantes.item.passo',
+  'flow.variantes.no_passo',
+  'flow.variantes.fontes',
+  'flow.variantes.etapa',
+  'flow.variantes.etapa.dica',
+  'flow.variantes.etapa.igual',
+  'flow.variantes.contradicao',
+  'flow.conflito.resposta',
+  'flow.conflito.mantido',
+  'flow.conflito.corte',
+  'flow.conflito.corte.regra',
+  'flow.conflito.papel',
+  'flow.menu.recolher',
+  'flow.menu.configurar',
+  'flow.menu.configurar.n',
+  'flow.contagem',
+  'flow.contagem.um',
+  'flow.contagem.lido',
+  'flow.contagem.lido.um',
   'flow.cluster.label',
   'flow.sub.group',
   'flow.sub.alternador',
@@ -148,6 +213,13 @@ export const CHAVES_DO_CLIENTE = [
   'flow.modal.por_contexto.decide',
   'flow.modal.por_contexto.aprova',
   'flow.modal.por_contexto.apoio',
+  'flow.modal.dispensa',
+  'flow.modal.dispensa.aviso',
+  'flow.modal.dispensa.motivo',
+  'flow.modal.dispensa.risco',
+  'flow.modal.dispensa.recomendacao',
+  'flow.modal.dispensa.fontes',
+  'flow.modal.indispensavel',
   'flow.modal.executar_quando',
   'flow.modal.nao_informado',
   'flow.modal.raia_chamada',
@@ -185,6 +257,11 @@ export const CHAVES_DO_CLIENTE = [
   'flow.modal.raci.A',
   'flow.modal.raci.C',
   'flow.modal.raci.I',
+  'flow.modal.raci.R.dica',
+  'flow.modal.raci.A.dica',
+  'flow.modal.raci.C.dica',
+  'flow.modal.raci.I.dica',
+  'flow.modal.raci.link',
   'flow.mapa.titulo',
   'flow.mapa.dica',
   'flow.mapa.pergunta',
@@ -327,13 +404,34 @@ function vistasExtras(ctx: Ctx, demandaId: string): Html {
   return html`<section class="flow-vista" data-flow-vista hidden></section>${modelos}`;
 }
 
-function ilhaDoDiagrama(ctx: Ctx, page: Page, raias: Item[]): Html {
+/** A demand drawn by the island: one of the guide's libraries has no flow of its own. */
+const temFluxo = (page: Page): boolean => page.entity.data.biblioteca !== true && Array.isArray(page.entity.data.raias) && page.entity.data.raias.length > 0;
+
+/** The demand selector, in the breadcrumb (owner request, 2026-12-30). Without JavaScript the name of the demand stays in its place. */
+export function seletorDeDemanda(ctx: Ctx, page: Page): Html {
+  if (!temFluxo(page)) return html`${page.nome}`;
   const demandas = demandasDoSeletor(ctx);
   const opcao = (p: Page): Html => html`<option value="${ctx.href(p.route)}"${p.id === page.id && html` selected`}>${p.nome}</option>`;
   // Groups "Demandas" and "Projeto e programa" (spec hierarquia-de-demandas, P4), only when the guide has an orchestrating demand.
   const grupos = gruposDeDemanda(demandas);
   const opcoes =
     grupos.length > 1 ? grupos.map(([g, ps]) => html`<optgroup label="${ctx.t(`flow.grupo.${g}`)}">${ps.map(opcao)}</optgroup>`) : demandas.map(opcao);
+  return html`<span data-flow-atual>${page.nome}</span><select id="flow-demanda" aria-label="${ctx.t('flow.demand.label')}" data-flow-select hidden>${opcoes}</select>`;
+}
+
+/** Where the island puts the icons of the Perspectivas, beside the name of the demand. */
+export const lugarDaPerspectiva = (_ctx: Ctx, page: Page): Html => (temFluxo(page) ? html`<div data-flow-persp-lugar></div>` : html``);
+
+/** Facts of the demand and summary of the lane in view, opened by the round "Info" button (client/info.ts). */
+function painelDeInfo(ctx: Ctx, page: Page, fatos: Html, viewInicial: string): Html {
+  return html`<aside id="flow-info" class="flow-info" data-flow-info aria-labelledby="flow-info-titulo" hidden><div class="flow-info__topo"><h2 id="flow-info-titulo">${ctx.t(
+    'flow.info.titulo',
+  )}</h2><button type="button" data-flow-info-fechar>${ctx.t('flow.info.fechar')}</button></div>${chipsDaHierarquia(ctx, page.id)}${fatos}${resumosDasRaias(ctx, page.id, viewInicial)}</aside>`;
+}
+
+// "What fits your context" sits right below the drawing it marks and before the extra views, outside the controls so it stays
+// readable without JavaScript (owner request, 2026-12-26).
+function ilhaDoDiagrama(ctx: Ctx, page: Page, raias: Item[], fatos: Html): Html {
   const orquestradora = raias.find((r) => r.orquestradora === true);
   const viewInicial = orquestradora ? `raia:${String(orquestradora.id)}` : 'geral';
   const aba = (view: string, texto: string, n: number, cor?: string): Html => {
@@ -349,18 +447,17 @@ function ilhaDoDiagrama(ctx: Ctx, page: Page, raias: Item[]): Html {
   ];
   const abaInicial = viewInicial === 'geral' ? 0 : 1 + raias.findIndex((r) => r.id === orquestradora?.id);
   const legenda = LEGENDA.map(
-    (k) => html`<li><span class="flow-legend__icon flow-legend__icon--${k.replace('.', '-')}" aria-hidden="true"></span>${ctx.t(`flow.legend.${k}`)}</li>`,
+    (k) =>
+      html`<li><span class="flow-legend__icon flow-legend__icon--${k.replace('.', '-')}" aria-hidden="true"></span>${rotulo(ctx, `flow.legend.${k}`)}</li>`,
   );
   const textos = Object.fromEntries(CHAVES_DO_CLIENTE.map((k) => [k, ctx.t(k)]));
   return html`<div class="flow-app" data-island="flow" data-flow-id="${page.id}" data-flow-base="${ctx.base}" data-flow-locale="${ctx.locale}" data-flow-i18n="${JSON.stringify(
     textos,
-  )}" data-flow-outras="${JSON.stringify(outrasDemandas(ctx, page.id))}"${declaradoNaDemanda(page.entity.data as Parameters<typeof declaradoNaDemanda>[0]) && html` data-flow-min`}><noscript><p class="muted">${ctx.t('flow.nojs')}</p></noscript><div class="flow-controls" data-flow-controls hidden><div class="flow-toolbar"><label for="flow-demanda">${ctx.t(
-    'flow.demand.label',
-  )}</label><select id="flow-demanda" data-flow-select>${opcoes}</select></div><div class="flow-tabs" role="tablist" aria-label="${ctx.t(
+  )}" data-flow-outras="${JSON.stringify(outrasDemandas(ctx, page.id))}"${declaradoNaDemanda(page.entity.data as Parameters<typeof declaradoNaDemanda>[0]) && html` data-flow-min`}><noscript><p class="muted">${ctx.t('flow.nojs')}</p></noscript><div class="flow-controls" data-flow-controls hidden><div class="flow-linha"><div class="flow-tabs" role="tablist" aria-label="${ctx.t(
     'flow.tabs.label',
-  )}" data-flow-tabs>${abas}</div>${resumosDasRaias(ctx, page.id, viewInicial)}<div id="flow-panel" class="flow-stage" role="tabpanel" tabindex="0" aria-labelledby="flow-tab-${abaInicial}" data-flow-stage${linguaDoGuia(ctx)}></div><div class="flow-legend"><h3>${ctx.t(
+  )}" data-flow-tabs>${abas}</div><div class="flow-acoes" data-flow-acoes></div></div></div><div class="flow-corpo"><div class="flow-corpo__palco" data-flow-corpo hidden><div id="flow-panel" class="flow-stage" role="tabpanel" tabindex="0" aria-labelledby="flow-tab-${abaInicial}" data-flow-stage${linguaDoGuia(ctx)}></div><div class="flow-legend"><h3>${ctx.t(
     'flow.legend.title',
-  )}</h3><ul>${legenda}</ul></div>${vistasExtras(ctx, page.id)}</div></div>`;
+  )}</h3><ul>${legenda}</ul></div></div>${secaoDeContexto(ctx, page.id)}</div>${vistasExtras(ctx, page.id)}<div class="flow-atalhos" data-flow-atalhos></div>${painelDeInfo(ctx, page, fatos, viewInicial)}</div>`;
 }
 
 /** Link from the flow to "AI and your role" (spec ia-e-carreira-por-papel, task 5): the roles whose note marks a step of this demand. */
@@ -384,11 +481,12 @@ export function renderDemand(ctx: Ctx, page: Page): { html: Html; diagrams: numb
   const library = d.biblioteca === true;
   // The page is the diagram (spec fluxo-de-demanda): the text flow, the lanes table, the playbooks, the roles and the matrix
   // left the page, since the task panel shows each step with its roles and the "Texto" perspective reads the flow as text.
-  const diagrama = !library && raias.length > 0 ? ilhaDoDiagrama(ctx, page, raias) : null;
-  const corpo = html`${library ? null : chipsDaHierarquia(ctx, page.id)}${dl([
+  const fatos = dl([
     [label(ctx, 'sigla'), val(ctx, d.sigla)],
     [ctx.t('col.nodes'), html`${decisoes.length}`],
     [ctx.t('col.lanes'), html`${raias.length}`],
-  ])}${section(ctx.t('s.diagrams'), diagrama ? html`<p class="muted">${ctx.t('s.diagrams.hint')}</p>${diagrama}` : html``, 'diagrams')}${iaDosPapeis(ctx, decisoes)}`;
+  ]);
+  const diagrama = temFluxo(page) ? ilhaDoDiagrama(ctx, page, raias, fatos) : null;
+  const corpo = html`${!library && !diagrama && chipsDaHierarquia(ctx, page.id)}${temPlantao(page) && html`<p><a class="glass-btn" href="${ctx.href(rotaDoPlantao(page))}">${ctx.t('plantao.titulo')}</a></p>`}${!diagrama && fatos}${section(ctx.t('s.diagrams'), diagrama ? html`<p class="muted">${ctx.t('s.diagrams.hint')}</p>${diagrama}` : html``, 'diagrams')}${iaDosPapeis(ctx, decisoes)}`;
   return { html: corpo, diagrams: 0, flow: diagrama !== null };
 }

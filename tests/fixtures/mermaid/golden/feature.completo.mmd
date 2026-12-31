@@ -29,7 +29,11 @@ flowchart LR
     feat_orq_c16[["<small><b>feat_orq_c16</b></small><br/>Implantação"]]
     feat_orq_c17[["<small><b>feat_orq_c17</b></small><br/>Liberação e comunicação aos stakeholders"]]
     feat_orq_c18[["<small><b>feat_orq_c18</b></small><br/>Validação em produção e monitoramento"]]
+    feat_orq_g1{"<small><b>feat_orq_g1</b></small><br/>As metas foram<br/>atingidas?"}
     feat_orq_e1(["<small><b>feat_orq_e1</b></small><br/>Feature validada em produção<br/><i>retorno: feature_validada</i>"])
+    feat_orq_e6(["<small><b>feat_orq_e6</b></small><br/>Meta parcial, iterar numa demanda nova<br/><i>retorno: iterar</i>"])
+    feat_orq_e7(["<small><b>feat_orq_e7</b></small><br/>Pivotada, começar pelo entendimento<br/><i>retorno: pivotada</i>"])
+    feat_orq_e8(["<small><b>feat_orq_e8</b></small><br/>Encerrada, tirar do produto<br/><i>retorno: encerrada</i>"])
   end
   subgraph z_SG_feat_ent["<b>Entendimento da necessidade e contexto</b>"]
     direction LR
@@ -38,7 +42,7 @@ flowchart LR
     feat_ent_t2["<small><b>feat_ent_t2</b></small><br/>Buscar o que já existe para reutilizar<br/><i>▸ 2 subtarefas</i>"]
     feat_ent_g1{"<small><b>feat_ent_g1</b></small><br/>Já existe solução<br/>que atende?"}
     feat_ent_e2(["<small><b>feat_ent_e2</b></small><br/>Solução existente atende, reutilizar<br/><i>retorno: reutilizar_existente</i>"])
-    feat_ent_t3["<small><b>feat_ent_t3</b></small><br/>Entender interessados, impacto e resultados<br/><i>▸ 5 subtarefas</i>"]
+    feat_ent_t3["<small><b>feat_ent_t3</b></small><br/>Entender interessados, impacto e resultados<br/><i>▸ 6 subtarefas</i>"]
     feat_ent_g2{"<small><b>feat_ent_g2</b></small><br/>Alinhada aos<br/>objetivos do<br/>demandante?"}
     feat_ent_e3(["<small><b>feat_ent_e3</b></small><br/>Fora dos objetivos atuais, devolver ao demandante<br/><i>retorno: fora_dos_objetivos</i>"])
     feat_ent_g3{"<small><b>feat_ent_g3</b></small><br/>A incerteza técnica<br/>impede decidir ou<br/>estimar?"}
@@ -49,10 +53,10 @@ flowchart LR
   subgraph z_SG_feat_lev["<b>Levantamento e enriquecimento de requisitos</b>"]
     direction LR
     feat_lev_s0(["<small><b>feat_lev_s0</b></small><br/>Necessidade entendida, levantar requisitos"])
-    feat_lev_t1["<small><b>feat_lev_t1</b></small><br/>Elicitar com as técnicas que o contexto pede<br/><i>▸ 7 subtarefas</i>"]
-    feat_lev_g1{"<small><b>feat_lev_g1</b></small><br/>Requisitos claros e<br/>completos?"}
+    feat_lev_t1["<small><b>feat_lev_t1</b></small><br/>Elicitar com as técnicas que o contexto pede<br/><i>▸ 8 subtarefas</i>"]
     feat_lev_t2["<small><b>feat_lev_t2</b></small><br/>Enriquecer: INVEST, 3 Amigos, BDD e DoD<br/><i>▸ 4 subtarefas</i>"]
-    feat_lev_t3["<small><b>feat_lev_t3</b></small><br/>Registrar os cards e o contrato de pronto<br/><i>▸ 2 subtarefas</i>"]
+    feat_lev_g1{"<small><b>feat_lev_g1</b></small><br/>Requisitos claros e<br/>completos?"}
+    feat_lev_t3["<small><b>feat_lev_t3</b></small><br/>Registrar os cards e o contrato de pronto<br/><i>▸ 3 subtarefas</i>"]
     feat_lev_e1(["<small><b>feat_lev_e1</b></small><br/>Requisitos claros e completos<br/><i>retorno: requisitos_claros</i>"])
   end
   subgraph z_SG_feat_cls["<b>Classificação, escopo, fornecimento e prontidão</b>"]
@@ -72,11 +76,12 @@ flowchart LR
     feat_spc_s0(["<small><b>feat_spc_s0</b></small><br/>Pronto para especificar, escrever a spec"])
     feat_spc_g1{"<small><b>feat_spc_g1</b></small><br/>A feature usa IA ou<br/>modelo<br/>probabilístico?"}
     feat_spc_g3{"<small><b>feat_spc_g3</b></small><br/>A feature muda a<br/>interface que a<br/>pessoa usuária vê?"}
-    feat_spc_t1["<small><b>feat_spc_t1</b></small><br/>Especificar o requisito probabilístico (IA)<br/><i>▸ 3 subtarefas</i>"]
-    feat_spc_t2["<small><b>feat_spc_t2</b></small><br/>Escrever o requirements.md<br/><i>▸ 4 subtarefas</i>"]
-    feat_spc_t6["<small><b>feat_spc_t6</b></small><br/>Prototipar a interface e definir a acessibilidade<br/><i>▸ 3 subtarefas</i>"]
+    feat_spc_t1["<small><b>feat_spc_t1</b></small><br/>Especificar o requisito probabilístico (IA)<br/><i>▸ 4 subtarefas</i>"]
+    feat_spc_t2["<small><b>feat_spc_t2</b></small><br/>Escrever o requirements.md<br/><i>▸ 5 subtarefas</i>"]
+    feat_spc_t6["<small><b>feat_spc_t6</b></small><br/>Prototipar a interface e definir a acessibilidade<br/><i>▸ 4 subtarefas</i>"]
     feat_spc_t3["<small><b>feat_spc_t3</b></small><br/>Modelar o domínio com DDD<br/><i>▸ 3 subtarefas</i>"]
-    feat_spc_t4["<small><b>feat_spc_t4</b></small><br/>Desenhar a arquitetura no design.md<br/><i>▸ 6 subtarefas</i>"]
+    feat_spc_g4{"<small><b>feat_spc_g4</b></small><br/>O protótipo passou<br/>no teste com quem<br/>usa?"}
+    feat_spc_t4["<small><b>feat_spc_t4</b></small><br/>Desenhar a arquitetura no design.md<br/><i>▸ 7 subtarefas</i>"]
     feat_spc_t5["<small><b>feat_spc_t5</b></small><br/>Registrar as decisões de arquitetura<br/><i>▸ 3 subtarefas</i>"]
     feat_spc_g2{"<small><b>feat_spc_g2</b></small><br/>A spec está aprovada<br/>para decompor?"}
     feat_spc_e1(["<small><b>feat_spc_e1</b></small><br/>Spec pronta: requirements, design e ADRs<br/><i>retorno: spec_pronta</i>"])
@@ -84,7 +89,7 @@ flowchart LR
   subgraph z_SG_feat_alo["<b>Decomposição e mapeamento de tarefas</b>"]
     direction LR
     feat_alo_s0(["<small><b>feat_alo_s0</b></small><br/>Spec pronta, decompor em tarefas"])
-    feat_alo_t1["<small><b>feat_alo_t1</b></small><br/>Quebra o design em tarefas pequenas e verificáveis<br/><i>▸ 4 subtarefas</i>"]
+    feat_alo_t1["<small><b>feat_alo_t1</b></small><br/>Quebra o design em tarefas pequenas e verificáveis<br/><i>▸ 5 subtarefas</i>"]
     feat_alo_t2["<small><b>feat_alo_t2</b></small><br/>Define os papéis necessários para cada tarefa<br/><i>▸ 3 subtarefas</i>"]
     feat_alo_t3["<small><b>feat_alo_t3</b></small><br/>Mapeia as dependências e a ordem das tarefas<br/><i>▸ 4 subtarefas</i>"]
     feat_alo_e1(["<small><b>feat_alo_e1</b></small><br/>Tarefas mapeadas com papéis e dependências<br/><i>retorno: tarefas_mapeadas</i>"])
@@ -92,7 +97,7 @@ flowchart LR
   subgraph z_SG_com_set["<b>Preparação para execução (setup)</b>"]
     direction LR
     com_set_s0(["<small><b>com_set_s0</b></small><br/>Tarefas mapeadas, preparar a execução"])
-    com_set_t1["<small><b>com_set_t1</b></small><br/>Preparar o ambiente e as ferramentas<br/><i>▸ 6 subtarefas</i>"]
+    com_set_t1["<small><b>com_set_t1</b></small><br/>Preparar o ambiente e as ferramentas<br/><i>▸ 7 subtarefas</i>"]
     com_set_t2["<small><b>com_set_t2</b></small><br/>Revisar e preparar o contexto<br/><i>▸ 2 subtarefas</i>"]
     com_set_t3["<small><b>com_set_t3</b></small><br/>Definir quem exerce cada papel: pessoa, agente ou par<br/><i>▸ 3 subtarefas</i>"]
     com_set_g1{"<small><b>com_set_g1</b></small><br/>Há tarefas para<br/>agentes?"}
@@ -130,8 +135,9 @@ flowchart LR
   subgraph z_SG_com_val["<b>Testes automatizados e regressão</b>"]
     direction LR
     com_val_s0(["<small><b>com_val_s0</b></small><br/>Execução integrada, testar a feature"])
-    com_val_t1["<small><b>com_val_t1</b></small><br/>Revisar e aprimorar os testes (TDD e pirâmide)<br/><i>▸ 5 subtarefas</i>"]
+    com_val_t1["<small><b>com_val_t1</b></small><br/>Revisar e aprimorar os testes (TDD e pirâmide)<br/><i>▸ 7 subtarefas</i>"]
     com_val_t2["<small><b>com_val_t2</b></small><br/>Executar os testes da feature<br/><i>▸ 2 subtarefas</i>"]
+    com_val_t4["<small><b>com_val_t4</b></small><br/>Explorar a entrega numa sessão com tempo fixo<br/><i>▸ 3 subtarefas</i>"]
     com_val_g1{"<small><b>com_val_g1</b></small><br/>Os testes passaram?"}
     com_val_e1(["<small><b>com_val_e1</b></small><br/>Testes da feature aprovados<br/><i>retorno: testes_aprovados</i>"])
     com_val_e2(["<small><b>com_val_e2</b></small><br/>Testes reprovados depois de 3 tentativas<br/><i>retorno: testes_reprovados</i>"])
@@ -155,8 +161,8 @@ flowchart LR
     com_e2e_s0(["<small><b>com_e2e_s0</b></small><br/>Entrega pronta, automatizar as jornadas críticas afetadas"])
     com_e2e_g1{"<small><b>com_e2e_g1</b></small><br/>A entrega afeta uma<br/>jornada de usuário?"}
     com_e2e_e3(["<small><b>com_e2e_e3</b></small><br/>Sem jornada de usuário afetada<br/><i>retorno: nao_aplicavel</i>"])
-    com_e2e_t1["<small><b>com_e2e_t1</b></small><br/>Automatizar as jornadas críticas afetadas<br/><i>▸ 4 subtarefas</i>"]
-    com_e2e_t2["<small><b>com_e2e_t2</b></small><br/>Executar os testes E2E em ambiente integrado<br/><i>▸ 2 subtarefas</i>"]
+    com_e2e_t1["<small><b>com_e2e_t1</b></small><br/>Automatizar as jornadas críticas afetadas<br/><i>▸ 5 subtarefas</i>"]
+    com_e2e_t2["<small><b>com_e2e_t2</b></small><br/>Executar os testes E2E em ambiente integrado<br/><i>▸ 3 subtarefas</i>"]
     com_e2e_g2{"<small><b>com_e2e_g2</b></small><br/>As jornadas<br/>passaram?"}
     com_e2e_e1(["<small><b>com_e2e_e1</b></small><br/>Jornadas críticas aprovadas<br/><i>retorno: aprovado</i>"])
     com_e2e_e2(["<small><b>com_e2e_e2</b></small><br/>Jornada crítica reprovada<br/><i>retorno: reprovado</i>"])
@@ -167,7 +173,7 @@ flowchart LR
     com_evl_g1{"<small><b>com_evl_g1</b></small><br/>A entrega usa IA?"}
     com_evl_e3(["<small><b>com_evl_e3</b></small><br/>Feature sem IA<br/><i>retorno: nao_aplicavel</i>"])
     com_evl_t1["<small><b>com_evl_t1</b></small><br/>Montar o conjunto de avaliação<br/><i>▸ 2 subtarefas</i>"]
-    com_evl_t2["<small><b>com_evl_t2</b></small><br/>Rodar os evals e comparar com o limiar<br/><i>▸ 2 subtarefas</i>"]
+    com_evl_t2["<small><b>com_evl_t2</b></small><br/>Rodar os evals e comparar com o limiar<br/><i>▸ 3 subtarefas</i>"]
     com_evl_g2{"<small><b>com_evl_g2</b></small><br/>Os evals atingiram o<br/>limiar?"}
     com_evl_e1(["<small><b>com_evl_e1</b></small><br/>Evals dentro do limiar<br/><i>retorno: aprovado</i>"])
     com_evl_e2(["<small><b>com_evl_e2</b></small><br/>Evals abaixo do limiar<br/><i>retorno: reprovado</i>"])
@@ -186,11 +192,12 @@ flowchart LR
   subgraph z_SG_com_seg["<b>Testes de segurança</b>"]
     direction LR
     com_seg_s0(["<small><b>com_seg_s0</b></small><br/>Entrega pronta, testar a segurança"])
-    com_seg_t1["<small><b>com_seg_t1</b></small><br/>Analisar o código, as dependências e os segredos<br/><i>▸ 3 subtarefas</i>"]
+    com_seg_t1["<small><b>com_seg_t1</b></small><br/>Consolidar as análises dos PRs e varrer o conjunto<br/><i>▸ 3 subtarefas</i>"]
     com_seg_t2["<small><b>com_seg_t2</b></small><br/>Testar a aplicação em execução<br/><i>▸ 4 subtarefas</i>"]
     com_seg_g1{"<small><b>com_seg_g1</b></small><br/>Sem vulnerabilidade<br/>alta ou crítica?"}
     com_seg_e1(["<small><b>com_seg_e1</b></small><br/>Segurança aprovada<br/><i>retorno: aprovado</i>"])
     com_seg_e2(["<small><b>com_seg_e2</b></small><br/>Vulnerabilidade alta ou crítica aberta<br/><i>retorno: reprovado</i>"])
+    com_seg_e3(["<small><b>com_seg_e3</b></small><br/>Aprovada com risco aceito<br/><i>retorno: aprovado_com_risco_aceito</i>"])
   end
   subgraph z_SG_com_rev["<b>Review humano</b>"]
     direction LR
@@ -228,7 +235,7 @@ flowchart LR
   subgraph z_SG_com_lib["<b>Liberação e comunicação</b>"]
     direction LR
     com_lib_s0(["<small><b>com_lib_s0</b></small><br/>Implantada, liberar e comunicar"])
-    com_lib_t1["<small><b>com_lib_t1</b></small><br/>Comunicar os stakeholders<br/><i>▸ 2 subtarefas</i>"]
+    com_lib_t1["<small><b>com_lib_t1</b></small><br/>Comunicar os stakeholders<br/><i>▸ 3 subtarefas</i>"]
     com_lib_g1{"<small><b>com_lib_g1</b></small><br/>Há liberação por<br/>tipo de usuário ou<br/>região?"}
     com_lib_e1(["<small><b>com_lib_e1</b></small><br/>Liberada e comunicada<br/><i>retorno: liberado</i>"])
     com_lib_t2["<small><b>com_lib_t2</b></small><br/>Liberar em ondas por usuário ou região<br/><i>▸ 3 subtarefas</i>"]
@@ -240,9 +247,9 @@ flowchart LR
     com_mon_g1{"<small><b>com_mon_g1</b></small><br/>A entrega causou<br/>incidente ou<br/>degradação?"}
     com_mon_g2{"<small><b>com_mon_g2</b></small><br/>A janela de<br/>validação terminou?"}
     com_mon_t2["<small><b>com_mon_t2</b></small><br/>Acionar o fluxo de incidente<br/><i>▸ 2 subtarefas</i>"]
-    com_mon_t3["<small><b>com_mon_t3</b></small><br/>Registrar o resultado e encerrar a validação<br/><i>▸ 2 subtarefas</i>"]
+    com_mon_t3["<small><b>com_mon_t3</b></small><br/>Registrar o resultado e encerrar a validação<br/><i>▸ 3 subtarefas</i>"]
     com_mon_e2(["<small><b>com_mon_e2</b></small><br/>Incidente acionado pela feature<br/><i>retorno: incidente_acionado</i>"])
-    com_mon_e1(["<small><b>com_mon_e1</b></small><br/>Feature validada em produção<br/><i>retorno: feature_validada</i>"])
+    com_mon_e1(["<small><b>com_mon_e1</b></small><br/>Mudança validada em produção<br/><i>retorno: mudanca_validada</i>"])
   end
   subgraph z_SG_com_dcs["<b>Decisão construir, comprar ou assinar</b>"]
     direction LR
@@ -260,9 +267,9 @@ flowchart LR
   subgraph z_SG_com_pro["<b>Prontidão (Definition of Ready)</b>"]
     direction LR
     com_pro_s0(["<small><b>com_pro_s0</b></small><br/>Escopo definido, checar a prontidão"])
+    com_pro_t1["<small><b>com_pro_t1</b></small><br/>Refinar com o time até a Definition of Ready<br/><i>▸ 3 subtarefas</i>"]
     com_pro_g1{"<small><b>com_pro_g1</b></small><br/>Definition of Ready?"}
     com_pro_e1(["<small><b>com_pro_e1</b></small><br/>Pronto para iniciar<br/><i>retorno: pronto_para_iniciar</i>"])
-    com_pro_t1["<small><b>com_pro_t1</b></small><br/>Refinar com o time até a Definition of Ready<br/><i>▸ 3 subtarefas</i>"]
   end
   subgraph z_SG_com_frn["<b>Fornecedor e contratação</b>"]
     direction LR
@@ -301,6 +308,10 @@ flowchart LR
     com_mel_e2(["<small><b>com_mel_e2</b></small><br/>Tarefa assumida por pessoa do papel<br/><i>retorno: assumir_por_pessoa</i>"])
   end
   feat_orq_s0 --> feat_orq_c1
+  feat_orq_g1 -->|"sim, metas atingidas"| feat_orq_e1
+  feat_orq_g1 -->|"em parte, e a hipótese se mantém: iterar"| feat_orq_e6
+  feat_orq_g1 -->|"não, mas o problema continua: pivotar"| feat_orq_e7
+  feat_orq_g1 -->|"não, e o problema não vale o custo: encerrar"| feat_orq_e8
   feat_ent_s0 --> feat_ent_t1
   feat_ent_t1 --> feat_ent_t2
   feat_ent_t2 --> feat_ent_g1
@@ -313,10 +324,10 @@ flowchart LR
   feat_ent_g3 -->|"não"| feat_ent_t4
   feat_ent_t4 --> feat_ent_e1
   feat_lev_s0 --> feat_lev_t1
-  feat_lev_t1 --> feat_lev_g1
+  feat_lev_t1 --> feat_lev_t2
+  feat_lev_t2 --> feat_lev_g1
   feat_lev_g1 -->|"não"| feat_lev_t2
   feat_lev_g1 -->|"sim"| feat_lev_t3
-  feat_lev_t2 --> feat_lev_g1
   feat_lev_t3 --> feat_lev_e1
   feat_cls_s0 --> feat_cls_t1
   feat_cls_t1 --> feat_cls_g1
@@ -330,12 +341,15 @@ flowchart LR
   feat_spc_g3 -->|"não"| feat_spc_t2
   feat_spc_t1 --> feat_spc_g3
   feat_spc_t2 --> feat_spc_t3
-  feat_spc_t6 --> feat_spc_t2
+  feat_spc_t6 --> feat_spc_g4
   feat_spc_t3 --> feat_spc_t4
+  feat_spc_g4 -->|"sim"| feat_spc_t2
+  feat_spc_g4 -->|"não, ajustar e testar de novo"| feat_spc_t6
   feat_spc_t4 --> feat_spc_t5
   feat_spc_t5 --> feat_spc_g2
   feat_spc_g2 -->|"sim"| feat_spc_e1
   feat_spc_g2 -->|"não, rever o design"| feat_spc_t4
+  feat_spc_g2 -->|"não, rever os requisitos"| feat_spc_t2
   feat_alo_s0 --> feat_alo_t1
   feat_alo_t1 --> feat_alo_t2
   feat_alo_t2 --> feat_alo_t3
@@ -371,7 +385,8 @@ flowchart LR
   com_pub_g1 -->|"não"| com_pub_e2
   com_val_s0 --> com_val_t1
   com_val_t1 --> com_val_t2
-  com_val_t2 --> com_val_g1
+  com_val_t2 --> com_val_t4
+  com_val_t4 --> com_val_g1
   com_val_g1 -->|"sim"| com_val_e1
   com_val_g1 -->|"não e tentativas #lt; 3: corrigir e reforçar"| com_val_t3
   com_val_g1 -->|"não e tentativas #gt;= 3: reprovado"| com_val_e2
@@ -410,7 +425,8 @@ flowchart LR
   com_seg_t1 --> com_seg_t2
   com_seg_t2 --> com_seg_g1
   com_seg_g1 -->|"sim"| com_seg_e1
-  com_seg_g1 -->|"não"| com_seg_e2
+  com_seg_g1 -->|"não, com aceite de risco válido"| com_seg_e3
+  com_seg_g1 -->|"não, sem aceite"| com_seg_e2
   com_rev_s0 --> com_rev_t1
   com_rev_t1 --> com_rev_g1
   com_rev_g1 -->|"sim"| com_rev_e1
@@ -457,10 +473,10 @@ flowchart LR
   com_dcs_g2 -->|"construir"| com_dcs_e1
   com_dcs_g2 -->|"comprar"| com_dcs_e2
   com_dcs_g2 -->|"assinar"| com_dcs_e3
-  com_pro_s0 --> com_pro_g1
+  com_pro_s0 --> com_pro_t1
+  com_pro_t1 --> com_pro_g1
   com_pro_g1 -->|"não"| com_pro_t1
   com_pro_g1 -->|"sim"| com_pro_e1
-  com_pro_t1 --> com_pro_g1
   com_frn_s0 --> com_frn_t1
   com_frn_t1 --> com_frn_g1
   com_frn_g1 -->|"sim"| com_frn_t2
@@ -525,6 +541,7 @@ flowchart LR
   feat_orq_c13 -.->|"chama"| com_seg_s0
   com_seg_e1 -.->|"retorno: aprovado"| feat_orq_c14
   com_seg_e2 -.->|"retorno: reprovado"| feat_orq_c19
+  com_seg_e3 -.->|"retorno: aprovado_com_risco_aceito"| feat_orq_c14
   feat_orq_c14 -.->|"chama"| com_rev_s0
   com_rev_e1 -.->|"retorno: aprovado_pelo_humano"| feat_orq_c15
   com_rev_e2 -.->|"retorno: ajustes_solicitados"| feat_orq_c19
@@ -538,7 +555,7 @@ flowchart LR
   com_lib_e1 -.->|"retorno: liberado"| feat_orq_c18
   feat_orq_c18 -.->|"chama"| com_mon_s0
   com_mon_e2 -.->|"retorno: incidente_acionado"| feat_orq_c19
-  com_mon_e1 -.->|"retorno: feature_validada"| feat_orq_e1
+  com_mon_e1 -.->|"retorno: mudanca_validada"| feat_orq_g1
   feat_cls_c2 -.->|"chama"| com_dcs_s0
   com_dcs_e4 -.->|"retorno: fora_do_orcamento"| feat_cls_e2
   com_dcs_e1 -.->|"retorno: construir"| feat_cls_c1
@@ -560,12 +577,16 @@ flowchart LR
   com_mel_e1 -.->|"retorno: agente_ajustado"| com_exe_c2
   com_mel_e2 -.->|"retorno: assumir_por_pessoa"| com_exe_c4
   z_LIG_feat_orq_e4_0{{"<b>Feature pede spike</b><br/>demanda: Spike e prova de conceito<br/>nó: spk_orq_s0"}}
+  z_LIG_feat_orq_e8_0{{"<b>Feature encerrada vira descontinuação</b><br/>demanda: Descontinuação e deprecação<br/>nó: dsc_orq_s0"}}
   z_LIG_feat_ite_t3_0{{"<b>Correção na implementação abre o fluxo de bug</b><br/>demanda: Bug<br/>nó: bug_orq_s0"}}
   z_LIG_feat_ite_t4_0{{"<b>Falha da feature com impacto amplo abre o incidente</b><br/>demanda: Incidente<br/>nó: inc_orq_s0"}}
+  z_LIG_com_seg_e3_0{{"<b>Risco vencido volta como demanda</b><br/>demanda: Segurança<br/>nó: sec_orq_s0"}}
   z_LIG_com_mon_t2_0{{"<b>Feature em produção causa incidente</b><br/>demanda: Incidente<br/>nó: inc_orq_s0"}}
   feat_orq_e4 -.->|"aciona"| z_LIG_feat_orq_e4_0
+  feat_orq_e8 -.->|"aciona"| z_LIG_feat_orq_e8_0
   feat_ite_t3 -.->|"aciona"| z_LIG_feat_ite_t3_0
   feat_ite_t4 -.->|"aciona"| z_LIG_feat_ite_t4_0
+  com_seg_e3 -.->|"aciona"| z_LIG_com_seg_e3_0
   com_mon_t2 -.->|"aciona"| z_LIG_com_mon_t2_0
   classDef z_R_0 fill:#607D8B,stroke:#3A4B53,stroke-width:1px,color:#000000
   classDef z_R_1 fill:#332288,stroke:#1F1452,stroke-width:1px,color:#FFFFFF
@@ -650,34 +671,34 @@ flowchart LR
   class com_exe_c1,com_exe_c4 z_C_7_23
   class com_exe_c2 z_C_7_24
   class com_exe_c3 z_C_7_25
-  class feat_orq_s0,feat_orq_e2,feat_orq_e3,feat_orq_e4,feat_orq_e5,feat_orq_e1 z_R_0
+  class feat_orq_s0,feat_orq_e2,feat_orq_e3,feat_orq_e4,feat_orq_e5,feat_orq_g1,feat_orq_e1,feat_orq_e6,feat_orq_e7,feat_orq_e8 z_R_0
   class feat_ent_s0,feat_ent_t1,feat_ent_t2,feat_ent_g1,feat_ent_e2,feat_ent_t3,feat_ent_g2,feat_ent_e3,feat_ent_g3,feat_ent_e4,feat_ent_t4,feat_ent_e1 z_R_1
-  class feat_lev_s0,feat_lev_t1,feat_lev_g1,feat_lev_t2,feat_lev_t3,feat_lev_e1 z_R_2
+  class feat_lev_s0,feat_lev_t1,feat_lev_t2,feat_lev_g1,feat_lev_t3,feat_lev_e1 z_R_2
   class feat_cls_s0,feat_cls_t1,feat_cls_g1,feat_cls_t2,feat_cls_e2,feat_cls_e1 z_R_3
-  class feat_spc_s0,feat_spc_g1,feat_spc_g3,feat_spc_t1,feat_spc_t2,feat_spc_t6,feat_spc_t3,feat_spc_t4,feat_spc_t5,feat_spc_g2,feat_spc_e1 z_R_4
+  class feat_spc_s0,feat_spc_g1,feat_spc_g3,feat_spc_t1,feat_spc_t2,feat_spc_t6,feat_spc_t3,feat_spc_g4,feat_spc_t4,feat_spc_t5,feat_spc_g2,feat_spc_e1 z_R_4
   class feat_alo_s0,feat_alo_t1,feat_alo_t2,feat_alo_t3,feat_alo_e1 z_R_5
   class com_set_s0,com_set_t1,com_set_t2,com_set_t3,com_set_g1,com_set_t4,com_set_t8,com_set_t5,com_set_e1,com_set_g2,com_set_t6,com_set_t7,com_set_g3 z_R_6
   class com_exe_s0,com_exe_g1,com_exe_g2,com_exe_g3,com_exe_t1,com_exe_e1 z_R_7
   class com_pub_s0,com_pub_t1,com_pub_t2,com_pub_g1,com_pub_e1,com_pub_e2 z_R_8
-  class com_val_s0,com_val_t1,com_val_t2,com_val_g1,com_val_e1,com_val_e2,com_val_t3 z_R_9
+  class com_val_s0,com_val_t1,com_val_t2,com_val_t4,com_val_g1,com_val_e1,com_val_e2,com_val_t3 z_R_9
   class feat_ite_s0,feat_ite_t1,feat_ite_g1,feat_ite_g2,feat_ite_t2,feat_ite_t3,feat_ite_t4,feat_ite_e1,feat_ite_e2,feat_ite_e3 z_R_10
   class com_e2e_s0,com_e2e_g1,com_e2e_e3,com_e2e_t1,com_e2e_t2,com_e2e_g2,com_e2e_e1,com_e2e_e2 z_R_11
   class com_evl_s0,com_evl_g1,com_evl_e3,com_evl_t1,com_evl_t2,com_evl_g2,com_evl_e1,com_evl_e2 z_R_12
   class com_prf_s0,com_prf_g1,com_prf_e3,com_prf_t1,com_prf_t2,com_prf_g2,com_prf_e1,com_prf_e2 z_R_13
-  class com_seg_s0,com_seg_t1,com_seg_t2,com_seg_g1,com_seg_e1,com_seg_e2 z_R_14
+  class com_seg_s0,com_seg_t1,com_seg_t2,com_seg_g1,com_seg_e1,com_seg_e2,com_seg_e3 z_R_14
   class com_rev_s0,com_rev_t1,com_rev_g1,com_rev_e1,com_rev_e2 z_R_15
   class com_hml_s0,com_hml_t1,com_hml_g1,com_hml_t2,com_hml_t3,com_hml_t4,com_hml_t5,com_hml_g2,com_hml_e1,com_hml_e2 z_R_16
   class com_etg_s0,com_etg_g1,com_etg_t1,com_etg_t2,com_etg_t3,com_etg_g2,com_etg_e1,com_etg_t4,com_etg_e2 z_R_17
   class com_lib_s0,com_lib_t1,com_lib_g1,com_lib_e1,com_lib_t2 z_R_18
   class com_mon_s0,com_mon_t1,com_mon_g1,com_mon_g2,com_mon_t2,com_mon_t3,com_mon_e2,com_mon_e1 z_R_19
   class com_dcs_s0,com_dcs_t1,com_dcs_g1,com_dcs_e4,com_dcs_t2,com_dcs_t3,com_dcs_g2,com_dcs_e1,com_dcs_e2,com_dcs_e3 z_R_20
-  class com_pro_s0,com_pro_g1,com_pro_e1,com_pro_t1 z_R_21
+  class com_pro_s0,com_pro_t1,com_pro_g1,com_pro_e1 z_R_21
   class com_frn_s0,com_frn_t1,com_frn_g1,com_frn_e2,com_frn_t2,com_frn_e1 z_R_22
   class com_exp_s0,com_exp_t1,com_exp_g1,com_exp_e1,com_exp_t2 z_R_23
   class com_dea_s0,com_dea_t1,com_dea_t2,com_dea_g1,com_dea_e1,com_dea_e2 z_R_24
   class com_mel_s0,com_mel_t1,com_mel_t2,com_mel_t3,com_mel_g1,com_mel_e1,com_mel_e2 z_R_25
-  class feat_ent_g1,feat_ent_g2,feat_ent_g3,feat_lev_g1,feat_cls_g1,feat_spc_g1,feat_spc_g3,feat_spc_g2,com_set_g1,com_set_g2,com_set_g3,com_exe_g1,com_exe_g2,com_exe_g3,com_pub_g1,com_val_g1,feat_ite_g1,feat_ite_g2,com_e2e_g1,com_e2e_g2,com_evl_g1,com_evl_g2,com_prf_g1,com_prf_g2,com_seg_g1,com_rev_g1,com_hml_g1,com_hml_g2,com_etg_g1,com_etg_g2,com_lib_g1,com_mon_g1,com_mon_g2,com_dcs_g1,com_dcs_g2,com_pro_g1,com_frn_g1,com_exp_g1,com_dea_g1,com_mel_g1 gw
-  class z_LIG_feat_orq_e4_0,z_LIG_feat_ite_t3_0,z_LIG_feat_ite_t4_0,z_LIG_com_mon_t2_0 ponte
+  class feat_orq_g1,feat_ent_g1,feat_ent_g2,feat_ent_g3,feat_lev_g1,feat_cls_g1,feat_spc_g1,feat_spc_g3,feat_spc_g4,feat_spc_g2,com_set_g1,com_set_g2,com_set_g3,com_exe_g1,com_exe_g2,com_exe_g3,com_pub_g1,com_val_g1,feat_ite_g1,feat_ite_g2,com_e2e_g1,com_e2e_g2,com_evl_g1,com_evl_g2,com_prf_g1,com_prf_g2,com_seg_g1,com_rev_g1,com_hml_g1,com_hml_g2,com_etg_g1,com_etg_g2,com_lib_g1,com_mon_g1,com_mon_g2,com_dcs_g1,com_dcs_g2,com_pro_g1,com_frn_g1,com_exp_g1,com_dea_g1,com_mel_g1 gw
+  class z_LIG_feat_orq_e4_0,z_LIG_feat_orq_e8_0,z_LIG_feat_ite_t3_0,z_LIG_feat_ite_t4_0,z_LIG_com_seg_e3_0,z_LIG_com_mon_t2_0 ponte
   style z_SG_feat_orq fill:#E7ECEE,stroke:#607D8B,stroke-width:3px,color:#000000
   style z_SG_feat_ent fill:#E0DEED,stroke:#332288,stroke-width:3px,color:#000000
   style z_SG_feat_lev fill:#DBEBE0,stroke:#117733,stroke-width:3px,color:#000000

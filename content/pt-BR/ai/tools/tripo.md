@@ -23,7 +23,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -65,7 +65,7 @@ Plataforma de geração 3D por IA que transforma texto, imagem ou esboço em mod
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, api
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, desenvolvimento-software
 ## Restrições e Especificações
 - Plano gratuito: modelos públicos e sem uso comercial

@@ -33,7 +33,7 @@ export interface Dependencias {
 const TIPOS_DA_INTENCAO: Partial<Record<Intencao, string[]>> = {
   buscar_ferramenta: ['ferramenta', 'skill'],
   buscar_tecnica: ['tecnica', 'padrao', 'guia-pratico'],
-  buscar_estudo: ['jornada', 'competencia', 'certificacao', 'guia-pratico'],
+  buscar_estudo: ['jornada', 'competencia', 'certificacao', 'formacao', 'guia-pratico'],
   buscar_fundamento: ['abordagem', 'padrao', 'estrutura-de-dados', 'algoritmo'],
   buscar_fluxo: ['demanda', 'guia-pratico'],
 };

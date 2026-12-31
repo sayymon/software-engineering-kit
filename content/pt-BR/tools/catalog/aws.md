@@ -26,7 +26,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -73,7 +73,7 @@ Maior nuvem pública, com mais de 200 serviços e camada gratuita.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cloud, web, cli, api
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - plano gratuito verificado; consumo acima do incluído é cobrado (plano Free com créditos; uso cobrado por serviço)

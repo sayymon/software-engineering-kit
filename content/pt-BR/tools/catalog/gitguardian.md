@@ -28,7 +28,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -68,7 +68,7 @@ Plataforma de detecção e remediação de segredos em repositórios, CI/CD e co
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, cli, api, cloud
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** seguranca
 ## Restrições e Especificações
 - plano gratuito limitado a 25 desenvolvedores e 10 mil chamadas de API por mês

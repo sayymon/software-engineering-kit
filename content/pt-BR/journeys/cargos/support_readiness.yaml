@@ -3,7 +3,6 @@ id: support_readiness
 tipo: cargo
 nome: Especialista em prontidão de suporte
 descricao: Prepara ferramentas, processos e conhecimento do time de suporte.
-publico: false
 trilha: suporte
 nomesDeMercado:
 - Especialista em prontidão de suporte

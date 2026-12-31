@@ -25,7 +25,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -75,7 +75,7 @@ Ferramenta declarativa de entrega contínua (GitOps) para [[kubernetes|Kubernete
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, self-hosted
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

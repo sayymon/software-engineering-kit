@@ -20,7 +20,6 @@ fontes:
     status_revisao: revisada
     proxima_revisao: 2027-11-23
 status: rascunho
-publico: false
 raias:
   - id: rev_orq
     nome: Orquestração da revisão
@@ -292,6 +291,7 @@ perguntasDecisao:
     eixo: escala_volume
 objetivo: Manter a base de código saudável com revisões rápidas e úteis, deixando as checagens mecânicas para automação e a atenção humana para design, corretude e testes, com o ferramental (assinar ou construir) que atende ao controle de código e ao volume.
 preRequisitos:
+  - "Saber preparar uma mudança pequena: [[tec_preparar_pull_request]]."
   - Critérios de revisão escritos e acordados pelo time.
   - Um fluxo de pedidos de integração com proteção da branch principal.
   - Testes automatizados rodando em cada mudança.
@@ -398,6 +398,9 @@ tags:
   - guia-pratico
 ---
 # Como fazer code review
+
+## Se é a primeira vez
+Trabalhando só, abra um pull request no próprio repositório e revise no dia seguinte, como se fosse de outra pessoa: entendo o porquê? há teste? algo pode ser removido? Com outra pessoa, comece por perguntas, não por ordens. Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
 
 ## Relacionamentos
 - **Hub:** [[hub_guides|Mapa de Guias Práticos]], [[hub_stacks|Mapa de Stacks de Engenharia]], [[hub_tools|Mapa de Ferramentas de Engenharia]] e [[hub_patterns|Mapa de Padrões de Engenharia]]

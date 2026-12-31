@@ -10,13 +10,14 @@
 
 ## Entity
 
-Every entity has `id`, `tipo` and `nome`. The `tipo` values: `ferramenta`, `categoria`, `caso-de-uso`, `empresa`, `modelo`, `benchmark`, `funcionalidade`, `padrao`, `algoritmo`, `estrutura-de-dados`, `stack`, `guia-pratico`, `certificacao`, `licenca`, `hub`, `demanda`, `jornada`, `competencia`, `cargo`, `etapa_de_selecao`, `tecnica`, `abordagem`, `estrategia`, `requisito`, `skill`, plus the tipos derived from the guide listed under Guide source.
+Every entity has `id`, `tipo` and `nome`. The `tipo` values: `ferramenta`, `categoria`, `caso-de-uso`, `empresa`, `modelo`, `benchmark`, `funcionalidade`, `padrao`, `antipadrao`, `algoritmo`, `estrutura-de-dados`, `stack`, `guia-pratico`, `certificacao`, `licenca`, `hub`, `demanda`, `jornada`, `competencia`, `cargo`, `etapa_de_selecao`, `tecnica`, `abordagem`, `estrategia`, `requisito`, `skill`, plus the tipos derived from the guide listed under Guide source.
 
+- `antipadrao`: `descricao`, `exemplo`, `sintomas` (2 or more), `causas`, `consequencias`, `saida` (2 or more steps) and `corrigidoPor`, the `[[id]]` of the notes that fix it. The fixing note shows the antipattern under "Referenciado por". Abstract level: no tool, company or version.
+- `padrao.sinais`: `{ compensa, nao_compensa }`, what can be observed when the pattern pays off and when it does not yet. A number needs a source of the note; without one the sign is qualitative.
 - `id`: lowercase ascii snake_case, regex `^[a-z][a-z0-9]*(_[a-z0-9]+)*$`, unique across all types.
-- `publico`: boolean. Kept as in the source (all `false` in Wave A).
-- `status`: editorial state `rascunho | revisado | publicado` on conceptual types. `modelo` and `certificacao` keep their own lifecycle `status` values.
-- `fontes`: list of `Fonte` objects with exactly `id`, `tipo` (`livro | artigo | curso`), `titulo`, `link`, `status_revisao` (`pendente | em_revisao | revisada`) and `proxima_revisao` (ISO date). No other keys.
-- `fonte_ids`: ids of entries in `fontes`.
+- `status`: editorial state `rascunho | revisado | publicado` on conceptual types. `modelo` and `certificacao` keep their own lifecycle `status` values. In the guide it is written on the demand and on the catalog items; lanes, nodes, subtasks, questions and playbooks inherit it from the demand. It is the only editorial field: `publico` was removed on 2026-12-30; a technique still accepts `publico: false`, ignored, because older `sek-mcp` drafts write it.
+- `fontes`: list of `Fonte` objects with exactly `id`, `tipo` (`livro | artigo | curso | video | site | guia | framework | norma | newsletter | ferramenta | comparador`), `titulo`, `link`, `status_revisao` (`pendente | em_revisao | revisada`) and `proxima_revisao` (ISO date). No other keys.
+- `fonte_ids`: ids of entries in the note's own `fontes`, or of references in `content/guide/catalogos/fontes.yaml`. A reference that is in the catalog is not repeated inline (check `fontes`).
 - Dates are ISO strings (`2026-11-22`). A fact that no official source confirmed is written `não verificado`.
 
 The Zod schemas of each context (`lib/flows/schema`, `lib/catalog/schema`, `lib/journeys/schema`, joined in `lib/kit/schema.ts`) are the single source. `npm run schema:gen` writes JSON Schemas to `schema/json/<tipo>.json` for editors and other consumers, each with an `x-translatable` list.
@@ -64,7 +65,7 @@ The id is the skill name in snake_case. When two collections publish the same na
 
 `config/public-terms.txt` lists the patterns that must not appear anywhere in the tracked tree: personal paths, email addresses, personal knowledge base names, secret shapes. Matching of literals ignores case and accents. An optional private list adds more terms (see `docs/operacao/publicacao.md`).
 ## Guide source
-`content/guide/` holds the engineering guide as YAML files originally copied verbatim from the frozen guide commit `7abed1c` (the former `comum.yaml` is now split into `comum.yaml` with header, `versao` and `ordem_das_demandas`, plus the catalog files in `catalogos/*.yaml`): `comum.yaml`, `catalogos/*.yaml`, `raias-comuns.yaml`, `ritos.yaml` and `demandas/<demanda>.yaml` (12 demands). It is the single source of the methodology (ADR `docs/arquitetura/adr/0001-yaml-como-fonte-unica.md`). Edit these files directly. The folder is a sibling of `content/pt-BR/`, so `loadContent` does not read it as entity files. `lib/flows/guide/` merges the files with the same semantics as the reference loader (`comum.yaml`, `catalogos/*.yaml`, `raias-comuns.yaml`, `ritos.yaml`, then `demandas/*.yaml` in `ordem_das_demandas`, lists concatenated) and derives one typed entity per item. `schema/flows.schema.json` validates the merged document with Ajv.
+`content/guide/` holds the engineering guide as YAML files originally copied verbatim from the frozen guide commit `7abed1c` (the former `comum.yaml` is now split into `comum.yaml` with header, `versao` and `ordem_das_demandas`, plus the catalog files in `catalogos/*.yaml`): `comum.yaml`, `catalogos/*.yaml`, `raias-comuns.yaml`, `ritos.yaml`, `demandas/<demanda>.yaml` and `variantes/*.yaml` (axes of variants, which have no page of their own). It is the single source of the methodology (ADR `docs/arquitetura/adr/0001-yaml-como-fonte-unica.md`). Edit these files directly. The folder is a sibling of `content/pt-BR/`, so `loadContent` does not read it as entity files. `lib/flows/guide/` merges the files with the same semantics as the reference loader (`comum.yaml`, `catalogos/*.yaml`, `raias-comuns.yaml`, `ritos.yaml`, then `demandas/*.yaml` in `ordem_das_demandas` and `variantes/*.yaml`, lists concatenated) and derives one typed entity per item. `schema/flows.schema.json` validates the merged document with Ajv.
 
 Derived entities are not files. Their `relPath` is virtual (for example `flows/tarefas/<id>.yaml`), their body is empty, their text falls back to pt-BR in `en`, and every one carries `relacoes` built from the guide reference fields, so inverse relations and `graph.json` stay bidirectional.
 
@@ -86,7 +87,8 @@ Derived entities are not files. Their `relPath` is virtual (for example `flows/t
 | `tecnica` | `tecnicas` (Fundamentos, family "Técnicas de engenharia") | 157 | `fundamentals/techniques/<id>` |
 | `requisito` | `requisitos` | 4 | `flows/catalog/<id>` |
 | `tipo-de-artefato` | `lib/flows/guide/taxonomia.ts` (16 tipos plus 5 legacy) | 21 | `flows/tipos-de-artefato/<id>` |
-| `abordagem`, `estrategia`, `categoria-ferramenta`, `fonte-guia`, `padrao-guia` | `abordagens`, `estrategias`, `categorias_ferramenta`, `fontes`, `padroes` | 0 | none yet |
+| `fonte-guia` | `fontes` | 121 | `fundamentals/fontes` |
+| `abordagem`, `estrategia`, `categoria-ferramenta`, `padrao-guia` | `abordagens`, `estrategias`, `categorias_ferramenta`, `padroes` | 0 | none yet |
 
 The counts are asserted in `tests/guide/entities.test.ts`. Three guide techniques (`tec_circuit_breaker`, `tec_multi_agent`, `tec_rate_limiting`) are aliases of kit notes through `guia_ids`, so they have no derived entity (160 techniques minus 3 aliases gives 157).
 

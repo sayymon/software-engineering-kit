@@ -1,0 +1,22 @@
+---
+// SPDX-License-Identifier: MIT
+// Glossary: every engineering term of the kit in one page, without JavaScript (spec glossario-de-engenharia, Requirement 3).
+import Base from '../../layouts/Base.astro';
+import { buildLocales, ctxFor } from '../../common/kit';
+import { GLOSSARIO_SLUG, renderGlossario } from '../../common/render/glossario';
+export function getStaticPaths() {
+  return buildLocales().map((locale) => ({ params: { locale } }));
+}
+const locale = Astro.params.locale as 'pt-BR' | 'en';
+const ctx = ctxFor(locale);
+---
+<Base locale={locale} title={ctx.t('glossario.titulo')} slug={GLOSSARIO_SLUG} base={ctx.base} description={ctx.t('glossario.descricao')} layer="site" tipo="layer" nota>
+  <article><Fragment set:html={String(renderGlossario(ctx))} /></article>
+</Base>
+<style is:global>
+  .glossario-letras ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
+  .glossario-letras a { display: inline-block; min-width: 2.25rem; padding: 0.35rem 0.6rem; text-align: center; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 8px; }
+  .glossario-lista dt { margin-top: 1rem; font-weight: 600; }
+  .glossario-lista dt .muted { font-weight: 400; }
+  .glossario-lista dd { margin: 0.25rem 0 0; max-width: 70ch; }
+</style>

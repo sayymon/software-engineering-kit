@@ -20,7 +20,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -57,7 +57,7 @@ Ranking de modelos por votos humanos em comparações cegas.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - preço não verificado nas páginas oficiais; confirme antes de contratar

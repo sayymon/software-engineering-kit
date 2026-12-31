@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sayymon/sek-mcp",
+  "title": "Software Engineering Kit",
+  "description": "Guides software work step by step: demand flows, techniques, roles, tools and practice, locally.",
+  "version": "0.0.0",
+  "websiteUrl": "https://sayymon.github.io/software-engineering-kit/en/mcp/",
+  "repository": {
+    "url": "https://github.com/sayymon/software-engineering-kit",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "sek-mcp",
+      "version": "0.0.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

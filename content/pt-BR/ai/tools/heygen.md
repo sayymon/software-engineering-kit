@@ -23,7 +23,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -67,7 +67,7 @@ Plataforma de vídeo com avatar de IA, clonagem de voz, tradução e edição po
 ## Compatibilidade e Plataformas
 - **Plataformas:** web
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, midia-criadores, educacao
 ## Restrições e Especificações
 - Plano gratuito tem marca, limite de 3 vídeos e 1 minuto

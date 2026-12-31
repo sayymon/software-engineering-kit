@@ -10,7 +10,8 @@ import { LOCALES } from '../common/content';
 
 /** Key that marks a schema as "an item of the guide schema `$defs/<valor>`" (see the header). */
 export const MARCA_DO_GUIA = 'x-guia';
-const paraOGuia = (def: 'Raia' | 'Decisao' | 'Playbook') => z.record(z.string(), z.unknown()).meta({ [MARCA_DO_GUIA]: def });
+const paraOGuia = (def: 'Raia' | 'Decisao' | 'Playbook' | 'EixoDeVariante' | 'ConflitoDeVariantes') =>
+  z.record(z.string(), z.unknown()).meta({ [MARCA_DO_GUIA]: def });
 
 export const LetrasRaciSchema = z.object({ R: z.array(z.string()), A: z.array(z.string()), C: z.array(z.string()), I: z.array(z.string()) });
 export type LetrasRaci = z.infer<typeof LetrasRaciSchema>;
@@ -87,6 +88,22 @@ export const NoApiSchema = z.object({
       }),
     )
     .optional(),
+  /** Contexts where the kit recommends skipping the step (spec passos-por-contexto): why, the risk and what to do instead. */
+  dispensavel: z
+    .array(
+      z.object({
+        quando: z.string(),
+        variaveis: z.array(z.string()),
+        motivo: z.string(),
+        risco: z.string(),
+        recomendacao: z.string(),
+        fontes: z.array(DestinoApiSchema),
+        seguePor: z.string().optional(),
+      }),
+    )
+    .optional(),
+  /** Why no context may skip this step. */
+  indispensavel: z.string().optional(),
 });
 export type NoApi = z.infer<typeof NoApiSchema>;
 
@@ -149,6 +166,8 @@ export const FluxoApiSchema = z.object({
   raias: z.array(paraOGuia('Raia')),
   decisoes: z.array(paraOGuia('Decisao')),
   playbooks: z.array(paraOGuia('Playbook')),
+  /** Axes of variants the demand accepts and what holds when two options meet. Absent in a demand without axes. */
+  variantes: z.object({ eixos: z.array(paraOGuia('EixoDeVariante')), conflitos: z.array(paraOGuia('ConflitoDeVariantes')) }).optional(),
   /** True when this locale has no translation of the guide content and the pt-BR text is served (Requirements 6.12, 15.5). */
   fallback: z.boolean(),
   perguntas: z.record(z.string(), PerguntaApiSchema),

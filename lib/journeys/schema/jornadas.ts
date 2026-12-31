@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Types of the journeys context: journey, competency and certification.
 import { z } from 'zod';
-import { BASE_TRANSLATABLE, baseShape, httpsUrl, id, numberOrUnverified, text, wikilink, wikilinks } from '../../common/schema/common';
+import { BASE_TRANSLATABLE, baseShape, httpsUrl, id, isoDate, numberOrUnverified, text, wikilink, wikilinks } from '../../common/schema/common';
 
 export const Certificacao = z.strictObject({
   ...baseShape,
@@ -36,6 +36,38 @@ export const CERTIFICACAO_TRANSLATABLE = [
   'paraQuem',
   'observacoes',
 ] as const;
+
+export const NIVEIS_DE_FORMACAO = ['graduacao', 'especializacao', 'mestrado', 'curso', 'trilha'] as const;
+export const MODALIDADES_DE_FORMACAO = ['presencial', 'hibrido', 'online_ao_vivo', 'online'] as const;
+
+/**
+ * A degree, a specialization or a course of one institution (spec formacao-e-certificacoes, R2 and R3). Everything comes from the
+ * official page, read on `dataVerificacao`; what the page does not say is "não verificado". Prices and enrolment dates stay out.
+ */
+export const Formacao = z.strictObject({
+  ...baseShape,
+  tipo: z.literal('formacao'),
+  /** Roles the note is for; absent means it is for everyone. */
+  papeis: wikilinks.optional(),
+  nivel: z.enum(NIVEIS_DE_FORMACAO),
+  /** Note of who offers it (an `empresa` with setor "Educação"). */
+  instituicao: wikilink,
+  /** ISO 3166-1 alpha-2 code; the page shows the name of the country in the language of the reader. */
+  pais: z.string().regex(/^[A-Z]{2}$/, 'country code like BR'),
+  modalidade: z.array(z.enum(MODALIDADES_DE_FORMACAO)).min(1),
+  /** Languages of the classes, as ISO 639-1 codes. */
+  idioma: z.array(z.string().regex(/^[a-z]{2}$/, 'language code like pt')).min(1),
+  duracao: text,
+  cargaHoraria: text,
+  preRequisitos: text,
+  oQueEstuda: text,
+  paraQuem: text,
+  website: httpsUrl,
+  status: z.enum(['ativa', 'encerrada']),
+  dataVerificacao: isoDate,
+  observacoes: z.string().optional(),
+});
+export const FORMACAO_TRANSLATABLE = [...BASE_TRANSLATABLE, 'duracao', 'cargaHoraria', 'preRequisitos', 'oQueEstuda', 'paraQuem', 'observacoes'] as const;
 
 /** Level of a cargo: a rung on the kit's own scale, with the scope of impact it expects (spec cargos-e-carreira, R2). */
 export const NIVEIS_DE_CARGO = [
@@ -79,20 +111,21 @@ const etapa = z.strictObject({
   titulo: text,
   descricao: z.string().optional(),
   itens: wikilinks.optional(),
+  /** What the person can check to know the step is done (spec lacunas-por-papel, IN-3). */
+  pronto_quando: z.array(text).min(1).max(4).optional(),
 });
 
 export const Jornada = z.strictObject({
   ...baseShape,
   tipo: z.literal('jornada'),
   papeis: wikilinks.optional(),
-  perfil: z.string().optional(),
   etapas: z.array(etapa).min(1),
   certificacoes: wikilinks.optional(),
   competencias: wikilinks.optional(),
   /** The cargo (and level) this journey prepares for; the cargo page lists the journeys that lead to it (R5.2). */
   cargoDestino: passoDeCarreira.optional(),
 });
-export const JORNADA_TRANSLATABLE = [...BASE_TRANSLATABLE, 'perfil', 'etapas'] as const;
+export const JORNADA_TRANSLATABLE = [...BASE_TRANSLATABLE, 'etapas'] as const;
 
 export const Competencia = z.strictObject({
   ...baseShape,
@@ -105,7 +138,9 @@ export const Competencia = z.strictObject({
   /** Half-life layer of the competency map (fundamentos, distribuida, ia, soft skills). */
   meiaVida: z.string().optional(),
   estudo: z.string().optional(),
-  itens: z.array(z.strictObject({ nome: text, detalhe: z.string().optional() })).optional(),
+  itens: z
+    .array(z.strictObject({ nome: text, detalhe: z.string().optional(), /** Note of the kit that covers the item. */ nota: wikilink.optional() }))
+    .optional(),
   habilidades: wikilinks.optional(),
   certificacoes: wikilinks.optional(),
 });

@@ -26,7 +26,7 @@ plataformas:
 linguagens:
   - python
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -86,7 +86,7 @@ O que o interpretador oficial (CPython) dá sem instalar nada:
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, android, ios, cli (builds para Android e iOS listadas no menu de downloads oficial em 2026-11-27; ecossistema mobile ainda discreto)
 - **Linguagens:** python
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - GIL na build padrão limita paralelismo real de CPU entre threads; a build free-threaded experimental remove o GIL com custo de compatibilidade

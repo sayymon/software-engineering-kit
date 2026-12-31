@@ -1,6 +1,6 @@
 # Área: arquitetura
 
-Estado: rascunho.
+Estado: ativa. A1 a A4 prontas em 2026-12-29. A6a pronta em 2026-12-30. A5 espera a spec `decisor-no-site`, e A6b as specs de preço e de selos.
 
 Papel: `arquiteto` (atuação de agente: execução; o dono aprova pelo merge). Entrada: avaliação holística por papel (`docs/registros/reviews/avaliacao-holistica-por-papel.md`), linha "Arquitetura" das lacunas e os erros de conteúdo da Arquiteta.
 
@@ -112,12 +112,12 @@ Nas duas, o slot troca `obrigatorio: boolean` por `necessario: sempre | quando` 
 ## Tarefas
 
 - [x] A0. Dono respondeu AQ1 a AQ4 em 2026-12-05 (D19 e D28). _Requirements A1, A2, A4, A5_
-- [ ] A1. `ddd_estrategico` e `bounded_context` com fonte relida e data; `anti_corruption_layer`, `tec_ddd_estrategico`, `mapa_de_contextos` e as subtarefas da feature ligados; `npm run ids:lock`. _Requirement A1_
-- [ ] A2. Esquema de antipadrão (forma da AQ2), renderizador e faceta, contrato de conteúdo atualizado. Self-test com nota plantada. _Requirement A2_
-- [ ] A3. Seis antipadrões com fonte e data, ligados pelos padrões que os corrigem. _Requirement A2_
-- [ ] A4. Campo `sinais` no `Padrao`, seção na página, e os 37 padrões sem `tradeoffs` completados; sinais nos padrões mais ligados pelos fluxos e stacks primeiro (ordem do `relatorio:editorial`). _Requirement A3_
+- [x] A1. `ddd_estrategico` e `bounded_context` com fonte relida e data; `anti_corruption_layer`, `tec_ddd_estrategico`, `mapa_de_contextos` e as subtarefas da feature ligados; `npm run ids:lock`. _Requirement A1_ **Feito em 2026-12-29.** As subtarefas `feat_spc_t3_st2` e `st3` chegam ao conceito pela técnica `tec_ddd_estrategico`, que elas já usam: o esquema do guia só aceita em `abordagens` as que ele mesmo declara.
+- [x] A2. Esquema de antipadrão (forma da AQ2), renderizador e faceta, contrato de conteúdo atualizado. Self-test com nota plantada. _Requirement A2_ **Feito em 2026-12-29.** A nota inválida é testada no esquema (`tests/schema/fixtures.ts`), e o `smoke` abre a página.
+- [x] A3. Seis antipadrões com fonte e data, ligados pelos padrões que os corrigem. _Requirement A2_ **Feito em 2026-12-29.**
+- [x] A4. Campo `sinais` no `Padrao`, seção na página, e os 37 padrões sem `tradeoffs` completados; sinais nos padrões mais ligados pelos fluxos e stacks primeiro (ordem do `relatorio:editorial`). _Requirement A3_ **Feito em 2026-12-29.** Sinais em 53 padrões e `tradeoffs` em 13 controles de segurança. As outras 24 notas são ameaças e listas de risco (verme, injeção, OWASP): não têm "ganha e paga" e ficaram sem os dois campos (DT-42). Por isso o critério editorial ainda não cobra `sinais` da família inteira. Nenhum sinal traz número, porque nenhum veio de fonte.
 - [ ] A5. Decisor: critério `reversibilidade`, `subdominio` com aviso, `custos.saida`, pesos e ADR, oráculo dos testes atualizado. Dentro ou depois da spec `decisor-no-site`. _Requirement A4_
-- [ ] A6a. Stacks, parte já liberada (D28): slot com `necessario` e `quando`, arquétipo separado, `api_transacional_eventos` primeiro, depois as outras 16; fontes do arquétipo nas 9 sem fonte. _Requirement A5_
+- [x] A6a. Stacks, parte já liberada (D28): slot com `necessario` e `quando`, arquétipo separado, `api_transacional_eventos` primeiro, depois as outras 16; fontes do arquétipo nas 9 sem fonte. _Requirement A5_ **Feito em** 2026-12-30. Dos 158 slots, 69 são `sempre` e 89 dizem o sinal que os torna necessários; os padrões que justificam o slot entram em `padroes`. Pela opção B, a nota continua uma só, e as três faixas ficam como estão até a A6b. As 17 stacks têm fonte, 12 delas novas no catálogo, lidas nesta data. As condições são leitura editorial e seguem em rascunho até a revisão do arquiteto.
 - [ ] A6b. Stacks, preenchimento das três faixas calculado pelo catálogo. Espera a spec de selos e a de preços (D28). _Requirement A5_
 - [ ] A7. Cada tarefa com `npm run validate`, área tocada e smoke verdes. _Requirement A6_
 

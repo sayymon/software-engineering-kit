@@ -1,0 +1,44 @@
+# Eixo de variantes: quem usa o que vai ser descontinuado. Muda como o aviso chega a cada um.
+eixos_de_variante:
+- id: quem_consome
+  nome: Quem consome
+  pergunta: Quem usa o que vai sair do ar?
+  selecao: uma
+  opcoes:
+  - id: times_internos
+    nome: Só times da casa
+    descricao: Nenhum cliente usa direto.
+    deltas:
+    - muda: dsc_avi_t1
+      item: passo
+      texto: Combinar a data com cada time que consome
+      motivo: Um aviso geral se perde, e um pedido com dono e data anda.
+      fontes: [tec_mapa_de_interessados]
+  - id: clientes
+    nome: Clientes
+    descricao: Clientes usam direto, pela tela ou pelo aplicativo.
+    deltas:
+    - complementa: dsc_avi_t1
+      item: artefato
+      texto: Resposta pronta do suporte e aviso para cada grupo de clientes
+      motivo: Quem perde a função procura o suporte.
+      fontes: [tec_comunicacao_incidente]
+    - complementa: dsc_ava_t1
+      item: artefato
+      texto: Quanto pagam os clientes que usam
+      motivo: Pouco uso não quer dizer pouco valor.
+      fontes: [tec_mapa_de_interessados]
+  - id: integradores
+    nome: Outras empresas, por integração
+    descricao: Outros sistemas chamam uma API ou recebem arquivos.
+    deltas:
+    - complementa: dsc_avi_t1
+      item: artefato
+      texto: Data de corte, versão nova e aviso na resposta da própria API
+      motivo: O integrador tem fila própria e precisa planejar.
+      fontes: [tec_versionamento_semantico]
+    - complementa: dsc_avi_t2
+      item: tecnica
+      texto: Desligamentos curtos e combinados antes da data final
+      motivo: Quem não lê o aviso só percebe quando falha.
+      fontes: [tec_status_de_janela]

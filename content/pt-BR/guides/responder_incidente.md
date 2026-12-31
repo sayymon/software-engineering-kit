@@ -12,7 +12,7 @@ quando_evitar:
   - Quando o problema é um defeito sem impacto imediato, que cabe no fluxo normal de correção (veja o guia de investigação de defeitos).
 fonte_ids:
   - sre_managing_incidents
-  - sre_postmortem
+  - sre_book_postmortem
 fontes:
   - id: sre_managing_incidents
     tipo: artigo
@@ -20,14 +20,7 @@ fontes:
     link: https://sre.google/sre-book/managing-incidents/
     status_revisao: revisada
     proxima_revisao: 2027-11-23
-  - id: sre_postmortem
-    tipo: artigo
-    titulo: "Postmortem Culture: Learning from Failure (Google SRE Book)"
-    link: https://sre.google/sre-book/postmortem-culture/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 status: rascunho
-publico: false
 raias:
   - id: rsp_orq
     nome: Orquestração do incidente

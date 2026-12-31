@@ -21,7 +21,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -63,7 +63,7 @@ Cliente Git gráfico para Mac e Windows.
 ## Compatibilidade e Plataformas
 - **Plataformas:** macos, windows
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Requer macOS, confira a versão mínima de cada aplicativo

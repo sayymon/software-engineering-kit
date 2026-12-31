@@ -18,27 +18,7 @@ quando_usar:
 quando_evitar:
   - Domínios ricos com muitas regras, em que Hexagonal ou Clean separam melhor o núcleo
   - Casos em que as camadas viram apenas repasse de chamadas
-status: revisado
-publico: false
-fontes:
-  - id: fowler_layering
-    tipo: artigo
-    titulo: PresentationDomainDataLayering (Martin Fowler)
-    link: https://martinfowler.com/bliki/PresentationDomainDataLayering.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: martin_clean
-    tipo: artigo
-    titulo: The Clean Architecture (Robert C. Martin)
-    link: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_patterns_index
-    tipo: artigo
-    titulo: Cloud design patterns (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
+status: rascunho
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"
@@ -51,6 +31,13 @@ tradeoffs:
 consequencias:
   - A regra de dependência para baixo precisa ser verificada
   - Camadas anêmicas indicam que o padrão deixou de ajudar
+sinais:
+  compensa:
+    - "O sistema é de cadastro e consulta, com regra simples"
+    - "O time é novo e precisa de uma convenção conhecida"
+  nao_compensa:
+    - "Toda mudança atravessa todas as camadas"
+    - "As camadas só repassam a chamada, sem fazer nada"
 padroes:
   - "[[arquitetura_hexagonal|Arquitetura Hexagonal]]"
   - "[[clean_architecture|Clean Architecture]]"

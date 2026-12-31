@@ -1,9 +1,12 @@
 id: jornada_ciclo_agil
 tipo: jornada
+papeis:
+  - '[[tech_lead|Tech Lead]]'
+  - '[[dev|Dev]]'
+  - '[[qa|QA]]'
+  - '[[pm|PM]]'
 nome: "O ciclo ágil: comportamentos por cerimônia"
 descricao: Dailies, planning, review, retro e refinement
-publico: false
-perfil: Engenheiro de software
 cargoDestino:
   cargo: '[[engenheiro_de_software|Engenheiro de software]]'
   nivel: junior
@@ -11,3 +14,11 @@ etapas:
   - id: foco
     titulo: Foco da jornada
     descricao: Dailies, planning, review, retro e refinement
+certificacoes:
+  - "[[certified_scrummaster_csm|Certified ScrumMaster (CSM)]]"
+  - "[[professional_scrum_master_i_psm_i|Professional Scrum Master I (PSM I)]]"
+  - "[[professional_scrum_product_owner_i_pspo_i|Professional Scrum Product Owner I (PSPO I)]]"
+  - "[[safe_agilist|SAFe Agilist]]"
+  - "[[pmi_agile_certified_practitioner_pmi_acp|PMI Agile Certified Practitioner (PMI-ACP)]]"
+competencias:
+  - "[[competencia_soft_skills|Soft Skills: transversais (nunca expiram)]]"

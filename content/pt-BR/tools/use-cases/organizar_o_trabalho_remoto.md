@@ -3,7 +3,7 @@ id: organizar_o_trabalho_remoto
 tipo: caso-de-uso
 nome: Organizar tarefas, reuniões e decisões do trabalho remoto
 aliases:
-  - trabalho-remoto-pessoa-fisica
+  - trabalho-remoto-freelance
   - Trabalho remoto (pessoa física)
 descricao: Organizar tarefas, reuniões e conhecimento de quem trabalha de casa, com comunicação assíncrona e registro das decisões.
 funcionalidadesNecessarias:
@@ -21,7 +21,7 @@ criteriosDesempate:
   - lock-in
 criterioPadrao: custo
 porte:
-  - pessoa-fisica
+  - freelance
 segmentos:
   - servicos-profissionais
 nicho: profissional autônomo ou remoto

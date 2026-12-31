@@ -19,27 +19,7 @@ quando_usar:
 quando_evitar:
   - Componentes não críticos, em que degradar graciosamente basta
   - Quando o custo da redundância supera o custo da indisponibilidade
-status: revisado
-publico: false
-fontes:
-  - id: aws_reliability
-    tipo: artigo
-    titulo: Reliability pillar (AWS Well-Architected Framework)
-    link: https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: ms_circuit_breaker
-    tipo: artigo
-    titulo: "Pattern: Circuit Breaker (microservices.io)"
-    link: https://microservices.io/patterns/reliability/circuit-breaker.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_patterns_index
-    tipo: artigo
-    titulo: Cloud design patterns (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
+status: rascunho
 categorias:
   - "[[gateway_api_service_mesh|Gateway de API]]"
   - "[[malha_de_servicos|Service mesh]]"
@@ -54,6 +34,13 @@ tradeoffs:
 consequencias:
   - Detecção de falha precisa evitar flapping entre primário e secundário
   - O caminho de failover deve ser exercitado em game days
+sinais:
+  compensa:
+    - "O tempo parado aceito é menor que o de restaurar uma cópia"
+    - "A troca já foi ensaiada e medida"
+  nao_compensa:
+    - "Restaurar a cópia atende o prazo combinado"
+    - "A réplica depende da mesma infraestrutura que pode falhar"
 padroes:
   - "[[circuit_breaker|Circuit Breaker]]"
   - "[[dead_letter_queue|DLQ]]"

@@ -21,7 +21,7 @@ criteriosDesempate:
   - lock-in
 criterioPadrao: custo
 porte:
-  - pessoa-fisica
+  - freelance
 segmentos:
   - educacao
 nicho: ""

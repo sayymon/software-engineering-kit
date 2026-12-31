@@ -17,7 +17,6 @@ quando_evitar:
   - Sistemas pequenos com papéis estáveis e regras simples
   - Políticas sem atributos confiáveis, atualizados e auditáveis
 status: rascunho
-publico: false
 fontes:
   - id: nist_abac
     tipo: artigo
@@ -36,6 +35,13 @@ tradeoffs:
 consequencias:
   - Políticas precisam declarar quais atributos são confiáveis, sua validade e seu proprietário
   - Testes devem cobrir combinações permitidas e negadas de sujeito, recurso, ação e contexto
+sinais:
+  compensa:
+    - "O acesso depende de atributos, como filial, dono do registro ou horário"
+    - "Criar um papel para cada combinação virou rotina"
+  nao_compensa:
+    - "Poucos papéis fixos explicam todos os acessos"
+    - "Ninguém consegue manter os atributos corretos na origem"
 padroes:
   - "[[rbac|RBAC]]"
   - "[[access_control_list|Access Control List (ACL)]]"

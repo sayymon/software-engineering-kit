@@ -23,7 +23,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -73,7 +73,7 @@ Servidor MCP remoto para [[jira|Jira]], [[confluence|Confluence]] e Compass.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, api, web
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** escritorio-produtividade
 ## Restrições e Especificações
 - requer cliente compatível com MCP

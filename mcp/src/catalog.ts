@@ -3,6 +3,7 @@
 // servidor-mcp, task 16). The descriptions are the ones the server registers, so the page follows the code; a test checks
 // this list against what the server lists over the protocol.
 import { ASSESS_DESCRIPTION } from './tools/assess.js';
+import { FEEDBACK_DESCRIPTION } from './tools/feedback.js';
 import { GUIDE_DEMAND_DESCRIPTION } from './tools/guide-demand.js';
 import { PROFILE_DESCRIPTION } from './tools/profile.js';
 import { DESCRIPTIONS } from './tools/read.js';
@@ -21,6 +22,7 @@ export const TOOLS: readonly Entry[] = [
   { name: 'profile', description: PROFILE_DESCRIPTION },
   { name: 'roleplay', description: ROLEPLAY_DESCRIPTION },
   { name: 'assess', description: ASSESS_DESCRIPTION },
+  { name: 'feedback', description: FEEDBACK_DESCRIPTION },
   { name: 'suggest', description: SUGGEST_DESCRIPTION },
   { name: 'sync', description: SYNC_DESCRIPTION },
 ];

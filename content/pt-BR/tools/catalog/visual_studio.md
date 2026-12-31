@@ -21,7 +21,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -62,7 +62,7 @@ IDE completa da [[microsoft|Microsoft]] para .NET, C++ e desenvolvimento no Wind
 ## Compatibilidade e Plataformas
 - **Plataformas:** windows, macos
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Requer Windows 10 ou 11, confira os requisitos de cada edição

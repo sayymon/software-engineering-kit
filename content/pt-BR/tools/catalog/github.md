@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -64,7 +64,7 @@ Maior plataforma de hospedagem Git com Actions, PRs e [[github_copilot|Copilot]]
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, cli, android, ios
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas
@@ -83,4 +83,5 @@ Maior plataforma de hospedagem Git com Actions, PRs e [[github_copilot|Copilot]]
 ## Relacionamentos
 - **Empresa:** [[github_inc|GitHub Inc]]
 - **Categorias:** [[controle_versao_colaboracao|Controle de versão e colaboração]]
+- **Base:** [[git|Git]]
 - **Mapa:** [[hub_tools|Mapa de Ferramentas de Engenharia]]

@@ -39,7 +39,26 @@ const PROPOSTA = {
         { id: 'prp_pre_t1_st2', quando: { todos: [{ var: 'tem_sla', igual: 'sim' }] } },
       ],
     },
-    { id: 'prp_pre_t2', raia: 'prp_pre', tipo: 'tarefa', rotulo: 'Comparar contratar ou construir a ferramenta de cobrança' },
+    {
+      id: 'prp_pre_t2',
+      raia: 'prp_pre',
+      tipo: 'tarefa',
+      rotulo: 'Comparar contratar ou construir a ferramenta de cobrança',
+      dispensavel_quando: [
+        {
+          quando: {
+            todos: [
+              { var: 'complexidade_do_fluxo', igual: 'baixa' },
+              { var: 'impacto', igual: 'baixo' },
+            ],
+          },
+          motivo: 'Comparar custa mais do que fazer.',
+          risco: 'Construir o que já existe.',
+          recomendacao: 'Escreva uma linha dizendo por que construir.',
+          fontes: ['tec_estimativa'],
+        },
+      ],
+    },
     { id: 'prp_orq_e1', raia: 'prp_orq', tipo: 'fim', rotulo: 'Proposta enviada' },
   ],
   nos: [
@@ -112,7 +131,7 @@ beforeAll(async () => {
           ],
           linear: [{ billing: 'assinatura', usd: 10, unit: 'usuario-mes', source: 'https://linear.example/pricing', date: '2026-11-21' }],
         },
-        toolSizes: { plane: ['pessoa-fisica', 'pequena'], jira: ['media', 'grande'], linear: ['pessoa-fisica', 'pequena', 'media'] },
+        toolSizes: { plane: ['freelance', 'pequena'], jira: ['media', 'grande'], linear: ['pessoa-fisica', 'pequena', 'media'] },
       },
     },
   ]);
@@ -145,7 +164,7 @@ describe('qual demanda', () => {
 describe('caminho pelo perfil', () => {
   it('passos do papel primeiro, com RACI, técnicas, artefatos, guia prático e subtarefas resolvidas pelo contexto', async () => {
     const r = (await guiar({ demand: 'proposta', role: 'dev', size: 'grande', team: 'papel_por_pessoa' })).texto;
-    expect(r).toContain('## Steps of Dev (1)\n- Estimar o esforço [tarefa, Preço e condições] (R: Dev; A: PM)');
+    expect(r).toContain('## Steps of Dev (1)\n- Estimar o esforço [tarefa, Preço e condições, id: prp_pre_t1] (R: Dev; A: PM)');
     expect(r).toContain('Subtasks: Revisar com quem vai fazer; Somar o custo do SLA (only when tem_sla = sim); Listar premissas');
     expect(r).toContain('Techniques: [Estimativa](https://exemplo.dev/kit/pt-BR/fundamentals/techniques/tec_estimativa/) (obrigatoria)');
     expect(r).toContain('Produces: [estimativa](https://exemplo.dev/kit/pt-BR/flows/artefatos/estimativa/)');
@@ -175,7 +194,7 @@ describe('caminho pelo perfil', () => {
     expect(agente).toContain('Practical guide (use as a skill): [Estimar com IA]');
     const gate = (await guiar({ demand: 'proposta', role: 'pm', actor: 'agent' })).texto;
     expect(gate).toMatch(
-      /- O pedido cabe na agenda\? \[bifurcacao, Orquestração\] \(R: PM; A: PM\)\n( {2}- When .*\n)? {2}- Gate: a person decides; prepare the evidence and stop for approval\./,
+      /- O pedido cabe na agenda\? \[bifurcacao, Orquestração, id: prp_orq_g1\] \(R: PM; A: PM\)\n( {2}- When .*\n)? {2}- Gate: a person decides; prepare the evidence and stop for approval\./,
     );
   });
 
@@ -218,5 +237,28 @@ describe('economia e otimização', () => {
   it('sem dado no kit, diz que não há e não estima', async () => {
     const r = (await guiar({ demand: 'bug', role: 'dev' })).texto;
     expect(r).toContain('- No economy data in the kit for these steps; say so, and do not estimate.');
+  });
+});
+
+describe('passos dispensados pelo contexto', () => {
+  const passo = 'Comparar contratar ou construir a ferramenta de cobrança';
+  it('demanda simples: o passo sai da lista e aparece com o risco e a alternativa', async () => {
+    const { texto } = await guiar({ demand: 'proposta', role: 'pm', complexity: 'baixa', impact: 'baixo' });
+    const [antes, depois] = texto.split('## Steps your context can skip');
+    expect(antes).not.toContain(passo);
+    expect(depois).toContain(`- ${passo} [id: prp_pre_t2]`);
+    expect(depois).toContain('Risk: Construir o que já existe.');
+    expect(depois).toContain('Do instead: Escreva uma linha dizendo por que construir.');
+    expect(depois).toContain('the team decides');
+  });
+  it('impacto alto: nada é dispensado', async () => {
+    const { texto } = await guiar({ demand: 'proposta', role: 'pm', complexity: 'baixa', impact: 'alto' });
+    expect(texto).toContain(passo);
+    expect(texto).not.toContain('Steps your context can skip');
+  });
+  it('sem complexidade nem impacto: pede as duas, sem supor', async () => {
+    const { texto } = await guiar({ demand: 'proposta', role: 'pm' });
+    expect(texto).toContain(passo);
+    expect(texto).toMatch(/1 step\(s\) may be skipped.*complexity.*impact/);
   });
 });

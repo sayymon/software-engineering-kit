@@ -4,6 +4,7 @@
 import { contagemPorRaia, marcasDosPapeis, passosDosPapeis, type Marca } from '@lib/flows/papel';
 import { foraDoCaminho } from '@lib/flows/caminho';
 import type { ModeloDeGrafo } from '@lib/flows/schema/grafo';
+import { criarAtalho } from './info';
 import type { FluxoJson } from './loader';
 
 type Traduzir = (chave: string, vars?: Record<string, string | number>) => string;
@@ -28,9 +29,7 @@ interface Selo {
   cor: string;
 }
 
-function seloNoDiagrama(doc: Document, no: SVGGraphicsElement, selos: Selo[], dica: string): void {
-  const caixa = no.getBBox?.();
-  if (!caixa) return;
+function seloNoDiagrama(doc: Document, no: SVGGraphicsElement, caixa: DOMRect, selos: Selo[], dica: string): void {
   const visiveis = selos.slice(0, MAXIMO_NO_NO);
   const resto = selos.length - visiveis.length;
   const itens = [...visiveis, ...(resto ? [undefined] : [])];
@@ -93,7 +92,11 @@ function seloNoTexto(doc: Document, alvo: Element, selos: Selo[], dica: string):
 export function marcarPalco(palco: HTMLElement, t: Traduzir, papeis: readonly PapelNaLente[], fora?: ReadonlySet<string>): void {
   const doc = palco.ownerDocument;
   for (const velho of palco.querySelectorAll('.flow-selos, .flow-selos-texto')) velho.remove();
-  for (const no of palco.querySelectorAll<SVGGraphicsElement>('[data-id]')) {
+  const nos = [...palco.querySelectorAll<SVGGraphicsElement>('[data-id]')];
+  // Every box is read before the first write: reading one after drawing a badge makes the browser lay out the whole drawing again,
+  // once per node (seconds on the full view with subtasks).
+  const caixas = new Map(nos.flatMap((no) => (papeis.length && no.namespaceURI === SVG && no.getBBox ? [[no, no.getBBox()] as const] : [])));
+  for (const no of nos) {
     no.removeAttribute('data-papel-letra');
     no.removeAttribute('data-papel-fora');
     const rotulo = no.getAttribute('data-rotulo');
@@ -123,7 +126,8 @@ export function marcarPalco(palco: HTMLElement, t: Traduzir, papeis: readonly Pa
       seloNoTexto(doc, no, selos, dica);
       continue;
     }
-    seloNoDiagrama(doc, no, selos, dica);
+    const caixa = caixas.get(no);
+    if (caixa) seloNoDiagrama(doc, no, caixa, selos, dica);
     const atual = rotulo ?? no.getAttribute('aria-label') ?? '';
     no.setAttribute('data-rotulo', atual);
     no.setAttribute('aria-label', `${atual}, ${dica}`);
@@ -217,8 +221,11 @@ export function montarLente(opcoes: {
   barra.hidden = true;
   const status = el('p', 'flow-lente__status');
   status.setAttribute('role', 'status');
-  const escolher = el('button', 'flow-lente__botao', t('flow.lente.escolher'));
-  escolher.type = 'button';
+  const escolher = criarAtalho(doc, 'papeis', t('flow.lente.escolher'));
+  const quantos = el('span', 'flow-atalho__conta');
+  quantos.setAttribute('aria-hidden', 'true'); // the status line says the roles
+  quantos.hidden = true;
+  escolher.append(quantos);
   escolher.dataset.prefsAbrir = '';
   const limpar = el('button', 'flow-lente__botao', t('flow.lente.verTudo'));
   limpar.type = 'button';
@@ -242,12 +249,14 @@ export function montarLente(opcoes: {
   botaoMin.setAttribute('aria-pressed', 'false');
   botaoMin.addEventListener('click', alternarMin);
   const demandasDe = lerOutras(raiz);
-  // The choice sits beside the demand selector, so it is there before any role is chosen (Requirement 1).
-  const seletorDeDemanda = raiz.querySelector('[data-flow-select]');
+  // Both are there before any role is chosen (Requirement 1): the roles float on the right, the minimum path follows the tabs.
+  const atalhos = raiz.querySelector('[data-flow-atalhos]');
+  const acoes = raiz.querySelector('[data-flow-acoes]');
   barra.append(status, limpar, nota, outras, cores, legenda);
-  if (seletorDeDemanda) seletorDeDemanda.after(escolher);
+  if (atalhos) atalhos.append(escolher);
   else status.after(escolher);
-  escolher.after(botaoMin);
+  if (acoes) acoes.prepend(botaoMin);
+  else status.after(botaoMin);
   // Below the drawing and above the diagram legend (owner request, 2026-12-07).
   palco.after(barra);
   let vez = 0;
@@ -257,6 +266,8 @@ export function montarLente(opcoes: {
       const min = pedido && temMin;
       const minha = ++vez;
       botaoMin.setAttribute('aria-pressed', String(min));
+      quantos.hidden = papeis.length === 0;
+      quantos.textContent = String(papeis.length);
       if (papeis.length === 0 && !min) {
         barra.hidden = true;
         marcarPalco(palco, t, []);
@@ -273,6 +284,7 @@ export function montarLente(opcoes: {
       if (minha !== vez) return;
       const escolhidos = new Set(papeis);
       const caminho = min ? fluxo.caminhoMinimo : undefined;
+      const noFluxo = new Set(fluxo.nos.map((n) => n.id)); // the variants may have taken steps out
       const fora = caminho && foraDoCaminho(grafo, caminho);
       if (fora) fluxo = soDoCaminho(fluxo, fora);
       // A role without a part in this demand is not in its data: the preferences box lists every role by name.
@@ -323,7 +335,7 @@ export function montarLente(opcoes: {
         }),
       );
       const chave = `${caminho ? 'flow.min' : 'flow.lente'}.${passos ? (caminho ? 'papel' : 'status') : 'semPassos'}`;
-      const total = grafo.nos.filter((n) => n.tipo === 'tarefa').length;
+      const total = grafo.nos.filter((n) => n.tipo === 'tarefa' && noFluxo.has(n.id)).length;
       const texto = naLente.length ? t(chave, { nomes, n: passos }) : t('flow.min.status', { n: caminho?.tarefas ?? 0, total });
       nota.hidden = !caminho;
       nota.textContent = caminho ? t('flow.min.nota', { desfecho: grafo.nos.find((n) => n.id === caminho.desfecho)?.rotulo ?? '' }) : '';

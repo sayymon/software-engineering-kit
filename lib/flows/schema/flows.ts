@@ -40,6 +40,13 @@ export const Demanda = z.strictObject({
   caminho_passa_por: z.array(z.string()).optional(),
   caminho_evita: z.array(z.string()).optional(),
   caminho_observacao: z.string().optional(),
+  /** Short on-call list by phase, ids only (lib/flows/plantao.ts, spec lacunas-por-papel, area of SRE, R1). */
+  modo_plantao: z
+    .array(z.strictObject({ fase: z.string(), itens: z.array(z.string()).optional(), um_de: z.array(z.string()).optional() }))
+    .min(1)
+    .optional(),
+  /** Axes of variants this demand takes, in the order the page asks them (spec variantes-e-fluxos-3d). */
+  eixos_aceitos: z.array(z.string()).optional(),
   /** Level in the hierarchy (spec hierarquia-de-demandas, P2): execucao when absent. */
   nivel: z.enum(['execucao', 'projeto', 'programa']).optional(),
 });

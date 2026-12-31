@@ -3,7 +3,6 @@ id: ia_no_engenheiro_de_dados
 tipo: ia_no_papel
 nome: "IA no trabalho de Engenharia de dados"
 descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem cuida dos dados."
-publico: false
 papel: engenheiro_de_dados
 verificado_em: '2026-12-12'
 tarefas:

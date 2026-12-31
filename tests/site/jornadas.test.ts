@@ -3,6 +3,7 @@
 // their totals, the etapas of each jornada in the declared order (wikilinks become links), the meia-vida, the
 // orientação de estudo and the itens of each competência, and the certifications with custo and validade each
 // followed by its Fonte_e_Data (or the Marcador_Nao_Verificado) and the "sem jornada" marker.
+import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { loadGuideDoc } from '@lib/flows/guide';
@@ -20,6 +21,11 @@ import { makeT } from '../../site/src/common/i18n';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const content = `${root}content`;
+/** One note per file: the total comes from the folder, so a new lot of certifications does not touch this test. */
+const certificacoes = readdirSync(`${content}/pt-BR/certifications`).filter((f) => f.endsWith('.md')).length;
+/** Types the page lists; each one is a group with its own counter. */
+const TIPOS_DA_AREA = ['jornada', 'competencia', 'certificacao', 'formacao', 'cargo', 'etapa_de_selecao', 'ia_no_papel'];
+const formacoes = readdirSync(`${content}/pt-BR/journeys/formacao`).filter((f) => f.endsWith('.yaml')).length;
 const ctxOf = (locale: 'pt-BR' | 'en'): Ctx => {
   const index = new SiteIndex(locale, loadContent(content, locale).entities);
   return {
@@ -44,13 +50,11 @@ describe('Area Jornadas_e_Competencias (Requirement 12)', () => {
   });
 
   it('lists the three groups with the total of each one (Requirement 12.1)', () => {
-    expect(ctx.index.ofTipo('jornada')).toHaveLength(7);
-    expect(ctx.index.ofTipo('competencia')).toHaveLength(4);
-    expect(ctx.index.ofTipo('certificacao')).toHaveLength(50);
+    expect(ctx.index.ofTipo('certificacao')).toHaveLength(certificacoes);
     for (const [secao, total] of [
-      ['jornadas', 7],
-      ['competencias', 4],
-      ['certificacoes', 50],
+      ['jornadas', ctx.index.ofTipo('jornada').length],
+      ['competencias', ctx.index.ofTipo('competencia').length],
+      ['certificacoes', certificacoes],
     ] as const) {
       expect(html).toContain(`data-jornadas-secao="${secao}" data-jornadas-total="${total}"`);
     }
@@ -74,19 +78,25 @@ describe('Area Jornadas_e_Competencias (Requirement 12)', () => {
       // The text before a [[link]]: the link itself renders as an anchor.
       expect(html).toContain(`<dt>${ctx.t('f.estudo')}</dt><dd>${String(d.estudo).split('[[')[0]}`);
       expect(html).toContain(`data-tipo="competencia" data-area="${String(d.area)}`);
-      const itens = (d.itens ?? []) as Array<{ nome: string }>;
+      const itens = (d.itens ?? []) as Array<{ nome: string; nota?: string }>;
       // `esc` of the renderer: the nome goes to the HTML escaped.
-      for (const i of itens) expect(html).toContain(`<strong>${i.nome.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</strong>`);
+      for (const i of itens) {
+        const nome = i.nome.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        expect(html).toContain(i.nota ? `>${nome}</a></strong>` : `<strong>${nome}</strong>`);
+      }
     }
   });
 
-  it('marks every certification not cited by a jornada or competência with "sem jornada" (Requirement 12.8)', () => {
+  it('marks with "sem jornada" only the certifications no jornada or competência cites (Requirement 12.8)', () => {
+    const semJornada = ctx.index
+      .ofTipo('certificacao')
+      .filter((c) => !ctx.index.inbound(c.id).some((i) => i.page.tipo === 'jornada' || i.page.tipo === 'competencia')).length;
+    expect(semJornada).toBeGreaterThan(0);
+    expect(semJornada).toBeLessThan(certificacoes);
     const certificados = [...html.matchAll(/<li data-jornadas-item data-tipo="certificacao"[^>]*>/g)];
-    expect(certificados).toHaveLength(50);
-    // The explicit relations are a future specification: today every certification carries the marker.
-    expect(html.match(/class="badge">sem jornada</g)).toHaveLength(50);
-    expect(html).not.toContain('Citada por');
-    expect(html).toContain('relação futura');
+    expect(certificados).toHaveLength(certificacoes);
+    expect(html.match(/class="badge">sem jornada</g)).toHaveLength(semJornada);
+    expect(html).toContain('Citada por');
   });
 
   it('shows custo and validade with the Fonte_e_Data, or the Marcador_Nao_Verificado (Requirements 12.7, 14.1, 14.2)', () => {
@@ -112,20 +122,75 @@ describe('Area Jornadas_e_Competencias (Requirement 12)', () => {
   it('carries the searchable text and the counts the island reads, in both locales', () => {
     for (const locale of ['pt-BR', 'en'] as const) {
       const page = String(renderJourneys(ctxOf(locale)));
-      expect((page.match(/data-jornadas-item /g) ?? []).length, locale).toBe(172);
-      expect((page.match(/data-jornadas-count/g) ?? []).length, locale).toBe(6);
+      expect((page.match(/data-jornadas-item /g) ?? []).length, locale).toBe(TIPOS_DA_AREA.reduce((n, t) => n + ctx.index.ofTipo(t).length, 0));
+      expect((page.match(/data-jornadas-count/g) ?? []).length, locale).toBe(TIPOS_DA_AREA.length);
       // Normalized: no accents, lower case.
       expect(page).toContain('data-q="aws certified cloud practitioner (clf-c02)');
     }
   });
 
-  it('has no journey citing a certification today, so no "Citada por" can be invented', () => {
-    for (const c of ctx.index.ofTipo('certificacao')) {
-      const inbound = ctx.index.inbound(c.id).map((i) => i.page);
+  it('every competency has the three levels, each with evidence, and the note shows them with a label', () => {
+    for (const c of ctx.index.ofTipo('competencia')) {
+      const niveis = (c.entity.data.niveis ?? []) as Array<{ nivel: string; evidencias?: string[] }>;
       expect(
-        inbound.filter((p) => p.tipo === 'jornada' || p.tipo === 'competencia'),
+        niveis.map((n) => n.nivel),
         c.id,
-      ).toHaveLength(0);
+      ).toEqual(['fundamental', 'intermediario', 'avancado']);
+      for (const n of niveis) expect(n.evidencias?.length, `${c.id} ${n.nivel}`).toBeGreaterThan(0);
+    }
+  });
+
+  it('the first-steps journey has nine steps, each with items and exit criteria the page shows, in both locales', () => {
+    const j = ctx.index.ofTipo('jornada').find((x) => x.id === 'jornada_primeiros_passos')!;
+    const etapas = j.entity.data.etapas as Array<{ itens?: string[]; pronto_quando?: string[] }>;
+    expect(etapas).toHaveLength(9);
+    for (const e of etapas) {
+      expect(e.itens?.length).toBeGreaterThan(0);
+      expect(e.pronto_quando?.length).toBeGreaterThan(0);
+    }
+    expect(html).toContain('Você terminou quando');
+    expect(String(renderJourneys(ctxOf('en')))).toContain('I made three commits whose messages say why');
+    // An item of a competency links to the note that covers it.
+    expect(html).toMatch(/<strong><a [^>]*consultas_sql[^>]*>SQL e modelagem de dados<\/a><\/strong>/);
+  });
+
+  it('the hub of journeys lists as a gap exactly the certifications no journey or competency cites', () => {
+    const hub = readFileSync(`${content}/pt-BR/hubs/hub_journeys.md`, 'utf8');
+    const linha = hub.split('\n').find((l) => l.includes('Certificações sem jornada nem competência'))!;
+    const noHub = [...linha.matchAll(/\[\[([^|\]]+)/g)].map((m) => m[1]).sort();
+    const livres = ctx.index
+      .ofTipo('certificacao')
+      .filter((c) => !ctx.index.inbound(c.id).some((i) => i.page.tipo === 'jornada' || i.page.tipo === 'competencia'))
+      .map((c) => c.id)
+      .sort();
+    expect(noHub).toEqual(livres);
+  });
+});
+
+describe('Formação (spec formacao-e-certificacoes)', () => {
+  it('lists the courses by level, with the institution, the country in the language of the page and the filter values', () => {
+    for (const [locale, pais, nivel] of [
+      ['pt-BR', 'Estados Unidos', 'Mestrado'],
+      ['en', 'United States', 'Master&#39;s degree'],
+    ] as const) {
+      const page = String(renderJourneys(ctxOf(locale)));
+      expect(page.match(/data-tipo="formacao"/g), locale).toHaveLength(formacoes);
+      expect(page).toContain('data-nivel="mestrado" data-pais="US" data-modalidade="online"');
+      expect(page).toContain(pais);
+      expect(page).toMatch(new RegExp(`<h3>${nivel.replace('&#39;', "(&#39;|')")} <span class="count">`));
+    }
+  });
+
+  it('every course points to an institution of the kit and never shows a price', () => {
+    for (const f of ctxOf('pt-BR').index.ofTipo('formacao')) {
+      const inst = String(f.entity.data.instituicao).match(/\[\[([^|\]]+)/)![1]!;
+      expect(
+        ctxOf('pt-BR')
+          .index.ofTipo('empresa')
+          .some((e) => e.id === inst),
+        f.id,
+      ).toBe(true);
+      expect(JSON.stringify(f.entity.data), f.id).not.toMatch(/R\$|US\$/);
     }
   });
 });
@@ -142,7 +207,7 @@ describe('Jornadas cards (spec palco-nas-paginas, Requirement 4)', () => {
   const html = String(renderJourneys(ctx));
 
   it('keeps the island hooks on every item', () => {
-    const total = ['jornada', 'competencia', 'certificacao', 'cargo', 'etapa_de_selecao', 'ia_no_papel'].reduce((n, t) => n + ctx.index.ofTipo(t).length, 0);
+    const total = TIPOS_DA_AREA.reduce((n, t) => n + ctx.index.ofTipo(t).length, 0);
     expect(html.match(/data-jornadas-item/g)).toHaveLength(total);
   });
 
@@ -239,7 +304,7 @@ describe('Roteiro de carreira (spec cargos-e-carreira, R5)', () => {
       .ofTipo('jornada')
       .map((j) => j.entity.data.cargoDestino as Passo | undefined)
       .filter((d): d is Passo => !!d);
-    expect(destinos).toHaveLength(6);
+    expect(destinos).toHaveLength(9);
     for (const d of destinos) expect(niveisDe(alvo(d)), d.cargo).toContain(d.nivel);
   });
 

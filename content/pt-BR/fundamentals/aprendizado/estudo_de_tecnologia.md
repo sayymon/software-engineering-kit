@@ -12,7 +12,6 @@ quando_evitar:
   - Como desculpa para acumular tecnologias no projeto sem um problema a resolver; cada peça nova precisa de um experimento.
   - Para substituir prática supervisionada quando o risco é real, como em produção, dados de pessoas ou segurança de terceiros.
 status: rascunho
-publico: false
 fonte_ids:
   - video_estudar_sem_esquecer
   - tononi_cirelli_shy

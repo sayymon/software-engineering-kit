@@ -39,7 +39,6 @@ fontes:
 fonte_ids:
   - skill_wayfinder
 status: rascunho
-publico: true
 aliases:
   - wayfinder
 tags:

@@ -31,7 +31,7 @@ linguagens:
   - sql
   - python
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -99,7 +99,7 @@ Planilha de referência do mercado, com [[github_copilot|Copilot]] em planos pag
 ## Compatibilidade e Plataformas
 - **Plataformas:** windows, macos, web, android, ios
 - **Linguagens:** sql, python
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Envio de dados sensíveis a serviços de IA exige revisão da política de privacidade do plano

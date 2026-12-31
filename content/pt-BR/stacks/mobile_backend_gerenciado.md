@@ -3,7 +3,9 @@ id: mobile_backend_gerenciado
 tipo: stack
 nome: App mobile com backend gerenciado
 descricao: Aplicativo móvel multiplataforma ou nativo que usa um backend como serviço para autenticação, banco, armazenamento e funções, com analytics, flags de funcionalidade, rastreio de falhas e entrega contínua para as lojas.
-fonte_ids: []
+fonte_ids:
+  - android_offline_first
+  - owasp_mobile_2024
 exemplo: Um app de entregas com login, sincronização de pedidos em tempo real, notificações e liberação gradual de funcionalidades.
 quando_usar:
   - Time pequeno que precisa lançar rápido sem operar servidores próprios.
@@ -11,7 +13,6 @@ quando_usar:
 quando_evitar:
   - Regras de negócio complexas e integrações pesadas com sistemas legados pedem um backend próprio.
 status: rascunho
-publico: false
 fontes: []
 categorias:
   - "[[frameworks_mobile|Frameworks de mobile]]"
@@ -37,7 +38,7 @@ slots:
   - id: mobile
     papel: Framework do aplicativo
     categoria: "[[frameworks_mobile|Frameworks de mobile]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[capacitor|Capacitor]]"
       - tabela:expo
@@ -51,7 +52,7 @@ slots:
   - id: baas
     papel: Backend como serviço
     categoria: "[[baas_backend_pronto|BaaS e backend pronto]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[pocketbase|PocketBase]]"
       - tabela:appwrite
@@ -64,7 +65,8 @@ slots:
   - id: auth
     papel: Autenticação
     categoria: "[[autenticacao_identidade|Autenticação e identidade]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O aplicativo tem conta de usuário e o serviço de backend escolhido não cobre o login de que ele precisa."
     maisBarata:
       - "[[keycloak|Keycloak]]"
     custoBeneficio:
@@ -75,7 +77,8 @@ slots:
   - id: analytics
     papel: Analytics de produto
     categoria: "[[analytics_produto_web|Analytics de produto e web]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Alguma decisão de produto depende de saber o que as pessoas usam."
     maisBarata:
       - tabela:matomo
     custoBeneficio:
@@ -87,7 +90,8 @@ slots:
   - id: flags
     papel: Flags de funcionalidade
     categoria: "[[feature_flags_experimentacao|Feature flags e experimentação]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "É preciso ligar, desligar ou liberar aos poucos uma função sem esperar a aprovação das lojas."
     maisBarata:
       - "[[growthbook|GrowthBook]]"
     custoBeneficio:
@@ -98,7 +102,7 @@ slots:
   - id: obs
     papel: Rastreio de falhas
     categoria: "[[observabilidade_apm|Observabilidade e APM]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[opentelemetry|OpenTelemetry]]"
     custoBeneficio:
@@ -109,7 +113,8 @@ slots:
   - id: testes
     papel: Testes de interface móvel
     categoria: "[[testes_qa|Testes e QA]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Os fluxos críticos já não cabem na conferência à mão a cada versão."
     maisBarata:
       - tabela:maestro
     custoBeneficio:
@@ -120,7 +125,7 @@ slots:
   - id: cicd
     papel: Build e publicação nas lojas
     categoria: "[[ci_cd_deploy|CI-CD e deploy]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[woodpecker_ci|Woodpecker CI]]"
     custoBeneficio:
@@ -137,6 +142,7 @@ condicoes:
       - Time com especialistas de backend que querem controle total.
     preferir:
       - "[[web_fullstack_js_ts|Aplicação web full-stack em JavaScript e TypeScript]]"
+    porque: "O time escreve o próprio servidor e decide como ele funciona."
   escala_volume:
     favorece:
       - Base de usuários em crescimento atendida pela escala do provedor.
@@ -144,13 +150,15 @@ condicoes:
       - Volume muito alto de leituras, em que a fatura por operação cresce depressa.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "O servidor próprio pode guardar leituras em cache, e o custo não cresce a cada operação."
   orcamento:
     favorece:
       - Camadas gratuitas cobrem o lançamento e a validação.
     contra:
       - Preço por operação imprevisível em picos de uso.
     preferir:
-      - "[[api_serverless_edge|API serverless e edge]]"
+      - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "O servidor tem preço fixo por mês, com ou sem pico."
   latencia:
     favorece:
       - Sincronização em tempo real pronta para uso.
@@ -158,6 +166,7 @@ condicoes:
       - Latência estrita em regiões sem presença do provedor.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "A função roda perto de quem usa, em mais regiões."
   compliance_dados:
     favorece:
       - Regras de acesso declarativas por usuário e por documento.
@@ -165,6 +174,7 @@ condicoes:
       - Requisitos de residência de dados fora das regiões do provedor.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "Você escolhe onde o serviço e o banco ficam."
   prazo_entrega:
     favorece:
       - Lançamento em semanas com autenticação e banco prontos.
@@ -172,6 +182,7 @@ condicoes:
       - Prazo que inclui regras de negócio complexas no servidor.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "A regra de negócio fica num serviço próprio, com teste, e não em regras de acesso."
   lock_in:
     favorece:
       - Opções abertas e autohospedáveis reduzem a dependência.
@@ -179,6 +190,7 @@ condicoes:
       - Formatos e regras de acesso proprietários dificultam a migração.
     preferir:
       - "[[web_fullstack_js_ts|Aplicação web full-stack em JavaScript e TypeScript]]"
+    porque: "Código e banco comuns rodam em outros fornecedores."
 outrosArquetipos:
   - stack: "[[web_fullstack_js_ts|Aplicação web full-stack em JavaScript e TypeScript]]"
     quando: O produto é uma aplicação web e o app móvel vem depois.
@@ -448,7 +460,7 @@ ferramentas:
   - "[[woodpecker_ci|Woodpecker CI]]"
   - "[[github_actions|GitHub Actions]]"
   - "[[buildkite|Buildkite]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

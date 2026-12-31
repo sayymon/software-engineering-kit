@@ -3,7 +3,7 @@ id: acompanhar_sono_atividade_e_habitos
 tipo: caso-de-uso
 nome: Acompanhar sono, atividade e hábitos
 aliases:
-  - saude-e-rotina-pessoa-fisica
+  - saude-e-rotina-freelance
   - Saúde e rotina (pessoa física)
 descricao: Acompanhar sono, atividade e hábitos com wearables e automações no celular, escolhendo o ecossistema pelo controle dos dados.
 funcionalidadesNecessarias:
@@ -21,7 +21,7 @@ criteriosDesempate:
   - lock-in
 criterioPadrao: privacidade-de-dados
 porte:
-  - pessoa-fisica
+  - freelance
 segmentos:
   - saude
 nicho: bem-estar e rotina diária

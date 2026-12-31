@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
 // Root page: picks a locale from the browser language and redirects.
+import Icones from '../common/components/Icones.astro';
 import { makeT } from '../common/i18n';
 import { buildLocales, siteBase } from '../common/kit';
 import '../common/styles/tokens.css';
@@ -16,6 +17,7 @@ const t = makeT(fallbackLocale);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{t('site.title')}</title>
+    <Icones />
     <script is:inline define:vars={{ base, locales, fallbackLocale }}>
       (function () {
         var lang = (navigator.language || '').toLowerCase();

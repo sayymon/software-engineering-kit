@@ -12,16 +12,8 @@ quando_evitar:
   - Como única medida de desempenho; constantes, cache, I/O e distribuição também decidem.
   - Para entradas pequenas em que a diferença entre as classes é irrelevante.
 status: rascunho
-publico: false
 fonte_ids:
   - clrs
-fontes:
-  - id: clrs
-    tipo: livro
-    titulo: Introduction to Algorithms
-    link: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
 dataVerificacao: 2026-12-02
 tags:
   - fundamentos

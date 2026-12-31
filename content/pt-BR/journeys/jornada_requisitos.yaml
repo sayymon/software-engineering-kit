@@ -6,8 +6,6 @@ papeis:
   - '[[qa|QA]]'
 nome: Do problema ao requisito pronto
 descricao: Elucidar, enriquecer e especificar requisitos
-publico: false
-perfil: Engenheiro de software
 cargoDestino:
   cargo: '[[engenheiro_de_software|Engenheiro de software]]'
   nivel: pleno
@@ -15,3 +13,9 @@ etapas:
   - id: foco
     titulo: Foco da jornada
     descricao: Elucidar, enriquecer e especificar requisitos
+certificacoes:
+  - "[[ireb_cpre_foundation_level|IREB CPRE Foundation Level]]"
+  - "[[iiba_entry_certificate_in_business_analysis_ecba|IIBA Entry Certificate in Business Analysis (ECBA)]]"
+  - "[[iiba_certified_business_analysis_professional_cbap|IIBA Certified Business Analysis Professional (CBAP)]]"
+competencias:
+  - "[[competencia_soft_skills|Soft Skills: transversais (nunca expiram)]]"

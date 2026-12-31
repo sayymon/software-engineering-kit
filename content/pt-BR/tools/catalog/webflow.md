@@ -25,7 +25,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -73,7 +73,7 @@ Construtor visual de sites com CMS integrado.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, self-hosted
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** marketing-agencias
 ## Restrições e Especificações
 - sem restrições relevantes registradas

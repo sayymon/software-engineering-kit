@@ -20,6 +20,7 @@ const grafo = {
 } as unknown as ModeloDeGrafo;
 
 const original = PERSPECTIVAS.mermaid as Renderizador;
+delete PERSPECTIVAS['3d']; // these tests draw with a stand-in: without the 3D the flow opens on it
 let estados: EstadoDiagrama[];
 let controlador: ControladorDaIlha;
 

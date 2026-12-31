@@ -4,8 +4,8 @@ demandas:
     nome: Feature
     descricao: "Uma capacidade nova para quem usa o produto: entender a necessidade, levantar requisitos, definir escopo, especificar e dividir em tarefas."
     sigla: feat
-    publico: false
     desfecho_principal: feat_orq_e1
+    eixos_aceitos: [modo_ia, camada, ia_produto, ponto_de_partida, alcance, natureza_da_mudanca, tipo_de_dado, exposicao_e_acesso, requisito_nao_funcional, requisito_funcional]
     estrategia_de_branch:
       porque: "A feature cresce num ramo curto a partir da main, passa por PR com review e testes e entra por squash; a release marca a versão."
       passos:
@@ -35,7 +35,6 @@ artefatos:
     tipo: documento
     subtipo: especificacao
     status: rascunho
-    publico: false
 raias:
   - id: feat_orq
     nome: Orquestração da feature
@@ -43,15 +42,11 @@ raias:
     responsabilidade: Conduzir a feature da necessidade percebida à entrega monitorada, delegando cada etapa a uma raia
     cor: '#607D8B'
     orquestradora: true
-    status: rascunho
-    publico: false
   - id: feat_ent
     nome: Entendimento da necessidade e contexto
     demanda: feature
     responsabilidade: Entender a necessidade ou oportunidade e o contexto em que ela surge
     cor: '#332288'
-    status: rascunho
-    publico: false
     entradas:
     - resultado_da_validacao
   - id: feat_lev
@@ -59,8 +54,6 @@ raias:
     demanda: feature
     responsabilidade: Levantar os requisitos e enriquecê-los até ficarem claros e completos
     cor: '#117733'
-    status: rascunho
-    publico: false
     entradas:
     - registro_da_necessidade
     - mapa_de_interessados
@@ -75,13 +68,10 @@ raias:
     demanda: feature
     responsabilidade: Classificar os requisitos, delimitar o escopo, decidir construir, comprar ou assinar e confirmar a Definition of Ready antes de especificar
     cor: '#CC6677'
-    status: rascunho
-    publico: false
     entradas:
     - requisitos_levantados
     - historias_refinadas
     - contrato_funcional_e_tecnico
-    - tipo_de_feature
     - caso_de_negocio
     - metricas_de_sucesso
     - porte
@@ -90,9 +80,8 @@ raias:
     demanda: feature
     responsabilidade: Escrever o requirements.md e o design.md com DDD, diagramas de arquitetura e de sequência, stack, padrões e ADRs aprovados com os stakeholders
     cor: '#44AA99'
-    status: rascunho
-    publico: false
     entradas:
+    - prd
     - requisitos_classificados
     - criterios_de_aceite
     - registro_da_necessidade
@@ -115,15 +104,11 @@ raias:
     - tem_integracao
     - ajuste_da_spec
     - cards_da_feature
-    status: rascunho
-    publico: false
   - id: feat_ite
     nome: Análise da reprovação e iteração
     demanda: feature
     responsabilidade: Encontrar a causa de uma reprovação e devolvê-la à spec ou à implementação
     cor: '#CC79A7'
-    status: rascunho
-    publico: false
 decisoes:
   # ==== demanda feature (raias feat_*): inclui a variante com IA e agentes ====
   - id: feat_orq_s0
@@ -139,8 +124,6 @@ decisoes:
     playbook: pb_feat_orq_s0
     layout:
       coluna: 0
-    status: rascunho
-    publico: false
   - id: feat_orq_c1
     raia: feat_orq
     tipo: chamada
@@ -160,8 +143,6 @@ decisoes:
     playbook: pb_feat_orq_c1
     layout:
       coluna: 1
-    status: rascunho
-    publico: false
     saidas:
     - registro_da_necessidade
     - mapa_de_interessados
@@ -180,9 +161,8 @@ decisoes:
     playbook: pb_feat_orq_c2
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
     saidas:
+    - prd
     - requisitos_levantados
     - historias_refinadas
     - criterios_de_aceite
@@ -215,8 +195,6 @@ decisoes:
     playbook: pb_feat_orq_c3
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   - id: feat_orq_c4
     raia: feat_orq
     tipo: chamada
@@ -239,8 +217,6 @@ decisoes:
     playbook: pb_feat_orq_c4
     layout:
       coluna: 5
-    status: rascunho
-    publico: false
   - id: feat_orq_c5
     raia: feat_orq
     tipo: chamada
@@ -270,8 +246,6 @@ decisoes:
     playbook: pb_feat_orq_c5
     layout:
       coluna: 6
-    status: rascunho
-    publico: false
   - id: feat_orq_c6
     raia: feat_orq
     tipo: chamada
@@ -297,8 +271,6 @@ decisoes:
     playbook: pb_feat_orq_c6
     layout:
       coluna: 7
-    status: rascunho
-    publico: false
   - id: feat_orq_c7
     raia: feat_orq
     tipo: chamada
@@ -318,8 +290,6 @@ decisoes:
     playbook: pb_feat_orq_c7
     layout:
       coluna: 8
-    status: rascunho
-    publico: false
   - id: feat_orq_c8
     raia: feat_orq
     tipo: chamada
@@ -339,8 +309,6 @@ decisoes:
     playbook: pb_feat_orq_c8
     layout:
       coluna: 9
-    status: rascunho
-    publico: false
   - id: feat_orq_c9
     raia: feat_orq
     tipo: chamada
@@ -358,8 +326,6 @@ decisoes:
     playbook: pb_feat_orq_c9
     layout:
       coluna: 10
-    status: rascunho
-    publico: false
   - id: feat_orq_c10
     raia: feat_orq
     tipo: chamada
@@ -377,8 +343,6 @@ decisoes:
     playbook: pb_feat_orq_c10
     layout:
       coluna: 11
-    status: rascunho
-    publico: false
   - id: feat_orq_c11
     raia: feat_orq
     tipo: chamada
@@ -396,8 +360,6 @@ decisoes:
     playbook: pb_feat_orq_c11
     layout:
       coluna: 12
-    status: rascunho
-    publico: false
   - id: feat_orq_c12
     raia: feat_orq
     tipo: chamada
@@ -415,8 +377,6 @@ decisoes:
     playbook: pb_feat_orq_c12
     layout:
       coluna: 13
-    status: rascunho
-    publico: false
   - id: feat_orq_c13
     raia: feat_orq
     tipo: chamada
@@ -426,14 +386,14 @@ decisoes:
     proximo:
     - para: feat_orq_c14
       condicao: aprovado
+    - para: feat_orq_c14
+      condicao: aprovado_com_risco_aceito
     - para: feat_orq_c19
       condicao: reprovado
     estado: {}
     playbook: pb_feat_orq_c13
     layout:
       coluna: 14
-    status: rascunho
-    publico: false
   - id: feat_orq_c14
     raia: feat_orq
     tipo: chamada
@@ -449,8 +409,6 @@ decisoes:
     playbook: pb_feat_orq_c14
     layout:
       coluna: 15
-    status: rascunho
-    publico: false
   - id: feat_orq_c15
     raia: feat_orq
     tipo: chamada
@@ -468,8 +426,13 @@ decisoes:
     playbook: pb_feat_orq_c15
     layout:
       coluna: 16
-    status: rascunho
-    publico: false
+    dispensavel_quando:
+    - quando: {todos: [{var: porte, em: [freelance, startup]}, {var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}, {var: relacao_com_cliente, diferente: cliente_contratante}]}
+      motivo: "Manter mais um ambiente custa caro para uma entrega pequena e fácil de desfazer."
+      risco: "Uma falha de integração aparece só em produção."
+      recomendacao: "Confira a entrega no ambiente de testes e deixe a volta pronta antes de implantar."
+      fontes: [tec_risk_based_testing, tec_rollback]
+      segue_por: feat_orq_c16
   - id: feat_orq_c16
     raia: feat_orq
     tipo: chamada
@@ -487,8 +450,6 @@ decisoes:
     playbook: pb_feat_orq_c16
     layout:
       coluna: 17
-    status: rascunho
-    publico: false
   - id: feat_orq_c17
     raia: feat_orq
     tipo: chamada
@@ -502,8 +463,6 @@ decisoes:
     playbook: pb_feat_orq_c17
     layout:
       coluna: 18
-    status: rascunho
-    publico: false
   - id: feat_orq_c18
     raia: feat_orq
     tipo: chamada
@@ -511,16 +470,44 @@ decisoes:
     rotulo: Validação em produção e monitoramento
     condicao: ''
     proximo:
-    - para: feat_orq_e1
-      condicao: feature_validada
+    - para: feat_orq_g1
+      condicao: mudanca_validada
     - para: feat_orq_c19
       condicao: incidente_acionado
     estado: {}
+    saidas: [resultado_da_validacao, metas_atingidas]
     playbook: pb_feat_orq_c18
     layout:
       coluna: 19
-    status: rascunho
-    publico: false
+  - id: feat_orq_g1
+    raia: feat_orq
+    tipo: bifurcacao
+    rotulo: "As metas foram atingidas?"
+    condicao: "As metas foram atingidas? Se não, iterar, pivotar ou encerrar?"
+    proximo:
+    - para: feat_orq_e1
+      condicao: "sim, metas atingidas"
+    - para: feat_orq_e6
+      condicao: "em parte, e a hipótese se mantém: iterar"
+    - para: feat_orq_e7
+      condicao: "não, mas o problema continua: pivotar"
+    - para: feat_orq_e8
+      condicao: "não, e o problema não vale o custo: encerrar"
+    estado: {}
+    entradas: [resultado_da_validacao, metas_atingidas]
+    saidas: [decisao_pos_validacao, decisao_de_produto]
+    papel: pm
+    apoio: [stakeholder, tech_lead]
+    tecnicas:
+    - tecnica: tec_okrs
+      uso: recomendada
+      porque: "o resultado é lido contra o OKR que a feature prometeu mover"
+    - tecnica: tec_criterio_de_parada
+      uso: obrigatoria
+      porque: "o limiar foi combinado antes, então a decisão não depende do apego"
+    playbook: pb_feat_orq_g1
+    layout:
+      coluna: 20
   - id: feat_orq_c19
     raia: feat_orq
     tipo: chamada
@@ -538,8 +525,6 @@ decisoes:
     playbook: pb_feat_orq_c19
     layout:
       coluna: 16
-    status: rascunho
-    publico: false
   - id: feat_orq_e1
     raia: feat_orq
     tipo: fim
@@ -550,9 +535,7 @@ decisoes:
     estado: {}
     playbook: pb_feat_orq_e1
     layout:
-      coluna: 20
-    status: rascunho
-    publico: false
+      coluna: 21
     saidas:
     - resultado_da_validacao
   - id: feat_orq_e2
@@ -568,8 +551,6 @@ decisoes:
     playbook: pb_feat_orq_e2
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
   - id: feat_orq_e3
     raia: feat_orq
     tipo: fim
@@ -583,8 +564,6 @@ decisoes:
     playbook: pb_feat_orq_e3
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
   - id: feat_orq_e4
     raia: feat_orq
     tipo: fim
@@ -601,8 +580,6 @@ decisoes:
       tipo: aciona
       rotulo: Feature pede spike
     playbook: pb_feat_orq_e4
-    status: rascunho
-    publico: false
   - id: feat_orq_e5
     raia: feat_orq
     tipo: fim
@@ -613,8 +590,48 @@ decisoes:
     retorno: fora_do_orcamento
     entradas: [relatorio_de_custo]
     playbook: pb_feat_orq_e5
-    status: rascunho
-    publico: false
+  - id: feat_orq_e6
+    raia: feat_orq
+    tipo: fim
+    retorno: iterar
+    rotulo: Meta parcial, iterar numa demanda nova
+    condicao: ''
+    proximo: []
+    estado: {}
+    entradas: [decisao_de_produto, decisao_pos_validacao]
+    playbook: pb_feat_orq_e6
+    layout:
+      coluna: 21
+  - id: feat_orq_e7
+    raia: feat_orq
+    tipo: fim
+    retorno: pivotada
+    rotulo: Pivotada, começar pelo entendimento
+    condicao: ''
+    proximo: []
+    estado: {}
+    entradas: [decisao_de_produto, decisao_pos_validacao]
+    playbook: pb_feat_orq_e7
+    layout:
+      coluna: 21
+  - id: feat_orq_e8
+    raia: feat_orq
+    tipo: fim
+    retorno: encerrada
+    rotulo: Encerrada, tirar do produto
+    condicao: ''
+    proximo: []
+    estado: {}
+    entradas: [decisao_de_produto, decisao_pos_validacao]
+    ligacoes:
+    - demanda_destino: descontinuacao
+      para: dsc_orq_s0
+      condicao: "o problema não vale o custo de manter"
+      tipo: aciona
+      rotulo: "Feature encerrada vira descontinuação"
+    playbook: pb_feat_orq_e8
+    layout:
+      coluna: 21
   - id: feat_ent_s0
     raia: feat_ent
     tipo: inicio
@@ -627,8 +644,6 @@ decisoes:
     playbook: pb_feat_ent_s0
     layout:
       coluna: 0
-    status: rascunho
-    publico: false
   - id: feat_ent_t1
     raia: feat_ent
     tipo: tarefa
@@ -638,7 +653,7 @@ decisoes:
     - para: feat_ent_t2
       condicao: ''
     estado: {}
-    saidas: [registro_da_necessidade, origem_da_demanda, modelo_de_trabalho, modelo_de_trabalho_complementar, nivel_de_incerteza, tipo_de_feature, porte, ponto_de_partida, jurisdicao, estrutura_do_time, relacao_com_cliente]
+    saidas: [registro_da_necessidade, origem_da_demanda, modelo_de_trabalho, modelo_de_trabalho_complementar, nivel_de_incerteza, porte, ponto_de_partida, jurisdicao, estrutura_do_time, relacao_com_cliente]
     subtarefas:
       - id: feat_ent_t1_st1
         rotulo: "Abrir o registro com a origem e quem traz a demanda"
@@ -646,16 +661,14 @@ decisoes:
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         saidas: [registro_da_necessidade, origem_da_demanda]
         exemplo: "Registro aberto: oportunidade de negócio trazida pela liderança comercial, aumentar a conversão de compradores recorrentes."
-        status: rascunho
       - id: feat_ent_t1_st2
         rotulo: "Classificar o modelo de trabalho, a incerteza e o contexto"
         papel: pm
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         apoio: [tech_lead]
         entradas: [registro_da_necessidade]
-        saidas: [registro_da_necessidade, modelo_de_trabalho, modelo_de_trabalho_complementar, nivel_de_incerteza, tipo_de_feature, porte, ponto_de_partida, jurisdicao, estrutura_do_time, relacao_com_cliente]
+        saidas: [registro_da_necessidade, modelo_de_trabalho, modelo_de_trabalho_complementar, nivel_de_incerteza, porte, ponto_de_partida, jurisdicao, estrutura_do_time, relacao_com_cliente]
         exemplo: "Time de produto com PM, apoio do time de dados; incerteza média, porque o público é conhecido e a solução não; tipo melhoria_funcional. Contexto: empresa média, sistema já em produção, usuários no Brasil, um papel por pessoa, produto próprio."
-        status: rascunho
       - id: feat_ent_t1_st3
         rotulo: "Escolher o formato do registro conforme o modelo do time"
         papel: pm
@@ -672,7 +685,6 @@ decisoes:
             quando: {todos: [{var: origem_da_demanda, igual: oportunidade_de_negocio}]}
             porque: "oportunidade de negócio precisa de retorno esperado e custo estimado antes de seguir"
         exemplo: "Como é time de produto com PM, o registro vira um PRD curto; o card no fluxo do time aponta para ele."
-        status: rascunho
     categorias_ferramenta: [cf_rastreio_de_tarefas, cf_base_de_conhecimento]
     playbook: pb_feat_ent_t1
     tecnicas:
@@ -684,8 +696,6 @@ decisoes:
       porque: "responde à pergunta-chave: Quanto já sabemos: a incerteza é baixa, média ou alta"
     layout:
       coluna: 1
-    status: rascunho
-    publico: true
   - id: feat_ent_t2
     raia: feat_ent
     tipo: tarefa
@@ -706,7 +716,6 @@ decisoes:
         entradas: [registro_da_necessidade]
         saidas: [levantamento_de_reuso]
         exemplo: "Encontrados: um serviço de recomendação já usado na vitrine e um componente de cupom que aceita regras por público."
-        status: rascunho
       - id: feat_ent_t2_st2
         rotulo: "Avaliar o encaixe com quem conhece cada solução"
         papel: arquiteto
@@ -719,7 +728,6 @@ decisoes:
             uso: recomendada
             porque: "decisões anteriores explicam limites e escolhas das soluções existentes"
         exemplo: "O componente de cupom atende 70% da necessidade; falta a regra por histórico de compra. Resultado: parcial."
-        status: rascunho
     categorias_ferramenta: [cf_base_de_conhecimento, cf_controle_de_versao]
     playbook: pb_feat_ent_t2
     tecnicas:
@@ -737,8 +745,6 @@ decisoes:
       porque: "responde à pergunta-chave: Adaptar o que existe custa menos que construir"
     layout:
       coluna: 2
-    status: rascunho
-    publico: true
   - id: feat_ent_g1
     raia: feat_ent
     tipo: bifurcacao
@@ -758,8 +764,6 @@ decisoes:
     playbook: pb_feat_ent_g1
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   - id: feat_ent_t3
     raia: feat_ent
     tipo: tarefa
@@ -796,11 +800,10 @@ decisoes:
         uso: obrigatoria
         porque: quem pede, usa, decide, opera e é afetado define as validações e as prioridades
       exemplo: 'Pede: liderança comercial. Usa: compradores recorrentes. Decide: PM. Opera: time de pagamentos. Afetado: atendimento.'
-      status: rascunho
     - id: feat_ent_t3_st2
       rotulo: Entender o trabalho que o usuário quer realizar
       papel: pm
-      categorias_ferramenta: [cf_analise_de_uso_do_produto]
+      categorias_ferramenta: [cf_analise_de_uso_do_produto, cf_pesquisa_com_usuario]
       apoio:
       - designer
       quando:
@@ -814,6 +817,12 @@ decisoes:
       saidas:
       - registro_da_necessidade
       tecnicas:
+      - tecnica: tec_entrevista_com_usuario
+        uso: recomendada
+        porque: quem usa conta o que fez de verdade, e não o que imagina que faria
+      - tecnica: tec_opportunity_solution_tree
+        uso: recomendada
+        porque: põe várias oportunidades lado a lado antes de escolher uma solução
       - tecnica: tec_jobs_to_be_done
         uso: obrigatoria
         porque: descreve o resultado que o usuário busca, sem amarrar a solução
@@ -825,7 +834,6 @@ decisoes:
             igual: alta
         porque: com incerteza alta, perguntar por que algumas vezes chega à necessidade real por trás do pedido
       exemplo: Quando compro de novo do mesmo criador, quero reaproveitar meus dados de pagamento para concluir em menos de um minuto.
-      status: rascunho
     - id: feat_ent_t3_st3
       rotulo: Ligar a entrega ao impacto esperado
       papel: pm
@@ -848,7 +856,6 @@ decisoes:
         uso: obrigatoria
         porque: liga objetivo, atores, impactos e entregas em um único desenho
       exemplo: 'Objetivo: mais recompra. Ator: comprador recorrente. Impacto: concluir mais rápido. Entrega: pagamento em um clique.'
-      status: rascunho
     - id: feat_ent_t3_st4
       rotulo: Montar o caso de negócio
       papel: pm
@@ -870,7 +877,6 @@ decisoes:
         uso: obrigatoria
         porque: compara retorno, custo, risco e custo de adiar
       exemplo: 'Retorno estimado: mais 4% de recompra em 6 meses. Custo: 2 sprints. Custo de adiar: perder a campanha do próximo trimestre.'
-      status: rascunho
     - id: feat_ent_t3_st5
       rotulo: Definir as métricas de sucesso e o OKR e o KPI
       papel: pm
@@ -884,11 +890,30 @@ decisoes:
       - alinhada_aos_objetivos
       - precisa_de_experimento
       tecnicas:
+      - tecnica: tec_criterio_de_parada
+        uso: recomendada
+        porque: o número que encerra a aposta é combinado antes de ver o resultado
       - tecnica: tec_okrs
         uso: obrigatoria
         porque: a iniciativa precisa mover um objetivo real da empresa
       exemplo: 'Move o KR de recompra do trimestre. KPI: taxa de recompra em 30 dias, de 18% para 20%.'
-      status: rascunho
+    - id: feat_ent_t3_st6
+      rotulo: 'Responder a qual objetivo do PI a feature serve'
+      papel: pm
+      categorias_ferramenta: [cf_documentacao_e_diagramas]
+      consultado: [rte, dono_de_negocio_do_programa]
+      quando:
+        todos:
+        - var: atua_em_programa
+          igual: sim
+      porque: num programa, a feature que não serve a um objetivo do PI ocupa a capacidade já prometida; ela vai para o backlog do próximo PI, ou entra neste com a aprovação registrada do dono de negócio
+      entradas:
+      - objetivos_do_pi
+      - metricas_de_sucesso
+      saidas:
+      - alinhada_aos_objetivos
+      - backlog_do_programa
+      exemplo: 'Pagamento em um clique serve ao objetivo de checkout, de valor 9. O relatório de cupons não serve a nenhum: vai para o backlog do próximo PI.'
     categorias_ferramenta: [cf_base_de_conhecimento, cf_analise_de_uso_do_produto]
     playbook: pb_feat_ent_t3
     tecnicas:
@@ -897,8 +922,6 @@ decisoes:
       porque: "responde à pergunta-chave: Qual o custo de adiar"
     layout:
       coluna: 4
-    status: rascunho
-    publico: true
   - id: feat_ent_g2
     raia: feat_ent
     tipo: bifurcacao
@@ -924,8 +947,6 @@ decisoes:
     - quando: {todos: [{var: relacao_com_cliente, igual: cliente_contratante}]}
       exemplo: "O escopo é o do contrato ou da proposta aceita: confere que o pedido cabe nela e o cliente aprova por escrito; o que sair dela vira aditivo."
     playbook: pb_feat_ent_g2
-    status: rascunho
-    publico: false
     layout:
       coluna: 5
   - id: feat_ent_g3
@@ -944,8 +965,6 @@ decisoes:
     consultado: [arquiteto, pm]
     apoio: [dev]
     playbook: pb_feat_ent_g3
-    status: rascunho
-    publico: false
   - id: feat_ent_t4
     raia: feat_ent
     tipo: tarefa
@@ -966,7 +985,6 @@ decisoes:
         entradas: [registro_da_necessidade, mapa_de_interessados, metricas_de_sucesso]
         saidas: [necessidade_validada]
         exemplo: "Revisão de 15 minutos com PM e liderança comercial; aprovação registrada no próprio registro da necessidade."
-        status: rascunho
       - id: feat_ent_t4_st2
         rotulo: "Publicar o registro e avisar o time"
         papel: pm
@@ -974,7 +992,6 @@ decisoes:
         entradas: [necessidade_validada]
         saidas: [comunicado_da_necessidade]
         exemplo: "Mensagem no canal do time com o link do registro, o KPI alvo e o próximo passo: levantamento de requisitos."
-        status: rascunho
     categorias_ferramenta: [cf_comunicacao_da_equipe, cf_base_de_conhecimento]
     playbook: pb_feat_ent_t4
     tecnicas:
@@ -986,8 +1003,6 @@ decisoes:
       porque: "responde à pergunta-chave: A métrica de sucesso é a que eles vão acompanhar"
     layout:
       coluna: 6
-    status: rascunho
-    publico: true
   - id: feat_ent_e1
     raia: feat_ent
     tipo: fim
@@ -1010,8 +1025,6 @@ decisoes:
     playbook: pb_feat_ent_e1
     layout:
       coluna: 7
-    status: rascunho
-    publico: false
   - id: feat_ent_e2
     raia: feat_ent
     tipo: fim
@@ -1024,8 +1037,6 @@ decisoes:
     playbook: pb_feat_ent_e2
     layout:
       coluna: 4
-    status: rascunho
-    publico: false
   - id: feat_ent_e3
     raia: feat_ent
     tipo: fim
@@ -1038,8 +1049,6 @@ decisoes:
     playbook: pb_feat_ent_e3
     layout:
       coluna: 6
-    status: rascunho
-    publico: false
   - id: feat_ent_e4
     raia: feat_ent
     tipo: fim
@@ -1050,8 +1059,6 @@ decisoes:
     estado: {}
     saidas: [registro_da_necessidade, nivel_de_incerteza]
     playbook: pb_feat_ent_e4
-    status: rascunho
-    publico: false
   - id: feat_lev_s0
     raia: feat_lev
     tipo: inicio
@@ -1068,15 +1075,13 @@ decisoes:
     playbook: pb_feat_lev_s0
     layout:
       coluna: 0
-    status: rascunho
-    publico: false
   - id: feat_lev_t1
     raia: feat_lev
     tipo: tarefa
     rotulo: Elicitar com as técnicas que o contexto pede
     condicao: ''
     proximo:
-    - para: feat_lev_g1
+    - para: feat_lev_t2
       condicao: ''
     estado: {}
     entradas:
@@ -1092,6 +1097,7 @@ decisoes:
     - tipo_de_contexto
     - tem_muitos_dependentes
     - complexidade_do_fluxo
+    - impacto
     - existe_processo_atual
     - ha_dados_disponiveis
     subtarefas:
@@ -1106,10 +1112,10 @@ decisoes:
       - tipo_de_contexto
       - tem_muitos_dependentes
       - complexidade_do_fluxo
+      - impacto
       - existe_processo_atual
       - ha_dados_disponiveis
       exemplo: Contexto core, 4 sistemas dependentes, fluxo com variações por meio de pagamento, processo atual manual, dados de compra disponíveis.
-      status: rascunho
     - id: feat_lev_t1_st2
       rotulo: Chegar à necessidade real com 5 porquês
       papel: pm
@@ -1126,7 +1132,6 @@ decisoes:
         uso: obrigatoria
         porque: perguntar por que algumas vezes chega à causa por trás do pedido
       exemplo: 'Pedido: cupom para recorrentes. Por quê? Recompra caiu. Por quê? Checkout longo para quem já comprou.'
-      status: rascunho
     - id: feat_lev_t1_st3
       rotulo: Mapear os impactos entre sistemas
       papel: arquiteto
@@ -1148,7 +1153,6 @@ decisoes:
         uso: obrigatoria
         porque: liga objetivo, atores, impactos e entregas, inclusive nos sistemas vizinhos
       exemplo: 'Impactos: Pedidos publica evento novo, Pagamentos recalcula total, Atendimento recebe novos motivos de contato.'
-      status: rascunho
     - id: feat_lev_t1_st4
       rotulo: Mapear o fluxo e as variações com Event Storming
       papel: arquiteto
@@ -1160,8 +1164,8 @@ decisoes:
         todos:
         - var: complexidade_do_fluxo
           em:
-          - complexo
-          - com_variacoes
+          - media
+          - alta
       porque: fluxo complexo ou com variações esconde regras que só aparecem quando os eventos são colocados em ordem
       saidas:
       - requisitos_levantados
@@ -1171,11 +1175,10 @@ decisoes:
         uso: obrigatoria
         porque: revela eventos, regras, exceções e variações do fluxo em uma sessão
       exemplo: 'Variações: cupom com cartão, com boleto e com saldo; boleto vencido devolve o cupom ao comprador.'
-      status: rascunho
     - id: feat_lev_t1_st5
       rotulo: Entender o trabalho que o usuário quer realizar
       papel: pm
-      categorias_ferramenta: [cf_analise_de_uso_do_produto]
+      categorias_ferramenta: [cf_analise_de_uso_do_produto, cf_pesquisa_com_usuario]
       apoio:
       - designer
       quando:
@@ -1186,11 +1189,16 @@ decisoes:
       saidas:
       - requisitos_levantados
       tecnicas:
+      - tecnica: tec_entrevista_com_usuario
+        uso: recomendada
+        porque: quem usa conta o que fez de verdade, e não o que imagina que faria
+      - tecnica: tec_opportunity_solution_tree
+        uso: recomendada
+        porque: põe várias oportunidades lado a lado antes de escolher uma solução
       - tecnica: tec_jobs_to_be_done
         uso: obrigatoria
         porque: descreve o resultado que o usuário busca sem amarrar a solução
       exemplo: Quando volto a comprar do mesmo criador, quero concluir sem preencher tudo de novo.
-      status: rascunho
     - id: feat_lev_t1_st6
       rotulo: Observar o trabalho real onde ele acontece
       papel: designer
@@ -1209,7 +1217,6 @@ decisoes:
         uso: obrigatoria
         porque: observar o uso real revela atalhos, contornos e dores não relatados
       exemplo: Atendimento aplica cupons manualmente por planilha para 30 compradores por dia.
-      status: rascunho
     - id: feat_lev_t1_st7
       rotulo: Validar as percepções com dados
       papel: engenheiro_de_dados
@@ -1228,8 +1235,21 @@ decisoes:
         uso: obrigatoria
         porque: logs, métricas e funis medem o tamanho real da necessidade
       exemplo: 'Funil: 38% dos compradores recorrentes abandonam na etapa de pagamento.'
-      status: rascunho
-    categorias_ferramenta: [cf_analise_de_uso_do_produto, cf_documentacao_e_diagramas]
+    - id: feat_lev_t1_st8
+      rotulo: Mostrar um esboço cedo e observar a reação
+      papel: designer
+      categorias_ferramenta: [cf_design_e_prototipacao]
+      apoio:
+      - pm
+      porque: quem vê uma tela lembra do que nenhuma pergunta alcançou, e mudar um rascunho custa pouco
+      saidas:
+      - requisitos_levantados
+      tecnicas:
+      - tecnica: tec_prototipacao
+        uso: recomendada
+        porque: um rascunho em texto ou papel já provoca a reação de quem usa
+      exemplo: 'Rascunho da tela de cupom mostrado na segunda conversa. O comprador estranha ver o e-mail inteiro na tela, porque costuma comprar no computador do trabalho.'
+    categorias_ferramenta: [cf_analise_de_uso_do_produto, cf_documentacao_e_diagramas, cf_design_e_prototipacao]
     playbook: pb_feat_lev_t1
     tecnicas:
     - tecnica: tec_ddd_estrategico
@@ -1253,8 +1273,6 @@ decisoes:
       porque: "o domínio do contexto escolhe as técnicas: sondar no complexo, analisar no complicado, seguir a prática no claro"
     layout:
       coluna: 1
-    status: rascunho
-    publico: true
   - id: feat_lev_g1
     raia: feat_lev
     tipo: bifurcacao
@@ -1273,9 +1291,7 @@ decisoes:
     consultado: [tech_lead]
     playbook: pb_feat_lev_g1
     layout:
-      coluna: 2
-    status: rascunho
-    publico: false
+      coluna: 3
   - id: feat_lev_t2
     raia: feat_lev
     tipo: tarefa
@@ -1301,6 +1317,9 @@ decisoes:
       saidas:
       - historias_refinadas
       tecnicas:
+      - tecnica: tec_story_mapping
+        uso: recomendada
+        porque: quando a jornada tem várias etapas, mostra o que falta em cada uma
       - tecnica: tec_invest
         uso: obrigatoria
         porque: histórias independentes, valiosas, estimáveis, pequenas e testáveis
@@ -1308,7 +1327,6 @@ decisoes:
         uso: recomendada
         porque: cada fatia entrega valor de ponta a ponta
       exemplo: '6 histórias: elegibilidade, aplicação, recusa com motivo, painel, notificação e relatório.'
-      status: rascunho
     - id: feat_lev_t2_st2
       rotulo: Destrinchar as histórias com os 3 Amigos
       papel: pm
@@ -1325,7 +1343,6 @@ decisoes:
         uso: recomendada
         porque: negócio, desenvolvimento e qualidade encontram as lacunas juntos
       exemplo: 'Sessão de 40 minutos: 3 casos de borda novos e 1 história quebrada em duas.'
-      status: rascunho
     - id: feat_lev_t2_st3
       rotulo: Escrever os critérios de aceite como exemplos
       papel: qa
@@ -1345,7 +1362,6 @@ decisoes:
         uso: recomendada
         porque: exemplos concretos deixam o comportamento sem ambiguidade
       exemplo: Dado um comprador com 2 compras, quando aplica o cupom, então o desconto aparece no total.
-      status: rascunho
     - id: feat_lev_t2_st4
       rotulo: Definir a Definition of Done mínima
       papel: tech_lead
@@ -1356,7 +1372,6 @@ decisoes:
       saidas:
       - definition_of_done
       exemplo: 'Pronto quando: critérios de aceite atendidos, gates de qualidade e segurança aprovados, requisitos funcionais e não funcionais cobertos por testes.'
-      status: rascunho
     categorias_ferramenta: [cf_rastreio_de_tarefas, cf_documentacao_e_diagramas]
     playbook: pb_feat_lev_t2
     tecnicas:
@@ -1364,9 +1379,7 @@ decisoes:
       uso: recomendada
       porque: "responde à pergunta-chave: Como sabemos que está pronto"
     layout:
-      coluna: 3
-    status: rascunho
-    publico: true
+      coluna: 2
   - id: feat_lev_t3
     raia: feat_lev
     tipo: tarefa
@@ -1381,10 +1394,31 @@ decisoes:
     - historias_refinadas
     - criterios_de_aceite
     - definition_of_done
+    - registro_da_necessidade
+    - metricas_de_sucesso
     saidas:
+    - prd
     - cards_da_feature
     - contrato_funcional_e_tecnico
     subtarefas:
+    - id: feat_lev_t3_st3
+      rotulo: Escrever o PRD
+      papel: pm
+      categorias_ferramenta: [cf_documentacao_e_diagramas, cf_gestao_de_produto]
+      apoio:
+      - designer
+      - tech_lead
+      entradas:
+      - registro_da_necessidade
+      - metricas_de_sucesso
+      - requisitos_levantados
+      saidas:
+      - prd
+      tecnicas:
+      - tecnica: tec_opportunity_solution_tree
+        uso: recomendada
+        porque: liga o problema, a hipótese e a solução escolhida
+      exemplo: 'Uma página: quem volta a comprar perde o cupom antigo; meta de 20% de recompra; assinaturas ficam fora; dúvida aberta sobre a troca.'
     - id: feat_lev_t3_st1
       rotulo: Descrever os cards na ferramenta de gestão do fluxo
       papel: pm
@@ -1394,7 +1428,6 @@ decisoes:
       saidas:
       - cards_da_feature
       exemplo: 6 cards, um por história, com descrição, critérios de aceite, dependências e link para o registro da necessidade.
-      status: rascunho
     - id: feat_lev_t3_st2
       rotulo: Registrar o contrato funcional e técnico de pronto
       papel: qa
@@ -1405,8 +1438,7 @@ decisoes:
       saidas:
       - contrato_funcional_e_tecnico
       exemplo: 'Contrato: critérios de aceite, testes esperados por nível, análise de vulnerabilidades, metas não funcionais e o que fica fora.'
-      status: rascunho
-    categorias_ferramenta: [cf_rastreio_de_tarefas, cf_documentacao_e_diagramas]
+    categorias_ferramenta: [cf_rastreio_de_tarefas, cf_documentacao_e_diagramas, cf_gestao_de_produto]
     playbook: pb_feat_lev_t3
     tecnicas:
     - tecnica: tec_analise_de_dependencias
@@ -1417,11 +1449,9 @@ decisoes:
       porque: "responde à pergunta-chave: Cada card tem critérios de aceite e dependências"
     - tecnica: tec_modelagem_de_ameacas
       uso: recomendada
-      porque: "responde à pergunta-chave: O contrato diz quais testes e quais análises de segurança provam o pronto"
+      porque: "aqui ela só marca o que vai precisar de modelo de ameaças; o modelo nasce no design"
     layout:
       coluna: 3
-    status: rascunho
-    publico: true
   - id: feat_lev_e1
     raia: feat_lev
     tipo: fim
@@ -1431,6 +1461,7 @@ decisoes:
     proximo: []
     estado: {}
     saidas:
+    - prd
     - requisitos_levantados
     - historias_refinadas
     - criterios_de_aceite
@@ -1440,8 +1471,6 @@ decisoes:
     playbook: pb_feat_lev_e1
     layout:
       coluna: 4
-    status: rascunho
-    publico: false
   - id: feat_cls_s0
     raia: feat_cls
     tipo: inicio
@@ -1454,8 +1483,6 @@ decisoes:
     playbook: pb_feat_cls_s0
     layout:
       coluna: 0
-    status: rascunho
-    publico: false
     entradas:
     - requisitos_levantados
     - historias_refinadas
@@ -1469,9 +1496,9 @@ decisoes:
     - para: feat_cls_g1
       condicao: ''
     estado: {}
-    categorias_ferramenta: [cf_rastreio_de_tarefas, cf_documentacao_e_diagramas]
-    entradas: [requisitos_levantados, historias_refinadas, contrato_funcional_e_tecnico, tipo_de_feature, porte]
-    saidas: [requisitos_classificados, escopo_da_feature, tem_requisito_de_performance, precisa_de_experimento, tem_integracao, tem_requisito_de_acessibilidade, exige_seguranca_reforcada, altera_comportamento_existente, e_epico, card_do_epico]
+    categorias_ferramenta: [cf_rastreio_de_tarefas, cf_documentacao_e_diagramas, cf_gestao_de_produto]
+    entradas: [requisitos_levantados, historias_refinadas, contrato_funcional_e_tecnico, porte]
+    saidas: [requisitos_classificados, escopo_da_feature, tem_requisito_de_performance, precisa_de_experimento, tem_integracao, tem_requisito_de_acessibilidade, exige_seguranca_reforcada, trata_dados_pessoais, altera_comportamento_existente, e_epico, card_do_epico]
     subtarefas:
       - id: feat_cls_t1_st1
         rotulo: "Classificar em funcional, não funcional, restrição ou inverso"
@@ -1487,15 +1514,17 @@ decisoes:
             uso: obrigatoria
             porque: "como o sistema se comporta: desempenho, segurança, disponibilidade"
         exemplo: "9 funcionais, 4 não funcionais, 1 restrição (sem dado pessoal fora do país) e 1 inverso (não aplicar cupom em assinatura)."
-        status: rascunho
       - id: feat_cls_t1_st2
         rotulo: "Priorizar os requisitos"
         papel: pm
-        categorias_ferramenta: [cf_rastreio_de_tarefas]
+        categorias_ferramenta: [cf_rastreio_de_tarefas, cf_gestao_de_produto]
         apoio: [stakeholder]
         entradas: [requisitos_classificados]
         saidas: [requisitos_classificados]
         tecnicas:
+          - tecnica: tec_rice
+            uso: opcional
+            porque: "compara itens de tamanhos diferentes quando há dado de alcance e de esforço"
           - tecnica: tec_moscow
             uso: recomendada
             porque: "separa o que precisa entrar do que pode esperar"
@@ -1510,7 +1539,6 @@ decisoes:
             uso: opcional
             porque: "mostra o que encanta e o que só evita insatisfação"
         exemplo: "Precisa: elegibilidade e recusa com motivo. Deveria: painel. Poderia: notificação. Não agora: relatório."
-        status: rascunho
       - id: feat_cls_t1_st3
         rotulo: "Registrar o que entra e o que fica fora do escopo"
         papel: pm
@@ -1519,18 +1547,16 @@ decisoes:
         entradas: [requisitos_classificados]
         saidas: [escopo_da_feature]
         exemplo: "Fora do escopo: cupom para assinaturas e relatório, registrados para a próxima iteração."
-        status: rascunho
       - id: feat_cls_t1_st4
         rotulo: "Derivar as variáveis genéricas dos requisitos no escopo"
-        descricao: "Os requisitos não funcionais que ficaram no escopo ligam as variáveis que as raias comuns leem, e o tipo de feature serve de ponto de partida: performance sugere tem_requisito_de_performance; experimento sugere precisa_de_experimento; integracao sugere tem_integracao; acessibilidade sugere tem_requisito_de_acessibilidade; seguranca sugere exige_seguranca_reforcada; melhoria_funcional, performance e acessibilidade sugerem altera_comportamento_existente. Vale o que os requisitos mostram; a spec confirma."
-        porque: "mantém as raias comuns desacopladas da feature, porque elas leem só as variáveis genéricas e nunca o tipo"
+        descricao: "Os requisitos não funcionais que ficaram no escopo ligam as variáveis que as raias comuns leem: meta de tempo ou de volume liga tem_requisito_de_performance; hipótese a medir liga precisa_de_experimento; sistema de fora liga tem_integracao; nível de acessibilidade liga tem_requisito_de_acessibilidade; acesso, pagamento ou dado regulado liga exige_seguranca_reforcada; mudança em algo que já está em uso liga altera_comportamento_existente. As variantes escolhidas na demanda já preenchem parte delas. Requisito que lê ou grava dado de uma pessoa liga trata_dados_pessoais. Vale o que os requisitos mostram; a spec confirma."
+        porque: "mantém as raias comuns desacopladas da feature, porque elas leem só as variáveis genéricas"
         papel: tech_lead
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         apoio: [pm, arquiteto]
-        entradas: [requisitos_classificados, escopo_da_feature, tipo_de_feature]
-        saidas: [requisitos_classificados, tem_requisito_de_performance, precisa_de_experimento, tem_integracao, tem_requisito_de_acessibilidade, exige_seguranca_reforcada, altera_comportamento_existente]
-        exemplo: "Tipo melhoria_funcional, mas o escopo traz meta de p95 abaixo de 300 ms: altera_comportamento_existente e tem_requisito_de_performance ficam sim."
-        status: rascunho
+        entradas: [requisitos_classificados, escopo_da_feature]
+        saidas: [requisitos_classificados, tem_requisito_de_performance, precisa_de_experimento, tem_integracao, tem_requisito_de_acessibilidade, exige_seguranca_reforcada, trata_dados_pessoais, altera_comportamento_existente]
+        exemplo: "O cupom muda o checkout atual, e o escopo traz meta de p95 abaixo de 300 ms: altera_comportamento_existente e tem_requisito_de_performance ficam sim."
       - id: feat_cls_t1_st5
         rotulo: "Avaliar se a demanda é um épico"
         papel: pm
@@ -1539,7 +1565,6 @@ decisoes:
         entradas: [escopo_da_feature]
         saidas: [requisitos_classificados, e_epico]
         exemplo: "Programa de fidelidade com 6 features e 3 times não cabe num PI; é um épico."
-        status: rascunho
       - id: feat_cls_t1_st6
         rotulo: "Criar o épico e quebrar em features"
         papel: pm
@@ -1553,10 +1578,7 @@ decisoes:
         entradas: [escopo_da_feature, e_epico]
         saidas: [card_do_epico]
         exemplo: "Épico Programa de fidelidade criado com 6 features; a primeira segue para a especificação."
-        status: rascunho
     playbook: pb_feat_cls_t1
-    status: rascunho
-    publico: true
     layout:
       coluna: 1
   - id: feat_cls_g1
@@ -1575,8 +1597,6 @@ decisoes:
     apoio: [tech_lead]
     consultado: [stakeholder]
     playbook: pb_feat_cls_g1
-    status: rascunho
-    publico: false
   - id: feat_cls_t2
     raia: feat_cls
     tipo: tarefa
@@ -1598,6 +1618,9 @@ decisoes:
         entradas: [escopo_da_feature, requisitos_classificados]
         saidas: [escopo_da_feature]
         tecnicas:
+          - tecnica: tec_story_mapping
+            uso: recomendada
+            porque: "com jornada de várias etapas, cada fatia corta a jornada inteira"
           - tecnica: tec_slicing_vertical
             uso: obrigatoria
             porque: "cada fatia atravessa todas as camadas e entrega valor"
@@ -1605,7 +1628,6 @@ decisoes:
             uso: recomendada
             porque: "confere se cada fatia é pequena, independente e testável"
         exemplo: "Em vez de \"checkout completo\", três fatias: pagar com cartão, pagar com Pix e parcelar."
-        status: rascunho
       - id: feat_cls_t2_st2
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         rotulo: "Escolher a primeira fatia pelo valor e pelo risco"
@@ -1618,7 +1640,6 @@ decisoes:
             uso: recomendada
             porque: "ordena as fatias pelo valor e pelo custo de esperar"
         exemplo: "Pagar com cartão primeiro: é 70% das compras e valida a integração com o meio de pagamento."
-        status: rascunho
       - id: feat_cls_t2_st3
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         rotulo: "Registrar as fatias seguintes como demandas a especificar depois"
@@ -1626,10 +1647,7 @@ decisoes:
         entradas: [escopo_da_feature]
         saidas: [escopo_da_feature]
         exemplo: "Pix e parcelamento viram duas demandas no backlog, ligadas à primeira."
-        status: rascunho
     playbook: pb_feat_cls_t2
-    status: rascunho
-    publico: false
   - id: feat_cls_c2
     raia: feat_cls
     tipo: chamada
@@ -1649,8 +1667,13 @@ decisoes:
     entradas: [escopo_da_feature, requisitos_classificados, caso_de_negocio, metricas_de_sucesso]
     saidas: [adr_de_fornecimento, relatorio_de_custo, opcao_de_fornecimento]
     playbook: pb_feat_cls_c2
-    status: rascunho
-    publico: false
+    dispensavel_quando:
+    - quando: {todos: [{var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
+      motivo: "Numa mudança pequena, comparar fornecedores custa mais do que fazer."
+      risco: "Construir algo que já existe pronto."
+      recomendacao: "Escreva no card uma linha dizendo por que construir. Se aparecer custo novo ou fornecedor, faça a comparação."
+      fontes: [tec_construir_comprar_assinar]
+      segue_por: feat_cls_c1
   - id: feat_cls_c3
     raia: feat_cls
     tipo: chamada
@@ -1666,8 +1689,6 @@ decisoes:
     entradas: [adr_de_fornecimento, relatorio_de_custo, requisitos_classificados, opcao_de_fornecimento]
     saidas: [contrato_do_fornecedor, tem_integracao]
     playbook: pb_feat_cls_c3
-    status: rascunho
-    publico: false
   - id: feat_cls_c1
     raia: feat_cls
     tipo: chamada
@@ -1687,8 +1708,6 @@ decisoes:
     playbook: pb_feat_cls_c1
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
   - id: feat_cls_e1
     raia: feat_cls
     tipo: fim
@@ -1705,8 +1724,6 @@ decisoes:
     playbook: pb_feat_cls_e1
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   - id: feat_cls_e2
     raia: feat_cls
     tipo: fim
@@ -1717,8 +1734,6 @@ decisoes:
     retorno: fora_do_orcamento
     saidas: [relatorio_de_custo]
     playbook: pb_feat_cls_e2
-    status: rascunho
-    publico: false
   - id: feat_spc_s0
     raia: feat_spc
     tipo: inicio
@@ -1731,8 +1746,6 @@ decisoes:
     playbook: pb_feat_spc_s0
     layout:
       coluna: 0
-    status: rascunho
-    publico: false
   - id: feat_spc_g1
     raia: feat_spc
     tipo: bifurcacao
@@ -1750,8 +1763,6 @@ decisoes:
     apoio: [engenheiro_de_ia]
     consultado: [pm]
     playbook: pb_feat_spc_g1
-    status: rascunho
-    publico: false
     layout:
       coluna: 1
   - id: feat_spc_t1
@@ -1770,22 +1781,20 @@ decisoes:
       - id: feat_spc_t1_st1
         rotulo: "Definir os casos de avaliação e o limiar de aceite"
         papel: qa
-        categorias_ferramenta: [cf_testes_automatizados]
+        categorias_ferramenta: [cf_evals_de_ia]
         apoio: [pm]
         saidas: [requisitos_de_ia]
         tecnicas:
           - tecnica: tec_evals
             uso: obrigatoria
             porque: "saída probabilística pede casos de avaliação no lugar de asserts exatos"
-        exemplo: "50 casos de sugestão de cupom, 10 de borda; aceite quando 90% das sugestões forem válidas."
-        status: rascunho
+        exemplo: "140 casos de sugestão de cupom, 20 de borda; aceite quando o limite inferior do intervalo passar de 90% de sugestões válidas."
       - id: feat_spc_t1_st2
-        rotulo: "Definir o orçamento de custo por chamada e o plano B"
+        rotulo: "Definir o teto de custo e de tempo de resposta, a versão do modelo e o plano B"
         papel: arquiteto
         categorias_ferramenta: [cf_documentacao_e_diagramas]
         saidas: [requisitos_de_ia]
-        exemplo: "Teto de custo por chamada e regra fixa de fallback se o modelo cair ou passar do teto."
-        status: rascunho
+        exemplo: "Teto de custo por chamada, resposta em até 2 s em 95% das chamadas, versão do modelo fixada pelo id com data e regra fixa de fallback se ele cair ou for aposentado."
       - id: feat_spc_t1_st3
         rotulo: "Mapear alucinação e dependência de fornecedor do modelo"
         papel: arquiteto
@@ -1793,8 +1802,18 @@ decisoes:
         apoio: [seguranca]
         saidas: [requisitos_de_ia]
         exemplo: "Risco: sugerir cupom inexistente. Mitigação: validar contra o catálogo antes de exibir."
-        status: rascunho
-    categorias_ferramenta: [cf_testes_automatizados, cf_documentacao_e_diagramas]
+      - id: feat_spc_t1_st4
+        rotulo: "Listar o conteúdo de fora que o modelo lê e as ações que pedem aprovação"
+        papel: seguranca
+        categorias_ferramenta: [cf_documentacao_e_diagramas]
+        apoio: [engenheiro_de_ia]
+        saidas: [requisitos_de_ia]
+        tecnicas:
+          - tecnica: tec_teste_de_injecao_de_prompt
+            uso: recomendada
+            porque: "cada canal de fora é um lugar onde a instrução maliciosa pode estar escondida"
+        exemplo: "O modelo lê a descrição do produto, escrita por terceiros. Gerar cupom acima de 30% pede aprovação de uma pessoa."
+    categorias_ferramenta: [cf_evals_de_ia, cf_documentacao_e_diagramas]
     tecnicas:
     - tecnica: tec_rate_limiting
       uso: recomendada
@@ -1803,8 +1822,6 @@ decisoes:
       uso: recomendada
       porque: "responde à pergunta-chave: Qual o plano B se o modelo ou o fornecedor ficar indisponível"
     playbook: pb_feat_spc_t1
-    status: rascunho
-    publico: true
     layout:
       coluna: 2
   - id: feat_spc_g3
@@ -1823,20 +1840,18 @@ decisoes:
     apoio: [designer]
     consultado: [qa]
     playbook: pb_feat_spc_g3
-    status: rascunho
-    publico: false
   - id: feat_spc_t6
     raia: feat_spc
     tipo: tarefa
     rotulo: "Prototipar a interface e definir a acessibilidade"
     condicao: ''
     proximo:
-    - para: feat_spc_t2
+    - para: feat_spc_g4
       condicao: ''
     estado: {}
     entradas: [requisitos_classificados, escopo_da_feature]
     saidas: [prototipo_da_interface]
-    categorias_ferramenta: [cf_design_e_prototipacao, cf_comunicacao_da_equipe]
+    categorias_ferramenta: [cf_design_e_prototipacao, cf_comunicacao_da_equipe, cf_pesquisa_com_usuario]
     subtarefas:
       - id: feat_spc_t6_st1
         categorias_ferramenta: [cf_design_e_prototipacao]
@@ -1850,7 +1865,6 @@ decisoes:
             uso: obrigatoria
             porque: "mostra o fluxo antes de escrever o requisito"
         exemplo: "Protótipo navegável do checkout em 4 telas, com o estado de erro do cartão recusado."
-        status: rascunho
       - id: feat_spc_t6_st2
         categorias_ferramenta: [cf_design_e_prototipacao]
         rotulo: "Definir os critérios de acessibilidade da interface"
@@ -1863,10 +1877,21 @@ decisoes:
             uso: recomendada
             porque: "transforma a acessibilidade em critério que se testa"
         exemplo: "Contraste mínimo AA, navegação por teclado em todo o fluxo e rótulos para leitor de tela."
-        status: rascunho
+      - id: feat_spc_t6_st4
+        categorias_ferramenta: [cf_pesquisa_com_usuario, cf_design_e_prototipacao]
+        rotulo: "Testar o protótipo com quem usa"
+        papel: designer
+        apoio: [pm]
+        entradas: [prototipo_da_interface]
+        saidas: [prototipo_da_interface]
+        tecnicas:
+          - tecnica: tec_teste_de_usabilidade
+            uso: obrigatoria
+            porque: "mostra onde a pessoa trava enquanto mudar ainda é barato"
+        exemplo: "5 pessoas tentam aplicar o cupom; 3 procuram o campo depois do pagamento, e ele muda de lugar."
       - id: feat_spc_t6_st3
         categorias_ferramenta: [cf_comunicacao_da_equipe]
-        rotulo: "Validar o protótipo com quem usa e com o time"
+        rotulo: "Combinar os ajustes do protótipo com o time"
         papel: pm
         consultado: [qa]
         entradas: [prototipo_da_interface]
@@ -1875,11 +1900,24 @@ decisoes:
           - tecnica: tec_x3_amigos
             uso: recomendada
             porque: "junta produto, design e teste na mesma conversa"
-        exemplo: "Cinco pessoas usuárias percorrem o protótipo; os pontos de dúvida viram ajustes antes do requirements.md."
-        status: rascunho
+        exemplo: "Produto, design e QA leem os problemas do teste e fecham 2 ajustes antes do requirements.md."
     playbook: pb_feat_spc_t6
-    status: rascunho
-    publico: false
+  - id: feat_spc_g4
+    raia: feat_spc
+    tipo: bifurcacao
+    rotulo: "O protótipo passou no teste com quem usa?"
+    condicao: "Quem usa concluiu as tarefas no protótipo, sem problema que mude a interface?"
+    proximo:
+    - para: feat_spc_t2
+      condicao: "sim"
+    - para: feat_spc_t6
+      condicao: "não, ajustar e testar de novo"
+    estado: {}
+    entradas: [prototipo_da_interface]
+    papel: pm
+    apoio: [designer]
+    consultado: [stakeholder, qa]
+    playbook: pb_feat_spc_g4
   - id: feat_spc_t2
     raia: feat_spc
     tipo: tarefa
@@ -1889,7 +1927,7 @@ decisoes:
     - para: feat_spc_t3
       condicao: ''
     estado: {}
-    entradas: [requisitos_classificados, criterios_de_aceite, registro_da_necessidade, requisitos_de_ia, prototipo_da_interface]
+    entradas: [prd, requisitos_classificados, criterios_de_aceite, registro_da_necessidade, requisitos_de_ia, prototipo_da_interface]
     saidas: [requirements_md, muda_jornada, tem_requisito_de_performance]
     subtarefas:
       - id: feat_spc_t2_st1
@@ -1906,7 +1944,6 @@ decisoes:
             uso: opcional
             porque: "cenários ajudam quando o critério é comportamental"
         exemplo: "WHEN o comprador recorrente aplica o cupom THE sistema SHALL validar o histórico em até 300 ms."
-        status: rascunho
       - id: feat_spc_t2_st2
         rotulo: "Registrar os requisitos não funcionais com metas"
         papel: arquiteto
@@ -1917,7 +1954,6 @@ decisoes:
             uso: obrigatoria
             porque: "desempenho, segurança e disponibilidade precisam de metas numéricas"
         exemplo: "p95 abaixo de 300 ms com 500 requisições por segundo; disponibilidade de 99,9%."
-        status: rascunho
       - id: feat_spc_t2_st3
         rotulo: "Incluir o requisito probabilístico"
         papel: pm
@@ -1931,7 +1967,17 @@ decisoes:
         entradas: [requisitos_de_ia]
         saidas: [requirements_md]
         exemplo: "Seção de requisitos de IA com os casos de avaliação, o limiar e o teto de custo."
-        status: rascunho
+      - id: feat_spc_t2_st5
+        rotulo: "Registrar os requisitos de segurança verificáveis"
+        papel: seguranca
+        categorias_ferramenta: [cf_documentacao_e_diagramas]
+        apoio: [arquiteto]
+        saidas: [requirements_md]
+        tecnicas:
+          - tecnica: tec_requisitos_de_seguranca_verificaveis
+            uso: obrigatoria
+            porque: "requisito sem prova vira intenção, e a falha só aparece depois da integração"
+        exemplo: "R-SEC-3: o endpoint de cupom recusa o id de um comprador que não seja o do token. Prova: teste de autorização por recurso."
       - id: feat_spc_t2_st4
         rotulo: "Revisar o requirements.md com os interessados"
         papel: pm
@@ -1940,15 +1986,12 @@ decisoes:
         entradas: [requirements_md]
         saidas: [requirements_md]
         exemplo: "Revisão de 30 minutos com o PM e a liderança comercial; dois critérios ajustados."
-        status: rascunho
     categorias_ferramenta: [cf_documentacao_e_diagramas, cf_comunicacao_da_equipe]
     tecnicas:
     - tecnica: tec_slo_sli
       uso: recomendada
       porque: "responde à pergunta-chave: Os requisitos não funcionais têm metas numéricas"
     playbook: pb_feat_spc_t2
-    status: rascunho
-    publico: true
     layout:
       coluna: 3
   - id: feat_spc_t3
@@ -1987,7 +2030,6 @@ decisoes:
         uso: obrigatoria
         porque: revela eventos, regras e fronteiras do domínio em uma sessão
       exemplo: 'Eventos: CupomAplicado, HistoricoConsultado, CupomRecusado. Regra: só compradores com 2 compras.'
-      status: rascunho
     - id: feat_spc_t3_st2
       rotulo: Delimitar os contextos e a linguagem ubíqua
       papel: arquiteto
@@ -2000,7 +2042,6 @@ decisoes:
         uso: obrigatoria
         porque: contextos delimitados definem módulos e donos
       exemplo: 'Contextos: Promoções (dono do cupom) e Pedidos (dono do histórico). Termo único: comprador recorrente.'
-      status: rascunho
     - id: feat_spc_t3_st3
       rotulo: Mapear módulos e integrações entre contextos
       papel: arquiteto
@@ -2014,13 +2055,16 @@ decisoes:
         uso: obrigatoria
         porque: o mapa de contextos mostra quem depende de quem e como
       exemplo: Promoções consome eventos de Pedidos por mensageria; não há chamada síncrona entre os contextos.
-      status: rascunho
     categorias_ferramenta: [cf_documentacao_e_diagramas]
     playbook: pb_feat_spc_t3
     layout:
       coluna: 4
-    status: rascunho
-    publico: true
+    dispensavel_quando:
+    - quando: {todos: [{var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
+      motivo: "A mudança usa conceitos que o sistema já tem."
+      risco: "Nomes e regras do negócio ficam confusos com o tempo."
+      recomendacao: "Use no código e na spec os termos que o sistema já usa. Se surgir um conceito novo, modele só ele."
+      fontes: [tec_ddd_estrategico]
   - id: feat_spc_t4
     raia: feat_spc
     tipo: tarefa
@@ -2044,6 +2088,7 @@ decisoes:
     - risco_de_liberacao
     - diagrama_entidade_relacionamento
     - contrato_de_api
+    - modelo_de_ameacas
     subtarefas:
     - id: feat_spc_t4_st1
       rotulo: Desenhar a arquitetura em contexto, contêineres e componentes
@@ -2056,7 +2101,6 @@ decisoes:
         uso: recomendada
         porque: níveis de zoom deixam a arquitetura legível para cada público
       exemplo: 'Contêineres: API de promoções, consumidor de eventos de pedidos, cache de histórico.'
-      status: rascunho
     - id: feat_spc_t4_st2
       rotulo: Desenhar os diagramas de sequência dos fluxos principais
       papel: arquiteto
@@ -2070,7 +2114,6 @@ decisoes:
         uso: obrigatoria
         porque: mostra a ordem das chamadas, os tempos e os pontos de falha
       exemplo: 'Sequência: checkout chama promoções, promoções lê o cache de histórico e devolve o desconto.'
-      status: rascunho
     - id: feat_spc_t4_st3
       rotulo: Definir o modelo de dados (DER) e os contratos de integração
       papel: arquiteto
@@ -2095,7 +2138,6 @@ decisoes:
             igual: sim
         porque: contratos definidos aqui viram testes de contrato
       exemplo: 'Contrato: POST /cupons/validar com comprador, carrinho e código; resposta com desconto ou motivo.'
-      status: rascunho
     - id: feat_spc_t4_st4
       rotulo: Definir tecnologias, stack e estrutura do projeto
       papel: arquiteto
@@ -2105,7 +2147,6 @@ decisoes:
       saidas:
       - visao_de_tecnologia
       exemplo: Mesmo stack do contexto de Promoções; novo módulo de elegibilidade com camadas de domínio e aplicação.
-      status: rascunho
     - id: feat_spc_t4_st5
       rotulo: Definir padrões de projeto e boas práticas
       papel: arquiteto
@@ -2120,7 +2161,33 @@ decisoes:
         uso: recomendada
         porque: padrões conhecidos reduzem decisões repetidas e revisões longas
       exemplo: Strategy para regras de elegibilidade; repositório para o histórico; idempotência no consumidor.
-      status: rascunho
+    - id: feat_spc_t4_st7
+      rotulo: Modelar as ameaças do desenho
+      papel: seguranca
+      categorias_ferramenta: [cf_diagramas]
+      apoio:
+      - arquiteto
+      quando:
+        algum:
+        - var: expoe_interface_externa
+          igual: sim
+        - var: exige_seguranca_reforcada
+          igual: sim
+        - var: trata_dados_pessoais
+          igual: sim
+      porque: no desenho a correção custa uma conversa; depois da integração, custa refazer. Sem nada disso, o design diz em uma linha por que não há entrada nova
+      entradas:
+      - diagrama_de_arquitetura
+      - diagrama_de_sequencia
+      - contrato_de_api
+      saidas:
+      - modelo_de_ameacas
+      - design_md
+      tecnicas:
+      - tecnica: tec_modelagem_de_ameacas
+        uso: obrigatoria
+        porque: cada ameaça sai daqui com um controle e um teste
+      exemplo: 'Validação de cupom: 5 ameaças. Tentar códigos em massa ganha limite de tentativas e um teste; ler o histórico de outro comprador ganha autorização por recurso.'
     - id: feat_spc_t4_st6
       rotulo: Consolidar a visão arquitetural no design.md
       papel: arquiteto
@@ -2130,6 +2197,7 @@ decisoes:
       - diagrama_de_sequencia
       - visao_de_tecnologia
       - diagrama_entidade_relacionamento
+      - modelo_de_ameacas
       saidas:
       - design_md
       - risco_de_liberacao
@@ -2138,7 +2206,6 @@ decisoes:
         uso: obrigatoria
         porque: um único documento permite decompor a arquitetura em tarefas
       exemplo: design.md com contexto, diagramas, contratos, dados, stack, padrões, riscos e alternativas.
-      status: rascunho
     categorias_ferramenta: [cf_documentacao_e_diagramas, cf_base_de_conhecimento]
     playbook: pb_feat_spc_t4
     tecnicas:
@@ -2147,8 +2214,12 @@ decisoes:
       porque: "responde à pergunta-chave: As alternativas descartadas e os riscos estão registrados"
     layout:
       coluna: 5
-    status: rascunho
-    publico: true
+    dispensavel_quando:
+    - quando: {todos: [{var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
+      motivo: "A mudança cabe na arquitetura atual, sem componente novo."
+      risco: "Uma decisão de arquitetura passa sem ninguém perceber."
+      recomendacao: "Descreva a mudança em poucas linhas no PR. Se tocar em dados ou integração, faça o design."
+      fontes: [tec_design_docs]
   - id: feat_spc_t5
     raia: feat_spc
     tipo: tarefa
@@ -2182,7 +2253,6 @@ decisoes:
         uso: obrigatoria
         porque: decisão sem registro é rediscutida a cada sprint
       exemplo: 'ADR: integrar Promoções e Pedidos por eventos em vez de chamada síncrona.'
-      status: rascunho
     - id: feat_spc_t5_st2
       rotulo: Reunir os stakeholders para as decisões que os afetam
       papel: arquiteto
@@ -2195,7 +2265,6 @@ decisoes:
       saidas:
       - decisoes_com_stakeholders
       exemplo: Reunião de 45 minutos com Pedidos e Pagamentos; ADR de eventos aprovado, prazo de consumo combinado.
-      status: rascunho
     - id: feat_spc_t5_st3
       rotulo: Publicar a spec e avisar o time
       papel: tech_lead
@@ -2205,7 +2274,6 @@ decisoes:
       saidas:
       - comunicado_da_spec
       exemplo: Mensagem no canal do time com links do requirements.md, do design.md e dos ADRs.
-      status: rascunho
     categorias_ferramenta: [cf_documentacao_e_diagramas, cf_controle_de_versao, cf_comunicacao_da_equipe, cf_base_de_conhecimento]
     playbook: pb_feat_spc_t5
     tecnicas:
@@ -2214,8 +2282,12 @@ decisoes:
       porque: "responde à pergunta-chave: Quais stakeholders precisam aprovar cada decisão"
     layout:
       coluna: 6
-    status: rascunho
-    publico: true
+    dispensavel_quando:
+    - quando: {todos: [{var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
+      motivo: "Sem decisão nova de arquitetura, não há o que registrar."
+      risco: "Uma decisão fica sem histórico e volta à discussão depois."
+      recomendacao: "Se tocar em dados ou integração, escreva um registro curto da decisão."
+      fontes: [tec_adrs]
   - id: feat_spc_g2
     raia: feat_spc
     tipo: bifurcacao
@@ -2226,16 +2298,16 @@ decisoes:
       condicao: sim
     - para: feat_spc_t4
       condicao: "não, rever o design"
+    - para: feat_spc_t2
+      condicao: "não, rever os requisitos"
     estado: {}
-    entradas: [decisoes_com_stakeholders]
+    entradas: [decisoes_com_stakeholders, modelo_de_ameacas]
     papel: tech_lead
     apoio: [stakeholder]
     aprova: arquiteto
     informado: [times_dependentes, suporte]
     consultado: [qa]
     playbook: pb_feat_spc_g2
-    status: rascunho
-    publico: false
     layout:
       coluna: 7
   - id: feat_spc_e1
@@ -2259,8 +2331,6 @@ decisoes:
     playbook: pb_feat_spc_e1
     layout:
       coluna: 8
-    status: rascunho
-    publico: false
   - id: feat_alo_s0
     raia: feat_alo
     tipo: inicio
@@ -2273,8 +2343,6 @@ decisoes:
     playbook: pb_feat_alo_s0
     layout:
       coluna: 0
-    status: rascunho
-    publico: false
     entradas:
     - spec
     - requirements_md
@@ -2313,7 +2381,6 @@ decisoes:
           - tecnica: tec_spec_driven_development
             uso: recomendada
             porque: "a spec é o contrato que guia o recorte"
-        status: rascunho
       - id: feat_alo_t1_st2
         exemplo: "Tarefa \"validar cupom expirado\": pronta quando o endpoint devolve erro 422 com a mensagem certa e o teste automatizado cobre a data limite."
         rotulo: "Definir o critério de pronto de cada tarefa"
@@ -2339,7 +2406,6 @@ decisoes:
               - var: tem_integracao
                 igual: sim
             porque: "integração com outro sistema precisa de um contrato verificável por teste"
-        status: rascunho
       - id: feat_alo_t1_st3
         rotulo: "Registrar as dependências entre tarefas"
         papel: tech_lead
@@ -2351,9 +2417,8 @@ decisoes:
             uso: recomendada
             porque: "mostra o que bloqueia o quê"
         exemplo: "A tela de aplicação depende do endpoint, que depende do modelo de dados. As tarefas de teste dependem de todas as outras."
-        status: rascunho
       - id: feat_alo_t1_st4
-        exemplo: "Como o recurso sugere cupons por IA, entram 3 tarefas extras: avaliação com 50 casos, teto de custo por chamada e fallback para regra fixa se o modelo cair."
+        exemplo: "Como o recurso sugere cupons por IA, entram 3 tarefas extras: avaliação com 140 casos, teto de custo por chamada e fallback para regra fixa se o modelo cair."
         rotulo: "Incluir tarefas de evals, custo e plano B (se usa IA)"
         papel: arquiteto
         categorias_ferramenta: [cf_observabilidade]
@@ -2376,14 +2441,26 @@ decisoes:
               - var: usa_ia
                 igual: sim
             porque: "mede custo e qualidade por chamada ao modelo"
-        status: rascunho
+      - id: feat_alo_t1_st5
+        rotulo: "Combinar com o outro time o que ele entrega e quando"
+        papel: tech_lead
+        categorias_ferramenta: [cf_rastreio_de_tarefas]
+        apoio: [pm]
+        consultado: [times_dependentes]
+        quando: {todos: [{var: depende_de_outro_time, igual: sim}]}
+        porque: "dependência sem dono, data e estado no time que entrega só aparece quando já atrasou"
+        entradas: [mapa_de_dependencias]
+        saidas: [dependencia_entre_times]
+        tecnicas:
+          - tecnica: tec_analise_de_dependencias
+            uso: recomendada
+            porque: "mostra até que dia a entrega do outro time ainda não atrasa a nossa"
+        exemplo: "A tela de cupom precisa da API do time de Promoções até 12/03. A tech lead de lá aceita, fica como dona e avisa se a data mudar."
     categorias_ferramenta: [cf_rastreio_de_tarefas, cf_testes_automatizados, cf_observabilidade]
     guias_praticos: [escrever_testes, avaliar_modelo_ou_prompt, controlar_custo_de_llm]
     playbook: pb_feat_alo_t1
     layout:
       coluna: 1
-    status: rascunho
-    publico: true
   - id: feat_alo_t2
     raia: feat_alo
     tipo: tarefa
@@ -2408,7 +2485,6 @@ decisoes:
       saidas:
       - matriz_de_papeis
       exemplo: 'Endpoint de validação: Dev, apoio QA. Consumidor de eventos: Dev, apoio Engenharia de dados.'
-      status: rascunho
       tecnicas:
       - tecnica: tec_matriz_de_alocacao
         uso: recomendada
@@ -2432,9 +2508,8 @@ decisoes:
         porque: ajuda a esclarecer tarefas ambíguas antes de mapear o papel
       - tecnica: tec_modelagem_de_ameacas
         uso: recomendada
-        porque: "responde à pergunta-chave: Quais tarefas tocam segurança, dados pessoais ou decisões de arquitetura"
+        porque: "o modelo de ameaças do design mostra quais tarefas criam um controle, e elas pedem quem entende de segurança"
       exemplo: 'Acesso ao histórico de compras: dado pessoal, apoio obrigatório de DevSecOps.'
-      status: rascunho
     - id: feat_alo_t2_st3
       rotulo: Consolidar os papéis que a feature precisa
       papel: tech_lead
@@ -2444,13 +2519,10 @@ decisoes:
       saidas:
       - matriz_de_papeis
       exemplo: 'Papéis: Dev, QA, Arquiteto, DevSecOps e Engenharia de dados; sem Designer nesta feature.'
-      status: rascunho
     sem_ferramenta: true
     playbook: pb_feat_alo_t2
     layout:
       coluna: 2
-    status: rascunho
-    publico: true
   - id: feat_alo_t3
     raia: feat_alo
     tipo: tarefa
@@ -2483,7 +2555,6 @@ decisoes:
       - decisoes_bloqueantes
       - dependencia_humana
       exemplo: O formato do evento de pedido bloqueia o consumidor e os testes de contrato.
-      status: rascunho
     - id: feat_alo_t3_st2
       rotulo: Ordenar decisões, execução e integração
       papel: tech_lead
@@ -2498,7 +2569,6 @@ decisoes:
         uso: opcional
         porque: limita o trabalho em paralelo quando o time é pequeno
       exemplo: 1. Contrato do evento. 2. Modelo de dados. 3. Endpoint, consumidor e testes em paralelo. 4. Integração.
-      status: rascunho
     - id: feat_alo_t3_st3
       rotulo: Consolidar o mapa de tarefas, papéis e dependências
       papel: tech_lead
@@ -2510,7 +2580,6 @@ decisoes:
       saidas:
       - mapa_de_tarefas
       exemplo: 9 tarefas, 5 papéis, 3 dependências e 1 decisão bloqueante, em um único mapa.
-      status: rascunho
     - id: feat_alo_t3_st4
       rotulo: Montar o cronograma (Gantt) com caminho crítico e marcos
       papel: tech_lead
@@ -2534,7 +2603,6 @@ decisoes:
         uso: obrigatoria
         porque: mostra o caminho crítico e os marcos no tempo
       exemplo: Cronograma de 6 semanas; o caminho crítico passa pela API de cupons do outro time.
-      status: rascunho
     categorias_ferramenta: [cf_rastreio_de_tarefas]
     playbook: pb_feat_alo_t3
     tecnicas:
@@ -2543,8 +2611,6 @@ decisoes:
       porque: "responde à pergunta-chave: Quais tarefas dependem de uma decisão ainda aberta"
     layout:
       coluna: 3
-    status: rascunho
-    publico: true
   - id: feat_alo_e1
     raia: feat_alo
     tipo: fim
@@ -2564,8 +2630,6 @@ decisoes:
     playbook: pb_feat_alo_e1
     layout:
       coluna: 4
-    status: rascunho
-    publico: false
   - id: feat_ite_s0
     raia: feat_ite
     tipo: inicio
@@ -2578,8 +2642,6 @@ decisoes:
     playbook: pb_feat_ite_s0
     layout:
       coluna: 0
-    status: rascunho
-    publico: false
   - id: feat_ite_t1
     raia: feat_ite
     tipo: tarefa
@@ -2601,7 +2663,6 @@ decisoes:
             uso: recomendada
             porque: "as evidências mostram onde a reprovação aconteceu"
         exemplo: "Reprovação em performance: p95 de 900 ms no cenário de pico, com o perfil de execução anexado."
-        status: rascunho
       - id: feat_ite_t1_st2
         rotulo: "Identificar a causa e o alcance da falha"
         papel: tech_lead
@@ -2615,7 +2676,6 @@ decisoes:
             uso: recomendada
             porque: "chega à causa, não ao sintoma"
         exemplo: "Causa na implementação: consulta ao histórico sem cache. Alcance: só a feature, ainda em homologação."
-        status: rascunho
     categorias_ferramenta: [cf_testes_automatizados, cf_observabilidade]
     guias_praticos: [investigar_bug]
     playbook: pb_feat_ite_t1
@@ -2645,8 +2705,6 @@ decisoes:
       porque: "separar a causa na spec ou no contexto da causa na implementação decide para onde o fluxo volta"
     layout:
       coluna: 1
-    status: rascunho
-    publico: true
   - id: feat_ite_g1
     raia: feat_ite
     tipo: bifurcacao
@@ -2664,8 +2722,6 @@ decisoes:
     apoio: [arquiteto]
     consultado: [pm]
     playbook: pb_feat_ite_g1
-    status: rascunho
-    publico: false
     layout:
       coluna: 2
   - id: feat_ite_t2
@@ -2691,7 +2747,6 @@ decisoes:
             uso: recomendada
             porque: "a decisão corrigida fica registrada"
         exemplo: "Critério ajustado: recusa de cupom sempre informa o motivo; design atualizado."
-        status: rascunho
       - id: feat_ite_t2_st2
         rotulo: "Atualizar o contexto dos agentes"
         papel: arquiteto
@@ -2703,7 +2758,6 @@ decisoes:
             uso: recomendada
             porque: "o contexto vem da spec corrigida"
         exemplo: "Contexto do projeto atualizado com a nova regra antes da próxima execução."
-        status: rascunho
     categorias_ferramenta: [cf_documentacao_e_diagramas, cf_base_de_conhecimento]
     guias_praticos: [configurar_code_agents]
     playbook: pb_feat_ite_t2
@@ -2713,8 +2767,6 @@ decisoes:
       porque: "responde à pergunta-chave: Qual artefato esta tarefa entrega"
     layout:
       coluna: 3
-    status: rascunho
-    publico: true
   - id: feat_ite_t3
     raia: feat_ite
     tipo: tarefa
@@ -2741,7 +2793,6 @@ decisoes:
             uso: recomendada
             porque: "define o prazo da correção"
         exemplo: "Bug: validação de cupom sem cache estoura a meta de latência; pronto quando o teste de carga passar."
-        status: rascunho
     categorias_ferramenta: [cf_rastreio_de_tarefas]
     playbook: pb_feat_ite_t3
     tecnicas:
@@ -2750,8 +2801,6 @@ decisoes:
       porque: "responde à pergunta-chave: Qual artefato esta tarefa entrega"
     layout:
       coluna: 4
-    status: rascunho
-    publico: true
     ligacoes:
     - demanda_destino: bug
       para: bug_orq_s0
@@ -2771,8 +2820,6 @@ decisoes:
     playbook: pb_feat_ite_e1
     layout:
       coluna: 4
-    status: rascunho
-    publico: false
   - id: feat_ite_e2
     raia: feat_ite
     tipo: fim
@@ -2786,8 +2833,6 @@ decisoes:
     playbook: pb_feat_ite_e2
     layout:
       coluna: 4
-    status: rascunho
-    publico: false
   - id: feat_ite_g2
     raia: feat_ite
     tipo: bifurcacao
@@ -2805,8 +2850,6 @@ decisoes:
     apoio: [tech_lead]
     consultado: [suporte]
     playbook: pb_feat_ite_g2
-    status: rascunho
-    publico: false
     layout:
       coluna: 3
   - id: feat_ite_t4
@@ -2840,7 +2883,6 @@ decisoes:
       saidas:
       - incidente_aberto
       exemplo: 'Incidente já aberto pelo monitoramento: a análise é vinculada a ele, sem abrir outro.'
-      status: rascunho
     - id: feat_ite_t4_st2
       rotulo: Registrar a correção que a feature vai precisar
       papel: tech_lead
@@ -2848,7 +2890,6 @@ decisoes:
       saidas:
       - tarefa_de_correcao
       exemplo: 'Card: cache do histórico, com o teste de carga como critério de pronto; entra depois da mitigação.'
-      status: rascunho
     categorias_ferramenta: [cf_observabilidade, cf_rastreio_de_tarefas]
     guias_praticos: [responder_incidente]
     playbook: pb_feat_ite_t4
@@ -2861,8 +2902,6 @@ decisoes:
       porque: "responde à pergunta-chave: Quem é o incident commander"
     layout:
       coluna: 4
-    status: rascunho
-    publico: true
   - id: feat_ite_e3
     raia: feat_ite
     tipo: fim
@@ -2877,8 +2916,6 @@ decisoes:
     playbook: pb_feat_ite_e3
     layout:
       coluna: 5
-    status: rascunho
-    publico: false
 playbooks:
   - id: pb_feat_orq_s0
     exemplo: "A raia Orquestração da feature começa; o primeiro passo é «Entender a necessidade e o contexto»."
@@ -2897,8 +2934,6 @@ playbooks:
     - Iniciativa sem OKR ou KPI que a sustente
     - Requisitos sem métrica de sucesso
     - Elicitação por e-mail apenas
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_c1
     exemplo: "Chama a raia Entendimento da necessidade e contexto; «Necessidade e contexto entendidos» leva a «Levantar e enriquecer os requisitos»; «Solução existente atende, reutilizar» leva a «Reutilizar a solução que já existe»; «Fora dos objetivos atuais, devolver ao demandante» leva a «Devolvida ao demandante, fora dos objetivos atuais»; «Incerteza técnica, responder com um spike» leva a «Encaminhada para spike antes de seguir». Por exemplo, Registro da necessidade: PRD curto: aumentar a recompra em 30 dias de 18% para 20% com pagamento em um clique para compradores recorrentes."
     resumo: 'Chama a raia Entendimento da necessidade e contexto: entender a necessidade ou oportunidade e o contexto em que ela surge. O fluxo segue pelo retorno que a raia devolver.'
@@ -2912,40 +2947,28 @@ playbooks:
     - Seguir sem saber qual resultado muda e como será medido
     - Esquecer quem opera ou é afetado
     - Escolher construir sem comparar com reutilizar, comprar ou assinar
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_c3
     exemplo: "Chama a raia Classificação, escopo e prontidão; «Escopo delimitado e pronto para especificar» leva a «Especificar: requirements, design e ADRs». Por exemplo, Requisitos classificados: RF-12 funcional (cupom por produto), RNF-03 desempenho (resposta em até 300 ms); fora do escopo: cupom em lote."
     resumo: 'Chama a raia Classificação e escopo dos requisitos: classificar os requisitos para delimitar o escopo. O fluxo segue pelo retorno que a raia devolver.'
     perguntas_chave: [pq_feat_orq_c3_1]
     fazer:
     - 'Retornos possíveis: requisitos_classificados'
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_c4
     exemplo: "Chama a raia Especificação (SDD): requirements e design; «Spec pronta: requirements, design e ADRs» leva a «Decompor em tarefas, papéis e dependências». Por exemplo, Spec: Spec com requisitos, design e tarefas aprovada pelo dono do produto, pronta para o agente executar."
     resumo: 'A spec sai com requirements.md e design.md completos: DDD para extrair módulos, contextos e integrações, diagramas de arquitetura e de sequência, tecnologias, stack, estrutura do projeto, padrões e boas práticas, e os ADRs aprovados com os stakeholders.'
     perguntas_chave: [pq_feat_orq_c4_1, pq_feat_orq_c4_2]
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_c5
     exemplo: "Chama a raia Decomposição e mapeamento de tarefas; «Tarefas mapeadas com papéis e dependências» leva a «Preparar a execução (setup)». Por exemplo, Lista de tarefas: 1. Criar a tabela de cupons. 2. Expor a API de validação. 3. Cobrir com testes de contrato."
     resumo: Decompor o design em tarefas, mapear as dependências entre elas e os papéis que cada uma precisa. Quem exerce cada papel é decidido no setup.
     perguntas_chave: [pq_feat_orq_c5_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_c6
     exemplo: "Chama a raia Preparação para execução (setup); «Pronto para executar» leva a «Execução das tarefas». Por exemplo, Plano de alocação: Agente: tarefas 1, 2 e 4. Pessoa: tarefa 3 (revisão de segurança). Ordem: 3, 1, 2, 4."
     resumo: 'Setup: ferramentas, ambiente, revisão de contexto, agentes e skills, tudo que é necessário para iniciar a execução das tarefas.'
     perguntas_chave: [pq_feat_orq_c6_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_c7
     exemplo: "Chama a raia Execução por papéis; «Execução integrada e pronta para validar» leva a «Publicar em ambiente de testes». Por exemplo, Entrega integrada: PR de integração com os 3 PRs da onda 2 e os ajustes das pessoas."
     resumo: 'Execução das tarefas: toda a coordenação entre agentes e pessoas por papel fica dentro da raia de execução.'
     perguntas_chave: [pq_feat_orq_c7_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_c2
     exemplo: "Chama a raia Levantamento e enriquecimento de requisitos; «Requisitos claros e completos» leva a «Classificar, delimitar o escopo e verificar a prontidão». Por exemplo, Requisitos levantados: 14 requisitos, 3 variações de fluxo e o funil de abandono."
     resumo: 'Chama a raia Levantamento e enriquecimento de requisitos: levantar os requisitos e enriquecê-los até ficarem claros e completos. O fluxo segue pelo retorno que a raia devolver.'
@@ -2962,86 +2985,77 @@ playbooks:
     - Requisitos sem métrica de sucesso
     - Casos de borda deixados para depois
     - Escopo sem limite declarado
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_c8
     exemplo: "Chama a raia Publicação em ambiente de testes; «Publicada no ambiente de testes» leva a «Testes da feature»; «Falha na publicação» leva a «Analisar a reprovação e iterar». Por exemplo, Versão da feature: Versão 4.12.0 a partir do merge da feature."
     resumo: Depois da revisão dos PRs e da execução, a feature é versionada pela estratégia do time e publicada em um ambiente de testes, como o staging de desenvolvimento.
     perguntas_chave: [pq_feat_orq_c8_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_c9
     exemplo: "Chama a raia Testes automatizados e regressão; «Testes da feature aprovados» leva a «Testes de ponta a ponta (E2E)»; «Testes reprovados depois de 3 tentativas» leva a «Analisar a reprovação e iterar». Por exemplo, Entrega integrada: PR de integração com os 3 PRs da onda 2 e os ajustes das pessoas."
     resumo: 'Testes da feature: unitários, de integração e de contrato, sempre revisados e aprimorados com TDD e a pirâmide de testes. O limite de tentativas fica dentro da raia.'
     perguntas_chave: [pq_feat_orq_c9_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_c10
     exemplo: "Chama a raia Testes de ponta a ponta (E2E); «Jornadas críticas aprovadas» leva a «Avaliação de IA (evals)»; «Sem jornada de usuário afetada» leva a «Avaliação de IA (evals)»; «Jornada crítica reprovada» leva a «Analisar a reprovação e iterar»."
     resumo: Testes de ponta a ponta das jornadas críticas. Não se aplica quando a feature não muda uma jornada.
     perguntas_chave: [pq_feat_orq_c10_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_c11
     exemplo: "Chama a raia Avaliação de IA (evals); «Evals dentro do limiar» leva a «Testes de performance»; «Feature sem IA» leva a «Testes de performance»; «Evals abaixo do limiar» leva a «Analisar a reprovação e iterar»."
     resumo: 'Evals só para features com IA aplicada: qualidade, alucinação, custo por chamada e latência.'
     perguntas_chave: [pq_com_evl_g1_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_c12
     exemplo: "Chama a raia Testes de performance; «Metas de performance atendidas» leva a «Testes de segurança»; «Sem requisito de performance» leva a «Testes de segurança»; «Metas de performance não atendidas» leva a «Analisar a reprovação e iterar»."
     resumo: Testes de performance contra as metas dos requisitos não funcionais.
     perguntas_chave: [pq_feat_orq_c12_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_c13
     exemplo: "Chama a raia Testes de segurança; «Segurança aprovada» leva a «Review humano da entrega»; «Vulnerabilidade alta ou crítica aberta» leva a «Analisar a reprovação e iterar»."
     resumo: 'Testes de segurança: análise estática, dependências, segredos e testes da aplicação em execução.'
     perguntas_chave: [pq_feat_orq_c13_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_c14
     exemplo: "Chama a raia Review humano; «Entrega aprovada pelo humano» leva a «Testes integrados»; «Ajustes solicitados no review» leva a «Analisar a reprovação e iterar»."
     resumo: Review humano da entrega, inclusive do que os agentes geraram. Ajustes solicitados voltam para a análise da reprovação.
     perguntas_chave: [pq_feat_orq_c14_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_c15
     exemplo: "Chama a raia Testes integrados; «Testes integrados aprovados» leva a «Implantação»; «Reprovada nos testes integrados» leva a «Analisar a reprovação e iterar». Por exemplo, Versão da feature: Versão 4.12.0 a partir do merge da feature."
     resumo: 'Testes integrados no ambiente que a feature pede: staging, homologação ou produção controlada, com feature flag, teste A/B e o aceite do negócio.'
     perguntas_chave: [pq_feat_orq_c15_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_c16
     exemplo: "Chama a raia Implantação; «Implantada e saudável em produção» leva a «Liberação e comunicação aos stakeholders»; «Implantação revertida» leva a «Analisar a reprovação e iterar». Por exemplo, Versão da feature: Versão 4.12.0 a partir do merge da feature."
     resumo: 'Implantação em produção com o checklist: versão, saúde, indicadores de monitoramento, logs e negócio. Implantação doente é revertida.'
     perguntas_chave: [pq_feat_orq_c16_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_c17
     exemplo: "Chama a raia Liberação e comunicação; «Liberada e comunicada» leva a «Validação em produção e monitoramento»."
     resumo: Depois de implantada, os stakeholders são acionados e, com estratégia de rollout, a feature é liberada por tipo de usuário ou região.
     perguntas_chave: [pq_feat_orq_c17_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_c18
-    exemplo: "Chama a raia Validação em produção e monitoramento; «Feature validada em produção» leva a «Feature validada em produção»; «Incidente acionado pela feature» leva a «Analisar a reprovação e iterar»."
+    exemplo: "Chama a raia Validação em produção e monitoramento; «Mudança validada em produção» leva a «As metas foram atingidas?»; «Incidente acionado pela feature» leva a «Analisar a reprovação e iterar»."
     resumo: Ciclo de validação em produção com monitoramento técnico e de negócio. Incidente causado pela feature aciona o fluxo de incidente.
     perguntas_chave: [pq_feat_orq_c18_1]
-    status: rascunho
-    publico: true
+  - id: pb_feat_orq_g1
+    exemplo: "Meta de 20% de recompra; o resultado foi 19%. Quem viu o cupom recomprou, e metade não viu: iterar."
+    resumo: "Ir para produção não é o fim: a PM compara o resultado com os OKRs, os KPIs e o critério combinado antes, e decide com o dado na mão."
+    perguntas_chave: [pq_feat_orq_g1_1, pq_feat_orq_g1_2]
+    fazer:
+    - "Use o limiar escrito antes do lançamento"
+    - "Registre a decisão com o número que a sustenta"
+    evitar:
+    - "Mudar o limiar depois de ver o resultado"
+    - "Iterar para sempre por não querer encerrar"
+  - id: pb_feat_orq_e6
+    exemplo: "Recompra em 19%: a próxima demanda mostra o cupom já no carrinho."
+    resumo: "A demanda fecha com a decisão registrada, e uma demanda nova de feature começa com ela na entrada."
+  - id: pb_feat_orq_e7
+    exemplo: "Ninguém usou o cupom; as entrevistas mostram que a dor é o frete. A demanda nova começa por aí."
+    resumo: "A solução não resolveu, mas o problema é real. O aprendizado abre uma demanda nova, que volta ao entendimento."
+  - id: pb_feat_orq_e8
+    exemplo: "Recompra não mudou e o suporte recebe dúvidas toda semana: o cupom sai do produto em 30 dias."
+    resumo: "Manter o que não dá resultado custa todo mês. A descontinuação remove a flag e o código e avisa quem usa."
   - id: pb_feat_orq_c19
     exemplo: "Chama a raia Análise da reprovação e iteração; «Spec e contexto ajustados» leva a «Decompor em tarefas, papéis e dependências»; «Correção aberta para a execução» leva a «Execução das tarefas»; «Incidente acionado, correção registrada» leva a «Execução das tarefas»."
     resumo: 'Toda reprovação passa por análise de causa: na spec ou no contexto, volta à decomposição; na implementação, volta à execução.'
     perguntas_chave: [pq_feat_orq_c19_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_e1
     exemplo: "A demanda termina em «Feature validada em produção»: feature validada em produção. Por exemplo, Resultado da validação em produção: Meta de 20% de recompra atingida em 4 semanas."
     resumo: 'Retorno «Feature validada em produção»: a feature está em produção, liberada, monitorada e com o resultado registrado contra as metas de sucesso.'
     perguntas_chave: [pq_feat_orq_e1_1, pq_feat_orq_e1_2]
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_e2
     resumo: 'Retorno «Reutilizar a solução que já existe»: uma solução que já existe atende a necessidade. A melhor feature é a que não precisa ser construída.'
     perguntas_chave: [pq_feat_orq_e2_1, pq_feat_orq_e2_2]
@@ -3049,8 +3063,6 @@ playbooks:
     - Combine com o dono da solução como o time vai usá-la
     - Atualize o registro da necessidade com a decisão e avise os interessados
     exemplo: 'O componente de cupom já aceita regra por público: o time só configura a campanha, sem desenvolvimento novo.'
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_e3
     resumo: 'Retorno «Devolvida ao demandante, fora dos objetivos atuais»: a iniciativa não move um OKR nem um KPI atual. Ela volta ao demandante com o motivo registrado e pode voltar quando os objetivos mudarem.'
     perguntas_chave: [pq_feat_orq_e3_1, pq_feat_orq_e3_2]
@@ -3058,8 +3070,6 @@ playbooks:
     - Registre o motivo no registro da necessidade
     - Combine com o demandante quando reavaliar
     exemplo: Ideia de programa de pontos registrada para o planejamento do próximo semestre, quando entra o objetivo de fidelização.
-    status: rascunho
-    publico: true
   - id: pb_feat_lev_s0
     resumo: 'Início da raia Levantamento e enriquecimento de requisitos. Responsabilidade: levantar os requisitos e enriquecê-los até ficarem claros e completos.'
     perguntas_chave: [pq_feat_lev_s0_1, pq_feat_lev_s0_2, pq_feat_lev_s0_3, pq_feat_lev_s0_4, pq_feat_lev_s0_5]
@@ -3071,13 +3081,11 @@ playbooks:
     evitar:
     - Começar a levantar sem ler o registro de origem
     - Consultar só quem está mais à mão
-    status: rascunho
-    publico: true
     exemplo: Registro da necessidade em PRD, mapa de interessados e métricas de sucesso já validados.
   - id: pb_feat_lev_t1
     resumo: "Objetivo: levantar os requisitos com as técnicas que o contexto pede, e não só com entrevista. Entrevista não basta. A primeira subtarefa classifica o contexto, e cada técnica só entra quando o contexto pede."
     exemplo: "Contexto core com 4 dependentes e fluxo com variações: Impact Mapping, Event Storming e análise de dados."
-    perguntas_chave: [pq_feat_lev_t1_1, pq_feat_lev_t1_2, pq_feat_lev_t1_3, pq_feat_lev_t1_4]
+    perguntas_chave: [pq_feat_lev_t1_1, pq_feat_lev_t1_2, pq_feat_lev_t1_3, pq_feat_lev_t1_4, pq_feat_lev_t1_5, pq_feat_lev_t1_6, pq_feat_lev_t1_7]
     fazer:
     - "Classifique o contexto antes de escolher as técnicas"
     - "5 porquês com incerteza alta"
@@ -3086,18 +3094,17 @@ playbooks:
     - "Jobs to Be Done para necessidade de usuário"
     - "Observação do trabalho real quando há processo atual"
     - "Análise de dados quando há dados disponíveis"
+    - "Pergunte pelo ambiente de uso: lugar, equipamento, conexão, horário de pico e quem está por perto"
+    - "Pergunte a quem conhece cada sistema de que a solução depende: horário, paradas, limites e o que o usuário vê quando ele não responde"
+    - "Quando a demanda tem tela, mostre um esboço já nas primeiras conversas"
     evitar:
     - "Elicitação só com quem fala mais alto"
     - "Confundir o que pedem com o que precisam"
     - "Aplicar todas as técnicas em toda demanda"
-    status: rascunho
-    publico: true
   - id: pb_feat_lev_g1
     resumo: Requisitos claros seguem para o registro dos cards; incompletos voltam ao enriquecimento.
     perguntas_chave: [pq_feat_lev_g1_1]
     exemplo: 'Faltava o comportamento para boleto vencido: volta ao enriquecimento.'
-    status: rascunho
-    publico: true
   - id: pb_feat_lev_t2
     resumo: "Objetivo: transformar os requisitos em histórias pequenas, com critérios de aceite e definição de pronto. Transformar requisitos em trabalho previsível: histórias INVEST, 3 Amigos, critérios como exemplos e a Definition of Done mínima."
     exemplo: "6 histórias INVEST, 14 critérios em exemplos e a DoD mínima acordada com o time."
@@ -3107,8 +3114,6 @@ playbooks:
     evitar:
     - "História gigante"
     - "Critério genérico como «deve ser rápido»"
-    status: rascunho
-    publico: true
   - id: pb_feat_lev_t3
     resumo: "Objetivo: registrar os cards e o contrato funcional e técnico de pronto. Os requisitos saem registrados como cards na ferramenta de gestão do fluxo do time e como um contrato funcional e técnico de pronto, da visão de negócio aos testes e à análise de vulnerabilidades."
     exemplo: "6 cards com critérios e o contrato de pronto anexado ao registro da necessidade."
@@ -3119,20 +3124,14 @@ playbooks:
     evitar:
     - "Cards sem critério de aceite"
     - "Contrato escrito depois da implementação"
-    status: rascunho
-    publico: true
   - id: pb_feat_lev_e1
     exemplo: "A raia Levantamento e enriquecimento de requisitos devolve «Requisitos claros e completos» entregando Requisitos levantados, Histórias refinadas e Critérios de aceite; em Levantar e enriquecer os requisitos (feat_orq_c2), o fluxo segue para «Classificar, delimitar o escopo e verificar a prontidão». Por exemplo, Requisitos levantados: 14 requisitos, 3 variações de fluxo e o funil de abandono."
     resumo: 'Retorno «Requisitos claros e completos»: requisitos levantados, histórias refinadas, critérios de aceite, DoD, cards e contrato de pronto.'
     perguntas_chave: [pq_feat_lev_e1_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_spc_s0
     exemplo: "A raia Especificação (SDD): requirements e design começa recebendo Requisitos classificados, Critérios de aceite e Registro da necessidade; o primeiro passo é «A feature usa IA ou modelo probabilístico?». Por exemplo, Requisitos classificados: RF-12 funcional (cupom por produto), RNF-03 desempenho (resposta em até 300 ms); fora do escopo: cupom em lote."
     resumo: 'Início da raia Especificação (SDD). Responsabilidade: escrever a spec que serve de contrato para o time e para agentes.'
     perguntas_chave: [pq_feat_spc_s0_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_spc_g1
     exemplo: A feature sugere produtos com um modelo de recomendação, então a saída varia e o fluxo segue pelo caminho com IA.
     resumo: 'Define usa_ia. Com IA, a saída varia: a spec precisa de critérios de avaliação (evals) e de custo, e a validação e a entrega herdam isso.'
@@ -3145,12 +3144,10 @@ playbooks:
     evitar:
     - Marcar usa_ia só porque um agente vai codar a feature
     - Descobrir o custo por chamada depois do deploy
-    status: rascunho
-    publico: true
   - id: pb_feat_spc_t1
     resumo: "Objetivo: especificar os requisitos de IA: avaliação, custo por chamada e plano B. Com IA, a spec precisa de critérios de avaliação (evals), orçamento de custo por chamada, plano B e riscos de alucinação e de dependência de fornecedor do modelo."
-    exemplo: "Aceite com 90% de sugestões válidas em 50 casos; teto de custo por chamada; fallback para regra fixa."
-    perguntas_chave: [pq_feat_spc_t1_1, pq_feat_spc_t1_2, pq_feat_spc_t1_3]
+    exemplo: "Aceite quando o limite inferior passa de 90% em 140 casos; teto de custo por chamada; fallback para regra fixa."
+    perguntas_chave: [pq_feat_spc_t1_1, pq_feat_spc_t1_2, pq_feat_spc_t1_3, pq_feat_spc_t1_4, pq_feat_spc_t1_5]
     fazer:
     - "Defina os casos de avaliação e o limiar de aceite"
     - "Registre o custo por chamada e por tarefa"
@@ -3158,20 +3155,17 @@ playbooks:
     evitar:
     - "Aceitar \"a IA responde bem\" sem casos de avaliação"
     - "Deixar o custo por chamada sem teto"
-    status: rascunho
-    publico: true
   - id: pb_feat_spc_t2
     resumo: "Objetivo: escrever o contrato do que a feature faz: histórias, critérios de aceite e requisitos não funcionais. O requirements.md é o contrato do que a feature faz: histórias, critérios de aceite em EARS, requisitos não funcionais com metas e, com IA, o requisito probabilístico."
     exemplo: "requirements.md com 6 histórias, 14 critérios em EARS e 4 requisitos não funcionais."
     perguntas_chave: [pq_feat_spc_t2_1, pq_feat_spc_t2_2, pq_feat_spc_t2_3]
     fazer:
+    - "Em trabalho de poucos dias, junte requisitos, design e decisões num documento só, e escreva apenas o que muda a construção ou a aprovação"
     - "Escreva critérios de aceite que um teste verifica"
     - "Dê meta numérica aos requisitos não funcionais"
     - "Registre se a feature muda uma jornada"
     evitar:
     - "Critério genérico como «deve ser rápido»"
-    status: rascunho
-    publico: true
   - id: pb_feat_spc_t3
     resumo: "Objetivo: modelar o domínio, delimitando contextos, linguagem ubíqua e integrações. O DDD é a base para extrair módulos, contextos e integrações. Os contextos delimitados viram módulos com dono, e o mapa de contextos mostra as integrações."
     exemplo: "Contextos Promoções e Pedidos, integração por eventos, termo único: comprador recorrente."
@@ -3183,12 +3177,10 @@ playbooks:
     evitar:
     - "Modelar o domínio sozinho, sem o negócio"
     - "Um modelo único para todos os contextos"
-    status: rascunho
-    publico: true
   - id: pb_feat_spc_t4
     resumo: "Objetivo: reunir a visão arquitetural no design.md, de forma que dê para decompor em tarefas. O design.md reúne a visão arquitetural completa: diagramas de arquitetura e de sequência, dados, contratos, tecnologias, stack, estrutura do projeto, padrões e boas práticas. É dele que saem as tarefas."
     exemplo: "design.md do cupom recorrente: C4 com 3 contêineres, 2 diagramas de sequência, contrato de validação, stack e padrões."
-    perguntas_chave: [pq_feat_spc_t4_1, pq_feat_spc_t4_2, pq_feat_spc_t4_3]
+    perguntas_chave: [pq_feat_spc_t4_1, pq_feat_spc_t4_2, pq_feat_spc_t4_3, pq_feat_spc_t4_4]
     fazer:
     - "Desenhe contexto, contêineres e componentes"
     - "Registre alternativas descartadas e riscos"
@@ -3196,8 +3188,6 @@ playbooks:
     evitar:
     - "Design só com texto, sem diagramas"
     - "Decidir stack sem considerar o que o time já opera"
-    status: rascunho
-    publico: true
   - id: pb_feat_spc_t5
     resumo: "Objetivo: registrar cada decisão difícil de reverter como ADR e alinhá-la com quem é afetado. Nesta fase começam as principais decisões de arquitetura. Cada decisão relevante vira ADR, e as que afetam outros times são aprovadas com os stakeholders."
     exemplo: "ADR de integração por eventos aprovado com Pedidos e Pagamentos."
@@ -3208,26 +3198,18 @@ playbooks:
     evitar:
     - "Decisão difícil de reverter sem ADR"
     - "Aprovar sem os stakeholders afetados"
-    status: rascunho
-    publico: true
   - id: pb_feat_spc_g2
-    resumo: A spec só segue para a decomposição com requirements, design e ADRs aprovados. Sem aprovação, o design é revisto.
+    resumo: A spec só segue para a decomposição com requirements, design e ADRs aprovados. Sem aprovação, volta para onde está o problema, nos requisitos ou no design. Aprovação com condição só vale depois que a condição for conferida.
     perguntas_chave: [pq_feat_spc_g2_1]
-    status: rascunho
-    publico: true
     exemplo: 'Aprovada: ADR de eventos aceito por Pedidos e Pagamentos; segue para a decomposição.'
   - id: pb_feat_spc_e1
     exemplo: "A raia Especificação (SDD): requirements e design devolve «Spec pronta: requirements, design e ADRs» entregando Spec, requirements.md e design.md; em Especificar: requirements, design e ADRs (feat_orq_c4), o fluxo segue para «Decompor em tarefas, papéis e dependências». Por exemplo, Spec: Spec com requisitos, design e tarefas aprovada pelo dono do produto, pronta para o agente executar."
     resumo: 'Retorno «Spec pronta: requirements, design e ADRs»: requirements.md, design.md e ADRs prontos e aprovados, com a visão arquitetural completa para decompor em tarefas.'
     perguntas_chave: [pq_feat_spc_e1_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_alo_s0
     exemplo: "A raia Decomposição e mapeamento de tarefas começa recebendo Spec, requirements.md e design.md; o primeiro passo é «Quebra o design em tarefas pequenas e verificáveis». Por exemplo, Spec: Spec com requisitos, design e tarefas aprovada pelo dono do produto, pronta para o agente executar."
     resumo: 'Início da raia Decomposição e alocação de tarefas. Responsabilidade: decompor a spec em tarefas e alocar cada uma ao agente, a pessoas ou a ambos.'
     perguntas_chave: [pq_feat_alo_s0_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_alo_t1
     exemplo: "A spec do cupom é quebrada em 9 tarefas de até um dia, cada uma com um teste que mostra se está pronta."
     resumo: "Objetivo: quebrar a spec em tarefas pequenas, cada uma com critério de pronto verificável. Depois do ciclo de SDD, a spec vira um conjunto de tarefas. Tarefa pequena e verificável é a unidade que dá para delegar, testar e revisar."
@@ -3236,12 +3218,12 @@ playbooks:
     - "Cada tarefa precisa de entrada, saída e critério de aceite que um teste ou uma pessoa consiga checar"
     - "Tamanho de referência: uma tarefa cabe em uma única revisão"
     - "A decomposição é uma proposta: o agente pode rascunhar e a pessoa valida o recorte"
+    - "Em trabalho de poucos dias, basta uma lista em ordem, com dono e critério de aceite"
+    - "Se a entrega substitui um processo atual, a troca também é tarefa: passar os dados, conferir, usar os dois por um tempo e parar o antigo"
     evitar:
     - "Tarefa gigante que mistura decisão e implementação"
     - "Tarefa sem critério de aceite verificável"
     tecnicas: [tec_slicing_vertical, tec_analise_de_dependencias]
-    status: rascunho
-    publico: true
   - id: pb_feat_alo_t2
     resumo: "Objetivo: definir o papel principal e os de apoio de cada tarefa, marcando as sensíveis. Cada tarefa precisa de um papel principal e dos papéis de apoio. Quem exerce cada papel, uma pessoa ou um agente do papel, é decidido depois, no setup."
     exemplo: "9 tarefas: 5 com papel Dev, 2 com QA, 1 com Arquiteto e 1 com Engenharia de dados; 2 marcadas como sensíveis."
@@ -3251,8 +3233,6 @@ playbooks:
     - "Marque as tarefas que tocam segurança ou dados"
     evitar:
     - "Decidir agente ou pessoa antes de saber o papel"
-    status: rascunho
-    publico: true
   - id: pb_feat_alo_t3
     resumo: "Objetivo: ordenar as tarefas, com as decisões bloqueantes primeiro e o que pode rodar em paralelo. Dependências e ordem: decisões que bloqueiam vêm primeiro, depois a execução em paralelo onde possível, depois a integração."
     exemplo: "Contrato do evento primeiro; endpoint, consumidor e testes em paralelo; integração por último."
@@ -3264,20 +3244,14 @@ playbooks:
     evitar:
     - "Dependência descoberta só na execução"
     - "Tarefas paralelas que disputam o mesmo código"
-    status: rascunho
-    publico: true
   - id: pb_feat_alo_e1
     exemplo: "A raia Decomposição e mapeamento de tarefas devolve «Tarefas mapeadas com papéis e dependências» entregando Lista de tarefas, Mapa de dependências e Matriz de papéis; em Decompor em tarefas, papéis e dependências (feat_orq_c5), o fluxo segue para «Preparar a execução (setup)». Por exemplo, Lista de tarefas: 1. Criar a tabela de cupons. 2. Expor a API de validação. 3. Cobrir com testes de contrato."
     resumo: 'Retorno «Tarefas mapeadas com papéis e dependências»: tarefas, papéis, dependências e ordem prontos para o setup da execução.'
     perguntas_chave: [pq_feat_alo_e1_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_ite_s0
     exemplo: "A raia Análise da reprovação e iteração começa; o primeiro passo é «Analisar a causa da reprovação»."
     resumo: 'Início da raia. Toda reprovação tem uma causa: na spec ou no contexto, volta à decomposição; na implementação, volta à execução com a correção aberta.'
     perguntas_chave: [pq_feat_ite_s0_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_ite_t1
     exemplo: "Reprovação em performance: p95 de 900 ms no cenário de pico, com o perfil de execução anexado. Causa na implementação: consulta ao histórico sem cache. Alcance: só a feature, ainda em homologação."
     resumo: "Objetivo: descobrir a causa da reprovação e o alcance da falha. Analisar a causa da reprovação. Toda reprovação tem uma causa: na spec ou no contexto, volta à decomposição; na implementação, volta à execução com a correção aberta."
@@ -3289,13 +3263,9 @@ playbooks:
     - "Corrigir o sintoma sem achar a causa"
     - "Culpar quem implementou"
     tecnicas: [tec_logs_e_rastreamento, tec_x5_whys]
-    status: rascunho
-    publico: true
   - id: pb_feat_ite_g1
     resumo: 'A causa na spec ou no contexto volta à decomposição; na implementação, segue para avaliar o impacto: bug ou incidente.'
     perguntas_chave: [pq_feat_orq_c19_1]
-    status: rascunho
-    publico: true
     exemplo: 'Critério de recusa ambíguo: causa na spec.'
   - id: pb_feat_ite_t2
     exemplo: "Critério ajustado: recusa de cupom sempre informa o motivo; design atualizado. Contexto do projeto atualizado com a nova regra antes da próxima execução."
@@ -3308,8 +3278,6 @@ playbooks:
     - "Ajustar só o código e deixar a spec errada"
     - "Atualizar a spec sem avisar quem implementa"
     tecnicas: [tec_adrs, tec_spec_driven_development]
-    status: rascunho
-    publico: true
   - id: pb_feat_ite_t3
     exemplo: "Bug: validação de cupom sem cache estoura a meta de latência; pronto quando o teste de carga passar."
     resumo: "Objetivo: abrir a correção da implementação como bug, com o teste que falhou. Abrir a correção na implementação. Toda reprovação tem uma causa: na spec ou no contexto, volta à decomposição; na implementação, volta à execução com a correção aberta."
@@ -3321,28 +3289,20 @@ playbooks:
     - "Bug sem o teste que falhou"
     - "Abrir a correção sem ligar à demanda"
     tecnicas: [tec_teste_regressao, tec_classes_de_servi_o]
-    status: rascunho
-    publico: true
   - id: pb_feat_ite_e1
     exemplo: "A raia Análise da reprovação e iteração devolve «Spec e contexto ajustados» entregando Ajuste da spec; em Analisar a reprovação e iterar (feat_orq_c19), o fluxo segue para «Decompor em tarefas, papéis e dependências». Por exemplo, Ajuste da spec: Critério de recusa com motivo adicionado."
     resumo: 'Retorno «Spec e contexto ajustados».'
     perguntas_chave: [pq_feat_ite_e1_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_ite_e2
     exemplo: "A raia Análise da reprovação e iteração devolve «Correção aberta para a execução» entregando Tarefa de correção; em Analisar a reprovação e iterar (feat_orq_c19), o fluxo segue para «Execução das tarefas». Por exemplo, Tarefa de correção: Adicionar cache ao histórico; pronto quando a carga passar."
     resumo: 'Retorno «Correção aberta para a execução».'
     perguntas_chave: [pq_feat_ite_e2_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_ite_g2
     resumo: 'Falha na implementação que ficou só na feature segue como bug. Se impactou vários usuários em produção, vira incidente: primeiro restaurar o serviço, depois corrigir.'
     perguntas_chave: [pq_feat_ite_g2_1, pq_feat_ite_g2_2, pq_feat_ite_g2_3]
     fazer:
     - 'Use os critérios de incidente: raio de impacto, perda de dados, segurança, dinheiro ou degradação sem contorno'
     exemplo: 'Erro só em homologação: bug. Erro em 4% dos checkouts de uma região em produção: incidente.'
-    status: rascunho
-    publico: true
   - id: pb_feat_ite_t4
     resumo: "Objetivo: acionar o incidente quando a falha chegou a vários usuários e registrar a correção que a feature precisa. Com impacto amplo, o fluxo de incidente assume a mitigação. A feature registra a correção que vai precisar e volta à execução depois."
     exemplo: "Incidente vinculado; flag desligada pelo incidente; card de correção criado para a feature."
@@ -3353,14 +3313,10 @@ playbooks:
     evitar:
     - "Abrir um segundo incidente para a mesma falha"
     - "Corrigir a feature antes de mitigar o impacto"
-    status: rascunho
-    publico: true
   - id: pb_feat_ite_e3
     exemplo: "A raia Análise da reprovação e iteração devolve «Incidente acionado, correção registrada» entregando Incidente aberto e Tarefa de correção; em Analisar a reprovação e iterar (feat_orq_c19), o fluxo segue para «Execução das tarefas». Por exemplo, Incidente aberto: Incidente aberto a partir do bug da tela branca, com 14 tickets de clientes ligados."
     resumo: 'Retorno «Incidente acionado, correção registrada»: o incidente cuida da mitigação e a correção da feature volta à execução.'
     perguntas_chave: [pq_feat_ite_e3_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_ent_s0
     exemplo: "A raia Entendimento da necessidade e contexto começa recebendo Resultado da validação em produção; o primeiro passo é «Registrar a necessidade ou oportunidade». Por exemplo, Resultado da validação em produção: Meta de 20% de recompra atingida em 4 semanas."
     resumo: Toda feature nasce de uma necessidade ou de uma oportunidade. Antes de pensar no que construir, entenda o porquê e verifique se já não existe algo que possa ser reutilizado. Em uma empresa, confirme também se a iniciativa está dentro dos objetivos reais, considerando os OKRs e os KPIs.
@@ -3374,8 +3330,6 @@ playbooks:
     - Pular o porquê e ir direto para a solução
     - Ignorar o que já existe e poderia ser reutilizado
     - Seguir sem alinhar a iniciativa aos objetivos da empresa
-    status: rascunho
-    publico: true
   - id: pb_feat_ent_t1
     resumo: "Objetivo: registrar a necessidade no formato que o time usa, com a origem, o modelo de trabalho e a incerteza. Registrar a necessidade ou oportunidade no formato que o time usa. O modelo de trabalho do time define o formato: PRD, documento de visão, termo de abertura, plano de negócio ou card no fluxo."
     exemplo: "Oportunidade de negócio, time de produto com PM apoiado pelo time de dados, incerteza média: PRD curto e card no fluxo do time."
@@ -3387,8 +3341,6 @@ playbooks:
     evitar:
     - "Escrever um documento longo para uma demanda de baixa incerteza"
     - "Seguir com a demanda só na conversa, sem registro"
-    status: rascunho
-    publico: true
   - id: pb_feat_ent_t2
     resumo: "Objetivo: descobrir o que já existe e pode ser reutilizado antes de propor algo novo. Antes de propor algo novo, procure o que já existe: serviços, componentes, bibliotecas, dados e decisões anteriores. Reutilizar reduz custo, prazo e risco."
     exemplo: "O componente de cupom atende 70% da necessidade; a regra por histórico de compra é a única parte nova."
@@ -3400,14 +3352,10 @@ playbooks:
     evitar:
     - "Concluir que nada serve sem perguntar a quem conhece"
     - "Copiar uma solução sem entender os limites dela"
-    status: rascunho
-    publico: true
   - id: pb_feat_ent_g1
     resumo: "Se uma solução existente atende por completo, a raia termina com «Solução existente atende, reutilizar». Se atende em parte, o que existe entra como restrição e o entendimento continua."
     perguntas_chave: [pq_feat_ent_g1_1, pq_feat_ent_g1_2]
     exemplo: "Atende em parte: o componente de cupom entra como base, e a regra por histórico vira o escopo novo."
-    status: rascunho
-    publico: true
   - id: pb_feat_ent_t3
     resumo: "Objetivo: entender interessados, impacto e resultados, para que o porquê vire um resultado verificável. O PM traz o porquê; o engenheiro garante que o porquê vira resultado verificável. As subtarefas mudam conforme a origem e a incerteza da demanda."
     exemplo: "Queremos aumentar a recompra em 30 dias de 18% para 20%, medida pelo painel de recompra, até o fim do trimestre."
@@ -3419,14 +3367,10 @@ playbooks:
     - "Pular direto para a solução técnica"
     - "Aceitar \"precisa ser rápido\" sem número"
     - "Ignorar custo como requisito"
-    status: rascunho
-    publico: true
   - id: pb_feat_ent_g2
     resumo: "Uma iniciativa que não move um objetivo atual do demandante volta a ele com o motivo registrado. Isso protege o foco do time e deixa a porta aberta para o futuro."
     perguntas_chave: [pq_feat_ent_g2_1, pq_feat_ent_g2_2]
     exemplo: "Exigência regulatória sem OKR associado: segue como alinhada, porque cumprir a regra é objetivo do demandante."
-    status: rascunho
-    publico: true
   - id: pb_feat_ent_t4
     resumo: "Objetivo: validar o entendimento com os interessados antes de levantar requisitos. Validar o entendimento com os interessados antes de levantar requisitos evita retrabalho. A validação termina com uma aprovação registrada e o time avisado."
     exemplo: "Aprovação registrada pelo PM e pela liderança comercial; mensagem publicada no canal do time."
@@ -3436,32 +3380,22 @@ playbooks:
     - "Avise o time com o link do registro e o próximo passo"
     evitar:
     - "Seguir com aprovação só verbal"
-    status: rascunho
-    publico: true
   - id: pb_feat_ent_e1
     exemplo: "A raia Entendimento da necessidade e contexto devolve «Necessidade e contexto entendidos» entregando Registro da necessidade, Mapa de interessados e Mapa de impacto; em Entender a necessidade e o contexto (feat_orq_c1), o fluxo segue para «Levantar e enriquecer os requisitos». Por exemplo, Registro da necessidade: PRD curto: aumentar a recompra em 30 dias de 18% para 20% com pagamento em um clique para compradores recorrentes."
     resumo: "Retorno «Necessidade e contexto entendidos»: a necessidade está registrada no formato do time, com interessados, métricas de sucesso, modelo de trabalho e incerteza. Esses itens são a entrada do levantamento de requisitos."
     perguntas_chave: [pq_feat_ent_e1_1, pq_feat_ent_e1_2]
-    status: rascunho
-    publico: true
   - id: pb_feat_ent_e2
     exemplo: "A raia Entendimento da necessidade e contexto devolve «Solução existente atende, reutilizar» entregando Levantamento de reuso; em Entender a necessidade e o contexto (feat_orq_c1), o fluxo segue para «Reutilizar a solução que já existe». Por exemplo, Levantamento de reuso: Componente de cupom: atende em parte. Serviço de recomendação: não se aplica."
     resumo: "Retorno «Solução existente atende, reutilizar»: o levantamento de reuso mostrou uma solução que atende por completo."
     perguntas_chave: [pq_feat_ent_e2_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_ent_e3
     exemplo: "A raia Entendimento da necessidade e contexto devolve «Fora dos objetivos atuais, devolver ao demandante» entregando Registro da necessidade; em Entender a necessidade e o contexto (feat_orq_c1), o fluxo segue para «Devolvida ao demandante, fora dos objetivos atuais». Por exemplo, Registro da necessidade: PRD curto: aumentar a recompra em 30 dias de 18% para 20% com pagamento em um clique para compradores recorrentes."
     resumo: "Retorno «Fora dos objetivos atuais, devolver ao demandante»: a iniciativa não está alinhada aos OKRs e KPIs atuais e volta ao demandante com o motivo."
     perguntas_chave: [pq_feat_ent_e3_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_cls_s0
     exemplo: "A raia Classificação, escopo e prontidão começa recebendo Requisitos levantados, Histórias refinadas e Contrato funcional e técnico de pronto; o primeiro passo é «Classificar os requisitos e delimitar o escopo». Por exemplo, Requisitos levantados: 14 requisitos, 3 variações de fluxo e o funil de abandono."
     resumo: 'Início da raia Classificação e escopo dos requisitos. Responsabilidade: classificar os requisitos para delimitar o escopo.'
     perguntas_chave: [pq_feat_cls_s0_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_cls_t1
     exemplo: "15 requisitos classificados, 4 fora do escopo registrados para a próxima iteração."
     resumo: "Objetivo: classificar os requisitos, priorizar e delimitar o que entra e o que fica fora do escopo. Classificar mostra o que é comportamento, o que é qualidade e o que é limite. Priorizar e registrar o que fica fora protege o prazo e o foco."
@@ -3475,22 +3409,16 @@ playbooks:
     - "Tratar requisito não funcional como detalhe de implementação"
     - "Escopo aberto sem a lista do que fica fora"
     tecnicas: [tec_requisitos_funcionais, tec_requisitos_n_o_funcionais, tec_moscow]
-    status: rascunho
-    publico: true
   - id: pb_feat_cls_c1
     exemplo: "Chama a raia Prontidão (Definition of Ready); «Pronto para iniciar» leva a «Escopo delimitado e pronto para especificar». Por exemplo, Critérios de aceite: Dado um cupom válido, quando o comprador o aplica no checkout, então o total mostra o desconto em até 1 s."
     resumo: 'Chama a raia Prontidão (Definition of Ready) logo depois de classificar e delimitar o escopo. Costuma ser uma confirmação rápida com o time; quando falta algo, a própria raia de prontidão refina até atender.'
     perguntas_chave: [pq_feat_cls_c1_1]
     fazer:
     - 'Retorno possível: pronto_para_iniciar'
-    status: rascunho
-    publico: true
   - id: pb_feat_cls_e1
     exemplo: "A raia Classificação, escopo e prontidão devolve «Escopo delimitado e pronto para especificar» entregando Requisitos classificados, Escopo da feature e Critérios de aceite; em Classificar, delimitar o escopo e verificar a prontidão (feat_orq_c3), o fluxo segue para «Especificar: requirements, design e ADRs». Por exemplo, Requisitos classificados: RF-12 funcional (cupom por produto), RNF-03 desempenho (resposta em até 300 ms); fora do escopo: cupom em lote."
     resumo: 'Retorno «Escopo delimitado e pronto para especificar» da raia Classificação, escopo e prontidão: requisitos classificados em funcional, NFR, restrição e inverso, escopo delimitado e Definition of Ready confirmada. Quem chamou a raia segue por este retorno.'
     perguntas_chave: [pq_feat_cls_e1_1]
-    status: rascunho
-    publico: true
   - id: pb_feat_ent_g3
     resumo: 'Quando ninguém consegue estimar porque não sabe se a abordagem funciona, a feature para e pergunta com um spike. Igual ao reuso: é uma saída que economiza a feature errada.'
     perguntas_chave: [pq_feat_ent_g3_1, pq_feat_ent_g3_2]
@@ -3499,48 +3427,30 @@ playbooks:
     evitar:
     - Começar a feature torcendo para a abordagem funcionar
     exemplo: Ninguém sabe se o cache distribuído valida o cupom em menos de 50 ms; a feature vai para um spike de 3 dias.
-    status: rascunho
-    publico: true
   - id: pb_feat_ent_e4
     exemplo: "A raia Entendimento da necessidade e contexto devolve «Incerteza técnica, responder com um spike» entregando Registro da necessidade e Nível de incerteza; em Entender a necessidade e o contexto (feat_orq_c1), o fluxo segue para «Encaminhada para spike antes de seguir». Por exemplo, Registro da necessidade: PRD curto: aumentar a recompra em 30 dias de 18% para 20% com pagamento em um clique para compradores recorrentes."
     resumo: 'Retorno «Incerteza técnica, responder com um spike»: a feature segue para o spike com a necessidade registrada e volta quando a abordagem for viável.'
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_e4
     exemplo: "A demanda termina em «Encaminhada para spike antes de seguir»: encaminhada para spike antes de seguir, com Registro da necessidade. Por exemplo, Registro da necessidade: PRD curto: aumentar a recompra em 30 dias de 18% para 20% com pagamento em um clique para compradores recorrentes."
     resumo: Encaminhada para spike. A feature volta pelo fluxo de feature quando o spike concluir que a abordagem é viável.
-    status: rascunho
-    publico: true
   - id: pb_feat_cls_c2
     resumo: "Depois de classificar e delimitar o escopo, a feature decide se constrói, compra ou assina, com o custo nos três prazos e o orçamento previsto."
     exemplo: "Chama a raia Decisão construir, comprar ou assinar; «Construir» segue para a prontidão; «Comprar» e «Assinar» passam pelo fornecedor; «Fora do orçamento» encerra."
-    status: rascunho
-    publico: true
   - id: pb_feat_cls_c3
     resumo: "Comprar ou assinar passa pela escolha e pela contratação do fornecedor antes da spec, que já nasce com a integração."
     exemplo: "Chama a raia Fornecedor e contratação; «Fornecedor contratado» segue para a prontidão; «Nenhum fornecedor atende» volta para a decisão."
-    status: rascunho
-    publico: true
   - id: pb_feat_cls_e2
     resumo: "Retorno «Todas as opções fora do orçamento»: a classificação devolve o relatório de custo."
     exemplo: "Fora do orçamento do ano; o relatório de custo vai para a priorização."
-    status: rascunho
-    publico: true
   - id: pb_feat_orq_e5
     resumo: "Todas as opções ficaram fora do orçamento. A feature volta ao demandante com o relatório de custo, que ajuda a repriorizar."
     exemplo: "A feature de cupom volta ao backlog com o custo de cada opção anexado."
-    status: rascunho
-    publico: true
   - id: pb_feat_cls_g1
     exemplo: "O PM confere o Escopo da feature e os Requisitos classificados, com apoio do tech lead e consultando o stakeholder: «cabe numa entrega só» leva a «Decidir construir, comprar ou assinar»; «não cabe» leva a «Fatiar o escopo e priorizar a primeira fatia»."
     resumo: "A classificação decide se é épico, mas nada obrigava a fatiar antes da especificação: uma feature grande demais atrasa e esconde risco."
-    status: rascunho
-    publico: false
   - id: pb_feat_spc_g3
     exemplo: "O PM confere os Requisitos classificados e o Escopo, com apoio do designer: «sim» leva a «Prototipar a interface e definir a acessibilidade»; «não» leva a «Escrever o requirements.md». Por exemplo, o checkout ganha uma tela nova."
     resumo: "Sem este ponto, o designer só entrava por acaso. Se a interface muda, protótipo e acessibilidade vêm antes do requirements.md."
-    status: rascunho
-    publico: false
   - id: pb_feat_cls_t2
     exemplo: "Em vez de \"checkout completo\", três fatias: pagar com cartão, pagar com Pix e parcelar. Pagar com cartão primeiro: é 70% das compras e valida a integração com o meio de pagamento. Pix e parcelamento viram duas demandas no backlog, ligadas à primeira."
     resumo: "Objetivo: cortar o escopo em fatias que entregam valor sozinhas e escolher a primeira, pelo valor e pelo risco."
@@ -3552,10 +3462,8 @@ playbooks:
     evitar:
     - "Fatiar por camada técnica (só banco, só tela)"
     tecnicas: [tec_slicing_vertical, tec_invest, tec_wsjf]
-    status: rascunho
-    publico: false
   - id: pb_feat_spc_t6
-    exemplo: "Protótipo navegável do checkout em 4 telas, com o estado de erro do cartão recusado. Contraste mínimo AA, navegação por teclado em todo o fluxo e rótulos para leitor de tela. Cinco pessoas usuárias percorrem o protótipo; os pontos de dúvida viram ajustes antes do requirements.md."
+    exemplo: "Protótipo navegável do checkout em 4 telas, com o estado de erro do cartão recusado. Contraste mínimo AA, navegação por teclado em todo o fluxo e rótulos para leitor de tela. 5 pessoas testam o protótipo; os pontos de dúvida viram ajustes antes do requirements.md."
     resumo: "Objetivo: mostrar a interface e definir a acessibilidade antes de escrever o requirements.md, para a spec nascer do que a pessoa usuária vai ver."
     perguntas_chave: [pq_feat_spc_t6_1, pq_feat_spc_t6_2]
     fazer:
@@ -3564,9 +3472,16 @@ playbooks:
     - "Valide com quem usa"
     evitar:
     - "Deixar a interface para depois da spec"
-    tecnicas: [tec_prototipacao, tec_teste_de_acessibilidade, tec_x3_amigos]
-    status: rascunho
-    publico: false
+    tecnicas: [tec_prototipacao, tec_teste_de_usabilidade, tec_teste_de_acessibilidade, tec_x3_amigos]
+  - id: pb_feat_spc_g4
+    exemplo: "Duas de cinco pessoas não acharam o botão de remover o cupom: o protótipo é ajustado e testado de novo com elas."
+    resumo: "O protótipo só vira requisito depois que quem usa consegue concluir as tarefas. O que travou ou incomodou volta para o desenho."
+    perguntas_chave: [pq_feat_spc_g4_1]
+    fazer:
+    - "Teste de novo a tarefa que falhou, com a mesma pessoa quando der"
+    - "Se o ajuste muda escopo, prazo ou preço, atualize os três e peça nova aprovação antes de seguir"
+    evitar:
+    - "Tratar a reprovação como detalhe para resolver na implementação"
 
 celulas:
   - demanda: feature
@@ -3577,7 +3492,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: feature
     requisito: nao_funcional
     perguntas_chave: []
@@ -3586,7 +3500,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: feature
     requisito: restricao
     perguntas_chave: []
@@ -3595,947 +3508,716 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: feature
     requisito: probabilistico_ia
-    perguntas_chave: []
-    tecnicas: []
+    perguntas_chave: [pq_feat_spc_t1_1, pq_feat_spc_t1_2, pq_feat_spc_t1_4, pq_feat_spc_t1_5, pq_com_evl_t2_ia1]
+    tecnicas: [tec_evals, tec_teste_de_injecao_de_prompt, tec_observabilidade_de_llm]
     abordagens: []
     padroes: []
     estrategias: []
-    categorias_ferramenta: []
-    publico: false
+    categorias_ferramenta: [cf_evals_de_ia]
 perguntas:
   - id: pq_feat_orq_s0_1
     registra_em: [registro_da_necessidade]
     texto: "Qual é a necessidade ou a oportunidade por trás desta demanda?"
     depende_de: [feat_orq_s0]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_s0_2
     responde_com: [tec_construir_comprar_assinar]
     registra_em: [levantamento_de_reuso]
     texto: "Já existe algo que possamos reutilizar ou adaptar?"
     depende_de: [feat_orq_s0, feat_ent_s0]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_s0_3
     responde_com: [tec_okrs]
     registra_em: [metricas_de_sucesso]
     texto: "Qual OKR e qual KPI esta iniciativa move?"
     depende_de: [feat_orq_s0, feat_ent_s0]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_s0_4
     responde_com: [tec_mapa_de_interessados, tec_jobs_to_be_done]
     registra_em: [mapa_de_interessados]
     texto: "Quem se beneficia e o que muda para essas pessoas?"
     depende_de: [feat_orq_s0, feat_orq_c1]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_s0_5
     responde_com: [tec_okrs]
     registra_em: [metricas_de_sucesso]
     texto: "Como vamos medir o sucesso?"
     depende_de: [feat_orq_s0]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c1_1
     responde_com: [tec_okrs, tec_impact_mapping]
     registra_em: [metricas_de_sucesso]
     texto: "Qual resultado de negócio ou de usuário muda, e como vamos saber (métricas e metas)?"
     depende_de: [feat_orq_c1]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c1_2
     responde_com: [tec_mapa_de_interessados]
     registra_em: [mapa_de_interessados]
     texto: "Quem pede, quem usa, quem decide, quem opera e quem é afetado?"
     depende_de: [feat_orq_c1, feat_ent_t3]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c1_3
     responde_com: [tec_okrs]
     registra_em: [metricas_de_sucesso]
     texto: "Como a iniciativa se alinha aos OKRs e aos KPIs?"
     depende_de: [feat_orq_c1]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c1_4
     responde_com: [tec_construir_comprar_assinar]
     registra_em: [levantamento_de_reuso]
     texto: "Já existe algo para reutilizar, ou vale construir, comprar ou assinar?"
     depende_de: [feat_orq_c1]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c1_5
     responde_com: [tec_wsjf]
     registra_em: [caso_de_negocio]
     texto: "Qual o custo de adiar e qual a prioridade em relação ao restante?"
     depende_de: [feat_orq_c1]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c1_6
     responde_com: [tec_roam]
     registra_em: [caso_de_negocio]
     texto: "Que riscos existem e qual a janela de oportunidade?"
     depende_de: [feat_orq_c1]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c3_1
     responde_com: [tec_moscow]
     registra_em: [escopo_da_feature]
     texto: "O que está dentro e o que está fora do escopo desta entrega?"
     depende_de: [feat_orq_c3]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c4_1
     responde_com: [tec_modelo_c4]
     registra_em: [design_md]
     texto: "A visão arquitetural é suficiente para decompor em tarefas?"
     depende_de: [feat_orq_c4]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c4_2
     responde_com: [tec_adrs]
     registra_em: [adrs_da_feature]
     texto: "Quais decisões de arquitetura precisam de ADR e de aprovação?"
     depende_de: [feat_orq_c4]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c5_1
     responde_com: [tec_matriz_de_alocacao, tec_analise_de_dependencias]
     registra_em: [matriz_de_papeis, mapa_de_dependencias]
     texto: "Toda tarefa tem papel e dependências mapeadas?"
     depende_de: [feat_orq_c5]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c6_1
     responde_com: [tec_analise_de_dependencias]
     registra_em: [plano_de_alocacao]
     texto: "O que falta para a execução começar sem bloqueio?"
     depende_de: [feat_orq_c6]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c7_1
     registra_em: [entrega_integrada]
     texto: "As entregas foram integradas?"
     depende_de: [feat_orq_c7]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c2_1
     responde_com: [tec_mapa_de_interessados]
     registra_em: [requisitos_levantados]
     texto: "Quem precisa ser ouvido para os requisitos ficarem claros e completos?"
     depende_de: [feat_orq_c2]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c2_2
     responde_com: [tec_jobs_to_be_done]
     registra_em: [requisitos_levantados]
     texto: "Quais são os usuários e as jornadas envolvidas?"
     depende_de: [feat_orq_c2]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c2_3
     responde_com: [tec_event_storming]
     registra_em: [requisitos_levantados]
     texto: "Quais regras de negócio se aplicam?"
     depende_de: [feat_orq_c2]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c2_4
     responde_com: [tec_requisitos_funcionais, tec_requisitos_n_o_funcionais]
     registra_em: [requisitos_levantados]
     texto: "Quais são os requisitos funcionais e não funcionais?"
     depende_de: [feat_orq_c2]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c2_5
     responde_com: [tec_analise_de_dependencias]
     registra_em: [requisitos_levantados]
     texto: "Quais restrições, dados e integrações precisamos considerar?"
     depende_de: [feat_orq_c2]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c2_6
     responde_com: [tec_roam]
     registra_em: [requisitos_levantados]
     texto: "Que riscos e dependências existem?"
     depende_de: [feat_orq_c2]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c2_7
     responde_com: [tec_criterios_aceitacao]
     registra_em: [criterios_de_aceite]
     texto: "Quais são os critérios de aceitação preliminares e as métricas de sucesso?"
     depende_de: [feat_orq_c2]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c2_8
     responde_com: [tec_bdd_gherkin]
     registra_em: [criterios_de_aceite]
     texto: "Que exemplos concretos e casos de borda ilustram o comportamento esperado?"
     depende_de: [feat_orq_c2]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c2_9
     responde_com: [tec_moscow]
     registra_em: [requisitos_levantados]
     texto: "O que fica fora do escopo?"
     depende_de: [feat_orq_c2]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c8_1
     responde_com: [tec_versionamento_semantico]
     registra_em: [versao_da_feature]
     texto: "A versão publicada é a mesma que será implantada?"
     depende_de: [feat_orq_c8]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c9_1
     responde_com: [tec_criterios_aceitacao]
     registra_em: [plano_de_testes]
     texto: "Cada critério de aceite tem teste?"
     depende_de: [feat_orq_c9]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c10_1
     registra_em: [jornadas_criticas]
     texto: "Quais jornadas a feature toca?"
     depende_de: [feat_orq_c10]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c12_1
     responde_com: [tec_requisitos_n_o_funcionais]
     registra_em: [requirements_md]
     texto: "Há meta de latência ou de carga?"
     depende_de: [feat_orq_c12]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c13_1
     responde_com: [tec_cvss]
     registra_em: [relatorio_de_seguranca]
     texto: "Há vulnerabilidade alta ou crítica aberta?"
     depende_de: [feat_orq_c13]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c14_1
     responde_com: [tec_code_review]
     registra_em: [parecer_do_review]
     texto: "O review aprovou sem pendências?"
     depende_de: [feat_orq_c14]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c15_1
     registra_em: [estrategia_de_liberacao]
     texto: "Em qual ambiente esta feature precisa ser testada?"
     depende_de: [feat_orq_c15]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c16_1
     registra_em: [checklist_de_implantacao]
     texto: "O checklist de implantação está verde?"
     depende_de: [feat_orq_c16]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c17_1
     responde_com: [tec_deploy_gradual, tec_mapa_de_interessados]
     registra_em: [comunicado_de_lancamento]
     texto: "Quem precisa saber e quando cada público recebe a feature?"
     depende_de: [feat_orq_c17]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_c18_1
     responde_com: [tec_okrs]
     registra_em: [resultado_da_validacao]
     texto: "As metas de sucesso foram atingidas na janela de validação?"
     depende_de: [feat_orq_c18]
-    status: rascunho
-    publico: true
+  - id: pq_feat_orq_g1_1
+    responde_com: [tec_criterio_de_parada]
+    registra_em: [decisao_de_produto]
+    texto: "O resultado passou do limiar combinado antes de lançar?"
+    depende_de: [feat_orq_g1]
+  - id: pq_feat_orq_g1_2
+    responde_com: [tec_okrs]
+    registra_em: [decisao_de_produto]
+    texto: "O que os números mostram sobre a hipótese?"
+    depende_de: [feat_orq_g1]
   - id: pq_feat_orq_c19_1
     responde_com: [tec_x5_whys]
     registra_em: [ajuste_da_spec]
     texto: "A causa está na spec ou na implementação?"
     depende_de: [feat_orq_c19, feat_ite_g1]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_e1_1
     responde_com: [tec_okrs]
     registra_em: [resultado_da_validacao]
     texto: "Que sinal mostra que o requisito virou entrega previsível?"
     depende_de: [feat_orq_e1]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_e1_2
     responde_com: [tec_observabilidade_de_llm]
     registra_em: [resultado_da_validacao]
     texto: "Quem acompanha qualidade, custo e drift depois da entrega, quando a feature usa IA?"
     depende_de: [feat_orq_e1]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_e2_1
     registra_em: [levantamento_de_reuso]
     texto: "Quem é o dono da solução existente e como ela será disponibilizada?"
     depende_de: [feat_orq_e2]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_e2_2
     responde_com: [tec_mapa_de_interessados]
     registra_em: [levantamento_de_reuso]
     texto: "O que precisa ser comunicado aos interessados?"
     depende_de: [feat_orq_e2]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_e3_1
     responde_com: [tec_okrs]
     registra_em: [registro_da_necessidade]
     texto: "Qual objetivo futuro tornaria esta iniciativa prioritária?"
     depende_de: [feat_orq_e3]
-    status: rascunho
-    publico: true
   - id: pq_feat_orq_e3_2
     registra_em: [registro_da_necessidade]
     texto: "O demandante entendeu o motivo e o caminho para trazê-la de volta?"
     depende_de: [feat_orq_e3]
-    status: rascunho
-    publico: true
   - id: pq_feat_lev_s0_1
     registra_em: [registro_da_necessidade]
     texto: "O que já sabemos da necessidade?"
     depende_de: [feat_lev_s0]
-    status: rascunho
-    publico: true
   - id: pq_feat_lev_s0_2
     registra_em: [registro_da_necessidade]
     texto: "Qual é o registro de origem (ticket, documento ou conversa)?"
     depende_de: [feat_lev_s0]
-    status: rascunho
-    publico: true
   - id: pq_feat_lev_s0_3
     registra_em: [requisitos_levantados]
     texto: "Quais lacunas de informação ainda existem?"
     depende_de: [feat_lev_s0]
-    status: rascunho
-    publico: true
   - id: pq_feat_lev_s0_4
     responde_com: [tec_mapa_de_interessados]
     registra_em: [mapa_de_interessados]
     texto: "Quem precisamos consultar?"
     depende_de: [feat_lev_s0]
-    status: rascunho
-    publico: true
   - id: pq_feat_lev_s0_5
     registra_em: [registro_da_necessidade]
     texto: "Qual é o prazo desejado?"
     depende_de: [feat_lev_s0]
-    status: rascunho
-    publico: true
   - id: pq_feat_lev_t1_1
     responde_com: [tec_gemba_observa_o, tec_jobs_to_be_done]
     registra_em: [requisitos_levantados]
     texto: "O que o usuário faz hoje para atender essa necessidade?"
     depende_de: [feat_lev_t1]
-    status: rascunho
-    publico: true
   - id: pq_feat_lev_t1_2
     responde_com: [tec_event_storming]
     registra_em: [requisitos_levantados]
     texto: "Quais fluxos alternativos e erros já foram mapeados?"
     depende_de: [feat_lev_t1]
-    status: rascunho
-    publico: true
   - id: pq_feat_lev_t1_3
     responde_com: [tec_ddd_estrategico]
     registra_em: [requisitos_levantados]
     texto: "O contexto é core, de suporte ou genérico?"
     depende_de: [feat_lev_t1]
-    status: rascunho
-    publico: true
   - id: pq_feat_lev_t1_4
     responde_com: [tec_analise_de_dependencias]
     registra_em: [requisitos_levantados]
     texto: "Quantos sistemas dependem desta mudança?"
     depende_de: [feat_lev_t1]
-    status: rascunho
-    publico: true
+  - id: pq_feat_lev_t1_5
+    responde_com: [tec_gemba_observa_o]
+    registra_em: [requisitos_levantados]
+    texto: "Onde, em que equipamento e com que conexão a pessoa vai usar, e como fica no pior momento do dia?"
+    depende_de: [feat_lev_t1]
+  - id: pq_feat_lev_t1_6
+    responde_com: [tec_gemba_observa_o]
+    registra_em: [requisitos_levantados]
+    texto: "Quem mais vê a tela, ou divide o mesmo equipamento e o mesmo acesso?"
+    depende_de: [feat_lev_t1]
+  - id: pq_feat_lev_t1_7
+    responde_com: [tec_analise_de_dependencias]
+    registra_em: [requisitos_levantados]
+    texto: "De que sistemas a solução depende, em que horários e com que limites funcionam, e o que o usuário vê quando param?"
+    depende_de: [feat_lev_t1]
   - id: pq_feat_lev_g1_1
     responde_com: [tec_x3_amigos]
     registra_em: [requisitos_levantados]
     texto: "Os requisitos estão claros e completos?"
     depende_de: [feat_lev_g1]
-    status: rascunho
-    publico: true
   - id: pq_feat_lev_t2_1
     responde_com: [tec_criterios_aceitacao, tec_definition_of_ready]
     registra_em: [criterios_de_aceite, definition_of_done]
     texto: "Como sabemos que está pronto?"
     depende_de: [feat_lev_t2]
-    status: rascunho
-    publico: true
   - id: pq_feat_lev_t2_2
     responde_com: [tec_bdd_gherkin]
     registra_em: [criterios_de_aceite]
     texto: "Qual o comportamento quando falha?"
     depende_de: [feat_lev_t2]
-    status: rascunho
-    publico: true
   - id: pq_feat_lev_t2_3
     responde_com: [tec_slicing_vertical, tec_invest]
     registra_em: [historias_refinadas]
     texto: "Isso cabe numa sprint? Senão, como fatiamos?"
     depende_de: [feat_lev_t2]
-    status: rascunho
-    publico: true
   - id: pq_feat_lev_t3_1
     responde_com: [tec_analise_de_dependencias, tec_criterios_aceitacao]
     registra_em: [cards_da_feature]
     texto: "Cada card tem critérios de aceite e dependências?"
     depende_de: [feat_lev_t3]
-    status: rascunho
-    publico: true
   - id: pq_feat_lev_t3_2
     responde_com: [tec_modelagem_de_ameacas]
     registra_em: [contrato_funcional_e_tecnico]
     texto: "O contrato diz quais testes e quais análises de segurança provam o pronto?"
     depende_de: [feat_lev_t3]
-    status: rascunho
-    publico: true
   - id: pq_feat_lev_e1_1
     responde_com: [tec_bdd_gherkin]
     registra_em: [criterios_de_aceite]
     texto: "Os critérios de aceite estão em exemplos que dá para testar?"
     depende_de: [feat_lev_e1]
-    status: rascunho
-    publico: true
   - id: pq_feat_spc_s0_1
     responde_com: [tec_definition_of_ready]
     registra_em: [criterios_de_aceite]
     texto: "O requisito pronto traz contexto, exemplos e critérios para virar spec?"
     depende_de: [feat_spc_s0]
-    status: rascunho
-    publico: true
   - id: pq_feat_spc_g1_1
     registra_em: [requisitos_de_ia]
     texto: "A saída da feature varia para a mesma entrada (LLM, classificador, recomendação)?"
     depende_de: [feat_spc_g1]
-    status: rascunho
-    publico: true
   - id: pq_feat_spc_t1_1
     responde_com: [tec_evals]
     registra_em: [requisitos_de_ia]
     texto: "Qual conjunto de casos prova que a saída é boa o suficiente?"
     depende_de: [feat_spc_t1]
-    status: rascunho
-    publico: true
   - id: pq_feat_spc_t1_2
     responde_com: [tec_rate_limiting]
     registra_em: [requisitos_de_ia]
     texto: "Qual o teto de custo por chamada e o que acontece se for ultrapassado?"
     depende_de: [feat_spc_t1]
-    status: rascunho
-    publico: true
   - id: pq_feat_spc_t1_3
     responde_com: [tec_degradacao_controlada]
     registra_em: [requisitos_de_ia]
     texto: "Qual o plano B se o modelo ou o fornecedor ficar indisponível?"
     depende_de: [feat_spc_t1]
-    status: rascunho
-    publico: true
+  - id: pq_feat_spc_t1_4
+    responde_com: [tec_teste_de_injecao_de_prompt]
+    registra_em: [requisitos_de_ia]
+    texto: "Que conteúdo o modelo lê que o time não controla: página, documento, e-mail, resultado de ferramenta ou memória?"
+    depende_de: [feat_spc_t1]
+  - id: pq_feat_spc_t1_5
+    responde_com: [tec_teste_de_injecao_de_prompt]
+    registra_em: [requisitos_de_ia]
+    texto: "Quais ações o modelo dispara e quais delas pedem a aprovação de uma pessoa?"
+    depende_de: [feat_spc_t1]
   - id: pq_feat_spc_t2_1
     responde_com: [tec_bdd_gherkin, tec_criterios_aceitacao]
     registra_em: [requirements_md]
     texto: "Cada critério de aceite é verificável por um teste?"
     depende_de: [feat_spc_t2]
-    status: rascunho
-    publico: true
   - id: pq_feat_spc_t2_2
     responde_com: [tec_requisitos_n_o_funcionais, tec_slo_sli]
     registra_em: [requirements_md]
     texto: "Os requisitos não funcionais têm metas numéricas?"
     depende_de: [feat_spc_t2]
-    status: rascunho
-    publico: true
   - id: pq_feat_spc_t2_3
     responde_com: [tec_bdd_gherkin]
     registra_em: [requirements_md]
     texto: "A feature muda uma jornada de usuário?"
     depende_de: [feat_spc_t2]
-    status: rascunho
-    publico: true
   - id: pq_feat_spc_t3_1
     responde_com: [tec_ddd_estrategico]
     registra_em: [mapa_de_contextos]
     texto: "Quais contextos a feature toca e quem é o dono de cada um?"
     depende_de: [feat_spc_t3]
-    status: rascunho
-    publico: true
   - id: pq_feat_spc_t3_2
     responde_com: [tec_ddd_estrategico, tec_event_storming]
     registra_em: [modelo_de_dominio]
     texto: "A linguagem do negócio está igual no código e na conversa?"
     depende_de: [feat_spc_t3]
-    status: rascunho
-    publico: true
   - id: pq_feat_spc_t3_3
     responde_com: [tec_ddd_estrategico]
     registra_em: [mapa_de_contextos]
     texto: "Quais integrações entre contextos surgem?"
     depende_de: [feat_spc_t3]
-    status: rascunho
-    publico: true
   - id: pq_feat_spc_t4_1
     responde_com: [tec_design_docs]
     registra_em: [design_md]
     texto: "Dá para decompor o design em tarefas sem voltar a perguntar?"
     depende_de: [feat_spc_t4]
-    status: rascunho
-    publico: true
   - id: pq_feat_spc_t4_2
     responde_com: [tec_uml_sequencia]
     registra_em: [diagrama_de_sequencia]
     texto: "Os fluxos principais têm diagrama de sequência?"
     depende_de: [feat_spc_t4]
-    status: rascunho
-    publico: true
   - id: pq_feat_spc_t4_3
     responde_com: [tec_design_docs, tec_adrs]
     registra_em: [design_md]
     texto: "As alternativas descartadas e os riscos estão registrados?"
     depende_de: [feat_spc_t4]
-    status: rascunho
-    publico: true
+  - id: pq_feat_spc_t4_4
+    responde_com: [tec_modelagem_de_ameacas]
+    registra_em: [modelo_de_ameacas]
+    texto: "Cada ameaça do modelo tem um controle e um teste?"
+    depende_de: [feat_spc_t4]
   - id: pq_feat_spc_t5_1
     responde_com: [tec_adrs]
     registra_em: [adrs_da_feature]
     texto: "Quais decisões são difíceis de reverter?"
     depende_de: [feat_spc_t5]
-    status: rascunho
-    publico: true
   - id: pq_feat_spc_t5_2
     responde_com: [tec_mapa_de_interessados]
     registra_em: [decisoes_com_stakeholders]
     texto: "Quais stakeholders precisam aprovar cada decisão?"
     depende_de: [feat_spc_t5]
-    status: rascunho
-    publico: true
   - id: pq_feat_spc_g2_1
     registra_em: [decisoes_com_stakeholders]
     texto: "Os stakeholders aprovaram as decisões que os afetam?"
     depende_de: [feat_spc_g2]
-    status: rascunho
-    publico: true
   - id: pq_feat_spc_e1_1
     responde_com: [tec_spec_driven_development]
     registra_em: [spec]
     texto: "A spec tem tudo o que a decomposição precisa?"
     depende_de: [feat_spc_e1]
-    status: rascunho
-    publico: true
   - id: pq_feat_alo_s0_1
     responde_com: [tec_spec_driven_development]
     registra_em: [spec]
     texto: "A spec está clara o bastante para ser quebrada em tarefas verificáveis?"
     depende_de: [feat_alo_s0]
-    status: rascunho
-    publico: true
   - id: pq_feat_alo_t1_1
     responde_com: [tec_wbs, tec_slicing_vertical]
     registra_em: [lista_de_tarefas]
     texto: "Cada tarefa tem um critério de pronto que um teste ou uma pessoa consegue checar?"
     depende_de: [feat_alo_t1]
-    status: rascunho
-    publico: true
   - id: pq_feat_alo_t2_1
     responde_com: [tec_matriz_de_alocacao]
     registra_em: [matriz_de_papeis]
     texto: "Qual papel é dono de cada tarefa?"
     depende_de: [feat_alo_t2]
-    status: rascunho
-    publico: true
   - id: pq_feat_alo_t2_2
     responde_com: [tec_modelagem_de_ameacas]
     registra_em: [matriz_de_papeis]
     texto: "Quais tarefas tocam segurança, dados pessoais ou decisões de arquitetura?"
     depende_de: [feat_alo_t2]
-    status: rascunho
-    publico: true
   - id: pq_feat_alo_t3_1
     responde_com: [tec_analise_de_dependencias]
     registra_em: [decisoes_bloqueantes]
     texto: "Quais tarefas dependem de uma decisão ainda aberta?"
     depende_de: [feat_alo_t3]
-    status: rascunho
-    publico: true
   - id: pq_feat_alo_t3_2
     responde_com: [tec_analise_de_dependencias, tec_gantt]
     registra_em: [mapa_de_dependencias]
     texto: "O que pode rodar em paralelo?"
     depende_de: [feat_alo_t3]
-    status: rascunho
-    publico: true
   - id: pq_feat_alo_e1_1
     responde_com: [tec_wbs]
     registra_em: [lista_de_tarefas]
     texto: "Toda tarefa tem papel, critério de pronto e dependências?"
     depende_de: [feat_alo_e1]
-    status: rascunho
-    publico: true
   - id: pq_feat_ite_s0_1
     registra_em: [ajuste_da_spec]
     texto: "O que esta raia recebe de quem a chamou?"
     depende_de: [feat_ite_s0]
-    status: rascunho
-    publico: true
   - id: pq_feat_ite_e1_1
     registra_em: [ajuste_da_spec]
     texto: "O retorno entrega: Ajuste da spec?"
     depende_de: [feat_ite_e1]
-    status: rascunho
-    publico: true
   - id: pq_feat_ite_e2_1
     registra_em: [tarefa_de_correcao]
     texto: "O retorno entrega: Tarefa de correção?"
     depende_de: [feat_ite_e2]
-    status: rascunho
-    publico: true
   - id: pq_feat_ite_g2_1
     registra_em: [tarefa_de_correcao]
     texto: "A falha chegou a usuários em produção?"
     depende_de: [feat_ite_g2]
-    status: rascunho
-    publico: true
   - id: pq_feat_ite_g2_2
     responde_com: [tec_matriz_severidade]
     registra_em: [tarefa_de_correcao]
     texto: "Quantos usuários, compras ou regiões foram afetados?"
     depende_de: [feat_ite_g2]
-    status: rascunho
-    publico: true
   - id: pq_feat_ite_g2_3
     registra_em: [incidente_aberto]
     texto: "Já existe um incidente aberto para esta falha?"
     depende_de: [feat_ite_g2]
-    status: rascunho
-    publico: true
   - id: pq_feat_ite_t4_1
     responde_com: [tec_alertas]
     registra_em: [incidente_aberto]
     texto: "O incidente já foi aberto pelo monitoramento?"
     depende_de: [feat_ite_t4]
-    status: rascunho
-    publico: true
   - id: pq_feat_ite_t4_2
     responde_com: [tec_incident_command]
     registra_em: [incidente_aberto]
     texto: "Quem é o incident commander?"
     depende_de: [feat_ite_t4]
-    status: rascunho
-    publico: true
   - id: pq_feat_ite_e3_1
     responde_com: [tec_teste_regressao]
     registra_em: [tarefa_de_correcao]
     texto: "A correção registrada tem o teste que comprova o pronto?"
     depende_de: [feat_ite_e3]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_s0_1
     registra_em: [registro_da_necessidade]
     texto: "Esta demanda nasce de uma necessidade ou de uma oportunidade?"
     depende_de: [feat_ent_s0]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_s0_4
     responde_com: [tec_jobs_to_be_done]
     registra_em: [registro_da_necessidade]
     texto: "Quem se beneficia e em que contexto?"
     depende_de: [feat_ent_s0]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_t1_1
     responde_com: [tec_caso_de_negocio]
     registra_em: [registro_da_necessidade]
     texto: "É necessidade de usuário, oportunidade de negócio, objetivo estratégico, exigência regulatória ou melhoria interna?"
     depende_de: [feat_ent_t1]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_t1_2
     responde_com: [tec_mapa_de_interessados]
     registra_em: [registro_da_necessidade]
     texto: "Qual time vai atender e qual é o modelo de trabalho dele?"
     depende_de: [feat_ent_t1]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_t1_3
     responde_com: [tec_mapa_de_interessados]
     registra_em: [registro_da_necessidade]
     texto: "Há um segundo modelo envolvido, como um time de dados apoiando um time de produto?"
     depende_de: [feat_ent_t1]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_t1_4
     responde_com: [tec_x5_whys]
     registra_em: [registro_da_necessidade]
     texto: "Quanto já sabemos: a incerteza é baixa, média ou alta?"
     depende_de: [feat_ent_t1]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_t1_5
     responde_com: [tec_design_docs]
     registra_em: [registro_da_necessidade]
     texto: "Qual formato de registro esse time usa e lê?"
     depende_de: [feat_ent_t1]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_t2_1
     responde_com: [tec_adrs]
     registra_em: [levantamento_de_reuso]
     texto: "Algum time já resolveu algo parecido?"
     depende_de: [feat_ent_t2]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_t2_2
     responde_com: [tec_modelo_c4]
     registra_em: [levantamento_de_reuso]
     texto: "Existe serviço, componente ou dado que atende parte da necessidade?"
     depende_de: [feat_ent_t2]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_t2_3
     responde_com: [tec_x5_whys]
     registra_em: [levantamento_de_reuso]
     texto: "Por que a solução existente não foi usada até agora?"
     depende_de: [feat_ent_t2]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_t2_4
     responde_com: [tec_construir_comprar_assinar, tec_tco]
     registra_em: [levantamento_de_reuso]
     texto: "Adaptar o que existe custa menos que construir?"
     depende_de: [feat_ent_t2]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_g1_1
     registra_em: [levantamento_de_reuso]
     texto: "A solução existente atende a necessidade inteira ou só uma parte?"
     depende_de: [feat_ent_g1]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_g1_2
     registra_em: [levantamento_de_reuso]
     texto: "O dono da solução concorda com o novo uso?"
     depende_de: [feat_ent_g1]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_t3_1
     responde_com: [tec_okrs, tec_impact_mapping]
     registra_em: [metricas_de_sucesso]
     texto: "Qual resultado de negócio ou de usuário muda, e como saberemos?"
     depende_de: [feat_ent_t3]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_t3_3
     responde_com: [tec_okrs]
     registra_em: [metricas_de_sucesso]
     texto: "Qual OKR e qual KPI a iniciativa move, e qual a meta?"
     depende_de: [feat_ent_t3]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_t3_4
     responde_com: [tec_wsjf]
     registra_em: [caso_de_negocio]
     texto: "Qual o custo de adiar?"
     depende_de: [feat_ent_t3]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_t3_5
     responde_com: [tec_caso_de_negocio]
     registra_em: [registro_da_necessidade]
     texto: "Quais restrições já são conhecidas: prazo, compliance, custo?"
     depende_de: [feat_ent_t3]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_g2_1
     responde_com: [tec_okrs]
     registra_em: [metricas_de_sucesso]
     texto: "Qual KR ou KPI esta iniciativa move de forma mensurável?"
     depende_de: [feat_ent_g2]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_g2_2
     registra_em: [caso_de_negocio]
     texto: "Existe uma exigência regulatória que torna a iniciativa obrigatória mesmo sem OKR?"
     depende_de: [feat_ent_g2]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_t4_1
     responde_com: [tec_x3_amigos]
     registra_em: [necessidade_validada]
     texto: "Os interessados reconhecem a necessidade como foi escrita?"
     depende_de: [feat_ent_t4]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_t4_2
     responde_com: [tec_okrs]
     registra_em: [necessidade_validada]
     texto: "A métrica de sucesso é a que eles vão acompanhar?"
     depende_de: [feat_ent_t4]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_e1_1
     responde_com: [tec_okrs]
     registra_em: [metricas_de_sucesso]
     texto: "O objetivo está escrito como resultado medido por uma métrica?"
     depende_de: [feat_ent_e1]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_e1_2
     registra_em: [registro_da_necessidade]
     texto: "O registro diz qual modelo de trabalho e qual incerteza orientam os próximos passos?"
     depende_de: [feat_ent_e1]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_e2_1
     registra_em: [levantamento_de_reuso]
     texto: "O levantamento registra a solução escolhida e o dono dela?"
     depende_de: [feat_ent_e2]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_e3_1
     registra_em: [registro_da_necessidade]
     texto: "O motivo está registrado de forma que o demandante entenda?"
     depende_de: [feat_ent_e3]
-    status: rascunho
-    publico: true
   - id: pq_feat_cls_s0_1
     responde_com: [tec_definition_of_ready]
     registra_em: [requisitos_classificados]
     texto: "O requisito já está claro o bastante para ser classificado?"
     depende_de: [feat_cls_s0]
-    status: rascunho
-    publico: true
   - id: pq_feat_cls_t1_1
     responde_com: [tec_requisitos_funcionais, tec_requisitos_n_o_funcionais]
     registra_em: [requisitos_classificados]
     texto: "Cada requisito é funcional, não funcional, restrição ou inverso?"
     depende_de: [feat_cls_t1]
-    status: rascunho
-    publico: true
   - id: pq_feat_cls_t1_2
     responde_com: [tec_moscow]
     registra_em: [escopo_da_feature]
     texto: "O que precisa entrar agora e o que pode esperar?"
     depende_de: [feat_cls_t1]
-    status: rascunho
-    publico: true
   - id: pq_feat_cls_t1_3
     responde_com: [tec_moscow]
     registra_em: [escopo_da_feature]
     texto: "O que fica fora do escopo está escrito e combinado?"
     depende_de: [feat_cls_t1]
-    status: rascunho
-    publico: true
   - id: pq_feat_cls_c1_1
     responde_com: [tec_definition_of_ready]
     registra_em: [checklist_de_prontidao]
     texto: "O time puxaria este item hoje sem perguntas pendentes?"
     depende_de: [feat_cls_c1]
-    status: rascunho
-    publico: true
   - id: pq_feat_cls_e1_1
     responde_com: [tec_requisitos_n_o_funcionais]
     registra_em: [requisitos_classificados]
     texto: "Algum NFR ou restrição ficou de fora da classificação?"
     depende_de: [feat_cls_e1]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_g3_1
     responde_com: [tec_poc, tec_timebox]
     registra_em: [registro_da_necessidade]
     texto: "Qual dúvida técnica impede estimar esta feature?"
     depende_de: [feat_ent_g3]
-    status: rascunho
-    publico: true
   - id: pq_feat_ent_g3_2
     registra_em: [levantamento_de_reuso]
     texto: "A resposta existe em documentação ou em outro time antes de abrir um spike?"
     depende_de: [feat_ent_g3]
-    status: rascunho
-    publico: true
   - id: pq_feat_alo_t1_2
     responde_com: [tec_analise_de_dependencias]
     registra_em: [mapa_de_dependencias]
     texto: "As dependências entre as tarefas estão registradas?"
     depende_de: [feat_alo_t1]
-    status: rascunho
-    publico: false
   - id: pq_feat_ite_t1_1
     responde_com: [tec_logs_e_rastreamento]
     registra_em: [analise_da_reprovacao]
     texto: "Que evidência mostra onde a reprovação aconteceu?"
     depende_de: [feat_ite_t1]
-    status: rascunho
-    publico: false
   - id: pq_feat_ite_t1_2
     responde_com: [tec_x5_whys]
     registra_em: [analise_da_reprovacao]
     texto: "Por que a falha passou pelas etapas anteriores?"
     depende_de: [feat_ite_t1]
-    status: rascunho
-    publico: false
   - id: pq_feat_ite_t2_1
     responde_com: [tec_adrs]
     registra_em: [ajuste_da_spec]
     texto: "O que muda no requirements, no design ou nos ADRs?"
     depende_de: [feat_ite_t2]
-    status: rascunho
-    publico: false
   - id: pq_feat_ite_t2_2
     responde_com: [tec_spec_driven_development]
     registra_em: [contexto_de_execucao]
     texto: "O contexto que os agentes leem foi atualizado?"
     depende_de: [feat_ite_t2]
-    status: rascunho
-    publico: false
   - id: pq_feat_ite_t3_1
     responde_com: [tec_teste_regressao]
     registra_em: [relato_do_bug]
     texto: "O teste que falhou está anexado ao bug?"
     depende_de: [feat_ite_t3]
-    status: rascunho
-    publico: false
   - id: pq_feat_ite_t3_2
     responde_com: [tec_classes_de_servi_o]
     registra_em: [tarefa_de_correcao]
     texto: "Qual a prioridade da correção e quem faz?"
     depende_de: [feat_ite_t3]
-    status: rascunho
-    publico: false
   - id: pq_feat_cls_t2_1
     responde_com: [tec_slicing_vertical]
     registra_em: [escopo_da_feature]
     texto: "Cada fatia entrega valor sozinha?"
     depende_de: [feat_cls_t2]
-    status: rascunho
-    publico: false
   - id: pq_feat_cls_t2_2
     responde_com: [tec_wsjf]
     registra_em: [escopo_da_feature]
     texto: "Por que esta é a primeira fatia?"
     depende_de: [feat_cls_t2]
-    status: rascunho
-    publico: false
   - id: pq_feat_spc_t6_1
     responde_com: [tec_prototipacao]
     registra_em: [prototipo_da_interface]
     texto: "O protótipo cobre o fluxo feliz e os estados de erro?"
     depende_de: [feat_spc_t6]
-    status: rascunho
-    publico: false
   - id: pq_feat_spc_t6_2
     responde_com: [tec_teste_de_acessibilidade]
     registra_em: [prototipo_da_interface]
     texto: "Que critérios de acessibilidade um teste consegue verificar?"
     depende_de: [feat_spc_t6]
-    status: rascunho
-    publico: false
+  - id: pq_feat_spc_g4_1
+    responde_com: [tec_prototipacao]
+    registra_em: [prototipo_da_interface]
+    texto: "Em que ponto alguém parou, desistiu ou se incomodou, e o que mudou por causa disso?"
+    depende_de: [feat_spc_g4]

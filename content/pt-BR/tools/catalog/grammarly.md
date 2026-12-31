@@ -32,7 +32,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -96,7 +96,7 @@ Revisão de gramática e estilo com IA em editores e navegador.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, extensao-navegador, windows, macos, android, ios
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Disponibilidade varia por navegador (Chrome, Firefox, Edge, Safari), confira a loja de cada um

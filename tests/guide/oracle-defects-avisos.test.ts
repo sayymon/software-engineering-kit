@@ -39,7 +39,7 @@ describe('planted data-flow warnings (TypeScript)', () => {
   });
   it('LACUNA_DE_DADOS needs avisos and completude together', () => {
     const doc = clone();
-    cases[8][2](doc);
+    cases.find(([nome]) => nome === 'LACUNA_DE_DADOS sem produtor')![2](doc);
     expect(tsKeys(doc, { avisos: true }).filter((k) => k[0] === 'LACUNA_DE_DADOS')).toEqual([]);
     expect(tsKeys(doc, { completude: true })).toEqual([]);
     expect(tsKeys(doc, { avisos: true, completude: true }).filter((k) => k[0] === 'LACUNA_DE_DADOS')).not.toEqual([]);

@@ -134,6 +134,20 @@
       "items": {
         "$ref": "#/$defs/Rito"
       }
+    },
+    "eixos_de_variante": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EixoDeVariante"
+      }
+    },
+    "conflitos_de_variantes": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ConflitoDeVariantes"
+      }
     }
   },
   "$defs": {
@@ -156,10 +170,6 @@
       "items": {
         "type": "string"
       }
-    },
-    "Publico": {
-      "type": "boolean",
-      "default": false
     },
     "Nivel": {
       "enum": [
@@ -195,8 +205,9 @@
           "$ref": "#/$defs/Id",
           "description": "Id curto da demanda (ex.: inc, bug, feat), usado nos ids das raias e na legenda."
         },
-        "publico": {
-          "$ref": "#/$defs/Publico"
+        "status": {
+          "$ref": "#/$defs/Status",
+          "description": "Estado editorial da demanda. Raias, nós, subtarefas, perguntas e playbooks herdam este estado."
         },
         "biblioteca": {
           "type": "boolean",
@@ -227,6 +238,41 @@
           "uniqueItems": true,
           "description": "Nós que o caminho mínimo não usa, quando um ramo equivalente não combina com o resto do trajeto (ex.: os ramos de SEV3 num caminho com post-mortem)."
         },
+        "modo_plantao": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Lista curta, por fase, para quem está com o incidente nas mãos. Só ids: o texto vem dos nós.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "fase"
+            ],
+            "properties": {
+              "fase": {
+                "type": "string",
+                "description": "Chamada da raia orquestradora."
+              },
+              "itens": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "um_de": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2,
+                "uniqueItems": true,
+                "description": "Tarefas em que só uma vale, conforme a severidade ou o modelo de plantão."
+              }
+            }
+          }
+        },
         "caminho_observacao": {
           "type": "string",
           "description": "Aviso curto mostrado junto do caminho mínimo: quando ele vale ou o que mais conta como bom resultado."
@@ -239,6 +285,12 @@
           ],
           "default": "execucao",
           "description": "Nível da demanda na hierarquia: execução (entrega uma coisa), projeto (orquestra demandas de execução) ou programa (orquestra projetos e demandas de execução). Só projeto e programa usam ligação `orquestra`."
+        },
+        "eixos_aceitos": {
+          "$ref": "#/$defs/IdLista",
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Eixos de variante que a demanda aceita, na ordem em que a página pergunta."
         }
       }
     },
@@ -277,12 +329,6 @@
         "entradas": {
           "$ref": "#/$defs/IdLista",
           "description": "Artefatos e variáveis que a raia recebe de quem a chama."
-        },
-        "status": {
-          "$ref": "#/$defs/Status"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
         }
       }
     },
@@ -393,12 +439,6 @@
             }
           }
         },
-        "status": {
-          "$ref": "#/$defs/Status"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
-        },
         "papel": {
           "$ref": "#/$defs/Id",
           "description": "Papel responsável pela tarefa (quando não há subtarefas) ou que decide no gateway."
@@ -441,6 +481,19 @@
           "items": {
             "$ref": "#/$defs/PorContexto"
           }
+        },
+        "dispensavel_quando": {
+          "description": "Contextos em que o kit recomenda dispensar este passo (spec passos-por-contexto). O passo continua no fluxo, marcado, com o risco e o que fazer no lugar. Separado de `por_contexto`, que muda quem decide e como, e não se o passo acontece.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Dispensa"
+          }
+        },
+        "indispensavel": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Motivo pelo qual nenhum contexto dispensa este passo: segurança, privacidade, obrigação legal ou mudança irreversível em produção. O `npm run validate` falha se o passo, ou uma chamada à raia dele, declarar `dispensavel_quando`."
         }
       },
       "allOf": [
@@ -482,6 +535,47 @@
           }
         }
       ]
+    },
+    "Dispensa": {
+      "type": "object",
+      "required": [
+        "quando",
+        "motivo",
+        "risco",
+        "recomendacao",
+        "fontes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "quando": {
+          "$ref": "#/$defs/Condicao",
+          "description": "Condição sobre variáveis de contexto (`contexto: true`)."
+        },
+        "motivo": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Por que o passo rende pouco neste contexto."
+        },
+        "risco": {
+          "type": "string",
+          "minLength": 1,
+          "description": "O que pode dar errado sem o passo."
+        },
+        "recomendacao": {
+          "type": "string",
+          "minLength": 1,
+          "description": "O que fazer no lugar."
+        },
+        "fontes": {
+          "$ref": "#/$defs/IdLista",
+          "minItems": 1,
+          "description": "Técnicas do guia que sustentam o motivo e o risco."
+        },
+        "segue_por": {
+          "$ref": "#/$defs/Id",
+          "description": "Nó para onde o fluxo segue. Obrigatório quando o passo tem mais de uma saída."
+        }
+      }
     },
     "PorContexto": {
       "type": "object",
@@ -539,6 +633,12 @@
         "nome": {
           "$ref": "#/$defs/Texto"
         },
+        "glossario": {
+          "type": "boolean"
+        },
+        "aliases": {
+          "$ref": "#/$defs/TextoLista"
+        },
         "descricao": {
           "type": "string"
         },
@@ -585,12 +685,12 @@
         "status": {
           "$ref": "#/$defs/Status"
         },
-        "publico": {
-          "$ref": "#/$defs/Publico"
-        },
         "destinatarios": {
           "$ref": "#/$defs/IdLista",
           "description": "Papéis que recebem a comunicação: stakeholders, outros times, suporte. Obrigatório na prática para o tipo comunicacao."
+        },
+        "fonte_ids": {
+          "$ref": "#/$defs/IdLista"
         }
       }
     },
@@ -668,9 +768,6 @@
         },
         "status": {
           "$ref": "#/$defs/Status"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
         }
       }
     },
@@ -721,9 +818,6 @@
           "items": {
             "$ref": "#/$defs/UsoTecnica"
           }
-        },
-        "status": {
-          "$ref": "#/$defs/Status"
         },
         "papel": {
           "$ref": "#/$defs/Id",
@@ -861,7 +955,7 @@
       ]
     },
     "Ligacao": {
-      "description": "aciona: o fluxo de origem dispara o de destino. alimenta: a saída do fluxo de origem gera entrada do outro. orquestra: o projeto ou o programa aciona a demanda filha e trata os retornos listados em `espera`.",
+      "description": "aciona: o fluxo de origem dispara o de destino. alimenta: a saída do fluxo de origem gera entrada do outro. encaminha: a demanda de origem termina e a de destino assume. depende_de: o nó de origem espera uma saída da demanda de destino. orquestra: o projeto ou o programa aciona a demanda filha e trata os retornos listados em `espera`.",
       "type": "object",
       "required": [
         "demanda_destino",
@@ -883,6 +977,8 @@
           "enum": [
             "aciona",
             "alimenta",
+            "encaminha",
+            "depende_de",
             "orquestra"
           ],
           "default": "aciona"
@@ -930,9 +1026,6 @@
         },
         "status": {
           "$ref": "#/$defs/Status"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
         }
       }
     },
@@ -977,12 +1070,6 @@
         },
         "categorias_ferramenta": {
           "$ref": "#/$defs/IdLista"
-        },
-        "status": {
-          "$ref": "#/$defs/Status"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
         }
       }
     },
@@ -1020,7 +1107,8 @@
           "$ref": "#/$defs/Status"
         },
         "publico": {
-          "$ref": "#/$defs/Publico"
+          "const": false,
+          "description": "Campo antigo, aceito e ignorado: ainda vem nos rascunhos de técnica do sek-mcp até a 2.19.0."
         }
       }
     },
@@ -1074,9 +1162,6 @@
         },
         "status": {
           "$ref": "#/$defs/Status"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
         }
       }
     },
@@ -1086,7 +1171,12 @@
         "id",
         "tipo",
         "titulo",
+        "publicador",
         "link",
+        "consultado_em",
+        "acesso",
+        "licenca",
+        "papel_no_kit",
         "status_revisao",
         "proxima_revisao"
       ],
@@ -1097,16 +1187,66 @@
         },
         "tipo": {
           "enum": [
-            "curso",
-            "artigo",
             "livro",
-            "video"
+            "artigo",
+            "curso",
+            "video",
+            "site",
+            "guia",
+            "framework",
+            "norma",
+            "newsletter",
+            "ferramenta",
+            "comparador"
           ]
         },
         "titulo": {
           "$ref": "#/$defs/Texto"
         },
+        "publicador": {
+          "$ref": "#/$defs/Texto"
+        },
         "link": {
+          "$ref": "#/$defs/Texto"
+        },
+        "consultado_em": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "edicao": {
+          "$ref": "#/$defs/Texto"
+        },
+        "acesso": {
+          "enum": [
+            "livre",
+            "pago",
+            "misto",
+            "não verificado"
+          ]
+        },
+        "licenca": {
+          "$ref": "#/$defs/Texto"
+        },
+        "papel_no_kit": {
+          "enum": [
+            "citada",
+            "comparacao"
+          ]
+        },
+        "papeis": {
+          "$ref": "#/$defs/IdLista"
+        },
+        "ferramenta": {
+          "$ref": "#/$defs/Texto"
+        },
+        "descricao": {
+          "type": "string"
+        },
+        "diferencial": {
+          "$ref": "#/$defs/Texto"
+        },
+        "uso_no_kit": {
           "$ref": "#/$defs/Texto"
         },
         "status_revisao": {
@@ -1120,12 +1260,6 @@
           "type": "string",
           "format": "date",
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
-        },
-        "itens": {
-          "$ref": "#/$defs/IdLista"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
         }
       }
     },
@@ -1240,6 +1374,12 @@
         "nome": {
           "$ref": "#/$defs/Texto"
         },
+        "glossario": {
+          "type": "boolean"
+        },
+        "aliases": {
+          "$ref": "#/$defs/TextoLista"
+        },
         "descricao": {
           "type": "string"
         },
@@ -1260,9 +1400,6 @@
         },
         "status": {
           "$ref": "#/$defs/Status"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
         }
       }
     },
@@ -1316,9 +1453,6 @@
         },
         "status": {
           "$ref": "#/$defs/Status"
-        },
-        "publico": {
-          "$ref": "#/$defs/Publico"
         }
       }
     },
@@ -1338,6 +1472,12 @@
         },
         "nome": {
           "$ref": "#/$defs/Texto"
+        },
+        "glossario": {
+          "type": "boolean"
+        },
+        "aliases": {
+          "$ref": "#/$defs/TextoLista"
         },
         "nivel": {
           "enum": [
@@ -1414,8 +1554,8 @@
         "status": {
           "$ref": "#/$defs/Status"
         },
-        "publico": {
-          "$ref": "#/$defs/Publico"
+        "fonte_ids": {
+          "$ref": "#/$defs/IdLista"
         }
       }
     },
@@ -1609,6 +1749,330 @@
           }
         }
       ]
+    },
+    "EixoDeVariante": {
+      "description": "Pergunta sobre a demanda. Cada opção muda o fluxo por deltas, sem copiar o fluxo.",
+      "type": "object",
+      "required": [
+        "id",
+        "nome",
+        "pergunta",
+        "selecao",
+        "opcoes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "nome": {
+          "$ref": "#/$defs/Texto"
+        },
+        "pergunta": {
+          "$ref": "#/$defs/Texto"
+        },
+        "selecao": {
+          "enum": [
+            "uma",
+            "varias"
+          ],
+          "description": "Se a pessoa escolhe uma opção ou várias."
+        },
+        "opcoes": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/OpcaoDeVariante"
+          }
+        }
+      }
+    },
+    "OpcaoDeVariante": {
+      "type": "object",
+      "required": [
+        "id",
+        "nome",
+        "descricao",
+        "deltas"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "nome": {
+          "$ref": "#/$defs/Texto"
+        },
+        "descricao": {
+          "$ref": "#/$defs/Texto"
+        },
+        "preenche": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Variáveis do guia que a opção define."
+        },
+        "deltas": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/DeltaDeVariante"
+          }
+        }
+      }
+    },
+    "DeltaDeVariante": {
+      "description": "Uma mudança em relação à demanda base.",
+      "oneOf": [
+        {
+          "description": "Escolhe a saída de um gateway. O que só as outras saídas alcançam sai do fluxo.",
+          "type": "object",
+          "required": [
+            "responde",
+            "segue_por",
+            "motivo",
+            "fontes"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "responde": {
+              "$ref": "#/$defs/Id"
+            },
+            "segue_por": {
+              "$ref": "#/$defs/Id"
+            },
+            "motivo": {
+              "$ref": "#/$defs/Texto"
+            },
+            "fontes": {
+              "$ref": "#/$defs/IdLista",
+              "minItems": 1,
+              "description": "Técnicas do guia ou notas do kit que sustentam a mudança."
+            }
+          }
+        },
+        {
+          "description": "Tira um passo que não depende de gateway.",
+          "type": "object",
+          "required": [
+            "remove",
+            "motivo",
+            "fontes"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "remove": {
+              "$ref": "#/$defs/Id"
+            },
+            "segue_por": {
+              "$ref": "#/$defs/Id"
+            },
+            "no_lugar": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "artefato",
+                  "texto"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "artefato": {
+                    "$ref": "#/$defs/Id"
+                  },
+                  "texto": {
+                    "$ref": "#/$defs/Texto"
+                  }
+                }
+              },
+              "description": "O que entra no lugar de cada artefato que alguém ainda usa."
+            },
+            "motivo": {
+              "$ref": "#/$defs/Texto"
+            },
+            "fontes": {
+              "$ref": "#/$defs/IdLista",
+              "minItems": 1,
+              "description": "Técnicas do guia ou notas do kit que sustentam a mudança."
+            }
+          }
+        },
+        {
+          "description": "Garante que o passo fica, mesmo que outra opção o tire.",
+          "type": "object",
+          "required": [
+            "precisa",
+            "motivo",
+            "fontes"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "precisa": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Id"
+                },
+                {
+                  "$ref": "#/$defs/IdLista",
+                  "minItems": 1
+                }
+              ]
+            },
+            "motivo": {
+              "$ref": "#/$defs/Texto"
+            },
+            "fontes": {
+              "$ref": "#/$defs/IdLista",
+              "minItems": 1,
+              "description": "Técnicas do guia ou notas do kit que sustentam a mudança."
+            }
+          }
+        },
+        {
+          "description": "Soma algo ao passo.",
+          "type": "object",
+          "required": [
+            "complementa",
+            "item",
+            "texto",
+            "motivo",
+            "fontes"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "complementa": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Id"
+                },
+                {
+                  "$ref": "#/$defs/IdLista",
+                  "minItems": 1
+                }
+              ]
+            },
+            "item": {
+              "enum": [
+                "artefato",
+                "tecnica",
+                "ferramenta",
+                "rito"
+              ]
+            },
+            "texto": {
+              "$ref": "#/$defs/Texto"
+            },
+            "motivo": {
+              "$ref": "#/$defs/Texto"
+            },
+            "fontes": {
+              "$ref": "#/$defs/IdLista",
+              "minItems": 1,
+              "description": "Técnicas do guia ou notas do kit que sustentam a mudança."
+            }
+          }
+        },
+        {
+          "description": "Troca quem faz, quem aprova ou como se faz.",
+          "type": "object",
+          "required": [
+            "muda",
+            "item",
+            "texto",
+            "motivo",
+            "fontes"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "muda": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Id"
+                },
+                {
+                  "$ref": "#/$defs/IdLista",
+                  "minItems": 1
+                }
+              ]
+            },
+            "item": {
+              "enum": [
+                "papel",
+                "tecnica",
+                "passo"
+              ]
+            },
+            "texto": {
+              "$ref": "#/$defs/Texto"
+            },
+            "papel": {
+              "$ref": "#/$defs/Id"
+            },
+            "aprova": {
+              "$ref": "#/$defs/Id"
+            },
+            "motivo": {
+              "$ref": "#/$defs/Texto"
+            },
+            "fontes": {
+              "$ref": "#/$defs/IdLista",
+              "minItems": 1,
+              "description": "Técnicas do guia ou notas do kit que sustentam a mudança."
+            }
+          }
+        }
+      ]
+    },
+    "ConflitoDeVariantes": {
+      "description": "O que vale quando duas opções mudam quem faz o mesmo passo.",
+      "type": "object",
+      "required": [
+        "id",
+        "opcoes",
+        "passo",
+        "texto",
+        "motivo",
+        "fontes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "opcoes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+:[a-z0-9_]+$"
+          },
+          "description": "As duas opções, como `eixo:opcao`."
+        },
+        "passo": {
+          "$ref": "#/$defs/Id"
+        },
+        "texto": {
+          "$ref": "#/$defs/Texto"
+        },
+        "papel": {
+          "$ref": "#/$defs/Id"
+        },
+        "aprova": {
+          "$ref": "#/$defs/Id"
+        },
+        "motivo": {
+          "$ref": "#/$defs/Texto"
+        },
+        "fontes": {
+          "$ref": "#/$defs/IdLista",
+          "minItems": 1,
+          "description": "Técnicas do guia ou notas do kit que sustentam a mudança."
+        }
+      }
     }
   }
 }

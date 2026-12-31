@@ -4,10 +4,23 @@ demandas:
     nome: Incidente
     descricao: "Uma falha em produção que afeta o serviço agora: detectar, definir a severidade, comandar, comunicar, conter, mitigar e aprender depois."
     sigla: inc
-    publico: false
     desfecho_principal: inc_orq_e2
+    eixos_aceitos: [plantao, modo_ia, camada, ia_produto]
     # Sem os ramos de SEV3 (que fecham com registro leve) e sem a escalada, que é exceção.
     caminho_evita: [inc_cls_e3, inc_cmd_t1, inc_com_t3, inc_con_t3, inc_pos_t4, inc_orq_c7]
+    # Lista curta para quem está com o incidente nas mãos. Só ids: o texto vem dos nós (check `plantao`).
+    modo_plantao:
+      - {fase: inc_orq_c1, itens: [inc_tri_t1, inc_tri_g1, inc_tri_g2, inc_tri_t3]}
+      - {fase: inc_orq_c2, itens: [inc_cls_t1, inc_cls_g1, inc_cls_g2]}
+      - {fase: inc_orq_c11, itens: [com_prv_g1]}
+      - {fase: inc_orq_c3, um_de: [inc_cmd_t1, inc_cmd_t2, inc_cmd_t3, inc_cmd_t4, inc_cmd_t5], itens: [inc_cmd_g3]}
+      - {fase: inc_orq_c4, um_de: [inc_com_t1, inc_com_t2, inc_com_t3], itens: [inc_com_g2]}
+      - {fase: inc_orq_c5, um_de: [inc_con_t1, inc_con_t2, inc_con_t3]}
+      - {fase: inc_orq_c6, itens: [inc_mit_t1, inc_mit_g1, inc_mit_g3, inc_mit_t2, inc_mit_g2]}
+      - {fase: inc_orq_c7, itens: [inc_esc_t1]}
+      - {fase: inc_orq_c8, itens: [inc_rcl_t1]}
+      - {fase: inc_orq_c9, itens: [inc_enc_t1, inc_enc_g1, inc_enc_t2]}
+      - {fase: inc_orq_c10, itens: [inc_pos_g1, inc_pos_t1, inc_pos_t2, inc_pos_t3]}
     caminho_observacao: "Vale para SEV1 e SEV2, que exigem post-mortem. Um SEV3 sem recorrência pode fechar com o registro leve."
     estrategia_de_branch:
       porque: "O hotfix parte da versão em produção, não da main com trabalho novo; sai como versão de correção e volta para a main para o defeito não reaparecer."
@@ -42,7 +55,6 @@ artefatos:
     tipo: documento
     subtipo: registro
     status: rascunho
-    publico: false
   - id: plano_de_restauracao_de_dados
     nome: "Plano de restauração de dados"
     descricao: "Que dados foram perdidos ou corrompidos, como serão restaurados e conferidos e quem foi avisado"
@@ -50,7 +62,6 @@ artefatos:
     tipo: documento
     subtipo: plano
     status: rascunho
-    publico: false
   - id: notificacao_formal_do_incidente
     nome: "Notificação formal do incidente"
     descricao: "Aviso exigido por contrato ou por lei, no prazo, com a prova do envio"
@@ -58,7 +69,6 @@ artefatos:
     tipo: documento
     subtipo: relatorio
     status: rascunho
-    publico: false
 raias:
   - id: inc_orq
     nome: Orquestração do incidente
@@ -66,23 +76,17 @@ raias:
     responsabilidade: Conduzir o incidente do alerta ao serviço restaurado, delegando cada etapa a uma raia
     cor: '#607D8B'
     orquestradora: true
-    status: rascunho
-    publico: false
   - id: inc_tri
     nome: Detecção e triagem
     demanda: incidente
     responsabilidade: Confirmar se o alerta tem impacto real no cliente
     cor: '#0072B2'
-    entradas: [alerta_de_falha]
-    status: rascunho
-    publico: false
+    entradas: [alerta_de_falha, origem_da_deteccao]
   - id: inc_cls
     nome: Classificação de severidade
     demanda: incidente
     responsabilidade: Classificar a severidade do incidente, considerando janelas críticas
     cor: '#E69F00'
-    status: rascunho
-    publico: false
     entradas:
     - alerta_triado
     - impacto_confirmado
@@ -94,11 +98,9 @@ raias:
     demanda: incidente
     responsabilidade: Definir o comando conforme a estrutura do time e sinalizar a necessidade de escalada
     cor: '#009E73'
-    status: rascunho
-    publico: false
     entradas:
     - severidade
-    - estrutura_time
+    - modelo_de_plantao
     - tem_oncall
     - linha_do_tempo_do_incidente
   - id: inc_esc
@@ -106,8 +108,6 @@ raias:
     demanda: incidente
     responsabilidade: Escalar o incidente para outro time ou para a liderança
     cor: '#D55E00'
-    status: rascunho
-    publico: false
     entradas:
     - requer_escalada
     - papeis_do_incidente
@@ -118,8 +118,6 @@ raias:
     demanda: incidente
     responsabilidade: Reavaliar a severidade e dizer se ela mudou
     cor: '#CC79A7'
-    status: rascunho
-    publico: false
     entradas:
     - motivo_escalada
     - severidade
@@ -130,8 +128,6 @@ raias:
     demanda: incidente
     responsabilidade: Comunicar o incidente na cadência da severidade
     cor: '#56B4E9'
-    status: rascunho
-    publico: false
     entradas:
     - severidade
     - papeis_do_incidente
@@ -143,8 +139,6 @@ raias:
     demanda: incidente
     responsabilidade: Conter os danos na intensidade da severidade
     cor: '#882255'
-    status: rascunho
-    publico: false
     entradas:
     - severidade
     - contencao_restrita
@@ -154,8 +148,6 @@ raias:
     demanda: incidente
     responsabilidade: Restaurar o serviço e verificar a estabilidade em até 3 tentativas
     cor: '#999933'
-    status: rascunho
-    publico: false
     entradas:
     - sinais_do_alerta
     - acao_de_contencao
@@ -170,26 +162,24 @@ raias:
     demanda: incidente
     responsabilidade: Encerrar o incidente com a causa tratada e a resolução comunicada
     cor: '#44AA99'
-    status: rascunho
-    publico: false
     entradas:
     - servico_restaurado
     - verificacao_de_estabilidade
     - registro_da_mitigacao
     - linha_do_tempo_do_incidente
     - comunicado_do_incidente
+    - fase_do_comunicado
     - notificacao_formal_do_incidente
   - id: inc_pos
     nome: Aprendizado pós-incidente
     demanda: incidente
     responsabilidade: Transformar o incidente em aprendizado e ações corretivas
     cor: '#332288'
-    status: rascunho
-    publico: false
     entradas:
     - linha_do_tempo_do_incidente
     - severidade
     - orcamento_erro_estourado
+    - politica_de_orcamento_de_erro
     - tem_sla
 decisoes:
   # ==== demanda incidente (raias inc_*) ====
@@ -204,13 +194,12 @@ decisoes:
       condicao: ''
     estado:
       tentativas_mitigacao: 0
+      origem_da_deteccao: alerta|relatos|ambos
       tem_slo: sim|nao
-    saidas: [alerta_de_falha, tem_slo, estrutura_time, tem_oncall, tem_sla]
+    saidas: [alerta_de_falha, origem_da_deteccao, tem_slo, modelo_de_plantao, tem_oncall, tem_sla]
     playbook: pb_inc_orq_s0
     layout:
       coluna: 0
-    status: rascunho
-    publico: false
   - id: inc_orq_c1
     raia: inc_orq
     tipo: chamada
@@ -223,13 +212,11 @@ decisoes:
     - para: inc_orq_e1
       condicao: alarme_falso
     estado: {}
-    entradas: [alerta_de_falha]
-    saidas: [alerta_triado, impacto_confirmado, linha_do_tempo_do_incidente, sinais_do_alerta, tem_runbook]
+    entradas: [alerta_de_falha, origem_da_deteccao]
+    saidas: [alerta_triado, impacto_confirmado, linha_do_tempo_do_incidente, sinais_do_alerta, tem_runbook, relatos_agrupados]
     playbook: pb_inc_orq_c1
     layout:
       coluna: 1
-    status: rascunho
-    publico: false
   - id: inc_orq_c2
     raia: inc_orq
     tipo: chamada
@@ -237,20 +224,34 @@ decisoes:
     rotulo: Classificar a severidade
     condicao: ''
     proximo:
-    - para: inc_orq_c3
+    - para: inc_orq_c11
       condicao: sev1
-    - para: inc_orq_c3
+    - para: inc_orq_c11
       condicao: sev2
-    - para: inc_orq_c3
+    - para: inc_orq_c11
       condicao: sev3
     estado: {}
     entradas: [alerta_triado, impacto_confirmado, tem_slo, sinais_do_alerta, tem_sla]
-    saidas: [severidade, janela_critica, tipo_janela, contencao_restrita, orcamento_erro_estourado]
+    saidas: [severidade, janela_critica, tipo_janela, contencao_restrita, orcamento_erro_estourado, dados_pessoais_no_alcance]
     playbook: pb_inc_orq_c2
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
+  - id: inc_orq_c11
+    raia: inc_orq
+    tipo: chamada
+    raia_chamada: com_prv
+    rotulo: "Avaliação de privacidade, em paralelo ao incidente"
+    condicao: ''
+    proximo:
+    - para: inc_orq_c3
+      condicao: exposicao_notificada
+    - para: inc_orq_c3
+      condicao: sem_exposicao
+    - para: inc_orq_c3
+      condicao: nao_aplicavel
+    estado: {}
+    entradas: [dados_pessoais_no_alcance]
+    playbook: pb_inc_orq_c11
   - id: inc_orq_c3
     raia: inc_orq
     tipo: chamada
@@ -263,13 +264,11 @@ decisoes:
     - para: inc_orq_c7
       condicao: escalar
     estado: {}
-    entradas: [severidade, estrutura_time, tem_oncall, linha_do_tempo_do_incidente]
+    entradas: [severidade, modelo_de_plantao, tem_oncall, linha_do_tempo_do_incidente]
     saidas: [papeis_do_incidente, requer_escalada]
     playbook: pb_inc_orq_c3
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   - id: inc_orq_c4
     raia: inc_orq
     tipo: chamada
@@ -281,12 +280,10 @@ decisoes:
       condicao: comunicado
     estado: {}
     entradas: [severidade, papeis_do_incidente]
-    saidas: [comunicado_do_incidente]
+    saidas: [comunicado_do_incidente, fase_do_comunicado]
     playbook: pb_inc_orq_c4
     layout:
       coluna: 4
-    status: rascunho
-    publico: false
   - id: inc_orq_c5
     raia: inc_orq
     tipo: chamada
@@ -302,8 +299,6 @@ decisoes:
     playbook: pb_inc_orq_c5
     layout:
       coluna: 5
-    status: rascunho
-    publico: false
   - id: inc_orq_c6
     raia: inc_orq
     tipo: chamada
@@ -317,12 +312,10 @@ decisoes:
       condicao: tentativas_esgotadas
     estado: {}
     entradas: [sinais_do_alerta, acao_de_contencao, contencao, tem_runbook]
-    saidas: [registro_da_mitigacao, verificacao_de_estabilidade, servico_restaurado]
+    saidas: [registro_da_mitigacao, verificacao_de_estabilidade, servico_restaurado, fase_do_comunicado, comunicado_do_incidente]
     playbook: pb_inc_orq_c6
     layout:
       coluna: 6
-    status: rascunho
-    publico: false
   - id: inc_orq_c7
     raia: inc_orq
     tipo: chamada
@@ -338,8 +331,6 @@ decisoes:
     playbook: pb_inc_orq_c7
     layout:
       coluna: 7
-    status: rascunho
-    publico: false
   - id: inc_orq_c8
     raia: inc_orq
     tipo: chamada
@@ -357,8 +348,6 @@ decisoes:
     playbook: pb_inc_orq_c8
     layout:
       coluna: 8
-    status: rascunho
-    publico: false
   - id: inc_orq_c9
     raia: inc_orq
     tipo: chamada
@@ -369,13 +358,11 @@ decisoes:
     - para: inc_orq_c10
       condicao: encerrado
     estado: {}
-    entradas: [verificacao_de_estabilidade, registro_da_mitigacao, linha_do_tempo_do_incidente]
+    entradas: [verificacao_de_estabilidade, registro_da_mitigacao, linha_do_tempo_do_incidente, fase_do_comunicado, comunicado_do_incidente]
     saidas: [comunicado_de_resolucao, relato_do_bug, linha_do_tempo_do_incidente]
     playbook: pb_inc_orq_c9
     layout:
       coluna: 7
-    status: rascunho
-    publico: false
   - id: inc_orq_c10
     raia: inc_orq
     tipo: chamada
@@ -393,8 +380,6 @@ decisoes:
     playbook: pb_inc_orq_c10
     layout:
       coluna: 8
-    status: rascunho
-    publico: false
   - id: inc_orq_e1
     raia: inc_orq
     tipo: fim
@@ -407,8 +392,6 @@ decisoes:
     playbook: pb_inc_orq_e1
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
   - id: inc_orq_e2
     raia: inc_orq
     tipo: fim
@@ -421,13 +404,11 @@ decisoes:
     playbook: pb_inc_orq_e2
     layout:
       coluna: 9
-    status: rascunho
-    publico: false
   # ---- raia inc_tri: Detecção e triagem ----
   - id: inc_tri_s0
     raia: inc_tri
     tipo: inicio
-    rotulo: Alerta recebido para triagem
+    rotulo: Alerta ou relatos recebidos para triagem
     condicao: ''
     proximo:
     - para: inc_tri_t1
@@ -436,8 +417,6 @@ decisoes:
     playbook: pb_inc_tri_s0
     layout:
       coluna: 0
-    status: rascunho
-    publico: false
   - id: inc_tri_t1
     raia: inc_tri
     tipo: tarefa
@@ -448,9 +427,22 @@ decisoes:
       condicao: ''
     estado:
       tem_runbook: sim|nao
-    entradas: [alerta_de_falha]
-    saidas: [linha_do_tempo_do_incidente, sinais_do_alerta, alerta_triado, tem_runbook]
+    entradas: [alerta_de_falha, origem_da_deteccao]
+    saidas: [relatos_agrupados, linha_do_tempo_do_incidente, sinais_do_alerta, alerta_triado, tem_runbook]
     subtarefas:
+      - id: inc_tri_t1_st4
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Juntar os relatos parecidos e acionar o plantão"
+        papel: suporte
+        quando: {todos: [{var: origem_da_deteccao, em: [relatos, ambos]}]}
+        porque: "o cliente às vezes avisa antes do alerta"
+        entradas: [origem_da_deteccao]
+        saidas: [relatos_agrupados]
+        tecnicas:
+          - tecnica: tec_coleta_de_relato
+            uso: obrigatoria
+            porque: "as mesmas perguntas a todos mostram se é o mesmo problema"
+        exemplo: "12 clientes desde 14h01 dizem que a tela fica branca ao pagar; plantão acionado às 14h05."
       - id: inc_tri_t1_st1
         categorias_ferramenta: [cf_observabilidade]
         rotulo: "Reconhecer o alerta e abrir a linha do tempo"
@@ -462,13 +454,12 @@ decisoes:
             uso: obrigatoria
             porque: "registrar desde o primeiro minuto evita reconstruir de memória depois"
         exemplo: "14h02: alerta reconhecido pelo plantonista; canal do incidente aberto com a linha do tempo."
-        status: rascunho
       - id: inc_tri_t1_st2
         categorias_ferramenta: [cf_observabilidade]
         rotulo: "Coletar os sinais: métricas, logs e mudanças recentes"
         papel: sre
         apoio: [dev]
-        entradas: [alerta_de_falha]
+        entradas: [alerta_de_falha, relatos_agrupados]
         saidas: [sinais_do_alerta]
         tecnicas:
           - tecnica: tec_telemetria_padronizada
@@ -477,8 +468,7 @@ decisoes:
           - tecnica: tec_logs_e_rastreamento
             uso: recomendada
             porque: "o rastro mostra onde a requisição falha"
-        exemplo: "Erro 500 do checkout em 12% desde 14h00; deploy da 4.12 às 13h55."
-        status: rascunho
+        exemplo: "Primeiro relato às 14h01: a busca começa às 13h50. Erro 500 do checkout em 12% desde 14h00; deploy da 4.12 às 13h55."
       - id: inc_tri_t1_st3
         categorias_ferramenta: [cf_base_de_conhecimento]
         rotulo: "Verificar se existe runbook para o alerta"
@@ -490,12 +480,9 @@ decisoes:
             uso: recomendada
             porque: "o runbook encurta o caminho até a primeira mitigação"
         exemplo: "Runbook do alerta de erro do checkout encontrado: passos de rollback e de desligar flags."
-        status: rascunho
     playbook: pb_inc_tri_t1
     layout:
       coluna: 1
-    status: rascunho
-    publico: false
   - id: inc_tri_g1
     raia: inc_tri
     tipo: bifurcacao
@@ -508,14 +495,12 @@ decisoes:
       condicao: "não, alarme falso ou sem impacto"
     estado:
       impacto_confirmado: "sim|nao"
-    entradas: [sinais_do_alerta, alerta_triado]
+    entradas: [sinais_do_alerta, alerta_triado, relatos_agrupados]
     saidas: [impacto_confirmado]
     papel: sre
     consultado: [suporte]
     apoio: [dev]
     playbook: pb_inc_tri_g1
-    status: rascunho
-    publico: false
     layout:
       coluna: 2
   - id: inc_tri_t2
@@ -541,7 +526,6 @@ decisoes:
             uso: recomendada
             porque: "o motivo do alarme falso entra na linha do tempo"
         exemplo: "Pico de erro de 30 segundos num endpoint interno sem cliente afetado."
-        status: rascunho
       - id: inc_tri_t2_st2
         categorias_ferramenta: [cf_observabilidade]
         rotulo: "Ajustar o limite, a janela ou a rota do alerta"
@@ -553,12 +537,9 @@ decisoes:
             uso: obrigatoria
             porque: "alarme falso repetido ensina o time a ignorar o alerta"
         exemplo: "Limite do alerta passa de 1% em 1 minuto para 2% em 5 minutos."
-        status: rascunho
     playbook: pb_inc_tri_t2
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
   - id: inc_tri_g2
     raia: inc_tri
     tipo: bifurcacao
@@ -574,8 +555,7 @@ decisoes:
     papel: sre
     apoio: [seguranca]
     playbook: pb_inc_tri_g2
-    status: rascunho
-    publico: false
+    indispensavel: "Um ataque tratado como falha comum continua em andamento."
   - id: inc_tri_t3
     raia: inc_tri
     tipo: tarefa
@@ -587,6 +567,12 @@ decisoes:
     estado: {}
     entradas: [sinais_do_alerta, alerta_triado]
     saidas: [evidencias_preservadas, linha_do_tempo_do_incidente]
+    ligacoes:
+    - demanda_destino: seguranca
+      para: sec_orq_s0
+      condicao: "há sinal de causa maliciosa"
+      tipo: aciona
+      rotulo: "Segurança investiga em paralelo"
     subtarefas:
       - id: inc_tri_t3_st1
         categorias_ferramenta: [cf_rastreio_de_tarefas]
@@ -600,7 +586,6 @@ decisoes:
             uso: recomendada
             porque: "deixa claro quem comanda o incidente e quem conduz a investigação de segurança"
         exemplo: "Acessos de um IP desconhecido ao painel de administração; a segurança foi chamada e o incidente segue em paralelo."
-        status: rascunho
       - id: inc_tri_t3_st2
         categorias_ferramenta: [cf_observabilidade]
         rotulo: "Preservar logs, imagens e acessos antes de qualquer contenção"
@@ -613,7 +598,6 @@ decisoes:
             uso: obrigatoria
             porque: "o que não foi guardado antes da contenção se perde"
         exemplo: "Logs de acesso das últimas 48 horas copiados para um local protegido, antes de reiniciar os servidores."
-        status: rascunho
       - id: inc_tri_t3_st3
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         rotulo: "Registrar na linha do tempo o que foi preservado e por quem"
@@ -625,10 +609,7 @@ decisoes:
             uso: recomendada
             porque: "a ordem dos fatos importa para a investigação e para o post-mortem"
         exemplo: "Entrada na linha do tempo: logs de acesso preservados às 14h20, guardados pela segurança."
-        status: rascunho
     playbook: pb_inc_tri_t3
-    status: rascunho
-    publico: false
   - id: inc_tri_e1
     raia: inc_tri
     tipo: fim
@@ -641,8 +622,6 @@ decisoes:
     playbook: pb_inc_tri_e1
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   - id: inc_tri_e2
     raia: inc_tri
     tipo: fim
@@ -655,8 +634,6 @@ decisoes:
     playbook: pb_inc_tri_e2
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   # ---- raia inc_cls: Classificação de severidade ----
   - id: inc_cls_s0
     raia: inc_cls
@@ -671,8 +648,6 @@ decisoes:
     playbook: pb_inc_cls_s0
     layout:
       coluna: 0
-    status: rascunho
-    publico: false
   - id: inc_cls_t1
     raia: inc_cls
     tipo: tarefa
@@ -684,16 +659,16 @@ decisoes:
     estado:
       severidade: sev1|sev2|sev3
     entradas: [alerta_triado, impacto_confirmado, tem_slo, tem_sla]
-    saidas: [raio_de_impacto, severidade, justificativa_da_severidade, orcamento_erro_estourado]
+    saidas: [raio_de_impacto, severidade, justificativa_da_severidade, orcamento_erro_estourado, dados_pessoais_no_alcance]
     subtarefas:
       - id: inc_cls_t1_st1
         categorias_ferramenta: [cf_observabilidade]
         exemplo: "Compras afetadas: 8 mil nos últimos 15 minutos, em 3 países, com cerca de 12% das tentativas de pagamento falhando."
-        rotulo: "Estimar o raio de impacto"
+        rotulo: "Estimar o raio de impacto e dizer se há dados pessoais no alcance"
         papel: sre
         apoio: [dev]
         entradas: [alerta_triado, impacto_confirmado]
-        saidas: [raio_de_impacto]
+        saidas: [raio_de_impacto, dados_pessoais_no_alcance]
         tecnicas:
           - tecnica: tec_blast_radius
             uso: obrigatoria
@@ -701,10 +676,9 @@ decisoes:
           - tecnica: tec_slo_sli
             uso: opcional
             porque: "traduz o alerta em impacto percebido pelo cliente"
-        status: rascunho
       - id: inc_cls_t1_st2
         categorias_ferramenta: [cf_rastreio_de_tarefas]
-        exemplo: "Indisponibilidade parcial do checkout com perda de receita relevante cai na linha de SEV2 da matriz. Se as vendas pararem por completo, sobe para SEV1."
+        exemplo: "12% das compras falham no único meio de pagamento da região, sem contorno: linha de SEV2 da matriz. Se as vendas pararem por completo, sobe para SEV1."
         rotulo: "Aplicar a matriz de severidade"
         papel: sre
         apoio: [tech_lead]
@@ -723,10 +697,9 @@ decisoes:
             quando: {todos: [{var: tem_slo, igual: "sim"}]}
             porque: "com SLO definido, o consumo do orçamento de erro mostra a gravidade"
         consultado: [pm]
-        status: rascunho
       - id: inc_cls_t1_st3
         categorias_ferramenta: [cf_rastreio_de_tarefas]
-        exemplo: "Severidade SEV2 registrada às 14h20, com a justificativa: 12% das compras falham, há contorno por outro meio de pagamento."
+        exemplo: "Severidade SEV2 registrada às 14h20, com a justificativa: 12% das compras falham no único meio de pagamento da região, sem contorno."
         rotulo: "Registrar a severidade e a justificativa"
         papel: sre
         entradas: [severidade, raio_de_impacto]
@@ -739,12 +712,9 @@ decisoes:
             uso: condicional
             quando: {todos: [{var: severidade, em: [sev1, sev2]}]}
             porque: "SEV1 e SEV2 pedem post-mortem formal, e fatos registrados sem culpa alimentam essa análise"
-        status: rascunho
     playbook: pb_inc_cls_t1
     layout:
       coluna: 1
-    status: rascunho
-    publico: false
   - id: inc_cls_g1
     raia: inc_cls
     tipo: bifurcacao
@@ -772,8 +742,6 @@ decisoes:
     playbook: pb_inc_cls_g1
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
   - id: inc_cls_t2
     raia: inc_cls
     tipo: tarefa
@@ -805,7 +773,6 @@ decisoes:
           - tecnica: tec_capacity_planning_sazonal
             uso: opcional
             porque: "ajuda a calibrar a severidade mínima nos picos previsíveis"
-        status: rascunho
       - id: inc_cls_t2_st2
         categorias_ferramenta: [cf_sinalizadores_e_experimentos]
         exemplo: "Durante a janela, a reversão do release fica proibida sem aprovação do responsável. A contenção passa a ser desligar a flag da novidade."
@@ -826,7 +793,6 @@ decisoes:
             uso: condicional
             quando: {todos: [{var: tipo_janela, em: [freeze, manutencao]}]}
             porque: "em freeze ou manutenção, qualquer mudança exige exceção aprovada"
-        status: rascunho
       - id: inc_cls_t2_st3
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         exemplo: "Na linha do tempo: \"14h35, severidade elevada de SEV3 para SEV2 por causa do lançamento em andamento\"."
@@ -838,12 +804,9 @@ decisoes:
           - tecnica: tec_linha_do_tempo
             uso: recomendada
             porque: "quem assume depois entende por que a severidade subiu"
-        status: rascunho
     playbook: pb_inc_cls_t2
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   - id: inc_cls_g2
     raia: inc_cls
     tipo: bifurcacao
@@ -869,8 +832,6 @@ decisoes:
     informado: [gerente_de_engenharia]
     apoio: [tech_lead]
     playbook: pb_inc_cls_g2
-    status: rascunho
-    publico: false
     layout:
       coluna: 4
   - id: inc_cls_e1
@@ -886,8 +847,6 @@ decisoes:
     playbook: pb_inc_cls_e1
     layout:
       coluna: 5
-    status: rascunho
-    publico: false
   - id: inc_cls_e2
     raia: inc_cls
     tipo: fim
@@ -901,8 +860,6 @@ decisoes:
     playbook: pb_inc_cls_e2
     layout:
       coluna: 5
-    status: rascunho
-    publico: false
   - id: inc_cls_e3
     raia: inc_cls
     tipo: fim
@@ -916,8 +873,6 @@ decisoes:
     playbook: pb_inc_cls_e3
     layout:
       coluna: 5
-    status: rascunho
-    publico: false
   # ---- raia inc_cmd: Comando do incidente ----
   - id: inc_cmd_s0
     raia: inc_cmd
@@ -931,8 +886,6 @@ decisoes:
     playbook: pb_inc_cmd_s0
     layout:
       coluna: 0
-    status: rascunho
-    publico: false
   - id: inc_cmd_g1
     raia: inc_cmd
     tipo: bifurcacao
@@ -949,8 +902,6 @@ decisoes:
     papel: sre
     consultado: [pm]
     playbook: pb_inc_cmd_g1
-    status: rascunho
-    publico: false
     layout:
       coluna: 1
   - id: inc_cmd_t1
@@ -977,7 +928,6 @@ decisoes:
             uso: recomendada
             porque: "define quem comanda mesmo em SEV3"
         exemplo: "Ticket SEV3 com o link da linha do tempo e o serviço afetado."
-        status: rascunho
       - id: inc_cmd_t1_st2
         categorias_ferramenta: [cf_comunicacao_da_equipe]
         rotulo: "Identificar e acionar o dono do serviço"
@@ -989,12 +939,9 @@ decisoes:
             uso: recomendada
             porque: "diz a quem recorrer se o dono não responder"
         exemplo: "Dono do serviço de relatórios acionado no horário comercial."
-        status: rascunho
     playbook: pb_inc_cmd_t1
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
   - id: inc_cmd_g2
     raia: inc_cmd
     tipo: bifurcacao
@@ -1010,16 +957,14 @@ decisoes:
     - para: inc_cmd_t5
       condicao: follow-the-sun (fusos que se revezam)
     estado:
-      estrutura_time: oncall_dedicado|you_build_you_run|pequeno_horario_comercial|follow_the_sun
+      modelo_de_plantao: oncall_dedicado|you_build_you_run|pequeno_horario_comercial|follow_the_sun
       tem_oncall: sim|nao
-    entradas: [estrutura_time, tem_oncall]
+    entradas: [modelo_de_plantao, tem_oncall]
     papel: sre
     apoio: [gerente_de_engenharia]
     playbook: pb_inc_cmd_g2
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
   - id: inc_cmd_t2
     raia: inc_cmd
     tipo: tarefa
@@ -1029,7 +974,7 @@ decisoes:
     - para: inc_cmd_g3
       condicao: ''
     estado:
-      estrutura_time: oncall_dedicado
+      modelo_de_plantao: oncall_dedicado
       tem_oncall: sim
     entradas: [linha_do_tempo_do_incidente]
     saidas: [papeis_do_incidente]
@@ -1045,7 +990,6 @@ decisoes:
             uso: obrigatoria
             porque: "o plantão garante alguém disponível a qualquer hora"
         exemplo: "Plantonista de SRE acionado em 3 minutos."
-        status: rascunho
       - id: inc_cmd_t2_st2
         categorias_ferramenta: [cf_comunicacao_da_equipe]
         rotulo: "Assumir o comando e distribuir os papéis"
@@ -1058,12 +1002,9 @@ decisoes:
             uso: obrigatoria
             porque: "um único comando evita decisões em paralelo"
         exemplo: "IC no plantonista; comunicação com a PM; registro com um dev."
-        status: rascunho
     playbook: pb_inc_cmd_t2
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   - id: inc_cmd_t3
     raia: inc_cmd
     tipo: tarefa
@@ -1073,7 +1014,7 @@ decisoes:
     - para: inc_cmd_g3
       condicao: ''
     estado:
-      estrutura_time: you_build_you_run
+      modelo_de_plantao: you_build_you_run
       tem_oncall: nao
     entradas: [linha_do_tempo_do_incidente]
     saidas: [papeis_do_incidente]
@@ -1089,7 +1030,6 @@ decisoes:
             uso: obrigatoria
             porque: "mesmo sem plantão formal, alguém comanda"
         exemplo: "A dev que mantém o serviço de cupons assume o comando."
-        status: rascunho
       - id: inc_cmd_t3_st2
         categorias_ferramenta: [cf_comunicacao_da_equipe]
         rotulo: "Montar um rodízio informal se passar do horário"
@@ -1097,7 +1037,6 @@ decisoes:
         entradas: [papeis_do_incidente]
         saidas: [papeis_do_incidente]
         exemplo: "Duas pessoas do time se revezam a cada 2 horas até a resolução."
-        status: rascunho
         tecnicas:
         - tecnica: tec_escalonamento
           uso: recomendada
@@ -1105,8 +1044,6 @@ decisoes:
     playbook: pb_inc_cmd_t3
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   - id: inc_cmd_t4
     raia: inc_cmd
     tipo: tarefa
@@ -1116,7 +1053,7 @@ decisoes:
     - para: inc_cmd_g3
       condicao: ''
     estado:
-      estrutura_time: pequeno_horario_comercial
+      modelo_de_plantao: pequeno_horario_comercial
       tem_oncall: nao
     entradas: [linha_do_tempo_do_incidente]
     saidas: [papeis_do_incidente]
@@ -1132,7 +1069,6 @@ decisoes:
             uso: obrigatoria
             porque: "o time pequeno precisa de um comando claro"
         exemplo: "O tech lead comanda e chama um dev para investigar."
-        status: rascunho
       - id: inc_cmd_t4_st2
         categorias_ferramenta: [cf_comunicacao_da_equipe]
         rotulo: "Acionar cobertura fora do horário"
@@ -1144,12 +1080,9 @@ decisoes:
             uso: recomendada
             porque: "a cobertura é combinada antes de faltar gente"
         exemplo: "Combinado com o time de plataforma: eles cobrem a noite se o incidente continuar."
-        status: rascunho
     playbook: pb_inc_cmd_t4
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   - id: inc_cmd_t5
     raia: inc_cmd
     tipo: tarefa
@@ -1159,7 +1092,7 @@ decisoes:
     - para: inc_cmd_g3
       condicao: ''
     estado:
-      estrutura_time: follow_the_sun
+      modelo_de_plantao: follow_the_sun
       tem_oncall: sim  # responsável do turno ativo
       turno_ativo: região ou fuso que detém o comando agora
       handoff_confirmado: sim|nao  # em SEV1 o comando só muda de turno com sim
@@ -1177,7 +1110,6 @@ decisoes:
             uso: obrigatoria
             porque: "o comando acompanha o fuso que está trabalhando"
         exemplo: "Turno de São Paulo detém o comando até 18h; IC no SRE de plantão."
-        status: rascunho
       - id: inc_cmd_t5_st2
         categorias_ferramenta: [cf_comunicacao_da_equipe]
         rotulo: "Confirmar o handoff com o próximo turno"
@@ -1189,12 +1121,9 @@ decisoes:
             uso: obrigatoria
             porque: "em SEV1 o comando só muda de mão com confirmação"
         exemplo: "Handoff para Lisboa às 18h com estado, hipóteses e próximos passos; Lisboa confirma."
-        status: rascunho
     playbook: pb_inc_cmd_t5
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   - id: inc_cmd_g3
     raia: inc_cmd
     tipo: bifurcacao
@@ -1216,8 +1145,6 @@ decisoes:
     playbook: pb_inc_cmd_g3
     layout:
       coluna: 4
-    status: rascunho
-    publico: false
   - id: inc_cmd_e1
     raia: inc_cmd
     tipo: fim
@@ -1230,8 +1157,6 @@ decisoes:
     playbook: pb_inc_cmd_e1
     layout:
       coluna: 5
-    status: rascunho
-    publico: false
   - id: inc_cmd_e2
     raia: inc_cmd
     tipo: fim
@@ -1244,8 +1169,6 @@ decisoes:
     playbook: pb_inc_cmd_e2
     layout:
       coluna: 5
-    status: rascunho
-    publico: false
   # ---- raia inc_esc: Escalada ----
   - id: inc_esc_s0
     raia: inc_esc
@@ -1259,8 +1182,6 @@ decisoes:
     playbook: pb_inc_esc_s0
     layout:
       coluna: 0
-    status: rascunho
-    publico: false
   - id: inc_esc_t1
     raia: inc_esc
     tipo: tarefa
@@ -1283,7 +1204,6 @@ decisoes:
         entradas: [requer_escalada, registro_da_mitigacao, linha_do_tempo_do_incidente]
         saidas: [motivo_escalada, linha_do_tempo_do_incidente]
         exemplo: "Motivo: mitigação esgotada depois de 3 tentativas no gateway de pagamento."
-        status: rascunho
         tecnicas:
         - tecnica: tec_linha_do_tempo
           uso: recomendada
@@ -1300,12 +1220,9 @@ decisoes:
             uso: obrigatoria
             porque: "a escalada leva o contexto para quem chega não começar do zero"
         exemplo: "Para o time de pagamentos: SEV1, 3 mitigações sem efeito, link da linha do tempo."
-        status: rascunho
     playbook: pb_inc_esc_t1
     layout:
       coluna: 1
-    status: rascunho
-    publico: false
   - id: inc_esc_e1
     raia: inc_esc
     tipo: fim
@@ -1318,8 +1235,6 @@ decisoes:
     playbook: pb_inc_esc_e1
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
   # ---- raia inc_rcl: Reavaliação de severidade ----
   - id: inc_rcl_s0
     raia: inc_rcl
@@ -1333,8 +1248,6 @@ decisoes:
     playbook: pb_inc_rcl_s0
     layout:
       coluna: 0
-    status: rascunho
-    publico: false
   - id: inc_rcl_t1
     raia: inc_rcl
     tipo: tarefa
@@ -1356,7 +1269,6 @@ decisoes:
         entradas: [severidade, linha_do_tempo_do_incidente]
         saidas: [severidade_anterior, linha_do_tempo_do_incidente]
         exemplo: "15h10: severidade vigente SEV2, reavaliação pedida depois da escalada."
-        status: rascunho
       - id: inc_rcl_t1_st2
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         rotulo: "Reaplicar a matriz com a informação nova"
@@ -1371,12 +1283,9 @@ decisoes:
             uso: obrigatoria
             porque: "a mesma matriz da classificação evita subir ou descer por sensação"
         exemplo: "Com a falha atingindo também o PIX, a matriz aponta SEV1."
-        status: rascunho
     playbook: pb_inc_rcl_t1
     layout:
       coluna: 1
-    status: rascunho
-    publico: false
   - id: inc_rcl_g1
     raia: inc_rcl
     tipo: bifurcacao
@@ -1397,8 +1306,6 @@ decisoes:
     informado: [stakeholder]
     apoio: [pm]
     playbook: pb_inc_rcl_g1
-    status: rascunho
-    publico: false
     layout:
       coluna: 2
   - id: inc_rcl_e1
@@ -1413,8 +1320,6 @@ decisoes:
     playbook: pb_inc_rcl_e1
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   - id: inc_rcl_e2
     raia: inc_rcl
     tipo: fim
@@ -1427,8 +1332,6 @@ decisoes:
     playbook: pb_inc_rcl_e2
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   # ---- raia inc_com: Comunicação por severidade ----
   - id: inc_com_s0
     raia: inc_com
@@ -1442,8 +1345,6 @@ decisoes:
     playbook: pb_inc_com_s0
     layout:
       coluna: 0
-    status: rascunho
-    publico: false
   - id: inc_com_g1
     raia: inc_com
     tipo: bifurcacao
@@ -1464,8 +1365,6 @@ decisoes:
     playbook: pb_inc_com_g1
     layout:
       coluna: 1
-    status: rascunho
-    publico: false
   - id: inc_com_t1
     raia: inc_com
     tipo: tarefa
@@ -1477,7 +1376,7 @@ decisoes:
     estado:
       severidade: sev1
     entradas: [papeis_do_incidente, severidade, turno_ativo, handoff_de_turno]
-    saidas: [comunicado_do_incidente]
+    saidas: [comunicado_do_incidente, fase_do_comunicado]
     subtarefas:
       - id: inc_com_t1_st1
         categorias_ferramenta: [cf_comunicacao_da_equipe]
@@ -1490,10 +1389,9 @@ decisoes:
             uso: obrigatoria
             porque: "SEV1 precisa de um lugar só para decidir rápido"
         exemplo: "Sala aberta às 14h06 com IC, comunicação, registro e dois investigadores."
-        status: rascunho
       - id: inc_com_t1_st2
         categorias_ferramenta: [cf_comunicacao_da_equipe]
-        rotulo: "Publicar o comunicado a cada 30 minutos"
+        rotulo: "Publicar o comunicado interno a cada 30 minutos"
         papel: pm
         apoio: [suporte]
         entradas: [papeis_do_incidente, severidade]
@@ -1509,11 +1407,7 @@ decisoes:
           - tecnica: tec_comunicacao_incidente
             uso: obrigatoria
             porque: "cadência fixa reduz perguntas paralelas ao time"
-          - tecnica: tec_status_page
-            uso: recomendada
-            porque: "clientes e suporte veem a mesma informação"
         exemplo: "14h30: 12% dos pagamentos com cartão falham; rollback em andamento; próxima atualização às 15h."
-        status: rascunho
       - id: inc_com_t1_st3
         categorias_ferramenta: [cf_comunicacao_da_equipe]
         rotulo: "Explicar a mudança de severidade no comunicado"
@@ -1526,7 +1420,6 @@ decisoes:
         entradas: [comunicado_do_incidente]
         saidas: [comunicado_do_incidente]
         exemplo: "Atualização: o incidente subiu para SEV1 porque o PIX também foi afetado."
-        status: rascunho
       - id: inc_com_t1_st4
         categorias_ferramenta: [cf_comunicacao_da_equipe]
         rotulo: "Anunciar a troca de comando entre turnos"
@@ -1539,12 +1432,45 @@ decisoes:
         entradas: [handoff_de_turno, turno_ativo]
         saidas: [comunicado_do_incidente]
         exemplo: "18h: o comando passa para Lisboa; IC agora é o SRE de plantão de lá."
-        status: rascunho
+      - id: inc_com_t1_st5
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Escrever o comunicado ao cliente"
+        papel: suporte
+        consultado: [sre]
+        entradas: [severidade, papeis_do_incidente]
+        saidas: [comunicado_do_incidente, fase_do_comunicado]
+        tecnicas:
+          - tecnica: tec_comunicacao_incidente
+            uso: obrigatoria
+            porque: "a fase e a hora da próxima mensagem evitam que o cliente precise perguntar"
+        exemplo: "Investigando: parte dos pagamentos com cartão está falhando. Estamos vendo agora. Próxima atualização às 14h30."
+      - id: inc_com_t1_st6
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Aprovar o comunicado ao cliente"
+        papel: pm
+        quando: {todos: [{var: porte, em: [startup, pequena, media, grande]}]}
+        porque: "no SEV1 o risco de imagem pede um segundo olhar"
+        entradas: [comunicado_do_incidente]
+        saidas: [comunicado_do_incidente]
+        tecnicas:
+          - tecnica: tec_comunicacao_incidente
+            uso: obrigatoria
+            porque: "a fase e a hora da próxima mensagem evitam que o cliente precise perguntar"
+        exemplo: "A PM troca o nome do serviço pelo efeito que o cliente sente e aprova em 3 minutos."
+      - id: inc_com_t1_st7
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Publicar na página de status e responder os chamados abertos"
+        papel: suporte
+        entradas: [comunicado_do_incidente]
+        saidas: [comunicado_do_incidente]
+        tecnicas:
+          - tecnica: tec_status_page
+            uso: obrigatoria
+            porque: "o cliente acha a resposta num lugar só, sem abrir chamado"
+        exemplo: "Página atualizada às 14h12 e 12 chamados respondidos com o mesmo texto e o link."
     playbook: pb_inc_com_t1
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
   - id: inc_com_t2
     raia: inc_com
     tipo: tarefa
@@ -1556,7 +1482,7 @@ decisoes:
     estado:
       severidade: sev2
     entradas: [papeis_do_incidente, severidade]
-    saidas: [comunicado_do_incidente]
+    saidas: [comunicado_do_incidente, fase_do_comunicado]
     subtarefas:
       - id: inc_com_t2_st1
         categorias_ferramenta: [cf_comunicacao_da_equipe]
@@ -1570,7 +1496,6 @@ decisoes:
             uso: obrigatoria
             porque: "cadência combinada mantém a confiança sem travar o time"
         exemplo: "15h: lentidão no relatório de vendas para creators; causa em investigação; próxima atualização às 16h."
-        status: rascunho
       - id: inc_com_t2_st2
         categorias_ferramenta: [cf_comunicacao_da_equipe]
         rotulo: "Explicar a mudança de severidade no comunicado"
@@ -1583,12 +1508,24 @@ decisoes:
         entradas: [comunicado_do_incidente]
         saidas: [comunicado_do_incidente]
         exemplo: "Atualização: o incidente desceu para SEV2 depois do rollback."
-        status: rascunho
+      - id: inc_com_t2_st3
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Publicar o comunicado ao cliente na página de status e responder os chamados abertos"
+        papel: suporte
+        consultado: [sre]
+        entradas: [severidade, papeis_do_incidente]
+        saidas: [comunicado_do_incidente, fase_do_comunicado]
+        tecnicas:
+          - tecnica: tec_comunicacao_incidente
+            uso: obrigatoria
+            porque: "a fase e a hora da próxima mensagem evitam que o cliente precise perguntar"
+          - tecnica: tec_status_page
+            uso: recomendada
+            porque: "o cliente acha a resposta num lugar só, sem abrir chamado"
+        exemplo: "Investigando: o relatório de vendas está lento. Próxima atualização às 16h."
     playbook: pb_inc_com_t2
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
   - id: inc_com_t3
     raia: inc_com
     tipo: tarefa
@@ -1600,7 +1537,7 @@ decisoes:
     estado:
       severidade: sev3
     entradas: [papeis_do_incidente]
-    saidas: [comunicado_do_incidente]
+    saidas: [comunicado_do_incidente, fase_do_comunicado]
     subtarefas:
       - id: inc_com_t3_st1
         categorias_ferramenta: [cf_rastreio_de_tarefas]
@@ -1613,12 +1550,21 @@ decisoes:
             uso: recomendada
             porque: "o aviso diz o que houve, o efeito e o próximo passo"
         exemplo: "Ticket SEV3 atribuído ao dono do serviço de relatórios, com a linha do tempo."
-        status: rascunho
+      - id: inc_com_t3_st2
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Responder os clientes que relataram"
+        papel: suporte
+        consultado: [sre]
+        entradas: [papeis_do_incidente]
+        saidas: [comunicado_do_incidente, fase_do_comunicado]
+        tecnicas:
+          - tecnica: tec_comunicacao_incidente
+            uso: recomendada
+            porque: "poucos afetados pedem resposta direta, sem página de status"
+        exemplo: "Aos 2 clientes que avisaram: o filtro do relatório está com erro, e avisamos quando voltar."
     playbook: pb_inc_com_t3
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
   - id: inc_com_g2
     raia: inc_com
     tipo: bifurcacao
@@ -1635,8 +1581,7 @@ decisoes:
     apoio: [suporte]
     consultado: [stakeholder]
     playbook: pb_inc_com_g2
-    status: rascunho
-    publico: false
+    indispensavel: "Contrato e prazo legal valem em qualquer porte."
   - id: inc_com_t4
     raia: inc_com
     tipo: tarefa
@@ -1661,7 +1606,6 @@ decisoes:
             uso: obrigatoria
             porque: "o contrato define o prazo e o conteúdo do aviso"
         exemplo: "O contrato do cliente grande pede aviso em 4 horas; a lei de proteção de dados pede aviso à autoridade em prazo razoável."
-        status: rascunho
       - id: inc_com_t4_st2
         categorias_ferramenta: [cf_comunicacao_da_equipe]
         rotulo: "Redigir e enviar o comunicado formal a cada cliente ou autoridade"
@@ -1674,7 +1618,6 @@ decisoes:
             uso: obrigatoria
             porque: "estrutura o aviso: o que houve, o efeito e o que foi feito"
         exemplo: "Comunicado com horário do incidente, serviços afetados, efeito para o cliente e ações em curso, enviado a 3 clientes contratuais."
-        status: rascunho
       - id: inc_com_t4_st3
         categorias_ferramenta: [cf_suporte_e_atendimento]
         rotulo: "Guardar a prova do envio e a data limite cumprida"
@@ -1682,10 +1625,8 @@ decisoes:
         entradas: [notificacao_formal_do_incidente]
         saidas: [notificacao_formal_do_incidente]
         exemplo: "Protocolo de cada envio guardado com o horário, para a auditoria."
-        status: rascunho
     playbook: pb_inc_com_t4
-    status: rascunho
-    publico: false
+    indispensavel: "O comunicado formal cumpre contrato ou lei, com prazo."
   - id: inc_com_e1
     raia: inc_com
     tipo: fim
@@ -1698,8 +1639,6 @@ decisoes:
     playbook: pb_inc_com_e1
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   # ---- raia inc_con: Contenção de danos ----
   - id: inc_con_s0
     raia: inc_con
@@ -1713,8 +1652,6 @@ decisoes:
     playbook: pb_inc_con_s0
     layout:
       coluna: 0
-    status: rascunho
-    publico: false
   - id: inc_con_g1
     raia: inc_con
     tipo: bifurcacao
@@ -1734,8 +1671,6 @@ decisoes:
     apoio: [dev]
     consultado: [pm]
     playbook: pb_inc_con_g1
-    status: rascunho
-    publico: false
     layout:
       coluna: 1
   - id: inc_con_t1
@@ -1766,7 +1701,6 @@ decisoes:
             uso: obrigatoria
             porque: "volta ao último estado conhecido como bom"
         exemplo: "Rollback da versão 4.12 às 14h12."
-        status: rascunho
       - id: inc_con_t1_st2
         categorias_ferramenta: [cf_sinalizadores_e_experimentos]
         rotulo: "Desligar a funcionalidade por flag ou isolar o componente"
@@ -1782,12 +1716,9 @@ decisoes:
             uso: obrigatoria
             porque: "desliga sem deploy, inclusive em janela crítica"
         exemplo: "Flag do novo cálculo de frete desligada; serviço de frete isolado do checkout."
-        status: rascunho
     playbook: pb_inc_con_t1
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
   - id: inc_con_t2
     raia: inc_con
     tipo: tarefa
@@ -1813,7 +1744,6 @@ decisoes:
             uso: obrigatoria
             porque: "contém sem tirar o que funciona"
         exemplo: "Só o parcelamento em 12 vezes desligado; o resto do checkout segue."
-        status: rascunho
       - id: inc_con_t2_st2
         categorias_ferramenta: [cf_sinalizadores_e_experimentos]
         rotulo: "Degradar de forma controlada"
@@ -1826,12 +1756,9 @@ decisoes:
             uso: obrigatoria
             porque: "o cliente perde um extra, não a compra"
         exemplo: "Recomendações desligadas para aliviar o banco; vitrine continua."
-        status: rascunho
     playbook: pb_inc_con_t2
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
   - id: inc_con_t3
     raia: inc_con
     tipo: tarefa
@@ -1857,12 +1784,9 @@ decisoes:
             uso: recomendada
             porque: "conter só quando o alcance pode crescer"
         exemplo: "Lentidão estável e sem crescimento: sem contenção, só observação."
-        status: rascunho
     playbook: pb_inc_con_t3
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
   - id: inc_con_e1
     raia: inc_con
     tipo: fim
@@ -1875,8 +1799,6 @@ decisoes:
     playbook: pb_inc_con_e1
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   # ---- raia inc_mit: Mitigação e verificação ----
   - id: inc_mit_s0
     raia: inc_mit
@@ -1890,8 +1812,6 @@ decisoes:
     playbook: pb_inc_mit_s0
     layout:
       coluna: 0
-    status: rascunho
-    publico: false
   - id: inc_mit_t1
     raia: inc_mit
     tipo: tarefa
@@ -1905,7 +1825,7 @@ decisoes:
       severidade: sev1|sev2|sev3
       tentativas_mitigacao: 0  # contador inteiro, inicia em 0; lido aqui; cada execução de mitigação é uma tentativa e o limite é 3
     entradas: [sinais_do_alerta, acao_de_contencao, contencao, tem_runbook, linha_do_tempo_do_incidente, ambiente_de_dr]
-    saidas: [registro_da_mitigacao, servico_restaurado, linha_do_tempo_do_incidente]
+    saidas: [registro_da_mitigacao, servico_restaurado, linha_do_tempo_do_incidente, fase_do_comunicado, comunicado_do_incidente]
     subtarefas:
       - id: inc_mit_t1_st1
         categorias_ferramenta: [cf_base_de_conhecimento]
@@ -1920,7 +1840,6 @@ decisoes:
             uso: obrigatoria
             porque: "passos conhecidos reduzem o tempo de restauração"
         exemplo: "Runbook do checkout: reiniciar o pool de conexões e limpar o cache de cupons."
-        status: rascunho
       - id: inc_mit_t1_st2
         categorias_ferramenta: [cf_integracao_e_entrega_continuas]
         rotulo: "Aplicar a mitigação mais segura conhecida"
@@ -1935,7 +1854,6 @@ decisoes:
             uso: recomendada
             porque: "reversível primeiro, diagnóstico depois"
         exemplo: "Sem runbook: aumentar réplicas do serviço de cupons e trocar a rota para a região saudável."
-        status: rascunho
       - id: inc_mit_t1_st3
         categorias_ferramenta: [cf_observabilidade]
         rotulo: "Registrar a tentativa e medir o efeito"
@@ -1947,7 +1865,6 @@ decisoes:
             uso: obrigatoria
             porque: "cada tentativa vira fato com horário"
         exemplo: "Tentativa 1 às 14h15: erro caiu de 12% para 0,3%."
-        status: rascunho
       - id: inc_mit_t1_st4
         categorias_ferramenta: [cf_integracao_e_entrega_continuas]
         rotulo: "Acionar o failover para o ambiente de DR"
@@ -1962,12 +1879,23 @@ decisoes:
             uso: obrigatoria
             porque: "o failover segue o runbook testado e já planeja a volta"
         exemplo: "Região principal fora do ar; failover para a secundária em 12 minutos."
-        status: rascunho
+      - id: inc_mit_t1_st5
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Avisar o cliente de que a causa foi identificada"
+        papel: suporte
+        consultado: [sre]
+        quando: {todos: [{var: severidade, em: [sev1, sev2]}]}
+        porque: "o cliente do SEV1 e do SEV2 acompanha cada fase"
+        entradas: [registro_da_mitigacao]
+        saidas: [comunicado_do_incidente, fase_do_comunicado]
+        tecnicas:
+          - tecnica: tec_comunicacao_incidente
+            uso: obrigatoria
+            porque: "a fase e a hora da próxima mensagem evitam que o cliente precise perguntar"
+        exemplo: "Identificado: achamos a causa das falhas no pagamento e estamos aplicando a correção."
     playbook: pb_inc_mit_t1
     layout:
       coluna: 1
-    status: rascunho
-    publico: false
   - id: inc_mit_g1
     raia: inc_mit
     tipo: bifurcacao
@@ -1988,8 +1916,6 @@ decisoes:
     apoio: [dev]
     consultado: [pm]
     playbook: pb_inc_mit_g1
-    status: rascunho
-    publico: false
     layout:
       coluna: 2
   - id: inc_mit_g3
@@ -2008,8 +1934,7 @@ decisoes:
     apoio: [engenheiro_de_dados]
     consultado: [pm]
     playbook: pb_inc_mit_g3
-    status: rascunho
-    publico: false
+    indispensavel: "Dado perdido ou corrompido não volta sozinho com o serviço no ar."
   - id: inc_mit_t2
     raia: inc_mit
     tipo: tarefa
@@ -2021,7 +1946,7 @@ decisoes:
     estado:
       servico_restaurado: sim
     entradas: [registro_da_mitigacao, sinais_do_alerta]
-    saidas: [verificacao_de_estabilidade, servico_restaurado]
+    saidas: [verificacao_de_estabilidade, servico_restaurado, fase_do_comunicado, comunicado_do_incidente]
     subtarefas:
       - id: inc_mit_t2_st1
         categorias_ferramenta: [cf_observabilidade]
@@ -2034,7 +1959,6 @@ decisoes:
             uso: obrigatoria
             porque: "o indicador do cliente diz se o serviço voltou"
         exemplo: "Taxa de erro de volta a 0,2% e conversão do checkout normal."
-        status: rascunho
       - id: inc_mit_t2_st2
         categorias_ferramenta: [cf_observabilidade]
         rotulo: "Observar a janela de estabilidade"
@@ -2046,12 +1970,23 @@ decisoes:
             uso: obrigatoria
             porque: "a mesma métrica antes e depois mostra se ficou estável"
         exemplo: "30 minutos estáveis antes de declarar a mitigação concluída."
-        status: rascunho
+      - id: inc_mit_t2_st3
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Avisar o cliente de que o serviço voltou e segue em observação"
+        papel: suporte
+        consultado: [sre]
+        quando: {todos: [{var: severidade, em: [sev1, sev2]}]}
+        porque: "dizer que voltou evita novas tentativas às cegas"
+        entradas: [verificacao_de_estabilidade]
+        saidas: [comunicado_do_incidente, fase_do_comunicado]
+        tecnicas:
+          - tecnica: tec_comunicacao_incidente
+            uso: obrigatoria
+            porque: "a fase e a hora da próxima mensagem evitam que o cliente precise perguntar"
+        exemplo: "Monitorando: os pagamentos voltaram às 14h40. Seguimos de olho pelos próximos 30 minutos."
     playbook: pb_inc_mit_t2
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   - id: inc_mit_t4
     raia: inc_mit
     tipo: tarefa
@@ -2076,7 +2011,6 @@ decisoes:
             uso: recomendada
             porque: "mostra de onde cada dado veio e o que depende dele"
         exemplo: "Pedidos criados entre 13h e 14h40 sumiram da tabela de pedidos: 3.100 registros."
-        status: rascunho
       - id: inc_mit_t4_st2
         categorias_ferramenta: [cf_migracao_de_banco]
         rotulo: "Restaurar do backup ou de um ponto no tempo e conferir o resultado"
@@ -2089,7 +2023,6 @@ decisoes:
             uso: obrigatoria
             porque: "a restauração precisa de um caminho de volta se der errado"
         exemplo: "Restauração para o ponto das 13h, com os pedidos posteriores reaplicados a partir do log; contagem conferida antes e depois."
-        status: rascunho
       - id: inc_mit_t4_st3
         categorias_ferramenta: [cf_suporte_e_atendimento]
         rotulo: "Avisar os afetados e registrar o que foi restaurado"
@@ -2102,10 +2035,8 @@ decisoes:
             uso: recomendada
             porque: "o aviso diz o que houve, o efeito e o que foi feito"
         exemplo: "Aviso aos 3.100 clientes: o pedido foi restaurado e o que fazer se algo estiver diferente."
-        status: rascunho
     playbook: pb_inc_mit_t4
-    status: rascunho
-    publico: false
+    indispensavel: "Quem teve os dados afetados precisa deles de volta e precisa saber."
   - id: inc_mit_t3
     raia: inc_mit
     tipo: tarefa
@@ -2132,7 +2063,6 @@ decisoes:
             uso: obrigatoria
             porque: "o rastro aponta o serviço onde a falha começa"
         exemplo: "Hipótese nova: o gateway de pagamento está recusando por limite de taxa."
-        status: rascunho
       - id: inc_mit_t3_st2
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         rotulo: "Escolher a próxima mitigação e contar a tentativa"
@@ -2140,7 +2070,6 @@ decisoes:
         entradas: [hipoteses_de_causa, tentativas_mitigacao]
         saidas: [tentativas_mitigacao, registro_da_mitigacao]
         exemplo: "Tentativa 2: reduzir a taxa de chamadas ao gateway; contador em 2 de 3."
-        status: rascunho
     playbook: pb_inc_mit_t3
     diagrama:
       tipo: ishikawa
@@ -2164,8 +2093,6 @@ decisoes:
       porque: "cada categoria vira uma hipótese a testar com baixo risco para escolher a próxima mitigação"
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   - id: inc_mit_g2
     raia: inc_mit
     tipo: bifurcacao
@@ -2185,8 +2112,6 @@ decisoes:
     papel: sre
     apoio: [dev]
     playbook: pb_inc_mit_g2
-    status: rascunho
-    publico: false
     layout:
       coluna: 4
   - id: inc_mit_e1
@@ -2201,8 +2126,6 @@ decisoes:
     playbook: pb_inc_mit_e1
     layout:
       coluna: 5
-    status: rascunho
-    publico: false
   - id: inc_mit_e2
     raia: inc_mit
     tipo: fim
@@ -2215,8 +2138,6 @@ decisoes:
     playbook: pb_inc_mit_e2
     layout:
       coluna: 5
-    status: rascunho
-    publico: false
   # ---- raia inc_enc: Encerramento ----
   - id: inc_enc_s0
     raia: inc_enc
@@ -2230,8 +2151,6 @@ decisoes:
     playbook: pb_inc_enc_s0
     layout:
       coluna: 0
-    status: rascunho
-    publico: false
   - id: inc_enc_t1
     raia: inc_enc
     tipo: tarefa
@@ -2259,7 +2178,6 @@ decisoes:
         entradas: [registro_da_mitigacao, linha_do_tempo_do_incidente]
         saidas: [relato_do_bug]
         exemplo: "Bug aberto: cálculo de frete falha com CEP sem número; link da linha do tempo e dos rastros."
-        status: rascunho
         tecnicas:
           - tecnica: tec_acoes_corretivas
             uso: recomendada
@@ -2275,12 +2193,9 @@ decisoes:
             uso: obrigatoria
             porque: "o fechamento com horário dá a duração real do incidente"
         exemplo: "14h40: incidente encerrado; duração 38 minutos; bug de correção aberto."
-        status: rascunho
     playbook: pb_inc_enc_t1
     layout:
       coluna: 1
-    status: rascunho
-    publico: false
   - id: inc_enc_g1
     raia: inc_enc
     tipo: bifurcacao
@@ -2296,8 +2211,6 @@ decisoes:
     papel: sre
     aprova: tech_lead
     playbook: pb_inc_enc_g1
-    status: rascunho
-    publico: false
   - id: inc_enc_t2
     raia: inc_enc
     tipo: tarefa
@@ -2308,14 +2221,13 @@ decisoes:
       condicao: ''
     estado:
       severidade: sev1|sev2|sev3
-    entradas: [linha_do_tempo_do_incidente, comunicado_do_incidente, relato_do_bug]
+    entradas: [linha_do_tempo_do_incidente, comunicado_do_incidente, relato_do_bug, fase_do_comunicado]
     saidas: [comunicado_de_resolucao]
     subtarefas:
       - id: inc_enc_t2_st1
         categorias_ferramenta: [cf_comunicacao_da_equipe]
-        rotulo: "Comunicar a resolução e o próximo passo"
+        rotulo: "Comunicar a resolução à liderança e aos times"
         papel: pm
-        apoio: [suporte]
         entradas: [linha_do_tempo_do_incidente, comunicado_do_incidente]
         saidas: [comunicado_de_resolucao]
         tecnicas:
@@ -2323,12 +2235,21 @@ decisoes:
             uso: obrigatoria
             porque: "o mesmo canal que avisou do problema avisa da resolução"
         exemplo: "Resolvido às 14h40, 38 minutos de falha em 12% dos pagamentos; correção definitiva segue como bug."
-        status: rascunho
+      - id: inc_enc_t2_st2
+        categorias_ferramenta: [cf_suporte_e_atendimento]
+        rotulo: "Avisar o cliente de que foi resolvido"
+        papel: suporte
+        consultado: [sre]
+        entradas: [fase_do_comunicado, comunicado_do_incidente]
+        saidas: [comunicado_de_resolucao]
+        tecnicas:
+          - tecnica: tec_comunicacao_incidente
+            uso: obrigatoria
+            porque: "a fase e a hora da próxima mensagem evitam que o cliente precise perguntar"
+        exemplo: "Resolvido: entre 14h02 e 14h40, parte dos pagamentos falhou. Se o seu foi um deles, é só tentar de novo."
     playbook: pb_inc_enc_t2
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
   - id: inc_enc_e1
     raia: inc_enc
     tipo: fim
@@ -2341,8 +2262,6 @@ decisoes:
     playbook: pb_inc_enc_e1
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   # ---- raia inc_pos: Aprendizado pós-incidente ----
   - id: inc_pos_s0
     raia: inc_pos
@@ -2356,8 +2275,6 @@ decisoes:
     playbook: pb_inc_pos_s0
     layout:
       coluna: 0
-    status: rascunho
-    publico: false
   - id: inc_pos_g1
     raia: inc_pos
     tipo: bifurcacao
@@ -2365,21 +2282,19 @@ decisoes:
     condicao: "Exige post-mortem formal?"
     proximo:
     - para: inc_pos_t1
-      condicao: "sim, SEV1 ou SEV2, ou orçamento de erro estourado"
+      condicao: "sim, SEV1 ou SEV2, ou gastou mais do orçamento de erro do que a política permite"
     - para: inc_pos_t4
       condicao: "não, SEV3 sem recorrência"
     estado:
       severidade: "sev1|sev2|sev3"
       orcamento_erro_estourado: "sim|nao"
-    entradas: [severidade, orcamento_erro_estourado]
+    entradas: [severidade, orcamento_erro_estourado, politica_de_orcamento_de_erro]
     papel: tech_lead
     aprova: gerente_de_engenharia
     informado: [stakeholder]
     apoio: [sre]
     consultado: [pm]
     playbook: pb_inc_pos_g1
-    status: rascunho
-    publico: false
     layout:
       coluna: 1
   - id: inc_pos_t1
@@ -2393,7 +2308,7 @@ decisoes:
     estado:
       severidade: sev1|sev2
     entradas: [linha_do_tempo_do_incidente, severidade]
-    saidas: [post_mortem, impacto_no_sla, diagrama_de_ishikawa]
+    saidas: [post_mortem, impacto_no_sla, diagrama_de_ishikawa, registro_de_rotacao_de_segredos, analise_de_variantes]
     subtarefas:
       - id: inc_pos_t1_st1
         categorias_ferramenta: [cf_observabilidade]
@@ -2406,7 +2321,6 @@ decisoes:
             uso: obrigatoria
             porque: "fatos com horário antes de qualquer opinião"
         exemplo: "Linha do tempo completa: deploy, alerta, comando, rollback e estabilização, com horários."
-        status: rascunho
       - id: inc_pos_t1_st2
         categorias_ferramenta: [cf_documentacao_e_diagramas]
         rotulo: "Conduzir a análise sem culpados"
@@ -2425,7 +2339,6 @@ decisoes:
             uso: recomendada
             porque: "chega à causa de sistema, não à pessoa"
         exemplo: "Causa: cálculo de frete sem flag; detecção boa (2 minutos); rollback demorou 10 minutos por falta de runbook."
-        status: rascunho
       - id: inc_pos_t1_st3
         categorias_ferramenta: [cf_observabilidade]
         rotulo: "Calcular o impacto no SLA e os avisos ou créditos devidos"
@@ -2440,12 +2353,22 @@ decisoes:
             uso: obrigatoria
             porque: "mede o tempo consumido contra o compromisso e os prazos contratuais"
         exemplo: "38 minutos consumiram 88% do SLA do mês; sem violação; aviso contratual a 2 parceiros."
-        status: rascunho
+      - id: inc_pos_t1_st4
+        categorias_ferramenta: [cf_gerenciamento_de_segredos]
+        rotulo: "Confirmar a troca dos segredos e procurar a mesma falha em outros lugares"
+        papel: seguranca
+        apoio: [devops]
+        descricao: "Só quando a causa foi maliciosa ou quando uma credencial esteve envolvida."
+        entradas: [linha_do_tempo_do_incidente, post_mortem]
+        saidas: [registro_de_rotacao_de_segredos, analise_de_variantes]
+        tecnicas:
+          - tecnica: tec_varredura_de_segredos
+            uso: recomendada
+            porque: "credencial vista por um atacante continua valendo até ser trocada"
+        exemplo: "Chave do provedor de pagamento trocada e a antiga revogada; a mesma configuração aberta foi achada em mais um serviço."
     playbook: pb_inc_pos_t1
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
   - id: inc_pos_t2
     raia: inc_pos
     tipo: tarefa
@@ -2472,7 +2395,6 @@ decisoes:
         entradas: [post_mortem, impacto_no_sla, diagrama_de_ishikawa]
         saidas: [acoes_corretivas]
         exemplo: "3 cards: flag obrigatória no frete, alerta por país, runbook de rollback do checkout."
-        status: rascunho
         tecnicas:
         - tecnica: tec_acoes_corretivas
           uso: recomendada
@@ -2483,8 +2405,6 @@ decisoes:
     playbook: pb_inc_pos_t2
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
   - id: inc_pos_t3
     raia: inc_pos
     tipo: tarefa
@@ -2509,7 +2429,6 @@ decisoes:
             uso: obrigatoria
             porque: "cada ação segue aberta até ter o critério de pronto atendido"
         exemplo: "Revisão semanal dos 3 cards até o último fechar."
-        status: rascunho
       - id: inc_pos_t3_st2
         categorias_ferramenta: [cf_base_de_conhecimento]
         rotulo: "Compartilhar o aprendizado com os times"
@@ -2521,12 +2440,9 @@ decisoes:
             uso: recomendada
             porque: "o aprendizado é contado sem culpados"
         exemplo: "Resumo do post-mortem enviado aos times: toda mudança de cálculo sai atrás de flag."
-        status: rascunho
     playbook: pb_inc_pos_t3
     layout:
       coluna: 4
-    status: rascunho
-    publico: false
   - id: inc_pos_t4
     raia: inc_pos
     tipo: tarefa
@@ -2551,7 +2467,6 @@ decisoes:
             uso: recomendada
             porque: "a nota resume a linha do tempo em poucas linhas"
         exemplo: "SEV3: lentidão de 20 minutos no relatório; cache reiniciado."
-        status: rascunho
       - id: inc_pos_t4_st2
         categorias_ferramenta: [cf_base_de_conhecimento]
         rotulo: "Ajustar o runbook ou o alerta"
@@ -2563,12 +2478,9 @@ decisoes:
             uso: recomendada
             porque: "o próximo plantonista resolve mais rápido"
         exemplo: "Passo de reiniciar o cache entrou no runbook do relatório."
-        status: rascunho
     playbook: pb_inc_pos_t4
     layout:
       coluna: 2
-    status: rascunho
-    publico: false
   - id: inc_pos_e1
     raia: inc_pos
     tipo: fim
@@ -2581,8 +2493,6 @@ decisoes:
     playbook: pb_inc_pos_e1
     layout:
       coluna: 5
-    status: rascunho
-    publico: false
   - id: inc_pos_e2
     raia: inc_pos
     tipo: fim
@@ -2595,8 +2505,6 @@ decisoes:
     playbook: pb_inc_pos_e2
     layout:
       coluna: 3
-    status: rascunho
-    publico: false
 playbooks:
   - evitar:
     - Começar a investigar em conversas paralelas e dispersas
@@ -2607,9 +2515,7 @@ playbooks:
     - Se o incidente veio do fluxo de bug (ligação aciona), registre o link do ticket do bug e siga em paralelo com ele
     id: pb_inc_orq_s0
     exemplo: "A raia Orquestração do incidente começa recebendo Alerta de falha, Serviço tem SLO e Estrutura do time; o primeiro passo é «Detectar e triar o alerta». Por exemplo, Alerta de falha: Alerta de monitoria: taxa de erro 5xx do checkout em 12% desde as 14h03."
-    publico: false
     resumo: Incidente é qualquer evento que degrada o serviço para o cliente agora. A prioridade é restaurar o serviço, não achar culpado.
-    status: rascunho
     tecnicas:
     - tec_incident_command
   - id: pb_inc_orq_c1
@@ -2618,80 +2524,63 @@ playbooks:
     fazer:
     - 'Retornos possíveis: impacto_confirmado, alarme_falso'
     - Siga a saída que corresponde ao retorno da raia chamada
-    status: rascunho
-    publico: false
   - id: pb_inc_orq_c2
-    exemplo: "Chama a raia Classificação de severidade; «Severidade SEV1» leva a «Assumir o comando e decidir a escalada»; «Severidade SEV2» leva a «Assumir o comando e decidir a escalada»; «Severidade SEV3» leva a «Assumir o comando e decidir a escalada»."
+    exemplo: "Chama a raia Classificação de severidade; «Severidade SEV1» leva a «Avaliação de privacidade, em paralelo ao incidente»; «Severidade SEV2» leva a «Avaliação de privacidade, em paralelo ao incidente»; «Severidade SEV3» leva a «Avaliação de privacidade, em paralelo ao incidente»."
     resumo: 'Chama a raia Classificação de severidade: classificar a severidade do incidente, considerando janelas críticas. O fluxo segue pelo retorno que a raia devolver.'
     fazer:
     - 'Retornos possíveis: sev1, sev2, sev3'
     - Siga a saída que corresponde ao retorno da raia chamada
-    status: rascunho
-    publico: false
+  - id: pb_inc_orq_c11
+    exemplo: "Uma configuração errada deixou cadastros abertos: uma pessoa levanta quais e de quem, enquanto o comando do incidente é assumido."
+    resumo: "Chama a raia Avaliação de privacidade, que corre em paralelo: comece já, e siga para o próximo passo sem esperar o retorno. Retornos possíveis: exposicao_notificada, sem_exposicao, nao_aplicavel."
   - id: pb_inc_orq_c3
     exemplo: "Chama a raia Comando do incidente; «Seguir sem escalada» leva a «Comunicar conforme a severidade»; «Escalar» leva a «Escalar para outro time ou para a liderança». Por exemplo, Papéis do incidente: IC: plantonista de SRE; comunicação: PM do checkout; registro: dev do time; investigação: dev e SRE."
     resumo: 'Chama a raia Comando do incidente: definir o comando conforme a estrutura do time e sinalizar a necessidade de escalada. O fluxo segue pelo retorno que a raia devolver.'
     fazer:
     - 'Retornos possíveis: seguir, escalar'
     - Siga a saída que corresponde ao retorno da raia chamada
-    status: rascunho
-    publico: false
   - id: pb_inc_orq_c4
     exemplo: "Chama a raia Comunicação por severidade; «Comunicação feita» leva a «Conter danos conforme a severidade». Por exemplo, Comunicado do incidente: 14h30: pagamentos com cartão falham para 12% dos compradores; rollback em andamento; próxima atualização às 15h."
     resumo: 'Chama a raia Comunicação por severidade: comunicar o incidente na cadência da severidade. O fluxo segue pelo retorno que a raia devolver.'
     fazer:
     - 'Retornos possíveis: comunicado'
     - Siga a saída que corresponde ao retorno da raia chamada
-    status: rascunho
-    publico: false
   - id: pb_inc_orq_c5
     exemplo: "Chama a raia Contenção de danos; «Contenção aplicada» leva a «Mitigar e verificar o serviço (até 3 tentativas)». Por exemplo, Ação de contenção: Flag do novo cálculo de frete desligada às 14h10; checkout volta a usar o cálculo anterior."
     resumo: 'Chama a raia Contenção de danos: conter os danos na intensidade da severidade. O fluxo segue pelo retorno que a raia devolver.'
     fazer:
     - 'Retornos possíveis: contido'
     - Siga a saída que corresponde ao retorno da raia chamada
-    status: rascunho
-    publico: false
   - id: pb_inc_orq_c6
     exemplo: "Chama a raia Mitigação e verificação; «Serviço estável» leva a «Encerrar o incidente»; «3 tentativas esgotadas, escalar» leva a «Escalar para outro time ou para a liderança». Por exemplo, Registro da mitigação: Tentativa 1: rollback da 4.12 às 14h12, erro caiu de 12% para 0,3%."
     resumo: 'Chama a raia Mitigação e verificação: restaurar o serviço e verificar a estabilidade em até 3 tentativas. O fluxo segue pelo retorno que a raia devolver.'
     fazer:
     - 'Retornos possíveis: estavel, tentativas_esgotadas'
     - Siga a saída que corresponde ao retorno da raia chamada
-    status: rascunho
-    publico: false
   - id: pb_inc_orq_c7
     exemplo: "Chama a raia Escalada; «Escalada feita» leva a «Reavaliar a severidade». Por exemplo, Pedido de escalada: Para o time de pagamentos: SEV1, 2 mitigações sem efeito, precisamos de quem conhece o gateway."
     resumo: 'Chama a raia Escalada: escalar o incidente para outro time ou para a liderança. O fluxo segue pelo retorno que a raia devolver.'
     fazer:
     - 'Retornos possíveis: escalado'
     - Siga a saída que corresponde ao retorno da raia chamada
-    status: rascunho
-    publico: false
   - id: pb_inc_orq_c8
     exemplo: "Chama a raia Reavaliação de severidade; «Severidade mudou» leva a «Comunicar conforme a severidade»; «Severidade mantida» leva a «Mitigar e verificar o serviço (até 3 tentativas)»."
     resumo: 'Chama a raia Reavaliação de severidade: reavaliar a severidade e dizer se ela mudou. O fluxo segue pelo retorno que a raia devolver.'
     fazer:
     - 'Retornos possíveis: severidade_mudou, severidade_mantida'
     - Siga a saída que corresponde ao retorno da raia chamada
-    status: rascunho
-    publico: false
   - id: pb_inc_orq_c9
     exemplo: "Chama a raia Encerramento; «Incidente encerrado» leva a «Aprender com o incidente». Por exemplo, Comunicado de resolução: Resolvido às 14h40: 38 minutos de falha em 12% dos pagamentos; correção definitiva segue como bug."
     resumo: 'Chama a raia Encerramento: encerrar o incidente com a causa tratada e a resolução comunicada. O fluxo segue pelo retorno que a raia devolver.'
     fazer:
     - 'Retornos possíveis: encerrado'
     - Siga a saída que corresponde ao retorno da raia chamada
-    status: rascunho
-    publico: false
   - id: pb_inc_orq_c10
     exemplo: "Chama a raia Aprendizado pós-incidente; «Post-mortem formal concluído» leva a «Serviço restaurado e aprendizado registrado»; «Registro leve feito» leva a «Serviço restaurado e aprendizado registrado». Por exemplo, Post-mortem: Post-mortem do checkout: causa no cálculo de frete sem flag; detecção em 2 minutos; rollback em 10."
     resumo: 'Chama a raia Aprendizado pós-incidente: transformar o incidente em aprendizado e ações corretivas. O fluxo segue pelo retorno que a raia devolver.'
     fazer:
     - 'Retornos possíveis: formal, registro_leve'
     - Siga a saída que corresponde ao retorno da raia chamada
-    status: rascunho
-    publico: false
   - evitar:
     - Deixar o alerta ruidoso como está
     fazer:
@@ -2699,23 +2588,17 @@ playbooks:
     - Abra tarefa para ajustar ou remover o alerta
     id: pb_inc_orq_e1
     exemplo: "A demanda termina em «Alarme falso registrado e alerta ajustado», com Ajuste de runbook ou alerta. Por exemplo, Ajuste de runbook ou alerta: Limite do alerta de erro do checkout passou de 1% em 1 minuto para 2% em 5 minutos."
-    publico: false
     resumo: Alarme falso também ensina. Ajuste o alerta para reduzir ruído e proteger a atenção de quem está de plantão.
-    status: rascunho
   - evitar:
     - Encerrar sem registrar o resultado
     fazer:
     - Arquive o canal com o resumo e links da linha do tempo
     id: pb_inc_orq_e2
     exemplo: "A demanda termina em «Serviço restaurado e aprendizado registrado»: serviço restaurado e aprendizado registrado, com Comunicado de resolução, Ações corretivas e Nota do incidente. Por exemplo, Comunicado de resolução: Resolvido às 14h40: 38 minutos de falha em 12% dos pagamentos; correção definitiva segue como bug."
-    publico: false
     resumo: Incidente bom é o que termina com o serviço de pé, o time com ação clara e o sistema um pouco mais forte.
-    status: rascunho
   - id: pb_inc_tri_s0
     exemplo: "A raia Detecção e triagem começa recebendo Alerta de falha; o primeiro passo é «Detecção e triagem inicial». Por exemplo, Alerta de falha: Alerta de monitoria: taxa de erro 5xx do checkout em 12% desde as 14h03."
     resumo: 'Início da raia Detecção e triagem. Responsabilidade: confirmar se o alerta tem impacto real no cliente.'
-    status: rascunho
-    publico: false
   - id: pb_inc_tri_t1
     exemplo: "O alerta de pagamentos disparou às 14h02. Em 10 minutos a equipe confirma nos painéis que há falhas reais e já identifica o serviço afetado."
     resumo: "Objetivo: reconhecer o alerta, abrir a linha do tempo e reunir os sinais para saber se há impacto real. Confirme depressa se o problema é real e qual o impacto no cliente. Triagem leva minutos, não horas."
@@ -2723,54 +2606,44 @@ playbooks:
     fazer:
     - "Olhe os indicadores de saúde (erros, latência, disponibilidade) e compare com o normal"
     - "Cheque mudanças recentes: deploys, flags, migrações"
+    - "Junte os relatos de clientes e use a hora do primeiro para saber onde olhar"
     - "Procure o runbook do serviço e siga o primeiro passo"
     evitar:
     - "Descartar o alerta sem checar o impacto real"
     - "Investigar a causa antes de medir o impacto"
-    tecnicas: [tec_runbook, tec_slo_sli]
-    status: rascunho
-    publico: false
+    tecnicas: [tec_runbook, tec_slo_sli, tec_coleta_de_relato]
   - evitar:
+    - Descartar relatos em volume porque o painel está verde
     - Silenciar alerta sem registrar o motivo
     - Ignorar alerta recorrente "porque sempre é falso"
     fazer:
     - Se não houve impacto, registre o alerta e ajuste o limiar ou a regra
     - Na dúvida com sinais conflitantes, trate como incidente e reavalie em 10 minutos
+    - Com relatos e sem falha nos painéis, devolva ao suporte o motivo antes de fechar
     id: pb_inc_tri_g1
     exemplo: "Os painéis mostram 12% de erro no pagamento e reclamações no suporte: impacto real confirmado, então segue como incidente."
-    publico: false
     resumo: 'Gate de realidade: sem impacto confirmado não há incidente, mas há dívida de alerta.'
-    status: rascunho
   - id: pb_inc_tri_e1
     exemplo: "A raia Detecção e triagem devolve «Impacto confirmado» entregando Alerta triado, Impacto confirmado e Linha do tempo do incidente; em Detectar e triar o alerta (inc_orq_c1), o fluxo segue para «Classificar a severidade». Por exemplo, Alerta triado: Latência p99 do checkout acima de 3 s há 10 min, 12% das requisições com erro."
     resumo: 'Retorno «Impacto confirmado» da raia Detecção e triagem: impacto confirmado. Quem chamou a raia segue por este retorno.'
-    status: rascunho
-    publico: false
   - id: pb_inc_tri_e2
     exemplo: "A raia Detecção e triagem devolve «Alarme falso ou sem impacto» entregando Impacto confirmado e Ajuste de runbook ou alerta; em Detectar e triar o alerta (inc_orq_c1), o fluxo segue para «Alarme falso registrado e alerta ajustado». Por exemplo, Ajuste de runbook ou alerta: Limite do alerta de erro do checkout passou de 1% em 1 minuto para 2% em 5 minutos."
     resumo: 'Retorno «Alarme falso ou sem impacto» da raia Detecção e triagem: alarme falso ou sem impacto. Quem chamou a raia segue por este retorno.'
-    status: rascunho
-    publico: false
   - id: pb_inc_cls_s0
     exemplo: "A raia Classificação de severidade começa recebendo Alerta triado, Impacto confirmado e Serviço tem SLO; o primeiro passo é «Classificar a severidade (SEV1 a SEV3)». Por exemplo, Alerta triado: Latência p99 do checkout acima de 3 s há 10 min, 12% das requisições com erro."
     resumo: 'Início da raia Classificação de severidade. Responsabilidade: classificar a severidade do incidente, considerando janelas críticas.'
-    status: rascunho
-    publico: false
   - id: pb_inc_cls_t1
-    exemplo: "Checkout com 12% de erros, mas com contorno por outro meio de pagamento: classificado como SEV2."
+    exemplo: "Checkout com 12% de erros, mas com contorno por outro meio de pagamento: SEV3. Sem o contorno, seria SEV2."
     resumo: "Objetivo: dizer o tamanho do incidente (SEV1 a SEV3) pelo raio de impacto, com a justificativa registrada. Severidade define quem acorda, quem é avisado e quanto de processo se aplica. Use uma matriz escrita, não intuição."
     perguntas_chave: [pq_inc_cls_t1_1, pq_inc_cls_t1_2, pq_inc_cls_t1_3]
     fazer:
-    - "SEV1: indisponibilidade total, perda de dados ou impacto financeiro e de segurança relevante"
-    - "SEV2: degradação importante ou parte dos clientes sem funcionalidade central"
-    - "SEV3: impacto limitado, com contorno disponível"
+    - "Abra a matriz de severidade e ache a linha pelo impacto medido"
+    - "Pergunte se o cliente tem um contorno que consegue usar"
     - "Em dúvida entre dois níveis, adote o mais alto e reveja depois"
     evitar:
     - "Classificar pelo medo de acordar alguém"
     - "Rebaixar severidade para \"não fazer barulho\""
     tecnicas: [tec_matriz_severidade]
-    status: rascunho
-    publico: false
   - id: pb_inc_cls_g1
     exemplo: "O incidente acontece na semana de um grande lançamento de creator, então a janela crítica está ativa e o fluxo segue pelo caminho \"sim\"."
     resumo: O contexto temporal muda a ação. Confira se existe janela crítica, evento repentino ou sazonalidade antes de decidir severidade e contenção.
@@ -2779,7 +2652,7 @@ playbooks:
     - Consulte o calendário de eventos críticos e o status de janela
     - Registre janela_critica e tipo_janela (sazonal, repentina, freeze, manutencao ou nenhuma)
     - Em dúvida, trate como janela ativa e reavalie quando a dúvida for resolvida
-    - 'Critério da saída «sim, há janela crítica ativa»: pico sazonal de vendas, lançamento de creator, fechamento financeiro de período, datas promocionais de alto volume, code freeze, janela de manutenção ou evento repentino (viral de creator, falha de provedor, ataque)'
+    - 'Critério da saída «sim, há janela crítica ativa»: pico sazonal de vendas, lançamento de creator, fechamento financeiro de período, datas promocionais de alto volume, congelamento de mudanças, janela de manutenção ou evento repentino (viral de creator, falha de provedor, ataque)'
     - 'Critério da saída «não, sem janela crítica»: seguir com a severidade classificada'
     evitar:
     - Decidir a severidade só pelo sintoma, ignorando o momento
@@ -2788,8 +2661,6 @@ playbooks:
     - tec_calendario_eventos_criticos
     - tec_status_de_janela
     - tec_code_freeze
-    status: rascunho
-    publico: false
   - id: pb_inc_cls_t2
     exemplo: "Por causa do lançamento em andamento, um problema que seria SEV3 passa a SEV2 e a comunicação ao time sai 30 minutos antes."
     resumo: "Objetivo: subir a severidade e restringir a contenção arriscada enquanto durar a janela crítica. Na janela crítica o mesmo sintoma custa mais. Suba a severidade mínima, antecipe escalada e comunicação e restrinja a contenção arriscada."
@@ -2806,8 +2677,6 @@ playbooks:
     - "Fazer deploy de correção em plena janela de pico"
     - "Manter a severidade baixa por o impacto parecer pequeno em números absolutos"
     tecnicas: [tec_calendario_eventos_criticos, tec_code_freeze, tec_feature_flags, tec_capacity_planning_sazonal, tec_game_day]
-    status: rascunho
-    publico: false
   - evitar:
     - Montar sala de crise para SEV3
     - Tratar SEV1 como tarefa normal de backlog
@@ -2816,29 +2685,19 @@ playbooks:
     - 'SEV3: o dono do serviço trata em horário comercial, com ticket, e também passa pela comunicação e contenção (versão leve)'
     id: pb_inc_cls_g2
     exemplo: "Checkout com 12% de erros e vendas caindo: SEV2, com resposta coordenada e papéis definidos."
-    publico: false
     resumo: SEV1 e SEV2 pedem resposta coordenada com papéis. SEV3 pede tratamento direto pelo dono do serviço.
-    status: rascunho
   - id: pb_inc_cls_e1
     exemplo: "A raia Classificação de severidade devolve «Severidade SEV1» entregando Severidade, Janela crítica ativa e Tipo de janela; em Classificar a severidade (inc_orq_c2), o fluxo segue para «Assumir o comando e decidir a escalada»."
     resumo: 'Retorno «Severidade SEV1» da raia Classificação de severidade: severidade SEV1. Quem chamou a raia segue por este retorno.'
-    status: rascunho
-    publico: false
   - id: pb_inc_cls_e2
     exemplo: "A raia Classificação de severidade devolve «Severidade SEV2» entregando Severidade, Janela crítica ativa e Tipo de janela; em Classificar a severidade (inc_orq_c2), o fluxo segue para «Assumir o comando e decidir a escalada»."
     resumo: 'Retorno «Severidade SEV2» da raia Classificação de severidade: severidade SEV2. Quem chamou a raia segue por este retorno.'
-    status: rascunho
-    publico: false
   - id: pb_inc_cls_e3
     exemplo: "A raia Classificação de severidade devolve «Severidade SEV3» entregando Severidade, Janela crítica ativa e Tipo de janela; em Classificar a severidade (inc_orq_c2), o fluxo segue para «Assumir o comando e decidir a escalada»."
     resumo: 'Retorno «Severidade SEV3» da raia Classificação de severidade: severidade SEV3. Quem chamou a raia segue por este retorno.'
-    status: rascunho
-    publico: false
   - id: pb_inc_cmd_s0
     exemplo: "A raia Comando do incidente começa recebendo Severidade, Estrutura do time e Tem on-call; o primeiro passo é «Severidade é SEV3?». Por exemplo, Linha do tempo do incidente: 14h02 alerta de erro no checkout; 14h05 IC assume; 14h12 rollback da versão 4.12; 14h20 taxa de erro normal."
     resumo: 'Início da raia Comando do incidente. Responsabilidade: definir o comando conforme a estrutura do time e sinalizar a necessidade de escalada.'
-    status: rascunho
-    publico: false
   - id: pb_inc_cmd_g1
     exemplo: "SRE decide com Severidade: «sim, SEV3» leva a «SEV3: registrar ticket e identificar o dono do serviço»; «não, SEV1 ou SEV2» leva a «Qual a estrutura do time?»."
     resumo: 'SEV3 não pede estrutura de comando nem escalada: o dono do serviço trata com ticket. SEV1 e SEV2 seguem para a definição do comando pela estrutura do time.'
@@ -2849,8 +2708,6 @@ playbooks:
     evitar:
     - Montar estrutura de crise para SEV3
     - Tratar SEV1 ou SEV2 como tarefa de backlog
-    status: rascunho
-    publico: false
   - id: pb_inc_cmd_t1
     exemplo: "Ticket SEV3 com o link da linha do tempo e o serviço afetado. Dono do serviço de relatórios acionado no horário comercial."
     resumo: "Objetivo: registrar o ticket e acionar o dono do serviço, sem montar estrutura de comando para um SEV3. Incidente leve também precisa de dono e registro, sem cerimônia de crise. A comunicação e a contenção do SEV3 acontecem nas raias de comunicação e de contenção que vêm a seguir."
@@ -2863,8 +2720,6 @@ playbooks:
     - "Resolver sem deixar rastro"
     - "Deixar o ticket sem dono"
     tecnicas: [tec_classes_de_servi_o, tec_incident_command, tec_escalonamento]
-    status: rascunho
-    publico: false
   - id: pb_inc_cmd_g2
     exemplo: "SRE decide com Estrutura do time e Tem on-call: «on-call dedicado com SRE ou plataforma» leva a «On-call: acionar plantão e assumir incident commander»; «you-build-you-run sem on-call formal» leva a «You-build-you-run: dono assume e monta rodízio informal»; «time pequeno em horário comercial» leva a «Time pequeno: tech lead comanda e aciona cobertura»; «follow-the-sun (fusos que se revezam)» leva a «Follow-the-sun: responsável do turno comanda, com handoff»."
     resumo: Quem comanda o incidente depende de como o time é organizado. Defina isso antes do incidente, não durante.
@@ -2882,8 +2737,6 @@ playbooks:
     - tec_incident_command
     - tec_oncall_rotation
     - tec_follow_the_sun
-    status: rascunho
-    publico: false
   - id: pb_inc_cmd_t2
     exemplo: "Plantonista de SRE acionado em 3 minutos. IC no plantonista; comunicação com a PM; registro com um dev."
     resumo: "Objetivo: acionar o plantão e assumir o comando do incidente, com os papéis distribuídos. O engenheiro de plantão é o incident commander (IC) por padrão. SRE ou plataforma apoiam com ferramentas e infraestrutura."
@@ -2898,8 +2751,6 @@ playbooks:
     - "IC mexendo no código ao mesmo tempo que coordena"
     - "Plantão resolvendo sozinho por orgulho"
     tecnicas: [tec_incident_command, tec_oncall_rotation, tec_escalonamento]
-    status: rascunho
-    publico: false
   - id: pb_inc_cmd_t3
     exemplo: "A dev que mantém o serviço de cupons assume o comando. Duas pessoas do time se revezam a cada 2 horas até a resolução."
     resumo: "Objetivo: fazer o dono do serviço assumir o comando e montar um rodízio informal quando passar do horário. Sem on-call formal, o time dono do serviço responde. O dono do serviço é o IC, com um backup nomeado."
@@ -2913,8 +2764,6 @@ playbooks:
     - "Todo mundo investigando sem coordenação"
     - "Depender de voluntários espontâneos sem registro"
     tecnicas: [tec_incident_command, tec_oncall_rotation]
-    status: rascunho
-    publico: false
   - id: pb_inc_cmd_t4
     exemplo: "O tech lead comanda e chama um dev para investigar. Combinado com o time de plataforma: eles cobrem a noite se o incidente continuar."
     resumo: "Objetivo: colocar o tech lead no comando e acionar cobertura quando o time é pequeno ou está fora do horário. Em time pequeno, o tech lead é o IC e acumula papéis. Fora do horário vale o acordo de cobertura mínima que o time escreveu."
@@ -2929,8 +2778,6 @@ playbooks:
     - "Prometer cobertura 24x7 que o time não sustenta"
     - "Esconder o incidente até a manhã seguinte quando a severidade é alta"
     tecnicas: [tec_incident_command, tec_escalonamento]
-    status: rascunho
-    publico: false
   - id: pb_inc_cmd_t5
     exemplo: "Turno de São Paulo detém o comando até 18h; IC no SRE de plantão. Handoff para Lisboa às 18h com estado, hipóteses e próximos passos; Lisboa confirma."
     resumo: "Objetivo: passar o comando ao responsável do turno ativo, com o handoff confirmado. Em follow-the-sun, o responsável do turno ativo é o incident commander. A passagem entre turnos é estruturada e SEV1 não troca de turno sem handoff confirmado."
@@ -2947,8 +2794,6 @@ playbooks:
     - "Sair antes do fim da janela de passagem"
     - "Deixar duas pessoas achando que comandam"
     tecnicas: [tec_handoff_de_turno, tec_follow_the_sun, tec_incident_command, tec_linha_do_tempo]
-    status: rascunho
-    publico: false
   - id: pb_inc_cmd_g3
     exemplo: "SRE decide com Papéis do incidente e Severidade: «sim, dependência fora do time ou sem progresso» leva a «Escalar»; «não, o time resolve sozinho» leva a «Seguir sem escalada». Por exemplo, Papéis do incidente: IC: plantonista de SRE; comunicação: PM do checkout; registro: dev do time; investigação: dev e SRE."
     resumo: 'Escalar cedo é cuidado, não fracasso. Defina critérios antes: dependência externa, causa fora do serviço ou tempo sem progresso.'
@@ -2964,23 +2809,15 @@ playbooks:
     - Esperar a causa ficar óbvia para pedir ajuda
     tecnicas:
     - tec_escalonamento
-    status: rascunho
-    publico: false
   - id: pb_inc_cmd_e1
     exemplo: "A raia Comando do incidente devolve «Seguir sem escalada» entregando Papéis do incidente e Requer escalada; em Assumir o comando e decidir a escalada (inc_orq_c3), o fluxo segue para «Comunicar conforme a severidade». Por exemplo, Papéis do incidente: IC: plantonista de SRE; comunicação: PM do checkout; registro: dev do time; investigação: dev e SRE."
     resumo: 'Retorno «Seguir sem escalada» da raia Comando do incidente: seguir sem escalada. Quem chamou a raia segue por este retorno.'
-    status: rascunho
-    publico: false
   - id: pb_inc_cmd_e2
     exemplo: "A raia Comando do incidente devolve «Escalar» entregando Papéis do incidente e Requer escalada; em Assumir o comando e decidir a escalada (inc_orq_c3), o fluxo segue para «Escalar para outro time ou para a liderança». Por exemplo, Papéis do incidente: IC: plantonista de SRE; comunicação: PM do checkout; registro: dev do time; investigação: dev e SRE."
     resumo: 'Retorno «Escalar» da raia Comando do incidente: escalar. Quem chamou a raia segue por este retorno.'
-    status: rascunho
-    publico: false
   - id: pb_inc_esc_s0
     exemplo: "A raia Escalada começa recebendo Requer escalada, Papéis do incidente e Registro da mitigação; o primeiro passo é «Escalar para o time dono ou para a liderança». Por exemplo, Papéis do incidente: IC: plantonista de SRE; comunicação: PM do checkout; registro: dev do time; investigação: dev e SRE."
     resumo: 'Início da raia Escalada. Responsabilidade: escalar o incidente para outro time ou para a liderança.'
-    status: rascunho
-    publico: false
   - id: pb_inc_esc_t1
     exemplo: "Motivo: mitigação esgotada depois de 3 tentativas no gateway de pagamento. Para o time de pagamentos: SEV1, 3 mitigações sem efeito, link da linha do tempo."
     resumo: "Objetivo: acionar o time dono da dependência ou a liderança com o contexto completo, sem perder o que já foi tentado. Escalar é levar contexto, tentativas e o pedido claro ao dono certo. Quando a escalada vem de 3 tentativas de mitigação esgotadas, ela é obrigatória e a liderança entra no incidente."
@@ -2996,18 +2833,12 @@ playbooks:
     - "Culpar o outro time no canal"
     - "Continuar tentando a mesma mitigação depois da terceira falha"
     tecnicas: [tec_escalonamento, tec_rollback, tec_degradacao_controlada]
-    status: rascunho
-    publico: false
   - id: pb_inc_esc_e1
     exemplo: "A raia Escalada devolve «Escalada feita» entregando Motivo da escalada e Pedido de escalada; em Escalar para outro time ou para a liderança (inc_orq_c7), o fluxo segue para «Reavaliar a severidade». Por exemplo, Pedido de escalada: Para o time de pagamentos: SEV1, 2 mitigações sem efeito, precisamos de quem conhece o gateway."
     resumo: 'Retorno «Escalada feita» da raia Escalada: escalada feita. Quem chamou a raia segue por este retorno.'
-    status: rascunho
-    publico: false
   - id: pb_inc_rcl_s0
     exemplo: "A raia Reavaliação de severidade começa recebendo Motivo da escalada, Severidade e Sinais do alerta; o primeiro passo é «Reclassificar após escalada ou nova informação». Por exemplo, Sinais do alerta: Erro 500 no checkout subiu de 0,2% para 12% às 14h00; deploy da versão 4.12 às 13h55."
     resumo: 'Início da raia Reavaliação de severidade. Responsabilidade: reavaliar a severidade e dizer se ela mudou.'
-    status: rascunho
-    publico: false
   - id: pb_inc_rcl_t1
     exemplo: "15h10: severidade vigente SEV2, reavaliação pedida depois da escalada. Com a falha atingindo também o PIX, a matriz aponta SEV1."
     resumo: "Objetivo: reavaliar a severidade com o que se aprendeu depois da escalada ou de informação nova. Depois da escalada ou de nova informação, confirme se a severidade ainda vale. A reclassificação decide se comunicação e contenção se repetem."
@@ -3021,8 +2852,6 @@ playbooks:
     - "Mudar a severidade por pressão de quem comunica"
     - "Reclassificar sem registrar o motivo"
     tecnicas: [tec_matriz_severidade, tec_blast_radius]
-    status: rascunho
-    publico: false
   - id: pb_inc_rcl_g1
     exemplo: "SRE decide com Severidade anterior e Severidade atual: «sim, diferente da severidade anterior» leva a «Severidade mudou»; «não, igual à severidade anterior» leva a «Severidade mantida»."
     resumo: Só uma mudança de severidade volta à comunicação e contenção. Sem mudança, o time segue para a mitigação sem repetir o que já foi feito.
@@ -3039,23 +2868,15 @@ playbooks:
     tecnicas:
     - tec_matriz_severidade
     - tec_comunicacao_incidente
-    status: rascunho
-    publico: false
   - id: pb_inc_rcl_e1
     exemplo: "A raia Reavaliação de severidade devolve «Severidade mudou» entregando Severidade e Severidade mudou; em Reavaliar a severidade (inc_orq_c8), o fluxo segue para «Comunicar conforme a severidade»."
     resumo: 'Retorno «Severidade mudou» da raia Reavaliação de severidade: severidade mudou. Quem chamou a raia segue por este retorno.'
-    status: rascunho
-    publico: false
   - id: pb_inc_rcl_e2
     exemplo: "A raia Reavaliação de severidade devolve «Severidade mantida» entregando Severidade e Severidade mudou; em Reavaliar a severidade (inc_orq_c8), o fluxo segue para «Mitigar e verificar o serviço (até 3 tentativas)»."
     resumo: 'Retorno «Severidade mantida» da raia Reavaliação de severidade: severidade mantida. Quem chamou a raia segue por este retorno.'
-    status: rascunho
-    publico: false
   - id: pb_inc_com_s0
     exemplo: "A raia Comunicação por severidade começa recebendo Severidade, Papéis do incidente e Severidade mudou; o primeiro passo é «Qual a severidade (define a comunicação)?». Por exemplo, Papéis do incidente: IC: plantonista de SRE; comunicação: PM do checkout; registro: dev do time; investigação: dev e SRE."
     resumo: 'Início da raia Comunicação por severidade. Responsabilidade: comunicar o incidente na cadência da severidade.'
-    status: rascunho
-    publico: false
   - id: pb_inc_com_g1
     exemplo: "SRE decide com Severidade: «SEV1» leva a «SEV1: war room, IC e comunicado a cada 30 minutos»; «SEV2» leva a «SEV2: atualizar stakeholders afetados a cada 60 minutos»; «SEV3» leva a «SEV3: avisar o dono do serviço»."
     resumo: A severidade decide o tipo de comunicação e de contenção de danos. Este nó é executado na primeira passagem e quando a reclassificação mostra que a severidade mudou.
@@ -3074,8 +2895,6 @@ playbooks:
     tecnicas:
     - tec_matriz_severidade
     - tec_blast_radius
-    status: rascunho
-    publico: false
   - id: pb_inc_com_t1
     exemplo: "Sala aberta às 14h06 com IC, comunicação, registro e dois investigadores. 14h30: 12% dos pagamentos com cartão falham; rollback em andamento; próxima atualização às 15h. Atualização: o incidente subiu para SEV1 porque o PIX também foi afetado."
     resumo: "Objetivo: manter clientes e liderança informados a cada 30 minutos, com uma war room e uma pessoa só na comunicação. SEV1 pede coordenação total e comunicação previsível: sala de guerra, comandante e atualizações a cada 30 minutos."
@@ -3084,7 +2903,7 @@ playbooks:
     - "Abra a war room (canal e chamada) e nomeie o incident commander"
     - "Avise execs e suporte de imediato"
     - "Com janela_critica = sim, antecipe o primeiro comunicado"
-    - "Publique na status page e atualize a cada 30 minutos, mesmo sem novidade"
+    - "O suporte publica na página de status a cada 30 minutos, mesmo sem novidade, com o ok da PM"
     - "Cada mensagem traz: impacto, estado atual, próxima atualização"
     - "Separe o papel de comunicação do papel de quem corrige"
     - "Passo completo: SEV1: abrir war room, nomear incident commander e comunicar execs, clientes e status page a cada 30 minutos"
@@ -3093,8 +2912,6 @@ playbooks:
     - "Mensagem técnica demais para execs e clientes"
     - "O IC escrevendo mensagens enquanto coordena"
     tecnicas: [tec_war_room, tec_status_page, tec_comunicacao_incidente, tec_incident_command]
-    status: rascunho
-    publico: false
   - id: pb_inc_com_t2
     exemplo: "15h: lentidão no relatório de vendas para creators; causa em investigação; próxima atualização às 16h. Atualização: o incidente desceu para SEV2 depois do rollback."
     resumo: "Objetivo: manter os stakeholders afetados informados a cada 60 minutos. SEV2 pede comunicação dirigida a quem é afetado, com atualização a cada 60 minutos."
@@ -3102,37 +2919,31 @@ playbooks:
     fazer:
     - "Avise suporte e stakeholders afetados"
     - "Com janela_critica = sim, antecipe o aviso e considere a cadência de SEV1"
+    - "O suporte publica o aviso ao cliente, com os fatos confirmados pelo IC"
     - "Atualize a cada 60 minutos no canal combinado"
     - "Escale para o fluxo de SEV1 se o impacto crescer"
     evitar:
     - "Avisar a empresa toda por um impacto parcial"
     - "Ficar mais de 60 minutos sem atualização"
     tecnicas: [tec_comunicacao_incidente]
-    status: rascunho
-    publico: false
   - id: pb_inc_com_t3
     exemplo: "Ticket SEV3 atribuído ao dono do serviço de relatórios, com a linha do tempo."
     resumo: "Objetivo: avisar o dono do serviço pelo ticket, sem mobilizar o resto da empresa. SEV3 pede apenas aviso ao dono do serviço, com rastro no ticket."
     perguntas_chave: [pq_inc_com_t3_1, pq_inc_com_t3_2]
     fazer:
     - "Avise o dono do serviço e o suporte, se houver cliente afetado"
+    - "O suporte responde direto a quem relatou"
     - "Registre a comunicação no ticket"
     evitar:
     - "Abrir sala de crise"
     - "Deixar o dono do serviço sem saber"
     tecnicas: [tec_comunicacao_incidente]
-    status: rascunho
-    publico: false
   - id: pb_inc_com_e1
     exemplo: "A raia Comunicação por severidade devolve «Comunicação feita» entregando Comunicado do incidente; em Comunicar conforme a severidade (inc_orq_c4), o fluxo segue para «Conter danos conforme a severidade». Por exemplo, Comunicado do incidente: 14h30: pagamentos com cartão falham para 12% dos compradores; rollback em andamento; próxima atualização às 15h."
     resumo: 'Retorno «Comunicação feita» da raia Comunicação por severidade: comunicação feita. Quem chamou a raia segue por este retorno.'
-    status: rascunho
-    publico: false
   - id: pb_inc_con_s0
     exemplo: "A raia Contenção de danos começa recebendo Severidade, Contenção restrita pela janela e Sinais do alerta; o primeiro passo é «Qual a severidade (define a contenção)?». Por exemplo, Sinais do alerta: Erro 500 no checkout subiu de 0,2% para 12% às 14h00; deploy da versão 4.12 às 13h55."
     resumo: 'Início da raia Contenção de danos. Responsabilidade: conter os danos na intensidade da severidade.'
-    status: rascunho
-    publico: false
   - id: pb_inc_con_g1
     exemplo: "SRE decide com Severidade e Contenção restrita pela janela: «SEV1» leva a «SEV1: contenção agressiva (rollback, flag, isolamento)»; «SEV2» leva a «SEV2: contenção seletiva (flag e degradação controlada)»; «SEV3» leva a «SEV3: conter só se houver risco de escalada»."
     resumo: A severidade decide a intensidade da contenção de danos. É o mesmo critério da comunicação, aplicado à contenção.
@@ -3142,8 +2953,6 @@ playbooks:
     - 'SEV3: conter só se houver risco de escalada'
     evitar:
     - Aplicar contenção de SEV1 em um SEV3 e gerar ruído sem necessidade
-    status: rascunho
-    publico: false
   - id: pb_inc_con_t1
     exemplo: "Rollback da versão 4.12 às 14h12. Flag do novo cálculo de frete desligada; serviço de frete isolado do checkout."
     resumo: "Objetivo: reduzir o dano o mais rápido possível com a ação reversível mais forte (rollback, flag, isolamento). Em SEV1 o dano cresce a cada minuto. Contenha de forma agressiva e reversível, antes de diagnosticar a causa."
@@ -3162,8 +2971,6 @@ playbooks:
     - "Várias contenções ao mesmo tempo sem registro"
     - "Congelar deploy sem avisar os times"
     tecnicas: [tec_rollback, tec_kill_switch, tec_circuit_breaker, tec_rate_limiting, tec_blast_radius, tec_feature_flags]
-    status: rascunho
-    publico: false
   - id: pb_inc_con_t2
     exemplo: "Só o parcelamento em 12 vezes desligado; o resto do checkout segue. Recomendações desligadas para aliviar o banco; vitrine continua."
     resumo: "Objetivo: conter só a parte afetada, desligando por flag ou degradando de forma controlada. Em SEV2 conte com contenção seletiva: reduza o dano sem derrubar o que está funcionando."
@@ -3178,8 +2985,6 @@ playbooks:
     - "Rollback total sem avaliar o custo"
     - "Deixar o impacto crescer por receio de desligar uma flag"
     tecnicas: [tec_feature_flags, tec_degradacao_controlada, tec_blast_radius]
-    status: rascunho
-    publico: false
   - id: pb_inc_con_t3
     exemplo: "Lentidão estável e sem crescimento: sem contenção, só observação."
     resumo: "Objetivo: conter só se houver risco de o incidente crescer, sem ação desnecessária num SEV3. Em SEV3 só contenha se houver risco de o problema crescer. Caso contrário, siga para a mitigação normal."
@@ -3192,18 +2997,12 @@ playbooks:
     - "Contenção agressiva sem necessidade"
     - "Ignorar sinais de que o impacto está crescendo"
     tecnicas: [tec_feature_flags, tec_blast_radius]
-    status: rascunho
-    publico: false
   - id: pb_inc_con_e1
     exemplo: "A raia Contenção de danos devolve «Contenção aplicada» entregando Ação de contenção e Postura de contenção; em Conter danos conforme a severidade (inc_orq_c5), o fluxo segue para «Mitigar e verificar o serviço (até 3 tentativas)». Por exemplo, Ação de contenção: Flag do novo cálculo de frete desligada às 14h10; checkout volta a usar o cálculo anterior."
     resumo: 'Retorno «Contenção aplicada» da raia Contenção de danos: contenção aplicada. Quem chamou a raia segue por este retorno.'
-    status: rascunho
-    publico: false
   - id: pb_inc_mit_s0
     exemplo: "A raia Mitigação e verificação começa recebendo Sinais do alerta, Ação de contenção e Postura de contenção; o primeiro passo é «Mitigar primeiro: restaurar o serviço antes de diagnosticar». Por exemplo, Sinais do alerta: Erro 500 no checkout subiu de 0,2% para 12% às 14h00; deploy da versão 4.12 às 13h55."
     resumo: 'Início da raia Mitigação e verificação. Responsabilidade: restaurar o serviço e verificar a estabilidade em até 3 tentativas.'
-    status: rascunho
-    publico: false
   - id: pb_inc_mit_t1
     exemplo: "Runbook do checkout: reiniciar o pool de conexões e limpar o cache de cupons. Sem runbook: aumentar réplicas do serviço de cupons e trocar a rota para a região saudável. Tentativa 1 às 14h15: erro caiu de 12% para 0,3%."
     resumo: "Objetivo: restaurar o serviço antes de saber a causa, com a mitigação mais segura conhecida. Mitigar é diminuir o dano agora, mesmo sem entender a causa. A causa raiz pode esperar, o cliente não."
@@ -3220,8 +3019,6 @@ playbooks:
     - "Mudanças em massa sem registro"
     - "Correção \"criativa\" em produção sem revisão do IC"
     tecnicas: [tec_rollback, tec_feature_flags, tec_runbook]
-    status: rascunho
-    publico: false
   - id: pb_inc_mit_g1
     exemplo: "SRE decide com Registro da mitigação, Serviço restaurado e Tentativas de mitigação: «sim, o impacto caiu» leva a «Verificar que o serviço voltou»; «não e tentativas < 3: diagnosticar de novo» leva a «Diagnosticar para achar nova mitigação»; «não e tentativas >= 3: escalada obrigatória» leva a «3 tentativas esgotadas, escalar». Por exemplo, Registro da mitigação: Tentativa 1: rollback da 4.12 às 14h12, erro caiu de 12% para 0,3%."
     resumo: Decide se segue para verificação, volta a diagnosticar ou escala. O limite é de 3 tentativas de mitigação.
@@ -3234,8 +3031,6 @@ playbooks:
     - 'Critério da saída «não e tentativas >= 3: escalada obrigatória»: não funcionou e tentativas_mitigacao >= 3 (ou sem hipótese nova antes disso): escalada obrigatória, esgotadas 3 tentativas, acionar liderança, considerar rollback total ou modo degradado'
     evitar:
     - Repetir a mesma ação esperando resultado diferente
-    status: rascunho
-    publico: false
   - id: pb_inc_mit_t2
     exemplo: "Taxa de erro de volta a 0,2% e conversão do checkout normal. 30 minutos estáveis antes de declarar a mitigação concluída."
     resumo: "Objetivo: confirmar pelos indicadores que o impacto acabou e que o serviço ficou estável na janela de observação. Voltar não é o alerta ter sumido. Confirme com indicadores e com um teste do caminho do cliente."
@@ -3248,8 +3043,6 @@ playbooks:
     - "Declarar resolvido no primeiro verde"
     - "Confiar só no alerta que parou de disparar"
     tecnicas: [tec_slo_sli]
-    status: rascunho
-    publico: false
   - id: pb_inc_mit_t3
     exemplo: "Hipótese nova: o gateway de pagamento está recusando por limite de taxa. Tentativa 2: reduzir a taxa de chamadas ao gateway; contador em 2 de 3."
     resumo: "Objetivo: achar uma nova mitigação a partir dos sinais, contando a tentativa (no máximo 3). Diagnóstico a serviço da mitigação: o objetivo é achar a próxima ação, não a causa final."
@@ -3263,36 +3056,27 @@ playbooks:
     - "Teoria sem dados"
     - "Diagnóstico em silêncio, sem atualizar o canal"
     tecnicas: [tec_x5_whys, tec_telemetria_padronizada]
-    status: rascunho
-    publico: false
   - id: pb_inc_mit_g2
     exemplo: "SRE decide com Verificação de estabilidade, Serviço restaurado e Tentativas de mitigação: «sim, estável» leva a «Serviço estável»; «não, voltou a degradar e tentativas < 3» leva a «Mitigar primeiro: restaurar o serviço antes de diagnosticar»; «não, voltou a degradar e tentativas >= 3» leva a «3 tentativas esgotadas, escalar». Por exemplo, Verificação de estabilidade: Taxa de erro abaixo de 0,3% e latência p95 normal por 30 minutos seguidos."
     resumo: Gate de estabilidade. Se voltou a degradar, retome a mitigação e mantenha a comunicação ativa.
     fazer:
     - Defina a janela de observação por severidade (por exemplo, 30 a 60 minutos para SEV1)
+    - Se voltou a degradar, o aviso ao cliente volta para a fase «identificado» e diz isso com clareza
     - 'Se voltou a degradar, conta como tentativa de mitigação: incremente tentativas_mitigacao'
     - Com tentativas_mitigacao < 3, volte à mitigação; com 3 ou mais, escalada obrigatória
     - 'Critério da saída «não, voltou a degradar e tentativas < 3»: não, voltou a degradar e tentativas_mitigacao < 3: nova mitigação'
     - 'Critério da saída «não, voltou a degradar e tentativas >= 3»: não, voltou a degradar e tentativas_mitigacao >= 3: escalada obrigatória, esgotadas 3 tentativas, acionar liderança, considerar rollback total ou modo degradado'
     evitar:
     - Encerrar o canal cedo demais
-    status: rascunho
-    publico: false
   - id: pb_inc_mit_e1
     exemplo: "A raia Mitigação e verificação devolve «Serviço estável» entregando Verificação de estabilidade, Serviço restaurado e Registro da mitigação; em Mitigar e verificar o serviço (até 3 tentativas) (inc_orq_c6), o fluxo segue para «Encerrar o incidente». Por exemplo, Verificação de estabilidade: Taxa de erro abaixo de 0,3% e latência p95 normal por 30 minutos seguidos."
     resumo: 'Retorno «Serviço estável» da raia Mitigação e verificação: serviço estável. Quem chamou a raia segue por este retorno.'
-    status: rascunho
-    publico: false
   - id: pb_inc_mit_e2
     exemplo: "A raia Mitigação e verificação devolve «3 tentativas esgotadas, escalar» entregando Registro da mitigação e Tentativas de mitigação; em Mitigar e verificar o serviço (até 3 tentativas) (inc_orq_c6), o fluxo segue para «Escalar para outro time ou para a liderança». Por exemplo, Registro da mitigação: Tentativa 1: rollback da 4.12 às 14h12, erro caiu de 12% para 0,3%."
     resumo: 'Retorno «3 tentativas esgotadas, escalar» da raia Mitigação e verificação: 3 tentativas esgotadas, escalar. Quem chamou a raia segue por este retorno.'
-    status: rascunho
-    publico: false
   - id: pb_inc_enc_s0
     exemplo: "A raia Encerramento começa recebendo Serviço restaurado, Verificação de estabilidade e Registro da mitigação; o primeiro passo é «Encaminhar a correção da causa e encerrar o incidente». Por exemplo, Verificação de estabilidade: Taxa de erro abaixo de 0,3% e latência p95 normal por 30 minutos seguidos."
     resumo: 'Início da raia Encerramento. Responsabilidade: encerrar o incidente com a causa tratada e a resolução comunicada.'
-    status: rascunho
-    publico: false
   - id: pb_inc_enc_t1
     exemplo: "Bug aberto: cálculo de frete falha com CEP sem número; link da linha do tempo e dos rastros. 14h40: incidente encerrado; duração 38 minutos; bug de correção aberto."
     resumo: "Objetivo: abrir a correção definitiva como bug com as evidências e encerrar o incidente na linha do tempo. Com o serviço estável, trate a causa. A correção definitiva pode ser tarefa separada, com prazo."
@@ -3305,8 +3089,6 @@ playbooks:
     - "Deixar a correção provisória virar permanente sem registro"
     - "Fechar sem dono para a causa raiz"
     tecnicas: [tec_x5_whys]
-    status: rascunho
-    publico: false
   - id: pb_inc_enc_t2
     exemplo: "Resolvido às 14h40, 38 minutos de falha em 12% dos pagamentos; correção definitiva segue como bug."
     resumo: "Objetivo: comunicar a resolução e o próximo passo a quem foi avisado durante o incidente. Feche o ciclo com quem foi avisado: o que houve, impacto, estado atual e próximo passo (post-mortem)."
@@ -3317,29 +3099,21 @@ playbooks:
     evitar:
     - "Silêncio depois que o serviço volta"
     tecnicas: [tec_comunicacao_incidente]
-    status: rascunho
-    publico: false
   - id: pb_inc_enc_e1
     exemplo: "A raia Encerramento devolve «Incidente encerrado» entregando Comunicado de resolução, Relato do bug e Linha do tempo do incidente; em Encerrar o incidente (inc_orq_c9), o fluxo segue para «Aprender com o incidente». Por exemplo, Comunicado de resolução: Resolvido às 14h40: 38 minutos de falha em 12% dos pagamentos; correção definitiva segue como bug."
     resumo: 'Retorno «Incidente encerrado» da raia Encerramento: incidente encerrado. Quem chamou a raia segue por este retorno.'
-    status: rascunho
-    publico: false
   - id: pb_inc_pos_s0
     exemplo: "A raia Aprendizado pós-incidente começa recebendo Linha do tempo do incidente, Severidade e Orçamento de erro estourado; o primeiro passo é «Exige post-mortem formal?». Por exemplo, Linha do tempo do incidente: 14h02 alerta de erro no checkout; 14h05 IC assume; 14h12 rollback da versão 4.12; 14h20 taxa de erro normal."
     resumo: 'Início da raia Aprendizado pós-incidente. Responsabilidade: transformar o incidente em aprendizado e ações corretivas.'
-    status: rascunho
-    publico: false
   - evitar:
     - Pular post-mortem de SEV1 por cansaço
     fazer:
     - 'SEV1 e SEV2: post-mortem formal em até 5 dias úteis'
     - 'SEV3 recorrente: promova a formal'
-    - 'Orçamento de erro estourado: use como gatilho para priorizar confiabilidade'
+    - 'Consumo do orçamento de erro acima do que a política permite: post-mortem, mesmo em SEV3'
     id: pb_inc_pos_g1
-    exemplo: "Tech Lead decide com Severidade e Orçamento de erro estourado: «sim, SEV1 ou SEV2, ou orçamento de erro estourado» leva a «Post-mortem blameless com linha do tempo»; «não, SEV3 sem recorrência» leva a «Registro leve: nota no ticket e ajuste de runbook ou alerta»."
-    publico: false
+    exemplo: "Tech Lead decide com Severidade e Orçamento de erro estourado: «sim, SEV1 ou SEV2, ou gastou mais do orçamento de erro do que a política permite» leva a «Post-mortem blameless com linha do tempo»; «não, SEV3 sem recorrência» leva a «Registro leve: nota no ticket e ajuste de runbook ou alerta»."
     resumo: Post-mortem formal para incidentes de severidade alta ou quando o orçamento de erro foi consumido. Para os leves, um registro curto basta.
-    status: rascunho
     tecnicas:
     - tec_error_budget
   - id: pb_inc_pos_t1
@@ -3356,8 +3130,6 @@ playbooks:
     - "Post-mortem sem dados da linha do tempo"
     - "Reunião só de quem esteve no incidente"
     tecnicas: [tec_blameless_postmortem, tec_x5_whys, tec_linha_do_tempo]
-    status: rascunho
-    publico: false
   - id: pb_inc_pos_t2
     exemplo: "3 cards: flag obrigatória no frete, alerta por país, runbook de rollback do checkout."
     resumo: "Objetivo: transformar o aprendizado em ações com dono, prazo e critério de pronto. Post-mortem sem ação é só história. Cada ação tem dono, prazo e critério de pronto."
@@ -3366,13 +3138,13 @@ playbooks:
     - "Priorize ações que removem a causa ou detectam mais cedo"
     - "Registre no backlog com prioridade visível"
     - "Inclua melhorias de alerta, runbook e cobertura de plantão"
+    - "Se o serviço não tem SLO, definir um é uma das ações"
+    - "Mudança feita à mão durante o incidente vira código ou é desfeita, com dono e prazo"
     - "Ações que previnem uma classe de bug alimentam o fluxo de bug (etapa \"Registrar ação preventiva e acompanhar\") pela ligação alimenta"
     evitar:
     - "Ações genéricas (\"melhorar monitoramento\")"
     - "Ações sem dono"
     tecnicas: [tec_acoes_corretivas, tec_runbook]
-    status: rascunho
-    publico: false
   - id: pb_inc_pos_t3
     exemplo: "Revisão semanal dos 3 cards até o último fechar. Resumo do post-mortem enviado aos times: toda mudança de cálculo sai atrás de flag."
     resumo: "Objetivo: acompanhar cada ação até ficar pronta e levar o aprendizado aos outros times. Follow-up fecha o aprendizado: revise o andamento das ações em cadência fixa."
@@ -3383,8 +3155,6 @@ playbooks:
     evitar:
     - "Esquecer as ações depois da semana do incidente"
     tecnicas: [tec_acoes_corretivas, tec_blameless_postmortem]
-    status: rascunho
-    publico: false
   - id: pb_inc_pos_t4
     exemplo: "SEV3: lentidão de 20 minutos no relatório; cache reiniciado. Passo de reiniciar o cache entrou no runbook do relatório."
     resumo: "Objetivo: deixar uma nota curta no ticket e ajustar o runbook ou o alerta quando o incidente foi pequeno. Para SEV3, registre o que aprendeu em poucas linhas e ajuste o runbook ou o alerta."
@@ -3395,18 +3165,12 @@ playbooks:
     evitar:
     - "Descartar o aprendizado por ser incidente pequeno"
     tecnicas: [tec_runbook, tec_linha_do_tempo]
-    status: rascunho
-    publico: false
   - id: pb_inc_pos_e1
     exemplo: "A raia Aprendizado pós-incidente devolve «Post-mortem formal concluído» entregando Post-mortem, Ações corretivas e Impacto no SLA; em Aprender com o incidente (inc_orq_c10), o fluxo segue para «Serviço restaurado e aprendizado registrado». Por exemplo, Post-mortem: Post-mortem do checkout: causa no cálculo de frete sem flag; detecção em 2 minutos; rollback em 10."
     resumo: 'Retorno «Post-mortem formal concluído» da raia Aprendizado pós-incidente: post-mortem formal concluído. Quem chamou a raia segue por este retorno.'
-    status: rascunho
-    publico: false
   - id: pb_inc_pos_e2
     exemplo: "A raia Aprendizado pós-incidente devolve «Registro leve feito» entregando Nota do incidente e Ajuste de runbook ou alerta; em Aprender com o incidente (inc_orq_c10), o fluxo segue para «Serviço restaurado e aprendizado registrado». Por exemplo, Nota do incidente: SEV3: lentidão no relatório de vendas por 20 minutos; cache reiniciado; limite do alerta ajustado."
     resumo: 'Retorno «Registro leve feito» da raia Aprendizado pós-incidente: registro leve feito. Quem chamou a raia segue por este retorno.'
-    status: rascunho
-    publico: false
   - id: pb_inc_tri_t2
     resumo: "Objetivo: registrar por que o alerta não tinha impacto e ajustá-lo para não acordar o plantão à toa. Alarme falso também é trabalho: registre por que não havia impacto e ajuste o alerta para não acordar ninguém à toa da próxima vez."
     exemplo: "O alerta disparou por 30 segundos de erro num endpoint interno; a janela passou para 5 minutos."
@@ -3416,28 +3180,18 @@ playbooks:
     evitar:
     - "Silenciar o alerta sem entender o pico"
     tecnicas: [tec_linha_do_tempo]
-    status: rascunho
-    publico: false
   - id: pb_inc_tri_g2
     exemplo: "O SRE confere os Sinais do alerta e o Alerta triado, com apoio de segurança: «sim, acionar a segurança» leva a «Acionar a segurança e preservar as evidências»; «não» leva ao fim da triagem. Por exemplo, acessos de um IP desconhecido ao painel de administração."
     resumo: "Tratar ataque como falha técnica compromete as evidências e atrasa a contenção certa."
-    status: rascunho
-    publico: false
   - id: pb_inc_mit_g3
     exemplo: "O SRE confere o Registro da mitigação e o Serviço restaurado: «sim, restaurar os dados» leva a «Restaurar os dados e avisar quem foi afetado»; «não» leva a «Verificar que o serviço voltou»."
     resumo: "Serviço de volta não significa dado de volta: a verificação olha estabilidade, e aqui se olha a integridade."
-    status: rascunho
-    publico: false
   - id: pb_inc_com_g2
     exemplo: "O PM confere a Severidade e o Comunicado do incidente, consultando o stakeholder (que pode ser o jurídico): «sim, enviar o comunicado formal» leva a «Enviar o comunicado formal no prazo»; «não» leva a «Comunicação feita»."
     resumo: "A severidade define o ritmo do comunicado, mas não as obrigações com contrato ou lei."
-    status: rascunho
-    publico: false
   - id: pb_inc_enc_g1
     exemplo: "O SRE confere a Verificação de estabilidade, o Comunicado do incidente, o Relato do bug e a Notificação formal, e o tech lead aprova: «sim» leva a «Comunicar a resolução»; «não» volta a «Encaminhar a correção da causa e encerrar»."
     resumo: "O encerramento precisa de condição explícita: o aprendizado depende de o incidente estar mesmo fechado."
-    status: rascunho
-    publico: false
   - id: pb_inc_tri_t3
     exemplo: "Acessos de um IP desconhecido ao painel de administração; a segurança foi chamada e o incidente segue em paralelo. Logs de acesso das últimas 48 horas copiados para um local protegido, antes de reiniciar os servidores. Entrada na linha do tempo: logs de acesso preservados às 14h20, guardados pela segurança."
     resumo: "Objetivo: chamar a segurança sem parar o incidente e guardar as evidências antes que a contenção as apague."
@@ -3449,8 +3203,6 @@ playbooks:
     evitar:
     - "Reiniciar servidores antes de copiar as evidências"
     tecnicas: [tec_incident_command, tec_logs_e_rastreamento, tec_linha_do_tempo]
-    status: rascunho
-    publico: false
   - id: pb_inc_mit_t4
     exemplo: "Pedidos criados entre 13h e 14h40 sumiram da tabela de pedidos: 3.100 registros. Restauração para o ponto das 13h, com os pedidos posteriores reaplicados a partir do log; contagem conferida antes e depois. Aviso aos 3.100 clientes: o pedido foi restaurado e o que fazer se algo estiver diferente."
     resumo: "Objetivo: medir e restaurar os dados perdidos ou corrompidos e avisar quem foi afetado."
@@ -3462,8 +3214,6 @@ playbooks:
     evitar:
     - "Declarar o incidente resolvido com o dado ainda faltando"
     tecnicas: [tec_data_lineage, tec_rollback, tec_comunicacao_incidente]
-    status: rascunho
-    publico: false
   - id: pb_inc_com_t4
     exemplo: "O contrato do cliente grande pede aviso em 4 horas; a lei de proteção de dados pede aviso à autoridade em prazo razoável. Comunicado com horário do incidente, serviços afetados, efeito para o cliente e ações em curso, enviado a 3 clientes contratuais. Protocolo de cada envio guardado com o horário, para a auditoria."
     resumo: "Objetivo: cumprir no prazo o aviso que o contrato ou a lei exige e guardar a prova do envio."
@@ -3475,8 +3225,6 @@ playbooks:
     evitar:
     - "Usar o comunicado da severidade no lugar do aviso formal"
     tecnicas: [tec_sla, tec_comunicacao_incidente]
-    status: rascunho
-    publico: false
 celulas:
   - demanda: incidente
     requisito: funcional
@@ -3486,7 +3234,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: incidente
     requisito: nao_funcional
     perguntas_chave: []
@@ -3495,7 +3242,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: incidente
     requisito: restricao
     perguntas_chave: []
@@ -3504,7 +3250,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: incidente
     requisito: probabilistico_ia
     perguntas_chave: []
@@ -3513,7 +3258,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
 # Playbooks vindos da proposta (texto já sem travessões). RASCUNHO: revisão humana.
 perguntas:
   - id: pq_inc_tri_t1_1
@@ -3521,450 +3265,318 @@ perguntas:
     registra_em: [linha_do_tempo_do_incidente]
     texto: "Quem está sendo afetado e desde quando?"
     depende_de: [inc_tri_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_tri_t1_2
     responde_com: [tec_logs_e_rastreamento]
     registra_em: [sinais_do_alerta]
     texto: "O que mudou nas últimas horas (deploy, configuração, tráfego)?"
     depende_de: [inc_tri_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_tri_t1_3
     responde_com: [tec_runbook]
     registra_em: [alerta_triado]
     texto: "Existe runbook para este sintoma?"
     depende_de: [inc_tri_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_cls_t1_1
     responde_com: [tec_matriz_severidade]
     registra_em: [justificativa_da_severidade]
     texto: "Há perda de dados ou indisponibilidade total?"
     depende_de: [inc_cls_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_cls_t1_2
     responde_com: [tec_blast_radius]
     registra_em: [raio_de_impacto]
     texto: "Quantos clientes e qual receita estão afetados?"
     depende_de: [inc_cls_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_cls_t1_3
     responde_com: [tec_matriz_severidade]
     registra_em: [justificativa_da_severidade]
     texto: "Existe contorno para o cliente?"
     depende_de: [inc_cls_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_cls_g1_1
     texto: "Estamos em pico sazonal, lançamento de creator, fechamento financeiro de período ou data promocional de alto volume?"
     depende_de: [inc_cls_g1]
-    status: rascunho
-    publico: false
   - id: pq_inc_cls_t2_1
     responde_com: [tec_calendario_eventos_criticos]
     registra_em: [justificativa_da_severidade]
     texto: "Qual a severidade mínima combinada para esta janela?"
     depende_de: [inc_cls_t2]
-    status: rascunho
-    publico: false
   - id: pq_inc_cls_t2_2
     responde_com: [tec_feature_flags]
     registra_em: [justificativa_da_severidade]
     texto: "Que contenção é segura agora: feature flag ou rollback de grande escopo?"
     depende_de: [inc_cls_t2]
-    status: rascunho
-    publico: false
   - id: pq_inc_cmd_g2_1
     texto: "Existe escala de plantão com nome e telefone?"
     depende_de: [inc_cmd_g2]
-    status: rascunho
-    publico: false
   - id: pq_inc_cmd_g2_2
     texto: "Quem decide quando há conflito sobre o que fazer?"
     depende_de: [inc_cmd_g2]
-    status: rascunho
-    publico: false
   - id: pq_inc_cmd_t2_1
     responde_com: [tec_incident_command]
     registra_em: [papeis_do_incidente]
     texto: "Quem é o IC e quem é o responsável pela comunicação?"
     depende_de: [inc_cmd_t2]
-    status: rascunho
-    publico: false
   - id: pq_inc_cmd_t2_2
     responde_com: [tec_oncall_rotation]
     registra_em: [papeis_do_incidente]
     texto: "O plantão secundário foi acionado?"
     depende_de: [inc_cmd_t2]
-    status: rascunho
-    publico: false
   - id: pq_inc_cmd_t3_1
     responde_com: [tec_incident_command]
     registra_em: [papeis_do_incidente]
     texto: "Quem do time conhece melhor este serviço agora?"
     depende_de: [inc_cmd_t3]
-    status: rascunho
-    publico: false
   - id: pq_inc_cmd_t3_2
     responde_com: [tec_escalonamento]
     registra_em: [papeis_do_incidente]
     texto: "Quem cobre se o IC ficar indisponível?"
     depende_de: [inc_cmd_t3]
-    status: rascunho
-    publico: false
   - id: pq_inc_cmd_t4_1
     responde_com: [tec_escalonamento]
     registra_em: [papeis_do_incidente]
     texto: "Estamos dentro ou fora do horário combinado?"
     depende_de: [inc_cmd_t4]
-    status: rascunho
-    publico: false
   - id: pq_inc_cmd_t4_2
     responde_com: [tec_escalonamento]
     registra_em: [papeis_do_incidente]
     texto: "O que o acordo de cobertura prevê para esta severidade?"
     depende_de: [inc_cmd_t4]
-    status: rascunho
-    publico: false
   - id: pq_inc_cmd_t5_1
     responde_com: [tec_follow_the_sun]
     registra_em: [papeis_do_incidente]
     texto: "Quem detém o comando agora e até quando?"
     depende_de: [inc_cmd_t5]
-    status: rascunho
-    publico: false
   - id: pq_inc_cmd_t5_2
     responde_com: [tec_handoff_de_turno]
     registra_em: [handoff_de_turno]
     texto: "O próximo turno confirmou o recebimento do handoff?"
     depende_de: [inc_cmd_t5]
-    status: rascunho
-    publico: false
   - id: pq_inc_esc_t1_1
     responde_com: [tec_escalonamento]
     registra_em: [pedido_de_escalada]
     texto: "Qual time é dono da dependência e como acioná-lo?"
     depende_de: [inc_esc_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_esc_t1_2
     responde_com: [tec_linha_do_tempo]
     registra_em: [linha_do_tempo_do_incidente]
     texto: "Quais mitigações já foram tentadas e o que cada uma mostrou?"
     depende_de: [inc_esc_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_rcl_t1_1
     responde_com: [tec_matriz_severidade]
     registra_em: [justificativa_da_severidade]
     texto: "A severidade ainda é a mesma depois do que aprendemos?"
     depende_de: [inc_rcl_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_rcl_t1_2
     responde_com: [tec_blast_radius]
     registra_em: [justificativa_da_severidade]
     texto: "Qual o raio de impacto hoje?"
     depende_de: [inc_rcl_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_com_g1_1
     texto: "A severidade ainda é a mesma depois do que aprendemos até aqui?"
     depende_de: [inc_com_g1]
-    status: rascunho
-    publico: false
   - id: pq_inc_com_g1_2
     texto: "Qual o blast radius (raio de impacto) hoje: quantos clientes, regiões e fluxos?"
     depende_de: [inc_com_g1]
-    status: rascunho
-    publico: false
   - id: pq_inc_com_t1_1
     responde_com: [tec_war_room]
     registra_em: [comunicado_do_incidente]
     texto: "Quem é o IC e quem cuida só da comunicação?"
     depende_de: [inc_com_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_com_t1_2
     responde_com: [tec_comunicacao_incidente]
     registra_em: [comunicado_do_incidente]
     texto: "O que o cliente e a liderança precisam saber agora?"
     depende_de: [inc_com_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_com_t2_1
     responde_com: [tec_comunicacao_incidente]
     registra_em: [comunicado_do_incidente]
     texto: "Quais times e clientes estão afetados?"
     depende_de: [inc_com_t2]
-    status: rascunho
-    publico: false
   - id: pq_inc_con_t1_1
     responde_com: [tec_rollback]
     registra_em: [acao_de_contencao]
     texto: "Qual a ação mais rápida e reversível que reduz o blast radius?"
     depende_de: [inc_con_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_con_t1_2
     responde_com: [tec_blast_radius]
     registra_em: [acao_de_contencao]
     texto: "Alguma região ou tenant pode ser isolado para proteger o resto?"
     depende_de: [inc_con_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_con_t2_1
     responde_com: [tec_degradacao_controlada]
     registra_em: [acao_de_contencao]
     texto: "Qual funcionalidade pode ser desligada ou degradada sem afetar o fluxo central?"
     depende_de: [inc_con_t2]
-    status: rascunho
-    publico: false
   - id: pq_inc_con_t3_1
     responde_com: [tec_blast_radius]
     registra_em: [acao_de_contencao]
     texto: "O problema pode escalar para SEV2 se nada for feito?"
     depende_de: [inc_con_t3]
-    status: rascunho
-    publico: false
   - id: pq_inc_mit_t1_1
     responde_com: [tec_rollback]
     registra_em: [registro_da_mitigacao]
     texto: "Qual a ação mais rápida e reversível que reduz o impacto?"
     depende_de: [inc_mit_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_mit_t1_2
     responde_com: [tec_runbook]
     registra_em: [registro_da_mitigacao]
     texto: "O runbook cobre este sintoma?"
     depende_de: [inc_mit_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_mit_t2_1
     responde_com: [tec_slo_sli]
     registra_em: [verificacao_de_estabilidade]
     texto: "Os indicadores voltaram ao normal e ficaram?"
     depende_de: [inc_mit_t2]
-    status: rascunho
-    publico: false
   - id: pq_inc_mit_t2_2
     responde_com: [tec_telemetria_padronizada]
     registra_em: [verificacao_de_estabilidade]
     texto: "O fluxo crítico do cliente funciona ponta a ponta?"
     depende_de: [inc_mit_t2]
-    status: rascunho
-    publico: false
   - id: pq_inc_mit_t3_1
     responde_com: [tec_logs_e_rastreamento]
     registra_em: [hipoteses_de_causa]
     texto: "O que mudou antes do sintoma?"
     depende_de: [inc_mit_t3]
-    status: rascunho
-    publico: false
   - id: pq_inc_mit_t3_2
     responde_com: [tec_logs_e_rastreamento]
     registra_em: [hipoteses_de_causa]
     texto: "O que os logs, traços e métricas dizem agora?"
     depende_de: [inc_mit_t3]
-    status: rascunho
-    publico: false
   - id: pq_inc_enc_t1_1
     responde_com: [tec_acoes_corretivas]
     registra_em: [relato_do_bug]
     texto: "O contorno é provisório? Quem corrige a causa e quando?"
     depende_de: [inc_enc_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_pos_t1_1
     responde_com: [tec_ishikawa]
     registra_em: [diagrama_de_ishikawa]
     texto: "Que condições do sistema permitiram isso?"
     depende_de: [inc_pos_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_pos_t1_2
     responde_com: [tec_blameless_postmortem]
     registra_em: [post_mortem]
     texto: "O que nos surpreendeu?"
     depende_de: [inc_pos_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_pos_t1_3
     responde_com: [tec_blameless_postmortem]
     registra_em: [post_mortem]
     texto: "O que funcionou bem?"
     depende_de: [inc_pos_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_pos_t2_1
     responde_com: [tec_acoes_corretivas]
     registra_em: [acoes_corretivas]
     texto: "Quem faz o quê até quando?"
     depende_de: [inc_pos_t2]
-    status: rascunho
-    publico: false
   - id: pq_inc_pos_t2_2
     responde_com: [tec_slo_sli]
     registra_em: [acoes_corretivas]
     texto: "Como saberemos que esta ação evitou a repetição?"
     depende_de: [inc_pos_t2]
-    status: rascunho
-    publico: false
   - id: pq_inc_tri_t2_1
     responde_com: [tec_alertas]
     registra_em: [ajuste_de_runbook_ou_alerta]
     texto: "Que mudança no alerta teria evitado este acionamento sem esconder um problema real?"
     depende_de: [inc_tri_t2]
-    status: rascunho
-    publico: false
   - id: pq_inc_tri_t2_2
     responde_com: [tec_linha_do_tempo]
     registra_em: [linha_do_tempo_do_incidente]
     texto: "O motivo do alarme falso ficou registrado na linha do tempo?"
     depende_de: [inc_tri_t2]
-    status: rascunho
-    publico: false
   - id: pq_inc_cmd_t1_1
     responde_com: [tec_incident_command]
     registra_em: [papeis_do_incidente]
     texto: "Quem é o dono do serviço e ele foi acionado?"
     depende_de: [inc_cmd_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_cmd_t1_2
     responde_com: [tec_escalonamento]
     registra_em: [papeis_do_incidente]
     texto: "A quem recorrer se o dono não responder?"
     depende_de: [inc_cmd_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_com_t2_2
     responde_com: [tec_comunicacao_incidente]
     registra_em: [comunicado_do_incidente]
     texto: "Quando sai o próximo comunicado, e quem o escreve?"
     depende_de: [inc_com_t2]
-    status: rascunho
-    publico: false
   - id: pq_inc_com_t3_1
     responde_com: [tec_comunicacao_incidente]
     registra_em: [comunicado_do_incidente]
     texto: "O dono do serviço sabe o que houve, o efeito e o próximo passo?"
     depende_de: [inc_com_t3]
-    status: rascunho
-    publico: false
   - id: pq_inc_com_t3_2
     responde_com: [tec_comunicacao_incidente]
     registra_em: [comunicado_do_incidente]
     texto: "O aviso ficou registrado no ticket?"
     depende_de: [inc_com_t3]
-    status: rascunho
-    publico: false
   - id: pq_inc_con_t2_2
     responde_com: [tec_feature_flags]
     registra_em: [acao_de_contencao]
     texto: "O que fica desligado e quem é avisado do efeito?"
     depende_de: [inc_con_t2]
-    status: rascunho
-    publico: false
   - id: pq_inc_con_t3_2
     responde_com: [tec_blast_radius]
     registra_em: [acao_de_contencao]
     texto: "Que sinal faria o incidente subir para SEV2?"
     depende_de: [inc_con_t3]
-    status: rascunho
-    publico: false
   - id: pq_inc_enc_t1_2
     responde_com: [tec_linha_do_tempo]
     registra_em: [linha_do_tempo_do_incidente]
     texto: "O incidente ficou encerrado na linha do tempo, com hora e responsável?"
     depende_de: [inc_enc_t1]
-    status: rascunho
-    publico: false
   - id: pq_inc_enc_t2_1
     responde_com: [tec_comunicacao_incidente]
     registra_em: [comunicado_de_resolucao]
     texto: "Quem foi avisado durante o incidente e precisa saber que acabou?"
     depende_de: [inc_enc_t2]
-    status: rascunho
-    publico: false
   - id: pq_inc_enc_t2_2
     responde_com: [tec_comunicacao_incidente]
     registra_em: [comunicado_de_resolucao]
     texto: "O comunicado diz o próximo passo da correção definitiva?"
     depende_de: [inc_enc_t2]
-    status: rascunho
-    publico: false
   - id: pq_inc_pos_t3_1
     responde_com: [tec_acoes_corretivas]
     registra_em: [acoes_corretivas]
     texto: "Que ações estão atrasadas, e quem responde por elas?"
     depende_de: [inc_pos_t3]
-    status: rascunho
-    publico: false
   - id: pq_inc_pos_t3_2
     responde_com: [tec_blameless_postmortem]
     registra_em: [aprendizado_do_incidente]
     texto: "Que times precisam conhecer o aprendizado?"
     depende_de: [inc_pos_t3]
-    status: rascunho
-    publico: false
   - id: pq_inc_pos_t4_1
     responde_com: [tec_linha_do_tempo]
     registra_em: [nota_do_incidente]
     texto: "A nota diz o que houve, o efeito e o que foi feito?"
     depende_de: [inc_pos_t4]
-    status: rascunho
-    publico: false
   - id: pq_inc_pos_t4_2
     responde_com: [tec_runbook]
     registra_em: [ajuste_de_runbook_ou_alerta]
     texto: "Que ajuste no runbook ou no alerta teria encurtado o incidente?"
     depende_de: [inc_pos_t4]
-    status: rascunho
-    publico: false
   - id: pq_inc_tri_t3_1
     responde_com: [tec_logs_e_rastreamento]
     registra_em: [evidencias_preservadas]
     texto: "Que evidências podem se perder se a contenção vier antes da cópia?"
     depende_de: [inc_tri_t3]
-    status: rascunho
-    publico: false
   - id: pq_inc_tri_t3_2
     responde_com: [tec_incident_command]
     registra_em: [linha_do_tempo_do_incidente]
     texto: "Quem comanda o incidente e quem conduz a investigação de segurança?"
     depende_de: [inc_tri_t3]
-    status: rascunho
-    publico: false
   - id: pq_inc_mit_t4_1
     responde_com: [tec_data_lineage]
     registra_em: [plano_de_restauracao_de_dados]
     texto: "Que dados foram perdidos ou corrompidos, e a partir de quando?"
     depende_de: [inc_mit_t4]
-    status: rascunho
-    publico: false
   - id: pq_inc_mit_t4_2
     responde_com: [tec_rollback]
     registra_em: [plano_de_restauracao_de_dados]
     texto: "A restauração foi conferida e há como voltar atrás?"
     depende_de: [inc_mit_t4]
-    status: rascunho
-    publico: false
   - id: pq_inc_com_t4_1
     responde_com: [tec_sla]
     registra_em: [notificacao_formal_do_incidente]
     texto: "Que aviso e que prazo o contrato ou a lei exigem?"
     depende_de: [inc_com_t4]
-    status: rascunho
-    publico: false
   - id: pq_inc_com_t4_2
     responde_com: [tec_comunicacao_incidente]
     registra_em: [notificacao_formal_do_incidente]
     texto: "Há prova do envio, com data e hora?"
     depende_de: [inc_com_t4]
-    status: rascunho
-    publico: false

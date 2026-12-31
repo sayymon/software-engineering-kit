@@ -1,0 +1,184 @@
+# Eixo de variantes: modo de trabalho com IA. Cada opção declara só o que muda na demanda base (lib/flows/variantes.ts).
+eixos_de_variante:
+- id: modo_ia
+  nome: Modo de trabalho com IA
+  pergunta: Como os agentes de IA participam do trabalho?
+  selecao: uma
+  opcoes:
+  - id: sem_agentes
+    nome: Sem agentes
+    descricao: As pessoas fazem todo o trabalho.
+    deltas:
+    - responde: com_set_g1
+      segue_por: com_set_t8
+      motivo: Sem agentes, todas as tarefas são de pessoas.
+      fontes: [tec_matriz_de_alocacao]
+    - remove: com_set_t8
+      segue_por: com_set_e1
+      motivo: O plano de execução em paralelo organiza agentes, e aqui não há nenhum.
+      fontes: [tec_matriz_de_alocacao]
+    - responde: com_exe_g1
+      segue_por: com_exe_g2
+      motivo: Nenhuma decisão bloqueia agentes, porque eles não participam.
+      fontes: [tec_matriz_de_alocacao]
+    - responde: com_exe_g2
+      segue_por: com_exe_c4
+      motivo: As pessoas executam todas as tarefas.
+      fontes: [tec_matriz_de_alocacao]
+    - responde: com_exp_g1
+      segue_por: com_exp_e1
+      motivo: Não há tarefa dividida com um agente.
+      fontes: [tec_matriz_de_alocacao]
+  - id: assistida
+    nome: Assistida por IA
+    descricao: A pessoa conduz a tarefa e o agente ajuda. O agente não trabalha sozinho.
+    deltas:
+    - responde: com_exe_g1
+      segue_por: com_exe_g2
+      motivo: Nenhum agente trabalha sozinho, então nenhuma decisão fica bloqueando um.
+      fontes: [tec_agente_de_codigo]
+    - responde: com_exe_g2
+      segue_por: com_exe_c4
+      motivo: Quem executa é a pessoa, com a ajuda do agente.
+      fontes: [tec_agente_de_codigo]
+    - responde: com_exp_g1
+      segue_por: com_exp_t2
+      motivo: O par da pessoa com o agente é o modo padrão.
+      fontes: [tec_agente_de_codigo]
+    - complementa: [com_exe_t1, com_rev_t1]
+      item: tecnica
+      texto: O autor confere o código gerado antes de pedir a revisão
+      motivo: Código gerado pode parecer certo e estar errado.
+      fontes: [tec_checklist_revisao]
+    - complementa: bug_cor_t1
+      item: tecnica
+      texto: O agente sugere hipóteses, e a pessoa confirma cada uma com a reprodução
+      motivo: A explicação do agente pode parecer certa e estar errada.
+      fontes: [tec_agente_de_codigo]
+    - complementa: dvt_pla_t1
+      item: tecnica
+      texto: O agente sugere os casos, e a pessoa confirma que eles descrevem o comportamento atual
+      motivo: O agente pode descrever o que o código deveria fazer, e não o que faz.
+      fontes: [tec_agente_de_codigo]
+    - complementa: inc_mit_t3
+      item: tecnica
+      texto: O agente lê registros e sugere hipóteses, e a pessoa confirma antes de agir
+      motivo: Sob pressão, uma hipótese bem escrita parece certa.
+      fontes: [responder_incidente]
+    - complementa: tqa_est_t1
+      item: tecnica
+      texto: O agente lista o que não tem teste, e a pessoa diz o que tem risco
+      motivo: O agente vê o código sem teste, mas não sabe o que dói para o negócio.
+      fontes: [tec_risk_based_testing]
+    - complementa: spk_poc_t1
+      item: tecnica
+      texto: O agente monta a prova, e a pessoa confere se ela responde à pergunta
+      motivo: Um agente faz a prova parecer mais pronta do que está.
+      fontes: [tec_poc]
+    - complementa: doc_esc_t1
+      item: tecnica
+      texto: O agente escreve o rascunho, e quem conhece o assunto confere cada afirmação
+      motivo: O agente escreve bem até o que está errado.
+      fontes: [tec_agente_de_codigo]
+  - id: agent_driven
+    nome: Agent Driven
+    descricao: Os agentes executam as tarefas. As pessoas decidem, revisam e aprovam.
+    deltas:
+    - responde: com_set_g1
+      segue_por: com_set_t4
+      motivo: Os agentes são o caminho principal da execução.
+      fontes: [tec_multi_agent]
+    - responde: com_exe_g2
+      segue_por: com_exe_c2
+      motivo: Os agentes são o caminho principal da execução.
+      fontes: [tec_multi_agent]
+    - complementa: [feat_spc_t2, feat_spc_t4, feat_alo_t1]
+      item: artefato
+      texto: Critérios que uma máquina consegue verificar e tarefas com limite de escopo
+      motivo: O agente só acerta o que está escrito.
+      fontes: [tec_spec_driven_development]
+    - muda: com_exp_t1
+      item: papel
+      texto: As pessoas decidem e revisam, e os agentes escrevem
+      motivo: Muda quem executa.
+      fontes: [tec_matriz_de_alocacao]
+    - muda: [com_rev_t1, com_rev_g1]
+      item: papel
+      texto: A revisão por agentes vem antes, e uma pessoa aprova
+      motivo: O volume de PRs cresce, e a decisão continua humana.
+      fontes: [tec_piramide_de_revisao_de_pr]
+    - complementa: [com_dea_t1, com_seg_t1]
+      item: tecnica
+      texto: Permissão mínima e teste de abuso dos agentes
+      motivo: Um agente com acesso é mais um caminho de ataque.
+      fontes: [tec_red_teaming_de_agentes]
+    - complementa: bug_rep_t1
+      item: artefato
+      texto: Reprodução que o agente roda sozinho, com dados e resultado esperado
+      motivo: O agente só confirma a correção se conseguir ver a falha.
+      fontes: [tec_reproducao_minima]
+    - muda: [bug_cor_t1, bug_cor_t2]
+      item: papel
+      texto: O agente isola a causa e escreve a correção, e uma pessoa confirma a causa
+      motivo: Muda quem executa.
+      fontes: [tec_matriz_de_alocacao]
+    - complementa: cho_ent_t1
+      item: artefato
+      texto: Critério de pronto que uma máquina consegue verificar
+      motivo: O agente só acerta o que está escrito.
+      fontes: [tec_spec_driven_development]
+    - complementa: dvt_pla_t2
+      item: artefato
+      texto: Limite de arquivos e critério verificável em cada passo
+      motivo: Um passo pequeno é fácil de revisar e de desfazer.
+      fontes: [tec_spec_driven_development]
+    - complementa: mig_ava_t1
+      item: tecnica
+      texto: O agente levanta os usos no código, e uma pessoa confere quem consome de fora
+      motivo: O agente só enxerga o código a que tem acesso.
+      fontes: [migrar_banco_ou_sistema]
+    - muda: inf_pla_t2
+      item: passo
+      texto: O agente simula a mudança, e só uma pessoa autoriza a aplicação
+      motivo: Uma mudança errada de infraestrutura pode apagar o que não volta.
+      fontes: [tec_menor_privilegio]
+    - muda: sec_cor_t2
+      item: papel
+      texto: O agente propõe a correção, e segurança confere a causa
+      motivo: Uma correção pode esconder o sintoma e manter a falha.
+      fontes: [tec_matriz_de_alocacao]
+    - muda: inc_mit_t1
+      item: papel
+      texto: O agente propõe a ação, e uma pessoa aprova antes de mexer em produção
+      motivo: Em produção, uma ação errada aumenta o dano.
+      fontes: [responder_incidente]
+    - complementa: tqa_est_t2
+      item: artefato
+      texto: Resultado esperado de cada teste, escrito antes por uma pessoa
+      motivo: Um teste escrito a partir do código aprova o próprio defeito.
+      fontes: [tec_criterios_aceitacao]
+    - complementa: dsc_ava_t1
+      item: tecnica
+      texto: O agente levanta os usos no código, e uma pessoa confere quem consome de fora
+      motivo: O agente só enxerga o código a que tem acesso.
+      fontes: [tec_agente_de_codigo]
+    - muda: spk_poc_t1
+      item: passo
+      texto: Agentes constroem mais de uma prova ao mesmo tempo, no mesmo prazo
+      motivo: Com o custo baixo, dá para comparar em vez de apostar.
+      fontes: [tec_poc]
+    - muda: doc_esc_t1
+      item: papel
+      texto: O agente escreve, e quem conhece o assunto responde pelo conteúdo
+      motivo: Muda quem escreve, e não quem responde.
+      fontes: [tec_matriz_de_alocacao]
+    - complementa: ftm_nec_t2
+      item: artefato
+      texto: Quem revisa o trabalho dos agentes e quanto cabe por dia
+      motivo: A revisão vira o gargalo quando os agentes produzem mais.
+      fontes: [tec_matriz_de_alocacao]
+    - complementa: ftm_int_t2
+      item: artefato
+      texto: O que os agentes podem fazer sozinhos e o que pede aprovação
+      motivo: Sem limite combinado, cada pessoa usa os agentes de um jeito.
+      fontes: [tec_menor_privilegio]

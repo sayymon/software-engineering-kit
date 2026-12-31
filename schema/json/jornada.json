@@ -4,7 +4,6 @@
     "nome",
     "descricao",
     "body",
-    "perfil",
     "etapas"
   ],
   "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -21,10 +20,6 @@
     "descricao": {
       "type": "string"
     },
-    "publico": {
-      "default": false,
-      "type": "boolean"
-    },
     "fontes": {
       "type": "array",
       "items": {
@@ -40,7 +35,14 @@
               "livro",
               "artigo",
               "curso",
-              "video"
+              "video",
+              "site",
+              "guia",
+              "framework",
+              "norma",
+              "newsletter",
+              "ferramenta",
+              "comparador"
             ]
           },
           "titulo": {
@@ -94,6 +96,9 @@
         "type": "string"
       }
     },
+    "glossario": {
+      "type": "boolean"
+    },
     "dataVerificacao": {
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
@@ -115,9 +120,6 @@
         "type": "string",
         "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
       }
-    },
-    "perfil": {
-      "type": "string"
     },
     "etapas": {
       "minItems": 1,
@@ -141,6 +143,15 @@
             "items": {
               "type": "string",
               "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
+            }
+          },
+          "pronto_quando": {
+            "minItems": 1,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
             }
           }
         },

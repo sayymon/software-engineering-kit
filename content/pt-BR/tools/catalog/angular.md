@@ -29,7 +29,7 @@ plataformas:
 linguagens:
   - typescript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -72,7 +72,7 @@ Framework completo com injeção de dependência e tooling oficial.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, cli
 - **Linguagens:** typescript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

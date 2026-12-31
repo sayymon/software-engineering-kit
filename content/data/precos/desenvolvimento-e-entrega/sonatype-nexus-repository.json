@@ -1,0 +1,21 @@
+{
+  "produto": "sonatype-nexus-repository",
+  "planos": [
+    {
+      "cobranca": "gratuito",
+      "valorUSD": 0,
+      "observacao": "Community Edition, em servidor próprio",
+      "fonte": "https://www.sonatype.com/products/pricing",
+      "data": "2026-12-30"
+    },
+    {
+      "cobranca": "assinatura",
+      "valorUSD": 1950,
+      "unidade": "ano",
+      "aPartirDe": true,
+      "observacao": "plano Pro em nuvem, com 25 GB de consumo; o excedente é cobrado por GB",
+      "fonte": "https://www.sonatype.com/products/pricing",
+      "data": "2026-12-30"
+    }
+  ]
+}

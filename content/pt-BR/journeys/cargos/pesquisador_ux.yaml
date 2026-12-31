@@ -3,7 +3,6 @@ id: pesquisador_ux
 tipo: cargo
 nome: Pesquisador de UX
 descricao: Planeja e conduz pesquisa com usuários e traduz achados em decisões.
-publico: false
 trilha: design
 nomesDeMercado:
 - Pesquisador de UX

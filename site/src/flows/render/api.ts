@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Static JSON API of a flow (/api/flows/<id>.json): lanes, nodes, roles, data, rites and questions, read by the flow island.
 import type { Page } from '@lib/kit';
+import { eixosDaDemanda, variantesDaDemanda } from './variantes';
 import { caminhoMinimo, declaradoNaDemanda } from '@lib/flows/caminho';
 import { comRotulosLegiveis, gerarGrafo } from '@lib/flows/graph';
 import { type Hierarquia, hierarquiaDoGuia } from '@lib/flows/hierarquia';
@@ -81,6 +82,35 @@ function porContextoDe(no: Record<string, unknown>, legivel: (texto: string) => 
         ...(typeof pc.exemplo === 'string' && pc.exemplo ? { exemplo: pc.exemplo } : {}),
       };
     }),
+  };
+}
+
+/** Rules that let a context skip the step, and the reason no context may (spec passos-por-contexto). */
+function dispensaDe(
+  no: Record<string, unknown>,
+  legivel: (texto: string) => string,
+  destinos: (v: unknown) => DestinoApi[],
+): Pick<NoApi, 'dispensavel' | 'indispensavel'> {
+  const regras = doGuia(no.dispensavel_quando).filter((regra) => isMap(regra.quando));
+  return {
+    ...(regras.length
+      ? {
+          dispensavel: regras.map((regra) => {
+            const quando = regra.quando as Record<string, unknown>;
+            const termos = doGuia([...(Array.isArray(quando.todos) ? quando.todos : []), ...(Array.isArray(quando.algum) ? quando.algum : [])]);
+            return {
+              quando: legivel(descreverCondicao(quando)),
+              variaveis: uniq(termos.map((t) => t.var).filter((v): v is string => typeof v === 'string')),
+              motivo: String(regra.motivo),
+              risco: String(regra.risco),
+              recomendacao: String(regra.recomendacao),
+              fontes: destinos(regra.fontes),
+              ...(typeof regra.segue_por === 'string' ? { seguePor: regra.segue_por } : {}),
+            };
+          }),
+        }
+      : {}),
+    ...(typeof no.indispensavel === 'string' ? { indispensavel: no.indispensavel } : {}),
   };
 }
 
@@ -207,6 +237,7 @@ function dadosDoFluxo(
       ...(no.sem_ferramenta === true ? { semFerramenta: true } : {}),
       ...diagramaDe(no),
       ...porContextoDe(no, condicaoLegivel),
+      ...dispensaDe(no, condicaoLegivel, destinos),
     };
   });
   // Roles that only take part in one work context still need a name on the page.
@@ -395,6 +426,7 @@ export function flowJson(ctx: Ctx, page: Page): FluxoApi {
     }
   }
   const extra = !library && raias.length ? dadosDoFluxo(ctx, page.id) : { papeis: [], nos: [], dados: {}, ritos: {}, externos: {} };
+  const eixos = library ? [] : eixosDaDemanda(ctx, page.id);
   const comuns = !library && raias.length ? playbooksComuns(ctx, extra.nos) : { decisoes: [], playbooks: [] };
   return {
     id: page.id,
@@ -409,6 +441,7 @@ export function flowJson(ctx: Ctx, page: Page): FluxoApi {
     // Raw guide items: their shape is the contract of schema/flows.schema.json, which the `flows` check validates.
     decisoes: doGuia(d.decisoes),
     playbooks: doGuia(d.playbooks),
+    ...(eixos.length ? { variantes: variantesDaDemanda(ctx, eixos) as unknown as FluxoApi['variantes'] } : {}),
     /** True when this locale has no translation of the guide content and the pt-BR text is served (Requirements 6.12, 15.5). */
     fallback: page.entity.fallback,
     perguntas: !library && raias.length ? perguntasDoFluxo(ctx, [...(Array.isArray(d.playbooks) ? d.playbooks : []), ...comuns.playbooks]) : {},

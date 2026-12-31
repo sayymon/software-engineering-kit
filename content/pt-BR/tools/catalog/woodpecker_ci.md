@@ -25,7 +25,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -56,11 +56,12 @@ CI/CD self-hosted leve baseado em containers.
 - Referência da faixa mais barata em [[ci_cd_deploy|CI-CD e deploy]].
 - Escolha quando o custo precisa ficar o mais baixo possível (gratuito ou código aberto).
 ### Quando NÃO utilizar
-- Quando suporte dedicado, SLA ou recursos corporativos forem requisito.
+- Quando ninguém pode manter o servidor e os executores.
+- Quando o pipeline depende de muitas ações prontas: a oferta é menor que a do [[github_actions|GitHub Actions]].
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, self-hosted
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

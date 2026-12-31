@@ -15,6 +15,7 @@ Organizada pelo que você quer fazer. Para rodar o projeto e mexer no conteúdo,
 | Documento | O que tem |
 |---|---|
 | [visao-geral.md](arquitetura/visao-geral.md) | Camadas, tecnologias, build e diagramas C4 |
+| [diagramas-c4.md](arquitetura/diagramas-c4.md) | Os diagramas C4 ilustrados: contexto, contêineres, `sek-mcp` e o plugin em uso |
 | [componentes.md](arquitetura/componentes.md) | Onde fica cada parte do código e as regras de dependência |
 | [modelo-de-dominio.md](arquitetura/modelo-de-dominio.md) | Contextos, linguagem e entidades |
 | [contrato-de-conteudo.md](arquitetura/contrato-de-conteudo.md) | Formato das notas, tipos e campos |
@@ -27,6 +28,8 @@ Organizada pelo que você quer fazer. Para rodar o projeto e mexer no conteúdo,
 | Documento | O que tem |
 |---|---|
 | [como-trabalhar-no-kit.md](operacao/como-trabalhar-no-kit.md) | Rodar, ver o preview, adicionar conteúdo e testar antes do pull request |
+| [criterio-de-publicacao.md](operacao/criterio-de-publicacao.md) | Tirar uma nota de rascunho |
+| [criterios-de-recomendacao.md](operacao/criterios-de-recomendacao.md) | Propor ou revisar um destaque de ferramenta ou modelo |
 | [guia-de-engenharia.md](operacao/guia-de-engenharia.md) | Editar uma demanda do guia, validar e ver a página |
 | [publicacao.md](operacao/publicacao.md) | Como uma versão chega ao ar |
 | [github-pages.md](operacao/github-pages.md) | Configuração do GitHub Pages |

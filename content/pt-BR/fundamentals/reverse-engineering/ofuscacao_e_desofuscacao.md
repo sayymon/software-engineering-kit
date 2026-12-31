@@ -10,16 +10,8 @@ quando_usar:
 quando_evitar:
   - Como substituto de controle de acesso ou para esconder segredos no cliente.
 status: rascunho
-publico: false
 fonte_ids:
   - mastg
-fontes:
-  - id: mastg
-    tipo: artigo
-    titulo: OWASP Mobile Application Security Testing Guide
-    link: https://mas.owasp.org/MASTG/
-    status_revisao: pendente
-    proxima_revisao: '2027-11-29'
 dataVerificacao: '2026-11-29'
 tags:
   - engenharia-reversa

@@ -22,7 +22,7 @@ plataformas:
 linguagens:
   - javascript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -62,7 +62,7 @@ Controla o navegador por árvore de acessibilidade.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, api
 - **Linguagens:** javascript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** desenvolvimento-software
 ## Restrições e Especificações
 - requer cliente compatível com MCP

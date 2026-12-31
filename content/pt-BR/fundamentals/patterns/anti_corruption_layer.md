@@ -18,25 +18,12 @@ quando_usar:
 quando_evitar:
   - Quando os dois modelos já são compatíveis
   - Integrações descartáveis de curtíssimo prazo
-status: revisado
-publico: false
+status: rascunho
 fontes:
   - id: azure_acl
     tipo: artigo
     titulo: Anti-corruption Layer pattern (Azure Architecture Center)
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: fowler_strangler
-    tipo: artigo
-    titulo: Strangler Fig Application (Martin Fowler)
-    link: https://martinfowler.com/bliki/StranglerFigApplication.html
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
@@ -51,8 +38,17 @@ tradeoffs:
 consequencias:
   - A ACL precisa de testes de contrato com o sistema externo
   - Combina com Strangler Fig em migrações
+sinais:
+  compensa:
+    - "Nomes e códigos do sistema externo aparecem na regra de negócio"
+    - "Uma mudança do fornecedor obrigou a mexer em várias partes"
+    - "A troca do sistema externo está nos planos"
+  nao_compensa:
+    - "O modelo externo serve bem ao domínio"
+    - "A integração será desligada em pouco tempo"
 padroes:
   - "[[adapter|Adapter (GoF)]]"
+  - "[[bounded_context|Contexto delimitado]]"
   - "[[arquitetura_hexagonal|Arquitetura Hexagonal]]"
   - "[[backend_for_frontend|Backend for Frontend]]"
   - "[[sidecar|Sidecar]]"
@@ -73,3 +69,4 @@ tags:
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]
+- **Conceito:** [[ddd_estrategico|DDD estratégico]], em que a camada é um dos tipos de relação entre contextos

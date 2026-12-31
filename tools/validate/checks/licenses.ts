@@ -95,7 +95,8 @@ export function checkLicenses(entities: LoadedEntity[]): string[] {
       problems.push(`${where}: website is not a valid url`);
     }
     const fontes = (note.data.fontes as Array<{ id: string; link: string }> | undefined) ?? [];
-    if (fontes.length === 0) problems.push(`${where}: at least one source (fontes) is required`);
+    if (fontes.length === 0 && !((note.data.fonte_ids as string[] | undefined) ?? []).length)
+      problems.push(`${where}: at least one source (fontes) is required`);
     for (const f of fontes) if (!/^https:\/\//.test(f.link)) problems.push(`${where}: source ${f.id} must link with https`);
     const ids = (note.data.fonte_ids as string[] | undefined) ?? [];
     for (const f of fontes) if (!ids.includes(f.id)) problems.push(`${where}: source ${f.id} is missing from fonte_ids`);

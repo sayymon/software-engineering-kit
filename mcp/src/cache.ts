@@ -2,9 +2,10 @@
 // Local cache of the MCP server (spec servidor-mcp, design "Conteúdo sob demanda"): one folder per release tag, with one
 // folder per locale inside, and `state.json` with the current tag, the last sync and the star hint counter. Every write is
 // atomic (temporary file, then rename), a new version is prepared apart and only becomes current at the end, and every path
-// is checked to stay inside the cache.
+// is checked to stay inside the cache. Several sessions can share the cache: the content of a tag never changes, so a session
+// adds its files to the folder of the tag and never removes what another one downloaded or is still preparing.
 import { randomBytes } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { z } from 'zod';
@@ -12,6 +13,10 @@ import { z } from 'zod';
 const NAME = 'sek-mcp';
 /** How many tags the cache keeps (the current one and the one before). */
 export const KEPT_VERSIONS = 2;
+/** A temporary folder older than this was left by a session that died; a younger one may still be in use. */
+const ABANDONED_MS = 24 * 3_600_000;
+/** Waits between tries when Windows refuses a rename because another process has the target open. */
+const RENAME_WAITS_MS = [10, 25, 50, 100, 200];
 
 /**
  * Cache folder: `--cache <absolute path>` when given; otherwise `%LOCALAPPDATA%\sek-mcp` on Windows and
@@ -43,13 +48,36 @@ export function insideOf(root: string, rel: string): string {
   return target;
 }
 
+/** Rename that waits a moment and tries again while another process holds the file (EPERM, EACCES or EBUSY on Windows). */
+function renameWithRetry(from: string, to: string): void {
+  for (const wait of RENAME_WAITS_MS) {
+    try {
+      renameSync(from, to);
+      return;
+    } catch (error) {
+      if (!['EPERM', 'EACCES', 'EBUSY'].includes((error as NodeJS.ErrnoException).code ?? '')) throw error;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, wait);
+    }
+  }
+  renameSync(from, to);
+}
+
+/** Moves every file of `from` into `to`, one rename each, replacing files of the same name and keeping the others. */
+function mergeInto(from: string, to: string): void {
+  mkdirSync(to, { recursive: true });
+  for (const entry of readdirSync(from, { withFileTypes: true })) {
+    if (entry.isDirectory()) mergeInto(join(from, entry.name), join(to, entry.name));
+    else renameWithRetry(join(from, entry.name), join(to, entry.name));
+  }
+}
+
 /** Writes a file through a temporary sibling and a rename, so a reader never sees half a file. */
 export function writeAtomic(file: string, data: string | Uint8Array): void {
   mkdirSync(dirname(file), { recursive: true });
   const temporary = `${file}.tmp-${randomBytes(6).toString('hex')}`;
   try {
     writeFileSync(temporary, data);
-    renameSync(temporary, file);
+    renameWithRetry(temporary, file);
   } catch (error) {
     rmSync(temporary, { force: true });
     throw error;
@@ -110,8 +138,8 @@ export class Cache {
   }
 
   /**
-   * Makes `tag` the current version. `prepare` fills a temporary folder; only when it finishes is the folder renamed to the
-   * tag and the state updated. When it throws, the temporary folder goes away and the current version stays.
+   * Makes `tag` the current version. `prepare` fills a temporary folder; only when it finishes do its files move to the
+   * folder of the tag, next to what another session may have put there, and the state is updated. When it throws, the temporary folder goes away and the current version stays.
    * Older tags beyond KEPT_VERSIONS are removed.
    */
   async switchVersion(tag: string, prepare: (folder: string) => Promise<void>, now: Date = new Date()): Promise<void> {
@@ -120,11 +148,9 @@ export class Cache {
     mkdirSync(temporary, { recursive: true });
     try {
       await prepare(temporary);
-      rmSync(final, { recursive: true, force: true });
-      renameSync(temporary, final);
-    } catch (error) {
+      mergeInto(temporary, final);
+    } finally {
       rmSync(temporary, { recursive: true, force: true });
-      throw error;
     }
     this.saveState({ ...this.state(), current: tag, syncedAt: now.toISOString() });
     this.prune(tag);
@@ -150,6 +176,12 @@ export class Cache {
         .slice(0, KEPT_VERSIONS - 1),
     ]);
     for (const t of this.tags()) if (!keep.has(t)) rmSync(this.folder(t), { recursive: true, force: true });
-    for (const n of readdirSync(this.root)) if (/^\.v.*\.tmp-[0-9a-f]+$/.test(n)) rmSync(join(this.root, n), { recursive: true, force: true });
+    for (const n of readdirSync(this.root)) {
+      if (!/^\.v.*\.tmp-[0-9a-f]+$/.test(n)) continue;
+      const folder = join(this.root, n);
+      // Another session may finish and remove its own folder between the listing and this check.
+      const changed = statSync(folder, { throwIfNoEntry: false })?.mtimeMs;
+      if (changed !== undefined && Date.now() - changed > ABANDONED_MS) rmSync(folder, { recursive: true, force: true });
+    }
   }
 }

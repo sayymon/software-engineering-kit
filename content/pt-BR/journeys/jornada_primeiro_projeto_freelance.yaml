@@ -1,9 +1,9 @@
 id: jornada_primeiro_projeto_freelance
 tipo: jornada
+papeis:
+  - '[[dev|Dev]]'
 nome: Primeiro projeto como freelance
 descricao: Do primeiro contato com o cliente à entrega e à sustentação, com uma pessoa em todos os papéis, usando as mesmas demandas de qualquer time
-publico: false
-perfil: Pessoa desenvolvedora que vai atender o primeiro cliente sozinha
 etapas:
   - id: contexto
     titulo: Ajustar o contexto do fluxo

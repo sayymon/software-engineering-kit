@@ -1,0 +1,18 @@
+id: georgia_tech_omscs
+tipo: formacao
+nome: "Online Master of Science in Computer Science (Georgia Tech)"
+descricao: "Mestrado em computação todo on-line e assíncrono, com o mesmo título do curso presencial."
+nivel: mestrado
+instituicao: "[[georgia_tech|Georgia Tech]]"
+pais: US
+modalidade: [online]
+idioma: [en]
+duracao: "2 a 3 anos em média, até 6 anos"
+cargaHoraria: "10 disciplinas (30 créditos)"
+preRequisitos: "não verificado"
+oQueEstuda: "Ciência da computação, com cinco especializações"
+paraQuem: "Quem trabalha e quer um mestrado em computação no próprio ritmo"
+website: https://omscs.gatech.edu/
+status: ativa
+dataVerificacao: 2026-12-29
+observacoes: "Duração média e créditos vêm da página do programa na educação continuada da universidade (pe.gatech.edu)."

@@ -113,7 +113,7 @@ test('mapas do kit: um chip por mapa, legenda no foco e destinos que existem', a
   await abrir(page);
   await expect(page.locator('#titulo-fim')).toHaveText('Mapas do kit');
   const mapas = page.locator('#fim [data-mapa]');
-  await expect(mapas).toHaveCount(12);
+  await expect(mapas).toHaveCount(13);
   await expect(mapas.first()).toHaveAttribute('data-mapa', 'comece');
   for (const href of await mapas.evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''))) expect((await request.get(href)).status()).toBe(200);
   await expect(page.locator('#fim a', { hasText: 'Todos os mapas' })).toHaveAttribute('href', '/pt-BR/hubs/');
@@ -125,30 +125,30 @@ test('mapas do kit: um chip por mapa, legenda no foco e destinos que existem', a
 
 test('termos aleatórios do catálogo flutuam na primeira cena, são links e mudam a cada visita', async ({ page, browser }) => {
   await abrir(page);
-  await expect.poll(() => page.locator('#termos .termo').count(), { timeout: 20_000 }).toBeGreaterThan(10);
+  await expect.poll(() => page.locator('#termos .termo-voador').count(), { timeout: 20_000 }).toBeGreaterThan(10);
   const termos = await page
-    .locator('#termos .termo')
+    .locator('#termos .termo-voador')
     .evaluateAll((els) => els.map((e) => ({ t: e.textContent, h: (e as HTMLAnchorElement).getAttribute('href') })));
   for (const t of termos) {
     expect(t.t).toBeTruthy();
     expect(t.h).toMatch(/^\/pt-BR\/.+\/$/);
   }
   expect(new Set(termos.map((t) => t.t)).size).toBe(termos.length);
-  const tipos = new Set(await page.locator('#termos .termo').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.tipo)));
+  const tipos = new Set(await page.locator('#termos .termo-voador').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.tipo)));
   expect(tipos.size).toBeGreaterThan(4);
   // A second visit draws a different set.
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const outra = await ctx.newPage();
   await outra.goto('/pt-BR/');
-  await expect.poll(() => outra.locator('#termos .termo').count(), { timeout: 20_000 }).toBeGreaterThan(10);
-  const segundos = await outra.locator('#termos .termo').evaluateAll((els) => els.map((e) => e.textContent));
+  await expect.poll(() => outra.locator('#termos .termo-voador').count(), { timeout: 20_000 }).toBeGreaterThan(10);
+  const segundos = await outra.locator('#termos .termo-voador').evaluateAll((els) => els.map((e) => e.textContent));
   expect(segundos.join('|')).not.toBe(termos.map((t) => t.t).join('|'));
   await ctx.close();
 });
 
 test('os termos nunca passam atrás do texto nem da busca, e nas outras cenas aparecem em menor número', async ({ page }) => {
   await abrir(page);
-  await expect.poll(() => page.locator('#termos .termo').count(), { timeout: 20_000 }).toBeGreaterThan(10);
+  await expect.poll(() => page.locator('#termos .termo-voador').count(), { timeout: 20_000 }).toBeGreaterThan(10);
   const medir = () =>
     page.evaluate(() => {
       const texto = document.querySelector('.cena[data-ativa="true"] .cena-texto')!.getBoundingClientRect();
@@ -156,7 +156,7 @@ test('os termos nunca passam atrás do texto nem da busca, e nas outras cenas ap
       const cruza = (a: DOMRect, b: DOMRect) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
       let visiveis = 0;
       let atrasDoTexto = 0;
-      for (const el of document.querySelectorAll<HTMLElement>('#termos .termo')) {
+      for (const el of document.querySelectorAll<HTMLElement>('#termos .termo-voador')) {
         if (Number(el.style.getPropertyValue('--o')) < 0.05) continue;
         visiveis++;
         const r = el.getBoundingClientRect();
@@ -178,7 +178,7 @@ test('os termos nunca passam atrás do texto nem da busca, e nas outras cenas ap
 
 test('clicar em um termo abre a página dele', async ({ page }) => {
   await abrir(page);
-  await expect.poll(() => page.locator('#termos .termo').count(), { timeout: 20_000 }).toBeGreaterThan(10);
+  await expect.poll(() => page.locator('#termos .termo-voador').count(), { timeout: 20_000 }).toBeGreaterThan(10);
   // The terms move every frame and one of them is renamed every 2.2 s, so a locator click (which waits for a stable
   // element) can land on a term renamed in between. Click a point like a person does, and record the href of the term
   // under the pointer at the moment of the click: sessionStorage survives the same-origin navigation.
@@ -186,7 +186,7 @@ test('clicar em um termo abre a página dele', async ({ page }) => {
     document.addEventListener(
       'click',
       (e) => {
-        const termo = (e.target as Element | null)?.closest<HTMLAnchorElement>('#termos .termo');
+        const termo = (e.target as Element | null)?.closest<HTMLAnchorElement>('#termos .termo-voador');
         sessionStorage.setItem('termo-clicado', termo?.getAttribute('href') ?? '');
       },
       { capture: true },
@@ -200,7 +200,7 @@ test('clicar em um termo abre a página dele', async ({ page }) => {
     // A previous attempt that already navigated is not repeated.
     if (new URL(page.url()).pathname !== inicio) return;
     const alvo = await page.evaluate(() => {
-      for (const el of document.querySelectorAll<HTMLAnchorElement>('#termos .termo')) {
+      for (const el of document.querySelectorAll<HTMLAnchorElement>('#termos .termo-voador')) {
         if (el.classList.contains('trocando')) continue;
         const r = el.getBoundingClientRect();
         const x = r.left + r.width / 2;
@@ -252,7 +252,7 @@ test('com movimento reduzido a home vira seções estáticas com os mesmos links
   const links = await page.locator('main a[href]').evaluateAll((as) => [...new Set(as.map((a) => (a as HTMLAnchorElement).getAttribute('href')))]);
   for (const l of ['/pt-BR/tools/', '/pt-BR/flows/', '/pt-BR/journeys/', '/pt-BR/certifications/', '/pt-BR/ecossistema/', '/pt-BR/hubs/'])
     expect(links).toContain(l);
-  await expect(page.locator('#fim [data-mapa]')).toHaveCount(12);
+  await expect(page.locator('#fim [data-mapa]')).toHaveCount(13);
   await ctx.close();
 });
 
@@ -281,7 +281,7 @@ test.describe('no celular', () => {
   test.use({ viewport: { width: 390, height: 844 } });
   test('os termos ficam livres do seletor de idioma e uns dos outros', async ({ page }) => {
     await abrir(page);
-    await expect.poll(() => page.locator('#termos .termo').count(), { timeout: 20_000 }).toBeGreaterThan(4);
+    await expect.poll(() => page.locator('#termos .termo-voador').count(), { timeout: 20_000 }).toBeGreaterThan(4);
     const conflitos: string[] = [];
     for (let i = 0; i < 5; i++) {
       await page.waitForTimeout(600);
@@ -289,7 +289,7 @@ test.describe('no celular', () => {
         ...(await page.evaluate(() => {
           const cruza = (a: DOMRect, b: DOMRect) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
           const idioma = document.querySelector('.home-lang')!.getBoundingClientRect();
-          const visiveis = [...document.querySelectorAll<HTMLElement>('#termos .termo')]
+          const visiveis = [...document.querySelectorAll<HTMLElement>('#termos .termo-voador')]
             .filter((el) => Number(el.style.getPropertyValue('--o')) >= 0.05)
             .map((el) => ({ nome: el.textContent ?? '', r: el.getBoundingClientRect() }));
           const achados = visiveis.filter((t) => cruza(t.r, idioma)).map((t) => `idioma: ${t.nome}`);

@@ -1,0 +1,67 @@
+# Critérios dos destaques: como escolher, nunca o que foi escolhido. O texto não cita ferramenta, empresa nem versão.
+# Guia de uso em docs/operacao/criterios-de-recomendacao.md. Os destaques ainda não citam estes ids: isso depende da tarefa 2.3 da spec.
+criterios:
+- id: cr_essencial_por_adocao
+  nome: Adoção ampla e manutenção ativa
+  nivel: essencial
+  tipos: [ferramenta, linha-de-tabela]
+  regra: Uma pesquisa pública, com método e amostra declarados, mostra o item entre os três mais usados da categoria, e houve versão publicada nos últimos 12 meses.
+  desempate: Fica o maior percentual de uso na pesquisa mais recente.
+  evidencias_minimas:
+  - {tipo: pesquisa-de-adocao, quantidade: 1, independente: true}
+  - {tipo: versao-publicada, quantidade: 1, independente: false}
+  validade_dias: 365
+  papel_padrao: tech_lead
+- id: cr_essencial_por_padrao_aberto
+  nome: Implementação de referência de um padrão aberto
+  nivel: essencial
+  tipos: [ferramenta, linha-de-tabela]
+  regra: A entidade que mantém o padrão aberto indica o item como implementação de referência, e houve versão publicada nos últimos 12 meses.
+  desempate: Fica o item que a entidade cita primeiro na página do padrão.
+  evidencias_minimas:
+  - {tipo: padrao-aberto, quantidade: 1, independente: true}
+  - {tipo: versao-publicada, quantidade: 1, independente: false}
+  validade_dias: 365
+  papel_padrao: arquiteto
+- id: cr_custo_beneficio_por_preco
+  nome: Atende o necessário e custa até a mediana
+  nivel: custo-beneficio
+  tipos: [ferramenta, linha-de-tabela]
+  regra: A documentação oficial comprova as funcionalidades obrigatórias da categoria, e o preço, na mesma medida e no mesmo período, é igual ou menor que a mediana da categoria.
+  desempate: Fica o menor preço na mesma medida e no mesmo período.
+  evidencias_minimas:
+  - {tipo: documentacao-oficial, quantidade: 1, independente: false}
+  - {tipo: preco-oficial, quantidade: 1, independente: false}
+  validade_dias: 180
+  papel_padrao: tech_lead
+- id: cr_custo_beneficio_de_modelo
+  nome: Resultado perto do melhor e preço até a mediana
+  nivel: custo-beneficio
+  tipos: [modelo]
+  regra: Uma avaliação independente do caso de uso mostra resultado dentro da margem declarada em relação ao melhor, e o preço por milhão de tokens é igual ou menor que a mediana dos modelos que passam nessa margem.
+  desempate: Fica o menor preço por milhão de tokens.
+  evidencias_minimas:
+  - {tipo: avaliacao-independente, quantidade: 1, independente: true}
+  - {tipo: preco-oficial, quantidade: 1, independente: false}
+  validade_dias: 180
+  papel_padrao: engenheiro_de_ia
+- id: cr_qualidade_por_avaliacao
+  nome: Melhor resultado numa avaliação independente
+  nivel: qualidade-maxima
+  tipos: [ferramenta, linha-de-tabela]
+  regra: Uma avaliação independente compara itens da mesma categoria e coloca o item em primeiro lugar, ou em empate dentro da margem que a própria avaliação declara.
+  desempate: Fica o melhor valor medido na avaliação mais recente.
+  evidencias_minimas:
+  - {tipo: avaliacao-independente, quantidade: 1, independente: true}
+  validade_dias: 365
+  papel_padrao: arquiteto
+- id: cr_qualidade_de_modelo
+  nome: Entre os primeiros em duas avaliações independentes
+  nivel: qualidade-maxima
+  tipos: [modelo]
+  regra: Pelo menos duas avaliações independentes do caso de uso colocam o modelo entre os três primeiros, e nenhuma delas está saturada, com quase todos os modelos perto da nota máxima.
+  desempate: Fica a melhor posição média nas avaliações usadas.
+  evidencias_minimas:
+  - {tipo: avaliacao-independente, quantidade: 2, independente: true}
+  validade_dias: 180
+  papel_padrao: engenheiro_de_ia

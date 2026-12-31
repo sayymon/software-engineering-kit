@@ -27,24 +27,6 @@ fontes:
     link: https://code.visualstudio.com/docs/setup/setup-overview
     status_revisao: revisada
     proxima_revisao: 2027-11-23
-  - id: kiro_installation
-    tipo: artigo
-    titulo: Installation (Kiro Docs)
-    link: https://kiro.dev/docs/getting-started/installation/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: kiro_steering
-    tipo: artigo
-    titulo: Steering (Kiro Docs)
-    link: https://kiro.dev/docs/steering/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: kiro_mcp
-    tipo: artigo
-    titulo: Model Context Protocol (Kiro Docs)
-    link: https://kiro.dev/docs/mcp/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
   - id: vscode_keybindings
     tipo: artigo
     titulo: Default keyboard shortcuts (VS Code Docs)
@@ -69,14 +51,7 @@ fontes:
     link: https://kiro.dev/docs/ide/editor/keyboard-shortcuts/
     status_revisao: revisada
     proxima_revisao: 2027-05-28
-  - id: kiro_permissions
-    tipo: artigo
-    titulo: Permissions (Kiro Docs)
-    link: https://kiro.dev/docs/permissions/
-    status_revisao: revisada
-    proxima_revisao: 2027-05-28
 status: rascunho
-publico: true
 raias:
   - id: ide_orq
     nome: Orquestração da IDE
@@ -448,6 +423,7 @@ perguntasDecisao:
     eixo: compliance_dados
 objetivo: Ter a IDE instalada, com o projeto aberto, extensões essenciais, formatação e depuração configuradas e a configuração compartilhada no repositório, com o agente integrado quando o time adotar.
 preRequisitos:
+  - "Saber abrir uma pasta de projeto e rodar um comando no terminal."
   - A linguagem e o framework do projeto e as extensões que o time já usa.
   - A política da organização para extensões e para assistentes de IA.
   - Um repositório com um projeto que compila e tem testes.
@@ -599,6 +575,9 @@ tags:
   - guia-pratico
 ---
 # Como configurar a IDE
+
+## Se é a primeira vez
+Instale um editor só, abra um projeto pequeno que já funciona e faça três coisas: rodar, pôr um ponto de parada e renomear uma variável pelo editor. Deixe extensões e assistentes de IA para depois que o básico estiver confortável. Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
 
 ## Como fazer hoje: setup, atalhos e comandos
 Verificado em 2026-11-28 nas páginas oficiais listadas nas fontes. Formato: macOS / Windows e Linux. Conecte só os servidores MCP necessários, mantenha credenciais em variáveis de ambiente ou em um gerenciador de segredos e valide o setup com uma mudança pequena revisada por uma pessoa. Como configurar o agente de terminal está em [[configurar_code_agents|Como configurar code agents]].

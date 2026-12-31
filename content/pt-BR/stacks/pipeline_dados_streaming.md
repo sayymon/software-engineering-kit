@@ -3,7 +3,10 @@ id: pipeline_dados_streaming
 tipo: stack
 nome: Pipeline de dados em streaming
 descricao: Fluxo contínuo em que eventos são publicados em um log distribuído, processados por motores de stream com estado e entregues a armazéns analíticos, buscas e painéis com atraso de segundos.
-fonte_ids: []
+fonte_ids:
+  - azure_event_driven_style
+  - azure_big_data_style
+  - sre_workbook_pipelines_de_dados
 exemplo: Um fluxo que recebe leituras de sensores, calcula agregações em janelas de um minuto e alimenta alertas e um painel em tempo real.
 quando_usar:
   - Decisões e alertas dependem de dados com segundos de atraso.
@@ -11,15 +14,14 @@ quando_usar:
 quando_evitar:
   - Análises diárias sobre dados históricos ficam mais simples e baratas em lote.
 status: rascunho
-publico: false
-fontes: []
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
+  - "[[registro_de_schema|Registro de schema]]"
+  - "[[processamento_distribuido_dados|Processamento distribuído de dados]]"
+  - "[[warehouse_lakehouse|Data warehouse e lakehouse]]"
   - "[[captura_mudancas_event_store|Captura de mudanças (CDC)]]"
-  - "[[event_store|Event store]]"
   - "[[serie_temporal|Série temporal]]"
   - "[[busca_analitico|Busca]]"
-  - "[[analitico_olap|Banco analítico (OLAP)]]"
   - "[[observabilidade_apm|Observabilidade e APM]]"
   - "[[containers_orquestracao|Containers e orquestração]]"
 aliases:
@@ -35,7 +37,7 @@ slots:
   - id: log
     papel: Log distribuído de eventos
     categoria: "[[mensageria_streaming|Mensageria e streaming]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[apache_kafka|Apache Kafka]]"
       - "[[nats|NATS]]"
@@ -48,19 +50,37 @@ slots:
     lacuna: ""
   - id: processamento
     papel: Processamento com estado
-    categoria: "[[mensageria_streaming|Mensageria e streaming]]"
-    obrigatorio: true
+    categoria: "[[processamento_distribuido_dados|Processamento distribuído de dados]]"
+    necessario: quando
+    quando: "É preciso somar por janela, juntar fluxos ou guardar estado. Tratar um evento por vez cabe num consumidor comum."
+    padroes:
+      - "[[competing_consumers|Competing Consumers]]"
     maisBarata:
       - tabela:apache-flink
-    custoBeneficio:
-      - tabela:amazon-kinesis
+      - tabela:apache-beam
+    custoBeneficio: []
     qualidadeMaxima:
-      - "[[confluent_cloud|Confluent Cloud]]"
-    lacuna: ""
+      - tabela:databricks
+    lacuna: "custoBeneficio: o kit ainda não tem motor de fluxo gerenciado nesta faixa."
+  - id: schema
+    papel: Registro de schema
+    categoria: "[[registro_de_schema|Registro de schema]]"
+    necessario: quando
+    quando: "Mais de um time publica ou lê os mesmos eventos."
+    maisBarata:
+      - tabela:apicurio-registry
+      - tabela:karapace
+    custoBeneficio:
+      - tabela:aws-glue-schema-registry
+    qualidadeMaxima: []
+    lacuna: "qualidadeMaxima: o kit ainda não comparou os registros pagos."
   - id: cdc
     papel: Captura de mudanças
     categoria: "[[captura_mudancas_event_store|Captura de mudanças e event store]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Os eventos nascem de um banco que não publica nada por conta própria."
+    padroes:
+      - "[[change_data_capture|Change Data Capture]]"
     maisBarata:
       - "[[debezium|Debezium]]"
       - tabela:kafka-connect
@@ -69,10 +89,23 @@ slots:
     qualidadeMaxima:
       - tabela:aws-dms
     lacuna: ""
+  - id: destino
+    papel: Destino analítico
+    categoria: "[[warehouse_lakehouse|Data warehouse e lakehouse]]"
+    necessario: quando
+    quando: "Os dados também alimentam análise histórica."
+    maisBarata:
+      - "[[clickhouse|ClickHouse]]"
+    custoBeneficio:
+      - "[[google_bigquery|Google BigQuery]]"
+    qualidadeMaxima:
+      - "[[snowflake|Snowflake]]"
+    lacuna: ""
   - id: serie
     papel: Armazenamento de séries temporais
     categoria: "[[serie_temporal|Série temporal]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "A consulta principal é métrica ou sensor ao longo do tempo, com valor recente em painel."
     maisBarata:
       - "[[timescaledb|TimescaleDB]]"
       - tabela:victoriametrics
@@ -84,7 +117,8 @@ slots:
   - id: busca
     papel: Busca e analítico
     categoria: "[[busca_analitico|Busca e analítico]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "As pessoas procuram eventos por texto ou por muitos filtros."
     maisBarata:
       - "[[opensearch|OpenSearch]]"
     custoBeneficio:
@@ -95,7 +129,7 @@ slots:
   - id: obs
     papel: Observabilidade
     categoria: "[[observabilidade_apm|Observabilidade e APM]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[opentelemetry|OpenTelemetry]]"
       - "[[prometheus|Prometheus]]"
@@ -107,7 +141,8 @@ slots:
   - id: containers
     papel: Execução dos processadores
     categoria: "[[containers_orquestracao|Containers e orquestração]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Os processadores rodam em infraestrutura do time. Num serviço gerenciado, este papel sai."
     maisBarata:
       - "[[podman|Podman]]"
       - tabela:k3s
@@ -116,7 +151,23 @@ slots:
     qualidadeMaxima:
       - "[[amazon_eks|Amazon EKS]]"
     lacuna: ""
-instancias: []
+instancias:
+  - nome: Arquitetura Kappa
+    descricao: Um caminho só para o dado. Tudo entra num log de eventos, e refazer o histórico é ler o log de novo pelo mesmo processamento.
+    fonte_ids:
+      - azure_big_data_arquiteturas
+  - nome: Fluxo em SQL com Kafka e Flink
+    descricao: Eventos entram no Kafka, o Flink os cruza com uma tabela do banco em SQL, e o resultado vai para a busca e o painel. A demonstração é de 2020; confira as versões antes de copiar.
+    linguagens:
+      - sql
+    ferramentas:
+      - "[[apache_kafka|Apache Kafka]]"
+      - tabela:apache-flink
+      - tabela:mysql
+      - tabela:elasticsearch
+      - tabela:kibana
+    fonte_ids:
+      - flink_sql_demo
 condicoes:
   time_maturidade:
     favorece:
@@ -125,6 +176,7 @@ condicoes:
       - Time sem quem acompanhe atraso de consumidores e rebalanceamentos.
     preferir:
       - "[[pipeline_dados_batch|Pipeline de dados batch]]"
+    porque: "O lote roda em horário marcado e pode ser repetido quando falha."
   escala_volume:
     favorece:
       - Milhões de eventos por segundo com particionamento por chave.
@@ -132,6 +184,7 @@ condicoes:
       - Poucos eventos por minuto, que cabem em uma fila simples.
     preferir:
       - "[[automacao_integracoes|Automação e integrações orquestradas]]"
+    porque: "Uma fila simples dá conta e custa menos para manter."
   orcamento:
     favorece:
       - Brokers abertos e autohospedados reduzem o custo por evento.
@@ -139,6 +192,7 @@ condicoes:
       - Clusters gerenciados com retenção longa elevam a fatura.
     preferir:
       - "[[pipeline_dados_batch|Pipeline de dados batch]]"
+    porque: "O lote usa máquina só enquanto roda."
   latencia:
     favorece:
       - Latência de segundos entre o evento e a decisão.
@@ -146,13 +200,14 @@ condicoes:
       - Respostas síncronas de milissegundos, que pedem uma API.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "A API responde a quem perguntou, e o streaming só entrega o evento adiante."
   compliance_dados:
     favorece:
       - Retenção e reprocessamento controlados por tópico.
     contra:
-      - Eventos com dados pessoais que não podem ficar retidos.
+      - Um evento gravado no log não se apaga um a um com facilidade. Dado pessoal precisa entrar já pseudonimizado ou com prazo curto.
     preferir: []
-    semAlternativa: "Este eixo não aponta para outro arquétipo: a stack cobre o cenário sozinha."
+    semAlternativa: "Trocar de arquétipo não resolve: o cuidado com o dado pessoal é o mesmo em qualquer pipeline. A nota Privacidade no ciclo de vida do dado diz o que fazer em cada etapa."
   prazo_entrega:
     favorece:
       - Conectores prontos aceleram a integração com bancos e armazéns.
@@ -160,6 +215,7 @@ condicoes:
       - Prazo curto para um time que ainda aprende o modelo de eventos.
     preferir:
       - "[[pipeline_dados_batch|Pipeline de dados batch]]"
+    porque: "O lote usa consultas que o time já conhece."
   lock_in:
     favorece:
       - O protocolo aberto de Kafka é aceito por vários provedores.
@@ -333,7 +389,7 @@ checklist:
     verificacao: Cada tópico tem esquema registrado, e uma mudança incompatível é recusada no pipeline.
     nivel: essencial
     slots:
-      - log
+      - schema
     depende: []
   - id: dados.reprocessamento_por_posicao
     dominio: dados e migrações
@@ -343,6 +399,51 @@ checklist:
     slots:
       - log
       - processamento
+    depende: []
+  - id: dados.frescor_combinado
+    dominio: dados e migrações
+    titulo: Combinar o atraso máximo de cada tópico
+    verificacao: Cada tópico crítico tem um atraso máximo combinado com quem usa, e um alerta avisa quando passa.
+    nivel: essencial
+    slots:
+      - log
+      - processamento
+    depende: []
+  - id: dados.volume_esperado
+    dominio: dados e migrações
+    titulo: Avisar quando o volume sai do esperado
+    verificacao: Uma carga vazia ou fora da faixa histórica gera alerta para o dono do dado.
+    nivel: essencial
+    slots:
+      - log
+      - processamento
+    depende: []
+  - id: dados.mudanca_de_schema_detectada
+    dominio: dados e migrações
+    titulo: Detectar mudança de schema na origem
+    verificacao: Coluna removida, renomeada ou com outro tipo é percebida antes de o dado ser publicado.
+    nivel: essencial
+    slots:
+      - log
+      - processamento
+    depende: []
+  - id: dados.drift_de_distribuicao
+    dominio: dados e migrações
+    titulo: Vigiar a distribuição das colunas críticas
+    verificacao: Nulos, categorias novas e médias das colunas críticas são comparados com o histórico.
+    nivel: recomendado
+    slots:
+      - log
+      - processamento
+    depende: []
+  - id: dados.retencao_e_descarte
+    dominio: dados e migrações
+    titulo: Aplicar a retenção e o descarte
+    verificacao: Dado pessoal tem prazo definido, o descarte roda sozinho e um teste confirma que também saiu das cópias.
+    nivel: essencial
+    slots:
+      - log
+      - destino
     depende: []
   - id: teste.piramide_de_testes
     dominio: testes e qualidade
@@ -453,7 +554,7 @@ ferramentas:
   - tabela:k3s
   - "[[kubernetes|Kubernetes (ferramenta)]]"
   - "[[amazon_eks|Amazon EKS]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

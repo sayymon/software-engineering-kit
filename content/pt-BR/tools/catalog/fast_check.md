@@ -26,7 +26,7 @@ linguagens:
   - javascript
   - typescript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -69,7 +69,7 @@ Biblioteca de teste baseado em propriedades para JavaScript e TypeScript, com ge
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, linux, macos, windows
 - **Linguagens:** javascript, typescript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, desenvolvimento-software
 ## Restrições e Especificações
 - A propriedade precisa ser verdadeira para todo o domínio válido

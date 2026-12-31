@@ -18,7 +18,7 @@ criteriosDesempate:
   - lock-in
 criterioPadrao: custo
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande

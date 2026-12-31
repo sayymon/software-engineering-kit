@@ -3,7 +3,6 @@ id: case_de_produto
 tipo: etapa_de_selecao
 nome: Case de produto
 descricao: Discussão de um problema de produto ou de negócio, do entendimento do usuário à proposta, às métricas e à priorização.
-publico: false
 aliases:
 - Product case
 - Product sense

@@ -1,0 +1,11 @@
+{
+  "produto": "aws-glue-schema-registry",
+  "planos": [
+    {
+      "cobranca": "gratuito",
+      "valorUSD": 0,
+      "fonte": "https://aws.amazon.com/glue/pricing/",
+      "data": "2026-12-29"
+    }
+  ]
+}

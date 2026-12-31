@@ -4,21 +4,21 @@ tipo: padrao
 nome: CQRS
 aliases:
   - Command Query Responsibility Segregation
-descricao: Separa o modelo de escrita (comandos que mudam estado) do modelo de leitura (consultas), permitindo que cada lado use estrutura, escala e até banco próprios.
+descricao: Separa o modelo de escrita (comandos que mudam estado) do modelo de leitura (consultas), permitindo que cada lado use estrutura e escala próprias. Os dois podem ficar no mesmo banco ou em bancos separados.
 fonte_ids:
   - ms_cqrs
   - fowler_cqrs
   - azure_cqrs
-exemplo: Comandos gravam pedidos no PostgreSQL e uma projeção alimenta um índice de busca para a tela de listagem.
+exemplo: Comandos gravam o pedido em tabelas normalizadas, e a tela de listagem lê de uma projeção já no formato dela.
 quando_usar:
   - Leituras muito mais frequentes que escritas, ou com formatos distintos do modelo de domínio
   - Domínios com regras de escrita ricas e telas de consulta agregadas
   - Combinação com Event Sourcing para projeções
 quando_evitar:
+  - "A maioria dos sistemas: o padrão acrescenta complexidade e risco, e só vale em partes do domínio que ganham com ele"
   - CRUD simples, em que o modelo único resolve
-  - Equipes sem maturidade para lidar com consistência eventual entre os lados
-status: revisado
-publico: false
+  - Leitura em banco próprio sem um time que saiba lidar com consistência eventual
+status: rascunho
 fontes:
   - id: ms_cqrs
     tipo: artigo
@@ -49,10 +49,19 @@ subfamilia: Consistência e dados
 problema: Um único modelo atende mal leituras complexas e escritas com regras de negócio, e as duas cargas têm perfis de escala diferentes.
 tradeoffs:
   - "Ganha: leitura otimizada e escala independente; paga: dois modelos para manter e sincronizar"
-  - "Ganha: domínio de escrita focado; paga: consistência eventual entre escrita e leitura"
+  - "Ganha: domínio de escrita focado; paga: consistência eventual, quando a leitura tem armazenamento próprio"
 consequencias:
-  - A UI precisa tolerar leitura defasada após um comando
-  - A projeção precisa de reconstrução e de monitoramento de atraso
+  - No mesmo banco, os dois modelos podem ser atualizados na mesma transação, sem atraso
+  - "Com armazenamento separado, a tela precisa tolerar leitura defasada, e a projeção pede reconstrução e monitoramento de atraso"
+sinais:
+  compensa:
+    - "Leitura e escrita precisam de formatos muito diferentes"
+    - "A leitura é muito maior que a escrita e disputa o mesmo banco"
+    - "O negócio aceita um pequeno atraso, se a leitura tiver banco próprio"
+  nao_compensa:
+    - "A tela mostra quase o mesmo que foi gravado"
+    - "Uma réplica ou uma visão do banco já resolve"
+    - "O usuário precisa ver na hora o que salvou, e a leitura ficaria em outro banco"
 padroes:
   - "[[arquitetura_orientada_a_eventos|Arquitetura Orientada a Eventos]]"
   - "[[change_data_capture|Change Data Capture]]"
@@ -70,7 +79,7 @@ variacoes:
   - arq-escolha-dados
   - arq-mensageria
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2026-12-30
 tags:
   - padrao
 ---

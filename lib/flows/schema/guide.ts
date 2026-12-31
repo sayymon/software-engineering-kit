@@ -2,7 +2,20 @@
 // Entities derived from the guide YAML (content/guide). They are never authored as files: `lib/guide` derives one
 // typed entity per guide item, so every id has a page or an anchor and a place in the graph.
 import { z } from 'zod';
-import { BASE_TRANSLATABLE, baseShape, conceitualShape, id, statusEditorial, text, wikilink, wikilinks } from '../../common/schema/common';
+import {
+  BASE_TRANSLATABLE,
+  baseShape,
+  conceitualShape,
+  FONTE_TIPOS,
+  httpsUrl,
+  id,
+  isoDate,
+  statusEditorial,
+  text,
+  wikilink,
+  wikilinks,
+} from '../../common/schema/common';
+import { NAO_VERIFICADO } from '../../common/verificacao';
 
 const ids = z.array(id);
 const raw = z.array(z.unknown());
@@ -57,6 +70,9 @@ const nodeShape = {
   diagrama: rawMap.optional(),
   /** RACI and example of a gateway per work context (validated by flows.schema.json, PorContexto; spec novas-demandas, R2.3). */
   por_contexto: raw.optional(),
+  /** Contexts where the kit recommends skipping the step, and why no context may skip it (flows.schema.json, Dispensa). */
+  dispensavel_quando: raw.optional(),
+  indispensavel: z.string().optional(),
   ...raci,
   ...ferramentas,
 };
@@ -184,16 +200,35 @@ export const CategoriaFerramentaGuia = z.strictObject({
   dependencia_fornecedor: nivel,
 });
 
-export const FonteGuia = z.strictObject({
-  ...derived,
-  tipo: z.literal('fonte-guia'),
-  fonte_tipo: z.enum(['livro', 'artigo', 'curso', 'video']),
-  titulo: text,
-  link: text,
-  status_revisao: z.enum(['pendente', 'em_revisao', 'revisada']),
-  proxima_revisao: z.string(),
-  itens: ids.optional(),
-});
+/** A reference of the catalog (content/guide/catalogos/fontes.yaml, spec referencias-e-concorrentes). */
+export const FonteGuia = z
+  .strictObject({
+    ...derived,
+    tipo: z.literal('fonte-guia'),
+    fonte_tipo: z.enum(FONTE_TIPOS),
+    titulo: text,
+    publicador: text,
+    link: httpsUrl,
+    consultado_em: isoDate,
+    edicao: text.optional(),
+    acesso: z.union([z.enum(['livre', 'pago', 'misto']), z.literal(NAO_VERIFICADO)]),
+    licenca: text,
+    /** `citada` supports the content of a note; `comparacao` shows where the kit loses and supports nothing. */
+    papel_no_kit: z.enum(['citada', 'comparacao']),
+    papeis: ids.optional(),
+    ferramenta: wikilink.optional(),
+    diferencial: text.optional(),
+    uso_no_kit: text.optional(),
+    status_revisao: z.enum(['pendente', 'em_revisao', 'revisada']),
+    proxima_revisao: isoDate,
+  })
+  .superRefine((f, ctx) => {
+    if ((f.fonte_tipo === 'livro' || f.fonte_tipo === 'norma') && !f.edicao)
+      ctx.addIssue({ code: 'custom', path: ['edicao'], message: 'a book or a standard says its edition' });
+    if (f.papel_no_kit === 'comparacao' && !f.diferencial)
+      ctx.addIssue({ code: 'custom', path: ['diferencial'], message: 'a comparison says what the reference does better' });
+  });
+export const FONTE_GUIA_TRANSLATABLE = [...BASE_TRANSLATABLE, 'edicao', 'diferencial', 'uso_no_kit'] as const;
 
 export const PadraoGuia = z.strictObject({ ...derived, ...conceitualShape, tipo: z.literal('padrao-guia') });
 

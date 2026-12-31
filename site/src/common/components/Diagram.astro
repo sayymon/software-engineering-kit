@@ -8,6 +8,10 @@ interface Props {
 const { base } = Astro.props;
 const src = `${base}/vendor/mermaid/mermaid.min.js`;
 ---
+<script>
+  import { corrigirMedidaDoRotulo } from '../medida-do-rotulo';
+  corrigirMedidaDoRotulo();
+</script>
 <script is:inline define:vars={{ src }}>
   (function () {
     var figures = document.querySelectorAll('[data-island="mermaid"]');
@@ -31,6 +35,9 @@ const src = `${base}/vendor/mermaid/mermaid.min.js`;
         }).catch(function () { fig.setAttribute('data-rendered', 'error'); });
       });
     };
-    document.head.appendChild(tag);
+    // The module script above runs before DOMContentLoaded, so the label measure is fixed before the first render.
+    var carregar = function () { document.head.appendChild(tag); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', carregar, { once: true });
+    else carregar();
   })();
 </script>

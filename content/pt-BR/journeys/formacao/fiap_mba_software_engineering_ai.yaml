@@ -1,0 +1,22 @@
+id: fiap_mba_software_engineering_ai
+tipo: formacao
+nome: "MBA Software Engineering & AI (FIAP)"
+descricao: "MBA que liga arquitetura, plataformas, nuvem, dados, segurança e IA."
+papeis:
+  - "[[dev|Dev]]"
+  - "[[tech_lead|Tech Lead]]"
+  - "[[arquiteto|Arquiteto de Software]]"
+nivel: especializacao
+instituicao: "[[fiap|FIAP]]"
+pais: BR
+modalidade: [hibrido, online_ao_vivo]
+idioma: [pt]
+duracao: "não verificado"
+cargaHoraria: "360 horas no formato on-line ao vivo; 430 horas no híbrido"
+preRequisitos: "não verificado"
+oQueEstuda: "Arquitetura, DDD, plataformas, segurança no ciclo de desenvolvimento, SRE, custo de nuvem, dados e agentes"
+paraQuem: "Profissionais que decidem, constroem e operam software"
+website: https://www.fiap.com.br/mba/mba-em-engenharia-de-software/
+status: ativa
+dataVerificacao: 2026-12-29
+observacoes: "O formato on-line tem um encontro presencial obrigatório de encerramento. O híbrido tem uma aula presencial por semana, em São Paulo."

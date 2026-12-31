@@ -27,7 +27,7 @@ linguagens:
   - javascript
   - typescript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -69,7 +69,7 @@ Gerador de site de documentação em React, com versionamento, busca, blog e tem
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, web, linux, macos, windows
 - **Linguagens:** javascript, typescript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, desenvolvimento-software
 ## Restrições e Especificações
 - Build e dependência precisam de atualização

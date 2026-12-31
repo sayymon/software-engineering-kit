@@ -84,24 +84,6 @@ fontes:
     link: https://learn.chatgpt.com/docs/agent-configuration/agents-md
     status_revisao: revisada
     proxima_revisao: 2027-11-23
-  - id: kiro_installation
-    tipo: artigo
-    titulo: Installation (Kiro Docs)
-    link: https://kiro.dev/docs/getting-started/installation/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: kiro_steering
-    tipo: artigo
-    titulo: Steering (Kiro Docs)
-    link: https://kiro.dev/docs/steering/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: kiro_mcp
-    tipo: artigo
-    titulo: Model Context Protocol (Kiro Docs)
-    link: https://kiro.dev/docs/mcp/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
   - id: claude_code_interactive
     tipo: artigo
     titulo: Interactive mode (Claude Code Docs)
@@ -124,12 +106,6 @@ fontes:
     tipo: artigo
     titulo: Terminal UI (Kiro Docs)
     link: https://kiro.dev/docs/cli/terminal-ui/
-    status_revisao: revisada
-    proxima_revisao: 2027-05-28
-  - id: kiro_permissions
-    tipo: artigo
-    titulo: Permissions (Kiro Docs)
-    link: https://kiro.dev/docs/permissions/
     status_revisao: revisada
     proxima_revisao: 2027-05-28
   - id: kiro_skills
@@ -181,7 +157,6 @@ fontes:
     status_revisao: revisada
     proxima_revisao: 2027-05-28
 status: rascunho
-publico: true
 raias:
   - id: cag_orq
     nome: Orquestração de code agents

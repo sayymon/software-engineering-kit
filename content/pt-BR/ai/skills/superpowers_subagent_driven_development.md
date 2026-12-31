@@ -41,7 +41,6 @@ fontes:
 fonte_ids:
   - skill_superpowers_subagent_driven_development
 status: rascunho
-publico: true
 aliases:
   - superpowers:subagent-driven-development
 tags:

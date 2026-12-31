@@ -19,25 +19,12 @@ quando_usar:
 quando_evitar:
   - Perguntas respondíveis só com conhecimento do modelo
   - Ações irreversíveis sem confirmação humana e sem permissões mínimas
-status: revisado
-publico: false
+status: rascunho
 fontes:
-  - id: claude_tool_use
-    tipo: artigo
-    titulo: Tool use with Claude (documentação Anthropic)
-    link: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
   - id: arxiv_toolformer
     tipo: artigo
     titulo: "Toolformer: Language Models Can Teach Themselves to Use Tools (Schick et al.)"
     link: https://arxiv.org/abs/2302.04761
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: anthropic_agents
-    tipo: artigo
-    titulo: Building effective agents (Anthropic)
-    link: https://www.anthropic.com/research/building-effective-agents
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

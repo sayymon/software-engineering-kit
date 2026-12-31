@@ -21,7 +21,7 @@ plataformas:
 linguagens:
   - sql
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -61,7 +61,7 @@ Servidor MCP universal para Postgres, MySQL, SQL Server e SQLite.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, api
 - **Linguagens:** sql
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** dados-analytics
 ## Restrições e Especificações
 - requer cliente compatível com MCP

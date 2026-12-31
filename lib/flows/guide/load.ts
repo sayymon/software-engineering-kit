@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Loads the guide YAML folder (content/guide) with the semantics of loader.py of the guide: comum.yaml, the catalog files
 // in catalogos/ (when that folder exists, in ARQUIVOS_DE_CATALOGO order), raias-comuns.yaml, ritos.yaml, then
-// demandas/<id>.yaml in `ordem_das_demandas` order (files outside the list go last, alphabetically). Lists are
+// demandas/<id>.yaml in `ordem_das_demandas` order (files outside the list go last, alphabetically), variantes/*.yaml. Lists are
 // concatenated, maps and scalars may appear once. A top-level key of comum.yaml or of a catalog file lives in one file
 // only. Without catalogos/ the legacy single-file layout (everything in comum.yaml) loads as before. YAML 1.2 core schema.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -17,6 +17,8 @@ export const ARQUIVO_RAIAS_COMUNS = 'raias-comuns.yaml';
 export const ARQUIVO_RITOS = 'ritos.yaml';
 export const PASTA_DEMANDAS = 'demandas';
 export const PASTA_CATALOGOS = 'catalogos';
+/** One file per axis of variants, plus the conflict rules (spec variantes-e-fluxos-3d). */
+export const PASTA_VARIANTES = 'variantes';
 /** Catalog files (inside catalogos/) in the order that keeps the merged key order equal to the one comum.yaml had as a single file. */
 export const ARQUIVOS_DE_CATALOGO: readonly string[] = [
   'artefatos.yaml',
@@ -108,6 +110,12 @@ export function loadGuideFiles(dir: string): GuideFile[] {
   }
   for (const id of [...present.keys()].sort())
     files.push({ name: `${PASTA_DEMANDAS}/${id}.yaml`, file: present.get(id) as string, data: readOne(present.get(id) as string) });
+  const variantsDir = join(dir, PASTA_VARIANTES);
+  if (existsSync(variantsDir))
+    for (const f of readdirSync(variantsDir)
+      .filter((x) => x.endsWith('.yaml'))
+      .sort())
+      files.push({ name: `${PASTA_VARIANTES}/${f}`, file: join(variantsDir, f), data: readOne(join(variantsDir, f)) });
   gravarCaches();
   return files;
 }

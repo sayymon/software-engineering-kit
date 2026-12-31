@@ -29,7 +29,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -73,7 +73,7 @@ Família de modelos de imagem com pesos abertos, para texto e imagem, com varian
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, self-hosted, api
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, midia-criadores, design-criativo
 ## Restrições e Especificações
 - Licença varia por variante; confirme antes de usar comercialmente

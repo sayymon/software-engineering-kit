@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Role lens on a demand diagram (spec experiencia-por-papel, Requirements 3 and 14).
+import { escolherPerspectiva } from './helpers/perspectiva';
 import { expect, test } from '@playwright/test';
 
 const pronto = '[data-flow-stage][data-rendered="true"]';
@@ -52,7 +53,7 @@ test('dois papéis têm um selo de cada cor, na legenda e na visão em texto', a
 test('"Meus passos" lista em ordem, abre o painel, mostra no diagrama e o Voltar sai', async ({ page }) => {
   await page.goto('/pt-BR/flows/bug/#papel=dev');
   await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
-  await page.locator('#flow-perspectiva').selectOption('passos');
+  await escolherPerspectiva(page, 'passos');
   await expect(page).toHaveURL(/vista=passos/);
   await expect(page.locator('[data-flow-stage]')).toBeHidden();
   await expect(page.locator('.flow-legend')).toBeHidden();
@@ -77,8 +78,8 @@ test('"Meus passos" lista em ordem, abre o painel, mostra no diagrama e o Voltar
 test('sem papel a opção fica desabilitada e vem antes de Texto', async ({ page }) => {
   await page.goto('/pt-BR/flows/bug/');
   await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
-  await expect(page.locator('#flow-perspectiva option[value="passos"]')).toBeDisabled();
-  await expect(page.locator('#flow-perspectiva option')).toHaveText(['Mermaid', 'Meus passos', 'Fluxo em texto']);
+  await expect(page.getByRole('radio', { name: 'Meus passos' })).toBeDisabled();
+  await expect(page.locator('[data-flow-persp] label')).toHaveText(['3D', 'Mermaid', 'Meus passos', 'Fluxo em texto']);
 });
 
 test('a página do papel lista os passos por demanda e leva ao passo com a lente', async ({ page }) => {
@@ -123,7 +124,7 @@ test('abas contam os passos, e o papel fica marcado no resumo da raia e no paine
   await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
   const abas = page.locator('[role="tab"]:has(.flow-tab__conta)');
   expect(await abas.count()).toBeGreaterThan(1);
-  await page.locator('#flow-perspectiva').selectOption('passos');
+  await escolherPerspectiva(page, 'passos');
   await expect(page.locator('.flow-passos__item').first()).toBeVisible();
   // Each count is the number of steps the list shows for that lane. Shared lanes are in the list and have no tab.
   const [nasAbas, naLista] = await page.evaluate(() => [
@@ -140,10 +141,12 @@ test('abas contam os passos, e o papel fica marcado no resumo da raia e no paine
     .click();
   await expect(page.locator('.flow-modal__papel[data-papel="dev"][data-papel-escolhido]')).toContainText('papel escolhido');
   await page.keyboard.press('Escape');
-  await page.locator('#flow-perspectiva').selectOption('mermaid');
+  await escolherPerspectiva(page, 'mermaid');
   await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
   await abas.first().click();
+  await page.getByRole('button', { name: 'Informações da demanda' }).click();
   await expect(page.locator('.flow-raia-resumo:visible [data-papel-resumo="dev"][data-papel-escolhido]').first()).toBeVisible();
+  await page.locator('[data-flow-info-fechar]').click(); // the panel floats over the page and may cover the next button
   await page.getByRole('button', { name: 'Ver tudo' }).click();
   await expect(page.locator('.flow-tab__conta')).toHaveCount(0);
 });
@@ -209,7 +212,7 @@ test('caminho mínimo: liga sem papel, cruza com o papel na lista, e o Voltar de
   await expect(botao).toHaveAttribute('aria-pressed', 'true');
   await expect(botao).toHaveCSS('background-color', 'rgb(255, 176, 0)');
   await expect(page).toHaveURL(/min=1/);
-  await expect(page.locator('.flow-lente__status')).toHaveText('Caminho mínimo: 20 de 40 tarefas');
+  await expect(page.locator('.flow-lente__status')).toHaveText('Caminho mínimo: 23 de 44 tarefas');
   await expect(page.locator('.flow-lente__nota')).toContainText('Bug corrigido, verificado e fechado');
   await page.goBack();
   await expect(botao).toHaveAttribute('aria-pressed', 'false');
@@ -232,4 +235,51 @@ test('caminho mínimo: liga sem papel, cruza com o papel na lista, e o Voltar de
   await page.goto('/pt-BR/flows/sustentacao_de_produto/');
   await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
   await expect(botao).toBeHidden();
+});
+
+test('na tela estreita "Meus passos" abre primeiro, e a escolha da URL vence', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.addInitScript(() => localStorage.setItem('software-engineering-kit:papel', 'dev'));
+  await page.goto('/pt-BR/flows/bug/');
+  await expect(page.locator('.flow-passos__item').first()).toBeVisible({ timeout: 60_000 });
+  await expect(page).toHaveURL(/vista=passos/);
+  await escolherPerspectiva(page, 'mermaid');
+  await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
+  await expect(page).not.toHaveURL(/vista=/);
+  await page.goto('about:blank');
+  await page.goto('/pt-BR/flows/bug/#view=geral&papel=dev');
+  await expect(page.locator(pronto)).toBeVisible({ timeout: 60_000 });
+  await expect(page.locator('.flow-passos__item')).toHaveCount(0);
+});
+
+test('"Meus passos" por teclado, com região, títulos e nomes para leitor de tela', async ({ page }) => {
+  await page.goto('/pt-BR/flows/bug/#papel=dev&vista=passos');
+  const regiao = page.getByRole('region', { name: 'Meus passos' });
+  await expect(regiao.getByRole('listitem').first()).toBeVisible({ timeout: 60_000 });
+  await expect(regiao.getByRole('heading', { level: 3, name: 'Meus passos' })).toHaveCount(1);
+  expect(await regiao.getByRole('heading', { level: 4 }).count()).toBeGreaterThan(1);
+  const passo = await regiao.locator('.flow-passos__cabeca strong').first().innerText();
+  const abrir = regiao.getByRole('button', { name: `Abrir: ${passo}`, exact: true }).first();
+  await regiao.getByRole('heading', { level: 3 }).focus();
+  await page.keyboard.press('Tab');
+  await expect(abrir).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog').first()).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(abrir).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(regiao.getByRole('button', { name: `Ver no diagrama: ${passo}`, exact: true }).first()).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-flow-stage] [data-destacado]').first()).toBeVisible({ timeout: 60_000 });
+});
+
+test('a matriz do índice de papéis leva à lista com o número de passos que mostra', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/pt-BR/flows/papeis/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const celula = page.getByRole('link', { name: /^QA em Bug, passos: \d+$/ });
+  const n = Number(await celula.innerText());
+  await celula.click();
+  await expect(page.locator('.flow-passos__item')).toHaveCount(n, { timeout: 60_000 });
 });

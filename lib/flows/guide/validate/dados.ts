@@ -7,11 +7,12 @@ type Doc = GuideDoc;
 export type AddIssue = (code: string, path: string, message: string, itemId?: string | null) => void;
 export type Broken = (path: string, target: string, collection: string, origin: string) => void;
 
-const CITAVEIS = ['demandas', 'requisitos', 'decisoes', 'playbooks', 'abordagens', 'tecnicas', 'padroes', 'estrategias', 'categorias_ferramenta'] as const;
-const COM_FONTE_IDS = ['abordagens', 'tecnicas', 'padroes', 'estrategias'] as const;
+const COM_FONTE_IDS = ['abordagens', 'tecnicas', 'padroes', 'estrategias', 'requisitos', 'artefatos', 'ritos'] as const;
 const list = (v: unknown): Doc[] => (Array.isArray(v) ? (v as Doc[]) : []);
 const strs = (v: unknown): string[] => (Array.isArray(v) ? (v as string[]) : []);
 
+/** Roles whose decisions protect people, data or legal duty: no context skips them. */
+const PAPEIS_DE_PROTECAO: readonly unknown[] = ['seguranca', 'dpo', 'juridico'];
 const OPERADORES = ['igual', 'diferente', 'em', 'maior_que', 'maior_ou_igual', 'menor_que', 'menor_ou_igual'] as const;
 const OPERADORES_NUMERICOS: readonly string[] = ['maior_que', 'maior_ou_igual', 'menor_que', 'menor_ou_igual'];
 const DOMINIO_BOOLEANO = ['sim', 'nao'];
@@ -77,13 +78,12 @@ function checarTermo(termo: Doc, variavel: Doc, path: string, itemId: string, ad
   }
 }
 
-/** Source items and `fonte_ids` of conceptual items. */
+/** Roles of the references and `fonte_ids` of the items that cite them. */
 export function checarFontes(doc: Doc, ids: Record<string, Set<string>>, broken: Broken): void {
-  const citaveis = new Set<string>();
-  for (const c of CITAVEIS) for (const id of ids[c]) citaveis.add(id);
+  const papeis = new Set(list(doc.papeis).map((p) => p.id));
   list(doc.fontes).forEach((f, i) => {
-    strs(f.itens).forEach((alvo, j) => {
-      if (!citaveis.has(alvo)) broken(`fontes[${i}].itens[${j}]`, alvo, 'itens do guia', f.id);
+    strs(f.papeis).forEach((alvo, j) => {
+      if (papeis.size > 0 && !papeis.has(alvo)) broken(`fontes[${i}].papeis[${j}]`, alvo, 'papeis', f.id);
     });
   });
   for (const c of COM_FONTE_IDS) {
@@ -314,7 +314,51 @@ export function checarDados(doc: Doc, add: AddIssue): void {
     });
   };
 
+  /**
+   * `dispensavel_quando` and `indispensavel` (spec passos-por-contexto): a rule reads only context variables, cites existing
+   * techniques and leaves by a declared exit; a step that protects people, data or production is never skipped, directly or
+   * through a call to its lane.
+   */
+  const protegidas = new Map<string, string>();
+  for (const d of decisoes) if (d.indispensavel && !protegidas.has(d.raia)) protegidas.set(d.raia, d.id);
+  const checarDispensa = (d: Doc, i: number): void => {
+    const regras = list(d.dispensavel_quando);
+    if (!regras.length) return;
+    const base = `decisoes[${i}].dispensavel_quando`;
+    const protegido = d.indispensavel ? d.id : d.tipo === 'chamada' ? protegidas.get(d.raia_chamada) : undefined;
+    if (protegido) add('DISPENSA_DE_INDISPENSAVEL', base, `'${d.id}' não pode ser dispensado: '${protegido}' é indispensável`, d.id);
+    if ([d.papel, d.aprova].some((p) => PAPEIS_DE_PROTECAO.includes(p))) {
+      add('DISPENSA_DE_PROTECAO', base, `'${d.id}' é decidido ou aprovado por segurança, privacidade ou jurídico e não pode ser dispensado`, d.id);
+    }
+    const saidas = list(d.proximo).map((p) => p.para);
+    regras.forEach((regra, k) => {
+      const path = `${base}[${k}]`;
+      if (regra.quando != null) {
+        condicao(regra.quando, `${path}.quando`, d.id);
+        const chave = 'todos' in regra.quando ? 'todos' : 'algum';
+        list(regra.quando[chave]).forEach((termo, m) => {
+          const variavel = variaveis.get(termo.var);
+          if (variavel !== undefined && variavel.contexto !== true) {
+            add(
+              'DISPENSA_VARIAVEL_NAO_CONTEXTUAL',
+              `${path}.quando.${chave}[${m}].var`,
+              `'${d.id}': '${termo.var}' não é variável de contexto (\`contexto: true\`)`,
+              d.id,
+            );
+          }
+        });
+      }
+      strs(regra.fontes).forEach((alvo, j) => {
+        if (!tecnicas.has(alvo)) broken(`${path}.fontes[${j}]`, alvo, 'tecnicas', d.id);
+      });
+      if (regra.segue_por == null ? saidas.length > 1 : !saidas.includes(regra.segue_por)) {
+        add('DISPENSA_SEM_SAIDA', `${path}.segue_por`, `'${d.id}' dispensado precisa seguir por uma das suas saídas: ${saidas.join(', ')}`, d.id);
+      }
+    });
+  };
+
   decisoes.forEach((d, i) => {
+    checarDispensa(d, i);
     const donos: Array<[string, Doc]> = [[`decisoes[${i}]`, d], ...list(d.subtarefas).map((s, k): [string, Doc] => [`decisoes[${i}].subtarefas[${k}]`, s])];
     donos.forEach(([base, dono], idx) => {
       for (const campo of ['entradas', 'saidas']) {

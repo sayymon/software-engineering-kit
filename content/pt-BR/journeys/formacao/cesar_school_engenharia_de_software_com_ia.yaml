@@ -1,0 +1,23 @@
+id: cesar_school_engenharia_de_software_com_ia
+tipo: formacao
+nome: "Especialização em Engenharia de Software com Inteligência Artificial (CESAR School)"
+descricao: "Pós-graduação remota e ao vivo para construir software com IA dentro do sistema."
+papeis:
+  - "[[dev|Dev]]"
+  - "[[tech_lead|Tech Lead]]"
+  - "[[arquiteto|Arquiteto de Software]]"
+  - "[[engenheiro_de_ia|Engenharia de IA]]"
+nivel: especializacao
+instituicao: "[[cesar_school|CESAR School]]"
+pais: BR
+modalidade: [online_ao_vivo]
+idioma: [pt]
+duracao: "12 meses"
+cargaHoraria: "360 horas"
+preRequisitos: "Graduação completa e conhecimento em engenharia de software"
+oQueEstuda: "Modelos de linguagem, RAG, agentes, automação, avaliação, guardrails, segurança e observabilidade"
+paraQuem: "Desenvolvedores plenos e seniores, tech leads e arquitetos"
+website: https://www.cesar.school/especializacao/especializao-engenharia-de-software-com-ia/
+status: ativa
+dataVerificacao: 2026-12-29
+observacoes: "Aulas às sextas à noite e aos sábados, em fins de semana não consecutivos. O diploma exige 75% de frequência."

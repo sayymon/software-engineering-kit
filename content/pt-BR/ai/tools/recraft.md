@@ -27,7 +27,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -71,7 +71,7 @@ Plataforma de geração de imagem e vetor para design, com estilo consistente, b
 ## Compatibilidade e Plataformas
 - **Plataformas:** web
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, midia-criadores, design-criativo
 ## Restrições e Especificações
 - Imagem do plano gratuito é pública e sem uso comercial

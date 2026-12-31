@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - sql
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -65,7 +65,7 @@ Cliente de banco nativo e rápido para macOS, Windows e Linux.
 ## Compatibilidade e Plataformas
 - **Plataformas:** windows, macos, linux, cli
 - **Linguagens:** sql
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - precoUSD é a tarifa de licença (pagamento único), não um valor mensal

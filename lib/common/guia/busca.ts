@@ -34,7 +34,17 @@ export const ASSUNTOS: readonly Assunto[] = [
     id: 'ia',
     nome: 'IA',
     fala: /\bia\b|\bai\b|inteligencia artificial|\bllm|\bagentes?\b/,
-    categorias: ['agente_codigo', 'ide_ia', 'framework_agentes', 'orquestracao_llm', 'rag_categoria', 'evals_observabilidade'],
+    categorias: [
+      'agente_codigo',
+      'ide_ia',
+      'framework_agentes',
+      'orquestracao_llm',
+      'rag_categoria',
+      'modelo_de_embedding',
+      'reranking',
+      'memoria_de_agente',
+      'evals_observabilidade',
+    ],
     termos: /\bia\b|\bllm|agente|prompt/,
   },
   {

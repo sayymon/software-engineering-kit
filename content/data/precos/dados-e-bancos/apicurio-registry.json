@@ -1,0 +1,12 @@
+{
+  "produto": "apicurio-registry",
+  "planos": [
+    {
+      "cobranca": "gratuito",
+      "valorUSD": 0,
+      "observacao": "Fonte de apoio: licença Apache-2.0 declarada no repositório; vale para o código aberto, e serviço hospedado, suporte ou camada comercial não entram",
+      "fonte": "https://github.com/Apicurio/apicurio-registry",
+      "data": "2026-12-29"
+    }
+  ]
+}

@@ -26,10 +26,16 @@ test('o resumo da raia acompanha a aba', async ({ page }) => {
   const visivel = page.locator('[data-raia-resumo]:not([hidden])');
   await expect(visivel).toHaveCount(1);
   await expect(visivel).toHaveAttribute('data-raia-resumo', 'feat_lev');
+  await expect(visivel).toBeHidden();
+  await page.getByRole('button', { name: 'Informações da demanda' }).click();
+  await expect(page.locator('[data-flow-info]')).toContainText('Sigla');
   await expect(visivel).toContainText('Quem faz');
   await expect(visivel.locator('a', { hasText: 'Requisitos levantados' })).toBeVisible();
   await page.locator('[role=tab][data-view="geral"]').click();
   await expect(page.locator('[data-raia-resumo]:not([hidden])')).toHaveCount(0);
+  await page.locator('[data-flow-info-fechar]').click();
+  await expect(page.locator('[data-flow-info]')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Informações da demanda' })).toBeFocused();
 });
 
 test('o mapa da tarefa liga pergunta, técnica, registro e ferramentas, e as subtarefas viram cartões', async ({ page }) => {
@@ -64,7 +70,8 @@ test('a visão geral traz a linha da demanda e a estratégia de branch; as raias
 });
 
 test('o diagrama abre ajustado à tela, sem a legenda interna, e a página termina em Referenciado por', async ({ page }) => {
-  await abrir(page, '/pt-BR/flows/feature/#view=raia:feat_lev');
+  // A lane that fits: the longer ones open at the readable floor and scroll (D08, diagrama-interacao.spec.ts).
+  await abrir(page, '/pt-BR/flows/feature/#view=raia:com_pro');
   const zoom = Number.parseInt((await page.locator('[data-flow-zoom="reset"]').textContent()) ?? '100', 10);
   expect(zoom).toBeLessThanOrEqual(100);
   const svg = page.locator('[data-flow-stage] svg').first();
@@ -72,7 +79,7 @@ test('o diagrama abre ajustado à tela, sem a legenda interna, e a página termi
   const palco = (await page.locator('[data-flow-stage]').boundingBox())!;
   expect(caixa.width).toBeLessThanOrEqual(palco.width);
   await expect(page.locator('[data-flow-stage] svg [id*="z_LEG"]')).toHaveCount(0);
-  await expect(page.locator('main h2')).toHaveText(['Diagramas', 'Referenciado por']);
+  await expect(page.locator('main h2')).toHaveText(['Diagramas', 'Sua configuração', 'Sobre a demanda', 'Referenciado por']);
 });
 
 test('o painel mostra os papéis cedo e leva ao passo anterior e ao próximo', async ({ page }) => {
@@ -86,7 +93,7 @@ test('o painel mostra os papéis cedo e leva ao passo anterior e ao próximo', a
   const vizinhos = secao(page, 'vizinhos');
   await expect(vizinhos.locator('.flow-modal__anteriores button')).toHaveText(['Necessidade entendida, levantar requisitos']);
   await vizinhos.locator('.flow-modal__proximos button').first().click();
-  await expect(dialogo(page).locator('h2')).toHaveText('Requisitos claros e completos?');
+  await expect(dialogo(page).locator('h2')).toHaveText('Enriquecer: INVEST, 3 Amigos, BDD e DoD');
   await dialogo(page).locator('[data-flow-modal-voltar]').click();
   await expect(dialogo(page).locator('h2')).toHaveText('Elicitar com as técnicas que o contexto pede');
 });
@@ -200,12 +207,12 @@ for (const largura of [1400, 390]) {
 test('papel, artefato e tipo de artefato mostram rótulos, não valores crus (D23)', async ({ page }) => {
   const fato = (rotulo: string) => page.locator('dl.facts dt', { hasText: rotulo }).locator('xpath=following-sibling::dd[1]');
   await page.goto('/pt-BR/flows/papeis/dev/');
-  await expect(fato('Atuação de agente')).toHaveText('Execução');
+  await expect(fato('Atuação de agente')).toHaveText('Agente executa');
   await page.goto('/pt-BR/flows/artefatos/acao_de_contencao/');
   await expect(fato('Tipo de artefato')).toHaveText('Ação');
   await expect(fato('Subtipo')).toHaveText('Contenção');
   await page.goto('/en/flows/papeis/dev/');
-  await expect(page.locator('dl.facts dd').first()).toHaveText('Execution');
+  await expect(page.locator('dl.facts dd').first()).toHaveText('Agent executes');
   await page.goto('/pt-BR/flows/tipos-de-artefato/tipo_artefato_acao/');
   await expect(page.locator('h1')).toHaveText('Tipo de artefato: Ação');
   await page.goto('/pt-BR/flows/tipos-de-artefato/tipo_artefato_documento/');

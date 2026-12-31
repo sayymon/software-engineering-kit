@@ -28,7 +28,7 @@ linguagens:
   - ruby
   - go
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -68,7 +68,7 @@ Funções serverless da AWS com cobrança por execução.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cloud, cli, api
 - **Linguagens:** javascript, typescript, python, java, csharp, ruby, go
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - precoUSD é a tarifa de milhão de requisições, não um valor mensal

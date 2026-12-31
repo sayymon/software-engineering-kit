@@ -18,25 +18,12 @@ quando_usar:
 quando_evitar:
   - Sistemas com um único serviço, em que o gateway é uma camada extra
   - Lógica de negócio, que deve ficar nos serviços e não no gateway
-status: revisado
-publico: false
+status: rascunho
 fontes:
-  - id: ms_api_gateway
-    tipo: artigo
-    titulo: "Pattern: API Gateway / Backends for Frontends (microservices.io)"
-    link: https://microservices.io/patterns/apigateway.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
   - id: azure_gateway_routing
     tipo: artigo
     titulo: Gateway Routing pattern (Azure Architecture Center)
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-routing
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
@@ -52,6 +39,14 @@ tradeoffs:
 consequencias:
   - O gateway precisa de alta disponibilidade e deploy independente
   - Um gateway por tipo de cliente leva ao padrão Backend for Frontend
+sinais:
+  compensa:
+    - "Cada serviço repete autenticação, limite e registro"
+    - "Os aplicativos conhecem o endereço de vários serviços"
+    - "A rota precisa mudar sem mexer no aplicativo"
+  nao_compensa:
+    - "Existe um só serviço por trás"
+    - "O ponto de entrada passaria a guardar regra de negócio"
 padroes:
   - "[[backend_for_frontend|Backend for Frontend]]"
   - "[[microservices|Microservices]]"

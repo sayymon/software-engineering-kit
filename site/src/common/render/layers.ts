@@ -103,14 +103,15 @@ export function renderLayer(ctx: Ctx, layer: SiteLayer): Html {
   }${hubs.length > 0 && section(ctx.t('s.maps'), html`<ul class="links">${hubs.map((h) => html`<li>${anchor(ctx, h)}</li>`)}</ul>`)}`;
 }
 
-export function renderSection(ctx: Ctx, layer: SiteLayer, dir: string): Html {
+/** `abertura`: what a context puts before the cards of its own listing (the role by demand matrix). */
+export function renderSection(ctx: Ctx, layer: SiteLayer, dir: string, abertura?: Html): Html {
   const pages = ctx.index.ofLayer(layer).filter((p) => p.route.split('/').slice(0, -1).join('/') === dir);
   const key = dir.slice(layer.length + 1).replace(/\//g, '.');
   return html`<header class="entity-head"><p class="eyebrow"><a href="${ctx.href(layer)}">${ctx.t(`layer.${layer}`)}</a></p><h1>${sectionTitle(
     ctx,
     layer,
     key,
-  )}</h1><p class="lede">${ctx.t('count.items', { n: pages.length })}</p>${abrirNoCatalogo(ctx, layer, pages)}</header>${introDaSecao(ctx, key)}${buscaDaLista(ctx)}${groupedList(ctx, pages)}`;
+  )}</h1><p class="lede">${ctx.t('count.items', { n: pages.length })}</p>${abrirNoCatalogo(ctx, layer, pages)}</header>${introDaSecao(ctx, key)}${abertura}${buscaDaLista(ctx)}${groupedList(ctx, pages)}`;
 }
 
 /** Editorial opening of a listing, for the folders that have one (spec ia-e-carreira-por-papel). */
@@ -176,6 +177,7 @@ export function renderHome(ctx: Ctx): Html {
     jornada: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15',
     competencia: 'M5 8h14v10H5z M12 4v4 M9 13h.01 M15 13h.01 M3 12v3 M21 12v3',
     certificacao: 'M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10z M8.5 13.5L7 21l5-3 5 3-1.5-7.5',
+    formacao: 'M2 9l10-5 10 5-10 5z M6 11.500V17c2 2 10 2 12 0v-5.500 M22 9v6',
     cargo: 'M4 8h16v12H4z M9 8V5h6v3 M4 13h16',
     ia_no_papel: 'M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z',
     etapa_de_selecao: 'M9 4h6v3H9z M9 5H5v16h14V5h-4 M8 13l2 2 5-5',
@@ -194,6 +196,7 @@ export function renderHome(ctx: Ctx): Html {
     jornada: '#CC79A7',
     competencia: '#56B4E9',
     certificacao: '#E69F00',
+    formacao: '#D55E00',
     cargo: '#009E73',
     ia_no_papel: '#56B4E9',
     etapa_de_selecao: '#F0E442',
@@ -222,6 +225,7 @@ export function renderHome(ctx: Ctx): Html {
       ['jornada', 'journeys', 'home.chip.jornada'],
       ['competencia', 'journeys', 'home.chip.competencia'],
       ['certificacao', 'certifications', 'home.chip.certificacao'],
+      ['formacao', 'journeys/formacao', 'home.chip.formacao'],
       ['cargo', 'journeys/cargos', 'home.chip.cargo'],
       ['etapa_de_selecao', 'journeys/selecao', 'home.chip.selecao'],
     ] as const
@@ -231,6 +235,12 @@ export function renderHome(ctx: Ctx): Html {
   // Maps of the kit (Requirement 5): the destination is a map note when there is one, else the listing of the type.
   const MAPAS: Array<[string, string, string, string]> = [
     ['comece', COMECE_SLUG, '#7aa8ff', 'M5 21V4 M5 4h12l-2 4 2 4H5'],
+    [
+      'papeis',
+      'flows/papeis',
+      '#CC79A7',
+      'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M2.5 20a5.500 5.500 0 0 1 11 0 M16 5a3 3 0 0 1 0 6 M16.500 14.500a5.500 5.500 0 0 1 5 5.500',
+    ],
     ['modelos', 'ai/models', '#56B4E9', 'M9 3v2 M15 3v2 M9 19v2 M15 19v2 M3 9h2 M3 15h2 M19 9h2 M19 15h2 M6 5h12v14H6z M10 10h4v4h-4z'],
     ['tecnicas', 'fundamentals/techniques', '#009E73', ICONE.catalogo],
     ['padroes', 'hubs/hub_patterns', '#F0E442', 'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z'],
@@ -267,7 +277,7 @@ export function renderHome(ctx: Ctx): Html {
   )}"><ol>${indicador}</ol></nav>${cena(
     'apresentacao',
     '230vh',
-    html`<div class="hero-marca"><p class="eyebrow">${t('site.tagline')}</p><h1 class="hero-title" id="titulo-apresentacao" data-hero-title><span class="hero-title-text">${t(
+    html`<div class="hero-marca"><img class="marca-simbolo" src="${ctx.base}/favicon.svg" alt="" width="64" height="64"><p class="eyebrow">${t('site.tagline')}</p><h1 class="hero-title" id="titulo-apresentacao" data-hero-title><span class="hero-title-text">${t(
       'site.title',
     )}</span></h1><p class="lede">${t('home.lede')}</p></div><div class="hero-actions"><form class="search-box hero-search" role="search" action="${ctx.href(
       'search',

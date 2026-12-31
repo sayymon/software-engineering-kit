@@ -1,12 +1,16 @@
 // SPDX-License-Identifier: MIT
 // HTML helpers shared by the page renderers, built with the safe template (./html): every value is escaped by default.
+import type { Ligador, Termo } from '@lib/common/glossario';
 import { NAO_VERIFICADO } from '@lib/common/verificacao';
+import type { RevisaoEditorial } from '@lib/common/content/editorial';
 import type { SiteIndex, Page } from '@lib/kit';
 import { parseWikilinks } from '@lib/common/wikilinks';
+import type { Medicao } from '@lib/catalog/schema/medicoes';
 import type { Plano } from '@lib/catalog/schema/planos';
 import type { TabelaRow } from '@lib/catalog/schema/tabela';
 import type { Doc } from '@lib/flows';
 import type { T } from '../i18n';
+import { TERMOS } from '../i18n/termos';
 import { type Html, type Valor, html, vazio } from './html';
 
 export type Ctx = {
@@ -21,8 +25,14 @@ export type Ctx = {
   rowsByRef: Map<string, TabelaRow[]>;
   /** Structured plans by product id (`content/data/precos`). */
   planos: Map<string, Plano[]>;
+  /** Measured latency by model id (`content/data/medicoes`). */
+  medicoes?: Map<string, Medicao[]>;
   /** Link target for a route path (without locale), e.g. `tools/catalog/git`. */
   href: (route: string) => string;
+  /** Reviews of the content by item id (`content/data/editorial/lotes`). */
+  revisoes?: ReadonlyMap<string, RevisaoEditorial>;
+  /** Finds the terms of the glossary in a text. Absent: the text gets no links. */
+  ligador?: Ligador<Termo>;
   data: <T>(name: string) => T;
   doc: () => Doc;
 };
@@ -99,15 +109,28 @@ export function label(ctx: Ctx, key: string): string {
   return ctx.t.has(`f.${key}`) ? ctx.t(`f.${key}`) : key;
 }
 
-/** Facts as a definition list: label (text) and value (markup); rows with an empty value are left out. */
-export function dl(rows: Array<[string, Html]>): Html {
+/** Label with the link to its term of the glossary, when it has one (`site/src/common/i18n/termos.ts`). */
+export function rotulo(ctx: Ctx, chave: string): Html {
+  const texto = ctx.t(chave);
+  const termo = TERMOS[chave];
+  if (!termo) return html`${texto}`;
+  if (termo.startsWith('kit:')) return html`<a class="termo" href="${ctx.href('glossario')}#kit-${termo.slice(4)}">${texto}</a>`;
+  const nota = ctx.index.byId.get(termo);
+  return nota ? html`<a class="termo" href="${ctx.href(nota.route)}">${texto}</a>` : html`${texto}`;
+}
+
+/** Name of a front matter field, linked to its term. */
+export const rotuloDoCampo = (ctx: Ctx, campo: string): Html => (ctx.t.has(`f.${campo}`) ? rotulo(ctx, `f.${campo}`) : html`${campo}`);
+
+/** Facts as a definition list: label (text or markup) and value (markup); rows with an empty value are left out. */
+export function dl(rows: Array<[string | Html, Html]>): Html {
   const shown = rows.filter(([, v]) => !vazio(v));
   if (shown.length === 0) return html``;
   // D12: the field sheet stays out of the search excerpt (labels and values glued together, raw enum values).
   return html`<dl class="facts" data-pagefind-ignore>${shown.map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`)}</dl>`;
 }
 
-export function section(title: string, inner: Html, cls = ''): Html {
+export function section(title: string | Html, inner: Html, cls = ''): Html {
   if (!inner.__html.trim()) return html``;
   return html`<section class="block ${cls}"><h2>${title}</h2>${inner}</section>`;
 }

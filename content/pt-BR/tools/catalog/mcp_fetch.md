@@ -22,7 +22,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -62,7 +62,7 @@ Servidor de referência que busca páginas e converte em Markdown.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cli, api, web
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** escritorio-produtividade
 ## Restrições e Especificações
 - requer cliente compatível com MCP

@@ -44,6 +44,17 @@
           },
           "fonte": {
             "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "rascunho",
+              "revisado",
+              "publicado"
+            ]
+          },
+          "revisadoEm": {
+            "type": "string"
           }
         },
         "required": [

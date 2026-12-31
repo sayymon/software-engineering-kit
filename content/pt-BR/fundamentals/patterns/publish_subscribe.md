@@ -18,25 +18,12 @@ quando_usar:
 quando_evitar:
   - Comunicação ponto a ponto que exige resposta imediata
   - Fluxos com ordem estrita global sem partições adequadas
-status: revisado
-publico: false
+status: rascunho
 fontes:
   - id: azure_pubsub
     tipo: artigo
     titulo: Publisher-Subscriber pattern (Azure Architecture Center)
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_eip
-    tipo: livro
-    titulo: Enterprise Integration Patterns (Gregor Hohpe e Bobby Woolf)
-    link: https://www.enterpriseintegrationpatterns.com/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: fowler_event_driven
-    tipo: artigo
-    titulo: What do you mean by "Event-Driven"? (Martin Fowler)
-    link: https://martinfowler.com/articles/201701-event-driven.html
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
@@ -50,6 +37,13 @@ tradeoffs:
 consequencias:
   - Contratos de evento viram interface pública e precisam de versionamento
   - Cada assinante deve ser idempotente
+sinais:
+  compensa:
+    - "Mais de um sistema reage ao mesmo fato"
+    - "Entra consumidor novo sem que o produtor devesse mudar"
+  nao_compensa:
+    - "Há um só destinatário e ele precisa responder"
+    - "Quem publica precisa saber se deu certo antes de seguir"
 padroes:
   - "[[arquitetura_orientada_a_eventos|Arquitetura Orientada a Eventos]]"
   - "[[claim_check|Claim Check]]"

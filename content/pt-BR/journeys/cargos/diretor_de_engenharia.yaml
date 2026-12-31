@@ -3,7 +3,6 @@ id: diretor_de_engenharia
 tipo: cargo
 nome: Diretor de engenharia
 descricao: Lidera uma organização de vários times e gestores; responde por estratégia, orçamento e talentos do grupo.
-publico: false
 trilha: gestao_de_engenharia
 nomesDeMercado:
 - Diretor de engenharia

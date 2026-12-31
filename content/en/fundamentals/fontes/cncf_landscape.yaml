@@ -1,0 +1,7 @@
+id: cncf_landscape
+tipo: fonte-guia
+source_hash: fe84b24e8c5e7ed746b1c775b9f440caaf7f10c29dbfdb1a93aa77f64d884a8f
+nome: CNCF Landscape
+descricao: Map of cloud native projects and products, generated from an open file.
+diferencial: Broad coverage, with a public inclusion criterion.
+uso_no_kit: Discovery of tools for the catalog.

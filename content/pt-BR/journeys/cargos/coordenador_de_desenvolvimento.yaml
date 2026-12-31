@@ -3,7 +3,6 @@ id: coordenador_de_desenvolvimento
 tipo: cargo
 nome: Coordenador de desenvolvimento ou de tecnologia
 descricao: Coordena um ou mais times de desenvolvimento. Título comum no Brasil; nas escadas internacionais corresponde ao primeiro nível de gestão.
-publico: false
 trilha: gestao_de_engenharia
 nomesDeMercado:
 - Coordenador de desenvolvimento ou de tecnologia

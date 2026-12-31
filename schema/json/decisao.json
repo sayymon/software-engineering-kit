@@ -19,10 +19,6 @@
     "descricao": {
       "type": "string"
     },
-    "publico": {
-      "default": false,
-      "type": "boolean"
-    },
     "fontes": {
       "type": "array",
       "items": {
@@ -38,7 +34,14 @@
               "livro",
               "artigo",
               "curso",
-              "video"
+              "video",
+              "site",
+              "guia",
+              "framework",
+              "norma",
+              "newsletter",
+              "ferramenta",
+              "comparador"
             ]
           },
           "titulo": {
@@ -91,6 +94,9 @@
       "items": {
         "type": "string"
       }
+    },
+    "glossario": {
+      "type": "boolean"
     },
     "dataVerificacao": {
       "type": "string",
@@ -198,6 +204,13 @@
     "por_contexto": {
       "type": "array",
       "items": {}
+    },
+    "dispensavel_quando": {
+      "type": "array",
+      "items": {}
+    },
+    "indispensavel": {
+      "type": "string"
     },
     "papel": {
       "type": "string",

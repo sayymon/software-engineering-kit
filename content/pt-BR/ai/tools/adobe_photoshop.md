@@ -30,7 +30,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -116,7 +116,7 @@ Editor de imagens padrão da indústria, com IA generativa integrada.
 ## Compatibilidade e Plataformas
 - **Plataformas:** windows, macos, ios, web
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Recursos de IA generativa usam créditos ou limites mensais em vários planos

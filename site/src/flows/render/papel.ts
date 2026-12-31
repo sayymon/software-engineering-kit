@@ -65,6 +65,32 @@ export function outrasDemandas(ctx: Ctx, demandaId: string): Record<string, Arra
   );
 }
 
+/** Role by demand matrix of the roles index (Requirement 2): how many steps each role has, each count linked to its list in the flow. */
+export function matrizDePapeis(ctx: Ctx): Html {
+  const todos = ctx.index.ofTipo('papel').sort((a, b) => a.nome.localeCompare(b.nome, ctx.locale));
+  const linhas = todos.map((pagina) => {
+    const papel = idDoGuiaDoPapel(pagina.id);
+    return { pagina, papel, celulas: porDemanda(ctx, papel).map((x) => ({ demanda: x.pagina, n: x.passos.length })) };
+  });
+  const com = linhas.filter((l) => l.celulas.some((c) => c.n > 0));
+  const sem = linhas.filter((l) => !com.includes(l));
+  const demandas = com[0]?.celulas.map((c) => c.demanda) ?? [];
+  if (!demandas.length) return html``;
+  return html`<section class="papel-matriz"><h2 id="papel-por-demanda">${ctx.t('papel.matriz')}</h2><p class="muted">${ctx.t(
+    'papel.matriz.dica',
+  )}</p><div class="table-wrap" role="region" aria-labelledby="papel-por-demanda" tabindex="0"><table><thead><tr><th scope="col">${ctx.t(
+    'tipo.demanda',
+  )}</th>${com.map((l) => html`<th scope="col"><a href="${ctx.href(l.pagina.route)}">${l.pagina.nome}</a></th>`)}</tr></thead><tbody>${demandas.map(
+    (d, i) =>
+      html`<tr><th scope="row"><a href="${ctx.href(d.route)}">${d.nome}</a></th>${com.map((l) => {
+        const n = l.celulas[i]!.n;
+        return n
+          ? html`<td><a href="${ctx.href(d.route)}#papel=${l.papel}&vista=passos" aria-label="${ctx.t('papel.matriz.celula', { papel: l.pagina.nome, demanda: d.nome, n })}">${n}</a></td>`
+          : html`<td class="muted">0</td>`;
+      })}</tr>`,
+  )}</tbody></table></div>${sem.length > 0 && html`<p class="muted">${ctx.t('papel.matriz.sem')}: ${sem.map((l) => l.pagina.nome).join(', ')}.</p>`}</section>`;
+}
+
 /** "AI and your role" (spec ia-e-carreira-por-papel, task 5): the role page only links to the note of the role, without repeating it. */
 export function iaDoPapel(ctx: Ctx, papel: string): Html {
   const nota = ctx.index.ofTipo('ia_no_papel').find((n) => n.entity.data.papel === papel);
@@ -192,6 +218,7 @@ export function aprendizadoDoPapel(ctx: Ctx, page: Page): Html {
   const estudo: Array<[string, string, Array<{ pagina: Page }>]> = [
     ['jornadas-do-papel', 'papel.estudar.jornadas', doPapel('jornada')],
     ['certificacoes-do-papel', 'papel.estudar.certificacoes', doPapel('certificacao')],
+    ['formacoes-do-papel', 'papel.estudar.formacoes', doPapel('formacao')],
     ['cargos-do-papel', 'papel.estudar.cargos', doPapel('cargo')],
   ];
   return html`${cartoes(ctx, 'tecnicas-do-papel', ctx.t('papel.tecnicas'), comPagina(tecnicas))}${

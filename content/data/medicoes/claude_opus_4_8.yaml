@@ -1,0 +1,12 @@
+# Latência medida. Uma entrada por fonte e data; vale por 180 dias.
+modelo: claude_opus_4_8
+medicoes:
+- provedor: varios
+  ttftMs: 1542
+  tokensPorSegundo: 83
+  percentil: p50
+  metodo: Mediana do tráfego real em streaming de um gateway, entre 2026-10-26 e 2026-12-28. Mistura provedores, tamanhos de pedido e esforço de raciocínio.
+  quemMediu: Requesty
+  licenca: CC BY 4.0
+  fonte: https://www.requesty.ai/rankings
+  data: 2026-12-29

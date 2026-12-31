@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - kotlin
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -70,7 +70,7 @@ Compartilha lógica de negócio entre Android, iOS e desktop.
 ## Compatibilidade e Plataformas
 - **Plataformas:** android, ios, cli
 - **Linguagens:** kotlin
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

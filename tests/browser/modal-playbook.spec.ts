@@ -84,13 +84,13 @@ test.describe('conteúdo por tipo de Nó', () => {
     await expect(perguntas).toHaveCount(5);
     await expect(perguntas.first()).toContainText('É necessidade de usuário, oportunidade de negócio');
     await expect(perguntas.nth(1)).toContainText('Qual time vai atender');
-    // Six outputs of its own plus the five context variables of the flow (owner decision D14).
-    await expect(secao(page, 'saidas').locator('li')).toHaveCount(11);
+    // Five outputs of its own plus the five context variables of the flow (owner decision D14).
+    await expect(secao(page, 'saidas').locator('li')).toHaveCount(10);
     await expect(secao(page, 'saidas').locator('[data-tipo-dado="artefato"]').first()).toContainText('artefato');
     await expect(secao(page, 'saidas').locator('[data-tipo-dado="variavel"]').first()).toContainText('variável');
     await expect(dialogo(page).locator('button[data-flow-item="tecnica"]').first()).toBeVisible();
     const papel = secao(page, 'papeis').locator('li', { hasText: 'PM' }).first();
-    await expect(papel.locator('abbr[data-raci="R"]')).toHaveText('R');
+    await expect(papel.locator('button[data-raci="R"]')).toHaveText('R');
     expect(erros).toEqual([]);
   });
 
@@ -166,15 +166,15 @@ test.describe('histórico, voltar e links canônicos', () => {
     expect(tituloDoNo).not.toBe('');
     const voltar = dialogo(page).locator('[data-flow-modal-voltar]');
     await expect(voltar).toBeHidden(); // 6.7: one item only
-    await empilhar(page, secao(page, 'entradas').locator('button[data-flow-item="variavel"]', { hasText: 'Tipo de feature' }));
-    await expect(titulo(page)).toHaveText('Tipo de feature');
+    await empilhar(page, secao(page, 'entradas').locator('button[data-flow-item="variavel"]', { hasText: 'Porte' }));
+    await expect(titulo(page)).toHaveText('Porte');
     await expect(voltar).toBeVisible();
     expect(hash(page)).toContain('no=feat_cls_t1'); // an item that is not a Nó does not touch the URL
     await empilhar(page, secao(page, 'produtores').locator('button[data-flow-item="no"]', { hasText: 'Registrar a necessidade ou oportunidade' }).first());
     await expect(titulo(page)).toHaveText('Registrar a necessidade ou oportunidade');
     expect(hash(page)).toContain('no=feat_ent_t1'); // a Nó on the stack names the fragment
     await voltar.click();
-    await expect(titulo(page)).toHaveText('Tipo de feature');
+    await expect(titulo(page)).toHaveText('Porte');
     expect(hash(page)).toContain('no=feat_cls_t1');
     await voltar.click();
     await expect(titulo(page)).toHaveText(tituloDoNo);
@@ -223,7 +223,7 @@ test.describe('histórico, voltar e links canônicos', () => {
     await clicarNo(page, 'feat_ent_t1');
     await empilhar(page, secao(page, 'papeis').locator('button[data-flow-item="papel"]', { hasText: 'PM' }).first());
     await expect(titulo(page)).toHaveText('PM');
-    await expect(secao(page, 'atua-em').locator('abbr[data-raci]').first()).toBeVisible();
+    await expect(secao(page, 'atua-em').locator('button[data-raci]').first()).toBeVisible();
     await expect(secao(page, 'atua-em').locator('button[data-id="feat_ent_t1"]')).toBeVisible();
     await expect(dialogo(page).locator('[data-flow-conteudo] > a.flow-modal__pagina')).toHaveAttribute('href', /\/pt-BR\/flows\/papeis\/pm\/$/);
   });

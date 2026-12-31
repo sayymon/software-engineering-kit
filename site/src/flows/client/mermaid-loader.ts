@@ -5,6 +5,7 @@
 // used when the ESM import fails. Never a CDN. Nothing here runs until `carregarMermaid` is called, so a page without a Diagrama
 // pays 0 kB of Mermaid.
 import { MERMAID_MAX_EDGES, MERMAID_MAX_TEXT_SIZE } from '@lib/flows/mermaid/limites';
+import { corrigirMedidaDoRotulo } from '../../common/medida-do-rotulo';
 
 export interface MermaidApi {
   initialize(config: Record<string, unknown>): void;
@@ -111,6 +112,7 @@ async function carregar(opcoes: OpcoesDoLoader): Promise<MermaidCarregado> {
   } catch {
     carregado = { api: await carregarBundle(urlBundle(opcoes.base)), origem: 'bundle' };
   }
+  corrigirMedidaDoRotulo();
   carregado.api.initialize(configMermaid(opcoes.tema));
   return carregado;
 }

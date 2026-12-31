@@ -20,7 +20,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -58,7 +58,7 @@ Ponto de partida para plugins do [[claude_code|Claude Code]]. Um plugin pode tra
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, cli
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - confirme o cliente compatível (Claude Code, [[github_copilot|Copilot]], [[cursor|Cursor]], Codex ou Kiro) antes de instalar

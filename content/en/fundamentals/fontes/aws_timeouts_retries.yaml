@@ -1,0 +1,4 @@
+id: aws_timeouts_retries
+tipo: fonte-guia
+source_hash: 3bdf176055c3f9589e04c0d5f4d79eb2dbe0761e047e5058e78079a2a241197f
+nome: Timeouts, retries and backoff with jitter (Amazon Builders' Library)

@@ -16,19 +16,12 @@ quando_usar:
 quando_evitar:
   - Quando existe um único produto, e Factory Method basta
   - Quando a família de produtos muda com frequência (cada novo produto altera todas as fábricas)
-status: revisado
-publico: false
+status: rascunho
 fontes:
   - id: gof_abstract_factory
     tipo: artigo
     titulo: Abstract Factory (refactoring.guru)
     link: https://refactoring.guru/design-patterns/abstract-factory
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_gof
-    tipo: livro
-    titulo: "Design Patterns: Elements of Reusable Object-Oriented Software (Gamma, Helm, Johnson, Vlissides)"
-    link: https://www.pearson.com/en-us/subject-catalog/p/design-patterns-elements-of-reusable-object-oriented-software/P200000009480
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

@@ -1,0 +1,44 @@
+# Eixo de variantes: como o público recebe a apresentação.
+eixos_de_variante:
+- id: formato_da_apresentacao
+  nome: Formato da apresentação
+  pergunta: Como o público vai assistir?
+  selecao: uma
+  opcoes:
+  - id: presencial
+    nome: Presencial
+    descricao: Todos na mesma sala.
+    deltas:
+    - complementa: apr_mat_t2
+      item: artefato
+      texto: Teste na própria sala, com o equipamento dela
+      motivo: A sala tem outra tela, outro cabo e outra rede.
+      fontes: [tec_ensaio_com_plateia]
+  - id: remota
+    nome: Remota, ao vivo
+    descricao: O público assiste pela chamada de vídeo.
+    deltas:
+    - complementa: apr_ens_t1
+      item: tecnica
+      texto: Ensaio na mesma ferramenta de chamada, com alguém assistindo
+      motivo: Compartilhar a tela atrasa a imagem e mostra notificações.
+      fontes: [tec_ensaio_com_plateia]
+    - complementa: apr_ens_t2
+      item: rito
+      texto: Paradas marcadas para pergunta e alguém cuidando do bate-papo
+      motivo: Quem está remoto se cala com mais facilidade.
+      fontes: [tec_ensaio_com_plateia]
+  - id: gravada
+    nome: Gravada
+    descricao: Cada pessoa assiste quando pode.
+    deltas:
+    - muda: apr_ens_t2
+      item: passo
+      texto: Gravar em partes curtas, com legenda
+      motivo: Não há segunda chance ao vivo, mas dá para refazer.
+      fontes: [criar_video]
+    - muda: apr_ret_t1
+      item: passo
+      texto: Pedir as perguntas por escrito, com prazo
+      motivo: Ninguém pergunta durante a gravação.
+      fontes: [criar_video]

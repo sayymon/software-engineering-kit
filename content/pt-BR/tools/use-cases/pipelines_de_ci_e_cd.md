@@ -12,6 +12,7 @@ funcionalidadesNecessarias:
   - "[[deploy_gerenciado|Deploy gerenciado]]"
 categorias:
   - "[[ci_cd_deploy|CI-CD e deploy]]"
+  - "[[registro_de_artefatos|Registro de artefatos]]"
   - "[[revisao_codigo_pr|Revisão de código e PR]]"
   - "[[feature_flags_experimentacao|Feature flags e experimentação]]"
   - "[[paas_aplicacoes|PaaS de aplicações]]"
@@ -22,7 +23,7 @@ criteriosDesempate:
   - lock-in
 criterioPadrao: custo
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -67,6 +68,19 @@ variacoes:
         fonte: editorial
       - chave: Gatilho
         valor: Merge na branch principal
+        fonte: editorial
+  - id: cicd-promocao-de-artefato
+    nome: Publicar e promover artefatos
+    descricao: Guardar o que o pipeline gerou e levar o mesmo artefato de um ambiente ao outro, sem compilar de novo.
+    funcionalidades:
+      - "[[automacao_de_workflow|Automação de workflow]]"
+      - "[[integracao_de_apis|Integração de APIs]]"
+    parametros:
+      - chave: Identidade do artefato
+        valor: Versão ou resumo criptográfico que não muda entre ambientes
+        fonte: editorial
+      - chave: Quem publica
+        valor: Só o pipeline, com credencial própria
         fonte: editorial
   - id: cicd-revisao-pr
     nome: Revisão de pull request

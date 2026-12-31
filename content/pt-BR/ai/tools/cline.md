@@ -35,7 +35,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -77,7 +77,7 @@ Agente de código open source que roda como extensão de IDE, CLI, aplicativo de
 ## Compatibilidade e Plataformas
 - **Plataformas:** vscode, cli, macos, windows, linux
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - O software é aberto, mas o modelo é escolhido e pago à parte

@@ -2,7 +2,9 @@
 id: infraestrutura_como_codigo
 tipo: categoria
 nome: Infraestrutura como código
-aliases: []
+glossario: true
+aliases:
+  - "IaC"
 descricao: Descrever e provisionar infraestrutura por código versionado.
 slug: infraestrutura-como-codigo
 grupo: Desenvolvimento e entrega

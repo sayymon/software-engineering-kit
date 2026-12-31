@@ -14,7 +14,6 @@ funcionalidades: []
 casosDeUso:
   - "[[construir_produto_educacional|Construir um produto educacional com métricas de aprendizagem]]"
   - "[[produzir_e_distribuir_conteudo_em_escala|Produzir e distribuir conteúdo em escala]]"
-  - "[[gestao_de_redes_sociais|Gestão de redes sociais]]"
   - "[[marketing_e_anuncios|Marketing e anúncios]]"
 modelos: []
 modeloContratacao:
@@ -27,7 +26,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -48,10 +47,6 @@ destaques:
   - categoria: analytics_de_produto
     nivel: essencial
     criterio: não verificado
-  - casoDeUso: gestao_de_redes_sociais
-    variacao: analise-desempenho
-    nivel: custo-beneficio
-    criterio: não verificado
   - casoDeUso: marketing_e_anuncios
     variacao: mkt-analytics-atribuicao
     nivel: custo-beneficio
@@ -62,7 +57,7 @@ destaques:
 - **Tipos:** SAAS, PLATAFORMA
 - **Empresa/Fabricante:** [[posthog_inc|PostHog Inc]]
 - **Website:** https://posthog.com
-- **Categorias:** [[analytics_produto_web|Analytics de produto e web]]
+- **Categorias:** [[analytics_de_produto|Analytics de produto]]
 - **Modelo de contratação:** open-source, free
 - **Preço (USD):** Gratuito, licença MIT (arquivo de licença do repositório lido em 2026-11-21)
 - **Data de verificação:** 2026-11-21
@@ -70,14 +65,14 @@ destaques:
 ## Descrição
 Analytics de produto, replays e feature flags em um só lugar.
 ## Quando Utilizar
-- Referência da faixa melhor custo-benefício em [[analytics_produto_web|Analytics de produto e web]].
+- Referência da faixa melhor custo-benefício em [[analytics_de_produto|Analytics de produto]].
 - Escolha para o melhor equilíbrio entre custo, capacidade e esforço de adoção.
 ### Quando NÃO utilizar
 - Quando o orçamento precisa ser zero ou o requisito é o máximo de recursos corporativos.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, self-hosted, api
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas
@@ -88,12 +83,12 @@ Analytics de produto, replays e feature flags em um só lugar.
 - Google Analytics
 - Fathom Analytics
 - [[amplitude|Amplitude]]
-- Mixpanel
+- Mixpanel (na tabela de [[analytics_de_produto|Analytics de produto]])
 - Heap
 ## Custo e Contratação
 - Gratuito, licença MIT (arquivo de licença do repositório lido em 2026-11-21)
 - **Fonte:** https://github.com/PostHog/posthog
 ## Relacionamentos
 - **Empresa:** [[posthog_inc|PostHog Inc]]
-- **Categorias:** [[analytics_produto_web|Analytics de produto e web]]
+- **Categorias:** [[analytics_de_produto|Analytics de produto]]
 - **Mapa:** [[hub_tools|Mapa de Ferramentas de Engenharia]]

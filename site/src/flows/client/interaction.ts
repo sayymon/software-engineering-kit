@@ -18,13 +18,25 @@ export const ZOOM_MAX = 3;
  * 62.5% keeps them at 10 px, the smallest size that still reads; a larger drawing opens readable and scrolls.
  */
 export const ZOOM_PISO_LEGIVEL = 0.625;
+/** Narrower than this, the 3D does not open as far away as "Ajustar" goes: on a phone the cards would be too small to touch. */
+const PALCO_ESTREITO_PX = 600;
+const ZOOM_PISO_NO_CELULAR = 0.35;
 const PASSO_ZOOM = 1.2;
 const PASSO_ROLAGEM_PX = 60;
 export const EVENTO_ABRIR_NO = 'flow:abrir-no';
+/** Asks the panel for something that is not a step, such as an artifact: `detail` is `{ tipo, id }`. */
+export const EVENTO_ABRIR_ITEM = 'flow:abrir-item';
 /** A collapsed Cluster_de_Raia was activated (click or Enter/Space): `detail.raia` is the lane id (Requirement 20.3, 20.11). */
 export const EVENTO_EXPANDIR_RAIA = 'flow:expandir-raia';
 /** The label of an expanded lane was clicked: open the View `raia:<id>` (Requirement 4.3). */
 export const EVENTO_ABRIR_RAIA = 'flow:abrir-raia';
+/** The zoom changed. A Perspectiva without an svg (the 3D one) listens to it and moves its camera. */
+export const EVENTO_ZOOM = 'flow:zoom';
+export interface DetalheDoZoom {
+  zoom: number;
+  /** A view was opened or fitted: go to the start of the drawing. */
+  abrir: boolean;
+}
 const PREFIXO_CLUSTER = 'cluster:';
 /** Perspectives the help text knows: `texto` swaps it. Anything else keeps the diagram help. */
 export const PERSPECTIVA_TEXTO = 'texto';
@@ -37,6 +49,8 @@ export interface OpcoesDeInteracao {
   t: TraduzirInteracao;
   /** Called besides the event, when given. */
   aoAbrirNo?: (id: string) => void;
+  /** The stage entered or left the expanded screen. */
+  aoExpandir?: (expandido: boolean) => void;
 }
 
 export interface InteracaoMontada {
@@ -124,6 +138,14 @@ export function montarInteracao(palco: HTMLElement, opcoes: OpcoesDeInteracao): 
   const descrevia = palco.getAttribute('aria-describedby');
   palco.setAttribute('aria-describedby', [descrevia, ajuda.id].filter(Boolean).join(' '));
 
+  const avisarZoom = (abrir: boolean): void => {
+    palco.dispatchEvent(new CustomEvent<DetalheDoZoom>(EVENTO_ZOOM, { detail: { zoom, abrir } }));
+  };
+  /** Size of a drawing that is not an svg, at 100%: the 3D scene writes it on its root. */
+  const cena = (): { largura: number; altura: number } | undefined => {
+    const d = palco.querySelector<HTMLElement>('[data-cena-largura]')?.dataset;
+    return d && palco.clientWidth > 0 ? { largura: Number(d.cenaLargura), altura: Number(d.cenaAltura) } : undefined;
+  };
   const mostrarZoom = (): void => {
     reset.textContent = `${Math.round(zoom * 100)}%`;
     menos.disabled = zoom <= ZOOM_MIN;
@@ -144,12 +166,22 @@ export function montarInteracao(palco: HTMLElement, opcoes: OpcoesDeInteracao): 
     zoom = novo;
     aplicarZoom();
     mostrarZoom();
+    avisarZoom(false);
     palco.scrollLeft = cx * palco.scrollWidth - palco.clientWidth / 2;
     palco.scrollTop = cy * palco.scrollHeight - palco.clientHeight / 2;
   };
   mostrarZoom();
 
+  const zoomQueCabe = (c: { largura: number; altura: number }): number =>
+    limitar(Math.min(1, palco.clientWidth / c.largura, palco.clientHeight / c.altura) * 0.94);
   const ajustarATela = (): void => {
+    const c = cena();
+    if (c) {
+      zoom = zoomQueCabe(c);
+      mostrarZoom();
+      avisarZoom(true);
+      return;
+    }
     const svg = [...palco.querySelectorAll<SVGSVGElement>('svg')].find((x) => !x.closest('.flow-erro'));
     // Without layout (a hidden stage, or a test document) there is nothing to measure: the zoom stays as it is.
     if (!svg || !(palco.clientWidth > 0)) return;
@@ -169,6 +201,14 @@ export function montarInteracao(palco: HTMLElement, opcoes: OpcoesDeInteracao): 
   };
 
   const abrirLegivel = (): void => {
+    const c = cena();
+    if (c) {
+      // The scene opens as "Ajustar" leaves it (owner request, 2026-12-30): most of the flow in sight, and the active step grows to be read.
+      zoom = Math.max(zoomQueCabe(c), palco.clientWidth < PALCO_ESTREITO_PX ? ZOOM_PISO_NO_CELULAR : ZOOM_MIN);
+      mostrarZoom();
+      avisarZoom(true);
+      return;
+    }
     const svg = [...palco.querySelectorAll<SVGSVGElement>('svg')].find((x) => !x.closest('.flow-erro'));
     if (!svg || !(palco.clientWidth > 0)) return;
     svg.removeAttribute('data-flow-base');
@@ -202,16 +242,17 @@ export function montarInteracao(palco: HTMLElement, opcoes: OpcoesDeInteracao): 
     expandir.textContent = t(valor ? 'flow.expandir.sair' : 'flow.expandir');
     expandir.setAttribute('aria-label', t(valor ? 'flow.expandir.sair.rotulo' : 'flow.expandir.rotulo'));
     expandir.setAttribute('aria-pressed', String(valor));
+    opcoes.aoExpandir?.(valor);
     if (valor)
       palco.focus(); // the stage owns the keyboard: Esc leaves the mode
     else expandir.focus();
   };
   const aoExpandirClicar = (): void => definirExpandido(!emTelaExpandida);
   expandir.addEventListener('click', aoExpandirClicar);
-  // Esc leaves the expanded screen. Only when the focus is inside the stage: the modal (a dialog outside it) keeps its own Esc.
+  // Esc leaves the expanded screen. Only when the focus is inside the stage or its bar: the modal (a dialog outside it) keeps its own Esc.
   const aoTeclarDoc = (ev: KeyboardEvent): void => {
     if (ev.key !== 'Escape' || !emTelaExpandida) return;
-    if (!palco.contains(doc.activeElement)) return;
+    if (!palco.contains(doc.activeElement) && !barra.contains(doc.activeElement)) return;
     ev.preventDefault();
     definirExpandido(false);
   };
@@ -356,7 +397,7 @@ export function montarInteracao(palco: HTMLElement, opcoes: OpcoesDeInteracao): 
     aplicarPerspectiva(perspectiva: string) {
       const texto = perspectiva === PERSPECTIVA_TEXTO;
       grupoZoom.hidden = texto; // a text flow has no svg to scale
-      ajuda.textContent = t(texto ? 'flow.gestures.help.texto' : 'flow.gestures.help');
+      ajuda.textContent = t(texto ? 'flow.gestures.help.texto' : perspectiva === '3d' ? 'flow.gestures.help.3d' : 'flow.gestures.help');
     },
     destruir() {
       palco.removeEventListener('pointerdown', aoApertar);

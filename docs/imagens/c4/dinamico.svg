@@ -1,0 +1,92 @@
+<svg viewBox="0 0 1200 660" xmlns="http://www.w3.org/2000/svg" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img">
+<title>Em uso do SEK (C4 dinâmico)</title>
+<rect width="1200" height="660" rx="14" fill="#0b1020"/>
+<defs>
+<marker id="a-person" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 10 5 0 10z" fill="#6fb1ff"/>
+</marker>
+<marker id="a-sek" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 10 5 0 10z" fill="#a99bff"/>
+</marker>
+<marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 10 5 0 10z" fill="#e58ac0"/>
+</marker>
+<marker id="a-ext" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 10 5 0 10z" fill="#94a0bd"/>
+</marker>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+<path d="M30 0H0V30" fill="none" stroke="#fff" stroke-opacity="0.03"/>
+</pattern>
+</defs>
+<rect width="1200" height="660" fill="url(#grid)"/>
+<line x1="112" x2="112" y1="74" y2="644" stroke="#6fb1ff" stroke-opacity="0.35" stroke-dasharray="4 6"/>
+<rect x="10" y="22" width="204" height="52" rx="12" fill="#111831" stroke="#6fb1ff" stroke-width="1.6"/>
+<text x="112" y="54" text-anchor="middle" font-size="16.5" font-weight="700" fill="#fff">Você</text>
+<line x1="356" x2="356" y1="74" y2="644" stroke="#94a0bd" stroke-opacity="0.35" stroke-dasharray="4 6"/>
+<rect x="254" y="22" width="204" height="52" rx="12" fill="#111831" stroke="#94a0bd" stroke-width="1.6"/>
+<text x="356" y="54" text-anchor="middle" font-size="16.5" font-weight="700" fill="#fff">Agente de código</text>
+<line x1="600" x2="600" y1="74" y2="644" stroke="#a99bff" stroke-opacity="0.35" stroke-dasharray="4 6"/>
+<rect x="498" y="22" width="204" height="52" rx="12" fill="#111831" stroke="#a99bff" stroke-width="1.6"/>
+<text x="600" y="54" text-anchor="middle" font-size="16.5" font-weight="700" fill="#fff">Plugin sek</text>
+<line x1="844" x2="844" y1="74" y2="644" stroke="#a99bff" stroke-opacity="0.35" stroke-dasharray="4 6"/>
+<rect x="742" y="22" width="204" height="52" rx="12" fill="#111831" stroke="#a99bff" stroke-width="1.6"/>
+<text x="844" y="54" text-anchor="middle" font-size="16.5" font-weight="700" fill="#fff">sek-mcp</text>
+<line x1="1088" x2="1088" y1="74" y2="644" stroke="#e58ac0" stroke-opacity="0.35" stroke-dasharray="4 6"/>
+<rect x="986" y="22" width="204" height="52" rx="12" fill="#111831" stroke="#e58ac0" stroke-width="1.6"/>
+<text x="1088" y="54" text-anchor="middle" font-size="16.5" font-weight="700" fill="#fff">Release no GitHub</text>
+<g opacity="1">
+<path d="M112 128H353" stroke="#6fb1ff" stroke-width="2" marker-end="url(#a-person)"/>
+<rect x="111.3" y="101" width="242.4" height="20" rx="5" fill="#0b1020"/>
+<text x="232.5" y="116" text-anchor="middle" font-size="14.5" font-weight="500" fill="#fff">“Dá pra exportar os relatórios?”</text>
+<circle cx="112" cy="128" r="4" fill="#6fb1ff"/>
+</g>
+<g opacity="1">
+<path d="M356 189H597" stroke="#94a0bd" stroke-width="2" marker-end="url(#a-ext)"/>
+<rect x="351.7" y="162" width="249.6" height="20" rx="5" fill="#0b1020"/>
+<text x="476.5" y="177" text-anchor="middle" font-size="14.5" font-weight="500" fill="#fff">pedido vago: skill clarify-demand</text>
+<circle cx="356" cy="189" r="4" fill="#94a0bd"/>
+</g>
+<g opacity="1">
+<path d="M356 250H841" stroke="#94a0bd" stroke-width="2" marker-end="url(#a-ext)"/>
+<rect x="516.9" y="223" width="163.20" height="20" rx="5" fill="#0b1020"/>
+<text x="598.5" y="238" text-anchor="middle" font-size="14.5" font-weight="500" fill="#fff">guide_demand: feature</text>
+<circle cx="356" cy="250" r="4" fill="#94a0bd"/>
+</g>
+<g opacity="1">
+<path d="M844 311H1085" stroke="#a99bff" stroke-width="2" marker-end="url(#a-sek)"/>
+<rect x="850.5" y="284" width="228" height="20" rx="5" fill="#0b1020"/>
+<text x="964.5" y="299" text-anchor="middle" font-size="14.5" font-weight="500" fill="#fff">na primeira vez, baixa o fluxo</text>
+<circle cx="844" cy="311" r="4" fill="#a99bff"/>
+</g>
+<g opacity="1">
+<path d="M844 372H359" stroke="#a99bff" stroke-width="2" marker-end="url(#a-sek)" stroke-dasharray="7 5"/>
+<rect x="469.5" y="345" width="264" height="20" rx="5" fill="#0b1020"/>
+<text x="601.5" y="360" text-anchor="middle" font-size="14.5" font-weight="500" fill="#fff">passos, perguntas-chave e artefatos</text>
+<circle cx="844" cy="372" r="4" fill="#a99bff"/>
+</g>
+<g opacity="1">
+<path d="M356 433H115" stroke="#94a0bd" stroke-width="2" marker-end="url(#a-ext)" stroke-dasharray="7 5"/>
+<rect x="96.29" y="406" width="278.40" height="20" rx="5" fill="#0b1020"/>
+<text x="235.5" y="421" text-anchor="middle" font-size="14.5" font-weight="500" fill="#fff">critérios de aceite e até 3 perguntas</text>
+<circle cx="356" cy="433" r="4" fill="#94a0bd"/>
+</g>
+<g opacity="1">
+<rect x="10" y="460" width="448" height="52" rx="12" fill="#e58ac0" fill-opacity="0.13" stroke="#e58ac0" stroke-opacity="0.6"/>
+<path d="M112 494H353" stroke="#e58ac0" stroke-width="2" marker-end="url(#a-data)"/>
+<rect x="147.3" y="467" width="170.4" height="20" rx="5" fill="#241a35"/>
+<text x="232.5" y="482" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">você responde e aprova</text>
+<path d="M112 483l11 11-11 11-11-11z" fill="#fff"/>
+</g>
+<g opacity="1">
+<path d="M356 555H597" stroke="#94a0bd" stroke-width="2" marker-end="url(#a-ext)"/>
+<rect x="355.3" y="528" width="242.4" height="20" rx="5" fill="#0b1020"/>
+<text x="476.5" y="543" text-anchor="middle" font-size="14.5" font-weight="500" fill="#fff">demanda pronta: skill run-demand</text>
+<circle cx="356" cy="555" r="4" fill="#94a0bd"/>
+</g>
+<g opacity="1">
+<path d="M356 616H115" stroke="#94a0bd" stroke-width="2" marker-end="url(#a-ext)" stroke-dasharray="7 5"/>
+<rect x="81.9" y="589" width="307.2" height="20" rx="5" fill="#0b1020"/>
+<text x="235.5" y="604" text-anchor="middle" font-size="14.5" font-weight="500" fill="#fff">um passo por vez, com parada nas decisões</text>
+<circle cx="356" cy="616" r="4" fill="#94a0bd"/>
+</g>
+</svg>

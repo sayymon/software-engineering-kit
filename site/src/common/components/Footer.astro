@@ -11,7 +11,7 @@ const { locale, base, t } = Astro.props;
 <footer class="site-footer">
   <div class="inner">
     <p>{t('footer.license')}</p>
-    <p><a href={`${base}/${locale}/fundamentals/licenses/`}>{t('footer.licenseLink')}</a></p>
+    <p><a href={`${base}/${locale}/fundamentals/licenses/`}>{t('footer.licenseLink')}</a> · <a href={`${base}/${locale}/glossario/`}>{t('glossario.titulo')}</a></p>
     <p>
       <button type="button" class="visual-switch" id="visual-switch" data-glass={t('visual.glass')} data-classic={t('visual.classic')} data-label={t('visual.label')}></button>
     </p>

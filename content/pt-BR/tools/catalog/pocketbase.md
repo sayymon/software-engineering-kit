@@ -27,7 +27,7 @@ linguagens:
   - go
   - javascript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -62,7 +62,7 @@ Backend em um único arquivo Go com SQLite, auth e API.
 ## Compatibilidade e Plataformas
 - **Plataformas:** self-hosted, linux, macos, windows, api
 - **Linguagens:** go, javascript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas
