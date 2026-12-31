@@ -53,9 +53,7 @@ export interface PedidoDeRender {
 }
 
 export type ResultadoDoPedido =
-  | { estado: 'aplicado' | 'cache'; duracaoMs: number }
-  | { estado: 'obsoleto' }
-  | { estado: 'falhou'; erro: unknown; limite: boolean };
+  { estado: 'aplicado' | 'cache'; duracaoMs: number } | { estado: 'obsoleto' } | { estado: 'falhou'; erro: unknown; limite: boolean };
 
 export interface OpcoesDaExpansao {
   /** Container of the Diagrama: receives `aria-busy`, the status element and the error panel. */
