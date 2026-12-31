@@ -889,7 +889,7 @@ tecnicas:
     - "Confira se o código vulnerável é chamado pelo sistema"
     - "Registre os cinco fatores na classificação, para a decisão poder ser revista"
     resultado_esperado: "Fila em que a primeira posição é a falha com mais chance de causar dano aqui, e não a de maior nota."
-    fonte_ids: [first_epss]
+    fonte_ids: [first_epss, gitlab_vulnerability_sla]
     status: rascunho
     exemplo: "Falha A: nota 9,1, código nunca chamado, chance de 0,2%. Falha B: nota 7,5, em endpoint público e já explorada. A B vem primeiro."
   - id: tec_requisitos_de_seguranca_verificaveis
@@ -902,7 +902,7 @@ tecnicas:
     - "Copiar o padrão inteiro para a spec, sem escolher o que se aplica"
     como_aplicar:
     - "Liste o que a entrega expõe e que dado ela toca"
-    - "Escolha no padrão de verificação os itens que se aplicam, no nível que o risco pede"
+    - "Escolha no padrão de verificação os itens que se aplicam: o nível básico em toda feature, e o intermediário quando ela mexe em autenticação, autorização ou dado sensível"
     - "Escreva cada um com a condição, o comportamento esperado e a prova"
     - "Ligue a prova a um teste automatizado ou a um item da revisão"
     resultado_esperado: "Requisitos numerados na spec, cada um com a sua prova."

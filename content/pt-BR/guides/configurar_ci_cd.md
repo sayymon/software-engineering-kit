@@ -376,7 +376,7 @@ padroes:
 categorias:
   - "[[ci_cd_deploy|CI-CD e deploy]]"
   - "[[containers_orquestracao|Containers e orquestração]]"
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
   - "[[infraestrutura_como_codigo|Infraestrutura como código]]"
 aliases:
   - Como configurar CI/CD

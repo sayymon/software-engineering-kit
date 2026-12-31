@@ -9,7 +9,11 @@ empresa: "[[veracode_inc|Veracode Inc]]"
 aliases:
   - Veracode
 categorias:
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
+  - "[[teste_dinamico_de_seguranca|Teste dinâmico de segurança (DAST)]]"
+  - "[[sca_resposta_cve|SCA e resposta a CVE]]"
+  - "[[varredura_de_infraestrutura|Varredura de infraestrutura como código]]"
+  - "[[deteccao_de_segredos|Detecção de segredos vazados]]"
 funcionalidades: []
 casosDeUso:
   - "[[sustentar_sistemas_financeiros_em_escala|Sustentar sistemas financeiros em escala]]"
@@ -63,7 +67,7 @@ destaques:
 - **Tipos:** UTILITARIO, SAAS
 - **Empresa/Fabricante:** [[veracode_inc|Veracode Inc]]
 - **Website:** https://www.veracode.com
-- **Categorias:** [[seguranca_codigo|Segurança de código]]
+- **Categorias:** [[seguranca_codigo|Análise estática de segurança (SAST)]], [[teste_dinamico_de_seguranca|Teste dinâmico de segurança (DAST)]], [[sca_resposta_cve|SCA e resposta a CVE]], [[varredura_de_infraestrutura|Varredura de infraestrutura como código]], [[deteccao_de_segredos|Detecção de segredos vazados]]
 - **Modelo de contratação:** enterprise
 - **Preço (USD):** não verificado (página oficial: https://www.veracode.com/pricing)
 - **Data de verificação:** 2026-11-21
@@ -71,7 +75,7 @@ destaques:
 ## Descrição
 Plataforma corporativa de AppSec com [[sast_dast_sca|SAST, DAST e SCA]].
 ## Quando Utilizar
-- Referência da faixa qualidade máxima em [[seguranca_codigo|Segurança de código]].
+- Referência da faixa qualidade máxima em [[seguranca_codigo|Análise estática de segurança (SAST)]].
 - Escolha quando a qualidade, a escala ou o suporte máximos justificam o custo.
 ### Quando NÃO utilizar
 - Quando o orçamento é restrito e as faixas mais baratas já resolvem o problema.
@@ -96,5 +100,5 @@ Plataforma corporativa de AppSec com [[sast_dast_sca|SAST, DAST e SCA]].
 - **Fonte:** não verificado
 ## Relacionamentos
 - **Empresa:** [[veracode_inc|Veracode Inc]]
-- **Categorias:** [[seguranca_codigo|Segurança de código]]
+- **Categorias:** [[seguranca_codigo|Análise estática de segurança (SAST)]]
 - **Mapa:** [[hub_tools|Mapa de Ferramentas de Engenharia]]

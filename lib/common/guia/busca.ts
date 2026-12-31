@@ -55,7 +55,7 @@ export const ASSUNTOS: readonly Assunto[] = [
     termos: /observabilidade|monitora/,
   },
   { id: 'testes', nome: 'testes', fala: /\btestes?\b/, categorias: ['frameworks_testes', 'testes_qa'], termos: /\bteste/ },
-  { id: 'seguranca', nome: 'segurança', fala: /seguranca|vulnerab|appsec/, categorias: ['seguranca_codigo', 'seguranca_nuvem'], termos: /seguranca|vulnerab/ },
+  { id: 'seguranca', nome: 'segurança', fala: /seguranca|vulnerab|appsec/, categorias: ['seguranca_codigo', 'sca_resposta_cve', 'deteccao_de_segredos', 'teste_dinamico_de_seguranca', 'cadeia_de_suprimentos_sbom', 'varredura_de_infraestrutura', 'deteccao_em_execucao', 'firewall_de_aplicacao_web', 'seguranca_nuvem'], termos: /seguranca|vulnerab/ },
   {
     id: 'nuvem',
     nome: 'nuvem',

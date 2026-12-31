@@ -1734,6 +1734,17 @@ fontes:
     papel_no_kit: citada
     status_revisao: revisada
     proxima_revisao: 2027-12-29
+  - id: gitlab_vulnerability_sla
+    tipo: artigo
+    titulo: "Vulnerability management: remediation SLAs"
+    publicador: "GitLab"
+    link: https://handbook.gitlab.com/handbook/security/product-security/vulnerability-management/sla/
+    consultado_em: 2026-12-30
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2027-12-30
   - id: hashicorp_drift
     tipo: artigo
     titulo: "Manage resource drift"

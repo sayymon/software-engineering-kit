@@ -1830,7 +1830,7 @@
     "id": "checkov",
     "nome": "Checkov",
     "categorias": [
-      "Segurança de código"
+      "Varredura de infraestrutura como código"
     ],
     "empresa": "Prisma Cloud",
     "url": "https://www.checkov.io/",
@@ -1858,7 +1858,7 @@
     "id": "codeql",
     "nome": "CodeQL",
     "categorias": [
-      "Segurança de código"
+      "Análise estática de segurança (SAST)"
     ],
     "empresa": "GitHub",
     "url": "https://codeql.github.com/",
@@ -1886,7 +1886,7 @@
     "id": "owasp-zap",
     "nome": "OWASP ZAP",
     "categorias": [
-      "Segurança de código"
+      "Teste dinâmico de segurança (DAST)"
     ],
     "empresa": "OWASP",
     "url": "https://www.zaproxy.org/",
@@ -1914,7 +1914,7 @@
     "id": "sonarcloud",
     "nome": "SonarCloud",
     "categorias": [
-      "Segurança de código"
+      "Análise estática de segurança (SAST)"
     ],
     "empresa": "SonarSource",
     "url": "https://www.sonarsource.com/products/sonarcloud/",
@@ -1940,7 +1940,7 @@
     "id": "cosign",
     "nome": "Cosign",
     "categorias": [
-      "Segurança de código"
+      "Cadeia de suprimentos e SBOM"
     ],
     "empresa": "Sigstore",
     "url": "https://github.com/sigstore/cosign",
@@ -1968,7 +1968,7 @@
     "id": "bandit",
     "nome": "Bandit",
     "categorias": [
-      "Segurança de código"
+      "Análise estática de segurança (SAST)"
     ],
     "empresa": "PyCQA",
     "url": "https://bandit.readthedocs.io/",
@@ -1996,7 +1996,8 @@
     "id": "dependency-track",
     "nome": "Dependency-Track",
     "categorias": [
-      "Segurança de código"
+      "Cadeia de suprimentos e SBOM",
+      "SCA e resposta a CVE"
     ],
     "empresa": "OWASP",
     "url": "https://dependencytrack.org/",
@@ -2034,7 +2035,6 @@
     "id": "detect-secrets",
     "nome": "detect-secrets",
     "categorias": [
-      "Segurança de código",
       "Detecção de segredos vazados"
     ],
     "empresa": "Yelp",
@@ -2132,7 +2132,8 @@
     "id": "falco",
     "nome": "Falco",
     "categorias": [
-      "Containers e orquestração"
+      "Containers e orquestração",
+      "Detecção em execução"
     ],
     "empresa": "CNCF",
     "url": "https://falco.org/",

@@ -30,7 +30,7 @@ aliases:
 dominio: software
 subdominio: Infraestrutura e entrega
 linguagens:
-  - yaml
+  - agnostica
 slots:
   - id: ci
     papel: Pipeline que testa, gera e assina o artefato

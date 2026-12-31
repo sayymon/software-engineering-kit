@@ -17,7 +17,7 @@ categorias:
   - "[[autenticacao_identidade|Autenticação e identidade]]"
   - "[[observabilidade_apm|Observabilidade e APM]]"
   - "[[pagamentos|Pagamentos]]"
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
   - "[[infraestrutura_como_codigo|Infraestrutura como código]]"
 criteriosDesempate:
   - custo
@@ -82,7 +82,7 @@ Operar produto financeiro com consistência de dados, identidade segura, observa
 - [[autenticacao_identidade|Autenticação e identidade]] - login e autorização
 - [[observabilidade_apm|Observabilidade e APM]] - detecção rápida de falhas
 - [[pagamentos|Pagamentos]] - movimentação de valores
-- [[seguranca_codigo|Segurança de código]] - reduzir vulnerabilidades
+- [[seguranca_codigo|Análise estática de segurança (SAST)]] - reduzir vulnerabilidades
 - [[infraestrutura_como_codigo|Infraestrutura como código]] - ambientes auditáveis
 ## Critérios de desempate
 - **custo:** menor gasto total (assinatura, tokens, tempo)
