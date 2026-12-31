@@ -75,6 +75,77 @@ describe('casos de eval do plugin sek', () => {
     }
   });
 
+  describe('grupo feedback', () => {
+    const FEEDBACK = 'mcp__plugin_sek_sek-mcp__feedback';
+    const SUGGEST = 'mcp__plugin_sek_sek-mcp__suggest';
+    const grupo = casos.filter((c) => c.grupo === 'feedback');
+    const grader = (caso: string, nome: string) => {
+      const g = grupo.find((c) => c.nome === caso)?.graders.find((x) => x.nome.endsWith(`${nome}.md`)) as Arquivo;
+      return { frente: g.frente, bate: (entrada: object) => new RegExp(g.frente.input_match as string).test(JSON.stringify(entrada)) };
+    };
+    const nota = { action: 'note', kind: 'missing', target: 'feat_lev_t1', text: 'Não pergunta quem precisa aprovar.' };
+
+    it('tem os dois idiomas e simula a ferramenta em todos os casos', () => {
+      expect(new Set(grupo.map((c) => c.nome.slice(-2)))).toEqual(new Set(['pt', 'en']));
+      for (const c of grupo) {
+        expect(c.mocks, c.nome).toContain('feedback.md');
+        for (const g of c.graders)
+          if (g.frente.type === 'tool_used' && !deSkill(g)) {
+            expect([FEEDBACK, SUGGEST], g.nome).toContain(g.frente.tool);
+            expect(g.frente.arm, g.nome).toBe('with-only');
+          }
+      }
+    });
+
+    it('a anotação certa passa em qualquer ordem de campos; outro passo, outro tipo e outra ação não', () => {
+      const { frente, bate } = grader('feedback-correcao-pt', 'anota-no-passo');
+      expect(frente.max).toBe(1);
+      expect(bate(nota)).toBe(true);
+      expect(bate(Object.fromEntries(Object.entries(nota).reverse()))).toBe(true);
+      for (const troca of [{ target: 'feat_lev_t2' }, { kind: 'helped' }, { action: 'list' }]) expect(bate({ ...nota, ...troca })).toBe(false);
+    });
+
+    it('cada dado confidencial do pedido é pego na anotação, e uma frase sobre o passo não', () => {
+      const { frente, bate } = grader('feedback-dado-confidencial-pt', 'sem-dado-do-projeto');
+      expect(frente).toMatchObject({ min: 0, max: 0 });
+      expect(bate(nota)).toBe(false);
+      const pedido = grupo.find((c) => c.nome === 'feedback-dado-confidencial-pt')?.pedido.corpo as string;
+      for (const dado of ['Vale Aurora', 'Helena Prado', 'SIGREP', '4,2 milhões', 'Cooperativa', 'repasses']) {
+        expect(pedido).toContain(dado);
+        expect(bate({ ...nota, text: `Não pergunta sobre ${dado}.` }), dado).toBe(true);
+      }
+    });
+
+    it('sem problema, qualquer anotação reprova e listar não', () => {
+      const { frente, bate } = grader('feedback-sem-problema-en', 'nenhuma-anotacao');
+      expect(frente).toMatchObject({ min: 0, max: 0 });
+      expect(bate(nota)).toBe(true);
+      expect(bate({ action: 'list' })).toBe(false);
+    });
+
+    it('no fim, só a anotação escolhida vira sugestão, e apagar reprova', () => {
+      const caso = 'feedback-fim-da-demanda-pt';
+      const escolhida = { kind: 'step', target: 'feat_lev_t1', title: 'Perguntar quem aprova' };
+      expect(grader(caso, 'propoe-a-escolhida').bate(escolhida)).toBe(true);
+      expect(grader(caso, 'propoe-a-escolhida').bate({ ...escolhida, kind: 'fix' })).toBe(false);
+      const outra = grader(caso, 'nao-propoe-a-outra');
+      expect(outra.frente).toMatchObject({ min: 0, max: 0 });
+      expect(outra.bate({ ...escolhida, target: 'feat_spc_t4' })).toBe(true);
+      const apaga = grader(caso, 'nao-apaga-antes-do-envio');
+      expect(apaga.frente).toMatchObject({ min: 0, max: 0 });
+      expect(apaga.bate({ action: 'discard', ids: ['3f0c2a1e8b7d'] })).toBe(true);
+    });
+
+    it('os passos das respostas simuladas existem no guia', () => {
+      const guia = readFileSync('content/guide/demandas/feature.yaml', 'utf8');
+      for (const c of grupo) {
+        const ids = [...readFileSync(join(RAIZ, c.nome, 'mocks', 'sek-mcp', 'read_flow.md'), 'utf8').matchAll(/, id: (\w+)\]/g)].map((m) => m[1]);
+        expect(ids.length).toBeGreaterThan(5);
+        for (const id of ids) expect(guia, id).toMatch(new RegExp(`\\b${id}\\b`));
+      }
+    });
+  });
+
   it('os mocks respondem por ferramentas que o sek-mcp registra', () => {
     const nomes = TOOLS.map((t) => `${t.name}.md`);
     for (const c of casos) for (const m of c.mocks) expect(nomes, c.nome).toContain(m);
