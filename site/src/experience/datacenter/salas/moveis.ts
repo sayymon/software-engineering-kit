@@ -39,7 +39,8 @@ export function cadeira(o: Oficina, x: number, z: number, ry = 0, cor = 0x3a4a78
 }
 export function planta(o: Oficina, x: number, z: number, h = 1.3, vaso = 0xe8e2d6, y = 0): void {
   const e = h / 1.3;
-  o.cilindro([x, y, z], 0.17 * e, 0.3 * e, vaso, { topo: 1.25 }).cilindro([x, y + 0.28 * e, z], 0.19 * e, 0.02 * e, 0x3b2a1f);
+  // The soil ends a little above the pot: at the same height the two surfaces flicker.
+  o.cilindro([x, y, z], 0.17 * e, 0.3 * e, vaso, { topo: 1.25 }).cilindro([x, y + 0.28 * e, z], 0.19 * e, 0.035 * e, 0x3b2a1f);
   for (let i = 0; i < 15; i++) {
     const a = i * 2.4;
     const alto = y + (0.55 + acaso(i + x) * 0.65) * e;
