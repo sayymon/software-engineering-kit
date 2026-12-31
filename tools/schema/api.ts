@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { CatalogoApiSchema, CategoriasApiSchema, FacetasApiSchema, ModelosApiSchema } from '@lib/catalog/api';
 import { GraphApiSchema, IndexApiSchema } from '@lib/common/api';
+import { SalaSchema } from '@lib/experience/datacenter/payload';
 import { FatosSchema } from '@lib/experience/ecosystem/fatos';
 import { PayloadSchema, ShardSchema } from '@lib/experience/ecosystem/payload';
 import { ModeloDeGrafo } from '@lib/flows';
@@ -39,6 +40,7 @@ export const ENDPOINTS_DA_API: readonly EndpointDaApi[] = [
   { nome: 'ecossistema', versao: 1, caminho: 'ecossistema/index.json', schema: PayloadSchema },
   { nome: 'ecossistema-detalhe', versao: 1, caminho: 'ecossistema/detalhe/*.json', schema: ShardSchema },
   { nome: 'ecossistema-fatos', versao: 1, caminho: 'ecossistema/fatos/*.json', schema: FatosSchema },
+  { nome: 'datacenter', versao: 1, caminho: 'datacenter/*.json', schema: SalaSchema },
 ];
 
 /** `flows/*.json` -> /^flows\/[^/]+\.json$/: every regex metacharacter of the path is escaped, and `*` is one segment. */
