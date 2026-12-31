@@ -151,6 +151,7 @@ export const ia: Tema = {
       .aro([0, 0.23, 2.4], 1.2, 0.022, ROXO, { m: 'luz', rx: Math.PI / 2 })
       .cilindro([0, 0.22, 2.4], 0.62, 0.3, 0x2a2548, { m: 'metal', topo: 0.75, lados: 36 });
     o.feixe([0, 3.9, 2.4], 1.15, 3.4, ROXO).feixe([0, 0.5, 2.4], 0.9, 1.6, 0x6fd3ff, { rx: Math.PI });
+    o.segredo([0, 2, 2.4], 0.8);
     o.vivo(
       [0, 2, 2.4],
       0,

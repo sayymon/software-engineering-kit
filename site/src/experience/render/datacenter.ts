@@ -11,8 +11,6 @@ import { type Html, html } from '../../common/render/html';
 import { descricaoDaNota } from '../../common/render/seo';
 import type { Ctx } from '../../common/render/util';
 
-export const DATACENTER_SLUG = 'datacenter';
-
 const cache = new WeakMap<object, Sala[]>();
 
 /** Rooms of a locale. `pt` is the pt-BR index: the group that names the room and the rows of the tables are in Portuguese. */

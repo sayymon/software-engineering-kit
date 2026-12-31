@@ -2,17 +2,13 @@
 // First person view of the data center. The only entry to three.js of the page, loaded on demand. The camera walks at eye height by
 // the route of lib/experience/datacenter/planta; the bot goes ahead showing the way.
 import {
-  BoxGeometry,
   CanvasTexture,
   CatmullRomCurve3,
   Color,
-  EdgesGeometry,
   Fog,
   Group,
   HalfFloatType,
   HemisphereLight,
-  LineBasicMaterial,
-  LineSegments,
   Mesh,
   MeshBasicMaterial,
   NeutralToneMapping,
@@ -126,10 +122,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
   chao.rotation.x = -Math.PI / 2;
   cena.add(chao);
 
-  // Outline of what is under the pointer, and the front of the rack with the names of the items.
-  const contorno = new LineSegments(new EdgesGeometry(new BoxGeometry(1, 1, 1)), new LineBasicMaterial({ color: new Color(2, 2, 2) }));
-  contorno.visible = false;
-  cena.add(contorno);
+  // Front of the rack with the names of the items.
   const frente = new Group();
   frente.visible = false;
   cena.add(frente);
@@ -175,7 +168,8 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
   let atual: { p: Passo; t: number } | undefined;
   let andava = false;
   let celulasDoRack: Celula[] = [];
-  let aceso: string | undefined;
+  /** Neural networks of the place: secret passages to the 3D map of the kit. */
+  let segredos: Object3D[] = [];
   let parado = false;
   let anima = true;
   let visivel = true;
@@ -202,8 +196,12 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     cena.environmentIntensity = 0.26 * novo.claridade;
     minha.intensity = 5 * novo.claridade;
     adiante.color.set(novo.cor).lerp(new Color(0xffffff), 0.55);
-    (contorno.material as LineBasicMaterial).color.set(novo.cor).multiplyScalar(1.6);
-    contorno.visible = false;
+    segredos = [];
+    for (const parte of novo.grupo.children)
+      if (parte.name !== 'espelho')
+        parte.traverse((o) => {
+          if (o.userData.segredo) segredos.push(o);
+        });
   }
   function irAoPredio(portas: readonly Destino[]): Predio {
     if (salao) {
@@ -667,49 +665,52 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
   // ---- pointer: drag looks around, click goes ----
   const raio = new Raycaster();
   const ponteiro = new Vector2();
-  function sob(e: PointerEvent): { tipo: 'porta' | 'rack' | 'item' | 'chao'; id: string; nome: string; z?: number } | undefined {
+  interface Alvo {
+    tipo: 'porta' | 'rack' | 'item' | 'chao' | 'bot' | 'segredo';
+    id: string;
+    nome: string;
+    z?: number;
+  }
+  /** What is under the pointer: the nearest of the bot, a drawer, a door or rack, and a neural network that nothing hides. */
+  function sob(e: PointerEvent): Alvo | undefined {
     if (!estado) return;
     const r = canvas.getBoundingClientRect();
     ponteiro.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     raio.setFromCamera(ponteiro, camera);
+    let longe = Infinity;
+    let achado: Alvo | undefined;
+    const vale = (d: number, a: Alvo): void => {
+      if (d < longe) [longe, achado] = [d, a];
+    };
+    const noBot = raio.intersectObject(robo.corpo);
+    if (noBot[0])
+      vale(noBot[0].distance, noBot.some((t) => t.object === robo.antena) ? { tipo: 'segredo', id: '', nome: '' } : { tipo: 'bot', id: '', nome: saida.bot });
     if (frente.visible && estado.nivel === 'sala' && estado.unidades) {
       const t = raio.intersectObject(folha)[0];
       if (t?.uv) {
         const x = (t.uv.x - 0.5) * FRENTE.largura;
         const y = FRENTE.base + t.uv.y * FRENTE.altura;
-        const n = celulasDoRack.findIndex((c) => Math.abs(c.x - x) <= c.largura / 2 && Math.abs(c.y - y) <= c.altura / 2);
-        const u = estado.unidades[n];
-        if (u) return { tipo: 'item', ...u };
+        const u = estado.unidades[celulasDoRack.findIndex((c) => Math.abs(c.x - x) <= c.largura / 2 && Math.abs(c.y - y) <= c.altura / 2)];
+        // The drawers are inside the target of their rack, so they count as a little nearer.
+        if (u) vale(t.distance - 0.6, { tipo: 'item', ...u });
       }
     }
-    const achado = raio.intersectObjects(lugar?.alvos ?? [], false)[0];
-    if (achado) {
-      const id = achado.object.userData.id as string;
+    const caixa = raio.intersectObjects(lugar?.alvos ?? [], false)[0];
+    if (caixa) {
+      const id = caixa.object.userData.id as string;
       const d = (salao && estado.nivel === 'sala' ? estado.racks : estado.portas).find((x) => x.id === id);
-      if (d) return { tipo: salao ? 'rack' : 'porta', id, nome: d.nome };
+      if (d) vale(caixa.distance, { tipo: salao ? 'rack' : 'porta', id, nome: d.nome });
     }
+    const rede = raio.intersectObjects(segredos, false)[0];
+    if (rede && rede.distance < longe) {
+      const partes = lugar!.grupo.children.filter((x) => x.name !== 'espelho' && !lugar!.alvos.includes(x as Mesh));
+      const primeiro = raio.intersectObjects(partes).find((t) => !t.object.userData.passa);
+      if (primeiro?.object.userData.segredo) vale(rede.distance, { tipo: 'segredo', id: '', nome: '' });
+    }
+    if (achado) return achado;
     // A click on the floor of the hall walks there.
     const { origin, direction } = raio.ray;
     if (salao && direction.y < -0.05) return { tipo: 'chao', id: '', nome: '', z: origin.z - (origin.y / direction.y) * direction.z };
-  }
-  function realcar(id: string | undefined): void {
-    if (id === aceso) return;
-    aceso = id;
-    const a = lugar?.alvos.find((x) => x.userData.id === id);
-    const n = estado?.nivel === 'sala' && frente.visible ? (estado.unidades?.findIndex((u) => u.id === id) ?? -1) : -1;
-    const cel = celulasDoRack[n];
-    contorno.visible = !!(a || cel);
-    if (cel) {
-      contorno.position.set(cel.x, cel.y, 0.08).applyMatrix4(frente.matrixWorld);
-      contorno.quaternion.copy(frente.quaternion);
-      contorno.scale.set(cel.largura, cel.altura, 0.02);
-    } else if (a) {
-      contorno.position.copy(a.position);
-      contorno.quaternion.identity();
-      const t = (a.geometry as BoxGeometry).parameters;
-      contorno.scale.set(t.width + 0.04, t.height + 0.02, t.depth + 0.04);
-    }
-    pedir();
   }
   let arrasto: { x: number; y: number; giro: number; sobe: number; moveu: boolean } | undefined;
   canvas.addEventListener('pointerdown', (e) => {
@@ -731,12 +732,11 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     const a = sob(e);
     const r = canvas.getBoundingClientRect();
     canvas.style.cursor = a ? 'pointer' : 'grab';
+    host.dataset.sob = a?.tipo ?? '';
     saida.apontar(a?.nome || undefined, e.clientX - r.left, e.clientY - r.top);
-    realcar(a?.id || undefined);
   });
   canvas.addEventListener('pointerleave', () => {
     saida.apontar(undefined, 0, 0);
-    realcar(undefined);
   });
   const soltou = (e: PointerEvent): void => {
     const a = arrasto;
@@ -793,7 +793,6 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
 
   return {
     mostrar,
-    realcar,
     pular,
     andar: (n) => passo(eu.z - n * 4.2),
     passear: () => passo(-1000, 2.1),
@@ -829,9 +828,9 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
       robo.soltar();
       telas.soltar();
       for (const m of Object.values(materiais)) m.dispose();
-      const soltos: Object3D[] = [chao, folha, gaveta, contorno];
+      const soltos: Object3D[] = [chao, folha, gaveta];
       for (const x of soltos)
-        if (x instanceof Mesh || x instanceof LineSegments) {
+        if (x instanceof Mesh) {
           x.geometry.dispose();
           const m = x.material as MeshBasicMaterial;
           m.map?.dispose();

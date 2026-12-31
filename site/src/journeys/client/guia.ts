@@ -36,7 +36,7 @@ const PEDIDO: Partial<Record<Intencao, string>> = {
 const AREAS = [
   ['fluxos', 'flows'],
   ['jornadas', 'journeys'],
-  ['catalogo', 'catalog'],
+  ['catalogo', 'datacenter'],
   ['ecossistema', 'ecossistema'],
   ['busca', 'search'],
 ] as const;

@@ -48,6 +48,7 @@ Já é útil sozinha: a página funciona sem WebGL.
 - [x] 4.1 Laboratório de IA, com as cinco alas. _Requirement 3_
 - [x] 4.2 Aprendizagem, Servidores, Redes e Nuvem. _Requirement 3_
 - [x] 4.3 Cofre, Estúdio e Bancada (decisão 2). _Requirement 3_
+- [x] 4.4 Entrada do Catálogo e dos botões 3D, conversa pelo clique no bot e passagens para o Ecossistema. _Decisão 10_
 
 ### Fase 5: fechamento
 

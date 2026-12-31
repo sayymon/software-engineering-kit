@@ -115,10 +115,18 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
     cena?.humor(humor, Math.min(4, 0.6 + texto.length * 0.035));
   };
   const nomeDaSala = (s: SalaId): string => estado?.portas.find((p) => p.id === s)?.nome ?? s;
-  const assistente = () =>
-    chip(t('dc.ui.assistente'), () => {
-      document.querySelector<HTMLButtonElement>('.guia__abrir')?.click();
-    });
+  const assistente = () => chip(t('dc.ui.assistente'), () => void abrirAssistente());
+  /** The panel of the SEK AI Bot is outside the stage, so full screen ends first. */
+  async function abrirAssistente(): Promise<void> {
+    if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+    const abrir = document.querySelector<HTMLButtonElement>('.guia__abrir');
+    if (abrir?.getAttribute('aria-expanded') !== 'true') abrir?.click();
+  }
+  /** Easter egg: the antenna of the bot and the neural networks lead to the 3D map of the whole kit. */
+  function abrirPassagem(): void {
+    dizer(t('dc.ui.segredo'), 'surpreso');
+    window.setTimeout(() => location.assign(`${host.dataset.base}/${host.dataset.locale}/ecossistema/`), 1100);
+  }
 
   async function perguntar(texto: string): Promise<void> {
     pararVisita();
@@ -246,10 +254,13 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
     try {
       const { criarCena } = await import('./renderer-3d');
       cena = criarCena(tela, porId('dc-veu'), {
+        bot: t('dc.ui.assistente'),
         perdeu: () => semCena(),
         escolher(tipo, id) {
           pararVisita();
-          if (tipo === 'porta') irPelaCena({ sala: id as SalaId });
+          if (tipo === 'bot') void abrirAssistente();
+          else if (tipo === 'segredo') abrirPassagem();
+          else if (tipo === 'porta') irPelaCena({ sala: id as SalaId });
           else if (estado?.nivel === 'sala') irPelaCena(tipo === 'rack' ? { sala: estado.sala, rack: id } : { sala: estado.sala, rack: estado.rack, item: id });
         },
         apontar(nome, x, y) {
@@ -318,14 +329,6 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
   document.addEventListener('fullscreenchange', () => {
     cheia.textContent = t(document.fullscreenElement ? 'dc.ui.sairDaTelaCheia' : 'dc.ui.telaCheia');
   });
-  // A card with the pointer or the focus lights its rack, door or drawer.
-  const acender = (e: Event) => {
-    const c = (e.target as HTMLElement).closest<HTMLElement>('[data-rack], [data-porta], [data-item]');
-    if (c) cena?.realcar(c.dataset.rack ?? c.dataset.porta ?? c.dataset.item);
-  };
-  host.addEventListener('focusin', acender);
-  host.addEventListener('pointerover', acender);
-
   return {
     mostrar(novo: Estado): void {
       const outraSala = novo.nivel === 'sala' && !!estado && !(estado.nivel === 'sala' && estado.sala === novo.sala);

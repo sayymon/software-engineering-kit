@@ -238,6 +238,18 @@ export class Oficina {
     return this;
   }
 
+  /** Secret passage around a piece that is not a screen: a ball that is never drawn, only clicked. */
+  segredo(em: V3, raio: number): this {
+    const bola = new Mesh(new SphereGeometry(raio, 12, 8), this.materiais.fosco);
+    bola.visible = false;
+    bola.userData.segredo = true;
+    const fora = new Group();
+    fora.applyMatrix4(this.base.clone().multiply(new Matrix4().setPosition(...em)));
+    fora.add(bola);
+    this.grupos.push(fora);
+    return this;
+  }
+
   construir(): Group {
     const grupo = new Group();
     for (const [chave, p] of this.pilhas) {
@@ -252,6 +264,8 @@ export class Oficina {
       if (chave === 'chao') malha.renderOrder = 1;
       if (chave === 'vidro' || chave === 'feixe') malha.renderOrder = 2;
       malha.userData.chao = chave === 'chao';
+      malha.userData.segredo = chave === 'cerebro' || chave === 'rede';
+      malha.userData.passa = chave === 'chao' || chave === 'vidro' || chave === 'feixe';
       grupo.add(malha);
     }
     if (this.grupos.length) grupo.add(...this.grupos);

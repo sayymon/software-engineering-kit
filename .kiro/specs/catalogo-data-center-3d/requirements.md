@@ -59,7 +59,7 @@ Cofre, Estúdio e Bancada não estavam na ideia original. O dono as aprovou (dec
 - WHEN a pessoa escolhe um rack, THE página SHALL mostrar a categoria com a descrição e os itens dela.
 - WHEN a pessoa escolhe um item, THE página SHALL mostrar o resumo e o link da nota.
 - THE página SHALL oferecer "Ver na lista", que abre o catálogo atual já filtrado pela categoria ou pelo tipo.
-- THE catálogo em lista SHALL NOT ter atalho para o data center (decisão 8).
+- THE página do catálogo em lista SHALL NOT ter atalho próprio para o data center (decisão 8). O menu e os botões 3D levam a ele (decisão 10).
 - THE câmera SHALL ir sozinha ao destino escolhido. A pessoa SHALL NOT precisar andar com teclas nem mirar para chegar a um item.
 
 ### 2. SEK Bot como guia
@@ -137,6 +137,8 @@ Cofre, Estúdio e Bancada não estavam na ideia original. O dono as aprovou (dec
 8. **O catálogo em lista não tem atalho para o data center** (2026-12-31). A lista segue como o catálogo original, e o data center passa a ser a experiência em 3D. O "Ver na lista" do data center continua.
 
 9. **O data center é uma visita em primeira pessoa** (2026-12-31). O dono viu a primeira cena, uma maquete vista de cima, e recusou: o bot parecia um boneco mal acabado e faltavam imersão e detalhe. Ele pediu uma recepção em que o SEK Bot pergunta o que a pessoa procura e sugere um lugar, corredores que levam às salas, animação guiada e cada sala bem construída com o seu tema, como leitores biométricos e telas de código no Cofre, e bancadas com notebooks, quadros e post-its no Coworking.
+
+10. **O data center é a entrada do Catálogo** (2026-12-31). "Catálogo" no menu e os botões 3D da página inicial e do menu abrem o data center, que tem o link para a lista. A lista segue em `/catalog/`, com os filtros e os links que já existiam. A visão 3D do Ecossistema virou surpresa: abre na antena do SEK Bot e nas redes neurais das salas. Clicar no corpo do bot abre o SEK AI Bot. O contorno de luz em volta do que está sob o ponteiro saiu, porque atrapalhava a cena.
 
 ## O que o protótipo mostrou (2026-12-30)
 

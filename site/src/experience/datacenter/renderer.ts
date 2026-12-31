@@ -27,8 +27,6 @@ export type Estado = { portas: Destino[] } & (
 
 export interface Cena {
   mostrar(estado: Estado, animar: boolean): void;
-  /** Lights the door, rack or drawer with the pointer, or with the focus in the list. */
-  realcar(id: string | undefined): void;
   /** Walks ahead or back in the hall; false when there is nowhere to go. */
   andar(passos: number): void;
   virar(radianos: number): void;
@@ -45,8 +43,10 @@ export interface Cena {
 }
 
 export interface Saida {
-  /** A click on a door, a rack or a drawer. */
-  escolher(tipo: 'porta' | 'rack' | 'item', id: string): void;
+  /** Name shown with the pointer over the bot. */
+  bot: string;
+  /** A click on a door, a rack, a drawer, the bot, or a secret passage (its antenna and the neural networks on the walls). */
+  escolher(tipo: 'porta' | 'rack' | 'item' | 'bot' | 'segredo', id: string): void;
   /** What is under the pointer, with its position in the stage. */
   apontar(nome: string | undefined, x: number, y: number): void;
   /** Walking or stopped. */

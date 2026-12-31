@@ -26,6 +26,8 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 export type Humor = 'calmo' | 'feliz' | 'pensando' | 'surpreso';
 export interface Robo {
   corpo: Group;
+  /** Never drawn: a target around the antenna, large enough for a finger. */
+  antena: Mesh;
   humor(h: Humor): void;
   /** Moves the mouth for a while, as if speaking. */
   falar(segundos: number): void;
@@ -168,6 +170,9 @@ export function criarRobo(): Robo {
     }
   }
 
+  const antena = malha(new SphereGeometry(0.12, 10, 8), brilho, 0, 0.4, 0, cabeca);
+  antena.visible = false;
+
   let humor: Humor = 'calmo';
   let falaAte = 0;
   let acenoAte = 0;
@@ -230,6 +235,7 @@ export function criarRobo(): Robo {
 
   return {
     corpo,
+    antena,
     humor: (h) => {
       humor = h;
     },

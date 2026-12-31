@@ -157,6 +157,49 @@ test.describe('cena 3D', () => {
     await expect(titulo(page)).toHaveText(nome);
   });
 
+  /** Moves the pointer over the scene until it is over `tipo`, and clicks there. */
+  async function clicarEm(page: Page, tipo: string, xs: number[], ys: number[]): Promise<void> {
+    const tela = page.locator('#dc-tela');
+    await tela.evaluate((e) => e.scrollIntoView({ block: 'end', behavior: 'instant' }));
+    const caixa = (await tela.locator('canvas').boundingBox())!;
+    for (const x of xs)
+      for (const y of ys) {
+        await page.mouse.move(caixa.x + caixa.width * x, caixa.y + caixa.height * y);
+        if ((await tela.getAttribute('data-sob')) !== tipo) continue;
+        await page.mouse.down();
+        await page.mouse.up();
+        return;
+      }
+    throw new Error(`nada do tipo ${tipo} sob o ponteiro`);
+  }
+  const faixa = (de: number, ate: number, passo: number) => Array.from({ length: Math.floor((ate - de) / passo) + 1 }, (_, i) => de + i * passo);
+
+  test('clicar no SEK Bot abre o SEK AI Bot, e clicar na antena abre o ecossistema', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(URL_PT);
+    await comCena(page);
+    await expect.poll(() => desenhos(page)).toBeGreaterThan(10);
+    await clicarEm(page, 'bot', [0.5], faixa(0.2, 0.6, 0.04));
+    await expect(page.locator('.guia__abrir')).toHaveAttribute('aria-expanded', 'true');
+    // The panel covers part of the scene.
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.guia__abrir')).toHaveAttribute('aria-expanded', 'false');
+    await clicarEm(page, 'segredo', [0.5, 0.49, 0.51, 0.48, 0.52], faixa(0.04, 0.4, 0.015));
+    await expect(page.locator('#dc-linha')).toContainText('passagem secreta');
+    await expect(page).toHaveURL(/\/pt-BR\/ecossistema\/$/);
+  });
+
+  test('uma rede neural na parede da sala abre o ecossistema', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`${URL_PT}#sala=aprendizagem`);
+    await comCena(page);
+    await expect.poll(() => desenhos(page)).toBeGreaterThan(10);
+    // The big screen is at the end of the room.
+    for (let i = 0; i < 6; i++) await page.locator('#dc-avancar').click();
+    await clicarEm(page, 'segredo', faixa(0.3, 0.7, 0.04), faixa(0.1, 0.5, 0.05));
+    await expect(page).toHaveURL(/\/pt-BR\/ecossistema\/$/);
+  });
+
   test('um link direto para a sala já abre com ela desenhada', async ({ page }) => {
     await page.goto(`${URL_PT}#sala=cofre`);
     await comCena(page);

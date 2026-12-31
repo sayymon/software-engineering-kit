@@ -3,7 +3,7 @@
 import type { Page, SiteLayer } from '@lib/kit';
 import { type Html, html, juntar, raw, vazio } from './html';
 import { type Ctx, anchor, cardList, cardText, groupBy, section, table, val, sectionTitle } from './util';
-import { AREA_DE_CAMADA, LICENSES_SLUG } from './routes';
+import { AREA_DE_CAMADA, DATACENTER_SLUG, LICENSES_SLUG } from './routes';
 import { licenseNotice } from './entity';
 import { GRUPOS } from '@lib/experience/ecosystem/camadas';
 import { COMECE_SLUG } from './comece';
@@ -219,7 +219,7 @@ export function renderHome(ctx: Ctx): Html {
   const grupos = html`${GRUPOS.filter((g) => g !== 'hubs').map(
     (g) =>
       html`${chip(ctx.href(LISTA_GRUPO[g] as string), ICONE[g] as string, COR[g] as string, t(ROTULO_GRUPO[g] ?? `eco.group.${g}`), t(`home.catalog.cap.${g}`), html` data-grupo="${g}"`)}${g === 'catalogo' && porTipo}`,
-  )}${chip(ctx.href('ecossistema'), ICONE.tresD as string, COR.tresD as string, t('home.view3d'), t('home.catalog.cap.3d'), html` data-acao="3d"`)}`;
+  )}${chip(ctx.href(DATACENTER_SLUG), ICONE.tresD as string, COR.tresD as string, t('home.view3d'), t('home.catalog.cap.3d'), html` data-acao="3d"`)}`;
   const tiposJornada = (
     [
       ['jornada', 'journeys', 'home.chip.jornada'],
@@ -283,7 +283,7 @@ export function renderHome(ctx: Ctx): Html {
       'search',
     )}" method="get"><label class="sr-only" for="hero-q">${t('search.label')}</label><input id="hero-q" type="search" name="q" placeholder="${t(
       'home.search.placeholder',
-    )}" autocomplete="off"><button type="submit">${t('search.button')}</button></form><a class="glass-btn" href="${ctx.href('ecossistema')}" aria-label="${t('home.ecosystem')}" title="${t('home.ecosystem')}">3D</a>${
+    )}" autocomplete="off"><button type="submit">${t('search.button')}</button></form><a class="glass-btn" href="${ctx.href(DATACENTER_SLUG)}" aria-label="${t('home.ecosystem')}" title="${t('home.ecosystem')}">3D</a>${
       mcpNoSite() && html`<a class="glass-btn" href="${ctx.href('mcp')}" aria-label="${t('nav.mcp.home')}" title="${t('nav.mcp.home')}" data-mcp>MCP</a>`
     }</div>`,
   )}${cena(

@@ -6,7 +6,8 @@ import '../../experience/datacenter/styles.css';
 import Base from '../../layouts/Base.astro';
 import { buildLocales, ctxFor, siteIndex } from '../../common/kit';
 import { messages } from '../../common/i18n';
-import { DATACENTER_SLUG, renderDatacenter } from '../../experience/render/datacenter';
+import { DATACENTER_SLUG } from '../../common/render/routes';
+import { renderDatacenter } from '../../experience/render/datacenter';
 export function getStaticPaths() {
   return buildLocales().map((locale) => ({ params: { locale } }));
 }

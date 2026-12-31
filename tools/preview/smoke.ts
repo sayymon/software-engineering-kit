@@ -16,6 +16,7 @@ import { conferirLlmsTxt } from './llms';
 import { conferirSeo } from './seo';
 import { gerarAssets } from '../mcp/conteudo';
 import { gerarGuia } from '../mcp/guia';
+import { ENTRADA_NO_MENU } from '../../site/src/common/render/routes';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const outName = (process.env.KIT_OUT_DIR ?? './dist').replace(/^\.\//, '');
@@ -217,12 +218,13 @@ async function checkAreasAndLegacyRoutes(origin: string, repo: FsContentReposito
       if (!totals.length || totals.reduce((a, b) => a + b, 0) !== declared)
         fail(`${locale} area ${area}: group totals ${totals.join('+')} do not add up to ${declared}`);
       else if (hasIsland !== expectIsland) fail(`${locale} area ${area}: catalog island mount point ${hasIsland ? 'present' : 'missing'}`);
-      else if (currentHref(text).join() !== path) fail(`${locale} area ${area}: header marks ${currentHref(text).join() || 'nothing'} as current`);
+      else if (currentHref(text).join() !== `${base}/${locale}/${ENTRADA_NO_MENU[area]}/`)
+        fail(`${locale} area ${area}: header marks ${currentHref(text).join() || 'nothing'} as current`);
       else pass(`${locale} area ${area}: ${totals.length} groups, ${declared} items`);
     }
     const artefato = index.ofTipo('artefato').sort((a, b) => a.id.localeCompare(b.id))[0];
     const art = await get(origin, `${base}/${locale}/${artefato.route}/`);
-    if (art.status !== 200 || currentHref(art.text).join() !== `${base}/${locale}/catalog/`)
+    if (art.status !== 200 || currentHref(art.text).join() !== `${base}/${locale}/${ENTRADA_NO_MENU.catalog}/`)
       fail(`${locale} artefato ${artefato.route}: expected Catalogo as the current Area, got ${currentHref(art.text).join() || 'nothing'}`);
     else pass(`${locale} artefato page (${artefato.route}) is marked under Catalogo`);
   }
