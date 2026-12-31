@@ -21,8 +21,16 @@ const load = (f: string): Workflow => YAML.parse(readFileSync(join(dir, f), 'utf
 const raw = (f: string): string => readFileSync(join(dir, f), 'utf8');
 
 describe('workflows', () => {
-  it('finds the five workflows', () => {
-    expect(files.sort()).toEqual(['codeql.yml', 'pr.yml', 'precos-automatico.yml', 'release.yml', 'spike-desempenho.yml']);
+  it('finds the seven workflows', () => {
+    expect(files.sort()).toEqual([
+      'claude-code-review.yml',
+      'claude.yml',
+      'codeql.yml',
+      'pr.yml',
+      'precos-automatico.yml',
+      'release.yml',
+      'spike-desempenho.yml',
+    ]);
   });
 
   it('pins every action to a 40 hex commit SHA', () => {
