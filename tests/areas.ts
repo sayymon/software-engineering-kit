@@ -16,9 +16,9 @@ export interface AreaDeTeste {
 
 export const AREAS_DE_TESTE = {
   experience: {
-    descricao: 'Contexto experience: Home imersiva e Ecossistema 3D',
-    unit: ['tests/home/', 'tests/ecossistema/'],
-    browser: ['home.spec.ts', 'preferencias.spec.ts', 'ecossistema.spec.ts'],
+    descricao: 'Contexto experience: Home imersiva, Ecossistema 3D e data center do catálogo',
+    unit: ['tests/home/', 'tests/ecossistema/', 'tests/datacenter/'],
+    browser: ['home.spec.ts', 'preferencias.spec.ts', 'ecossistema.spec.ts', 'datacenter.spec.ts'],
   },
   catalog: {
     descricao: 'Contexto catalog: ilha do Catálogo, facetas, API do catálogo e decisor',

@@ -9,8 +9,7 @@ aliases:
 - Semgrep OSS
 website: https://github.com/semgrep/semgrep
 categorias:
-- '[[sca_resposta_cve|SCA e resposta a CVE]]'
-- '[[seguranca_codigo|Segurança de código]]'
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
 funcionalidades: []
 tecnicas:
   - "[[tec_analise_estatica|Análise estática]]"
@@ -61,5 +60,5 @@ Rode no pull request com regras do time.
 - [[injection|Injeção]]
 - [[xss|Cross-Site Scripting (XSS)]]
 ## Relacionamentos
-- **Categorias:** [[sca_resposta_cve|SCA e resposta a CVE]]
+- **Categorias:** [[seguranca_codigo|Análise estática de segurança (SAST)]]
 - **Mapa:** [[hub_seguranca|Mapa de Segurança]]

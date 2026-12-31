@@ -239,7 +239,7 @@ padroes:
 - '[[defense_in_depth|Defesa em profundidade]]'
 categorias:
 - '[[sca_resposta_cve|SCA e resposta a CVE]]'
-- '[[seguranca_codigo|Segurança de código]]'
+- '[[seguranca_codigo|Análise estática de segurança (SAST)]]'
 - '[[ci_cd_deploy|CI-CD e deploy]]'
 aliases:
 - Auditoria de vulnerabilidades em dependências

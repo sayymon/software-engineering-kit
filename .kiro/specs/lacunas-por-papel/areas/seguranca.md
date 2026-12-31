@@ -165,7 +165,7 @@ Notas e catálogo:
 - [x] T6. Raias comuns: `com_set_t1_st2`, `com_set_t1_st4`, `com_exe_t1_st1`, `com_seg_t1`, `com_seg_t2_st4` e os três ramos de `com_seg_g1` com o fim novo e os retornos tratados nas demandas que chamam `com_seg`. _S2, S3, S6, S7_. Pronto: `npm run validate` sem retorno órfão; um exemplo de aceite de risco com validade no playbook.
 - [x] T7. Segurança: `sec_tri_t2` com S5, raia de privacidade (`com_privacidade`, D26) chamada após a triagem, `sec_div_t1` e `sec_div_g1` reescritos, `classificacao_de_risco` com os campos novos, `tec_cvss` sem o prazo fixo. _S5, S6, S8_. Pronto: o diagrama do fluxo mostra a avaliação antes da contenção; `npm run test:area` de fluxos verde.
 - [x] T8. Bug e incidente: ligações em `bug_orq_e6` e `inc_tri_t3_st1`, chamada de `com_seg` no bug, raia de dados pessoais e subtarefa de post-mortem no incidente. _S8, S10_. Pronto: `rg "demanda_destino: seguranca" content/guide/demandas` acha bug, chore e incidente; nenhum caminho de correção de bug chega à implantação sem passar por `com_seg`.
-- [ ] T9. Categorias: notas novas de S9, `seguranca_codigo` redefinida com redirecionamento, front matter das 18 ferramentas com fonte e data, `cf_*` novos e as 15 referências de `cf_seguranca_de_codigo` revistas. _S9_. Pronto: nenhuma subtarefa de DAST, CVSS ou menor privilégio aponta para `cf_seguranca_de_codigo`; `npm run smoke` sem link quebrado; a contagem por categoria no PR.
+- [x] T9. Categorias: notas novas de S9, `seguranca_codigo` redefinida com redirecionamento, front matter das 18 ferramentas com fonte e data, `cf_*` novos e as 15 referências de `cf_seguranca_de_codigo` revistas. _S9_. Pronto: nenhuma subtarefa de DAST, CVSS ou menor privilégio aponta para `cf_seguranca_de_codigo`; `npm run smoke` sem link quebrado; a contagem por categoria no PR. **Feito em** 2026-12-30. Cinco categorias novas (teste dinâmico, cadeia de suprimentos e SBOM, varredura de infraestrutura, detecção em execução e firewall de aplicação web) e `seguranca_codigo` como SAST, com o nome antigo como alias. As ferramentas eram 28, e não 18, porque a contagem antiga não via as notas com aspas simples. O Checkmarx ficou só em SAST: o site dele recusa leitura automática. O `zap` (registro de logs em Go) saiu de segurança ofensiva, onde estava por engano.
 - [ ] T10. Fechamento: `npm run validate`, `npm run test:area` das áreas tocadas, `npm run guide:expected` com o diff explicado no PR e a suíte completa antes do PR. _S11_. Pronto: CI verde e o gate `.appsec/` sem achado.
 
 T5 a T8 dependem de T3 e T4. T9 é independente e pode ir em PR próprio. T6 muda um retorno usado por três demandas e vai antes de T8.
@@ -179,7 +179,7 @@ T5 a T8 dependem de T3 e T4. T9 é independente e pode ir em PR próprio. T6 mud
 - A nota `threat_modeling` continua em `distribuido-arquitetura`, porque o esquema exige a família e não tem uma de segurança (mesmo motivo da DT-42).
 - A política de prazos nasce em `com_set_t1_st7`, sem número: a página do catálogo de falhas exploradas da CISA recusou leitura automática, e nenhum prazo foi lido em fonte. A decisão 6 segue aberta.
 - A decisão 7 virou a DT-43. A decisão 1 segue aberta: a técnica diz "no nível que o risco pede", sem fixar o nível.
-- T9 espera a decisão 5.
+- Em 2026-12-30, com D61 a D64: a técnica de requisitos diz qual nível usar, a política de prazos ganhou valores de partida com fonte, e chore e migração chamam `com_seg` quando há dependência, acesso ou dado (paga a DT-43).
 
 ## Fora do escopo
 

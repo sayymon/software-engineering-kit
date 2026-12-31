@@ -1,0 +1,112 @@
+{
+  "title": "api/datacenter/*.json v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "versao": {
+      "type": "number",
+      "const": 1
+    },
+    "locale": {
+      "type": "string",
+      "enum": [
+        "pt-BR",
+        "en"
+      ]
+    },
+    "sala": {
+      "type": "string",
+      "enum": [
+        "coworking",
+        "biblioteca",
+        "aprendizagem",
+        "ia",
+        "servidores",
+        "armazenamento",
+        "redes",
+        "nuvem",
+        "cofre",
+        "estudio",
+        "bancada"
+      ]
+    },
+    "racks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "chave": {
+            "type": "string",
+            "minLength": 1
+          },
+          "itens": {
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "chave",
+          "itens"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "itens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tipo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nome": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string"
+          },
+          "semNota": {
+            "type": "boolean",
+            "const": true
+          },
+          "resumo": {
+            "type": "string"
+          },
+          "idioma": {
+            "type": "string",
+            "const": "pt-BR"
+          }
+        },
+        "required": [
+          "id",
+          "tipo",
+          "nome"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "versao",
+    "locale",
+    "sala",
+    "racks",
+    "itens"
+  ],
+  "additionalProperties": false
+}

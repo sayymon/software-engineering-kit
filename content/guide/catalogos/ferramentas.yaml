@@ -68,9 +68,33 @@ categorias_ferramenta:
     dependencia_fornecedor: medio
     status: rascunho
   - id: cf_seguranca_de_codigo
-    nome: Segurança do código
+    nome: Análise estática de segurança
     categoria_catalogo: seguranca_codigo
-    descricao: Procura vulnerabilidades e segredos expostos no código que o time escreve e no processo de entrega. Para componentes de terceiros e versões afetadas, veja segurança das dependências.
+    descricao: "Lê o código que o time escreve, sem executar, e aponta os trechos que abrem uma falha. Para a aplicação no ar, veja teste dinâmico; para componentes de terceiros, veja segurança das dependências."
+    custo: medio
+    beneficio: alto
+    dependencia_fornecedor: medio
+    status: rascunho
+  - id: cf_deteccao_de_segredos
+    nome: Detecção de segredos
+    categoria_catalogo: deteccao_de_segredos
+    descricao: "Varre repositório, histórico e configuração atrás de senha, chave e token expostos."
+    custo: medio
+    beneficio: alto
+    dependencia_fornecedor: medio
+    status: rascunho
+  - id: cf_teste_dinamico_de_seguranca
+    nome: Teste dinâmico de segurança
+    categoria_catalogo: teste_dinamico_de_seguranca
+    descricao: "Ataca a aplicação em execução, de fora, e mostra o que um invasor conseguiria."
+    custo: medio
+    beneficio: alto
+    dependencia_fornecedor: medio
+    status: rascunho
+  - id: cf_firewall_de_aplicacao_web
+    nome: Firewall de aplicação web
+    categoria_catalogo: firewall_de_aplicacao_web
+    descricao: "Barra na borda as requisições com padrão de ataque, enquanto a falha é corrigida."
     custo: medio
     beneficio: alto
     dependencia_fornecedor: medio
@@ -78,7 +102,7 @@ categorias_ferramenta:
   - id: cf_seguranca_de_dependencias
     nome: Segurança das dependências
     categoria_catalogo: sca_resposta_cve
-    descricao: Acha vulnerabilidades e licenças nos componentes de terceiros, diz quais serviços usam a versão afetada e acompanha a resposta a cada CVE. Para falhas no código próprio, veja segurança do código.
+    descricao: Acha vulnerabilidades e licenças nos componentes de terceiros, diz quais serviços usam a versão afetada e acompanha a resposta a cada CVE. Para falhas no código próprio, veja análise estática de segurança.
     custo: medio
     beneficio: alto
     dependencia_fornecedor: medio

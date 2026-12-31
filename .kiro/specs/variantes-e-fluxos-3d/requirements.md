@@ -1,6 +1,6 @@
 # Requirements: variantes de demanda por deltas e fluxos imersivos em 3D
 
-Estado: concluída em 2026-12-30 (ativa desde 2026-12-27, por ideia do dono, decisões 1 a 25). A primeira parte (menu lateral e link compartilhável) está na main desde 2026-12-28; a segunda (variantes por deltas na feature) foi entregue em 2026-12-29. No mesmo dia, bug e mais seis demandas ganharam variantes. A visão 3D saiu na 2.19.0, em 2026-12-30, e virou o padrão das demandas por decisão do dono. As variantes das outras 12 demandas foram analisadas em 2026-12-29. A medição do 3D num celular real fica na dívida DT-46.
+Estado: concluída em 2026-12-30 (ativa desde 2026-12-27, por ideia do dono, decisões 1 a 26). A primeira parte (menu lateral e link compartilhável) está na main desde 2026-12-28; a segunda (variantes por deltas na feature) foi entregue em 2026-12-29. No mesmo dia, bug e mais seis demandas ganharam variantes. A visão 3D saiu na 2.19.0, em 2026-12-30, e virou o padrão das demandas por decisão do dono. As variantes das outras 12 demandas foram analisadas em 2026-12-29. A medição do 3D num celular real fica na dívida DT-46.
 
 ## Ideia do dono
 
@@ -39,6 +39,7 @@ Duas mudanças que se completam, nesta ordem:
 23. **"Assistida por IA" tira 11 passos:** toda a execução autônoma e a melhoria de agentes. A preparação dos agentes fica (2026-12-28).
 24. **Dados com Infraestrutura:** cada área executa a sua parte. **Dados com Mobile:** as duas formas de reverter se somam (2026-12-28).
 25. **O modelo de trabalho vem depois dos outros eixos** (2026-12-28).
+26. **Os fluxos em 3D vêm antes do data center** da spec `catalogo-data-center-3d` (2026-12-30).
 
 ## Eixos das variantes
 

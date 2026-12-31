@@ -9,8 +9,7 @@ aliases:
 - Grype
 website: https://github.com/anchore/grype
 categorias:
-- '[[sca_resposta_cve|SCA e resposta a CVE]]'
-- '[[seguranca_codigo|Segurança de código]]'
+  - "[[sca_resposta_cve|SCA e resposta a CVE]]"
 funcionalidades: []
 casosDeUso:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"

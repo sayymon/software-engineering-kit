@@ -31,7 +31,8 @@ etapas:
     itens:
       - "[[sast_dast_sca|SAST, DAST e SCA]]"
       - "[[sbom_provenance|SBOM e proveniência]]"
-      - "[[seguranca_codigo|Segurança de código]]"
+      - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
+      - "[[teste_dinamico_de_seguranca|Teste dinâmico de segurança (DAST)]]"
       - "[[sca_resposta_cve|SCA e resposta a CVE]]"
       - "[[auditar_cves_dependencias|Como auditar CVEs das dependências]]"
   - id: pratica

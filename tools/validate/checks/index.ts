@@ -22,6 +22,7 @@ import { plantao } from './plantao';
 import { plugin } from './plugin';
 import { precos } from './precos';
 import { publicacao } from './publicacao';
+import { salas } from './salas';
 import { schema } from './schema';
 import { skills } from './skills';
 import { specs } from './specs';
@@ -53,6 +54,7 @@ export const CHECKS: Check[] = [
   precos,
   medicoes,
   destaques,
+  salas,
   specs,
   plugin,
   tipos,

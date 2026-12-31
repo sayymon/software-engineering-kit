@@ -9,8 +9,8 @@ aliases:
 - Burp Suite
 website: https://portswigger.net/burp
 categorias:
-- '[[seguranca_ofensiva|Segurança ofensiva]]'
-- '[[seguranca_codigo|Segurança de código]]'
+  - "[[seguranca_ofensiva|Segurança ofensiva]]"
+  - "[[teste_dinamico_de_seguranca|Teste dinâmico de segurança (DAST)]]"
 funcionalidades: []
 casosDeUso: []
 modelos: []
@@ -51,5 +51,5 @@ Valide no servidor: o cliente pode ser alterado.
 - [[input_validation|Validação de entradas]]
 - [[broken_access_control|Falha de controle de acesso]]
 ## Relacionamentos
-- **Categorias:** [[seguranca_ofensiva|Segurança ofensiva]]
+- **Categorias:** [[seguranca_ofensiva|Segurança ofensiva]], [[teste_dinamico_de_seguranca|Teste dinâmico de segurança (DAST)]]
 - **Mapa:** [[hub_seguranca|Mapa de Segurança]]

@@ -378,7 +378,7 @@ categorias:
   - "[[revisao_codigo_pr|Revisão de código e PR]]"
   - "[[skills_codigo_revisao|Skills de código e revisão]]"
   - "[[agente_codigo|Agente de código]]"
-  - "[[seguranca_codigo|Segurança de código]]"
+  - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
 aliases:
   - Revisar código
   - Revisão de pull request

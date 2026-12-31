@@ -15,7 +15,6 @@ categorias:
   - "[[deteccao_de_segredos|Detecção de segredos vazados]]"
   - "[[gerenciamento_de_segredos|Gerenciamento de segredos e chaves]]"
   - "[[autenticacao_identidade|Autenticação e identidade]]"
-  - "[[seguranca_codigo|Segurança de código]]"
 criteriosDesempate:
   - custo
   - privacidade-de-dados

@@ -161,7 +161,7 @@ decisoes:
     saidas: [achado_de_seguranca]
     subtarefas:
       - id: sec_tri_t1_st1
-        categorias_ferramenta: [cf_seguranca_de_codigo]
+        categorias_ferramenta: [cf_rastreio_de_tarefas]
         rotulo: "Registrar a origem, o componente e a evidência do achado em canal restrito"
         papel: seguranca
         apoio: [dev]
@@ -236,7 +236,7 @@ decisoes:
             porque: "a reprodução mínima prova que a falha é real e mostra o que a dispara"
         exemplo: "A requisição com payload aninhado derruba o parser no ambiente de homologação, sem tocar em produção."
       - id: sec_tri_t2_st2
-        categorias_ferramenta: [cf_seguranca_de_codigo]
+        sem_ferramenta: true
         rotulo: "Pontuar pelo CVSS e pela exposição"
         papel: seguranca
         consultado: [arquiteto]
@@ -254,7 +254,7 @@ decisoes:
             porque: "mostra por onde o atacante chegaria ao componente"
         exemplo: "CVSS 8,1 (alta); o checkout é público na internet, então a exposição agrava a nota."
       - id: sec_tri_t2_st3
-        categorias_ferramenta: [cf_seguranca_de_codigo]
+        categorias_ferramenta: [cf_seguranca_de_dependencias]
         rotulo: "Consultar a chance de exploração, os registros de exploração real e os dados no alcance"
         papel: seguranca
         entradas: [achado_de_seguranca, classificacao_de_risco]
@@ -366,7 +366,7 @@ decisoes:
     entradas: [classificacao_de_risco, achado_de_seguranca]
     subtarefas:
       - id: sec_con_t1_st1
-        categorias_ferramenta: [cf_seguranca_de_codigo]
+        categorias_ferramenta: [cf_firewall_de_aplicacao_web]
         rotulo: "Escolher a medida que reduz a exposição sem derrubar o serviço"
         papel: seguranca
         apoio: [sre]
