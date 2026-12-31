@@ -239,6 +239,6 @@ export function renderArea(ctx: Ctx, area: Area, opts: { extra?: Html; inline?: 
   const island = area === 'catalog' && html`<div data-island="catalog" data-area="catalog" hidden></div>`;
   const cabecalho =
     opts.cabecalho !== false &&
-    html`<header class="entity-head"><p class="eyebrow">${ctx.t('areas.eyebrow')}</p><h1>${ctx.t(`nav.area.${area}`)}</h1><p class="lede">${ctx.t(`areadesc.${area}`)} <span class="count" data-area-total="${total}">${ctx.t('count.items', { n: total })}</span></p></header>`;
+    html`<header class="entity-head"><p class="eyebrow">${ctx.t('areas.eyebrow')}</p><h1>${ctx.t(`nav.area.${area}`)}</h1><p class="lede">${ctx.t(`areadesc.${area}`)} <span class="count" data-area-total="${total}">${ctx.t('count.items', { n: total })}</span></p>${area === 'catalog' && html`<p><a href="${ctx.href('datacenter')}">${ctx.t('dc.link')}</a></p>`}</header>`;
   return html`${cabecalho}${island}${opts.grupos === false ? null : body}${opts.extra}`;
 }
