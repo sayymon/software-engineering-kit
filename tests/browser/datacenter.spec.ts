@@ -157,6 +157,12 @@ test.describe('cena 3D', () => {
     await expect(titulo(page)).toHaveText(nome);
   });
 
+  test('um link direto para a sala já abre com ela desenhada', async ({ page }) => {
+    await page.goto(`${URL_PT}#sala=cofre`);
+    await comCena(page);
+    await expect.poll(() => desenhos(page), { timeout: 15_000 }).toBeGreaterThan(10);
+  });
+
   test('a visita guiada entra na primeira sala e para quando a pessoa pede', async ({ page }) => {
     await page.goto(URL_PT);
     await comCena(page);

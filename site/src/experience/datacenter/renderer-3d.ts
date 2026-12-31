@@ -632,7 +632,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
 
   function laco(agora: number): void {
     quadro = 0;
-    if (!visivel || document.hidden || !lugar) {
+    if (!visivel || document.hidden || !estado) {
       antes = 0;
       return;
     }
