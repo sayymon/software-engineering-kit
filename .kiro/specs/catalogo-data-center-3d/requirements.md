@@ -64,13 +64,15 @@ Cofre, Estúdio e Bancada não estavam na ideia original. O dono as aprovou (dec
 
 ### 2. SEK Bot como guia
 
-- THE data center SHALL usar o SEK AI Bot que já existe, com a mesma conversa e a mesma memória da aba. SHALL NOT existir um segundo bot.
+- THE data center SHALL usar o SEK AI Bot que já existe, com a mesma conversa e a mesma memória da aba. A conversa do balcão só procura lugares do data center e passa para o SEK AI Bot o que não achar (decisão 9).
 - WHEN a página abre, THE bot SHALL aparecer na recepção como personagem 3D e perguntar o que a pessoa procura.
-- THE bot SHALL oferecer as salas como botões e aceitar texto livre.
+- THE bot SHALL oferecer sugestões como botões e aceitar texto livre. As portas do corredor e a lista levam às salas.
+- WHEN a pessoa aceita uma sugestão, THE bot SHALL ir na frente pelo corredor até a sala, com um botão para pular a caminhada.
+- THE pessoa SHALL poder pedir uma visita guiada, que passa por todas as salas e para quando ela quiser.
 - WHEN o bot responde com um item do kit, THE resposta SHALL oferecer "Me leve até lá", além do link da nota.
 - WHEN a pessoa aceita, THE câmera SHALL ir até o rack, com o item destacado.
 - WHEN a resposta não tem lugar no data center (uma demanda ou uma jornada, por exemplo), THE bot SHALL oferecer só o link.
-- THE pergunta do bot SHALL poder ser fechada, e ele SHALL NOT insistir na mesma visita.
+- THE pergunta do bot SHALL NOT roubar o foco nem impedir o uso das portas e da lista.
 - THE regras de privacidade do bot SHALL continuar valendo: o texto da pessoa não sai do aparelho.
 
 ### 3. Salas e racks
@@ -128,11 +130,13 @@ Cofre, Estúdio e Bancada não estavam na ideia original. O dono as aprovou (dec
 1. **A lista continua sendo a entrada do catálogo.** O data center fica em página própria. O link nos dois sentidos foi revisto pela decisão 8.
 2. **As salas Cofre, Estúdio e Bancada entram.**
 3. **Servidores guarda SaaS e plataformas de negócio.** Ferramentas de desenvolvimento, frameworks e bibliotecas ficam no Coworking.
-4. **Câmera guiada,** com giro livre ao arrastar. Não há movimento em primeira pessoa.
+4. **Câmera guiada,** com giro livre ao arrastar. A parte que dizia não haver primeira pessoa foi revista pela decisão 9.
 5. **Visual em formas simples geradas por código,** sem modelos 3D prontos.
 6. **A spec `catalogo-tela-inicial-por-grupos` continua,** com as mesmas salas no lugar dos 16 grupos.
 7. **Os fluxos em 3D (`variantes-e-fluxos-3d`) vêm antes.** Esta spec começa depois deles, ao contrário da recomendação, que era fazer primeiro o protótipo do data center. Eles saíram na 2.19.0, no mesmo dia, e o dono liberou o protótipo.
 8. **O catálogo em lista não tem atalho para o data center** (2026-12-31). A lista segue como o catálogo original, e o data center passa a ser a experiência em 3D. O "Ver na lista" do data center continua.
+
+9. **O data center é uma visita em primeira pessoa** (2026-12-31). O dono viu a primeira cena, uma maquete vista de cima, e recusou: o bot parecia um boneco mal acabado e faltavam imersão e detalhe. Ele pediu uma recepção em que o SEK Bot pergunta o que a pessoa procura e sugere um lugar, corredores que levam às salas, animação guiada e cada sala bem construída com o seu tema, como leitores biométricos e telas de código no Cofre, e bancadas com notebooks, quadros e post-its no Coworking.
 
 ## O que o protótipo mostrou (2026-12-30)
 

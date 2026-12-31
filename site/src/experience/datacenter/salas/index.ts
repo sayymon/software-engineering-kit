@@ -1,10 +1,29 @@
 // SPDX-License-Identifier: MIT
-// Scenery of each room. A room without its own yet (phase 4 of the spec) shows the common skeleton: floor, walls and racks.
 import type { SalaId } from '@lib/experience/datacenter/salas';
+import { aprendizagem } from './aprendizagem';
 import { armazenamento } from './armazenamento';
+import { bancada } from './bancada';
 import { biblioteca } from './biblioteca';
+import { cofre } from './cofre';
 import { coworking } from './coworking';
-import type { Espaco, Peca } from './peca';
+import { estudio } from './estudio';
+import { ia } from './ia';
+import { nuvem } from './nuvem';
+import { redes } from './redes';
+import { servidores } from './servidores';
+import type { Tema } from './tema';
 
-export const CENARIOS: Readonly<Partial<Record<SalaId, (e: Espaco) => Peca[]>>> = { armazenamento, biblioteca, coworking };
-export type { Espaco, Forma, Peca } from './peca';
+export const TEMAS: Readonly<Record<SalaId, Tema>> = {
+  aprendizagem,
+  armazenamento,
+  bancada,
+  biblioteca,
+  cofre,
+  coworking,
+  estudio,
+  ia,
+  nuvem,
+  redes,
+  servidores,
+};
+export type { Tema } from './tema';

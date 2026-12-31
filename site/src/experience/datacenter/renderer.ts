@@ -1,37 +1,56 @@
 // SPDX-License-Identifier: MIT
 // What the data center asks of a scene (spec catalogo-data-center-3d). The page talks to this; renderer-3d.ts draws it.
 import type { SalaId } from '@lib/experience/datacenter/salas';
+import type { Humor } from './robo';
 
-/** Something the person can go to: a door, a rack or an item. `href` is the same address the list uses. */
+/** Something the person can go to: a door, a rack or an item. */
 export interface Destino {
   id: string;
   nome: string;
-  href: string;
-  idioma?: string;
 }
 export interface RackNaCena extends Destino {
-  /** Items in the rack: one unit each. */
+  /** Items in the rack: one drawer each. */
   itens: number;
 }
-export type Estado =
-  | { nivel: 'recepcao'; portas: Destino[] }
+export type Estado = { portas: Destino[] } & (
+  | { nivel: 'recepcao' }
   | {
       nivel: 'sala';
       sala: SalaId;
       racks: RackNaCena[];
-      /** Rack the camera goes to, its items once downloaded, and the chosen one. */
+      /** Rack the person stands in front of, its items once downloaded, and the chosen one. */
       rack?: string;
       unidades?: Destino[];
       item?: string;
-    };
+    }
+);
 
 export interface Cena {
-  canvas: HTMLCanvasElement;
   mostrar(estado: Estado, animar: boolean): void;
-  /** Lights the rack or door under the pointer or with the focus in the list. */
+  /** Lights the door, rack or drawer with the pointer, or with the focus in the list. */
   realcar(id: string | undefined): void;
-  girar(radianos: number): void;
-  recentrar(): void;
+  /** Walks ahead or back in the hall; false when there is nowhere to go. */
+  andar(passos: number): void;
+  virar(radianos: number): void;
+  /** Slow walk to the end of the room, for the guided tour. */
+  passear(): void;
+  /** Goes straight to the end of the walk under way. */
+  pular(): void;
+  humor(h: Humor, falarPor?: number): void;
+  acenar(): void;
+  /** Part of the stage covered by the panel, in pixels: the scene moves to what is left. */
+  cobrir(esquerda: number, embaixo: number): void;
   pausar(parado: boolean): void;
   destruir(): void;
+}
+
+export interface Saida {
+  /** A click on a door, a rack or a drawer. */
+  escolher(tipo: 'porta' | 'rack' | 'item', id: string): void;
+  /** What is under the pointer, with its position in the stage. */
+  apontar(nome: string | undefined, x: number, y: number): void;
+  /** Walking or stopped. */
+  andando(sim: boolean): void;
+  /** The browser took the WebGL context away. */
+  perdeu(): void;
 }

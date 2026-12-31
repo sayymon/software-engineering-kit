@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Data center of the catalog as a list (spec catalogo-data-center-3d, phase 1).
+// Data center of the catalog (spec catalogo-data-center-3d): the list and the first person visit.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
@@ -38,6 +38,7 @@ test('link pronto abre o item nos dois idiomas, e a trilha volta', async ({ page
   await page.locator('details.idioma > summary').click();
   await page.locator('details.idioma .lang-switch a[hreflang="en"]').click();
   await expect(page).toHaveURL(/\/en\/datacenter\/#sala=armazenamento&rack=banco_relacional&item=postgresql$/);
+  await pronta(page);
   await expect(titulo(page)).toHaveText('PostgreSQL');
   await page.locator('#dc-trilha').getByRole('link', { name: 'Storage' }).click();
   await expect(titulo(page)).toHaveText('Storage');
@@ -102,16 +103,67 @@ for (const largura of [1280, 320])
 test.describe('cena 3D', () => {
   const comCena = (page: Page) => expect(page.locator('#dc-tela[data-pronta="true"]')).toBeVisible({ timeout: 20_000 });
 
-  test('pela porta se chega à sala, e o nome do rack abre o rack, com menos de 150 chamadas de desenho', async ({ page }) => {
+  const desenhos = async (page: Page) => Number(await page.locator('#dc-tela').getAttribute('data-desenhos'));
+
+  test('o SEK Bot recebe, sugere um lugar e leva até o rack, com no máximo 150 chamadas de desenho', async ({ page }) => {
     await page.goto(URL_PT);
     await comCena(page);
-    await page.locator('#dc-rotulos [data-de="armazenamento"]').click();
-    await expect(titulo(page)).toHaveText('Armazenamento');
-    await expect(page.locator('#dc-tela')).toBeInViewport();
-    await page.locator('#dc-rotulos [data-de="banco_relacional"]').click();
+    const fala = page.getByRole('region', { name: 'SEK Bot' });
+    await expect(fala).toContainText('O que você procura no catálogo hoje?');
+    expect(await desenhos(page)).toBeLessThanOrEqual(150);
+    await fala.getByRole('searchbox').fill('banco para vetores');
+    await fala.getByRole('searchbox').press('Enter');
+    await fala.getByRole('button', { name: /^Vector store/ }).click();
+    await expect(fala).toContainText('eu mostro o caminho');
+    await expect(page).toHaveURL(/#sala=armazenamento&rack=vector_store$/);
+    await page.getByRole('button', { name: 'Pular a caminhada' }).click();
+    await expect(titulo(page)).toHaveText('Vector store');
+    await expect(page.locator('#dc-tela #dc-painel')).toBeInViewport();
+    await expect.poll(() => desenhos(page)).toBeGreaterThan(0);
+    expect(await desenhos(page)).toBeLessThanOrEqual(150);
+  });
+
+  test('a procura acha um item pelo nome, e o que não existe tem saída', async ({ page }) => {
+    await page.goto(URL_PT);
+    await comCena(page);
+    const campo = page.locator('#dc-campo');
+    await campo.fill('xyzzy');
+    await campo.press('Enter');
+    await expect(page.locator('#dc-linha')).toContainText('Não achei “xyzzy”');
+    await expect(page.getByRole('button', { name: 'Conversar com o SEK AI Bot' })).toBeVisible();
+    await campo.fill('PostgreSQL');
+    await campo.press('Enter');
+    await page.getByRole('button', { name: /^PostgreSQL/ }).click();
+    await expect(page).toHaveURL(/item=postgresql$/);
+  });
+
+  test('uma gaveta clicada na cena abre o item no painel', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`${URL_PT}#sala=armazenamento&rack=banco_relacional`);
+    await comCena(page);
     await expect(titulo(page)).toHaveText('Banco relacional');
-    await expect.poll(async () => Number(await page.locator('#dc-tela').getAttribute('data-desenhos'))).toBeGreaterThan(0);
-    expect(Number(await page.locator('#dc-tela').getAttribute('data-desenhos'))).toBeLessThanOrEqual(150);
+    const caixa = (await page.locator('#dc-tela canvas').boundingBox())!;
+    // The name shows under the pointer over a drawer: finds one and clicks it.
+    let nome = '';
+    for (let x = 0.4; x < 0.75 && !nome; x += 0.05) {
+      await page.mouse.move(caixa.x + caixa.width * x, caixa.y + caixa.height * 0.45);
+      const dica = page.locator('#dc-dica');
+      const texto = (await dica.isVisible()) ? await dica.textContent() : '';
+      if (texto && (await page.locator('#dc-painel [data-item] a').allTextContents()).includes(texto)) nome = texto;
+    }
+    expect(nome).not.toBe('');
+    await page.mouse.down();
+    await page.mouse.up();
+    await expect(titulo(page)).toHaveText(nome);
+  });
+
+  test('a visita guiada entra na primeira sala e para quando a pessoa pede', async ({ page }) => {
+    await page.goto(URL_PT);
+    await comCena(page);
+    await page.getByRole('button', { name: 'Fazer a visita guiada' }).click();
+    await expect(page).toHaveURL(/#sala=coworking$/);
+    await page.getByRole('button', { name: 'Parar a visita' }).click();
+    await expect(page.getByRole('button', { name: 'Fazer a visita guiada' })).toBeVisible();
   });
 
   test('a escolha de ver só a lista fica guardada e não carrega a cena', async ({ page }) => {
@@ -141,5 +193,6 @@ test.describe('cena 3D', () => {
     await page.goto(`${URL_PT}#sala=coworking`);
     await comCena(page);
     await expect(page.getByRole('button', { name: 'Pausar o movimento' })).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Fazer a visita guiada' })).toBeHidden();
   });
 });

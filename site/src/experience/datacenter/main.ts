@@ -4,8 +4,9 @@
 import { acima, ler, resolver, serializar, type Lugar, type RackDoEndereco } from '@lib/experience/datacenter/estado';
 import type { ItemDaSala, SalaApi } from '@lib/experience/datacenter/payload';
 import type { SalaId } from '@lib/experience/datacenter/salas';
+import type { ItemDoGuia } from '@lib/common/guia/busca';
 import { criarPalco } from './palco';
-import type { Destino, Estado } from './renderer';
+import type { Estado } from './renderer';
 
 const raiz = document.querySelector<HTMLElement>('[data-island="datacenter"]');
 if (raiz) iniciar(raiz);
@@ -57,37 +58,59 @@ function iniciar(host: HTMLElement): void {
     prontas.get(sala)?.racks ?? cartoes(sala).map((c) => ({ id: c.dataset.rack!, chave: c.dataset.chave! }));
 
   // ---- scene ----
-  const palco = criarPalco(host, t);
-  const destino = (id: string, a: HTMLAnchorElement, para: Lugar, idioma?: string): Destino => ({
-    id,
-    nome: a.textContent!,
-    href: `#${serializar(para)}`,
-    ...(idioma ? { idioma } : {}),
+  const nomeDo = (c: HTMLElement) => c.querySelector('a')!.textContent!;
+  const irPara = (l: Lugar): void => {
+    const hash = serializar(l);
+    if (hash) location.hash = hash;
+    else if (location.hash) {
+      // An empty hash would scroll to the top and leave a "#" in the address.
+      history.pushState(null, '', location.pathname + location.search);
+      void ir();
+    }
+  };
+  let indice: Promise<ItemDoGuia[]> | undefined;
+  const palco = criarPalco(host, {
+    t,
+    ir: irPara,
+    racks: [...secoes.keys()].flatMap((sala) =>
+      cartoes(sala).map((c) => ({
+        sala,
+        id: c.dataset.rack!,
+        chave: c.dataset.chave!,
+        nome: nomeDo(c),
+        descricao: c.querySelector('.muted')?.textContent ?? '',
+      })),
+    ),
+    // The same index of the SEK AI Bot, downloaded when the person starts to ask. What they type stays here.
+    itens() {
+      indice ??= fetch(`${base}/${locale}/api/guia.json`)
+        .then(async (r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return ((await r.json()) as { itens: ItemDoGuia[] }).itens;
+        })
+        .catch((e) => {
+          indice = undefined;
+          throw e;
+        });
+      return indice;
+    },
   });
+  const portas = [...recepcao.querySelectorAll<HTMLElement>('[data-porta]')].map((c) => ({ id: c.dataset.porta!, nome: nomeDo(c) }));
   /** What the scene shows for a place: the same rooms, racks and items the list has. */
   function naCena(l: Lugar): Estado {
     const sala = l.sala;
-    if (!sala)
-      return {
-        nivel: 'recepcao',
-        portas: [...recepcao.querySelectorAll<HTMLElement>('[data-porta]')].map((c) => {
-          const id = c.dataset.porta as SalaId;
-          return destino(id, c.querySelector('a')!, { sala: id });
-        }),
-      };
+    if (!sala) return { nivel: 'recepcao', portas };
     const dados = prontas.get(sala);
     const ids = l.rack ? dados?.racks.find((r) => r.id === l.rack)?.itens : undefined;
-    const itens = new Map(dados?.itens.map((i) => [i.id, i]));
+    const nomes = new Map(dados?.itens.map((i) => [i.id, i.nome]));
     return {
       nivel: 'sala',
+      portas,
       sala,
-      racks: cartoes(sala).map((c) => ({
-        ...destino(c.dataset.rack!, c.querySelector('a')!, { sala, rack: c.dataset.rack }, c.lang),
-        itens: Number(c.dataset.itens),
-      })),
+      racks: cartoes(sala).map((c) => ({ id: c.dataset.rack!, nome: nomeDo(c), itens: Number(c.dataset.itens) })),
       ...(l.rack ? { rack: l.rack } : {}),
       ...(l.item ? { item: l.item } : {}),
-      ...(ids ? { unidades: ids.map((id) => ({ id, nome: itens.get(id)!.nome, href: `#${serializar({ sala, rack: l.rack, item: id })}` })) } : {}),
+      ...(ids ? { unidades: ids.map((id) => ({ id, nome: nomes.get(id)! })) } : {}),
     };
   }
 
@@ -194,10 +217,16 @@ function iniciar(host: HTMLElement): void {
         .find((c) => c.dataset.rack === antes.rack)
         ?.querySelector('a');
     else if (subiu) cartao = [...painel.querySelectorAll<HTMLElement>('[data-item]')].find((c) => c.dataset.item === antes.item)?.querySelector('a');
+    // A step taken in the stage stays in it: the focus goes to the panel, or to what the bot says about the place.
+    if (palco.daCena()) {
+      (l.rack ? titulo(painel) : palco.fala).focus({ preventScroll: true });
+      return;
+    }
     const alvo = cartao ?? titulo(l.rack ? painel : l.sala ? secoes.get(l.sala)! : recepcao);
     alvo?.focus({ preventScroll: true });
-    // A step taken in the scene keeps the scene in view; the focus still moves, for the screen reader and the keyboard.
-    if (!palco.daCena()) alvo?.scrollIntoView({ block: cartao ? 'center' : 'start' });
+    // With the visit open, what changed is on the stage.
+    if (palco.aberto() && !cartao) palco.palco.scrollIntoView({ block: 'start' });
+    else alvo?.scrollIntoView({ block: cartao ? 'center' : 'start' });
   }
 
   async function ir(primeira = false): Promise<void> {
@@ -260,13 +289,7 @@ function iniciar(host: HTMLElement): void {
   addEventListener('hashchange', () => void ir());
   host.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || e.defaultPrevented || !atual.sala) return;
-    const certo = serializar(acima(atual));
-    // An empty hash would scroll to the top and leave a "#" in the address.
-    if (certo) location.hash = certo;
-    else {
-      history.pushState(null, '', location.pathname + location.search);
-      void ir();
-    }
+    irPara(acima(atual));
   });
   addEventListener('popstate', () => {
     if (!location.hash && atual.sala) void ir();

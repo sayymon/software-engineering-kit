@@ -33,19 +33,21 @@ Já é útil sozinha: a página funciona sem WebGL.
 - [x] 2.3 Rótulos em HTML, teclado, anúncio ao leitor de tela, pausa e menos movimento. _Requirement 5_
 - [x] 2.4 Primeiras salas completas: Armazenamento, Biblioteca e Coworking. _Requirement 3_
 - [x] 2.5 Troca entre cena e lista, falta de WebGL e falha de carga. _Requirement 6_
+- [x] 2.6 Refazer a cena em primeira pessoa: saguão, corredor, portas, caminhada guiada e visita guiada (2026-12-31). _Decisão 9_
+- [x] 2.7 Balcão: conversa com o SEK Bot, procura por racks e itens e sugestões. _Decisão 9, Requirement 2_
 
 ### Fase 3: o SEK Bot na cena
 
 - [ ] 3.1 Página `datacenter` em `pagina.ts`, com saudação e salas como botões. _Requirement 2_
 - [ ] 3.2 "Me leve até lá" nos cartões e o evento `guia:levar`. _Requirement 2_
-- [ ] 3.2b Busca do bot por nome e texto do rack, e apelidos em português nas categorias que só têm nome em inglês. _Requirement 2_
-- [ ] 3.3 Personagem 3D e a pergunta no balcão. _Requirement 2_
+- [ ] 3.2b No painel do SEK AI Bot (no balcão já está feito): busca do bot por nome e texto do rack, e apelidos em português nas categorias que só têm nome em inglês. _Requirement 2_
+- [x] 3.3 Personagem 3D e a pergunta no balcão. _Requirement 2_
 
 ### Fase 4: as demais salas
 
-- [ ] 4.1 Laboratório de IA, com as cinco alas. _Requirement 3_
-- [ ] 4.2 Aprendizagem, Servidores, Redes e Nuvem. _Requirement 3_
-- [ ] 4.3 Cofre, Estúdio e Bancada (decisão 2). _Requirement 3_
+- [x] 4.1 Laboratório de IA, com as cinco alas. _Requirement 3_
+- [x] 4.2 Aprendizagem, Servidores, Redes e Nuvem. _Requirement 3_
+- [x] 4.3 Cofre, Estúdio e Bancada (decisão 2). _Requirement 3_
 
 ### Fase 5: fechamento
 

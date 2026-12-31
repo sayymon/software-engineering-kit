@@ -1,7 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
-// Data center of the catalog, phase 1 (spec catalogo-data-center-3d): rooms, racks and items as a list. The HTML has every room and
-// rack; the items of a room are downloaded when the person opens one of its racks.
+// Data center of the catalog (spec catalogo-data-center-3d): a first person visit over the list of rooms, racks and items. The HTML has
+// every room and rack; the items of a room are downloaded when the person opens one of its racks.
 import '../../experience/datacenter/styles.css';
 import Base from '../../layouts/Base.astro';
 import { buildLocales, ctxFor, siteIndex } from '../../common/kit';
@@ -27,12 +27,32 @@ const textos = Object.fromEntries(Object.entries(messages[locale]).filter(([k]) 
     <p class="banner" id="dc-aviso" role="status" data-pagefind-ignore hidden></p>
     <p class="banner" id="dc-semcena" role="status" data-pagefind-ignore hidden>{t('dc.semCena')}</p>
     <div id="dc-palco" data-pagefind-ignore hidden>
-      <div id="dc-tela"><div id="dc-rotulos" aria-hidden="true"></div></div>
-      <div class="dc-acoes">
-        <button type="button" id="dc-esquerda">{t('dc.girarEsquerda')}</button>
-        <button type="button" id="dc-recentrar">{t('dc.recentrar')}</button>
-        <button type="button" id="dc-direita">{t('dc.girarDireita')}</button>
-        <button type="button" id="dc-pausa" hidden>{t('dc.ui.pausar')}</button>
+      <div id="dc-tela">
+        <div id="dc-veu" aria-hidden="true"></div>
+        <div id="dc-hud"></div>
+        <div class="dc-controles" role="group" aria-label={t('dc.controles')}>
+          <button type="button" id="dc-pular" hidden>{t('dc.pular')}</button>
+          <button type="button" id="dc-visita"></button>
+          <button type="button" id="dc-pausa">{t('dc.ui.pausar')}</button>
+          <button type="button" id="dc-cheia">{t('dc.ui.telaCheia')}</button>
+        </div>
+        <div class="dc-passos" id="dc-passos" role="group" aria-label={t('dc.passos')} hidden>
+          <button type="button" id="dc-esquerda" aria-label={t('dc.girarEsquerda')} title={t('dc.girarEsquerda')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6" /></svg></button>
+          <button type="button" id="dc-avancar" aria-label={t('dc.avancar')} title={t('dc.avancar')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6" /></svg></button>
+          <button type="button" id="dc-recuar" aria-label={t('dc.recuar')} title={t('dc.recuar')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6" /></svg></button>
+          <button type="button" id="dc-direita" aria-label={t('dc.girarDireita')} title={t('dc.girarDireita')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6" /></svg></button>
+        </div>
+        <section class="dc-fala" id="dc-fala" aria-label="SEK Bot" tabindex="-1">
+          <p class="dc-fala__nome" aria-hidden="true">SEK Bot</p>
+          <p id="dc-linha" aria-live="polite"></p>
+          <form id="dc-form" role="search" hidden>
+            <label class="sr-only" for="dc-campo">{t('dc.campo')}</label>
+            <input id="dc-campo" type="search" autocomplete="off" maxlength="120" placeholder={t('dc.exemplo')} />
+            <button type="submit">{t('dc.procurar')}</button>
+          </form>
+          <div class="dc-opcoes" id="dc-opcoes"></div>
+        </section>
+        <span id="dc-dica" aria-hidden="true" hidden></span>
       </div>
     </div>
     <Fragment set:html={String(renderDatacenter(ctx, siteIndex('pt-BR')))} />
