@@ -1736,6 +1736,7 @@
     "ente_auth",
     "ente_technologies",
     "entity_framework_core",
+    "entrega_continua_gitops",
     "entrega_integrada",
     "entregar_produto_b2b",
     "entregar_projetos_de_design_e_sites",

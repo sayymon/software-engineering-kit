@@ -8971,5 +8971,29 @@
       "devops-infra"
     ],
     "nota": "Motor de pipeline escrito em código, que roda igual na máquina local e no servidor de integração."
+  },
+  {
+    "id": "argo-rollouts",
+    "nome": "Argo Rollouts",
+    "categorias": [
+      "CI-CD e deploy"
+    ],
+    "empresa": "Cloud Native Computing Foundation",
+    "url": "https://argoproj.github.io/rollouts/",
+    "plataformas": [
+      "self-hosted",
+      "cli"
+    ],
+    "linguagens": [
+      "agnostica"
+    ],
+    "porte": [
+      "media",
+      "grande"
+    ],
+    "segmentos": [
+      "devops-infra"
+    ],
+    "nota": "Controlador de Kubernetes que libera a versão nova aos poucos e volta sozinho quando a métrica piora."
   }
 ]
