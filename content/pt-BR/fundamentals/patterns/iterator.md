@@ -17,19 +17,12 @@ quando_usar:
 quando_evitar:
   - Coleções simples já cobertas por laços da linguagem
   - Quando a iteração precisa de acesso aleatório
-status: revisado
-publico: false
+status: rascunho
 fontes:
   - id: gof_iterator
     tipo: artigo
     titulo: Iterator (refactoring.guru)
     link: https://refactoring.guru/design-patterns/iterator
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_gof
-    tipo: livro
-    titulo: "Design Patterns: Elements of Reusable Object-Oriented Software (Gamma, Helm, Johnson, Vlissides)"
-    link: https://www.pearson.com/en-us/subject-catalog/p/design-patterns-elements-of-reusable-object-oriented-software/P200000009480
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

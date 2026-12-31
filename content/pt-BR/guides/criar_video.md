@@ -14,12 +14,6 @@ fonte_ids:
   - w3c_wcag
   - c2pa_spec
 fontes:
-  - id: w3c_wcag
-    tipo: artigo
-    titulo: WCAG 2 Overview (W3C Web Accessibility Initiative)
-    link: https://www.w3.org/WAI/standards-guidelines/wcag/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
   - id: c2pa_spec
     tipo: artigo
     titulo: C2PA Technical Specification (Content Credentials)
@@ -27,7 +21,6 @@ fontes:
     status_revisao: revisada
     proxima_revisao: 2027-11-23
 status: rascunho
-publico: false
 raias:
   - id: vid_orq
     nome: Orquestração do vídeo

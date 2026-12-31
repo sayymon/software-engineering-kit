@@ -128,6 +128,9 @@ describe('aplicarVariantes', () => {
     const outros = [eixo('p', 'uma', { corta: [{ responde: 'a_g1', segue_por: 'a_t2', ...m }] }), eixo('q', 'uma', { usa: [{ precisa: 'a_t1', ...m }] })];
     const r = aplicarVariantes(fluxo, 'x', outros, [], { demanda: { p: ['corta'], q: ['usa'] } });
     expect(r.conflitos).toEqual([{ passo: 'a_t1', tipo: 'corte', opcoes: ['p:corta', 'q:usa'] }]);
+    const regra = { id: 'sai', opcoes: ['p:corta', 'q:usa'], passo: 'a_t1', texto: 'O passo sai', ...m };
+    const com = aplicarVariantes(fluxo, 'x', outros, [regra], { demanda: { p: ['corta'], q: ['usa'] } });
+    expect(com.conflitos).toEqual([{ passo: 'a_t1', tipo: 'corte', opcoes: ['p:corta', 'q:usa'], regra: 'sai' }]);
   });
 
   it('never removes a protected step', () => {

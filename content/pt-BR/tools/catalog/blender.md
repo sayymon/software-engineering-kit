@@ -25,7 +25,7 @@ plataformas:
 linguagens:
   - python
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -67,7 +67,7 @@ Suíte 3D com modelagem, escultura, animação, render, composição e edição 
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** python
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** design-criativo, desenvolvimento-software, midia-criadores
 ## Restrições e Especificações
 - Software livre sob GPL; distribuição modificada segue a licença

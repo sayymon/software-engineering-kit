@@ -62,6 +62,10 @@ export function icone(forma: Forma, cor: string, tamanho = 16): SVGSVGElement {
       add(el('polygon', { points: '1.5,6 9,3 14.5,6 14.5,12 7,14.5 1.5,12', ...preencher }));
       add(el('path', { d: 'M7,14.5 L7,8.5 M1.5,6 L7,8.5 L14.5,6', fill: 'none', stroke: 'rgba(0,0,0,0.3)', 'stroke-width': '0.7' }));
       break;
+    case 'capsula':
+      add(el('rect', { x: '4.2', y: '1.4', width: '7.6', height: '13.2', rx: '3.8', ...preencher }));
+      add(el('path', { d: 'M4.2,8 L11.8,8', fill: 'none', stroke: 'rgba(0,0,0,0.3)', 'stroke-width': '0.8' }));
+      break;
   }
   return svg;
 }

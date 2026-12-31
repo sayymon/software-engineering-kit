@@ -110,15 +110,17 @@ Cheguei sabendo programar um pouco e querendo saber por onde começar. A Home me
 ## Tarefas
 
 - [x] IN-a. Decisões IN-1 a IN-4 respondidas em 2026-12-05 (D19 e D21). Ids propostos conferidos no `content/ids.lock.json`. _Requirements IN1 a IN4_
-- [ ] IN-b. Esquemas: `itens[].nota` em `Competencia` e `etapas[].pronto_quando` em `Jornada`, com teste da área `journeys` e JSON Schema regerado. _Requirements IN3, IN4_
-- [ ] IN-c. Notas `controle_de_versao` e `git` (com plano por `precos:licencas` ou motivo em `sem-plano.json`), links de `github`, `gitlab` e `configurar_git_github`. _Requirements IN1, IN2_
-- [ ] IN-d. Notas `http_e_rest` e `consultas_sql`, com a consulta parametrizada como padrão. _Requirement IN1_
-- [ ] IN-e. Nota `depuracao_sistematica`, ligada às técnicas e ao guia `investigar_bug`. _Requirement IN1_
-- [ ] IN-f. Técnica `tec_preparar_pull_request` e a etapa de quem abre o PR no guia `fazer_code_review`, depois do esquema de checklist da área Tech Lead (TL-b). _Requirement IN5_
-- [ ] IN-g. `competencia_fundamentos` com `nota` em cada item que tem nota. _Requirement IN4_
-- [ ] IN-h. Jornada `jornada_primeiros_passos` com as 9 etapas, `pronto_quando`, certificações de nível fundamental e o apontamento para `competencia_fundamentos` no nível `fundamental` (D21). _Requirement IN3_
-- [ ] IN-i. `preRequisitos` e "Se é a primeira vez" nos 6 guias da trilha; os guias entram na fila da revisão editorial. _Requirement IN6_
-- [ ] IN-j. Overlay `en` de `nome` e `descricao` das notas novas e da jornada. _Requirement IN7_
+- [x] IN-b. Esquemas: `itens[].nota` em `Competencia` e `etapas[].pronto_quando` em `Jornada`, com teste da área `journeys` e JSON Schema regerado. _Requirements IN3, IN4_
+- [x] IN-c. Notas `controle_de_versao` e `git` (com plano por `precos:licencas` ou motivo em `sem-plano.json`), links de `github`, `gitlab` e `configurar_git_github`. _Requirements IN1, IN2_
+- [x] IN-d. Notas `http_e_rest` e `consultas_sql`, com a consulta parametrizada como padrão. _Requirement IN1_
+- [x] IN-e. Nota `depuracao_sistematica`, ligada às técnicas e ao guia `investigar_bug`. _Requirement IN1_
+- [x] IN-f. Técnica `tec_preparar_pull_request` e a etapa de quem abre o PR no guia `fazer_code_review`, depois do esquema de checklist da área Tech Lead (TL-b). _Requirement IN5_
+- [x] IN-g. `competencia_fundamentos` com `nota` em cada item que tem nota. _Requirement IN4_
+- [x] IN-h. Jornada `jornada_primeiros_passos` com as 9 etapas, `pronto_quando`, certificações de nível fundamental e o apontamento para `competencia_fundamentos` no nível `fundamental` (D21). _Requirement IN3_
+- [x] IN-i. `preRequisitos` e "Se é a primeira vez" nos 6 guias da trilha; os guias entram na fila da revisão editorial. _Requirement IN6_
+- [x] IN-j. Overlay `en` de `nome` e `descricao` das notas novas e da jornada. _Requirement IN7_
+
+Entregue em 2026-12-29. Notas de escrita: a técnica da IN-f entrou com `como_aplicar` e `resultado_esperado`, e o checklist entra quando a área Tech Lead criar o campo (TL-b); a etapa 7 da jornada ainda não aponta para a nota de pull request, que nasce na `glossario-de-engenharia`. O overlay `en` cobre nome, descrição e as etapas da jornada; o corpo das notas segue em português.
 
 IN-b vem antes de IN-g e IN-h. IN-c, IN-d e IN-e vêm antes de IN-h. IN-f espera TL-b. A etapa 7 da jornada usa a nota de pull request da `glossario-de-engenharia` (tarefa 6 dela). A etapa 9 espera o caminho mínimo da `experiencia-por-papel`.
 

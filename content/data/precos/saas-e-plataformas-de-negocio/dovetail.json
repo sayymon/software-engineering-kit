@@ -1,0 +1,14 @@
+{
+  "produto": "dovetail",
+  "planos": [
+    {
+      "nome": "Bronze",
+      "cobranca": "assinatura",
+      "valorUSD": 4800,
+      "unidade": "ano",
+      "observacao": "plataforma com 5 usuários; créditos de IA à parte",
+      "fonte": "https://dovetail.com/pricing/",
+      "data": "2026-12-29"
+    }
+  ]
+}

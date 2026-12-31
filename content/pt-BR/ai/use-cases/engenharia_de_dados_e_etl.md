@@ -18,7 +18,12 @@ categorias:
   - "[[validacao_schemas|Validação e schemas]]"
   - "[[captura_mudancas_event_store|Captura de mudanças (CDC)]]"
   - "[[event_store|Event store]]"
-  - "[[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]"
+  - "[[orquestracao_pipelines_dados|Orquestração de pipelines de dados]]"
+  - "[[ingestao_integracao_dados|Ingestão e integração de dados]]"
+  - "[[transformacao_dados|Transformação de dados]]"
+  - "[[processamento_distribuido_dados|Processamento distribuído de dados]]"
+  - "[[qualidade_observabilidade_dados|Qualidade e observabilidade de dados]]"
+  - "[[catalogo_metadados_linhagem|Catálogo, metadados e linhagem]]"
 criteriosDesempate:
   - custo
   - privacidade-de-dados

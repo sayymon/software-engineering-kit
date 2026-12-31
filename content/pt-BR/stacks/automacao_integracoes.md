@@ -3,7 +3,9 @@ id: automacao_integracoes
 tipo: stack
 nome: Automação e integrações orquestradas
 descricao: Conjunto de fluxos que reagem a gatilhos de sistemas e SaaS, chamam APIs, transformam dados e coordenam etapas com retentativas, filas e aprovações humanas, de plataformas visuais a código durável.
-fonte_ids: []
+fonte_ids:
+  - book_eip
+  - aws_idempotent_retries
 exemplo: Um fluxo que recebe um webhook de venda, cria o cliente no CRM, emite a nota fiscal e avisa o time no chat.
 quando_usar:
   - Processos repetitivos conectam vários sistemas que já expõem APIs ou webhooks.
@@ -11,7 +13,6 @@ quando_usar:
 quando_evitar:
   - Lógica de negócio central e de alta criticidade ganha controle em código de aplicação com testes.
 status: rascunho
-publico: false
 fontes: []
 categorias:
   - "[[automacao_nocode|Automação e no-code]]"
@@ -39,7 +40,8 @@ slots:
   - id: automacao
     papel: Plataforma de fluxos
     categoria: "[[automacao_nocode|Automação e no-code]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Os conectores prontos cobrem os sistemas envolvidos, ou quem mantém os fluxos não programa."
     maisBarata:
       - tabela:activepieces
       - tabela:windmill
@@ -54,7 +56,10 @@ slots:
   - id: workflow
     papel: Orquestração durável
     categoria: "[[orquestracao_workflows_sagas|Orquestração de workflows e sagas]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "O fluxo dura horas ou dias, espera aprovação ou não pode repetir uma etapa já feita."
+    padroes:
+      - "[[saga_orquestrada|SAGA Orquestrada]]"
     maisBarata:
       - tabela:conductor
     custoBeneficio:
@@ -65,7 +70,11 @@ slots:
   - id: jobs
     papel: Filas e jobs
     categoria: "[[filas_jobs_background|Filas e jobs em background]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "A integração é em código, e o volume ou a falha do outro lado pedem fila e nova tentativa."
+    padroes:
+      - "[[retry_backoff_exponencial|Retry]]"
+      - "[[dead_letter_queue|DLQ]]"
     maisBarata:
       - "[[bullmq|BullMQ]]"
       - tabela:celery
@@ -78,7 +87,8 @@ slots:
   - id: cliente
     papel: Cliente HTTP
     categoria: "[[clientes_http_api|Clientes HTTP e API]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "Alguma chamada de API é feita em código, e não por conector."
     maisBarata:
       - "[[ky|ky]]"
     custoBeneficio:
@@ -89,7 +99,8 @@ slots:
   - id: gateway
     papel: Gateway e entrada de webhooks
     categoria: "[[gateway_api_service_mesh|Gateway de API e service mesh]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "Os fluxos recebem webhooks de fora e precisam validar a origem e limitar o volume."
     maisBarata:
       - "[[nginx|NGINX]]"
     custoBeneficio:
@@ -100,7 +111,8 @@ slots:
   - id: teste_api
     papel: Teste de APIs integradas
     categoria: "[[testes_documentacao_apis|Testes e documentação de APIs]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "A integração é em código, ou o contrato da API do parceiro muda com frequência."
     maisBarata:
       - "[[bruno|Bruno]]"
       - tabela:httpie
@@ -112,7 +124,7 @@ slots:
   - id: segredos
     papel: Segredos das integrações
     categoria: "[[senhas_segredos|Gerenciador de senhas e segredos]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - tabela:infisical
     custoBeneficio:
@@ -123,7 +135,7 @@ slots:
   - id: obs
     papel: Observabilidade dos fluxos
     categoria: "[[observabilidade_apm|Observabilidade e APM]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[opentelemetry|OpenTelemetry]]"
     custoBeneficio:
@@ -140,6 +152,7 @@ condicoes:
       - Fluxos críticos mantidos sem revisão nem versionamento.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "O fluxo vira código no repositório, com revisão, teste e versão."
   escala_volume:
     favorece:
       - Milhares de execuções por dia com retentativas e filas.
@@ -147,6 +160,7 @@ condicoes:
       - Milhões de eventos por dia, que pedem uma pipeline de streaming.
     preferir:
       - "[[pipeline_dados_streaming|Pipeline de dados em streaming]]"
+    porque: "O streaming divide os eventos entre consumidores, e a automação trata um por vez."
   orcamento:
     favorece:
       - Opções autohospedadas mantêm o custo por execução baixo.
@@ -161,6 +175,7 @@ condicoes:
       - Respostas síncronas a usuários em milissegundos.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "A função responde na hora, sem passar pela fila da automação."
   compliance_dados:
     favorece:
       - Credenciais por integração com escopo mínimo e auditoria.
@@ -175,6 +190,7 @@ condicoes:
       - Sistemas sem API, que exigem trabalho de integração sob medida.
     preferir:
       - "[[api_transacional_eventos|API transacional com eventos]]"
+    porque: "Um serviço próprio pode ler arquivo, banco ou tela onde não existe API."
   lock_in:
     favorece:
       - Fluxos exportáveis e plataformas abertas facilitam a saída.
@@ -472,7 +488,7 @@ ferramentas:
   - "[[opentelemetry|OpenTelemetry]]"
   - "[[sentry|Sentry]]"
   - "[[datadog|Datadog]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

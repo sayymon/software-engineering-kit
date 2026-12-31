@@ -4,8 +4,8 @@ demandas:
     nome: Tarefa operacional (chore)
     descricao: "Manutenção de rotina que não muda o que o produto faz, como atualizar dependências: enquadrar a tarefa, mudar com segurança e verificar."
     sigla: cho
-    publico: false
     desfecho_principal: cho_orq_e1
+    eixos_aceitos: [modo_ia, camada]
     estrategia_de_branch:
       porque: "Manutenção de rotina em ramo curto, com PR e verificações automáticas, sem se misturar com feature."
       passos:
@@ -30,7 +30,6 @@ artefatos:
     subtipo: card
     exemplo: Atualizar a biblioteca de datas para a versão com correção de fuso; pronto quando a suíte passa e nada muda para o usuário
     status: rascunho
-    publico: false
 raias:
   - id: cho_orq
     nome: 'Orquestração: tarefa operacional (chore)'
@@ -38,15 +37,11 @@ raias:
     responsabilidade: Conduzir a demanda de tarefa operacional (chore) do início ao fim, delegando cada etapa a uma raia
     cor: '#607D8B'
     orquestradora: true
-    status: rascunho
-    publico: false
   - id: cho_ent
     nome: Enquadramento da tarefa
     demanda: chore
     responsabilidade: Confirmar que é mesmo uma chore ou reclassificar para a demanda certa
     cor: '#332288'
-    status: rascunho
-    publico: false
 decisoes:
   - id: cho_ent_s0
     raia: cho_ent
@@ -58,8 +53,6 @@ decisoes:
         condicao: ''
     estado: {}
     playbook: pb_cho_ent_s0
-    status: rascunho
-    publico: false
   - id: cho_ent_t1
     raia: cho_ent
     tipo: tarefa
@@ -82,7 +75,6 @@ decisoes:
             uso: recomendada
             porque: "mostra todos os serviços que dependem do que vai mudar"
         exemplo: "Atualizar a biblioteca de datas da versão 4.2 para a 4.5; ela é usada por 6 serviços."
-        status: rascunho
       - id: cho_ent_t1_st2
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         rotulo: "Escrever por que agora e o que acontece se esperar"
@@ -95,7 +87,6 @@ decisoes:
             uso: recomendada
             porque: "diz se a tarefa tem prazo firme ou cabe na fila normal"
         exemplo: "A 4.2 sai de suporte no fim do mês e a varredura já avisa de uma falha conhecida."
-        status: rascunho
       - id: cho_ent_t1_st3
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         rotulo: "Definir o critério de pronto"
@@ -107,7 +98,6 @@ decisoes:
             uso: obrigatoria
             porque: "sem critério ninguém sabe quando a chore termina"
         exemplo: "Pronto quando os 6 serviços compilam, a suíte passa e nenhuma chamada a datas mudou de resultado."
-        status: rascunho
       - id: cho_ent_t1_st4
         sem_ferramenta: true
         rotulo: "Conferir se há sinal de que não é uma chore"
@@ -120,10 +110,20 @@ decisoes:
             uso: obrigatoria
             porque: "a lista de sinais evita enquadrar mudança de comportamento como rotina"
         exemplo: "A 4.5 muda o formato de data devolvido por uma função usada em relatório: vira migração, não chore."
-        status: rascunho
+      - id: cho_ent_t1_st5
+        rotulo: "Comparar a versão nova com a atual nos mesmos casos"
+        papel: engenheiro_de_ia
+        apoio: [qa]
+        categorias_ferramenta: [cf_evals_de_ia]
+        quando: {todos: [{var: muda_modelo_ou_prompt, igual: sim}]}
+        porque: "modelo ou prompt novo pode melhorar a média e piorar casos que já funcionavam"
+        saidas: [resultado_dos_evals]
+        tecnicas:
+        - tecnica: tec_evals
+          uso: obrigatoria
+          porque: "a comparação caso a caso no conjunto reservado mostra se a perda cabe na tolerância escrita"
+        exemplo: "Em 140 casos, a versão nova acerta 6 que a atual errava e erra 2 que ela acertava. O intervalo da diferença fica dentro da tolerância de 2 pontos de perda: a troca segue."
     playbook: pb_cho_ent_t1
-    status: rascunho
-    publico: false
   - id: cho_ent_g1
     raia: cho_ent
     tipo: bifurcacao
@@ -151,8 +151,6 @@ decisoes:
     apoio: [pm]
     consultado: [arquiteto]
     playbook: pb_cho_ent_g1
-    status: rascunho
-    publico: false
   - id: cho_ent_e1
     raia: cho_ent
     tipo: fim
@@ -164,8 +162,6 @@ decisoes:
     saidas:
       - descricao_da_tarefa
     playbook: pb_cho_ent_e1
-    status: rascunho
-    publico: false
   - id: cho_ent_e2
     raia: cho_ent
     tipo: fim
@@ -174,11 +170,15 @@ decisoes:
     condicao: ''
     proximo: []
     estado: {}
+    ligacoes:
+    - demanda_destino: feature
+      para: feat_orq_s0
+      condicao: "a tarefa muda o comportamento para quem usa"
+      tipo: encaminha
+      rotulo: "Tarefa segue como feature"
     saidas:
       - descricao_da_tarefa
     playbook: pb_cho_ent_e2
-    status: rascunho
-    publico: false
   - id: cho_ent_e3
     raia: cho_ent
     tipo: fim
@@ -190,8 +190,6 @@ decisoes:
     saidas:
       - descricao_da_tarefa
     playbook: pb_cho_ent_e3
-    status: rascunho
-    publico: false
   - id: cho_ent_e4
     raia: cho_ent
     tipo: fim
@@ -203,8 +201,6 @@ decisoes:
     saidas:
       - descricao_da_tarefa
     playbook: pb_cho_ent_e4
-    status: rascunho
-    publico: false
   - id: cho_ent_e5
     raia: cho_ent
     tipo: fim
@@ -216,8 +212,6 @@ decisoes:
     saidas:
       - descricao_da_tarefa
     playbook: pb_cho_ent_e5
-    status: rascunho
-    publico: false
   - id: cho_ent_e6
     raia: cho_ent
     tipo: fim
@@ -229,8 +223,6 @@ decisoes:
     saidas:
       - descricao_da_tarefa
     playbook: pb_cho_ent_e6
-    status: rascunho
-    publico: false
   - id: cho_ent_e7
     raia: cho_ent
     tipo: fim
@@ -242,8 +234,6 @@ decisoes:
     saidas:
       - descricao_da_tarefa
     playbook: pb_cho_ent_e7
-    status: rascunho
-    publico: false
   - id: cho_orq_s0
     raia: cho_orq
     tipo: inicio
@@ -254,8 +244,6 @@ decisoes:
         condicao: ''
     estado: {}
     playbook: pb_cho_orq_s0
-    status: rascunho
-    publico: false
   - id: cho_orq_c1
     raia: cho_orq
     tipo: chamada
@@ -281,8 +269,6 @@ decisoes:
     saidas:
       - descricao_da_tarefa
     playbook: pb_cho_orq_c1
-    status: rascunho
-    publico: false
   - id: cho_orq_c2
     raia: cho_orq
     tipo: chamada
@@ -296,8 +282,6 @@ decisoes:
     entradas:
       - descricao_da_tarefa
     playbook: pb_cho_orq_c2
-    status: rascunho
-    publico: false
   - id: cho_orq_c3
     raia: cho_orq
     tipo: chamada
@@ -311,8 +295,6 @@ decisoes:
         condicao: testes_reprovados
     estado: {}
     playbook: pb_cho_orq_c3
-    status: rascunho
-    publico: false
   - id: cho_orq_c4
     raia: cho_orq
     tipo: chamada
@@ -333,8 +315,6 @@ decisoes:
       recomendacao: "Passe o checklist de revisão, rode os testes e peça a revisão de um agente. Se tocar em segurança ou em dados pessoais, procure uma pessoa de fora."
       fontes: [tec_checklist_revisao, tec_code_review]
       segue_por: cho_orq_c5
-    status: rascunho
-    publico: false
   - id: cho_orq_c5
     raia: cho_orq
     tipo: chamada
@@ -348,8 +328,6 @@ decisoes:
         condicao: implantacao_revertida
     estado: {}
     playbook: pb_cho_orq_c5
-    status: rascunho
-    publico: false
   - id: cho_orq_e1
     raia: cho_orq
     tipo: fim
@@ -359,8 +337,6 @@ decisoes:
     proximo: []
     estado: {}
     playbook: pb_cho_orq_e1
-    status: rascunho
-    publico: false
   - id: cho_orq_e2
     raia: cho_orq
     tipo: fim
@@ -376,8 +352,6 @@ decisoes:
         tipo: aciona
         rotulo: Chore vira feature
     playbook: pb_cho_orq_e2
-    status: rascunho
-    publico: false
   - id: cho_orq_e3
     raia: cho_orq
     tipo: fim
@@ -393,8 +367,6 @@ decisoes:
         tipo: aciona
         rotulo: Chore vira dívida técnica
     playbook: pb_cho_orq_e3
-    status: rascunho
-    publico: false
   - id: cho_orq_e4
     raia: cho_orq
     tipo: fim
@@ -410,8 +382,6 @@ decisoes:
         tipo: aciona
         rotulo: Chore vira migração
     playbook: pb_cho_orq_e4
-    status: rascunho
-    publico: false
   - id: cho_orq_e5
     raia: cho_orq
     tipo: fim
@@ -427,8 +397,6 @@ decisoes:
         tipo: aciona
         rotulo: Chore vira mudança de infraestrutura
     playbook: pb_cho_orq_e5
-    status: rascunho
-    publico: false
   - id: cho_orq_e6
     raia: cho_orq
     tipo: fim
@@ -444,8 +412,6 @@ decisoes:
         tipo: aciona
         rotulo: Chore vira descontinuação
     playbook: pb_cho_orq_e6
-    status: rascunho
-    publico: false
   - id: cho_orq_e7
     raia: cho_orq
     tipo: fim
@@ -461,14 +427,10 @@ decisoes:
         tipo: aciona
         rotulo: Chore vira demanda de segurança
     playbook: pb_cho_orq_e7
-    status: rascunho
-    publico: false
 playbooks:
   - id: pb_cho_ent_s0
     exemplo: "A raia Enquadramento da tarefa começa; o primeiro passo é «Descrever a tarefa e o critério de pronto»."
     resumo: 'Início da raia Enquadramento da tarefa. Responsabilidade: confirmar que é mesmo uma chore ou reclassificar para a demanda certa.'
-    status: rascunho
-    publico: false
   - id: pb_cho_ent_t1
     exemplo: "Atualizar a biblioteca de datas da versão 4.2 para a 4.5; ela é usada por 6 serviços. A 4.2 sai de suporte no fim do mês e a varredura já avisa de uma falha conhecida. Pronto quando os 6 serviços compilam, a suíte passa e nenhuma chamada a datas mudou de resultado. A 4.5 muda o formato de data devolvido por uma função usada em relatório: vira migração, não chore."
     resumo: "Objetivo: descrever a tarefa operacional e o critério de pronto, e confirmar que ela é rotina e não uma mudança de comportamento disfarçada."
@@ -482,124 +444,80 @@ playbooks:
     - "Chamar de chore uma mudança que altera o comportamento para o usuário"
     - "Tarefa sem critério de pronto"
     tecnicas: [tec_analise_de_dependencias, tec_classes_de_servi_o, tec_criterios_aceitacao, tec_checklist_revisao]
-    status: rascunho
-    publico: false
   - id: pb_cho_ent_g1
     exemplo: "Tech Lead decide com Descrição da tarefa: «sim: rotina, sem mudança de comportamento» leva a «Confirmada como chore»; «muda comportamento para o usuário» leva a «Reclassificar como feature»; «adiada até atrasar cada mudança» leva a «Reclassificar como dívida técnica»; «exige migração ou upgrade com quebra de compatibilidade» leva a «Reclassificar como migração»; «exige mudança de infraestrutura» leva a «Reclassificar como infraestrutura»; «remove algo que ainda tem consumidores» leva a «Reclassificar como descontinuação»; «sinal de invasão ou falha de segurança» leva a «Reclassificar como segurança». Por exemplo, Descrição da tarefa: Atualizar a biblioteca de datas para a versão com correção de fuso; pronto quando a suíte passa e nada muda para o usuário."
     resumo: Ainda é uma chore? A resposta decide o retorno da raia.
-    status: rascunho
-    publico: false
   - id: pb_cho_ent_e1
     exemplo: "A raia Enquadramento da tarefa devolve «Confirmada como chore» entregando Descrição da tarefa; em Enquadramento da tarefa (cho_orq_c1), o fluxo segue para «Execução das tarefas». Por exemplo, Descrição da tarefa: Atualizar a biblioteca de datas para a versão com correção de fuso; pronto quando a suíte passa e nada muda para o usuário."
     resumo: Retorno «Confirmada como chore» da raia Enquadramento da tarefa. Quem chamou a raia segue por este retorno.
-    status: rascunho
-    publico: false
   - id: pb_cho_ent_e2
     exemplo: "A raia Enquadramento da tarefa devolve «Reclassificar como feature» entregando Descrição da tarefa; em Enquadramento da tarefa (cho_orq_c1), o fluxo segue para «Reclassificada como feature». Por exemplo, Descrição da tarefa: Atualizar a biblioteca de datas para a versão com correção de fuso; pronto quando a suíte passa e nada muda para o usuário."
     resumo: Retorno «Reclassificar como feature» da raia Enquadramento da tarefa. Quem chamou a raia segue por este retorno.
-    status: rascunho
-    publico: false
   - id: pb_cho_ent_e3
     exemplo: "A raia Enquadramento da tarefa devolve «Reclassificar como dívida técnica» entregando Descrição da tarefa; em Enquadramento da tarefa (cho_orq_c1), o fluxo segue para «Reclassificada como dívida técnica». Por exemplo, Descrição da tarefa: Atualizar a biblioteca de datas para a versão com correção de fuso; pronto quando a suíte passa e nada muda para o usuário."
     resumo: Retorno «Reclassificar como dívida técnica» da raia Enquadramento da tarefa. Quem chamou a raia segue por este retorno.
-    status: rascunho
-    publico: false
   - id: pb_cho_ent_e4
     exemplo: "A raia Enquadramento da tarefa devolve «Reclassificar como migração» entregando Descrição da tarefa; em Enquadramento da tarefa (cho_orq_c1), o fluxo segue para «Reclassificada como migração». Por exemplo, Descrição da tarefa: Atualizar a biblioteca de datas para a versão com correção de fuso; pronto quando a suíte passa e nada muda para o usuário."
     resumo: Retorno «Reclassificar como migração» da raia Enquadramento da tarefa. Quem chamou a raia segue por este retorno.
-    status: rascunho
-    publico: false
   - id: pb_cho_ent_e5
     exemplo: "A raia Enquadramento da tarefa devolve «Reclassificar como infraestrutura» entregando Descrição da tarefa; em Enquadramento da tarefa (cho_orq_c1), o fluxo segue para «Reclassificada como infraestrutura». Por exemplo, Descrição da tarefa: Atualizar a biblioteca de datas para a versão com correção de fuso; pronto quando a suíte passa e nada muda para o usuário."
     resumo: Retorno «Reclassificar como infraestrutura» da raia Enquadramento da tarefa. Quem chamou a raia segue por este retorno.
-    status: rascunho
-    publico: false
   - id: pb_cho_ent_e6
     exemplo: "A raia Enquadramento da tarefa devolve «Reclassificar como descontinuação» entregando Descrição da tarefa; em Enquadramento da tarefa (cho_orq_c1), o fluxo segue para «Reclassificada como descontinuação». Por exemplo, Descrição da tarefa: Atualizar a biblioteca de datas para a versão com correção de fuso; pronto quando a suíte passa e nada muda para o usuário."
     resumo: Retorno «Reclassificar como descontinuação» da raia Enquadramento da tarefa. Quem chamou a raia segue por este retorno.
-    status: rascunho
-    publico: false
   - id: pb_cho_orq_s0
     exemplo: "A raia Orquestração: tarefa operacional (chore) começa; o primeiro passo é «Enquadramento da tarefa»."
     resumo: 'Chore é manutenção de rotina sem mudança de comportamento para o usuário: atualizar dependência, renovar certificado, ajustar configuração. Se muda comportamento, é feature; se foi adiada até
       acumular custo, virou dívida técnica, migração, mudança de infraestrutura ou descontinuação.'
-    status: rascunho
-    publico: false
   - id: pb_cho_orq_c1
     exemplo: "Chama a raia Enquadramento da tarefa; «Confirmada como chore» leva a «Execução das tarefas»; «Reclassificar como feature» leva a «Reclassificada como feature»; «Reclassificar como dívida técnica» leva a «Reclassificada como dívida técnica»; «Reclassificar como migração» leva a «Reclassificada como migração»; «Reclassificar como infraestrutura» leva a «Reclassificada como infraestrutura»; «Reclassificar como descontinuação» leva a «Reclassificada como descontinuação»; «Reclassificar como segurança» leva a «Reclassificada como segurança». Por exemplo, Descrição da tarefa: Atualizar a biblioteca de datas para a versão com correção de fuso; pronto quando a suíte passa e nada muda para o usuário."
     resumo: Chama a raia Enquadramento da tarefa. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: confirmada_como_chore, reclassificar_como_feature, reclassificar_como_divida_tecnica, reclassificar_como_migracao, reclassificar_como_infraestrutura, reclassificar_como_descontinuacao'
-    status: rascunho
-    publico: false
   - id: pb_cho_orq_c2
     exemplo: "Chama a raia Execução por papéis; «Execução integrada e pronta para validar» leva a «Testes automatizados». Por exemplo, Descrição da tarefa: Atualizar a biblioteca de datas para a versão com correção de fuso; pronto quando a suíte passa e nada muda para o usuário."
     resumo: Chama a raia Execução das tarefas. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: execucao_integrada'
-    status: rascunho
-    publico: false
   - id: pb_cho_orq_c3
     exemplo: "Chama a raia Testes automatizados e regressão; «Testes da feature aprovados» leva a «Review humano»; «Testes reprovados depois de 3 tentativas» leva a «Execução das tarefas»."
     resumo: Chama a raia Testes automatizados. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: testes_aprovados, testes_reprovados'
-    status: rascunho
-    publico: false
   - id: pb_cho_orq_c4
     exemplo: "Chama a raia Review humano; «Entrega aprovada pelo humano» leva a «Implantação»; «Ajustes solicitados no review» leva a «Execução das tarefas»."
     resumo: Chama a raia Review humano. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: aprovado_pelo_humano, ajustes_solicitados'
-    status: rascunho
-    publico: false
   - id: pb_cho_orq_c5
     exemplo: "Chama a raia Implantação; «Implantada e saudável em produção» leva a «Tarefa concluída e implantada»; «Implantação revertida» leva a «Execução das tarefas»."
     resumo: Chama a raia Implantação. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: implantado, implantacao_revertida'
-    status: rascunho
-    publico: false
   - id: pb_cho_orq_e1
     exemplo: "A demanda termina em «Tarefa concluída e implantada»: tarefa concluída e implantada."
     resumo: Tarefa concluída e implantada. Fim da demanda.
-    status: rascunho
-    publico: false
   - id: pb_cho_orq_e2
     exemplo: "A demanda termina em «Reclassificada como feature»: reclassificada como feature."
     resumo: Reclassificada como feature. Fim da demanda.
-    status: rascunho
-    publico: false
   - id: pb_cho_orq_e3
     exemplo: "A demanda termina em «Reclassificada como dívida técnica»: reclassificada como dívida técnica."
     resumo: Reclassificada como dívida técnica. Fim da demanda.
-    status: rascunho
-    publico: false
   - id: pb_cho_orq_e4
     exemplo: "A demanda termina em «Reclassificada como migração»: reclassificada como migração."
     resumo: Reclassificada como migração. Fim da demanda.
-    status: rascunho
-    publico: false
   - id: pb_cho_orq_e5
     exemplo: "A demanda termina em «Reclassificada como infraestrutura»: reclassificada como infraestrutura."
     resumo: Reclassificada como infraestrutura. Fim da demanda.
-    status: rascunho
-    publico: false
   - id: pb_cho_orq_e6
     exemplo: "A demanda termina em «Reclassificada como descontinuação»: reclassificada como descontinuação."
     resumo: Reclassificada como descontinuação. Fim da demanda.
-    status: rascunho
-    publico: false
   - id: pb_cho_ent_e7
     exemplo: "A raia Enquadramento da tarefa devolve «Reclassificar como segurança» entregando Descrição da tarefa; em Enquadramento da tarefa (cho_orq_c1), o fluxo segue para «Reclassificada como segurança». Por exemplo, Descrição da tarefa: Atualizar a biblioteca de datas para a versão com correção de fuso; pronto quando a suíte passa e nada muda para o usuário."
     resumo: 'Retorno «Reclassificar como segurança»: durante a tarefa operacional apareceu sinal de invasão ou de falha de segurança. Pare a chore e abra a demanda de segurança num canal restrito.'
-    status: rascunho
-    publico: false
   - id: pb_cho_orq_e7
     exemplo: "A demanda termina em «Reclassificada como segurança»: reclassificada como segurança."
     resumo: Reclassificada como segurança. A demanda de segurança tria, contém, corrige e divulga.
-    status: rascunho
-    publico: false
 
 celulas:
   - demanda: chore
@@ -610,7 +528,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: chore
     requisito: nao_funcional
     perguntas_chave: []
@@ -619,7 +536,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: chore
     requisito: restricao
     perguntas_chave: []
@@ -628,7 +544,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: chore
     requisito: probabilistico_ia
     perguntas_chave: []
@@ -637,33 +552,24 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
 perguntas:
   - id: pq_cho_ent_t1_1
     responde_com: [tec_analise_de_dependencias]
     registra_em: [descricao_da_tarefa]
     texto: "O que exatamente será feito, e quais serviços isso alcança?"
     depende_de: [cho_ent_t1]
-    status: rascunho
-    publico: false
   - id: pq_cho_ent_t1_2
     responde_com: [tec_classes_de_servi_o]
     registra_em: [descricao_da_tarefa]
     texto: "Por que agora, e o que acontece se esperar?"
     depende_de: [cho_ent_t1]
-    status: rascunho
-    publico: false
   - id: pq_cho_ent_t1_3
     responde_com: [tec_criterios_aceitacao]
     registra_em: [descricao_da_tarefa]
     texto: "Como saber que terminou?"
     depende_de: [cho_ent_t1]
-    status: rascunho
-    publico: false
   - id: pq_cho_ent_t1_4
     responde_com: [tec_checklist_revisao]
     registra_em: [descricao_da_tarefa]
     texto: "Há sinal de mudança de comportamento, quebra de compatibilidade, consumidores ou invasão?"
     depende_de: [cho_ent_t1]
-    status: rascunho
-    publico: false

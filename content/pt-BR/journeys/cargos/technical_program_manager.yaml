@@ -3,7 +3,6 @@ id: technical_program_manager
 tipo: cargo
 nome: Technical program manager (TPM)
 descricao: Coordena programas técnicos entre times, com dependências, riscos e cronograma.
-publico: false
 trilha: produto
 nomesDeMercado:
 - Gerente de programas técnicos

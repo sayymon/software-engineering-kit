@@ -27,7 +27,7 @@ plataformas:
 linguagens:
   - swift
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -81,7 +81,7 @@ Linguagem compilada, open source e multiplataforma criada pela [[apple|Apple]], 
 ## Compatibilidade e Plataformas
 - **Plataformas:** macos, ios, linux, windows, cli
 - **Linguagens:** swift
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - desenvolvimento para plataformas Apple exige um Mac com Xcode; o toolchain oficial também roda em Linux e Windows (server, CLI e CI)

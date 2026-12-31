@@ -10,7 +10,6 @@ quando_usar:
 quando_evitar:
   - 'Quando se pretende copiar o resultado para um produto: ele deriva do original.'
 status: rascunho
-publico: false
 dataVerificacao: '2026-11-29'
 tags:
   - engenharia-reversa

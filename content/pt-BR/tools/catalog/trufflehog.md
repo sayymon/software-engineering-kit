@@ -28,7 +28,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -62,7 +62,7 @@ Varre repositórios Git, históricos, buckets e outras fontes em busca de segred
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** seguranca
 ## Restrições e Especificações
 - a edição enterprise tem preço sob consulta (não verificado)

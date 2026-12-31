@@ -3,7 +3,6 @@ id: engenheiro_de_dados_cargo
 tipo: cargo
 nome: Engenheiro de dados
 descricao: Constrói e opera pipelines, modelos e plataformas de dados.
-publico: false
 trilha: dados
 nomesDeMercado:
 - Engenheiro de dados

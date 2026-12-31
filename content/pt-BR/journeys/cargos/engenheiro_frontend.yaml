@@ -3,7 +3,6 @@ id: engenheiro_frontend
 tipo: cargo
 nome: Desenvolvedor front-end
 descricao: Desenvolve a interface web e a experiência no navegador.
-publico: false
 trilha: engenharia
 nomesDeMercado:
 - Desenvolvedor front-end

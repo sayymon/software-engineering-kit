@@ -26,7 +26,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -78,7 +78,7 @@ Help desk com plano gratuito e automações.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, self-hosted, android, ios
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - precoUSD é a tarifa de agente/mês (cobrança anual), não um valor mensal

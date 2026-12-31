@@ -28,7 +28,7 @@ plataformas:
 linguagens:
   - php
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -63,7 +63,7 @@ Framework PHP mais popular, com ecossistema completo.
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** php
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

@@ -1,0 +1,61 @@
+---
+id: modelagem_dimensional
+tipo: abordagem
+nome: "Modelagem dimensional"
+aliases:
+  - "esquema estrela"
+  - "fato e dimensão"
+descricao: "Forma de organizar dados para análise: uma tabela guarda o que aconteceu, e as outras guardam quem, o quê, onde e quando."
+exemplo: "A tabela de vendas tem uma linha por item vendido. Produto, loja e data ficam em tabelas ao lado, e qualquer pessoa soma vendas por loja sem escrever uma consulta longa."
+quando_usar:
+  - "Relatórios e painéis que muita gente consulta"
+  - "Números que precisam bater entre áreas"
+quando_evitar:
+  - "Banco que atende o sistema no dia a dia, com muitas gravações pequenas"
+  - "Análise única, que ninguém vai repetir"
+status: rascunho
+fonte_ids:
+  - kimball_modelagem_dimensional
+dataVerificacao: 2026-12-29
+tags:
+  - fundamentos
+  - dados
+  - modelagem
+---
+# Modelagem dimensional
+A pergunta que abre tudo é: o que uma linha representa? Essa resposta se chama grão, e vem antes de qualquer coluna.
+
+## Na ordem
+1. **Processo:** o que você quer medir, como venda ou entrega.
+2. **Grão:** o que é uma linha. Por exemplo, um item de um pedido.
+3. **Dimensões:** quem, o quê, onde e quando.
+4. **Fatos:** os números daquele grão, como quantidade e valor.
+
+Misturar dois grãos na mesma tabela é o erro mais caro: a soma conta a mesma coisa duas vezes.
+
+## Peças
+- **Fato:** o que aconteceu, em números.
+- **Dimensão:** a descrição usada para filtrar e agrupar.
+- **Esquema estrela:** o fato no centro e as dimensões ligadas direto a ele. É o ponto de partida.
+- **Floco de neve:** a dimensão é quebrada em mais tabelas. Repete menos texto e complica a consulta.
+- **Dimensão conformada:** a mesma dimensão, com os mesmos valores, usada por vários fatos. É o que permite comparar venda com estoque.
+- **Chave substituta:** um número próprio da dimensão, e não o código do sistema de origem. Com ele, o mesmo cliente pode ter mais de uma versão.
+
+## Quando a descrição muda
+Um cliente muda de cidade. O que fazer com as vendas antigas?
+
+| Tipo | O que faz | Use quando |
+|---|---|---|
+| 1 | Troca o valor e perde o antigo | Era um erro, ou o passado não importa |
+| 2 | Cria uma linha nova, com início, fim e marca de atual | O relatório antigo precisa continuar igual |
+| 3 | Guarda o valor anterior em outra coluna | Você quer comparar só o antes e o depois |
+
+O tipo 1 muda totais já publicados. Avise quem usa.
+
+## Confira
+- [ ] O grão está escrito numa frase?
+- [ ] Todo número da tabela vale para esse grão?
+- [ ] As dimensões comuns têm os mesmos valores em todos os fatos?
+- [ ] Cada coluna que muda tem um tipo escolhido?
+
+Relacionado: [[contratos_de_dados_e_lakehouse|Contratos de dados e lakehouse]] e [[observabilidade_de_dados|Observabilidade de dados]].

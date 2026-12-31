@@ -26,7 +26,7 @@ plataformas:
 linguagens:
   - java
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -67,7 +67,7 @@ Ferramenta de build para [[java|Java]] que compila, testa e documenta projetos a
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** java
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** desenvolvimento-software
 ## Restrições e Especificações
 - sem restrições relevantes registradas

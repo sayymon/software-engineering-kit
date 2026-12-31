@@ -29,7 +29,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -67,7 +67,7 @@ Editor de áudio multipista de código aberto.
 ## Compatibilidade e Plataformas
 - **Plataformas:** windows, macos, linux
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Uso comercial de faixas geradas por IA depende do plano e dos termos de cada serviço

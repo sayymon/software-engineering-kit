@@ -5,9 +5,8 @@ nome: Falha de autenticação
 descricao: Controles de identidade permitem acesso indevido ou não resistem ao ciclo de vida da credencial.
 fonte_ids:
   - owasp_authn
-  - owasp_top_10_2025
+  - owasp_top10
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 fontes:
   - id: owasp_authn
@@ -16,12 +15,6 @@ fontes:
     link: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
     status_revisao: pendente
     proxima_revisao: 2027-11-29
-  - id: owasp_top_10_2025
-    tipo: artigo
-    titulo: OWASP Top 10 2025
-    link: https://owasp.org/projects/top-ten/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-28
 dataVerificacao: 2026-11-28
 tags:
   - categoria:ataque

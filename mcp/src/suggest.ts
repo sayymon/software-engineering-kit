@@ -6,16 +6,18 @@
 export const REPO_URL = 'https://github.com/sayymon/software-engineering-kit';
 export const ISSUE_LIMIT = 8 * 1024;
 
-export type Kind = 'tool' | 'technique' | 'improvement' | 'fix';
+export const KINDS = ['tool', 'technique', 'improvement', 'fix', 'step'] as const;
+export type Kind = (typeof KINDS)[number];
 export type SourceRef = { url: string; date?: string };
-export type SuggestInput = { kind: Kind; title: string; description: string; sources: SourceRef[]; target?: string };
+export type SuggestInput = { kind: Kind; title: string; description: string; sources: SourceRef[]; target?: string; version?: string };
 
 /** Option labels of the `kind` dropdown in .github/ISSUE_TEMPLATE/content_suggestion.yml. */
 export const KIND_OPTION: Record<Kind, string> = {
   tool: 'New tool or technique / Nova ferramenta ou técnica',
   technique: 'New tool or technique / Nova ferramenta ou técnica',
-  improvement: 'New note / Nova nota',
+  improvement: 'Improvement to an existing note / Melhoria',
   fix: 'Fix to an existing note / Correção',
+  step: 'Flow step / Passo de fluxo',
 };
 
 /** Kit style for content: no dashes used as punctuation and no emoji (check `estilo` of `npm run validate`). */
@@ -45,12 +47,15 @@ function sourceLines(sources: SourceRef[]): string[] {
   return sources.map((s) => `- ${s.url} (${s.date ? `accessed ${s.date}` : 'não verificado: no access date'})`);
 }
 
-/** Prefilled issue link; the proposal is cut (with a notice) so the whole link stays under 8 KB. */
+/**
+ * Prefilled issue link, without a label: GitHub documents a 404 for a query parameter the person has no permission to use, and only
+ * who triages the repository can label. The `origin` field marks where the issue came from.
+ * The proposal is cut (with a notice) so the whole link stays under 8 KB.
+ */
 export function issueLink(input: SuggestInput): { url: string; truncated: boolean } {
   const build = (proposal: string) => {
     const params = new URLSearchParams({
       template: 'content_suggestion.yml',
-      labels: 'via-mcp',
       title: `[${input.kind}] ${input.title}`,
       kind: KIND_OPTION[input.kind],
       origin: 'sek-mcp',
@@ -64,6 +69,7 @@ export function issueLink(input: SuggestInput): { url: string; truncated: boolea
     '',
     'Sources / Fontes:',
     ...(input.sources.length ? sourceLines(input.sources) : ['- none given / nenhuma (não verificado)']),
+    ...(input.version ? ['', `Kit version / Versão do kit: ${input.version}`] : []),
   ].join('\n');
   let url = build(full);
   if (url.length <= ISSUE_LIMIT) return { url, truncated: false };

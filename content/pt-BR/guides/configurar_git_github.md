@@ -34,7 +34,6 @@ fontes:
     status_revisao: revisada
     proxima_revisao: 2027-11-23
 status: rascunho
-publico: false
 raias:
   - id: git_orq
     nome: Orquestração do Git com GitHub
@@ -493,6 +492,7 @@ perguntasDecisao:
     eixo: contexto
 objetivo: Ter Git instalado com identidade correta, autenticação segura no GitHub, o primeiro repositório conectado e a branch principal protegida, com acessos revisáveis.
 preRequisitos:
+  - "Entender commit, ramo e junção: [[controle_de_versao|Controle de versão]]."
   - Uma conta no GitHub com autenticação em dois fatores ativa.
   - Permissão para instalar software na máquina.
   - A política da organização para chaves, commits assinados e SSO, quando existir.
@@ -682,6 +682,9 @@ tags:
   - guia-pratico
 ---
 # Como configurar Git com GitHub
+
+## Se é a primeira vez
+Escolha a autenticação por HTTPS com a ferramenta de linha de comando do GitHub, que é o caminho com menos passos. Crie um repositório privado de estudo, faça um commit e confira na página se o autor é você. Políticas de organização e várias identidades podem esperar. Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
 
 ## Relacionamentos
 - **Hub:** [[hub_guides|Mapa de Guias Práticos]], [[hub_stacks|Mapa de Stacks de Engenharia]], [[hub_tools|Mapa de Ferramentas de Engenharia]] e [[hub_patterns|Mapa de Padrões de Engenharia]]

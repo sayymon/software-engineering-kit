@@ -5,7 +5,7 @@ demandas:
     nome: "Apresentação de projeto ou tecnologia"
     descricao: "Convencer ou informar um público: definir objetivo, montar a narrativa e o material, ensaiar, apresentar e colher retorno."
     sigla: apr
-    publico: false
+    eixos_aceitos: [formato_da_apresentacao]
     estrategia_de_branch:
       porque: "O roteiro e o material vivem versionados: cada ensaio gera uma versão, e a que foi apresentada entra na main com o registro das decisões."
       passos:
@@ -35,7 +35,6 @@ artefatos:
     tipo: documento
     subtipo: analise
     status: rascunho
-    publico: false
   - id: objetivo_da_apresentacao
     nome: "Objetivo da apresentação"
     descricao: "O que o público deve decidir, apoiar ou levar ao sair, em uma frase, com o tempo disponível"
@@ -43,7 +42,6 @@ artefatos:
     tipo: documento
     subtipo: especificacao
     status: rascunho
-    publico: false
   - id: roteiro_da_narrativa
     nome: "Roteiro da narrativa"
     descricao: "A sequência da fala: problema, solução, evidência e pedido final, com o formato escolhido e o tempo de cada parte"
@@ -51,7 +49,6 @@ artefatos:
     tipo: documento
     subtipo: plano
     status: rascunho
-    publico: false
   - id: material_da_apresentacao
     nome: "Material da apresentação"
     descricao: "Os slides, o documento ou a demonstração que acompanham a fala, na versão que vai ao público"
@@ -59,7 +56,6 @@ artefatos:
     tipo: documento
     subtipo: relatorio
     status: rascunho
-    publico: false
   - id: plano_b_da_demo
     nome: "Plano B da demonstração"
     descricao: "O que fazer se a demonstração falhar: gravação, capturas de tela ou roteiro passo a passo, e quando trocar para ele"
@@ -67,7 +63,6 @@ artefatos:
     tipo: documento
     subtipo: plano
     status: rascunho
-    publico: false
   - id: feedback_do_ensaio
     nome: "Feedback do ensaio"
     descricao: "O que a plateia de teste entendeu, onde se perdeu, as perguntas que fez e o tempo real de cada parte"
@@ -75,7 +70,6 @@ artefatos:
     tipo: documento
     subtipo: relatorio
     status: rascunho
-    publico: false
   - id: registro_das_decisoes
     nome: "Registro das decisões"
     descricao: "As decisões tomadas, os pedidos e as perguntas sem resposta, cada um com dono, prazo e a demanda que vai abrir"
@@ -83,7 +77,6 @@ artefatos:
     tipo: documento
     subtipo: registro
     status: rascunho
-    publico: false
 
 raias:
   - id: apr_orq
@@ -92,46 +85,34 @@ raias:
     responsabilidade: "Levar um público específico a entender e decidir algo a partir de uma fala ou demonstração, e transformar o que foi decidido em trabalho"
     cor: '#607D8B'
     orquestradora: true
-    status: rascunho
-    publico: false
   - id: apr_pub
     nome: "Público e objetivo"
     demanda: apresentacao
     responsabilidade: "Saber quem vai ouvir, o que já sabe e o que deve decidir ou levar, e conferir se isso cabe no tempo disponível"
     cor: '#332288'
-    status: rascunho
-    publico: false
   - id: apr_nar
     nome: "Narrativa"
     demanda: apresentacao
     responsabilidade: "Montar a história do problema ao pedido final, com a evidência que sustenta cada afirmação, e escolher o formato"
     cor: '#117733'
-    status: rascunho
-    publico: false
     entradas: [perfil_do_publico, objetivo_da_apresentacao, estrutura_do_time]
   - id: apr_mat
     nome: "Material"
     demanda: apresentacao
     responsabilidade: "Produzir o material e a demonstração, e preparar o plano B para quando a demonstração falhar"
     cor: '#CC6677'
-    status: rascunho
-    publico: false
     entradas: [roteiro_da_narrativa, estrutura_do_time]
   - id: apr_ens
     nome: "Ensaio e entrega"
     demanda: apresentacao
     responsabilidade: "Ensaiar com uma plateia de teste, achar o que quebra a fala e apresentar"
     cor: '#DDAA33'
-    status: rascunho
-    publico: false
     entradas: [roteiro_da_narrativa, material_da_apresentacao, plano_b_da_demo]
   - id: apr_ret
     nome: "Retorno"
     demanda: apresentacao
     responsabilidade: "Coletar perguntas e feedback, registrar as decisões e os próximos passos e abrir as demandas que nasceram da apresentação"
     cor: '#44AA99'
-    status: rascunho
-    publico: false
     entradas: [objetivo_da_apresentacao, registro_das_decisoes]
 
 decisoes:
@@ -146,8 +127,6 @@ decisoes:
       condicao: ""
     estado: {}
     playbook: pb_apr_orq_s0
-    status: rascunho
-    publico: false
   - id: apr_orq_c1
     raia: apr_orq
     tipo: chamada
@@ -161,8 +140,6 @@ decisoes:
       condicao: sem_objetivo
     estado: {}
     playbook: pb_apr_orq_c1
-    status: rascunho
-    publico: false
   - id: apr_orq_c2
     raia: apr_orq
     tipo: chamada
@@ -177,8 +154,6 @@ decisoes:
     estado: {}
     entradas: [perfil_do_publico, objetivo_da_apresentacao]
     playbook: pb_apr_orq_c2
-    status: rascunho
-    publico: false
   - id: apr_orq_c3
     raia: apr_orq
     tipo: chamada
@@ -193,8 +168,6 @@ decisoes:
     estado: {}
     entradas: [roteiro_da_narrativa]
     playbook: pb_apr_orq_c3
-    status: rascunho
-    publico: false
   - id: apr_orq_c4
     raia: apr_orq
     tipo: chamada
@@ -209,8 +182,6 @@ decisoes:
     estado: {}
     entradas: [roteiro_da_narrativa, material_da_apresentacao, plano_b_da_demo]
     playbook: pb_apr_orq_c4
-    status: rascunho
-    publico: false
   - id: apr_orq_c5
     raia: apr_orq
     tipo: chamada
@@ -229,8 +200,6 @@ decisoes:
     estado: {}
     entradas: [objetivo_da_apresentacao, registro_das_decisoes]
     playbook: pb_apr_orq_c5
-    status: rascunho
-    publico: false
   - id: apr_orq_e1
     raia: apr_orq
     tipo: fim
@@ -247,8 +216,6 @@ decisoes:
       tipo: aciona
       rotulo: "Apresentação aprova feature"
     playbook: pb_apr_orq_e1
-    status: rascunho
-    publico: false
   - id: apr_orq_e2
     raia: apr_orq
     tipo: fim
@@ -265,8 +232,6 @@ decisoes:
       tipo: aciona
       rotulo: "Apresentação pede spike"
     playbook: pb_apr_orq_e2
-    status: rascunho
-    publico: false
   - id: apr_orq_e3
     raia: apr_orq
     tipo: fim
@@ -277,8 +242,6 @@ decisoes:
     retorno: cancelada
     entradas: [objetivo_da_apresentacao]
     playbook: pb_apr_orq_e3
-    status: rascunho
-    publico: false
   - id: apr_orq_e4
     raia: apr_orq
     tipo: fim
@@ -295,8 +258,6 @@ decisoes:
       tipo: aciona
       rotulo: "Apresentação vira documentação"
     playbook: pb_apr_orq_e4
-    status: rascunho
-    publico: false
   - id: apr_orq_e5
     raia: apr_orq
     tipo: fim
@@ -307,8 +268,6 @@ decisoes:
     retorno: encerrada
     entradas: [registro_das_decisoes]
     playbook: pb_apr_orq_e5
-    status: rascunho
-    publico: false
 
   # Público e objetivo
   - id: apr_pub_s0
@@ -321,8 +280,6 @@ decisoes:
       condicao: ""
     estado: {}
     playbook: pb_apr_pub_s0
-    status: rascunho
-    publico: false
   - id: apr_pub_t1
     raia: apr_pub
     tipo: tarefa
@@ -345,7 +302,6 @@ decisoes:
             uso: recomendada
             porque: "mostra quem decide, quem influencia e quem só precisa saber, e a fala muda para cada um"
         exemplo: "Diretor de produto decide; os tech leads influenciam e temem o custo de operação; o time de suporte só precisa saber o que muda para ele."
-        status: rascunho
       - id: apr_pub_t1_st2
         sem_ferramenta: true
         rotulo: "Registrar quem prepara e apresenta: uma pessoa só, papéis acumulados ou um papel por pessoa"
@@ -354,10 +310,7 @@ decisoes:
         entradas: [perfil_do_publico]
         saidas: [perfil_do_publico, estrutura_do_time]
         exemplo: "Tech lead de pagamentos apresenta a tecnologia; a PM abre com o problema; o arquiteto responde as perguntas técnicas."
-        status: rascunho
     playbook: pb_apr_pub_t1
-    status: rascunho
-    publico: false
   - id: apr_pub_t2
     raia: apr_pub
     tipo: tarefa
@@ -382,7 +335,6 @@ decisoes:
             uso: recomendada
             porque: "liga o objetivo ao que cada grupo do público precisa fazer depois da fala"
         exemplo: "A diretoria aprova um piloto de fila no checkout; os tech leads saem sabendo o custo de operação; o suporte sabe o que muda no atendimento."
-        status: rascunho
       - id: apr_pub_t2_st2
         categorias_ferramenta: [cf_comunicacao_da_equipe]
         rotulo: "Confirmar o tempo disponível e o formato da sessão"
@@ -394,10 +346,7 @@ decisoes:
             uso: recomendada
             porque: "o tempo fixo obriga a cortar o objetivo antes de cortar a fala no meio"
         exemplo: "20 minutos na reunião mensal de produto, 5 deles para perguntas. Cabe uma decisão, não três."
-        status: rascunho
     playbook: pb_apr_pub_t2
-    status: rascunho
-    publico: false
   - id: apr_pub_g1
     raia: apr_pub
     tipo: bifurcacao
@@ -419,8 +368,6 @@ decisoes:
       apoio: []
       exemplo: "Quem apresenta sozinho confere o objetivo com quem pediu a apresentação numa mensagem curta, antes de preparar qualquer slide."
     playbook: pb_apr_pub_g1
-    status: rascunho
-    publico: false
   - id: apr_pub_e1
     raia: apr_pub
     tipo: fim
@@ -431,8 +378,6 @@ decisoes:
     retorno: definido
     saidas: [perfil_do_publico, objetivo_da_apresentacao]
     playbook: pb_apr_pub_e1
-    status: rascunho
-    publico: false
   - id: apr_pub_e2
     raia: apr_pub
     tipo: fim
@@ -443,8 +388,6 @@ decisoes:
     retorno: sem_objetivo
     saidas: [objetivo_da_apresentacao]
     playbook: pb_apr_pub_e2
-    status: rascunho
-    publico: false
 
   # Narrativa
   - id: apr_nar_s0
@@ -457,8 +400,6 @@ decisoes:
       condicao: ""
     estado: {}
     playbook: pb_apr_nar_s0
-    status: rascunho
-    publico: false
   - id: apr_nar_t1
     raia: apr_nar
     tipo: tarefa
@@ -483,7 +424,6 @@ decisoes:
             uso: recomendada
             porque: "quem decide ouve o pedido primeiro e os argumentos depois, e não se perde se a fala for cortada"
         exemplo: "Abre com: aprovar um piloto de fila no checkout. Três argumentos: pedidos perdidos no pico, a fila absorve o pico, o custo cabe no orçamento do trimestre."
-        status: rascunho
       - id: apr_nar_t1_st2
         categorias_ferramenta: [cf_analise_de_uso_do_produto]
         rotulo: "Escolher a evidência que sustenta cada afirmação"
@@ -496,10 +436,7 @@ decisoes:
             uso: recomendada
             porque: "um número do próprio produto convence mais que um caso de outra empresa"
         exemplo: "Pedidos perdidos por minuto no último pico; teste de carga com e sem fila; custo mensal estimado da fila no volume atual."
-        status: rascunho
     playbook: pb_apr_nar_t1
-    status: rascunho
-    publico: false
   - id: apr_nar_t2
     raia: apr_nar
     tipo: tarefa
@@ -524,7 +461,6 @@ decisoes:
             uso: opcional
             porque: "quando o público duvida que funciona, ver funcionando encurta a discussão"
         exemplo: "A diretoria precisa ver o pico absorvido: fala curta e demonstração com carga simulada. Os detalhes de operação vão num documento enviado depois."
-        status: rascunho
       - id: apr_nar_t2_st2
         sem_ferramenta: true
         rotulo: "Dividir o tempo entre as partes e reservar tempo para perguntas"
@@ -536,10 +472,7 @@ decisoes:
             uso: recomendada
             porque: "cada parte com tempo fixo mostra cedo o que precisa sair do roteiro"
         exemplo: "3 min de problema, 5 de solução, 7 de demonstração, 3 de custo e riscos, 2 de pedido; 5 min de perguntas fora da fala."
-        status: rascunho
     playbook: pb_apr_nar_t2
-    status: rascunho
-    publico: false
   - id: apr_nar_g1
     raia: apr_nar
     tipo: bifurcacao
@@ -561,8 +494,6 @@ decisoes:
       consultado: []
       exemplo: "Sem outra pessoa para revisar, quem apresenta lê o roteiro em voz alta no dia seguinte, sem os slides, e anota onde a história pula."
     playbook: pb_apr_nar_g1
-    status: rascunho
-    publico: false
   - id: apr_nar_e1
     raia: apr_nar
     tipo: fim
@@ -573,8 +504,6 @@ decisoes:
     retorno: roteirizada
     saidas: [roteiro_da_narrativa]
     playbook: pb_apr_nar_e1
-    status: rascunho
-    publico: false
   - id: apr_nar_e2
     raia: apr_nar
     tipo: fim
@@ -585,8 +514,6 @@ decisoes:
     retorno: rever_objetivo
     saidas: [roteiro_da_narrativa]
     playbook: pb_apr_nar_e2
-    status: rascunho
-    publico: false
 
   # Material
   - id: apr_mat_s0
@@ -599,8 +526,6 @@ decisoes:
       condicao: ""
     estado: {}
     playbook: pb_apr_mat_s0
-    status: rascunho
-    publico: false
   - id: apr_mat_t1
     raia: apr_mat
     tipo: tarefa
@@ -625,7 +550,6 @@ decisoes:
             uso: recomendada
             porque: "o título de cada slide diz a conclusão, e o corpo só a sustenta"
         exemplo: "Título do slide 2: perdemos 3% dos pedidos no pico. Corpo: o gráfico de pedidos perdidos por minuto, e nada mais."
-        status: rascunho
       - id: apr_mat_t1_st2
         categorias_ferramenta: [cf_ambientes_de_experimento]
         rotulo: "Montar a demonstração num ambiente isolado e estável, com dados de exemplo"
@@ -641,10 +565,7 @@ decisoes:
             uso: obrigatoria
             porque: "a tela projetada não pode mostrar dado real de cliente"
         exemplo: "Ambiente isolado com a fila e um gerador de carga; pedidos de exemplo com nomes fictícios; nada aponta para produção."
-        status: rascunho
     playbook: pb_apr_mat_t1
-    status: rascunho
-    publico: false
   - id: apr_mat_t2
     raia: apr_mat
     tipo: tarefa
@@ -668,7 +589,6 @@ decisoes:
             uso: recomendada
             porque: "o passo a passo deixa a demonstração repetível por outra pessoa, ao vivo ou gravada"
         exemplo: "Gravação de 2 minutos com a mesma carga; roteiro de seis passos com o comando e o resultado esperado de cada um."
-        status: rascunho
       - id: apr_mat_t2_st2
         sem_ferramenta: true
         rotulo: "Combinar o sinal de troca para o plano B"
@@ -681,10 +601,7 @@ decisoes:
             uso: recomendada
             porque: "um limite de tempo decide a troca sem discussão diante do público"
         exemplo: "Se a demonstração não responder em 30 segundos, a PM diz que vai mostrar a gravação, e o dev troca a tela."
-        status: rascunho
     playbook: pb_apr_mat_t2
-    status: rascunho
-    publico: false
   - id: apr_mat_g1
     raia: apr_mat
     tipo: bifurcacao
@@ -706,8 +623,6 @@ decisoes:
       apoio: []
       exemplo: "Quem apresenta sozinho roda a demonstração no próprio equipamento, na rede do local, na véspera, e deixa a gravação aberta numa aba."
     playbook: pb_apr_mat_g1
-    status: rascunho
-    publico: false
   - id: apr_mat_e1
     raia: apr_mat
     tipo: fim
@@ -718,8 +633,6 @@ decisoes:
     retorno: pronto
     saidas: [material_da_apresentacao, plano_b_da_demo]
     playbook: pb_apr_mat_e1
-    status: rascunho
-    publico: false
   - id: apr_mat_e2
     raia: apr_mat
     tipo: fim
@@ -730,8 +643,6 @@ decisoes:
     retorno: rever_narrativa
     saidas: [plano_b_da_demo]
     playbook: pb_apr_mat_e2
-    status: rascunho
-    publico: false
 
   # Ensaio e entrega
   - id: apr_ens_s0
@@ -744,8 +655,6 @@ decisoes:
       condicao: ""
     estado: {}
     playbook: pb_apr_ens_s0
-    status: rascunho
-    publico: false
   - id: apr_ens_t1
     raia: apr_ens
     tipo: tarefa
@@ -770,7 +679,6 @@ decisoes:
             uso: recomendada
             porque: "a plateia de teste mostra onde o público real vai se perder, antes que ele se perca"
         exemplo: "Ensaio com três colegas de outra área, no tempo real de 20 minutos, com a demonstração ao vivo."
-        status: rascunho
       - id: apr_ens_t1_st2
         sem_ferramenta: true
         rotulo: "Registrar onde a plateia se perdeu, as perguntas que fez e o tempo real de cada parte"
@@ -783,7 +691,6 @@ decisoes:
             uso: recomendada
             porque: "o registro separa o que confundiu todo mundo do que foi gosto de uma pessoa"
         exemplo: "Custo estourou 4 minutos; ninguém entendeu o gráfico de latência; a pergunta sobre ordem das mensagens ficou sem resposta."
-        status: rascunho
     playbook: pb_apr_ens_t1
     dispensavel_quando:
     - quando: {todos: [{var: complexidade_do_fluxo, igual: baixa}, {var: impacto, igual: baixo}]}
@@ -791,8 +698,6 @@ decisoes:
       risco: "Um ponto confuso aparece só na hora."
       recomendacao: "Ensaie sozinho, em voz alta e com cronômetro, e corte o que passar do tempo."
       fontes: [tec_ensaio_com_plateia]
-    status: rascunho
-    publico: false
   - id: apr_ens_g1
     raia: apr_ens
     tipo: bifurcacao
@@ -815,8 +720,6 @@ decisoes:
       recomendacao: "Se você travar em algum ponto no ensaio sozinho, volte à narrativa antes de apresentar."
       fontes: [tec_ensaio_com_plateia]
       segue_por: apr_ens_t2
-    status: rascunho
-    publico: false
   - id: apr_ens_t2
     raia: apr_ens
     tipo: tarefa
@@ -841,7 +744,6 @@ decisoes:
             uso: recomendada
             porque: "terminar no tempo deixa espaço para a decisão, que é o motivo da fala"
         exemplo: "Aos 18 minutos, a PM faz o pedido de piloto e abre para perguntas; a demonstração falhou no passo 4 e a gravação entrou sem pausa."
-        status: rascunho
       - id: apr_ens_t2_st2
         sem_ferramenta: true
         rotulo: "Responder as perguntas e anotar as que ficaram sem resposta, com quem responde depois"
@@ -854,10 +756,7 @@ decisoes:
             uso: recomendada
             porque: "cada pergunta aberta sai da sala com dono e prazo, em vez de ficar no ar"
         exemplo: "Ordem das mensagens: o arquiteto responde por escrito até sexta. Custo no pico de fim de ano: o tech lead traz a conta na próxima reunião."
-        status: rascunho
     playbook: pb_apr_ens_t2
-    status: rascunho
-    publico: false
   - id: apr_ens_e1
     raia: apr_ens
     tipo: fim
@@ -868,8 +767,6 @@ decisoes:
     retorno: apresentada
     saidas: [registro_das_decisoes]
     playbook: pb_apr_ens_e1
-    status: rascunho
-    publico: false
   - id: apr_ens_e2
     raia: apr_ens
     tipo: fim
@@ -880,8 +777,6 @@ decisoes:
     retorno: ajustar_material
     saidas: [feedback_do_ensaio]
     playbook: pb_apr_ens_e2
-    status: rascunho
-    publico: false
 
   # Retorno
   - id: apr_ret_s0
@@ -894,8 +789,6 @@ decisoes:
       condicao: ""
     estado: {}
     playbook: pb_apr_ret_s0
-    status: rascunho
-    publico: false
   - id: apr_ret_t1
     raia: apr_ret
     tipo: tarefa
@@ -919,7 +812,6 @@ decisoes:
             uso: opcional
             porque: "separa o que funcionou do que mudar na próxima apresentação"
         exemplo: "Três perguntas por mensagem no mesmo dia: o que ficou claro, o que faltou, o que você vai fazer com isso."
-        status: rascunho
       - id: apr_ret_t1_st2
         sem_ferramenta: true
         rotulo: "Comparar o que aconteceu com o objetivo da apresentação"
@@ -932,10 +824,7 @@ decisoes:
             uso: recomendada
             porque: "mostra quais grupos do público agiram como o objetivo previa e quais não"
         exemplo: "Objetivo: aprovar o piloto. Resultado: aprovado, com a condição de comparar com processamento em lote antes de expandir."
-        status: rascunho
     playbook: pb_apr_ret_t1
-    status: rascunho
-    publico: false
   - id: apr_ret_t2
     raia: apr_ret
     tipo: tarefa
@@ -960,7 +849,6 @@ decisoes:
             uso: opcional
             porque: "uma decisão de tecnologia tomada na sala fica registrada com o contexto e as alternativas"
         exemplo: "Piloto de fila no checkout aprovado por 6 semanas; dono: tech lead de pagamentos; motivo: pedidos perdidos no pico; alternativa descartada: só aumentar servidores."
-        status: rascunho
       - id: apr_ret_t2_st2
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         rotulo: "Classificar cada pedido: mudança de produto, dúvida técnica ou material que precisa ficar"
@@ -973,10 +861,7 @@ decisoes:
             uso: opcional
             porque: "quando a sala pediu muita coisa, ordena o que abrir primeiro"
         exemplo: "Piloto: feature. Comparar com processamento em lote: spike. Guia de operação da fila para o suporte: documentação."
-        status: rascunho
     playbook: pb_apr_ret_t2
-    status: rascunho
-    publico: false
   - id: apr_ret_g1
     raia: apr_ret
     tipo: bifurcacao
@@ -997,8 +882,6 @@ decisoes:
     apoio: [tech_lead]
     consultado: [stakeholder]
     playbook: pb_apr_ret_g1
-    status: rascunho
-    publico: false
   - id: apr_ret_e1
     raia: apr_ret
     tipo: fim
@@ -1009,8 +892,6 @@ decisoes:
     retorno: vira_feature
     saidas: [registro_das_decisoes]
     playbook: pb_apr_ret_e1
-    status: rascunho
-    publico: false
   - id: apr_ret_e2
     raia: apr_ret
     tipo: fim
@@ -1021,8 +902,6 @@ decisoes:
     retorno: vira_spike
     saidas: [registro_das_decisoes]
     playbook: pb_apr_ret_e2
-    status: rascunho
-    publico: false
   - id: apr_ret_e3
     raia: apr_ret
     tipo: fim
@@ -1033,8 +912,6 @@ decisoes:
     retorno: vira_documentacao
     saidas: [registro_das_decisoes]
     playbook: pb_apr_ret_e3
-    status: rascunho
-    publico: false
   - id: apr_ret_e4
     raia: apr_ret
     tipo: fim
@@ -1045,61 +922,35 @@ decisoes:
     retorno: encerrada
     saidas: [registro_das_decisoes]
     playbook: pb_apr_ret_e4
-    status: rascunho
-    publico: false
 
 playbooks:
   # Orquestração
   - id: pb_apr_orq_s0
     resumo: "Alguém pediu uma apresentação de um projeto ou de uma tecnologia. O fluxo leva do público e do objetivo até as decisões registradas."
-    status: rascunho
-    publico: false
   - id: pb_apr_orq_c1
     resumo: "Saber quem vai ouvir e o que deve decidir ou levar. Se nenhum objetivo cabe no tempo, a apresentação não acontece."
-    status: rascunho
-    publico: false
   - id: pb_apr_orq_c2
     resumo: "Montar a história do problema ao pedido. Se ela não se sustenta, o objetivo volta para revisão."
-    status: rascunho
-    publico: false
   - id: pb_apr_orq_c3
     resumo: "Produzir o material e o plano B. Se a demonstração não roda no local, a narrativa muda de formato."
-    status: rascunho
-    publico: false
   - id: pb_apr_orq_c4
     resumo: "Ensaiar e apresentar. Se o ensaio mostra um ponto que quebra a fala, o material volta para ajuste antes da data."
-    status: rascunho
-    publico: false
   - id: pb_apr_orq_c5
     resumo: "Registrar o retorno e abrir o trabalho que a apresentação gerou: feature, spike ou documentação."
-    status: rascunho
-    publico: false
   - id: pb_apr_orq_e1
     resumo: "O público aprovou ou pediu uma mudança de produto: ela começa como feature, com a decisão registrada como contexto."
-    status: rascunho
-    publico: false
   - id: pb_apr_orq_e2
     resumo: "A decisão depende de uma pergunta técnica: um spike responde, e o resultado volta a quem decidiu."
-    status: rascunho
-    publico: false
   - id: pb_apr_orq_e3
     resumo: "Sem objetivo que caiba no tempo: avise quem pediu e proponha outro formato, como um documento curto."
-    status: rascunho
-    publico: false
   - id: pb_apr_orq_e4
     resumo: "O conteúdo precisa ficar para quem não estava na sala: vira documentação a partir do roteiro e do material."
-    status: rascunho
-    publico: false
   - id: pb_apr_orq_e5
     resumo: "Apresentação encerrada sem trabalho novo: as decisões ficam registradas com dono e prazo."
-    status: rascunho
-    publico: false
 
   # Público e objetivo
   - id: pb_apr_pub_s0
     resumo: "Início da raia Público e objetivo. Saber quem vai ouvir, o que já sabe e o que deve decidir ou levar."
-    status: rascunho
-    publico: false
   - id: pb_apr_pub_t1
     exemplo: "Diretor de produto decide; os tech leads temem o custo de operação; o suporte só precisa saber o que muda. A PM abre, o tech lead apresenta a tecnologia, o arquiteto responde as perguntas técnicas."
     resumo: "Objetivo: conhecer quem estará na sala, o que cada grupo sabe e o preocupa, e quem prepara e apresenta."
@@ -1111,8 +962,6 @@ playbooks:
     - "Preparar a mesma fala para qualquer público"
     - "Descobrir quem decide no dia da apresentação"
     tecnicas: [tec_mapa_de_interessados]
-    status: rascunho
-    publico: false
   - id: pb_apr_pub_t2
     exemplo: "A diretoria aprova um piloto de fila no checkout em 20 minutos, 5 deles para perguntas."
     resumo: "Objetivo: escrever em uma frase o que o público deve decidir, apoiar ou aprender, dentro do tempo disponível."
@@ -1124,27 +973,17 @@ playbooks:
     - "Objetivo do tipo «apresentar a tecnologia», sem decisão nem ação"
     - "Três decisões numa fala de vinte minutos"
     tecnicas: [tec_impact_mapping, tec_timebox]
-    status: rascunho
-    publico: false
   - id: pb_apr_pub_g1
     exemplo: "O objetivo pedia três decisões em 20 minutos; ficou uma, aprovar o piloto, e quem pediu a apresentação confirmou."
     resumo: "Objetivo claro e que cabe no tempo segue; objetivo que não cabe encolhe, e sem objetivo a apresentação não acontece."
-    status: rascunho
-    publico: false
   - id: pb_apr_pub_e1
     resumo: "Retorno «Público e objetivo definidos»: perfil do público e objetivo prontos para montar a narrativa."
-    status: rascunho
-    publico: false
   - id: pb_apr_pub_e2
     resumo: "Retorno «sem objetivo»: o objetivo registra por que nada cabe no tempo deste público."
-    status: rascunho
-    publico: false
 
   # Narrativa
   - id: pb_apr_nar_s0
     resumo: "Início da raia Narrativa. Montar a história do problema ao pedido, com evidência, e escolher o formato."
-    status: rascunho
-    publico: false
   - id: pb_apr_nar_t1
     exemplo: "Abre com o pedido de piloto. Três argumentos: pedidos perdidos no pico, a fila absorve o pico, o custo cabe no trimestre. Cada um com um número do próprio produto."
     resumo: "Objetivo: montar a história pela conclusão e pelo pedido, com a evidência que sustenta cada afirmação."
@@ -1156,8 +995,6 @@ playbooks:
     - "Guardar o pedido para o último slide"
     - "Afirmação sem evidência, ou evidência sem afirmação"
     tecnicas: [tec_principio_da_piramide, tec_an_lise_de_dados]
-    status: rascunho
-    publico: false
   - id: pb_apr_nar_t2
     exemplo: "Fala curta e demonstração com carga simulada para a diretoria; detalhes de operação num documento enviado depois. 15 minutos de fala, 5 de perguntas."
     resumo: "Objetivo: escolher o formato pelo que o público precisa ver para decidir e dividir o tempo entre as partes."
@@ -1169,27 +1006,17 @@ playbooks:
     - "Demonstração que não ajuda a decidir"
     - "Roteiro que só fecha se ninguém interromper"
     tecnicas: [tec_demo_driven_development, tec_timebox]
-    status: rascunho
-    publico: false
   - id: pb_apr_nar_g1
     exemplo: "Lido sem slides, o roteiro pula do problema para o custo sem mostrar como a fila resolve; a parte de solução entra antes de seguir."
     resumo: "Se o roteiro sozinho não explica o problema, a evidência e o pedido, a fala também não vai explicar."
-    status: rascunho
-    publico: false
   - id: pb_apr_nar_e1
     resumo: "Retorno «Narrativa roteirizada»: roteiro da narrativa pronto para virar material."
-    status: rascunho
-    publico: false
   - id: pb_apr_nar_e2
     resumo: "Retorno «rever objetivo»: o roteiro registra onde o objetivo não se sustenta."
-    status: rascunho
-    publico: false
 
   # Material
   - id: pb_apr_mat_s0
     resumo: "Início da raia Material. Produzir o material e a demonstração e preparar o plano B."
-    status: rascunho
-    publico: false
   - id: pb_apr_mat_t1
     exemplo: "Doze slides com a conclusão no título; demonstração em ambiente isolado com gerador de carga e pedidos de nomes fictícios."
     resumo: "Objetivo: produzir um material que sustenta a fala e uma demonstração que roda sem depender da produção nem mostrar dado real."
@@ -1201,8 +1028,6 @@ playbooks:
     - "Slide que o apresentador precisa ler em voz alta"
     - "Demonstração apontando para produção ou com dado real de cliente"
     tecnicas: [tec_principio_da_piramide, tec_prototipacao, tec_mascaramento_de_dados]
-    status: rascunho
-    publico: false
   - id: pb_apr_mat_t2
     exemplo: "Gravação de 2 minutos e roteiro de seis passos. Se a demonstração não responder em 30 segundos, a gravação entra."
     resumo: "Objetivo: ter um plano B pronto e um sinal de troca combinado, para que a falha da demonstração não derrube a fala."
@@ -1214,27 +1039,17 @@ playbooks:
     - "Tentar consertar a demonstração diante do público"
     - "Plano B que ninguém testou"
     tecnicas: [tec_runbook, tec_timebox]
-    status: rascunho
-    publico: false
   - id: pb_apr_mat_g1
     exemplo: "A rede do auditório bloqueia a porta do ambiente de testes; a demonstração passa a rodar local, e a gravação fica aberta numa aba."
     resumo: "Teste a demonstração no local, na rede e no equipamento do dia; se nem o plano B cobre a falha, mude o formato."
-    status: rascunho
-    publico: false
   - id: pb_apr_mat_e1
     resumo: "Retorno «Material pronto»: material e plano B prontos para o ensaio."
-    status: rascunho
-    publico: false
   - id: pb_apr_mat_e2
     resumo: "Retorno «rever narrativa»: o plano B registra por que a demonstração não roda e o formato precisa mudar."
-    status: rascunho
-    publico: false
 
   # Ensaio e entrega
   - id: pb_apr_ens_s0
     resumo: "Início da raia Ensaio e entrega. Ensaiar com uma plateia de teste, ajustar e apresentar."
-    status: rascunho
-    publico: false
   - id: pb_apr_ens_t1
     exemplo: "Ensaio com três colegas de outra área, no tempo real: o custo estourou 4 minutos e o gráfico de latência não foi entendido."
     resumo: "Objetivo: descobrir com uma plateia de teste onde o público vai se perder, quanto tempo cada parte leva e que perguntas virão."
@@ -1246,13 +1061,9 @@ playbooks:
     - "Ensaiar só de cabeça ou só os slides"
     - "Ensaiar com quem já conhece o assunto"
     tecnicas: [tec_ensaio_com_plateia]
-    status: rascunho
-    publico: false
   - id: pb_apr_ens_g1
     exemplo: "Ninguém entendeu o gráfico de latência: ele sai, e o material volta para ajuste antes da data."
     resumo: "Parte que ninguém entende, pergunta sem resposta ou tempo que não fecha: ajuste o material antes de apresentar."
-    status: rascunho
-    publico: false
   - id: pb_apr_ens_t2
     exemplo: "Pedido feito aos 18 minutos; a demonstração falhou no passo 4 e a gravação entrou sem pausa; duas perguntas ficaram para resposta por escrito."
     resumo: "Objetivo: apresentar no tempo, terminar no pedido e sair com as perguntas sem resposta anotadas e com dono."
@@ -1264,22 +1075,14 @@ playbooks:
     - "Estourar o tempo e perder a decisão"
     - "Improvisar resposta para pergunta que você não sabe"
     tecnicas: [tec_timebox, tec_roam]
-    status: rascunho
-    publico: false
   - id: pb_apr_ens_e1
     resumo: "Retorno «Apresentada»: o registro das decisões guarda o que foi pedido e as perguntas abertas."
-    status: rascunho
-    publico: false
   - id: pb_apr_ens_e2
     resumo: "Retorno «ajustar material»: o feedback do ensaio registra o que muda."
-    status: rascunho
-    publico: false
 
   # Retorno
   - id: pb_apr_ret_s0
     resumo: "Início da raia Retorno. Coletar o feedback, registrar as decisões e abrir o trabalho que a apresentação gerou."
-    status: rascunho
-    publico: false
   - id: pb_apr_ret_t1
     exemplo: "Feedback por mensagem no mesmo dia. Objetivo era aprovar o piloto; saiu aprovado, com a condição de comparar com processamento em lote."
     resumo: "Objetivo: saber o que o público entendeu e decidiu e comparar com o objetivo da apresentação."
@@ -1291,8 +1094,6 @@ playbooks:
     - "Considerar sucesso porque ninguém reclamou"
     - "Esperar a próxima reunião para saber o que decidiram"
     tecnicas: [tec_retrospectiva, tec_impact_mapping]
-    status: rascunho
-    publico: false
   - id: pb_apr_ret_t2
     exemplo: "Piloto aprovado com dono e prazo, registrado como decisão de tecnologia. Pedidos: piloto vira feature, comparação com lote vira spike, guia do suporte vira documentação."
     resumo: "Objetivo: registrar cada decisão com dono, prazo e motivo, e classificar cada pedido pela demanda que vai abrir."
@@ -1304,29 +1105,17 @@ playbooks:
     - "Decisão que só existe na memória de quem estava na sala"
     - "Abrir tudo como feature, inclusive dúvida técnica"
     tecnicas: [tec_adrs, tec_rice]
-    status: rascunho
-    publico: false
   - id: pb_apr_ret_g1
     exemplo: "O piloto aprovado vira feature; a comparação com processamento em lote vira spike; o guia de operação para o suporte vira documentação."
     resumo: "Cada pedido vai para a demanda certa; sem pedido, a apresentação termina com as decisões registradas."
-    status: rascunho
-    publico: false
   - id: pb_apr_ret_e1
     resumo: "Retorno «vira feature»: o registro das decisões leva o pedido de produto."
-    status: rascunho
-    publico: false
   - id: pb_apr_ret_e2
     resumo: "Retorno «vira spike»: o registro das decisões leva a pergunta técnica."
-    status: rascunho
-    publico: false
   - id: pb_apr_ret_e3
     resumo: "Retorno «vira documentação»: o registro das decisões aponta o material que precisa ficar."
-    status: rascunho
-    publico: false
   - id: pb_apr_ret_e4
     resumo: "Retorno «Encerrada sem nova demanda»: as decisões ficam registradas, sem nova demanda."
-    status: rascunho
-    publico: false
 
 celulas:
   - demanda: apresentacao
@@ -1337,7 +1126,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: apresentacao
     requisito: nao_funcional
     perguntas_chave: []
@@ -1346,7 +1134,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: apresentacao
     requisito: restricao
     perguntas_chave: []
@@ -1355,7 +1142,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: apresentacao
     requisito: probabilistico_ia
     perguntas_chave: []
@@ -1364,7 +1150,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
 
 perguntas:
   # Público e objetivo
@@ -1373,29 +1158,21 @@ perguntas:
     registra_em: [perfil_do_publico]
     texto: "Quem decide na sala, e o que cada grupo do público já sabe do assunto?"
     depende_de: [apr_pub_t1]
-    status: rascunho
-    publico: false
   - id: pq_apr_pub_t1_2
     responde_com: [tec_mapa_de_interessados]
     registra_em: [perfil_do_publico]
     texto: "O que preocupa cada grupo do público?"
     depende_de: [apr_pub_t1]
-    status: rascunho
-    publico: false
   - id: pq_apr_pub_t2_1
     responde_com: [tec_impact_mapping]
     registra_em: [objetivo_da_apresentacao]
     texto: "O que o público deve decidir, apoiar ou fazer depois da apresentação?"
     depende_de: [apr_pub_t2]
-    status: rascunho
-    publico: false
   - id: pq_apr_pub_t2_2
     responde_com: [tec_timebox]
     registra_em: [objetivo_da_apresentacao]
     texto: "O objetivo cabe no tempo disponível, descontadas as perguntas?"
     depende_de: [apr_pub_t2]
-    status: rascunho
-    publico: false
 
   # Narrativa
   - id: pq_apr_nar_t1_1
@@ -1403,29 +1180,21 @@ perguntas:
     registra_em: [roteiro_da_narrativa]
     texto: "Qual é o pedido final, e que argumentos o sustentam?"
     depende_de: [apr_nar_t1]
-    status: rascunho
-    publico: false
   - id: pq_apr_nar_t1_2
     responde_com: [tec_an_lise_de_dados]
     registra_em: [roteiro_da_narrativa]
     texto: "Que evidência do próprio produto sustenta cada afirmação?"
     depende_de: [apr_nar_t1]
-    status: rascunho
-    publico: false
   - id: pq_apr_nar_t2_1
     responde_com: [tec_demo_driven_development]
     registra_em: [roteiro_da_narrativa]
     texto: "O público precisa ver funcionando para decidir, ou basta a fala?"
     depende_de: [apr_nar_t2]
-    status: rascunho
-    publico: false
   - id: pq_apr_nar_t2_2
     responde_com: [tec_timebox]
     registra_em: [roteiro_da_narrativa]
     texto: "Quanto tempo cada parte leva, e o que sai se faltar tempo?"
     depende_de: [apr_nar_t2]
-    status: rascunho
-    publico: false
 
   # Material
   - id: pq_apr_mat_t1_1
@@ -1433,29 +1202,21 @@ perguntas:
     registra_em: [material_da_apresentacao]
     texto: "O título de cada slide diz a conclusão?"
     depende_de: [apr_mat_t1]
-    status: rascunho
-    publico: false
   - id: pq_apr_mat_t1_2
     responde_com: [tec_mascaramento_de_dados]
     registra_em: [material_da_apresentacao]
     texto: "A demonstração roda isolada da produção e sem dado real de cliente?"
     depende_de: [apr_mat_t1]
-    status: rascunho
-    publico: false
   - id: pq_apr_mat_t2_1
     responde_com: [tec_runbook]
     registra_em: [plano_b_da_demo]
     texto: "Se a demonstração falhar, o que entra no lugar?"
     depende_de: [apr_mat_t2]
-    status: rascunho
-    publico: false
   - id: pq_apr_mat_t2_2
     responde_com: [tec_timebox]
     registra_em: [plano_b_da_demo]
     texto: "Em quanto tempo sem resposta se troca para o plano B, e quem troca?"
     depende_de: [apr_mat_t2]
-    status: rascunho
-    publico: false
 
   # Ensaio e entrega
   - id: pq_apr_ens_t1_1
@@ -1463,29 +1224,21 @@ perguntas:
     registra_em: [feedback_do_ensaio]
     texto: "Onde a plateia de teste se perdeu, e que perguntas fez?"
     depende_de: [apr_ens_t1]
-    status: rascunho
-    publico: false
   - id: pq_apr_ens_t1_2
     responde_com: [tec_ensaio_com_plateia]
     registra_em: [feedback_do_ensaio]
     texto: "Quanto tempo cada parte levou no ensaio?"
     depende_de: [apr_ens_t1]
-    status: rascunho
-    publico: false
   - id: pq_apr_ens_t2_1
     responde_com: [tec_timebox]
     registra_em: [registro_das_decisoes]
     texto: "A fala terminou no pedido, com tempo para a decisão?"
     depende_de: [apr_ens_t2]
-    status: rascunho
-    publico: false
   - id: pq_apr_ens_t2_2
     responde_com: [tec_roam]
     registra_em: [registro_das_decisoes]
     texto: "Que perguntas ficaram sem resposta, e quem responde cada uma?"
     depende_de: [apr_ens_t2]
-    status: rascunho
-    publico: false
 
   # Retorno
   - id: pq_apr_ret_t1_1
@@ -1493,26 +1246,18 @@ perguntas:
     registra_em: [registro_das_decisoes]
     texto: "O que o público entendeu, o que faltou e o que decidiu?"
     depende_de: [apr_ret_t1]
-    status: rascunho
-    publico: false
   - id: pq_apr_ret_t1_2
     responde_com: [tec_impact_mapping]
     registra_em: [registro_das_decisoes]
     texto: "O resultado bate com o objetivo da apresentação?"
     depende_de: [apr_ret_t1]
-    status: rascunho
-    publico: false
   - id: pq_apr_ret_t2_1
     responde_com: [tec_adrs]
     registra_em: [registro_das_decisoes]
     texto: "Cada decisão tem dono, prazo e motivo registrados?"
     depende_de: [apr_ret_t2]
-    status: rascunho
-    publico: false
   - id: pq_apr_ret_t2_2
     responde_com: [tec_rice]
     registra_em: [registro_das_decisoes]
     texto: "Cada pedido é mudança de produto, dúvida técnica ou material que precisa ficar?"
     depende_de: [apr_ret_t2]
-    status: rascunho
-    publico: false

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Price classification block of a category page: computed from the structured plans, never declared by hand.
 import { agruparPorPreco, classificar, type ItemClassificado } from '@lib/catalog/precos/classificacao-preco';
+import { parseWikilinks } from '@lib/common/wikilinks';
 import { type Html, html } from '../../common/render/html';
 import { anchor, dl, ext, section, type Ctx } from '../../common/render/util';
 import type { Page } from '@lib/kit';
@@ -9,13 +10,19 @@ export type Linha = { nome: string; html: Html /** `[[id]]` for a note, `tabela:
 
 const usd = (v: number) => `US$ ${v}`;
 
+const declaraCategoria = (p: Page, id: string): boolean => {
+  const c = p.entity.data.categorias;
+  return (Array.isArray(c) ? c : []).some((x) => typeof x === 'string' && parseWikilinks(x)[0]?.id === id);
+};
+
 /** Tools and table rows that declare the category, with the price class computed from their plans. */
 export function itensDaCategoria(ctx: Ctx, page: Page, nomes: string[]): Array<ItemClassificado<Linha>> {
   const itens: Array<ItemClassificado<Linha>> = [];
   const vistos = new Set<string>();
   for (const i of ctx.index.inbound(page.id)) {
     const p = i.page;
-    if (p.tipo !== 'ferramenta' || vistos.has(p.id)) continue;
+    // A link in the body is a relation, not membership: only what declares the category is listed (spec lacunas-por-papel, DO3).
+    if (p.tipo !== 'ferramenta' || vistos.has(p.id) || !declaraCategoria(p, page.id)) continue;
     vistos.add(p.id);
     itens.push({ item: { nome: p.nome, html: anchor(ctx, p), ref: `[[${p.id}]]` }, preco: classificar(ctx.planos?.get(p.id)) });
   }

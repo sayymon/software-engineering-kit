@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - sql
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -68,7 +68,7 @@ Postgres serverless com branches de banco e escala até zero.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cloud, web, api
 - **Linguagens:** sql
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - plano gratuito verificado; consumo acima do incluído é cobrado (plano gratuito; excedente cobrado por uso)

@@ -34,16 +34,19 @@ describe('texto no estilo do kit', () => {
 });
 
 describe('link de issue', () => {
-  it('usa o template, o rótulo, a origem e uma opção que existe no formulário', () => {
+  it('usa o template, a origem e uma opção que existe no formulário, sem pedir rótulo', () => {
     const template = readFileSync('.github/ISSUE_TEMPLATE/content_suggestion.yml', 'utf8');
-    for (const opcao of Object.values(KIND_OPTION)) expect(template).toContain(`- ${opcao}`);
+    const opcoes = parse(template).body.find((c: { id: string }) => c.id === 'kind').attributes.options;
+    for (const opcao of Object.values(KIND_OPTION)) expect(opcoes).toContain(opcao);
+    // Só ferramenta e técnica dividem uma opção; as outras têm a sua.
+    expect(new Set(Object.values(KIND_OPTION)).size).toBe(Object.keys(KIND_OPTION).length - 1);
     expect(template).toContain('id: origin');
     const { url, truncated } = issueLink({ ...FERRAMENTA, target: 'act' });
     const p = new URL(url).searchParams;
     expect(url.startsWith('https://github.com/sayymon/software-engineering-kit/issues/new?')).toBe(true);
-    expect([p.get('template'), p.get('labels'), p.get('origin'), p.get('kind'), p.get('target'), truncated]).toEqual([
+    expect(p.has('labels')).toBe(false);
+    expect([p.get('template'), p.get('origin'), p.get('kind'), p.get('target'), truncated]).toEqual([
       'content_suggestion.yml',
-      'via-mcp',
       'sek-mcp',
       KIND_OPTION.tool,
       'act',

@@ -1,0 +1,21 @@
+{
+  "produto": "teamcity",
+  "planos": [
+    {
+      "cobranca": "gratuito",
+      "valorUSD": 0,
+      "fonte": "https://www.jetbrains.com/teamcity/buy/",
+      "observacao": "edição Professional em servidor próprio, com 3 agentes, 100 configurações de build e 10 pipelines",
+      "data": "2026-12-29"
+    },
+    {
+      "cobranca": "assinatura",
+      "valorUSD": 15,
+      "unidade": "usuario-mes",
+      "aPartirDe": true,
+      "fonte": "https://www.jetbrains.com/teamcity/buy/",
+      "observacao": "versão em nuvem, por pessoa que faz commits, no plano mensal",
+      "data": "2026-12-29"
+    }
+  ]
+}

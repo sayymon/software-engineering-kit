@@ -10,7 +10,6 @@ quando_usar:
 quando_evitar:
   - Como lista completa de riscos ou substituto de teste e revisão especializada.
 status: rascunho
-publico: false
 fonte_ids:
   - owasp_cheat_sheets
 fontes:

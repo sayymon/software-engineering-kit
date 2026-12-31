@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -66,7 +66,7 @@ Plataforma de geração 3D por IA que transforma texto, imagem ou esboço em mal
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, api, cli
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral, desenvolvimento-software
 ## Restrições e Especificações
 - Plano gratuito: licença CC BY 4.0, com atribuição; downloads limitados a modelos sem textura

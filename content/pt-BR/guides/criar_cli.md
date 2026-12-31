@@ -27,7 +27,6 @@ fontes:
     status_revisao: revisada
     proxima_revisao: 2027-11-23
 status: rascunho
-publico: false
 raias:
   - id: cli_orq
     nome: Orquestração da CLI

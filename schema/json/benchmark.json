@@ -25,10 +25,6 @@
     "descricao": {
       "type": "string"
     },
-    "publico": {
-      "default": false,
-      "type": "boolean"
-    },
     "fontes": {
       "type": "array",
       "items": {
@@ -44,7 +40,14 @@
               "livro",
               "artigo",
               "curso",
-              "video"
+              "video",
+              "site",
+              "guia",
+              "framework",
+              "norma",
+              "newsletter",
+              "ferramenta",
+              "comparador"
             ]
           },
           "titulo": {
@@ -97,6 +100,9 @@
       "items": {
         "type": "string"
       }
+    },
+    "glossario": {
+      "type": "boolean"
     },
     "dataVerificacao": {
       "type": "string",
@@ -170,6 +176,28 @@
         "pattern": "^\\[\\[[^[\\]\\n]+\\]\\]$"
       }
     },
+    "margem": {
+      "type": "object",
+      "properties": {
+        "pontos": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "fonte": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "required": [
+        "pontos",
+        "fonte",
+        "data"
+      ],
+      "additionalProperties": false
+    },
     "resultados": {
       "type": "array",
       "items": {
@@ -203,6 +231,20 @@
               "terceiro-independente",
               "não verificado"
             ]
+          },
+          "quemMediu": {
+            "type": "string"
+          },
+          "configuracao": {
+            "type": "string"
+          },
+          "erroPadrao": {
+            "type": "number",
+            "minimum": 0
+          },
+          "medidoEm": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
           },
           "fonte": {
             "type": "string"

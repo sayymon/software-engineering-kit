@@ -3,7 +3,6 @@ id: ia_no_rte
 tipo: ia_no_papel
 nome: "IA no trabalho de RTE"
 descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem facilita o trabalho entre times."
-publico: false
 papel: rte
 verificado_em: '2026-12-12'
 tarefas:

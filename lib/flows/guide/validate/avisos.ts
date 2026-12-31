@@ -87,6 +87,14 @@ export function checarAvisos(doc: Doc): Problema[] {
       antecessores.set(n.id, visto);
     }
   }
+  // Output of a rito that only happens in a context (a program, for example). A step with the same `quando` can read it: the
+  // artifact comes from the rito, so the task does not have to list it for the teams that are not in that context.
+  const doRito = new Map<string, Set<string>>();
+  for (const r of list(doc.ritos)) {
+    if (!r.quando) continue;
+    const chave = JSON.stringify(r.quando);
+    doRito.set(chave, new Set([...(doRito.get(chave) ?? []), ...strs(r.saidas)]));
+  }
   decisoes.forEach((d, i) => {
     const raia = raiaPorId.get(d.raia);
     const entradas = strs(d.entradas);
@@ -108,8 +116,9 @@ export function checarAvisos(doc: Doc): Problema[] {
     if (d.tipo === 'tarefa' && subs.length) {
       const disponivel = new Set<string>(entradas);
       subs.forEach((sub, k) => {
+        const noContexto = sub.quando ? doRito.get(JSON.stringify(sub.quando)) : undefined;
         strs(sub.entradas).forEach((alvo, j) => {
-          if (catalogo.has(alvo) && !disponivel.has(alvo)) {
+          if (catalogo.has(alvo) && !disponivel.has(alvo) && !noContexto?.has(alvo)) {
             aviso(
               'ENTRADA_SEM_PRODUTOR',
               `decisoes[${i}].subtarefas[${k}].entradas[${j}]`,

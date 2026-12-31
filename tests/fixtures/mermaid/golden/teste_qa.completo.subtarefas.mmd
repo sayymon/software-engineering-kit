@@ -50,6 +50,8 @@ flowchart LR
       com_val_t1["<small><b>com_val_t1</b></small><br/>Revisar e aprimorar os testes (TDD e pirâmide)"]
       com_val_t1_st1("<small><b>com_val_t1_st1</b></small><br/>Conferir que cada critério de aceite tem teste<br/><i>QA</i>")
       com_val_t1_st2("<small><b>com_val_t1_st2</b></small><br/>Equilibrar a pirâmide: unitários, integração e contrato<br/><i>QA</i>")
+      com_val_t1_st7("<small><b>com_val_t1_st7</b></small><br/>Escolher os casos de entrada de cada teste<br/><i>QA</i>")
+      com_val_t1_st6("<small><b>com_val_t1_st6</b></small><br/>Preparar a massa de dados e o ambiente de teste<br/><i>QA</i>")
       com_val_t1_st3("<small><b>com_val_t1_st3</b></small><br/>◆ Fixar a linha de base do comportamento atual<br/><i>QA</i>")
       com_val_t1_st4("<small><b>com_val_t1_st4</b></small><br/>◆ Confirmar que o teste que reproduzia o defeito agora passa<br/><i>Dev</i>")
       com_val_t1_st5("<small><b>com_val_t1_st5</b></small><br/>Rodar a regressão das funcionalidades core<br/><i>QA</i>")
@@ -59,6 +61,13 @@ flowchart LR
       com_val_t2["<small><b>com_val_t2</b></small><br/>Executar os testes da feature"]
       com_val_t2_st1("<small><b>com_val_t2_st1</b></small><br/>Rodar a suíte no pipeline<br/><i>Dev</i>")
       com_val_t2_st2("<small><b>com_val_t2_st2</b></small><br/>Registrar as falhas com evidência<br/><i>QA</i>")
+    end
+    subgraph z_TS_com_val_t4["<b>Explorar a entrega numa sessão com tempo fixo</b>"]
+      direction LR
+      com_val_t4["<small><b>com_val_t4</b></small><br/>Explorar a entrega numa sessão com tempo fixo"]
+      com_val_t4_st1("<small><b>com_val_t4_st1</b></small><br/>Escrever a missão e o tempo da sessão<br/><i>QA</i>")
+      com_val_t4_st2("<small><b>com_val_t4_st2</b></small><br/>Explorar e anotar o que foi visto<br/><i>QA</i>")
+      com_val_t4_st3("<small><b>com_val_t4_st3</b></small><br/>Registrar os defeitos e transformar o que vale em teste<br/><i>QA</i>")
     end
     com_val_g1{"<small><b>com_val_g1</b></small><br/>Os testes passaram?"}
     com_val_e1(["<small><b>com_val_e1</b></small><br/>Testes da feature aprovados<br/><i>retorno: testes_aprovados</i>"])
@@ -79,6 +88,7 @@ flowchart LR
       direction LR
       com_e2e_t1["<small><b>com_e2e_t1</b></small><br/>Automatizar as jornadas críticas afetadas"]
       com_e2e_t1_st1("<small><b>com_e2e_t1_st1</b></small><br/>Selecionar as jornadas críticas afetadas<br/><i>QA</i>")
+      com_e2e_t1_st5("<small><b>com_e2e_t1_st5</b></small><br/>Explorar a jornada antes de automatizar<br/><i>QA</i>")
       com_e2e_t1_st2("<small><b>com_e2e_t1_st2</b></small><br/>Escrever os cenários de ponta a ponta<br/><i>QA</i>")
       com_e2e_t1_st3("<small><b>com_e2e_t1_st3</b></small><br/>◆ Incluir a verificação de acessibilidade nas jornadas<br/><i>QA</i>")
       com_e2e_t1_st4("<small><b>com_e2e_t1_st4</b></small><br/>Incluir as jornadas core que não podem quebrar<br/><i>QA</i>")
@@ -86,6 +96,7 @@ flowchart LR
     subgraph z_TS_com_e2e_t2["<b>Executar os testes E2E em ambiente integrado</b>"]
       direction LR
       com_e2e_t2["<small><b>com_e2e_t2</b></small><br/>Executar os testes E2E em ambiente integrado"]
+      com_e2e_t2_st3("<small><b>com_e2e_t2_st3</b></small><br/>Preparar a massa de dados das jornadas<br/><i>QA</i>")
       com_e2e_t2_st1("<small><b>com_e2e_t2_st1</b></small><br/>Rodar os cenários no ambiente integrado<br/><i>QA</i>")
       com_e2e_t2_st2("<small><b>com_e2e_t2_st2</b></small><br/>Investigar falhas instáveis antes de reprovar<br/><i>QA</i>")
     end
@@ -178,18 +189,25 @@ flowchart LR
   com_exe_t1_st4 --> com_exe_t1_st5
   com_val_t1 --> com_val_t1_st1
   com_val_t1_st1 --> com_val_t1_st2
-  com_val_t1_st2 --> com_val_t1_st3
+  com_val_t1_st2 --> com_val_t1_st7
+  com_val_t1_st7 --> com_val_t1_st6
+  com_val_t1_st6 --> com_val_t1_st3
   com_val_t1_st3 --> com_val_t1_st4
   com_val_t1_st4 --> com_val_t1_st5
   com_val_t2 --> com_val_t2_st1
   com_val_t2_st1 --> com_val_t2_st2
+  com_val_t4 --> com_val_t4_st1
+  com_val_t4_st1 --> com_val_t4_st2
+  com_val_t4_st2 --> com_val_t4_st3
   com_val_t3 --> com_val_t3_st1
   com_val_t3_st1 --> com_val_t3_st2
   com_e2e_t1 --> com_e2e_t1_st1
-  com_e2e_t1_st1 --> com_e2e_t1_st2
+  com_e2e_t1_st1 --> com_e2e_t1_st5
+  com_e2e_t1_st5 --> com_e2e_t1_st2
   com_e2e_t1_st2 --> com_e2e_t1_st3
   com_e2e_t1_st3 --> com_e2e_t1_st4
-  com_e2e_t2 --> com_e2e_t2_st1
+  com_e2e_t2 --> com_e2e_t2_st3
+  com_e2e_t2_st3 --> com_e2e_t2_st1
   com_e2e_t2_st1 --> com_e2e_t2_st2
   com_prf_t1 --> com_prf_t1_st1
   com_prf_t1_st1 --> com_prf_t1_st2
@@ -219,7 +237,8 @@ flowchart LR
   com_exe_t1_st5 --> com_exe_e1
   com_val_s0 --> com_val_t1
   com_val_t1_st5 --> com_val_t2
-  com_val_t2_st2 --> com_val_g1
+  com_val_t2_st2 --> com_val_t4
+  com_val_t4_st3 --> com_val_g1
   com_val_g1 -->|"sim"| com_val_e1
   com_val_g1 -->|"não e tentativas #lt; 3: corrigir e reforçar"| com_val_t3
   com_val_g1 -->|"não e tentativas #gt;= 3: reprovado"| com_val_e2
@@ -337,7 +356,7 @@ flowchart LR
   class tqa_orq_s0,tqa_orq_e1 z_R_0
   class tqa_est_s0,tqa_est_t1,tqa_est_t2,tqa_est_e1 z_R_1
   class com_exe_s0,com_exe_g1,com_exe_g2,com_exe_g3,com_exe_t1,com_exe_e1 z_R_2
-  class com_val_s0,com_val_t1,com_val_t2,com_val_g1,com_val_e1,com_val_e2,com_val_t3 z_R_3
+  class com_val_s0,com_val_t1,com_val_t2,com_val_t4,com_val_g1,com_val_e1,com_val_e2,com_val_t3 z_R_3
   class com_e2e_s0,com_e2e_g1,com_e2e_e3,com_e2e_t1,com_e2e_t2,com_e2e_g2,com_e2e_e1,com_e2e_e2 z_R_4
   class com_prf_s0,com_prf_g1,com_prf_e3,com_prf_t1,com_prf_t2,com_prf_g2,com_prf_e1,com_prf_e2 z_R_5
   class com_rev_s0,com_rev_t1,com_rev_g1,com_rev_e1,com_rev_e2 z_R_6
@@ -349,8 +368,8 @@ flowchart LR
   class com_e2e_t1_st3 z_SC_4
   class com_mel_t2_st1,com_mel_t2_st2,com_mel_t2_st3 z_SC_9
   class com_exe_t1_st1,com_exe_t1_st2,com_exe_t1_st3,com_exe_t1_st4 z_S_2
-  class com_val_t1_st1,com_val_t1_st2,com_val_t1_st5,com_val_t2_st1,com_val_t2_st2,com_val_t3_st1,com_val_t3_st2 z_S_3
-  class com_e2e_t1_st1,com_e2e_t1_st2,com_e2e_t1_st4,com_e2e_t2_st1,com_e2e_t2_st2 z_S_4
+  class com_val_t1_st1,com_val_t1_st2,com_val_t1_st7,com_val_t1_st6,com_val_t1_st5,com_val_t2_st1,com_val_t2_st2,com_val_t4_st1,com_val_t4_st2,com_val_t4_st3,com_val_t3_st1,com_val_t3_st2 z_S_3
+  class com_e2e_t1_st1,com_e2e_t1_st5,com_e2e_t1_st2,com_e2e_t1_st4,com_e2e_t2_st3,com_e2e_t2_st1,com_e2e_t2_st2 z_S_4
   class com_prf_t1_st1,com_prf_t1_st2,com_prf_t2_st1,com_prf_t2_st2 z_S_5
   class com_rev_t1_st1,com_rev_t1_st2,com_rev_t1_st3 z_S_6
   class com_mel_t1_st1,com_mel_t1_st2,com_mel_t2_st4,com_mel_t3_st1 z_S_9
@@ -368,6 +387,7 @@ flowchart LR
   style z_TS_com_exe_t1 fill:#F0F9F7,stroke:#006F50,stroke-width:1.5px,stroke-dasharray:5 3,color:#000000
   style z_TS_com_val_t1 fill:#FCF5F0,stroke:#954200,stroke-width:1.5px,stroke-dasharray:5 3,color:#000000
   style z_TS_com_val_t2 fill:#FCF5F0,stroke:#954200,stroke-width:1.5px,stroke-dasharray:5 3,color:#000000
+  style z_TS_com_val_t4 fill:#FCF5F0,stroke:#954200,stroke-width:1.5px,stroke-dasharray:5 3,color:#000000
   style z_TS_com_val_t3 fill:#FCF5F0,stroke:#954200,stroke-width:1.5px,stroke-dasharray:5 3,color:#000000
   style z_TS_com_e2e_t1 fill:#FEFDF4,stroke:#A8A02E,stroke-width:1.5px,stroke-dasharray:5 3,color:#000000
   style z_TS_com_e2e_t2 fill:#FEFDF4,stroke:#A8A02E,stroke-width:1.5px,stroke-dasharray:5 3,color:#000000

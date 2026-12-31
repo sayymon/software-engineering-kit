@@ -17,6 +17,8 @@ import { botaoDestacar, detalheDoItem, secaoDeRitos } from './modal-itens';
 import { categoriasNoMapa, mapaDaTarefa } from './modal-mapa';
 import { diagramaDaTarefa } from './modal-diagrama';
 import { CORES, marcarMencao } from './lente';
+import { juntarDados, juntarRaci, resumoDaRaia } from './resumo-da-raia';
+import { letraRaci, ligarTermos, type TermosDoPainel } from './termos';
 
 export { semWikilinks };
 
@@ -25,6 +27,8 @@ export interface OpcoesDoConteudo {
   carregar(): Promise<FluxoJson>;
   /** Facts of a Pagina_Canonica, read when an artefact or variable opens (loader.ts `carregarFatos`). Absent: the detail skips them. */
   carregarFatos?(url: string): Promise<FatosDaPagina>;
+  /** Terms of the glossary. Absent, or when it fails: the text stays without links. */
+  carregarTermos?(): Promise<TermosDoPainel>;
   /** Roles chosen in the lens, in order: their line in the roles section is marked. */
   papeisDaLente?(): readonly string[];
   /** What the chosen variants change in a step. Undefined when they do not touch it. */
@@ -56,13 +60,9 @@ function papeisComLetra(doc: Document, ctx: ContextoDoModal, f: FluxoJson, raci:
   const itens = [...porPapel].map(([id, letras]) => {
     const linha = el(doc, 'span', 'flow-modal__papel');
     linha.dataset.papel = id;
-    for (const letra of letras) {
-      const marca = el(doc, 'abbr', 'flow-modal__raci', letra);
-      marca.dataset.raci = letra;
-      marca.title = ctx.t(`flow.modal.raci.${letra}`);
-      linha.append(marca, ' ');
-    }
-    linha.appendChild(botaoItem(doc, ctx, 'papel', id, nomeDoPapel(f, id)));
+    const marcas = letras.map((letra) => letraRaci(doc, ctx, letra));
+    for (const [botao] of marcas) linha.append(botao!, ' ');
+    linha.append(botaoItem(doc, ctx, 'papel', id, nomeDoPapel(f, id)), ...marcas.map(([, dica]) => dica!));
     return linha;
   });
   return secao(doc, ctx.t('flow.modal.papeis'), 'papeis', lista(doc, itens));
@@ -343,11 +343,36 @@ function navegacao(
   return nav;
 }
 
-function conteudoDoNo(doc: Document, ctx: ContextoDoModal, f: FluxoJson, no: NoDoGrafo, mudancas?: { sai: boolean; blocos: Node[] }): Node[] {
+/** A step that calls a lane has no roles or artifacts of its own: it shows the ones of the lane, without the steps the variants took out. */
+function comARaiaChamada(ctx: ContextoDoModal, f: FluxoJson, no: NoDoGrafo, api: NoApi | undefined, sai: (id: string) => boolean): NoApi | undefined {
+  if (!api || !no.raiaChamada) return api;
+  const r = resumoDaRaia(ctx.grafo, f, no.raiaChamada, (id) => !sai(id));
+  return {
+    ...api,
+    raci: juntarRaci(api.raci, r.raci),
+    entradas: juntarDados(api.entradas, r.entradas),
+    saidas: juntarDados(api.saidas, r.saidas),
+  };
+}
+
+function conteudoDoNo(
+  doc: Document,
+  ctx: ContextoDoModal,
+  f: FluxoJson,
+  no: NoDoGrafo,
+  mudancasDoPasso: NonNullable<OpcoesDoConteudo['mudancasDoPasso']> = () => undefined,
+): Node[] {
+  const mudancas = mudancasDoPasso(no.id);
   const decisao = f.decisoes.find((d) => d.id === no.id);
   const idDoPlaybook = decisao?.playbook ?? f.comuns?.decisoes.find((d) => d.id === no.id)?.playbook;
   const pb = idDoPlaybook ? [...f.playbooks, ...(f.comuns?.playbooks ?? [])].find((p) => p.id === idDoPlaybook) : undefined;
-  const api: NoApi | undefined = f.nos.find((n) => n.id === no.id);
+  const api = comARaiaChamada(
+    ctx,
+    f,
+    no,
+    f.nos.find((n) => n.id === no.id),
+    (id) => mudancasDoPasso(id)?.sai ?? false,
+  );
   const gateway = no.tipo === 'bifurcacao';
   // A task shows its map (spec fluxo-de-demanda, 3): questions, techniques, artifacts and tools linked, then the Subtarefas.
   const mapa = no.tipo === 'tarefa' ? mapaDaTarefa(doc, ctx, f, pb, api) : [];
@@ -431,6 +456,10 @@ export function criarRenderizadorDeConteudo(opcoes: OpcoesDoConteudo): Renderiza
       }
       container.removeAttribute('aria-busy');
       if (tinhaFoco) container.focus();
+      opcoes.carregarTermos?.().then(
+        (termos) => ligarTermos(container, termos),
+        () => {},
+      );
     };
 
     const iniciar = (): void => {
@@ -453,7 +482,7 @@ export function criarRenderizadorDeConteudo(opcoes: OpcoesDoConteudo): Renderiza
               nos.push(
                 ...(achado.subtarefa
                   ? conteudoDaSubtarefa(doc, ctx, f, achado.no, achado.subtarefa)
-                  : conteudoDoNo(doc, ctx, f, achado.no, opcoes.mudancasDoPasso?.(achado.no.id))),
+                  : conteudoDoNo(doc, ctx, f, achado.no, opcoes.mudancasDoPasso)),
               );
           } else {
             nos.push(...detalheDoItem(doc, ctx, f, item, { carregarFatos: opcoes.carregarFatos }));

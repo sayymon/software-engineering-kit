@@ -3,7 +3,7 @@ id: produzir_conteudo_para_redes_sociais
 tipo: caso-de-uso
 nome: Produzir conteúdo para redes sociais com baixo custo
 aliases:
-  - criacao-de-conteudo-pessoa-fisica
+  - criacao-de-conteudo-freelance
   - Criação de conteúdo (pessoa física)
 descricao: Produzir vídeos, imagens, trilhas e apresentações para redes sociais com ferramentas gratuitas ou de baixo custo e apoio de IA.
 funcionalidadesNecessarias:
@@ -24,7 +24,7 @@ criteriosDesempate:
   - lock-in
 criterioPadrao: custo
 porte:
-  - pessoa-fisica
+  - freelance
 segmentos:
   - midia-criadores
 nicho: vídeo, imagem e áudio para redes

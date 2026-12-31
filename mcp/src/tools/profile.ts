@@ -51,7 +51,7 @@ export function registerProfile(server: McpServer, content: Content, store: Prof
       try {
         if (action === 'clear') {
           store.clear();
-          return success('Profile and local assessment history deleted.', { profile: {} });
+          return success('Profile and local assessment history deleted. Feedback notes, if any, stay: use feedback to list or discard them.', { profile: {} });
         }
         const guide = await content.guide(locale);
         if (action === 'set') {

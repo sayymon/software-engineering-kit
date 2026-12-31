@@ -44,7 +44,6 @@ fontes:
 fonte_ids:
   - skill_to_tickets
 status: rascunho
-publico: true
 aliases:
   - to-tickets
 tags:

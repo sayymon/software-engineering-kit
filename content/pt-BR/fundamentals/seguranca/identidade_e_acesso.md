@@ -12,7 +12,6 @@ quando_evitar:
   - Como substituto de autorização por recurso no código
   - Para criar modelo próprio de identidade quando um padrão consolidado resolve
 status: rascunho
-publico: false
 fonte_ids:
   - nist_800_63
   - owasp_asvs
@@ -21,12 +20,6 @@ fontes:
     tipo: artigo
     titulo: NIST Special Publication 800-63, Digital Identity Guidelines
     link: https://pages.nist.gov/800-63-3/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-  - id: owasp_asvs
-    tipo: artigo
-    titulo: OWASP Application Security Verification Standard
-    link: https://owasp.org/www-project-application-security-verification-standard/
     status_revisao: pendente
     proxima_revisao: 2027-12-02
 dataVerificacao: 2026-12-02

@@ -29,7 +29,7 @@ linguagens:
   - csharp
   - javascript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -75,7 +75,7 @@ Biblioteca de testes de integração que sobe bancos, filas e outros serviços r
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** java, python, go, csharp, javascript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - exige um runtime de containers (ex.: Docker) em execução na máquina que roda os testes

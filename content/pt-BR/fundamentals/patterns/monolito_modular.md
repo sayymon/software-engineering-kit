@@ -9,7 +9,7 @@ fonte_ids:
   - fowler_monolith_first
   - book_richardson
   - fowler_microservices
-exemplo: Um aplicativo Spring Boot com módulos pedidos, estoque e cobrança que só se comunicam por interfaces e eventos internos.
+exemplo: Um aplicativo com módulos de pedidos, estoque e cobrança que só se comunicam por interfaces e eventos internos.
 quando_usar:
   - Produtos novos ou em evolução rápida com um time pequeno ou médio
   - Ponto de partida antes de extrair microsserviços
@@ -17,27 +17,8 @@ quando_usar:
 quando_evitar:
   - Times grandes que precisam de deploy e escala independentes por módulo
   - Módulos com requisitos de runtime radicalmente diferentes
-status: revisado
-publico: false
-fontes:
-  - id: fowler_monolith_first
-    tipo: artigo
-    titulo: MonolithFirst (Martin Fowler)
-    link: https://martinfowler.com/bliki/MonolithFirst.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: fowler_microservices
-    tipo: artigo
-    titulo: Microservices (Martin Fowler e James Lewis)
-    link: https://martinfowler.com/articles/microservices.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
+status: rascunho
+fontes: []
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"
@@ -51,6 +32,14 @@ tradeoffs:
 consequencias:
   - Regras de dependência entre módulos precisam de testes automatizados
   - Evite compartilhar tabelas entre módulos
+sinais:
+  compensa:
+    - "Um a poucos times trabalham no mesmo sistema"
+    - "As fronteiras ainda estão sendo descobertas"
+    - "O custo de operar vários serviços não se paga hoje"
+  nao_compensa:
+    - "Os módulos já precisam de publicação ou escala independentes"
+    - "Nada no build impede um módulo de acessar o interno do outro"
 padroes:
   - "[[arquitetura_em_camadas|Arquitetura em Camadas]]"
   - "[[arquitetura_hexagonal|Arquitetura Hexagonal]]"

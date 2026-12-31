@@ -23,7 +23,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -67,7 +67,7 @@ Relógio inteligente da [[apple|Apple]] com saúde, treino e integração com iP
 ## Compatibilidade e Plataformas
 - **Plataformas:** wearable, ios
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Preço do aparelho e assinaturas de serviço são cobrados à parte, compatibilidade varia por celular

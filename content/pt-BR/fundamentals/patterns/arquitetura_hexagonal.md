@@ -10,7 +10,7 @@ fonte_ids:
   - cockburn_hexagonal
   - martin_clean
   - azure_patterns_index
-exemplo: O caso de uso CriarPedido depende da porta PedidoRepository, implementada por um adaptador JPA em produção e por um fake em memória nos testes.
+exemplo: O caso de uso CriarPedido depende da porta PedidoRepository, implementada por um adaptador de banco em produção e por um em memória nos testes.
 quando_usar:
   - Domínios ricos que precisam de testes rápidos sem infraestrutura
   - Serviços com várias entradas (HTTP, fila, CLI) para o mesmo núcleo
@@ -18,27 +18,7 @@ quando_usar:
 quando_evitar:
   - CRUDs simples e protótipos descartáveis
   - Equipes pequenas em que a indireção de portas e adaptadores supera o benefício
-status: revisado
-publico: false
-fontes:
-  - id: cockburn_hexagonal
-    tipo: artigo
-    titulo: Hexagonal architecture (Alistair Cockburn)
-    link: https://alistair.cockburn.us/hexagonal-architecture
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: martin_clean
-    tipo: artigo
-    titulo: The Clean Architecture (Robert C. Martin)
-    link: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_patterns_index
-    tipo: artigo
-    titulo: Cloud design patterns (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
+status: rascunho
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[frameworks_testes|Frameworks de testes]]"
@@ -52,6 +32,14 @@ tradeoffs:
 consequencias:
   - Regras de dependência devem ser verificadas automaticamente (ArchUnit)
   - Mapear objetos entre camadas é custo recorrente
+sinais:
+  compensa:
+    - "Testar a regra exige subir banco ou rede"
+    - "A mesma regra é usada por tela, fila e rotina agendada"
+    - "A troca de uma tecnologia da borda é provável"
+  nao_compensa:
+    - "Quase não há regra entre a entrada e o banco"
+    - "Cada interface tem uma só implementação e nenhum teste usa outra"
 padroes:
   - "[[adapter|Adapter (GoF)]]"
   - "[[anti_corruption_layer|Anti-Corruption Layer]]"

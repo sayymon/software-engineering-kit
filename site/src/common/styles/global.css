@@ -32,6 +32,7 @@ h2 { margin-top: var(--space-4); font-size: 1.35rem; }
 .muted { color: var(--color-muted); font-size: 0.92rem; }
 .count, .badge { font-size: 0.8rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 999px; padding: 0 var(--space-2); color: var(--color-muted); }
 .badge-strong { color: var(--color-text); border-color: var(--color-accent); }
+.estado-editorial { margin: var(--space-2) 0; font-size: 0.9rem; color: var(--color-muted); }
 .chips, .links, .cards, .checklist { list-style: none; padding: 0; margin: var(--space-2) 0; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-1); }
 .chips li { font-size: 0.8rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 999px; padding: 0 var(--space-2); }
@@ -79,11 +80,33 @@ summary { cursor: pointer; }
 @media print { .site-header, .site-footer, .search-box { display: none; } }
 
 /* Flow page island (data-island="flow"): demand selector, view tabs, stage, legend */
-.flow-toolbar { display: flex; align-items: center; gap: var(--space-2); margin-block: var(--space-2); }
-.flow-toolbar select { font: inherit; padding: var(--space-1) var(--space-2); max-width: 100%; }
-.flow-persp { display: flex; align-items: center; gap: var(--space-2); margin-inline-start: auto; }
-.flow-persp select { font: inherit; padding: var(--space-1) var(--space-2); }
-.flow-tabs { display: flex; flex-wrap: wrap; gap: var(--space-1); border-bottom: 1px solid var(--color-border); margin-bottom: var(--space-2); }
+.eyebrow [data-flow-select] { max-width: 100%; padding: 0.15rem 0.4rem; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--color-text); background: transparent; border: 1px solid var(--color-border); border-radius: 999px; cursor: pointer; }
+.eyebrow [data-flow-select] :is(option, optgroup) { color: #eef1ff; background: #0c1022; text-transform: none; }
+.entity-head__nome { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.2rem; }
+.flow-icone { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.flow-persp { display: flex; flex-wrap: wrap; gap: 0.25rem; min-width: 0; margin: 0; padding: 0.25rem; border: 1px solid var(--color-border); border-radius: 999px; }
+.flow-persp label { position: relative; display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.25rem; padding: 0 0.6rem; border-radius: 999px; font-size: 0.95rem; color: var(--color-muted); cursor: pointer; }
+.flow-persp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.flow-persp label:hover { color: var(--color-text); background: color-mix(in srgb, var(--color-text) 10%, transparent); }
+.flow-persp label:has(:checked) { color: var(--color-text); background: color-mix(in srgb, var(--color-accent) 30%, transparent); font-weight: 600; }
+.flow-persp label:has(:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.flow-persp label:has(:disabled) { opacity: 0.5; cursor: not-allowed; }
+/* Only the chosen one writes its name; the others keep it for screen readers. */
+.flow-persp input:not(:checked) ~ span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* The tabs and the actions share the line: the actions come right after the last tab, wherever it falls. */
+.flow-linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); margin-bottom: var(--space-2); border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-1); }
+.flow-linha > :is(.flow-tabs, .flow-acoes) { display: contents; }
+.flow-atalhos { position: fixed; z-index: 28; right: 1rem; bottom: 10.6rem; display: grid; gap: 0.7rem; }
+.flow-atalho { position: relative; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; padding: 0; border: 1px solid var(--color-border); border-radius: 50%; color: #fff; background: #1b2547; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); cursor: pointer; }
+.flow-atalho:is(:hover, [aria-expanded='true']) { background: #2f3f78; }
+.flow-atalho__conta { position: absolute; top: -0.2rem; right: -0.2rem; min-width: 1.4rem; padding: 0 0.3rem; border-radius: 999px; background: #ffb000; color: #000; font-size: 0.8rem; font-weight: 700; line-height: 1.4rem; text-align: center; }
+.flow-info { position: fixed; z-index: 30; right: 5.4rem; bottom: 1rem; width: min(34rem, calc(100vw - 6.2rem)); max-height: calc(100dvh - 7rem); overflow-y: auto; overscroll-behavior: contain; padding: 0 1.1rem 1.1rem; border: 1px solid var(--color-border); border-radius: 18px; background: var(--color-bg); box-shadow: 0 0 40px -8px rgb(0 0 0 / 0.7); }
+.flow-info__topo { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin: 0 -1.1rem; padding: 0.8rem 1.1rem; background: inherit; }
+.flow-info h2 { margin: 0; font-size: 1.1rem; }
+.flow-info h2:focus { outline: none; }
+.flow-atalho__conta[hidden], .flow-info[hidden], .eyebrow [data-flow-select][hidden], .eyebrow [data-flow-atual][hidden] { display: none; }
+@media (max-width: 47.9rem) { .flow-info { max-height: 62dvh; } .flow-atalho { width: 2.9rem; height: 2.9rem; } .flow-atalhos { justify-items: center; right: 1.3rem; } }
+@media print { .flow-atalhos, .flow-persp { display: none; } }
 .flow-tab { font: inherit; color: var(--color-text); background: transparent; border: 1px solid transparent; border-bottom: 3px solid transparent; border-radius: var(--radius) var(--radius) 0 0; padding: var(--space-1) var(--space-2); cursor: pointer; }
 .flow-tab:hover { background: var(--color-surface); }
 .flow-tab[aria-selected="true"] { background: var(--color-surface); border-color: var(--color-border); border-bottom-color: var(--color-accent); font-weight: 600; }
@@ -143,7 +166,11 @@ summary { cursor: pointer; }
 .flow-modal__secao ul, .flow-modal__secao ol { margin: 0; padding-left: 1.25rem; }
 .flow-modal__item { font: inherit; cursor: pointer; text-align: left; background: none; border: 0; padding: 0; color: var(--color-link, inherit); text-decoration: underline; }
 .flow-modal__item:focus-visible, .flow-modal__abrir-raia:focus-visible, .flow-modal__pagina:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-.flow-modal__raci { font-weight: 600; text-decoration: none; border: 1px solid var(--color-border); border-radius: 3px; padding: 0 0.3rem; }
+.flow-modal__dica { display: block; margin-block: 0.25rem; padding-left: var(--space-2); border-left: 2px solid var(--color-border); color: var(--color-muted); }
+.flow-modal__dica[hidden] { display: none; }
+a.termo { color: inherit; text-decoration: underline dotted; text-underline-offset: 0.2em; }
+a.termo:hover, a.termo:focus-visible { color: var(--color-accent); text-decoration-style: solid; }
+.flow-modal__raci { font: inherit; color: inherit; background: none; cursor: pointer; min-width: 1.5rem; min-height: 1.5rem; font-weight: 600; text-decoration: none; border: 1px solid var(--color-border); border-radius: 3px; padding: 0 0.3rem; }
 .flow-modal__aviso { color: var(--color-notice-border); font-weight: 600; }
 .flow-modal__fallback { border-left: 3px solid var(--color-notice-border); background: var(--color-notice-bg); padding: var(--space-1, 0.25rem) var(--space-2); }
 .flow-modal__abrir-raia { font: inherit; cursor: pointer; }
@@ -197,6 +224,54 @@ p.flow-modal__aviso { margin: var(--space-2) 0; padding: var(--space-1) var(--sp
 .flow-modal__dado-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
 /* Perspectiva "Fluxo em texto": raias em seções, nós clicáveis e transições embaixo de cada nó. */
+/* 3D view (spec variantes-e-fluxos-3d): the canvas is the scenery and the steps are buttons placed over it by perspectives/3d.ts. */
+/* The finger that goes up or down scrolls the page, as anywhere else; only the expanded stage takes every gesture. */
+.flow-3d { position: relative; height: clamp(24rem, 74vh, 54rem); overflow: clip; touch-action: pan-y; }
+.flow-stage--expandido .flow-3d { height: 100%; touch-action: none; }
+.flow-3d > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.flow-3d__passos { position: absolute; inset: 0; }
+.flow-3d__passos > * { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
+.flow-3d__cartao { width: 240px; }
+.flow-3d .flow-3d__papeis, .flow-3d .flow-3d__dados ul { margin: 0; padding: 0; list-style: none; }
+.flow-3d .flow-3d__papeis { position: absolute; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.5rem; width: max-content; max-width: 280px; padding: 0.1rem 0.55rem; font: 600 12px/1.35 var(--font-sans, system-ui, sans-serif); color: #eef1ff; background: rgba(12, 16, 34, 0.92); border-radius: 9px; }
+.flow-3d .flow-3d__papeis li:not(:first-child)::before { content: "·"; margin-right: 0.5rem; }
+.flow-3d .flow-3d__dados { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 5px; font: 12px/15px var(--font-sans, system-ui, sans-serif); color: #eef1ff; }
+.flow-3d .flow-3d__cartao[data-ativo] .flow-3d__dados { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.flow-3d .flow-3d__sai { grid-column: 2; }
+.flow-3d .flow-3d__dados span { font-weight: 700; }
+.flow-3d .flow-3d__entra span::before { content: "\2192\00a0"; }
+.flow-3d .flow-3d__sai span::after { content: "\00a0\2192"; }
+.flow-3d .flow-3d__sai { text-align: right; }
+.flow-3d .flow-3d__dados li { margin-top: 3px; }
+.flow-3d .flow-3d__dados :is(button, .flow-3d__mais) { box-sizing: border-box; font: inherit; overflow-wrap: anywhere; text-align: left; color: #10131c; background: #fffdf4; border: 0; border-left: 4px solid #4c8df5; border-radius: 2px 9px 2px 2px; }
+.flow-3d .flow-3d__dados button { display: block; width: 100%; min-height: 0; padding: 3px 6px; cursor: pointer; }
+.flow-3d .flow-3d__dados button:hover { background: #e8eefc; text-decoration: underline; }
+.flow-3d .flow-3d__sai :is(button, .flow-3d__mais) { border-left-color: #1f9d63; }
+.flow-3d .flow-3d__mais { cursor: pointer; }
+.flow-3d .flow-3d__dados .flow-3d__mais { display: inline-block; padding: 0 6px; }
+.flow-3d .flow-3d__cartao:not([data-ativo]) .flow-3d__resto { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.flow-3d .flow-3d__cartao[data-ativo] .flow-3d__mais { display: none; }
+.flow-3d .flow-3d__passo:is([data-fora], [data-papel-fora]) ~ * { opacity: 0.45; }
+.flow-3d .flow-3d__passo { display: grid; align-content: center; box-sizing: border-box; width: 100%; min-height: 56px; padding: 0.5rem 0.65rem; font: 600 14px/1.25 var(--font-sans, system-ui, sans-serif); text-align: center; color: #10131c; background: #fff; border: 2px solid var(--raia-cor); border-radius: 10px; box-shadow: 0 8px 18px rgba(4, 8, 24, 0.45); transition: opacity 0.3s; }
+.flow-3d .flow-3d__passo:hover { background: #e8eefc; }
+.flow-3d .flow-3d__passo[data-tipo="bifurcacao"] { border-style: dashed; background: #fff6dc; }
+.flow-3d .flow-3d__passo[data-tipo="inicio"], .flow-3d .flow-3d__passo[data-tipo="fim"] { border-radius: 999px; background: #e4f6ea; }
+.flow-3d .flow-3d__passo[data-tipo="chamada"], .flow-3d .flow-3d__passo[data-tipo="raia"] { background: #eaf0ff; }
+.flow-3d .flow-3d__passo small { display: block; font-weight: 400; }
+.flow-3d .flow-3d__passo[data-destacado="true"] { outline: 4px solid var(--color-focus); outline-offset: 2px; }
+.flow-3d .flow-3d__passo:is([data-fora], [data-papel-fora]) { opacity: 0.45; box-shadow: none; }
+.flow-3d .flow-3d__subtarefas { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+.flow-3d .flow-3d__subtarefa { box-sizing: border-box; width: 100%; padding: 0.2rem 0.4rem; font: 12px/1.2 var(--font-sans, system-ui, sans-serif); text-align: left; color: #10131c; background: #f4f6fc; border: 1px solid var(--raia-cor); border-radius: 6px; }
+.flow-3d__placa { padding: 0.15rem 0.7rem; font-weight: 700; white-space: nowrap; color: #eef1ff; background: #0c1022; border: 2px solid var(--raia-cor); border-radius: 999px; }
+button.flow-3d__placa { font: inherit; font-weight: 700; min-height: 0; cursor: pointer; }
+button.flow-3d__placa:hover { background: #26305c; text-decoration: underline; }
+.flow-3d__condicao { max-width: 170px; padding: 0.1rem 0.5rem; font-size: 13px; text-align: center; color: #fff; background: rgba(10, 14, 32, 0.92); border: 1px solid #8fa3d8; border-radius: 8px; pointer-events: none; }
+.flow-3d[data-na-ligacao] { cursor: help; }
+.flow-3d__dica { position: absolute; z-index: 30000; display: grid; gap: 0.15rem; width: max-content; max-width: min(280px, 90%); padding: 0.4rem 0.7rem; transform: translateX(-50%); font: 13px/1.35 var(--font-sans, system-ui, sans-serif); text-align: center; color: #10131c; background: #fff; border-radius: 8px; box-shadow: 0 6px 18px rgba(4, 8, 24, 0.5); pointer-events: none; }
+.flow-3d__dica[hidden] { display: none; }
+.flow-3d__dica strong { font-size: 14px; }
+.flow-3d .flow-selos-texto { position: absolute; top: -10px; right: -6px; }
+.flow-3d__aviso { margin: 0 0 var(--space-2); }
 .flow-texto { max-width: var(--prose-width); font-size: 0.95rem; }
 .flow-texto__raias { display: grid; gap: var(--space-3); }
 .flow-texto__raia h3 { margin: 0 0 var(--space-1); padding-left: 0.5rem; border-left: 0.4rem solid var(--raia-cor, #888888); }
@@ -255,7 +330,7 @@ p.flow-modal__aviso { margin: var(--space-2) 0; padding: var(--space-1) var(--sp
 .flow-lente__outras { width: 100%; }
 .flow-lente__nota { width: 100%; margin: 0; color: var(--color-muted); }
 .flow-lente__nota[hidden], .flow-lente__min[hidden], .flow-lente__legenda [hidden] { display: none; }
-html body.palco-demanda main .flow-app .flow-toolbar button.flow-lente__min[aria-pressed='true'] { background: #ffb000; border-color: #ffb000; color: #000; font-weight: 700; }
+html body.palco-demanda main .flow-app .flow-acoes button.flow-lente__min[aria-pressed='true'] { background: #ffb000; border-color: #ffb000; color: #000; font-weight: 700; }
 .flow-passos__opcao { padding: 0 0.5rem; border: 1px dashed currentColor; border-radius: 999px; font-size: 0.85em; }
 .flow-lente__outras p { margin: 0; }
 .flow-lente__marca { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--papel-cor, #ffb000); border: 1px solid #000; color: #000; font-weight: 700; font-size: 0.75rem; vertical-align: middle; }
@@ -325,7 +400,7 @@ html body.palco-demanda main .flow-app .flow-toolbar button.flow-lente__min[aria
 .flow-copiar input { width: min(22rem, 100%); font: inherit; }
 .flow-app .flow-stage { scroll-margin-top: 0.8rem; }
 /* Narrow: the button sits beside the drawing. The toolbar has it on wide screens and when the role list replaces the drawing. */
-@media (max-width: 63.99rem) { .flow-app:not([data-lista]) .flow-toolbar [data-menu-botao] { display: none; } }
+@media (max-width: 63.99rem) { .flow-app:not([data-lista]) .flow-acoes [data-menu-botao] { display: none; } }
 @media (min-width: 64rem) {
   .flow-zoom:not(.flow-zoom--flutuante) .flow-zoom__menu { display: none; }
   .flow-corpo[data-menu='coluna'] { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1rem; align-items: start; }
@@ -359,7 +434,7 @@ span.flow-contagem--variante > span:first-child { border-style: solid; }
 .flow-passos__subtarefas { margin: 0.3rem 0; font-size: 0.9rem; }
 .flow-passos__acoes { margin-top: 0.4rem !important; }
 /* The list replaces the drawing: what only serves the drawing leaves with it. */
-.flow-app[data-lista] :is(.flow-raias, .flow-subtarefas, .flow-raia-resumo, .flow-legend, .flow-zoom, .flow-ajuda, .flow-lente__legenda:not(.flow-lente__cores)) { display: none; }
-@media print { .flow-app[data-lista] :is(.flow-toolbar, .flow-tabs, .flow-lente, .flow-passos__acoes) { display: none; } }
+.flow-app[data-lista] :is(.flow-raias, .flow-subtarefas, .flow-legend, .flow-zoom, .flow-ajuda, .flow-lente__legenda:not(.flow-lente__cores)) { display: none; }
+@media print { .flow-app[data-lista] :is(.flow-linha, .flow-lente, .flow-passos__acoes) { display: none; } }
 .papel-passos details, .papel-passos ol { margin: 0.4rem 0; }
 .papel-passos summary { cursor: pointer; font-weight: 600; min-height: 2rem; }

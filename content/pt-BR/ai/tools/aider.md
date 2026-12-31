@@ -33,7 +33,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -75,7 +75,7 @@ Agente de programação em par que roda no terminal, edita arquivos do repositó
 ## Compatibilidade e Plataformas
 - **Plataformas:** macos, linux, windows, cli
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - O software é aberto, mas o modelo é escolhido e pago à parte

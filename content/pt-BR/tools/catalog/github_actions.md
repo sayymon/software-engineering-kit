@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -74,11 +74,12 @@ CI/CD embutido no [[github|GitHub]], com minutos gratuitos e marketplace de aç�
 - Referência da faixa melhor custo-benefício em [[ci_cd_deploy|CI-CD e deploy]].
 - Escolha para o melhor equilíbrio entre custo, capacidade e esforço de adoção.
 ### Quando NÃO utilizar
-- Quando o orçamento precisa ser zero ou o requisito é o máximo de recursos corporativos.
+- Quando o código não está no [[github|GitHub]].
+- Quando os builds são longos e o repositório é privado: a cobrança é por minuto. Compare com executor próprio.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, self-hosted
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - plano gratuito verificado; consumo acima do incluído é cobrado (plano gratuito com minutos incluídos; excedente cobrado por minuto)

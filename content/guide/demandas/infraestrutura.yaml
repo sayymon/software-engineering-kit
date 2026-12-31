@@ -4,8 +4,10 @@ demandas:
     nome: Infraestrutura e DevOps
     descricao: "Uma mudança em ambientes, redes, pipelines ou plataforma, planejada antes de ser aplicada."
     sigla: inf
-    publico: false
     desfecho_principal: inf_orq_e1
+    # Sem a volta por drift, que não descreve mudança nova.
+    caminho_passa_por: [inf_pla_t1]
+    eixos_aceitos: [modo_ia]
     estrategia_de_branch:
       porque: "A mudança de infraestrutura entra como código: o plano é revisado no PR e aplicado a partir da main."
       passos:
@@ -34,15 +36,13 @@ artefatos:
     subtipo: iac
     exemplo: Arquivo versionado que aumenta o pool de conexões do banco e adiciona uma réplica de leitura
     status: rascunho
-    publico: false
   - id: plano_de_mudanca
     nome: Plano de mudança
-    descricao: Serviços afetados, janela de execução e passos para voltar
+    descricao: Serviços afetados, janela de execução, passos e critério para voltar, indicadores e tempo de observação depois de aplicar
     tipo: documento
     subtipo: plano
-    exemplo: Afeta pedidos e relatórios; janela de baixo tráfego às 4h; rollback volta a configuração anterior em 5 minutos
+    exemplo: "Afeta pedidos e relatórios; janela às 4h; volta em 5 minutos se os erros passarem de 1% por 5 minutos; observar por 30 minutos; a simulação tem de ficar vazia"
     status: rascunho
-    publico: false
 raias:
   - id: inf_orq
     nome: 'Orquestração: infraestrutura e DevOps'
@@ -50,15 +50,18 @@ raias:
     responsabilidade: Conduzir a demanda de infraestrutura e DevOps do início ao fim, delegando cada etapa a uma raia
     cor: '#607D8B'
     orquestradora: true
-    status: rascunho
-    publico: false
   - id: inf_pla
     nome: Plano da mudança de infraestrutura
     demanda: infraestrutura
     responsabilidade: Descrever a mudança como código, avaliar o impacto e definir janela e rollback
     cor: '#332288'
-    status: rascunho
-    publico: false
+    entradas: [registro_de_drift]
+  - id: inf_ver
+    nome: Verificação pós-aplicação
+    demanda: infraestrutura
+    responsabilidade: Confirmar que o ambiente ficou como o plano previa e voltar atrás se não ficou
+    cor: '#117733'
+    entradas: [plano_de_mudanca, mudanca_de_infraestrutura]
 decisoes:
   - id: inf_pla_s0
     raia: inf_pla
@@ -66,12 +69,41 @@ decisoes:
     rotulo: 'Iniciar: plano da mudança de infraestrutura'
     condicao: ''
     proximo:
-      - para: inf_pla_t1
+      - para: inf_pla_g5
         condicao: ''
     estado: {}
     playbook: pb_inf_pla_s0
-    status: rascunho
-    publico: false
+  - id: inf_pla_g5
+    raia: inf_pla
+    tipo: bifurcacao
+    rotulo: "A demanda nasceu de uma diferença entre o código e o ambiente (drift)?"
+    condicao: "A demanda nasceu de uma diferença entre o código e o ambiente (drift)?"
+    proximo:
+    - para: inf_pla_g6
+      condicao: "sim, alguém mudou o ambiente por fora do código"
+    - para: inf_pla_t1
+      condicao: "não, nasceu de uma necessidade"
+    estado: {}
+    entradas: [registro_de_drift]
+    papel: devops
+    apoio: [sre]
+    playbook: pb_inf_pla_g5
+  - id: inf_pla_g6
+    raia: inf_pla
+    tipo: bifurcacao
+    rotulo: "A mudança manual foi intencional e deve ficar?"
+    condicao: "A mudança manual foi intencional e deve ficar?"
+    proximo:
+    - para: inf_pla_t1
+      condicao: "sim, trazer para o código"
+    - para: inf_pla_g1
+      condicao: "não, desfazer: simular o código atual, sem alterar nada nele"
+    estado: {}
+    entradas: [registro_de_drift]
+    papel: devops
+    apoio: [sre]
+    consultado: [seguranca]
+    playbook: pb_inf_pla_g6
   - id: inf_pla_t1
     raia: inf_pla
     tipo: tarefa
@@ -94,7 +126,6 @@ decisoes:
             uso: recomendada
             porque: "a mudança passa pelo mesmo pipeline de revisão e aplicação do código"
         exemplo: "Módulo que cria a fila de mensagens e a política de acesso, em pull request no repositório de infraestrutura."
-        status: rascunho
       - id: inf_pla_t1_st2
         categorias_ferramenta: [cf_infraestrutura_como_codigo]
         rotulo: "Simular a mudança sem aplicá-la e guardar o plano de execução"
@@ -106,7 +137,6 @@ decisoes:
             uso: recomendada
             porque: "compara a lista de alterações com o que o código pretendia"
         exemplo: "O plano de execução mostra 3 recursos a criar e nenhum a alterar ou remover; fica anexado ao pull request."
-        status: rascunho
       - id: inf_pla_t1_st3
         categorias_ferramenta: [cf_containers_e_orquestracao]
         rotulo: "Preparar o ambiente onde a volta pode ser exercitada"
@@ -119,7 +149,6 @@ decisoes:
             uso: recomendada
             porque: "dá um lugar parecido com produção para testar o caminho de volta"
         exemplo: "Ambiente de homologação com a mesma topologia de produção, na região secundária, com dados sintéticos."
-        status: rascunho
       - id: inf_pla_t1_st4
         categorias_ferramenta: [cf_seguranca_da_nuvem]
         rotulo: "Conferir permissões e exposição na nuvem"
@@ -131,10 +160,7 @@ decisoes:
             uso: obrigatoria
             porque: "cada identidade recebe só o acesso de que precisa"
         exemplo: "A política da fila libera só o serviço de pedidos; nenhuma regra aberta para a internet."
-        status: rascunho
     playbook: pb_inf_pla_t1
-    status: rascunho
-    publico: false
   - id: inf_pla_g1
     raia: inf_pla
     tipo: bifurcacao
@@ -152,8 +178,6 @@ decisoes:
     consultado: [arquiteto]
     playbook: pb_inf_pla_g1
     indispensavel: "A simulação mostra o que a mudança apaga antes de ela acontecer."
-    status: rascunho
-    publico: false
   - id: inf_pla_t2
     raia: inf_pla
     tipo: tarefa
@@ -178,7 +202,6 @@ decisoes:
             uso: obrigatoria
             porque: "limita o que a mudança pode alcançar se der errado"
         exemplo: "Pedidos e cobrança são afetados; janela de terça às 3h, quando o tráfego é 8% do pico."
-        status: rascunho
       - id: inf_pla_t2_st2
         categorias_ferramenta: [cf_documentacao_e_diagramas]
         rotulo: "Escrever os passos para voltar, em ordem e com tempo"
@@ -191,7 +214,6 @@ decisoes:
             uso: obrigatoria
             porque: "a volta precisa estar escrita antes de a mudança ser aplicada"
         exemplo: "Três passos: reverter o pull request, aplicar o estado anterior e conferir a fila; 10 minutos no total."
-        status: rascunho
       - id: inf_pla_t2_st3
         categorias_ferramenta: [cf_custos_de_nuvem]
         rotulo: "Estimar o custo mensal da mudança"
@@ -203,7 +225,6 @@ decisoes:
             uso: recomendada
             porque: "conta o custo recorrente, não só o de criar"
         exemplo: "A fila e o tráfego esperado somam cerca de 180 dólares por mês, 4% da conta atual do serviço."
-        status: rascunho
       - id: inf_pla_t2_st4
         categorias_ferramenta: [cf_infraestrutura_como_codigo]
         rotulo: "Exercitar o caminho de volta em ambiente não produtivo"
@@ -216,10 +237,7 @@ decisoes:
             uso: obrigatoria
             porque: "um rollback nunca executado é só uma hipótese"
         exemplo: "Mudança aplicada e revertida em homologação em 7 minutos; a fila voltou ao estado original."
-        status: rascunho
     playbook: pb_inf_pla_t2
-    status: rascunho
-    publico: false
   - id: inf_pla_g2
     raia: inf_pla
     tipo: bifurcacao
@@ -234,12 +252,10 @@ decisoes:
     entradas: [mudanca_de_infraestrutura, plano_de_mudanca]
     papel: devops
     apoio: [seguranca]
-    consultado: [sre]
+    consultado: [sre, engenheiro_de_dados]
     aprova: arquiteto
     playbook: pb_inf_pla_g2
     indispensavel: "Apagar recurso, dado, rede ou identidade pode não ter volta."
-    status: rascunho
-    publico: false
   - id: inf_pla_t3
     raia: inf_pla
     tipo: tarefa
@@ -256,7 +272,7 @@ decisoes:
         categorias_ferramenta: [cf_infraestrutura_como_codigo]
         rotulo: "Testar a restauração do que será apagado ou substituído"
         papel: sre
-        apoio: [devops]
+        apoio: [devops, engenheiro_de_dados]
         entradas: [mudanca_de_infraestrutura, plano_de_mudanca]
         saidas: [plano_de_mudanca]
         tecnicas:
@@ -264,7 +280,6 @@ decisoes:
             uso: obrigatoria
             porque: "prova que o que será apagado pode ser recuperado"
         exemplo: "Banco de pedidos antigo restaurado a partir do backup em homologação, com contagem de linhas igual."
-        status: rascunho
       - id: inf_pla_t3_st2
         categorias_ferramenta: [cf_rastreio_de_tarefas]
         rotulo: "Registrar a aprovação da mudança destrutiva"
@@ -277,11 +292,8 @@ decisoes:
             uso: recomendada
             porque: "mostra o que cada recurso removido alcança"
         exemplo: "Aprovação do arquiteto registrada no pull request, com o resultado do teste de restauração."
-        status: rascunho
     playbook: pb_inf_pla_t3
     indispensavel: "A restauração testada e a aprovação são a proteção contra uma perda definitiva."
-    status: rascunho
-    publico: false
   - id: inf_pla_g3
     raia: inf_pla
     tipo: bifurcacao
@@ -298,8 +310,6 @@ decisoes:
     apoio: [devops]
     playbook: pb_inf_pla_g3
     indispensavel: "Uma volta que nunca foi exercitada pode falhar quando for necessária."
-    status: rascunho
-    publico: false
   - id: inf_pla_g4
     raia: inf_pla
     tipo: bifurcacao
@@ -322,8 +332,6 @@ decisoes:
       recomendacao: "Configure um alerta de gasto antes de aplicar a mudança."
       fontes: [tec_tco, tec_alertas]
       segue_por: inf_pla_e1
-    status: rascunho
-    publico: false
   - id: inf_pla_e1
     raia: inf_pla
     tipo: fim
@@ -335,8 +343,138 @@ decisoes:
     saidas:
       - plano_de_mudanca
     playbook: pb_inf_pla_e1
-    status: rascunho
-    publico: false
+  - id: inf_ver_s0
+    raia: inf_ver
+    tipo: inicio
+    rotulo: "Mudança aplicada"
+    condicao: ''
+    proximo:
+    - para: inf_ver_t1
+      condicao: ""
+    estado: {}
+    playbook: pb_inf_ver_s0
+    layout:
+      coluna: 0
+  - id: inf_ver_t1
+    raia: inf_ver
+    tipo: tarefa
+    rotulo: "Conferir o que foi aplicado"
+    condicao: ''
+    proximo:
+    - para: inf_ver_g1
+      condicao: ""
+    estado: {}
+    entradas: [plano_de_mudanca, mudanca_de_infraestrutura]
+    saidas: [verificacao_pos_aplicacao]
+    categorias_ferramenta: [cf_infraestrutura_como_codigo, cf_observabilidade, cf_seguranca_da_nuvem]
+    subtarefas:
+      - id: inf_ver_t1_st1
+        categorias_ferramenta: [cf_infraestrutura_como_codigo]
+        rotulo: "Simular de novo e confirmar que não há diferença"
+        papel: devops
+        entradas: [mudanca_de_infraestrutura]
+        saidas: [verificacao_pos_aplicacao]
+        tecnicas:
+          - tecnica: tec_deteccao_de_drift
+            uso: obrigatoria
+            porque: "lista vazia prova que o ambiente ficou igual ao código"
+        exemplo: "A simulação depois de aplicar mostra zero mudanças."
+      - id: inf_ver_t1_st2
+        categorias_ferramenta: [cf_observabilidade, cf_seguranca_da_nuvem]
+        rotulo: "Conferir a saúde, o acesso e as permissões do recurso"
+        papel: devops
+        consultado: [sre]
+        entradas: [mudanca_de_infraestrutura, verificacao_pos_aplicacao]
+        saidas: [verificacao_pos_aplicacao]
+        tecnicas:
+          - tecnica: tec_menor_privilegio
+            uso: recomendada
+            porque: "a mudança pode ter aberto mais acesso do que o necessário"
+        exemplo: "A réplica responde, está com 2 segundos de atraso e só o serviço de pedidos chega nela."
+      - id: inf_ver_t1_st3
+        categorias_ferramenta: [cf_base_de_conhecimento]
+        rotulo: "Comparar o resultado com o plano"
+        papel: devops
+        entradas: [plano_de_mudanca, verificacao_pos_aplicacao]
+        saidas: [verificacao_pos_aplicacao]
+        tecnicas:
+          - tecnica: tec_checklist_revisao
+            uso: recomendada
+            porque: "o plano já dizia o que conferir e o que esperar"
+        exemplo: "Plano: 1 réplica nova e 4 minutos. Resultado: 1 réplica e 6 minutos, sem efeito para quem usa."
+    playbook: pb_inf_ver_t1
+    layout:
+      coluna: 1
+  - id: inf_ver_g1
+    raia: inf_ver
+    tipo: bifurcacao
+    rotulo: "A simulação depois da aplicação está vazia e o recurso está saudável?"
+    condicao: "A simulação depois da aplicação está vazia e o recurso está saudável?"
+    proximo:
+    - para: inf_ver_e1
+      condicao: "sim"
+    - para: inf_ver_t2
+      condicao: "não"
+    estado: {}
+    entradas: [verificacao_pos_aplicacao]
+    papel: devops
+    consultado: [sre]
+    indispensavel: "É a única prova de que o ambiente ficou como o código descreve."
+    playbook: pb_inf_ver_g1
+    layout:
+      coluna: 2
+  - id: inf_ver_t2
+    raia: inf_ver
+    tipo: tarefa
+    rotulo: "Voltar pelo rollback já exercitado"
+    condicao: ''
+    proximo:
+    - para: inf_ver_e2
+      condicao: ""
+    estado: {}
+    entradas: [plano_de_mudanca, verificacao_pos_aplicacao]
+    saidas: [verificacao_pos_aplicacao]
+    categorias_ferramenta: [cf_infraestrutura_como_codigo]
+    subtarefas:
+      - id: inf_ver_t2_st1
+        categorias_ferramenta: [cf_infraestrutura_como_codigo]
+        rotulo: "Aplicar o rollback e simular a versão anterior"
+        papel: devops
+        apoio: [sre]
+        entradas: [plano_de_mudanca]
+        saidas: [verificacao_pos_aplicacao]
+        tecnicas:
+          - tecnica: tec_rollback
+            uso: obrigatoria
+            porque: "o caminho de volta já foi testado antes da mudança"
+        exemplo: "Rollback aplicado em 5 minutos; a simulação da versão anterior fica vazia."
+    playbook: pb_inf_ver_t2
+    layout:
+      coluna: 3
+  - id: inf_ver_e1
+    raia: inf_ver
+    tipo: fim
+    rotulo: "Aplicação conferida"
+    condicao: ''
+    proximo: []
+    estado: {}
+    retorno: aplicacao_conferida
+    saidas: [verificacao_pos_aplicacao]
+    playbook: pb_inf_ver_e1
+    layout:
+      coluna: 4
+  - id: inf_ver_e2
+    raia: inf_ver
+    tipo: fim
+    rotulo: "Mudança desfeita"
+    condicao: ''
+    proximo: []
+    estado: {}
+    retorno: mudanca_desfeita
+    saidas: [verificacao_pos_aplicacao]
+    playbook: pb_inf_ver_e2
+    layout:
+      coluna: 4
   - id: inf_orq_s0
     raia: inf_orq
     tipo: inicio
@@ -347,8 +485,6 @@ decisoes:
         condicao: ''
     estado: {}
     playbook: pb_inf_orq_s0
-    status: rascunho
-    publico: false
   - id: inf_orq_c1
     raia: inf_orq
     tipo: chamada
@@ -361,9 +497,8 @@ decisoes:
     estado: {}
     saidas:
       - plano_de_mudanca
+      - mudanca_de_infraestrutura
     playbook: pb_inf_orq_c1
-    status: rascunho
-    publico: false
   - id: inf_orq_c2
     raia: inf_orq
     tipo: chamada
@@ -377,8 +512,6 @@ decisoes:
     entradas:
       - plano_de_mudanca
     playbook: pb_inf_orq_c2
-    status: rascunho
-    publico: false
   - id: inf_orq_c3
     raia: inf_orq
     tipo: chamada
@@ -390,8 +523,6 @@ decisoes:
         condicao: execucao_integrada
     estado: {}
     playbook: pb_inf_orq_c3
-    status: rascunho
-    publico: false
   - id: inf_orq_c4
     raia: inf_orq
     tipo: chamada
@@ -401,12 +532,12 @@ decisoes:
     proximo:
       - para: inf_orq_c5
         condicao: aprovado
+      - para: inf_orq_c5
+        condicao: aprovado_com_risco_aceito
       - para: inf_orq_c3
         condicao: reprovado
     estado: {}
     playbook: pb_inf_orq_c4
-    status: rascunho
-    publico: false
   - id: inf_orq_c5
     raia: inf_orq
     tipo: chamada
@@ -420,8 +551,6 @@ decisoes:
         condicao: ajustes_solicitados
     estado: {}
     playbook: pb_inf_orq_c5
-    status: rascunho
-    publico: false
   - id: inf_orq_c6
     raia: inf_orq
     tipo: chamada
@@ -429,14 +558,27 @@ decisoes:
     rotulo: Implantação
     condicao: ''
     proximo:
-      - para: inf_orq_c7
+      - para: inf_orq_c8
         condicao: implantado
       - para: inf_orq_c3
         condicao: implantacao_revertida
     estado: {}
     playbook: pb_inf_orq_c6
-    status: rascunho
-    publico: false
+  - id: inf_orq_c8
+    raia: inf_orq
+    tipo: chamada
+    raia_chamada: inf_ver
+    rotulo: Conferir o que foi aplicado
+    condicao: ''
+    proximo:
+    - para: inf_orq_c7
+      condicao: aplicacao_conferida
+    - para: inf_orq_c3
+      condicao: mudanca_desfeita
+    estado: {}
+    entradas: [plano_de_mudanca, mudanca_de_infraestrutura]
+    saidas: [verificacao_pos_aplicacao]
+    playbook: pb_inf_orq_c8
   - id: inf_orq_c7
     raia: inf_orq
     tipo: chamada
@@ -444,14 +586,26 @@ decisoes:
     rotulo: Validação em produção e monitoramento
     condicao: ''
     proximo:
-      - para: inf_orq_e1
-        condicao: feature_validada
+      - para: inf_orq_c9
+        condicao: mudanca_validada
       - para: inf_orq_e2
         condicao: incidente_acionado
     estado: {}
     playbook: pb_inf_orq_c7
-    status: rascunho
-    publico: false
+  - id: inf_orq_c9
+    raia: inf_orq
+    tipo: chamada
+    raia_chamada: com_drf
+    rotulo: Vigiar a diferença entre o código e o ambiente
+    condicao: ''
+    proximo:
+    - para: inf_orq_e1
+      condicao: ambiente_igual_ao_codigo
+    - para: inf_orq_e1
+      condicao: diferenca_tratada
+    estado: {}
+    saidas: [registro_de_drift]
+    playbook: pb_inf_orq_c9
   - id: inf_orq_e1
     raia: inf_orq
     tipo: fim
@@ -461,8 +615,6 @@ decisoes:
     proximo: []
     estado: {}
     playbook: pb_inf_orq_e1
-    status: rascunho
-    publico: false
   - id: inf_orq_e2
     raia: inf_orq
     tipo: fim
@@ -472,14 +624,18 @@ decisoes:
     proximo: []
     estado: {}
     playbook: pb_inf_orq_e2
-    status: rascunho
-    publico: false
 playbooks:
   - id: pb_inf_pla_s0
-    exemplo: "A raia Plano da mudança de infraestrutura começa; o primeiro passo é «Descrever a mudança como infraestrutura como código»."
+    exemplo: "A raia Plano da mudança de infraestrutura começa; o primeiro passo é a decisão «A demanda nasceu de uma diferença entre o código e o ambiente (drift)?»."
     resumo: 'Início da raia Plano da mudança de infraestrutura. Responsabilidade: descrever a mudança como código, avaliar o impacto e definir janela e rollback.'
-    status: rascunho
-    publico: false
+  - id: pb_inf_pla_g5
+    exemplo: "A simulação de rotina achou uma regra de rede que não está no código: «sim» leva a «A mudança manual foi intencional e deve ficar?». Um pedido de fila nova é «não» e segue para a descrição da mudança."
+    resumo: "Uma demanda de infraestrutura pode nascer de uma necessidade ou de algo que mudou no ambiente sem passar pelo código. As duas pedem plano; muda o ponto de partida."
+    tecnicas: [tec_deteccao_de_drift]
+  - id: pb_inf_pla_g6
+    exemplo: "O aumento de memória feito à mão no incidente de ontem ainda é preciso: «sim» leva o valor para o código. A regra de rede aberta para um teste não é: «não» simula o código atual, que a remove."
+    resumo: "Pergunte a quem mudou antes de desfazer: a mudança pode ser o que mantém o serviço de pé. Se ninguém sabe quem mudou, avise a segurança."
+    tecnicas: [tec_deteccao_de_drift]
   - id: pb_inf_pla_t1
     exemplo: "Módulo que cria a fila de mensagens e a política de acesso, em pull request no repositório de infraestrutura. O plano de execução mostra 3 recursos a criar e nenhum a alterar ou remover; fica anexado ao pull request. Ambiente de homologação com a mesma topologia de produção, na região secundária, com dados sintéticos. A política da fila libera só o serviço de pedidos; nenhuma regra aberta para a internet."
     resumo: "Objetivo: descrever a mudança como infraestrutura como código, simulada e com um ambiente pronto para exercitar a volta."
@@ -493,8 +649,6 @@ playbooks:
     - "Mudar o ambiente pelo console e depois atualizar o código"
     - "Aplicar sem ter visto o plano de execução"
     tecnicas: [tec_ci_cd, tec_checklist_revisao, tec_failover_dr, tec_menor_privilegio]
-    status: rascunho
-    publico: false
   - id: pb_inf_pla_t2
     exemplo: "Pedidos e cobrança são afetados; janela de terça às 3h, quando o tráfego é 8% do pico. Três passos: reverter o pull request, aplicar o estado anterior e conferir a fila; 10 minutos no total. A fila e o tráfego esperado somam cerca de 180 dólares por mês, 4% da conta atual do serviço. Mudança aplicada e revertida em homologação em 7 minutos; a fila voltou ao estado original."
     resumo: "Objetivo: saber o que a mudança afeta, quando aplicar, como voltar e quanto custa, com o caminho de volta já exercitado."
@@ -508,87 +662,100 @@ playbooks:
     - "Plano de rollback que ninguém executou"
     - "Janela escolhida só por conveniência da equipe"
     tecnicas: [tec_blast_radius, tec_rollback, tec_tco, tec_failover_dr]
-    status: rascunho
-    publico: false
   - id: pb_inf_pla_e1
     exemplo: "A raia Plano da mudança de infraestrutura devolve «Plano aprovado» entregando Plano de mudança; em Plano da mudança de infraestrutura (inf_orq_c1), o fluxo segue para «Verificar a prontidão (Definition of Ready)». Por exemplo, Plano de mudança: Afeta pedidos e relatórios; janela de baixo tráfego às 4h; rollback volta a configuração anterior em 5 minutos."
     resumo: Retorno «Plano aprovado» da raia Plano da mudança de infraestrutura. Quem chamou a raia segue por este retorno.
-    status: rascunho
-    publico: false
   - id: pb_inf_orq_s0
     exemplo: "A raia Orquestração: infraestrutura e DevOps começa; o primeiro passo é «Plano da mudança de infraestrutura»."
     resumo: 'Mudança de infraestrutura afeta tudo que roda em cima dela. Trate como código: versionada, revisada, testada e com caminho de volta.'
-    status: rascunho
-    publico: false
   - id: pb_inf_orq_c1
     exemplo: "Chama a raia Plano da mudança de infraestrutura; «Plano aprovado» leva a «Verificar a prontidão (Definition of Ready)». Por exemplo, Plano de mudança: Afeta pedidos e relatórios; janela de baixo tráfego às 4h; rollback volta a configuração anterior em 5 minutos."
     resumo: Chama a raia Plano da mudança de infraestrutura. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: plano_aprovado'
-    status: rascunho
-    publico: false
   - id: pb_inf_orq_c2
     exemplo: "Chama a raia Prontidão (Definition of Ready); «Pronto para iniciar» leva a «Execução das tarefas». Por exemplo, Plano de mudança: Afeta pedidos e relatórios; janela de baixo tráfego às 4h; rollback volta a configuração anterior em 5 minutos."
     resumo: Chama a raia Verificar a prontidão (Definition of Ready). O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: pronto_para_iniciar'
-    status: rascunho
-    publico: false
   - id: pb_inf_orq_c3
     exemplo: "Chama a raia Execução por papéis; «Execução integrada e pronta para validar» leva a «Testes de segurança»."
     resumo: Chama a raia Execução das tarefas. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: execucao_integrada'
-    status: rascunho
-    publico: false
   - id: pb_inf_orq_c4
     exemplo: "Chama a raia Testes de segurança; «Segurança aprovada» leva a «Review humano»; «Vulnerabilidade alta ou crítica aberta» leva a «Execução das tarefas»."
     resumo: Chama a raia Testes de segurança. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: aprovado, reprovado'
-    status: rascunho
-    publico: false
   - id: pb_inf_orq_c5
     exemplo: "Chama a raia Review humano; «Entrega aprovada pelo humano» leva a «Implantação»; «Ajustes solicitados no review» leva a «Execução das tarefas»."
     resumo: Chama a raia Review humano. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: aprovado_pelo_humano, ajustes_solicitados'
-    status: rascunho
-    publico: false
   - id: pb_inf_orq_c6
     exemplo: "Chama a raia Implantação; «Implantada e saudável em produção» leva a «Validação em produção e monitoramento»; «Implantação revertida» leva a «Execução das tarefas»."
     resumo: Chama a raia Implantação. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: implantado, implantacao_revertida'
-    status: rascunho
-    publico: false
   - id: pb_inf_orq_c7
-    exemplo: "Chama a raia Validação em produção e monitoramento; «Feature validada em produção» leva a «Mudança aplicada e estável»; «Incidente acionado pela feature» leva a «Incidente acionado em produção»."
+    exemplo: "Chama a raia Validação em produção e monitoramento; «Mudança validada em produção» leva a «Mudança aplicada e estável»; «Incidente acionado pela feature» leva a «Incidente acionado em produção»."
     resumo: Chama a raia Validação em produção e monitoramento. O fluxo segue pelo retorno que a raia devolver.
     fazer:
-      - 'Retornos possíveis: feature_validada, incidente_acionado'
-    status: rascunho
-    publico: false
+      - 'Retornos possíveis: mudanca_validada, incidente_acionado'
+  - id: pb_inf_orq_c8
+    exemplo: "A simulação ficou vazia e a réplica está saudável: segue para o monitoramento."
+    resumo: "Chama a raia Verificação pós-aplicação. Se a mudança foi desfeita, o trabalho volta para a execução."
+    fazer:
+    - "Retornos possíveis: aplicacao_conferida, mudanca_desfeita"
+  - id: pb_inf_orq_c9
+    exemplo: "A réplica nova já aparece na simulação das 6h, sem diferença."
+    resumo: "Chama a raia comum de drift. O recurso novo entra na simulação de rotina antes de a demanda fechar."
+    fazer:
+    - "Retornos possíveis: ambiente_igual_ao_codigo, diferenca_tratada"
+  - id: pb_inf_ver_s0
+    exemplo: "O pipeline terminou verde às 4h12."
+    resumo: "Início da raia. A mudança foi aplicada, mas ainda não foi conferida."
+  - id: pb_inf_ver_t1
+    exemplo: "Simulação vazia, réplica saudável, acesso só do serviço de pedidos."
+    resumo: "Pipeline verde diz que o comando rodou, e não que o ambiente ficou certo. Confira antes de seguir."
+    perguntas_chave: [pq_inf_ver_t1_1, pq_inf_ver_t1_2]
+    fazer:
+    - "Simule de novo, sem aplicar"
+    - "Confira o recurso pelo lado de quem usa"
+    evitar:
+    - "Dar por pronto porque o pipeline passou"
+    tecnicas: [tec_deteccao_de_drift, tec_checklist_revisao]
+  - id: pb_inf_ver_g1
+    exemplo: "A simulação quer mudar de novo uma regra de rede: não está vazia, então volta."
+    resumo: "Os dois precisam estar certos: nenhuma diferença na simulação e recurso saudável."
+  - id: pb_inf_ver_t2
+    exemplo: "Configuração anterior de volta em 5 minutos."
+    resumo: "O rollback foi exercitado antes da mudança. Use esse caminho, sem improvisar."
+    perguntas_chave: [pq_inf_ver_t2_1]
+    fazer:
+    - "Siga os passos do plano"
+    evitar:
+    - "Corrigir à mão no ambiente"
+    tecnicas: [tec_rollback]
+  - id: pb_inf_ver_e1
+    exemplo: "Registro anexado ao pull request."
+    resumo: "O ambiente está como o plano previa."
+  - id: pb_inf_ver_e2
+    exemplo: "A mudança volta para a execução com a diferença anotada."
+    resumo: "O ambiente voltou ao que era, e a mudança precisa de ajuste."
   - id: pb_inf_orq_e1
     exemplo: "A demanda termina em «Mudança aplicada e estável»: mudança aplicada e estável."
     resumo: Mudança aplicada e estável. Fim da demanda.
-    status: rascunho
-    publico: false
   - id: pb_inf_orq_e2
     exemplo: "A demanda termina em «Incidente acionado em produção»: incidente acionado em produção."
     resumo: Incidente acionado em produção. Fim da demanda.
-    status: rascunho
-    publico: false
   - id: pb_inf_pla_g1
     exemplo: "O devops confere a Mudança de infraestrutura: «sim, só o previsto» leva a «Avaliar impacto, janela e plano de rollback»; «não, há alteração inesperada» volta a «Descrever a mudança como infraestrutura como código». Por exemplo, a simulação mostra um grupo de segurança alterado que o código não toca."
     resumo: "A simulação é o ponto de revisão mais barato: uma alteração que o código não pediu costuma indicar que alguém mexeu no ambiente por fora do código, e aplicar assim sobrescreve essa mudança sem ninguém saber."
-    status: rascunho
-    publico: false
   - id: pb_inf_pla_g2
     exemplo: "O devops confere a Mudança de infraestrutura e o Plano de mudança: «sim, exige restauração testada e aprovação» leva a «Testar a restauração e aprovar a mudança destrutiva»; «não» leva a «O rollback foi exercitado?». Por exemplo, apagar um banco antigo."
     resumo: "Mudança destrutiva ou irreversível não segue na mesma trilha de uma aditiva: exige restauração testada e aprovação."
-    status: rascunho
-    publico: false
   - id: pb_inf_pla_t3
     exemplo: "Banco de pedidos antigo restaurado a partir do backup em homologação, com contagem de linhas igual. Aprovação do arquiteto registrada no pull request, com o resultado do teste de restauração."
     resumo: "Objetivo: provar que o que será apagado ou substituído pode ser restaurado e registrar quem aprovou."
@@ -599,18 +766,12 @@ playbooks:
     evitar:
     - "Apagar com base em um backup que nunca foi restaurado"
     tecnicas: [tec_failover_dr, tec_blast_radius]
-    status: rascunho
-    publico: false
   - id: pb_inf_pla_g3
     exemplo: "O SRE confere o Plano de mudança e o Ambiente de recuperação: «sim» leva a «O custo cabe no orçamento?»; «não, exercitar antes de seguir» volta a «Avaliar impacto, janela e plano de rollback»."
     resumo: "O plano fala em passos para voltar, mas nada garante que alguém os executou antes: só segue quem exercitou o rollback."
-    status: rascunho
-    publico: false
   - id: pb_inf_pla_g4
     exemplo: "O devops confere o Plano de mudança e o Relatório de custo, aprovado pela gerência de engenharia: «sim» leva a «Plano aprovado»; «não, fora do orçamento» volta a «Descrever a mudança»."
     resumo: "Infraestrutura nova costuma mudar a conta: o custo mensal estimado precisa caber no orçamento antes de a mudança seguir."
-    status: rascunho
-    publico: false
 celulas:
   - demanda: infraestrutura
     requisito: funcional
@@ -620,7 +781,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: infraestrutura
     requisito: nao_funcional
     perguntas_chave: []
@@ -629,7 +789,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: infraestrutura
     requisito: restricao
     perguntas_chave: []
@@ -638,7 +797,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: infraestrutura
     requisito: probabilistico_ia
     perguntas_chave: []
@@ -647,75 +805,69 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
 perguntas:
   - id: pq_inf_pla_t1_1
     responde_com: [tec_ci_cd]
     registra_em: [mudanca_de_infraestrutura]
     texto: "A mudança está toda descrita como código versionado, sem passo manual?"
     depende_de: [inf_pla_t1]
-    status: rascunho
-    publico: false
   - id: pq_inf_pla_t2_1
     responde_com: [tec_blast_radius]
     registra_em: [plano_de_mudanca]
     texto: "Quais serviços são afetados e qual é a janela de menor impacto?"
     depende_de: [inf_pla_t2]
-    status: rascunho
-    publico: false
   - id: pq_inf_pla_t1_2
     responde_com: [tec_checklist_revisao]
     registra_em: [mudanca_de_infraestrutura]
     texto: "O plano de execução da simulação foi guardado para comparar com o que o código pretendia?"
     depende_de: [inf_pla_t1]
-    status: rascunho
-    publico: false
   - id: pq_inf_pla_t1_3
     responde_com: [tec_failover_dr]
     registra_em: [ambiente_de_dr]
     texto: "Existe ambiente parecido com produção para exercitar a volta?"
     depende_de: [inf_pla_t1]
-    status: rascunho
-    publico: false
   - id: pq_inf_pla_t1_4
     responde_com: [tec_menor_privilegio]
     registra_em: [mudanca_de_infraestrutura]
     texto: "Cada identidade tem só o acesso de que precisa, e nada fica exposto sem necessidade?"
     depende_de: [inf_pla_t1]
-    status: rascunho
-    publico: false
   - id: pq_inf_pla_t2_2
     responde_com: [tec_rollback]
     registra_em: [plano_de_mudanca]
     texto: "Que passos desfazem a mudança, em que ordem e em quanto tempo?"
     depende_de: [inf_pla_t2]
-    status: rascunho
-    publico: false
   - id: pq_inf_pla_t2_3
     responde_com: [tec_tco]
     registra_em: [relatorio_de_custo]
     texto: "Quanto a mudança custa por mês, comparado ao que existe hoje?"
     depende_de: [inf_pla_t2]
-    status: rascunho
-    publico: false
   - id: pq_inf_pla_t2_4
     responde_com: [tec_failover_dr]
     registra_em: [plano_de_mudanca]
     texto: "O caminho de volta foi executado fora de produção, e com que resultado?"
     depende_de: [inf_pla_t2]
-    status: rascunho
-    publico: false
   - id: pq_inf_pla_t3_1
     responde_com: [tec_blast_radius]
     registra_em: [plano_de_mudanca]
     texto: "O que será apagado ou substituído, e há cópia que restaure?"
     depende_de: [inf_pla_t3]
-    status: rascunho
-    publico: false
   - id: pq_inf_pla_t3_2
     responde_com: [tec_failover_dr]
     registra_em: [plano_de_mudanca]
     texto: "A restauração foi testada, e quem aprovou a mudança?"
     depende_de: [inf_pla_t3]
-    status: rascunho
-    publico: false
+  - id: pq_inf_ver_t1_1
+    responde_com: [tec_deteccao_de_drift]
+    registra_em: [verificacao_pos_aplicacao]
+    texto: "A nova simulação mostra alguma diferença?"
+    depende_de: [inf_ver_t1]
+  - id: pq_inf_ver_t1_2
+    responde_com: [tec_checklist_revisao]
+    registra_em: [verificacao_pos_aplicacao]
+    texto: "O recurso funciona para quem depende dele?"
+    depende_de: [inf_ver_t1]
+  - id: pq_inf_ver_t2_1
+    responde_com: [tec_rollback]
+    registra_em: [verificacao_pos_aplicacao]
+    texto: "O ambiente voltou mesmo ao estado anterior?"
+    depende_de: [inf_ver_t2]

@@ -23,7 +23,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -60,7 +60,7 @@ Gerenciador de pacotes para macOS e Linux.
 ## Compatibilidade e Plataformas
 - **Plataformas:** macos, linux, cli
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Requer macOS, confira a versão mínima de cada aplicativo

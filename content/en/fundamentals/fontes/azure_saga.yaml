@@ -1,0 +1,4 @@
+id: azure_saga
+tipo: fonte-guia
+source_hash: ce74f8ea41935ee21893b7dec14d4b3fb861832ab726f8d291aed86f54d86b72
+nome: Saga distributed transactions pattern (Azure Architecture Center)

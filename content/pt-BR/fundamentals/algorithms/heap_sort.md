@@ -15,26 +15,6 @@ quando_evitar:
   - Estabilidade é requisito
   - Entradas grandes em que a localidade de cache decide o tempo
 status: rascunho
-publico: false
-fontes:
-  - id: clrs
-    tipo: livro
-    titulo: Introduction to Algorithms, 4th edition (Cormen, Leiserson, Rivest, Stein), MIT Press
-    link: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: algs4_sort
-    tipo: artigo
-    titulo: "Algorithms 4e, capítulo 2: Sorting (Princeton)"
-    link: https://algs4.cs.princeton.edu/20sorting/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: py_heapq
-    tipo: artigo
-    titulo: "Python: heapq, algoritmo de fila de heap (documentação oficial)"
-    link: https://docs.python.org/3/library/heapq.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 area: ordenacao
 subarea: baseada em heap
 classeDoAlgoritmo: ordenação / baseada em heap

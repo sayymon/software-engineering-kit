@@ -29,7 +29,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
 segmentos:
@@ -88,7 +88,7 @@ destaques:
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, api, android, ios, self-hosted
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media
+- **Porte:** freelance, pequena, media
 - **Segmentos:** servicos-profissionais
 ## Restrições e Especificações
 - preço não verificado nas páginas oficiais; confirme antes de contratar

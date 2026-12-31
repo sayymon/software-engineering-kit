@@ -3,7 +3,6 @@ id: resposta_a_incidentes_seguranca
 tipo: cargo
 nome: Engenheiro de resposta a incidentes de segurança
 descricao: Detecta, investiga e contém incidentes de segurança.
-publico: false
 trilha: seguranca
 nomesDeMercado:
 - Engenheiro de resposta a incidentes de segurança

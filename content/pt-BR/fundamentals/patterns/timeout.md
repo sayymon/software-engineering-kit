@@ -16,27 +16,7 @@ quando_usar:
   - Base para Retry e Circuit Breaker
 quando_evitar:
   - Operações de longa duração legítimas, que pedem modelo assíncrono em vez de um timeout longo
-status: revisado
-publico: false
-fontes:
-  - id: aws_timeouts_retries
-    tipo: artigo
-    titulo: Timeouts, retries and backoff with jitter (Amazon Builders' Library)
-    link: https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: aws_reliability
-    tipo: artigo
-    titulo: Reliability pillar (AWS Well-Architected Framework)
-    link: https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_patterns_index
-    tipo: artigo
-    titulo: Cloud design patterns (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
+status: rascunho
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[gateway_api_service_mesh|Gateway de API]]"
@@ -50,6 +30,12 @@ tradeoffs:
 consequencias:
   - Os timeouts devem diminuir ao longo da cadeia de chamadas (deadline propagation)
   - O valor deve ser medido, não adivinhado
+sinais:
+  compensa:
+    - "Existe qualquer chamada pela rede"
+    - "Conexões se acumulam quando uma dependência demora"
+  nao_compensa:
+    - "O trabalho é longo por natureza: aí o caminho é processar em segundo plano e consultar o andamento"
 padroes:
   - "[[bulkhead|Bulkhead]]"
   - "[[circuit_breaker|Circuit Breaker]]"

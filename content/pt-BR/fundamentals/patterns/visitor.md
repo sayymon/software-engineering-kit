@@ -17,19 +17,12 @@ quando_usar:
 quando_evitar:
   - Hierarquias que ganham novas classes com frequência (cada uma exige alterar todos os visitors)
   - Linguagens com pattern matching, que resolvem de forma mais direta
-status: revisado
-publico: false
+status: rascunho
 fontes:
   - id: gof_visitor
     tipo: artigo
     titulo: Visitor (refactoring.guru)
     link: https://refactoring.guru/design-patterns/visitor
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_gof
-    tipo: livro
-    titulo: "Design Patterns: Elements of Reusable Object-Oriented Software (Gamma, Helm, Johnson, Vlissides)"
-    link: https://www.pearson.com/en-us/subject-catalog/p/design-patterns-elements-of-reusable-object-oriented-software/P200000009480
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

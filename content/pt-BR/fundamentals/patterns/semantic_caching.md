@@ -16,19 +16,12 @@ quando_usar:
 quando_evitar:
   - Respostas personalizadas ou dependentes de dados que mudam
   - Domínios em que uma resposta ligeiramente errada tem custo alto
-status: revisado
-publico: false
+status: rascunho
 fontes:
   - id: gptcache_repo
     tipo: artigo
     titulo: "GPTCache: semantic cache for LLM queries (Zilliz)"
     link: https://github.com/zilliztech/GPTCache
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: arxiv_frugalgpt
-    tipo: artigo
-    titulo: "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance (Chen et al.)"
-    link: https://arxiv.org/abs/2305.05176
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

@@ -4,9 +4,9 @@
 
 ### Fase 0: exploração
 
-- [ ] 1. `npm run relatorio:precos -- --mecanismos` (e `--json`) com as cinco perguntas do design, reproduzindo os números da linha de base de 2026-12-04. Teste na área de preços. _Requirement 1_
-- [ ] 2. Conferência na página oficial da amostra de 30 produtos: medida, período, planos públicos e custo à parte, com fonte e data; o que não abrir fica "não verificado". _Requirement 1_
-- [ ] 3. Registro `docs/registros/reviews/precos-exploracao.md` com os números, a amostra e a proposta para as decisões 4 e 6 (as 1 a 3 já têm direção em D19 e D29 e a 5 foi adiada pela D28). Revisão do dono. _Requirement 1_
+- [x] 1. `npm run relatorio:precos -- --mecanismos` (e `--json`) com as cinco perguntas do design, reproduzindo os números da linha de base de 2026-12-04. Teste na área de preços. _Requirement 1_ **Feito em 2026-12-29.** Os números de 2026-12-04 foram reproduzidos, com o crescimento do dado e duas leituras mais estritas anotadas no registro.
+- [x] 2. Conferência na página oficial da amostra de 30 produtos: medida, período, planos públicos e custo à parte, com fonte e data; o que não abrir fica "não verificado". _Requirement 1_ **Feito em 2026-12-29.** 30 lidos; `snowflake` recusou a leitura por programa, e `firecrawl` e `iubenda` abriram em outra moeda.
+- [x] 3. Registro `docs/registros/reviews/precos-exploracao.md` com os números, a amostra e a proposta para as decisões 4 e 6 (as 1 a 3 já têm direção em D19 e D29 e a 5 foi adiada pela D28). Revisão do dono. _Requirement 1_ **Feito em 2026-12-29.** Registro escrito. A revisão do dono sobre as decisões 1, 4 e 6 libera as tarefas seguintes.
 
 ### Fase 1: modelo
 

@@ -21,25 +21,12 @@ quando_usar:
 quando_evitar:
   - Operações naturalmente idempotentes, como definir um valor absoluto, em que a verificação extra não agrega
   - Fluxos descartáveis em que duplicatas não causam dano
-status: revisado
-publico: false
+status: rascunho
 fontes:
   - id: ms_idempotent_consumer
     tipo: artigo
     titulo: "Pattern: Idempotent Consumer (microservices.io)"
     link: https://microservices.io/patterns/communication-style/idempotent-consumer.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_richardson
-    tipo: livro
-    titulo: Microservices Patterns (Chris Richardson)
-    link: https://microservices.io/book
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_eip
-    tipo: livro
-    titulo: Enterprise Integration Patterns (Gregor Hohpe e Bobby Woolf)
-    link: https://www.enterpriseintegrationpatterns.com/
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
@@ -54,6 +41,14 @@ tradeoffs:
 consequencias:
   - O ID de deduplicação precisa ser estável e vir do produtor
   - A verificação e o efeito devem ocorrer na mesma transação para evitar janela de duplicação
+sinais:
+  compensa:
+    - "A mensageria entrega ao menos uma vez e a mensagem muda dinheiro, estoque ou saldo"
+    - "Já houve efeito em dobro depois de uma falha"
+    - "O time quer poder repetir mensagens sem medo"
+  nao_compensa:
+    - "A operação já dá o mesmo resultado quando repetida"
+    - "A mensagem só atualiza uma leitura que é refeita inteira"
 padroes:
   - "[[competing_consumers|Competing Consumers]]"
   - "[[dead_letter_queue|DLQ]]"
@@ -86,3 +81,4 @@ Operacao que pode ser executada multiplas vezes sem efeitos colaterais adicionai
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]
+- **Evita:** [[saga_sem_idempotencia|Saga sem idempotência]] e [[escrita_dupla|Escrita dupla sem outbox]]

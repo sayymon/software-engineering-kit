@@ -3,7 +3,6 @@ id: portfolio
 tipo: etapa_de_selecao
 nome: Apresentação de portfólio
 descricao: A pessoa apresenta casos do próprio trabalho, contando o problema, o seu papel, o processo e o resultado.
-publico: false
 aliases:
 - Portfolio review
 - Case study

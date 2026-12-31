@@ -3,6 +3,7 @@
 // site/src/experience/render/api.ts.
 // A backend can replace these endpoints later; ids stay the keys. The flow API is in site/src/flows/render/api.ts.
 import type { GraphApi, IndexApi } from '@lib/common/api';
+import { revisaoDaPagina } from './editorial';
 import type { Ctx } from './util';
 
 export function indexJson(ctx: Ctx): IndexApi {
@@ -18,6 +19,7 @@ export function indexJson(ctx: Ctx): IndexApi {
       url: ctx.href(p.route),
       fallback: p.entity.fallback,
       ...(p.entity.fonte ? { fonte: p.entity.fonte } : {}),
+      ...revisaoDaPagina(ctx, p),
     })),
   };
 }

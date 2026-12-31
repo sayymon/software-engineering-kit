@@ -3,7 +3,6 @@ id: administrador_de_sistemas
 tipo: cargo
 nome: Administrador de sistemas
 descricao: Administra servidores, sistemas operacionais e serviços.
-publico: false
 trilha: infraestrutura
 nomesDeMercado:
 - Administrador de sistemas

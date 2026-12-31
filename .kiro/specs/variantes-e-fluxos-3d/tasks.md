@@ -53,3 +53,27 @@ Segue o [design](design-variantes.md). Cada tarefa termina com a área afetada p
 ### Onde dá para dividir
 
 Se o PR ficar grande, o corte natural é depois da tarefa 16: formato, cálculo e conteúdo entram primeiro, sem nada novo na tela, e as telas vêm no PR seguinte.
+
+## Terceira parte: variantes nas outras demandas
+
+Cada demanda aceita os eixos que mudam pelo menos um passo dela e pode ter um eixo próprio.
+
+- [x] 26. **Bug** (2026-12-29): os três eixos da feature e o eixo próprio `origem_do_defeito` (em produção ou antes de publicar). Antes de publicar, saem o incidente, a reversão, a janela crítica e o hotfix. As 1.152 combinações chegam ao fim, mantêm os passos protegidos e têm regra para cada encontro. O cálculo passou a aceitar regra quando uma opção tira o passo que a outra usa, e a tela passou a mostrar esse encontro.
+- [x] 27. **Incidente, segurança, migração, dívida técnica, tarefa operacional e infraestrutura** (2026-12-29). Três têm eixo próprio: como o plantão funciona, onde está a falha e o que está migrando. As 5.636 combinações passam no mesmo teste do bug.
+- [x] 27b. **As outras 12 demandas** (2026-12-29). Oito ganharam variantes: teste de QA, descontinuação, spike, documentação, proposta, sustentação, formação de time e apresentação. Cinco têm eixo próprio: quem consome, para quem é o documento, forma de cobrança, onde o time trabalha e formato da apresentação. As 1.350 combinações passam no mesmo teste. Nenhuma pula pergunta sobre lei ou contrato. **Ficaram sem variante** projeto, programa, criação de unidade e mentoria, porque nenhum eixo de hoje muda um passo delas; projeto volta na tarefa 28, com ponto de partida e alcance. Cinco das oito ainda não têm desfecho principal revisado, então o teste confere que nenhum fim se perde.
+- [x] 28. **Eixos novos** já aprovados.
+  - [x] Ponto de partida e alcance, na feature (2026-12-29). As 3.456 combinações chegam ao fim e têm regra para cada encontro. O alcance não preenche `jurisdicao`, que é texto livre.
+  - [x] Natureza da mudança, dados, segurança e requisitos (funcionais e não funcionais), na feature (2026-12-29). São 113 milhões de combinações: o teste roda todos os pares de respostas, tudo marcado de uma vez e uma amostra fixa de 1.500 conjuntos. As opções que precisam de fonte nova ficaram de fora: relatório e tempo real.
+  - [x] `tipo_de_feature` saiu do fluxo, e o endereço antigo leva a `altera_comportamento_existente`.
+
+## Entrega 2: fluxos em 3D
+
+[Design](design-3d.md). O dono revisa o protótipo no navegador antes de publicar.
+
+- [x] 29. **Posição dos passos** em `lib/flows/graph/percurso.ts`, sem navegador, com teste em todas as demandas.
+- [x] 30. **Perspectiva `3d`**: cenário em WebGL, cartões em HTML, câmera e volta ao 2D sem WebGL.
+- [x] 31. **Lente, contexto e variantes** sobre os cartões, com o que sai descendo e apagando.
+- [x] 32. **Acesso:** teclado, menos movimento, axe e celular. No celular, o dedo na vertical rola a página e na horizontal anda pelo fluxo. Falta o dono medir os quadros por segundo num aparelho real.
+- [x] 33. **Peso:** limites do design conferidos no `smoke`.
+- [x] 34. **Revisão do dono** no navegador e publicação. Publicado em 2026-12-30, na 2.19.0 (PR #342), com o 3D como padrão e a tela da demanda reorganizada. Primeira revisão em 2026-12-29: o dono gostou e pediu os papéis e os artefatos (tarefa 35).
+- [x] 35. **Papéis e artefatos** em cada passo e em cada etapa da Visão geral, com teste sem e com navegador.

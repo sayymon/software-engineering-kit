@@ -24,7 +24,7 @@ plataformas:
 linguagens:
   - kotlin
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -63,7 +63,7 @@ Linguagem moderna oficial do Android e da JVM.
 ## Compatibilidade e Plataformas
 - **Plataformas:** android, ios, macos, cli
 - **Linguagens:** kotlin
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

@@ -29,7 +29,7 @@ linguagens:
   - java
   - kotlin
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -63,7 +63,7 @@ Framework JVM com injeção de dependência e AOP em tempo de compilação, sem 
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** java, kotlin
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - foco em [[java|Java]], [[kotlin|Kotlin]] e Groovy

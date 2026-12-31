@@ -15,6 +15,6 @@ Catálogo de certificações úteis para engenharia de software: técnicas, soft
 ## Relacionamentos
 - **Minhas certificações:** Certificações
 - **Interesses:** Interesses
-- **Competências:** Mapa de Competências do Engenheiro de Software
+- **Competências:** [[hub_journeys|Mapa de Jornadas e Competências]]
 - **Aprendizado:** [[aprendizado_cursos|Aprendizado e cursos]]
 - **Habilidades:** Habilidades, Comportamentais

@@ -18,25 +18,12 @@ quando_usar:
 quando_evitar:
   - Tarefas de baixo risco em alto volume, em que a aprovação vira gargalo
   - Fluxos em que a latência humana inviabiliza o caso de uso
-status: revisado
-publico: false
+status: rascunho
 fontes:
   - id: langgraph_hitl
     tipo: artigo
     titulo: Human-in-the-loop (documentação LangGraph)
     link: https://langchain-ai.github.io/langgraph/concepts/human_in_the_loop/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: anthropic_agents
-    tipo: artigo
-    titulo: Building effective agents (Anthropic)
-    link: https://www.anthropic.com/research/building-effective-agents
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: gcp_agentic_patterns
-    tipo: artigo
-    titulo: Choose a design pattern for your agentic AI system (Google Cloud Architecture Center)
-    link: https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:

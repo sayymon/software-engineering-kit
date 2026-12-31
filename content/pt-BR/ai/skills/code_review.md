@@ -41,7 +41,6 @@ fontes:
 fonte_ids:
   - skill_code_review
 status: rascunho
-publico: true
 aliases:
   - code-review
 tags:

@@ -153,6 +153,26 @@ describe('Filtros (Requirement 12.5, 12.6)', () => {
     expect(contador('competencias')).toBe('1 de 2');
   });
 
+  it('nível, país e modalidade filtram só as formações, com mais de uma modalidade por item', async () => {
+    document.querySelector('article')!.insertAdjacentHTML(
+      'beforeend',
+      `<section class="block" data-jornadas-secao="formacao" data-jornadas-total="2"><h2>Formação <span class="count" data-jornadas-count>2 itens</span></h2><ul>
+        <li data-jornadas-item data-tipo="formacao" data-nivel="especializacao" data-pais="BR" data-modalidade="hibrido online_ao_vivo" data-q="mba">F1</li>
+        <li data-jornadas-item data-tipo="formacao" data-nivel="mestrado" data-pais="US" data-modalidade="online" data-q="ms">F2</li></ul></section>`,
+    );
+    document.querySelector<HTMLElement>('[data-island="jornadas"]')!.dataset.formacaoOpcoes = JSON.stringify({
+      nivel: [{ id: 'mestrado', nome: 'Mestrado' }],
+      pais: [{ id: 'BR', nome: 'Brasil' }],
+      modalidade: [{ id: 'online_ao_vivo', nome: 'Online ao vivo' }],
+    });
+    const raiz = await montarIlha();
+    await selecionar(raiz, 'modalidade', 'online_ao_vivo');
+    expect(window.location.hash).toBe('#modalidade=online_ao_vivo');
+    expect(visiveis()).toEqual(['J1', 'J2', 'C1', 'C2', 'A1', 'A2', 'A3', 'F1']);
+    await selecionar(raiz, 'nivel', 'mestrado');
+    expect(contador('formacao')).toBe('0 de 2');
+  });
+
   it('Filtros compõem com a busca (E) e o hash canônico traz q primeiro', async () => {
     const raiz = await montarIlha();
     await selecionar(raiz, 'emissor', 'AWS');

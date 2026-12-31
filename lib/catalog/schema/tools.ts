@@ -3,6 +3,7 @@ import { NAO_VERIFICADO } from '../../common/verificacao';
 import { z } from 'zod';
 import { BASE_TRANSLATABLE, baseShape, httpsUrl, isoDate, numberOrUnverified, text, wikilink, wikilinks } from '../../common/schema/common';
 import { Destaques } from './destaques';
+import { portes } from './porte';
 
 const vocab = z.array(z.string());
 const kebab = z.string().regex(/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/);
@@ -27,7 +28,7 @@ export const Ferramenta = z.strictObject({
   modeloContratacao: vocab.optional(),
   plataformas: vocab.optional(),
   linguagens: vocab.optional(),
-  porte: vocab.optional(),
+  porte: portes.optional(),
   segmentos: vocab.optional(),
   restricoes: vocab.optional(),
   /** SPDX ids of the licenses confirmed from an official source (see the `licenca` notes). Empty when unknown. */
@@ -70,9 +71,11 @@ export const CasoDeUso = z.strictObject({
   macro: wikilink.or(z.literal('')).optional(),
   funcionalidadesNecessarias: wikilinks.optional(),
   categorias: wikilinks.optional(),
+  /** What a model must take in or give back to serve this use case. A model that declares the use case without it fails `coerencia`. */
+  modalidadesExigidas: z.strictObject({ entrada: vocab.optional(), saida: vocab.optional() }).optional(),
   criteriosDesempate: vocab.optional(),
   criterioPadrao: z.enum(['custo', 'privacidade-de-dados', 'lock-in']).optional(),
-  porte: vocab.optional(),
+  porte: portes.optional(),
   segmentos: vocab.optional(),
   nicho: z.string().optional(),
   variacoes: z.array(variacao).optional(),
@@ -148,15 +151,25 @@ export const Modelo = z.strictObject({
 });
 export const MODELO_TRANSLATABLE = [...BASE_TRANSLATABLE] as const;
 
-const resultado = z.strictObject({
-  modelo: wikilink,
-  valor: numberOrUnverified,
-  unidade: z.string().optional(),
-  origem: z.enum(['autodeclarado-fornecedor', 'tabela-oficial-benchmark', 'leaderboard-oficial', 'artigo', 'terceiro-independente', NAO_VERIFICADO]),
-  fonte: z.string(),
-  data: z.string(),
-  nota: z.string().optional(),
-});
+const resultado = z
+  .strictObject({
+    modelo: wikilink,
+    valor: numberOrUnverified,
+    unidade: z.string().optional(),
+    origem: z.enum(['autodeclarado-fornecedor', 'tabela-oficial-benchmark', 'leaderboard-oficial', 'artigo', 'terceiro-independente', NAO_VERIFICADO]),
+    /** Who ran the test. Required when the origin is an article. */
+    quemMediu: z.string().optional(),
+    /** Exact model version and effort that was tested, as the source writes it. */
+    configuracao: z.string().optional(),
+    /** Standard error, in the unit of `valor`. */
+    erroPadrao: z.number().nonnegative().optional(),
+    /** Day of the run; `data` is the day the kit read the source. */
+    medidoEm: isoDate.optional(),
+    fonte: z.string(),
+    data: z.string(),
+    nota: z.string().optional(),
+  })
+  .refine((r) => r.origem !== 'artigo' || Boolean(r.quemMediu), { path: ['quemMediu'], message: 'a result from an article says who measured it' });
 
 export const Benchmark = z.strictObject({
   ...baseShape,
@@ -174,6 +187,8 @@ export const Benchmark = z.strictObject({
   funcionalidadesMedidas: wikilinks.optional(),
   casosDeUso: wikilinks.optional(),
   modelosAvaliados: wikilinks.optional(),
+  /** Two results closer than this are a tie. */
+  margem: z.strictObject({ pontos: z.number().positive(), fonte: z.string(), data: isoDate }).optional(),
   resultados: z.array(resultado).optional(),
 });
 export const BENCHMARK_TRANSLATABLE = [...BASE_TRANSLATABLE, 'avalia', 'metodo', 'metrica', 'escala', 'limitacoes', 'contaminacao'] as const;

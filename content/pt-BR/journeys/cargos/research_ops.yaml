@@ -3,7 +3,6 @@ id: research_ops
 tipo: cargo
 nome: Especialista em operações de pesquisa
 descricao: Viabiliza recrutamento, ferramentas e governança da pesquisa.
-publico: false
 trilha: design
 nomesDeMercado:
 - Especialista em operações de pesquisa

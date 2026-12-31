@@ -3,7 +3,6 @@ id: take_home
 tipo: etapa_de_selecao
 nome: Take-home
 descricao: Exercício feito pela pessoa candidata no próprio tempo e entregue por escrito, que depois costuma ser discutido numa conversa.
-publico: false
 aliases:
 - Desafio técnico
 - Teste para casa

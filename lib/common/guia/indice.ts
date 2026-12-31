@@ -6,6 +6,7 @@ export const TIPOS_DO_GUIA = [
   'ferramenta',
   'tecnica',
   'padrao',
+  'antipadrao',
   'guia-pratico',
   'jornada',
   'competencia',

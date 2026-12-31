@@ -3,7 +3,6 @@ id: distinguished_engineer
 tipo: cargo
 nome: Distinguished engineer
 descricao: Referência técnica da empresa inteira e do setor, com impacto de vários anos.
-publico: false
 trilha: engenharia
 nomesDeMercado:
 - Engenheiro distinto

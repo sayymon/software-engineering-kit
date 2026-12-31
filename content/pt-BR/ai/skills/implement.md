@@ -40,7 +40,6 @@ fontes:
 fonte_ids:
   - skill_implement
 status: rascunho
-publico: true
 aliases:
   - implement
 tags:

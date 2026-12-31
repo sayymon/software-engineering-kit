@@ -40,7 +40,6 @@ fontes:
 fonte_ids:
   - skill_triage
 status: rascunho
-publico: true
 aliases:
   - triage
 tags:

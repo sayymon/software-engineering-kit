@@ -22,7 +22,7 @@ plataformas:
 linguagens:
   - csharp
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -63,7 +63,7 @@ Framework de frontend web em C# e .NET com componentes reutilizáveis que rodam 
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, cli
 - **Linguagens:** csharp
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

@@ -13,6 +13,7 @@ import { entries as ePe } from './cases/perguntas';
 import { entries as eRa } from './cases/raci';
 import { entries as eRe } from './cases/refs';
 import { entries as eSt } from './cases/structure';
+import { entries as eTa } from './cases/taxonomia';
 import { plantedCases } from './cases/rules';
 import { rastreioDocs } from './cases/rastreio';
 import { expectedDir, realDoc, root, tsRows } from './support/expected';
@@ -47,6 +48,7 @@ it.runIf(process.env.GUIDE_EXPECTED === '1')('regenerates the expected outputs o
     ['defects-raci.json', eRa],
     ['defects-refs.json', eRe],
     ['defects-structure.json', eSt],
+    ['defects-taxonomia.json', eTa],
   ] as const) {
     const o = r(f);
     for (const e of es as any[]) {

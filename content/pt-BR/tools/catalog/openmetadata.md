@@ -10,7 +10,7 @@ aliases:
   - Open Metadata
 website: https://open-metadata.org
 categorias:
-  - "[[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]"
+  - "[[catalogo_metadados_linhagem|Catálogo, metadados e linhagem]]"
 funcionalidades: []
 casosDeUso: []
 modelos: []
@@ -39,7 +39,7 @@ tags:
   - dados
   - governanca
 destaques:
-  - categoria: pipelines_orquestracao_dados
+  - categoria: catalogo_metadados_linhagem
     nivel: essencial
     criterio: catálogo e governança de dados, licença Apache-2.0 lida em 2026-12-02
 ---
@@ -48,7 +48,7 @@ destaques:
 - **Tipos:** PLATAFORMA, SOFTWARE
 - **Empresa/Fabricante:** [[collate|Collate]]
 - **Website:** https://open-metadata.org
-- **Categorias:** [[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]
+- **Categorias:** [[catalogo_metadados_linhagem|Catálogo, metadados e linhagem]]
 - **Modelo de contratação:** open-source, free
 - **Preço (USD):** gratuito, Apache-2.0; plataforma gerenciada à parte
 - **Data de verificação:** 2026-12-02
@@ -79,4 +79,4 @@ Plataforma de catálogo, linhagem, qualidade e governança de dados, com metadad
 - **Fonte:** https://github.com/open-metadata/OpenMetadata
 ## Relacionamentos
 - **Empresa:** [[collate|Collate]]
-- **Categorias:** [[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]
+- **Categorias:** [[catalogo_metadados_linhagem|Catálogo, metadados e linhagem]]

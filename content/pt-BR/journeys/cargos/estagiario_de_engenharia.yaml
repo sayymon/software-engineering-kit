@@ -3,7 +3,6 @@ id: estagiario_de_engenharia
 tipo: cargo
 nome: Estagiário de engenharia de software
 descricao: Aprende o ofício com tarefas guiadas dentro de um time.
-publico: false
 trilha: engenharia
 nomesDeMercado:
 - Estagiário de engenharia de software

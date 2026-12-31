@@ -3,7 +3,6 @@ id: ia_no_gerente_de_engenharia
 tipo: ia_no_papel
 nome: "IA no trabalho de Gestão de engenharia"
 descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem cuida das pessoas e do resultado dos times."
-publico: false
 papel: gerente_de_engenharia
 verificado_em: '2026-12-12'
 tarefas:

@@ -51,6 +51,14 @@ describe('lerEstado', () => {
     expect(lerEstado('#q=%20%20', modelo)).toEqual(estadoVazio());
   });
 
+  it('lê e escreve os filtros de formação, e descarta o que a página não oferece', () => {
+    const comFormacao: ModeloDoEstado = { ...modelo, formacao: { nivel: ['mestrado'], pais: ['US'], modalidade: ['online'] } };
+    const e = lerEstado('#modalidade=online&nivel=mestrado&pais=ZZ', comFormacao);
+    expect(e).toEqual({ nivel: 'mestrado', modalidade: 'online' });
+    expect(serializarEstado(e, comFormacao)).toBe('nivel=mestrado&modalidade=online');
+    expect(lerEstado('#nivel=mestrado', modelo)).toEqual({});
+  });
+
   it('serializa na forma canônica (q, emissor, área) independente da ordem do hash', () => {
     const e = lerEstado('#area=Fundamentos: meia-vida 10+ anos&emissor=Scrum.org&q=aws', modelo);
     expect(serializarEstado(e, modelo)).toBe(`q=aws&emissor=${encodeURIComponent('Scrum.org')}&area=${encodeURIComponent('Fundamentos: meia-vida 10+ anos')}`);

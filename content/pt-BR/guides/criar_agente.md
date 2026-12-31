@@ -11,24 +11,12 @@ quando_usar:
 quando_evitar:
   - Quando uma única chamada ao modelo, uma cadeia fixa de passos ou um fluxo de automação resolve a tarefa com menos custo e risco.
 fonte_ids:
-  - anthropic_building_effective_agents
+  - anthropic_agents
   - owasp_llm_top10
   - openai_agents_sdk_docs
   - langgraph_overview_docs
   - google_adk_docs
 fontes:
-  - id: anthropic_building_effective_agents
-    tipo: artigo
-    titulo: Building effective agents (Anthropic)
-    link: https://www.anthropic.com/engineering/building-effective-agents
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: owasp_llm_top10
-    tipo: artigo
-    titulo: OWASP Top 10 for Large Language Model Applications
-    link: https://owasp.org/www-project-top-10-for-large-language-model-applications/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
   - id: openai_agents_sdk_docs
     tipo: artigo
     titulo: OpenAI Agents SDK (documentação)
@@ -48,7 +36,6 @@ fontes:
     status_revisao: revisada
     proxima_revisao: 2027-11-23
 status: rascunho
-publico: false
 raias:
   - id: age_orq
     nome: Orquestração do agente

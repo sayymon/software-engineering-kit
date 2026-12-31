@@ -10,7 +10,7 @@ fonte_ids:
   - azure_cache_aside
   - azure_patterns_index
   - aws_reliability
-exemplo: A API busca o produto no Redis, e em caso de miss lê do PostgreSQL e grava no Redis por 10 minutos.
+exemplo: A API busca o produto no cache. Se não acha, lê do banco e grava no cache por 10 minutos.
 quando_usar:
   - Leituras frequentes de dados que mudam pouco
   - Reduzir carga e custo no banco principal
@@ -18,25 +18,12 @@ quando_usar:
 quando_evitar:
   - Dados que exigem leitura sempre fresca, como saldos em tempo real
   - Cargas de escrita pesada, em que a invalidação constante anula o ganho
-status: revisado
-publico: false
+status: rascunho
 fontes:
   - id: azure_cache_aside
     tipo: artigo
     titulo: Cache-Aside pattern (Azure Architecture Center)
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_patterns_index
-    tipo: artigo
-    titulo: Cloud design patterns (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: aws_reliability
-    tipo: artigo
-    titulo: Reliability pillar (AWS Well-Architected Framework)
-    link: https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
@@ -51,6 +38,15 @@ tradeoffs:
 consequencias:
   - Cache stampede exige locks ou expiração com jitter
   - TTL e política de invalidação são decisões de negócio
+sinais:
+  compensa:
+    - "O mesmo dado é lido muitas vezes entre uma mudança e outra"
+    - "O banco é o gargalo medido nas leituras"
+    - "O negócio aceita ler um valor de alguns instantes atrás"
+  nao_compensa:
+    - "Quase toda leitura é de um dado diferente"
+    - "A consulta lenta ainda não tem índice"
+    - "O dado precisa estar certo na hora, como o saldo antes do débito"
 padroes:
   - "[[backpressure|Backpressure]]"
   - "[[database_per_service|Database per Service]]"

@@ -29,7 +29,7 @@ plataformas:
 linguagens:
   - java
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -63,7 +63,7 @@ Ferramenta [[java|Java]] de teste de carga e desempenho para HTTP, bancos de dad
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli, desktop
 - **Linguagens:** java
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** desenvolvimento-software
 ## Restrições e Especificações
 - interface gráfica pesada; para grandes cargas use o modo CLI e geradores distribuídos

@@ -2,7 +2,6 @@ id: competencia_fundamentos
 tipo: competencia
 nome: "Fundamentos: meia-vida 10+ anos"
 descricao: "Estude devagar e fundo. Compostos por décadas: não há atalho."
-publico: false
 area: "Fundamentos: meia-vida 10+ anos"
 meiaVida: 10+ anos
 estudo: "Estude devagar e fundo. Compostos por décadas: não há atalho. Para fixar: [[estudo_de_tecnologia|como estudar tecnologia sem esquecer]]."
@@ -11,17 +10,49 @@ itens:
     detalhe: Decomposição, abstração
   - nome: Estruturas de dados e algoritmos
     detalhe: Trade-offs de complexidade
+    nota: "[[analise_de_complexidade|Análise de complexidade]]"
   - nome: SOLID e clean code
     detalhe: Manutenibilidade
+    nota: "[[principios_de_design|Princípios de design de software]]"
   - nome: Testes
     detalhe: Unidade, integração, contrato
+    nota: "[[teoria_de_testes|Teoria de testes]]"
   - nome: Git
     detalhe: Rebase, bisect, cherry-pick, workflows
+    nota: "[[controle_de_versao|Controle de versão]]"
   - nome: SQL e modelagem de dados
     detalhe: Relacional, índices, transações
+    nota: "[[consultas_sql|Consultas SQL]]"
   - nome: HTTP e APIs
     detalhe: Protocolos, status codes, caching
+    nota: "[[http_e_rest|HTTP e REST]]"
   - nome: Segurança básica
     detalhe: OWASP Top 10, IAM, segredos
+    nota: "[[seguranca_por_design|Segurança por design]]"
   - nome: Depuração sistemática
     detalhe: Hipótese → teste → conclusão
+    nota: "[[depuracao_sistematica|Depuração sistemática]]"
+niveis:
+  - nivel: fundamental
+    descricao: "Resolve problemas pequenos com código correto e testado."
+    evidencias:
+      - "Escolhe a estrutura de dados e explica o custo da escolha"
+      - "Escreve testes de unidade para o que entrega"
+      - "Descreve o caminho de uma requisição HTTP até o banco"
+  - nivel: intermediario
+    descricao: "Mantém um sistema de porte médio sem deixá-lo mais difícil de mudar."
+    evidencias:
+      - "Modela tabelas e índices para uma consulta lenta e mede o ganho"
+      - "Refatora com testes que protegem o comportamento"
+      - "Acha a causa de um defeito com hipótese, teste e conclusão"
+  - nivel: avancado
+    descricao: "Decide a base técnica de outros times e explica por quê."
+    evidencias:
+      - "Compara alternativas com custo, risco e prazo por escrito"
+      - "Define a estratégia de testes de um sistema"
+      - "Ensina um fundamento a outra pessoa com um caso real"
+certificacoes:
+  - "[[github_foundations_gh_900|GitHub Foundations (GH-900)]]"
+  - "[[istqb_certified_tester_foundation_level_ctfl|ISTQB Certified Tester Foundation Level (CTFL)]]"
+  - "[[istqb_ctal_test_analyst|ISTQB Advanced Level Test Analyst (CTAL-TA)]]"
+  - "[[istqb_ctal_test_automation_engineering|ISTQB Advanced Level Test Automation Engineering (CTAL-TAE)]]"

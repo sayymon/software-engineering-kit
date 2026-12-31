@@ -35,7 +35,7 @@ Onde a ferramenta roda ou como se acessa: `web`, `android`, `ios`, `windows`, `m
 `python`, `javascript`, `typescript`, `java`, `kotlin`, `go`, `rust`, `csharp`, `php`, `ruby`, `swift`, `dart`, `sql`, `agnostica`.
 
 ### Porte (`porte`)
-`pessoa-fisica`, `pequena`, `media`, `grande`.
+`freelance`, `pequena`, `media`, `grande`. São os mesmos valores do porte no contexto das demandas. A startup entra em `pequena`, porque as fontes não separam as duas.
 
 ### Segmentos (`segmentos`)
 `geral`, `varejo-ecommerce`, `financeiro-fintech`, `saude`, `educacao`, `servicos-profissionais`, `alimentacao`, `industria`, `logistica`, `agro`, `imobiliario-construcao`, `marketing-agencias`, `midia-criadores`, `software-saas`, `setor-publico`, `turismo-hotelaria`, `desenvolvimento-software`, `dados-analytics`, `design-criativo`, `devops-infra`, `seguranca`, `escritorio-produtividade`, `pesquisa-conhecimento`.

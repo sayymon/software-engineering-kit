@@ -1,0 +1,108 @@
+id: jornada_primeiros_passos
+tipo: jornada
+papeis:
+  - "[[dev|Dev]]"
+nome: Primeiros passos em engenharia de software
+descricao: Do ambiente pronto à primeira demanda entregue, em nove etapas com critério de saída
+cargoDestino:
+  cargo: "[[engenheiro_de_software|Engenheiro de software]]"
+  nivel: junior
+etapas:
+  - id: ambiente
+    titulo: Ambiente de trabalho
+    descricao: "Deixe o editor e o controle de versão prontos e entenda o que cada comando faz."
+    itens:
+      - "[[configurar_ide|Como configurar a IDE]]"
+      - "[[configurar_git_github|Como configurar Git com GitHub]]"
+      - "[[controle_de_versao|Controle de versão]]"
+      - "[[git|Git]]"
+    pronto_quando:
+      - "Abri um projeto no editor, rodei e parei num ponto de depuração"
+      - "Fiz três commits com mensagens que dizem o porquê"
+      - "Resolvi um conflito que eu mesmo criei"
+  - id: codigo
+    titulo: Código legível
+    descricao: "Escreva para quem vai ler depois, inclusive você."
+    itens:
+      - "[[principios_de_design|Princípios de design de software]]"
+      - "[[analise_estatica_e_formatacao|Análise estática e formatação]]"
+    pronto_quando:
+      - "O projeto formata e analisa o código com um comando"
+      - "Renomeei e dividi uma função até ela não precisar de comentário"
+  - id: testes
+    titulo: Testes
+    descricao: "Saiba que funciona antes de alguém descobrir que não."
+    itens:
+      - "[[teoria_de_testes|Teoria de testes]]"
+      - "[[tec_piramide_de_testes]]"
+      - "[[tec_tdd]]"
+      - "[[escrever_testes|Como escrever testes]]"
+    pronto_quando:
+      - "Tenho testes de unidade para uma regra, com caso comum, limite e erro"
+      - "Vi um teste falhar pelo motivo certo antes de passar"
+  - id: http
+    titulo: HTTP e APIs
+    descricao: "Entenda a conversa entre as partes de um sistema."
+    itens:
+      - "[[http_e_rest|HTTP e REST]]"
+      - "[[fundamentos_de_redes|Fundamentos de redes]]"
+      - "[[criar_api|Como criar uma API]]"
+      - "[[integrar_api_terceiros|Como integrar com uma API de terceiros]]"
+    pronto_quando:
+      - "Publiquei uma API pequena com criação, leitura e erro bem definidos"
+      - "Expliquei o que acontece se o mesmo pedido chegar duas vezes"
+  - id: dados
+    titulo: Dados
+    descricao: "Pergunte ao banco o que você precisa, com segurança."
+    itens:
+      - "[[consultas_sql|Consultas SQL]]"
+      - "[[modelagem_indices_e_transacoes|Modelagem, índices e transações]]"
+    pronto_quando:
+      - "Escrevi uma consulta com junção e agrupamento e conferi o total à mão"
+      - "Nenhuma consulta do meu projeto junta texto com o que a pessoa digitou"
+  - id: depurar
+    titulo: Depurar
+    descricao: "Ache a causa com método, não com sorte."
+    itens:
+      - "[[depuracao_sistematica|Depuração sistemática]]"
+      - "[[tec_reproducao_minima]]"
+      - "[[tec_bisect]]"
+      - "[[investigar_bug|Como investigar e corrigir um bug]]"
+    pronto_quando:
+      - "Reproduzi um defeito com o menor caso possível"
+      - "Corrigi a causa e deixei um teste que falhava antes"
+  - id: revisao
+    titulo: Mudança revisada
+    descricao: "Peça e receba revisão como parte do trabalho."
+    itens:
+      - "[[tec_commits_convencionais]]"
+      - "[[tec_preparar_pull_request]]"
+      - "[[tec_code_review]]"
+      - "[[fazer_code_review|Como fazer code review]]"
+    pronto_quando:
+      - "Abri uma mudança de um assunto só, com descrição e teste"
+      - "Respondi a cada comentário da revisão"
+      - "Revisei a mudança de outra pessoa e aprendi algo com ela"
+  - id: seguranca
+    titulo: Segurança básica
+    descricao: "Evite os erros que mais se repetem."
+    itens:
+      - "[[owasp_top_10_2025|OWASP Top 10]]"
+      - "[[seguranca_por_design|Segurança por design]]"
+      - "[[proteger_codigo_dependencias_segredos|Como proteger código, dependências e segredos]]"
+    pronto_quando:
+      - "Não há segredo no meu repositório nem no histórico"
+      - "Atualizei uma dependência com falha conhecida"
+  - id: demanda
+    titulo: A primeira demanda
+    descricao: "Leve uma correção do relato à entrega, seguindo o fluxo do kit."
+    itens:
+      - "[[bug]]"
+    pronto_quando:
+      - "Corrigi um defeito real seguindo o fluxo, com registro da causa"
+      - "Sei dizer quem decide em cada ponto do fluxo"
+certificacoes:
+  - "[[github_foundations_gh_900|GitHub Foundations (GH-900)]]"
+  - "[[istqb_certified_tester_foundation_level_ctfl|ISTQB Certified Tester Foundation Level (CTFL)]]"
+competencias:
+  - "[[competencia_fundamentos|Fundamentos: meia-vida 10+ anos]]"

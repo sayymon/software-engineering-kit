@@ -28,7 +28,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -59,11 +59,12 @@ Engine de containers sem daemon e compatível com Docker.
 - Referência da faixa mais barata em [[containers_orquestracao|Containers e orquestração]].
 - Escolha quando o custo precisa ficar o mais baixo possível (gratuito ou código aberto).
 ### Quando NÃO utilizar
-- Quando suporte dedicado, SLA ou recursos corporativos forem requisito.
+- Quando o time depende de extensões do [[docker_desktop|Docker Desktop]].
+- Quando os scripts exigem o comportamento exato do Docker: a compatibilidade é alta, mas não é total.
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

@@ -54,11 +54,11 @@ async function empilhar(page: Page, botao: Locator) {
   await conteudoPronto(page);
 }
 
-/** Opens the variable "Tipo de feature" (input of feat_cls_t1), whose producers include Nós of another lane. */
-async function abrirVariavelDoTipo(page: Page) {
+/** Opens the variable "Porte" (input of feat_cls_t1), whose producers include Nós of another lane. */
+async function abrirVariavelDoPorte(page: Page) {
   await abrirPagina(page, `${URL_BASE}#view=geral&exp=feat_cls`);
   await clicarNo(page, 'feat_cls_t1');
-  await empilhar(page, secao(page, 'entradas').locator('button[data-flow-item="variavel"]', { hasText: 'Tipo de feature' }));
+  await empilhar(page, secao(page, 'entradas').locator('button[data-flow-item="variavel"]', { hasText: 'Porte' }));
 }
 
 test('[8.1] entradas e saídas são botões clicáveis que distinguem artefato de variável', async ({ page }) => {
@@ -112,8 +112,8 @@ test('[8.2/8.7] artefato: tipo, subtipo, descrição e exemplo da página canôn
 });
 
 test('[8.2] variável: tipo, descrição, produtores e consumidores', async ({ page }) => {
-  await abrirVariavelDoTipo(page);
-  await expect(titulo(page)).toHaveText('Tipo de feature');
+  await abrirVariavelDoPorte(page);
+  await expect(titulo(page)).toHaveText('Porte');
   await expect(dialogo(page).locator('.flow-modal__meta').first()).toContainText('variável');
   await expect(dialogo(page).locator('.flow-modal__meta').nth(1)).toContainText('Tipo da variável'); // tipo da variável (enum)
   await expect(dialogo(page).locator('.flow-modal__descricao')).not.toBeEmpty();
@@ -129,7 +129,7 @@ test('[8.3/8.4] destacar um produtor de outra raia: fecha o modal, expande a rai
   const erros = await abrirPagina(page, `${URL_BASE}#view=geral&exp=feat_cls`);
   const antes = page.url();
   await clicarNo(page, 'feat_cls_t1');
-  await empilhar(page, secao(page, 'entradas').locator('button[data-flow-item="variavel"]', { hasText: 'Tipo de feature' }));
+  await empilhar(page, secao(page, 'entradas').locator('button[data-flow-item="variavel"]', { hasText: 'Porte' }));
   await secao(page, 'produtores').locator('button[data-flow-destacar="feat_ent_t1"]').click();
   await expect(dialogo(page)).toBeHidden();
   await pronto(page);
@@ -151,7 +151,7 @@ test('[8.3/8.4] destacar um produtor de outra raia: fecha o modal, expande a rai
 });
 
 test('[8.3/8.4] consumidor listado também oferece destacar e ativa o destaque', async ({ page }) => {
-  await abrirVariavelDoTipo(page);
+  await abrirVariavelDoPorte(page);
   const botao = secao(page, 'consumidores').locator('button[data-flow-destacar]').first();
   await expect(botao).toBeVisible();
   const id = (await botao.getAttribute('data-flow-destacar')) as string;
@@ -164,7 +164,7 @@ test('[8.3/8.4] consumidor listado também oferece destacar e ativa o destaque',
 });
 
 test('[8.4] destacar uma Subtarefa produtora liga as subtarefas da tarefa dela e a destaca', async ({ page }) => {
-  await abrirVariavelDoTipo(page);
+  await abrirVariavelDoPorte(page);
   await secao(page, 'produtores').locator('button[data-flow-destacar="feat_ent_t1_st2"]').click();
   await expect(dialogo(page)).toBeHidden();
   await pronto(page);
@@ -191,7 +191,7 @@ test('[8.4] destacar a partir de outra View ativa a View que contém o Nó', asy
   // Opened from the View of one lane; the producer lives in another lane, so the View must change to one that draws it.
   await abrirPagina(page, `${URL_BASE}#view=raia:feat_cls`);
   await clicarNo(page, 'feat_cls_t1');
-  await empilhar(page, secao(page, 'entradas').locator('button[data-flow-item="variavel"]', { hasText: 'Tipo de feature' }));
+  await empilhar(page, secao(page, 'entradas').locator('button[data-flow-item="variavel"]', { hasText: 'Porte' }));
   await secao(page, 'produtores').locator('button[data-flow-destacar="feat_ent_t1"]').click();
   await expect(dialogo(page)).toBeHidden();
   await pronto(page);

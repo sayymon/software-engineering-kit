@@ -20,14 +20,7 @@ fontes:
     link: https://developer.mozilla.org/en-US/docs/Learn_web_development
     status_revisao: revisada
     proxima_revisao: 2027-11-23
-  - id: w3c_wcag
-    tipo: artigo
-    titulo: WCAG 2 Overview (W3C Web Accessibility Initiative)
-    link: https://www.w3.org/WAI/standards-guidelines/wcag/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 status: rascunho
-publico: false
 raias:
   - id: sit_orq
     nome: Orquestração do site

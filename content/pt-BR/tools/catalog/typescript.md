@@ -25,7 +25,7 @@ plataformas:
 linguagens:
   - typescript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -87,7 +87,7 @@ O que instalar typescript traz, sem nada mais:
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli (compilador via npm) e web (o JavaScript gerado roda em qualquer runtime JS)
 - **Linguagens:** typescript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - tipos existem apenas em compile-time: o runtime não enxerga tipos nem oferece reflection deles

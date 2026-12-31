@@ -12,7 +12,9 @@ papeis:
     status: rascunho
   - id: stakeholder
     nome: Stakeholder
-    descricao: 'Pessoa ou área fora do time que executa e que pede, aprova ou é afetada pela demanda: liderança, área de negócio, cliente interno ou, em consultoria e freelance, o cliente que contrata.'
+    glossario: true
+    aliases: ["interessado"]
+    descricao: 'Pessoa ou área fora do time que pede, aprova ou é afetada pela demanda: liderança, área de negócio, cliente interno ou o cliente que contrata.'
     responsabilidades:
     - Trazer a necessidade e o resultado esperado
     - Aprovar decisões de escopo, prazo e risco
@@ -112,6 +114,7 @@ papeis:
     responsabilidades:
     - Ajustar integrações e processos afetados
     - Avisar impactos no próprio contexto
+    - Entregar a dependência que aceitou e manter o estado e a data dela em dia
     - Assumir a parte do incidente que é deles quando acionados
     atuacao_de_agente: nao
     status: rascunho
@@ -145,12 +148,51 @@ papeis:
     status: rascunho
   - id: rte
     nome: Release Train Engineer (RTE)
-    descricao: 'Facilita os ritos de programa (Pre-PI Planning, PI Planning, ART Sync, Inspect & Adapt) e cuida do fluxo, das dependências e dos riscos entre os times de um trem de entrega.'
+    glossario: true
+    descricao: 'Facilita os ritos do programa, como o PI Planning, e cuida do fluxo, das dependências e dos riscos entre os times de um trem de entregas.'
     responsabilidades:
     - Preparar e facilitar o PI Planning
-    - Acompanhar dependências e riscos entre times
+    - Manter os registros de dependência entre times e os riscos do programa
+    - Levar as métricas de fluxo aos ritos do programa
     - Conduzir o Inspect & Adapt e a retrospectiva do PI
     atuacao_de_agente: apoio
+    status: rascunho
+  - id: scrum_master
+    nome: Scrum Master
+    descricao: 'Ajuda o time a trabalhar bem em iterações: facilita os encontros, remove impedimentos e protege os acordos. É um papel, e em muitos times o tech lead ou a gerência o exerce.'
+    responsabilidades:
+    - Facilitar os ritos do time quando ele pede
+    - Fazer os impedimentos aparecerem e chegarem a quem resolve
+    - Levar ao programa o que o time sozinho não resolve
+    - Ajudar o time a cumprir as ações da retrospectiva
+    atuacao_de_agente: nao
+    status: rascunho
+  - id: dono_de_negocio_do_programa
+    nome: Dono de negócio do programa
+    descricao: 'Responde pelo resultado de negócio do programa: diz quanto vale cada objetivo do incremento e aprova o plano dos times.'
+    responsabilidades:
+    - Atribuir valor de negócio a cada objetivo do PI
+    - Aprovar o plano do incremento e as mudanças que afetam o valor
+    - Comparar o valor entregue com o planejado no fim do incremento
+    atuacao_de_agente: nao
+    status: rascunho
+  - id: arquiteto_do_programa
+    nome: Arquiteto do programa
+    descricao: 'Cuida das decisões técnicas que atravessam os times de um programa: integrações, padrões comuns e o preparo técnico dos próximos incrementos.'
+    responsabilidades:
+    - Apresentar a visão de arquitetura no planejamento do incremento
+    - Apontar cedo a dependência técnica entre times
+    - Decidir com os arquitetos dos times o que é comum e o que é de cada um
+    atuacao_de_agente: nao
+    status: rascunho
+  - id: time_de_sistema
+    nome: Time de sistema
+    descricao: 'Time que ajuda os outros a integrar: mantém o ambiente comum, a integração de ponta a ponta e a demonstração do conjunto.'
+    responsabilidades:
+    - Manter o ambiente e o pipeline em que as entregas dos times se juntam
+    - Apoiar o teste de ponta a ponta entre times
+    - Preparar a demonstração da solução integrada
+    atuacao_de_agente: nao
     status: rascunho
   - id: mentor
     nome: Mentor

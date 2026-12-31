@@ -40,7 +40,6 @@ fontes:
 fonte_ids:
   - skill_superpowers_using_git_worktrees
 status: rascunho
-publico: true
 aliases:
   - superpowers:using-git-worktrees
 tags:

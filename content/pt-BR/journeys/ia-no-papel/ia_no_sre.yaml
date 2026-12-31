@@ -3,7 +3,6 @@ id: ia_no_sre
 tipo: ia_no_papel
 nome: "IA no trabalho de SRE"
 descricao: "Como a IA muda as tarefas, o valor e os caminhos de quem cuida da confiabilidade em produção."
-publico: false
 papel: sre
 verificado_em: '2026-12-12'
 tarefas:

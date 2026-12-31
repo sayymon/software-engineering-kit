@@ -2,7 +2,7 @@
 # Cada demanda vive em demandas/<id>.yaml; o carregador junta tudo num único documento (ver loader.py).
 #
 # YAML_Fonte do Guia de Decisão de Engenharia.
-# RASCUNHO: revisão humana. Nada aqui foi publicado: todo item tem publico: false até a revisão aprovar.
+# RASCUNHO: revisão humana. Nada aqui foi publicado: o estado editorial fica na demanda (`status`) e nos itens de catálogo.
 #
 # PADRÃO DE MODELAGEM POR RAIAS (Requisito 15, design.md "Padrões de modelagem de fluxo (raias)")
 #   - Cada demanda é desenhada em raias com UMA responsabilidade (SRP), declarada em uma frase em `raias[].responsabilidade`.
@@ -86,13 +86,13 @@
 #      se houver mais de uma, abre-se ação extra. Roda só para defeitos confirmados, depois de fechar o bug (bug_pre).
 #   8. Hotfix só para bloqueante, perda de dados ou falha de segurança. Demais bugs vão ao backlog.
 #   9. Sem QA dedicado, a validação é por par (bug_ent_g1). Há outra prática no time?
-#  10. Variáveis de estado, agora catalogadas em `variaveis` (estrutura_time, tem_oncall, severidade, tem_runbook, tem_qa_dedicado, tentativas_mitigacao,
+#  10. Variáveis de estado, agora catalogadas em `variaveis` (modelo_de_plantao, tem_oncall, severidade, tem_runbook, tem_qa_dedicado, tentativas_mitigacao,
 #      severidade_anterior, severidade_atual, severidade_mudou, janela_critica, tipo_janela, turno_ativo, handoff_confirmado,
 #      potencial_incidente, criterios_incidente, origem_escape, etc.) são anotações dos nós; nenhum motor as avalia hoje,
 #      as condições nas arestas são texto.
 #  11. FOLLOW-THE-SUN (inc_cmd_t5, novo): o responsável do turno ativo é o incident commander; handoff estruturado (linha do tempo,
 #      hipóteses abertas, ações em andamento, quem assume, janela de passagem sobreposta); SEV1 não passa de turno sem handoff
-#      confirmado. Estado estrutura_time ganha follow_the_sun; turno_ativo e handoff_confirmado são novos. Confirmar a regra de SEV1.
+#      confirmado. Estado modelo_de_plantao ganha follow_the_sun; turno_ativo e handoff_confirmado são novos. Confirmar a regra de SEV1.
 #      No bug não há ramo equivalente: o gateway de QA (bug_ent_g1) trata de existir QA, não de fuso horário.
 #  12. GATE DE JANELA CRÍTICA (pergunta "O fluxo é afetado por janela crítica, evento repentino ou sazonalidade?"): no incidente
 #      (inc_cls_g1, logo após a classificação inc_cls_t1; sim leva a inc_cls_t2 que eleva a severidade mínima, antecipa escalada e

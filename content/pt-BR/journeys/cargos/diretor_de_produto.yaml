@@ -3,7 +3,6 @@ id: diretor_de_produto
 tipo: cargo
 nome: Diretor de produto
 descricao: Responde pela estratégia de produto de uma linha ou seção.
-publico: false
 trilha: produto
 nomesDeMercado:
 - Diretor de produto

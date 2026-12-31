@@ -16,21 +16,7 @@ quando_usar:
 quando_evitar:
   - Fluxos que exigem ordem estrita global das mensagens
   - Mensagens que precisam ser entregues a todos os consumidores (use Publish-Subscribe)
-status: revisado
-publico: false
-fontes:
-  - id: azure_competing_consumers
-    tipo: artigo
-    titulo: Competing Consumers pattern (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: book_eip
-    tipo: livro
-    titulo: Enterprise Integration Patterns (Gregor Hohpe e Bobby Woolf)
-    link: https://www.enterpriseintegrationpatterns.com/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
+status: rascunho
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[filas_jobs_background|Filas e jobs em background]]"
@@ -43,6 +29,13 @@ tradeoffs:
 consequencias:
   - A ordem por chave exige partições ou grupos de mensagens
   - Mensagens venenosas precisam de DLQ
+sinais:
+  compensa:
+    - "A fila cresce no pico e demora a esvaziar"
+    - "Cada mensagem pode ser tratada sozinha"
+  nao_compensa:
+    - "A ordem entre as mensagens importa"
+    - "O gargalo é o banco por trás, e mais consumidores pioram"
 padroes:
   - "[[backpressure|Backpressure]]"
   - "[[claim_check|Claim Check]]"

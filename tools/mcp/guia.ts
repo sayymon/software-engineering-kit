@@ -131,7 +131,13 @@ export function gerarGuia(raiz: string, locale: Locale, tag: string, data: strin
       .filter((v) => v.contexto === true)
       .map((v) => ({ id: v.id, name: v.nome, description: texto(v.descricao), values: lista(v.valores) })),
     prices,
-    toolSizes: Object.fromEntries(doTipo('ferramenta').flatMap((f) => (lista(f.porte).length ? [[f.id, lista(f.porte)]] : []))),
+    // `pessoa-fisica` goes along with `freelance` for the sek-mcp versions up to 2.13, which only know the old name.
+    toolSizes: Object.fromEntries(
+      doTipo('ferramenta').flatMap((f) => {
+        const portes = lista(f.porte);
+        return portes.length ? [[f.id, portes.includes('freelance') ? [...portes, 'pessoa-fisica'] : portes]] : [];
+      }),
+    ),
     decision: { criteria: decisor.criterios, weights: decisor.pesos },
   });
 }

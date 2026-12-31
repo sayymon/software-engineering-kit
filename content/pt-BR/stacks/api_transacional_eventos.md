@@ -4,6 +4,9 @@ tipo: stack
 nome: API transacional com eventos
 descricao: Serviço de backend que grava dados de negócio num banco relacional, publica eventos de domínio de forma confiável e coordena processos longos entre serviços com sagas, idempotência e tratamento de falhas.
 fonte_ids:
+  - ms_transactional_outbox
+  - ms_saga
+  - azure_event_driven_style
   - spring_boot_kafka
   - spring_boot_sql
 exemplo: Um serviço de pedidos que confirma o pagamento, reserva o estoque e emite eventos para faturamento e notificação sem perder nem duplicar mensagens.
@@ -13,18 +16,11 @@ quando_usar:
 quando_evitar:
   - Uma aplicação com um único banco e poucos fluxos pode usar o monolito com banco relacional e ficar mais simples.
 status: rascunho
-publico: false
 fontes:
   - id: spring_boot_kafka
     tipo: artigo
     titulo: Apache Kafka Support (Spring Boot Reference)
     link: https://docs.spring.io/spring-boot/reference/messaging/kafka.html
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
-  - id: spring_boot_sql
-    tipo: artigo
-    titulo: SQL Databases (Spring Boot Reference)
-    link: https://docs.spring.io/spring-boot/reference/data/sql.html
     status_revisao: revisada
     proxima_revisao: 2027-11-23
 categorias:
@@ -53,7 +49,7 @@ slots:
   - id: backend
     papel: Framework de backend
     categoria: "[[frameworks_backend|Frameworks de backend]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[javalin|Javalin]]"
     custoBeneficio:
@@ -66,7 +62,7 @@ slots:
   - id: banco
     papel: Banco transacional
     categoria: "[[banco_relacional|Banco relacional]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[postgresql|PostgreSQL]]"
     custoBeneficio:
@@ -79,7 +75,7 @@ slots:
   - id: mensageria
     papel: Mensageria e streaming de eventos
     categoria: "[[mensageria_streaming|Mensageria e streaming]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[apache_kafka|Apache Kafka]]"
       - "[[rabbitmq|RabbitMQ]]"
@@ -92,19 +88,36 @@ slots:
     lacuna: ""
   - id: cdc
     papel: Publicação confiável a partir do banco
-    categoria: "[[captura_mudancas_event_store|Captura de mudanças e event store]]"
-    obrigatorio: true
+    categoria: "[[captura_mudancas_event_store|Captura de mudanças (CDC)]]"
+    necessario: quando
+    quando: "Os eventos saem da tabela de saída e ler essa tabela de tempos em tempos já não atende ao atraso ou ao volume."
+    padroes:
+      - "[[transactional_outbox|Transactional Outbox]]"
+      - "[[change_data_capture|Change Data Capture]]"
     maisBarata:
       - "[[debezium|Debezium]]"
-    custoBeneficio:
-      - tabela:kurrent-eventstoredb
+    custoBeneficio: []
     qualidadeMaxima:
       - "[[confluent_cloud|Confluent Cloud]]"
-    lacuna: ""
+    lacuna: "custoBeneficio: nenhuma ferramenta de captura do kit tem critério verificado para esta faixa."
+  - id: event_store
+    papel: Eventos como fonte da verdade
+    categoria: "[[event_store|Event store]]"
+    necessario: quando
+    quando: "O histórico de eventos é a fonte da verdade, e não só um aviso do que mudou."
+    maisBarata: []
+    custoBeneficio:
+      - tabela:kurrent-eventstoredb
+    qualidadeMaxima: []
+    lacuna: "Só entra com Event Sourcing. O kit tem uma opção verificada."
   - id: saga
     papel: Orquestração de processos longos
     categoria: "[[orquestracao_workflows_sagas|Orquestração de workflows e sagas]]"
-    obrigatorio: true
+    necessario: quando
+    quando: "O processo atravessa mais de um serviço e precisa desfazer etapas quando uma falha."
+    padroes:
+      - "[[saga_orquestrada|SAGA Orquestrada]]"
+      - "[[saga_coreografada|SAGA Coreografada]]"
     maisBarata:
       - tabela:dapr
     custoBeneficio:
@@ -115,7 +128,8 @@ slots:
   - id: cache
     papel: Cache e chave-valor
     categoria: "[[chave_valor_cache|Chave-valor e cache]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "A mesma leitura se repete e pesa no banco, ou a chave de idempotência precisa de prazo curto."
     maisBarata:
       - "[[redis|Redis (ferramenta)]]"
       - tabela:valkey
@@ -127,7 +141,7 @@ slots:
   - id: obs
     papel: Observabilidade
     categoria: "[[observabilidade_apm|Observabilidade e APM]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[opentelemetry|OpenTelemetry]]"
       - "[[prometheus|Prometheus]]"
@@ -139,7 +153,7 @@ slots:
   - id: iac
     papel: Infraestrutura como código
     categoria: "[[infraestrutura_como_codigo|Infraestrutura como código]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[opentofu|OpenTofu]]"
     custoBeneficio:
@@ -150,7 +164,7 @@ slots:
   - id: cicd
     papel: Pipeline de entrega
     categoria: "[[ci_cd_deploy|CI-CD e deploy]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[woodpecker_ci|Woodpecker CI]]"
     custoBeneficio:
@@ -161,7 +175,7 @@ slots:
   - id: containers
     papel: Empacotamento e execução
     categoria: "[[containers_orquestracao|Containers e orquestração]]"
-    obrigatorio: true
+    necessario: sempre
     maisBarata:
       - "[[podman|Podman]]"
     custoBeneficio:
@@ -173,7 +187,8 @@ slots:
   - id: auth
     papel: Identidade e acesso
     categoria: "[[autenticacao_identidade|Autenticação e identidade]]"
-    obrigatorio: false
+    necessario: quando
+    quando: "A API identifica pessoas ou parceiros por conta própria. Se a empresa já tem um provedor de identidade, use o dela."
     maisBarata:
       - "[[keycloak|Keycloak]]"
     custoBeneficio:
@@ -201,6 +216,7 @@ condicoes:
       - Time pequeno que ainda não opera filas em produção.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "Uma aplicação e um banco dispensam operar filas."
   escala_volume:
     favorece:
       - Volume alto de eventos e vários consumidores independentes.
@@ -208,6 +224,7 @@ condicoes:
       - Poucas requisições por minuto, em que a fila só acrescenta custo.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "Com pouco uso, paga-se só pelas chamadas feitas."
   orcamento:
     favorece:
       - Equipe que já paga um broker gerenciado ou opera um aberto.
@@ -215,6 +232,7 @@ condicoes:
       - Orçamento que não comporta broker, banco e observabilidade dedicados.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "Um servidor e um banco substituem fila, serviços e painéis separados."
   latencia:
     favorece:
       - Fluxos assíncronos em que a latência de ponta a ponta tolera segundos.
@@ -222,6 +240,7 @@ condicoes:
       - Respostas que dependem de confirmação síncrona de vários serviços em milissegundos.
     preferir:
       - "[[api_serverless_edge|API serverless e edge]]"
+    porque: "Uma função que responde sozinha evita esperar por vários serviços."
   compliance_dados:
     favorece:
       - Trilha de auditoria exigida, com eventos imutáveis e rastreáveis.
@@ -236,6 +255,7 @@ condicoes:
       - Entrega em poucas semanas, em que o monolito chega antes.
     preferir:
       - "[[monolito_web_relacional|Monolito web com banco relacional]]"
+    porque: "Uma base só tem menos partes para montar antes da primeira entrega."
   lock_in:
     favorece:
       - Padrões abertos como Kafka e SQL mantêm a saída possível.
@@ -546,7 +566,7 @@ ferramentas:
   - "[[keycloak|Keycloak]]"
   - tabela:auth0
   - "[[okta_workforce_identity|Okta Workforce Identity]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2026-12-30
 tags:
   - stack
 ---

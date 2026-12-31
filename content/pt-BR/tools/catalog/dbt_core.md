@@ -9,7 +9,7 @@ aliases:
   - dbt Core
   - dbt
 categorias:
-  - "[[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]"
+  - "[[transformacao_dados|Transformação de dados]]"
 funcionalidades: []
 casosDeUso:
   - "[[engenharia_de_dados_e_etl|Engenharia de dados e ETL]]"
@@ -27,7 +27,7 @@ linguagens:
   - python
   - sql
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -42,10 +42,10 @@ tags:
   - dados
   - etl
 destaques:
-  - categoria: pipelines_orquestracao_dados
+  - categoria: transformacao_dados
     nivel: custo-beneficio
     criterio: não verificado
-  - categoria: pipelines_orquestracao_dados
+  - categoria: transformacao_dados
     nivel: essencial
     criterio: não verificado
 ---
@@ -54,7 +54,7 @@ destaques:
 - **Tipos:** FRAMEWORK
 - **Empresa/Fabricante:** [[dbt_labs|dbt Labs]]
 - **Website:** https://www.getdbt.com/
-- **Categorias:** [[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]
+- **Categorias:** [[transformacao_dados|Transformação de dados]]
 - **Modelo de contratação:** open-source, free
 - **Preço (USD):** Gratuito, licença Apache-2.0 (campo license da API do [[github|GitHub]], lido em 2026-11-23)
 - **Data de verificação:** 2026-11-23
@@ -69,7 +69,7 @@ Framework de transformação de dados em SQL com testes, documentação e linhag
 ## Compatibilidade e Plataformas
 - **Plataformas:** linux, macos, windows, cli
 - **Linguagens:** python, sql
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** dados-analytics
 ## Restrições e Especificações
 - transformação apenas (a carga fica em outra ferramenta)
@@ -85,6 +85,6 @@ Framework de transformação de dados em SQL com testes, documentação e linhag
 - https://docs.getdbt.com/
 ## Relacionamentos
 - **Empresa:** [[dbt_labs|dbt Labs]]
-- **Categorias:** [[pipelines_orquestracao_dados|Pipelines e orquestração de dados]]
+- **Categorias:** [[transformacao_dados|Transformação de dados]]
 - **Casos de uso:** [[engenharia_de_dados_e_etl|Engenharia de dados e ETL]], [[dados_e_analytics|Dados e analytics]]
 - **Mapa:** [[hub_tools|Mapa de Ferramentas de Engenharia]]

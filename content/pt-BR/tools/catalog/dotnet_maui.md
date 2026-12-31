@@ -28,7 +28,7 @@ plataformas:
 linguagens:
   - csharp
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -79,7 +79,7 @@ Sucessor do Xamarin.Forms: apps nativos multiplataforma em C# e XAML para Androi
 ## Compatibilidade e Plataformas
 - **Plataformas:** android, ios, windows, macos, cli
 - **Linguagens:** csharp
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem suporte a Linux desktop: alvos oficiais são Android, iOS, macOS e Windows

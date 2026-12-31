@@ -112,24 +112,24 @@ describe('caminho mínimo do guia', () => {
   // Decision of the owner (2026-12-25): the common path of a bug, not the hotfix; every equivalent option is shown.
   it('bug segue o caminho comum, com ambiente de testes e regressão', () => {
     const c = caminhoDe('bug');
-    expect(c.tarefas).toBe(20);
+    expect(c.tarefas).toBe(23);
     for (const id of ['com_pub_t2', 'com_val_t2', 'bug_tri_t7']) expect(c.nos).toContain(id);
     expect(c.nos).not.toContain('bug_tri_t6');
     expect(c.alternativas).toEqual(expect.arrayContaining(['bug_ent_t2', 'bug_ent_t3', 'bug_pre_t2', 'bug_pre_t6']));
   });
 
-  // Reviewed by the owner on 2026-12-25. The other demands have no button: the path is every task of them, or they are a cycle.
+  // Reviewed by the owner on 2026-12-25; the exploratory session of `com_val` (spec lacunas-por-papel, QA1) added one to each demand that validates, and readiness and enrichment stopped being optional on 2026-12-29. The other demands have no button: the path is every task of them, or they are a cycle.
   it.each([
-    ['feature', 38],
+    ['feature', 41],
     ['incidente', 12],
     ['spike', 6],
-    ['chore', 8],
-    ['seguranca', 17],
-    ['divida_tecnica', 16],
-    ['infraestrutura', 11],
-    ['teste_qa', 7],
-    ['migracao', 15],
-    ['descontinuacao', 12],
+    ['chore', 9],
+    ['seguranca', 18],
+    ['divida_tecnica', 18],
+    ['infraestrutura', 14],
+    ['teste_qa', 9],
+    ['migracao', 17],
+    ['descontinuacao', 13],
   ])('%s tem %i tarefas', (id, tarefas) => {
     expect(caminhoDe(id).tarefas).toBe(tarefas);
   });

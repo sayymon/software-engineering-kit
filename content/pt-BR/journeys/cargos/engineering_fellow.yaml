@@ -3,7 +3,6 @@ id: engineering_fellow
 tipo: cargo
 nome: Engineering fellow
 descricao: 'Topo da trilha técnica: define rumo técnico da empresa e representa a empresa externamente.'
-publico: false
 trilha: engenharia
 nomesDeMercado:
 - Fellow de engenharia

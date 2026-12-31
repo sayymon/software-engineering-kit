@@ -39,7 +39,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -170,7 +170,7 @@ Design gráfico no navegador com modelos, edição de imagem e geração por IA.
 ## Compatibilidade e Plataformas
 - **Plataformas:** web, android, ios, windows, macos
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Recursos de IA generativa usam créditos ou limites mensais em vários planos

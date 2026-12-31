@@ -12,7 +12,6 @@ quando_evitar:
   - Como corte cego que degrada confiabilidade ou experiência
   - Para micro-otimizar centavos enquanto o gargalo está em outro lugar
 status: rascunho
-publico: false
 fonte_ids:
   - finops_framework
 fontes:

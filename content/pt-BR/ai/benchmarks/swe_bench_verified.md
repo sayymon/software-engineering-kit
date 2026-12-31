@@ -29,6 +29,13 @@ modelosAvaliados:
   - "[[claude_sonnet_4_6|Claude Sonnet 4.6]]"
   - "[[gpt_5_5|GPT-5.5]]"
   - "[[claude_opus_5_5|Claude Opus 5.5]]"
+  - "[[deepseek_v4_pro|DeepSeek V4 Pro]]"
+  - "[[glm_5_2|GLM-5.2]]"
+fonte_ids: [epoch_benchmarks]
+margem:
+  pontos: 5.3
+  fonte: https://epoch.ai/benchmarks/swe-bench-verified
+  data: 2026-12-29
 resultados:
   - modelo: "[[gemini_3_1_pro|Gemini 3.1 Pro]]"
     valor: 80.6
@@ -43,13 +50,6 @@ resultados:
     fonte: https://deepmind.google/models/model-cards/gemini-3-1-pro/
     data: 2026-11-22
     nota: Número de modelo de terceiro, reportado na tabela do model card do Gemini 3.1 Pro (Google).
-  - modelo: "[[gpt_5_5|GPT-5.5]]"
-    valor: não verificado
-    unidade: não verificado
-    origem: não verificado
-    fonte: não verificado
-    data: não verificado
-    nota: O anúncio do GPT-5.5 reporta SWE-Bench Pro (58,6%), outro benchmark.
   - modelo: "[[claude_opus_5_5|Claude Opus 5.5]]"
     valor: não verificado
     unidade: não verificado
@@ -57,6 +57,56 @@ resultados:
     fonte: não verificado
     data: não verificado
     nota: Consulta em 2026-11-22 não encontrou pontuação oficial legível desse modelo nesta página.
+  - modelo: "[[claude_sonnet_4_6|Claude Sonnet 4.6]]"
+    valor: 75.2
+    unidade: "%"
+    origem: terceiro-independente
+    quemMediu: Epoch AI
+    configuracao: "claude-sonnet-4-6"
+    erroPadrao: 2.0
+    medidoEm: 2026-02-21
+    fonte: https://epoch.ai/benchmarks/swe-bench-verified
+    data: 2026-12-29
+  - modelo: "[[deepseek_v4_pro|DeepSeek V4 Pro]]"
+    valor: 77.6
+    unidade: "%"
+    origem: terceiro-independente
+    quemMediu: Epoch AI
+    configuracao: "deepseek-v4-pro_max"
+    erroPadrao: 1.9
+    medidoEm: 2026-06-18
+    fonte: https://epoch.ai/benchmarks/swe-bench-verified
+    data: 2026-12-29
+  - modelo: "[[gemini_3_1_pro|Gemini 3.1 Pro]]"
+    valor: 75.6
+    unidade: "%"
+    origem: terceiro-independente
+    quemMediu: Epoch AI
+    configuracao: "gemini-3.1-pro-preview-customtools"
+    erroPadrao: 2.0
+    medidoEm: 2026-02-24
+    fonte: https://epoch.ai/benchmarks/swe-bench-verified
+    data: 2026-12-29
+  - modelo: "[[glm_5_2|GLM-5.2]]"
+    valor: 78.7
+    unidade: "%"
+    origem: terceiro-independente
+    quemMediu: Epoch AI
+    configuracao: "glm-5.2_max"
+    erroPadrao: 1.9
+    medidoEm: 2026-06-25
+    fonte: https://epoch.ai/benchmarks/swe-bench-verified
+    data: 2026-12-29
+  - modelo: "[[gpt_5_5|GPT-5.5]]"
+    valor: 80.6
+    unidade: "%"
+    origem: terceiro-independente
+    quemMediu: Epoch AI
+    configuracao: "gpt-5.5-pre-release_xhigh"
+    erroPadrao: 1.8
+    medidoEm: 2026-04-24
+    fonte: https://epoch.ai/benchmarks/swe-bench-verified
+    data: 2026-12-29
 tags:
   - benchmark
   - ia

@@ -6,7 +6,6 @@ descricao: Dados não confiáveis são reconstruídos como objetos ou interpreta
 fonte_ids:
 - owasp_deser
 status: rascunho
-publico: false
 familia: distribuido-arquitetura
 fontes:
 - id: owasp_deser

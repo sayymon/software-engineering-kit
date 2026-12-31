@@ -189,5 +189,10 @@ describe('asset do guia com o conteúdo real do kit', () => {
     expect(guia.techniques.find((t) => t.id === 'tec_runbook')?.whenToUse.length).toBeGreaterThan(0);
     expect(Object.keys(guia.toolSizes).length).toBeGreaterThan(400);
     expect(guia.toolSizes.jira).toContain('grande');
+    // One vocabulary of size (P6): what a tool declares is a value of the context variable, plus the old name for sek-mcp up to 2.13.
+    const portes = new Set(Object.values(guia.toolSizes).flat());
+    const doContexto = guia.context.find((c) => c.id === 'porte')?.values ?? [];
+    expect([...portes].filter((p) => !doContexto.includes(p))).toEqual(['pessoa-fisica']);
+    for (const [id, p] of Object.entries(guia.toolSizes)) expect(p.includes('pessoa-fisica'), id).toBe(p.includes('freelance'));
   }, 60_000);
 });

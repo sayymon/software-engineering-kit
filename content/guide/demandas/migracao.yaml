@@ -4,8 +4,8 @@ demandas:
     nome: Migração e upgrade
     descricao: "Trocar de versão, plataforma ou sistema: avaliar, planejar, migrar e limpar o que ficou para trás."
     sigla: mig
-    publico: false
     desfecho_principal: mig_orq_e1
+    eixos_aceitos: [tipo_de_migracao, modo_ia, camada, ia_produto]
     estrategia_de_branch:
       porque: "A migração sai em duas entregas, expandir e contrair, para sempre existir caminho de volta."
       passos:
@@ -44,7 +44,6 @@ artefatos:
     subtipo: analise
     exemplo: Banco de pedidos na versão antiga, 4 serviços leem direto da tabela, 2 relatórios dependem do formato atual
     status: rascunho
-    publico: false
   - id: plano_de_migracao
     nome: Plano de migração
     descricao: Passos reversíveis, critério de avanço e rollback de cada passo
@@ -52,14 +51,12 @@ artefatos:
     subtipo: plano
     exemplo: 'Expandir: coluna nova; migrar: escrita dupla e cópia em lotes; contrair: leitura só da nova; rollback em cada passo'
     status: rascunho
-    publico: false
   - id: remocao_do_legado
     nome: Remoção do legado
     descricao: PR que remove o caminho antigo e as flags de transição
     tipo: pull_request
     exemplo: PR que remove a coluna antiga, a escrita dupla e a flag de transição
     status: rascunho
-    publico: false
   - id: relatorio_de_reconciliacao
     nome: "Relatório de reconciliação"
     descricao: "Comparação entre os dados de origem e de destino: o que bate, o que difere e a explicação de cada diferença"
@@ -67,7 +64,6 @@ artefatos:
     tipo: documento
     subtipo: relatorio
     status: rascunho
-    publico: false
 raias:
   - id: mig_orq
     nome: 'Orquestração: migração e upgrade'
@@ -75,23 +71,17 @@ raias:
     responsabilidade: Conduzir a demanda de migração e upgrade do início ao fim, delegando cada etapa a uma raia
     cor: '#607D8B'
     orquestradora: true
-    status: rascunho
-    publico: false
   - id: mig_ava
     nome: Avaliação e plano de migração
     demanda: migracao
     responsabilidade: Inventariar o que muda, checar compatibilidade e planejar passos reversíveis
     cor: '#332288'
-    status: rascunho
-    publico: false
   - id: mig_lim
     nome: Limpeza pós-migração
     demanda: migracao
     responsabilidade: Remover o caminho antigo depois que o novo está provado em produção
     cor: '#117733'
     entradas: [plano_de_migracao, inventario_da_migracao]
-    status: rascunho
-    publico: false
 decisoes:
   - id: mig_ava_s0
     raia: mig_ava
@@ -103,8 +93,6 @@ decisoes:
         condicao: ''
     estado: {}
     playbook: pb_mig_ava_s0
-    status: rascunho
-    publico: false
   - id: mig_ava_t1
     raia: mig_ava
     tipo: tarefa
@@ -127,7 +115,6 @@ decisoes:
             uso: obrigatoria
             porque: "mostra tudo o que depende do que muda"
         exemplo: "O banco de pedidos troca o tipo da coluna de valor; 3 tabelas, 2 serviços e 1 rotina de relatório mudam."
-        status: rascunho
       - id: mig_ava_t1_st2
         categorias_ferramenta: [cf_testes_de_api_e_contrato]
         rotulo: "Identificar quem consome o que muda e de que forma"
@@ -140,7 +127,6 @@ decisoes:
             uso: recomendada
             porque: "revela o que cada consumidor espera do contrato atual"
         exemplo: "O serviço de cobrança lê a coluna direto; o de relatórios lê por uma API que esconde o tipo."
-        status: rascunho
       - id: mig_ava_t1_st3
         categorias_ferramenta: [cf_observabilidade]
         rotulo: "Mapear a origem e o destino dos dados e o volume afetado"
@@ -153,10 +139,7 @@ decisoes:
             uso: recomendada
             porque: "mostra de onde os dados vêm e para onde vão"
         exemplo: "40 milhões de linhas em pedidos, alimentadas por 2 serviços e lidas pelo data warehouse."
-        status: rascunho
     playbook: pb_mig_ava_t1
-    status: rascunho
-    publico: false
   - id: mig_ava_g2
     raia: mig_ava
     tipo: bifurcacao
@@ -173,8 +156,6 @@ decisoes:
     apoio: [pm]
     consultado: [times_dependentes]
     playbook: pb_mig_ava_g2
-    status: rascunho
-    publico: false
   - id: mig_ava_t3
     raia: mig_ava
     tipo: tarefa
@@ -200,7 +181,6 @@ decisoes:
             uso: obrigatoria
             porque: "diz quem é dono do que está fora do escopo"
         exemplo: "O time de dados é dono do data warehouse que lê a coluna; recebeu o inventário e a data prevista."
-        status: rascunho
       - id: mig_ava_t3_st2
         sem_ferramenta: true
         rotulo: "Registrar o que o time combinou e até quando"
@@ -212,10 +192,7 @@ decisoes:
             uso: recomendada
             porque: "garante um combinado por dependência"
         exemplo: "O time de dados adapta a leitura até a segunda semana e confirma por escrito."
-        status: rascunho
     playbook: pb_mig_ava_t3
-    status: rascunho
-    publico: false
   - id: mig_ava_t2
     raia: mig_ava
     tipo: tarefa
@@ -240,7 +217,6 @@ decisoes:
             uso: recomendada
             porque: "move o tráfego aos poucos entre o caminho antigo e o novo"
         exemplo: "Expandir: nova coluna ao lado da antiga. Migrar: copiar e ler dos dois. Contrair: remover a coluna antiga."
-        status: rascunho
       - id: mig_ava_t2_st2
         categorias_ferramenta: [cf_documentacao_e_diagramas]
         rotulo: "Escrever o rollback de cada passo"
@@ -253,7 +229,6 @@ decisoes:
             uso: obrigatoria
             porque: "cada passo precisa de um caminho de volta definido antes de começar"
         exemplo: "Em cada fase, o texto diz como voltar: desligar a leitura nova, restaurar a cópia ou manter a coluna antiga."
-        status: rascunho
       - id: mig_ava_t2_st3
         categorias_ferramenta: [cf_observabilidade]
         rotulo: "Definir o critério de avanço de cada fase"
@@ -266,10 +241,7 @@ decisoes:
             uso: recomendada
             porque: "transforma \"estável\" em uma medida"
         exemplo: "Avança quando as duas colunas têm os mesmos valores por 48 horas e o erro de leitura fica abaixo de 0,1%."
-        status: rascunho
     playbook: pb_mig_ava_t2
-    status: rascunho
-    publico: false
   - id: mig_ava_g1
     raia: mig_ava
     tipo: bifurcacao
@@ -288,8 +260,6 @@ decisoes:
     aprova: tech_lead
     playbook: pb_mig_ava_g1
     indispensavel: "Sem caminho de volta, uma falha no meio da migração pode não ter conserto."
-    status: rascunho
-    publico: false
   - id: mig_ava_e1
     raia: mig_ava
     tipo: fim
@@ -301,8 +271,6 @@ decisoes:
     saidas:
       - plano_de_migracao
     playbook: pb_mig_ava_e1
-    status: rascunho
-    publico: false
   - id: mig_lim_s0
     raia: mig_lim
     tipo: inicio
@@ -313,8 +281,6 @@ decisoes:
       condicao: ''
     estado: {}
     playbook: pb_mig_lim_s0
-    status: rascunho
-    publico: false
   - id: mig_lim_t2
     raia: mig_lim
     tipo: tarefa
@@ -339,7 +305,6 @@ decisoes:
             uso: recomendada
             porque: "mostra de onde cada valor veio, para explicar a diferença"
         exemplo: "A contagem e a soma de valor batem nas 40 milhões de linhas; 12 linhas têm arredondamento diferente."
-        status: rascunho
       - id: mig_lim_t2_st2
         categorias_ferramenta: [cf_documentacao_e_diagramas]
         rotulo: "Explicar ou corrigir cada diferença e registrar o resultado"
@@ -351,10 +316,7 @@ decisoes:
             uso: obrigatoria
             porque: "nenhuma diferença fica sem explicação"
         exemplo: "As 12 linhas foram explicadas pelo arredondamento novo, aceito pelo financeiro."
-        status: rascunho
     playbook: pb_mig_lim_t2
-    status: rascunho
-    publico: false
   - id: mig_lim_g1
     raia: mig_lim
     tipo: bifurcacao
@@ -373,8 +335,6 @@ decisoes:
     aprova: tech_lead
     playbook: pb_mig_lim_g1
     indispensavel: "Depois de remover o legado, não há para onde voltar."
-    status: rascunho
-    publico: false
   - id: mig_lim_t1
     raia: mig_lim
     tipo: tarefa
@@ -399,7 +359,6 @@ decisoes:
             uso: recomendada
             porque: "acha referências esquecidas ao caminho antigo"
         exemplo: "A busca estática não acha mais leitura da coluna antiga; o código de leitura dupla foi removido."
-        status: rascunho
       - id: mig_lim_t1_st2
         categorias_ferramenta: [cf_sinalizadores_e_experimentos]
         rotulo: "Remover as flags e a infraestrutura de transição"
@@ -411,7 +370,6 @@ decisoes:
             uso: recomendada
             porque: "flag de transição esquecida vira dívida"
         exemplo: "As 2 flags de transição saíram da configuração e a réplica de leitura temporária foi desligada."
-        status: rascunho
       - id: mig_lim_t1_st3
         categorias_ferramenta: [cf_testes_automatizados]
         rotulo: "Rodar a suíte completa sem o caminho antigo"
@@ -423,10 +381,7 @@ decisoes:
             uso: obrigatoria
             porque: "prova que a remoção não quebrou o que já funcionava"
         exemplo: "A suíte passa e o teste de regressão de pedidos antigos continua verde."
-        status: rascunho
     playbook: pb_mig_lim_t1
-    status: rascunho
-    publico: false
   - id: mig_lim_e1
     raia: mig_lim
     tipo: fim
@@ -438,8 +393,6 @@ decisoes:
     saidas:
       - remocao_do_legado
     playbook: pb_mig_lim_e1
-    status: rascunho
-    publico: false
   - id: mig_lim_e2
     raia: mig_lim
     tipo: fim
@@ -450,8 +403,6 @@ decisoes:
     retorno: ainda_em_uso
     saidas: [relatorio_de_reconciliacao]
     playbook: pb_mig_lim_e2
-    status: rascunho
-    publico: false
   - id: mig_orq_s0
     raia: mig_orq
     tipo: inicio
@@ -462,8 +413,6 @@ decisoes:
         condicao: ''
     estado: {}
     playbook: pb_mig_orq_s0
-    status: rascunho
-    publico: false
   - id: mig_orq_c1
     raia: mig_orq
     tipo: chamada
@@ -477,8 +426,6 @@ decisoes:
     saidas:
       - plano_de_migracao
     playbook: pb_mig_orq_c1
-    status: rascunho
-    publico: false
   - id: mig_orq_c2
     raia: mig_orq
     tipo: chamada
@@ -492,8 +439,6 @@ decisoes:
     entradas:
       - plano_de_migracao
     playbook: pb_mig_orq_c2
-    status: rascunho
-    publico: false
   - id: mig_orq_c3
     raia: mig_orq
     tipo: chamada
@@ -505,8 +450,6 @@ decisoes:
         condicao: execucao_integrada
     estado: {}
     playbook: pb_mig_orq_c3
-    status: rascunho
-    publico: false
   - id: mig_orq_c4
     raia: mig_orq
     tipo: chamada
@@ -520,8 +463,6 @@ decisoes:
         condicao: testes_reprovados
     estado: {}
     playbook: pb_mig_orq_c4
-    status: rascunho
-    publico: false
   - id: mig_orq_c5
     raia: mig_orq
     tipo: chamada
@@ -544,8 +485,6 @@ decisoes:
       recomendacao: "Meça o tempo de resposta no caminho antigo e no novo. Se piorar, faça o teste antes de implantar."
       fontes: [tec_teste_de_carga, tec_risk_based_testing]
       segue_por: mig_orq_c6
-    status: rascunho
-    publico: false
   - id: mig_orq_c6
     raia: mig_orq
     tipo: chamada
@@ -559,8 +498,6 @@ decisoes:
         condicao: reprovado
     estado: {}
     playbook: pb_mig_orq_c6
-    status: rascunho
-    publico: false
   - id: mig_orq_c7
     raia: mig_orq
     tipo: chamada
@@ -574,8 +511,6 @@ decisoes:
         condicao: implantacao_revertida
     estado: {}
     playbook: pb_mig_orq_c7
-    status: rascunho
-    publico: false
   - id: mig_orq_c8
     raia: mig_orq
     tipo: chamada
@@ -584,13 +519,11 @@ decisoes:
     condicao: ''
     proximo:
       - para: mig_orq_c9
-        condicao: feature_validada
+        condicao: mudanca_validada
       - para: mig_orq_e2
         condicao: incidente_acionado
     estado: {}
     playbook: pb_mig_orq_c8
-    status: rascunho
-    publico: false
   - id: mig_orq_c9
     raia: mig_orq
     tipo: chamada
@@ -605,8 +538,6 @@ decisoes:
     estado: {}
     saidas: [remocao_do_legado]
     playbook: pb_mig_orq_c9
-    status: rascunho
-    publico: false
   - id: mig_orq_e1
     raia: mig_orq
     tipo: fim
@@ -616,8 +547,6 @@ decisoes:
     proximo: []
     estado: {}
     playbook: pb_mig_orq_e1
-    status: rascunho
-    publico: false
     entradas:
       - remocao_do_legado
   - id: mig_orq_e2
@@ -629,14 +558,10 @@ decisoes:
     proximo: []
     estado: {}
     playbook: pb_mig_orq_e2
-    status: rascunho
-    publico: false
 playbooks:
   - id: pb_mig_ava_s0
     exemplo: "A raia Avaliação e plano de migração começa; o primeiro passo é «Inventariar o que muda e quem depende»."
     resumo: 'Início da raia Avaliação e plano de migração. Responsabilidade: inventariar o que muda, checar compatibilidade e planejar passos reversíveis.'
-    status: rascunho
-    publico: false
   - id: pb_mig_ava_t1
     exemplo: "O banco de pedidos troca o tipo da coluna de valor; 3 tabelas, 2 serviços e 1 rotina de relatório mudam. O serviço de cobrança lê a coluna direto; o de relatórios lê por uma API que esconde o tipo. 40 milhões de linhas em pedidos, alimentadas por 2 serviços e lidas pelo data warehouse."
     resumo: "Objetivo: inventariar o que muda e quem depende, para a migração não quebrar quem não foi avisado."
@@ -649,8 +574,6 @@ playbooks:
     - "Planejar sem conhecer os consumidores"
     - "Inventariar só o que o time é dono"
     tecnicas: [tec_analise_de_dependencias, tec_contract_testing, tec_data_lineage]
-    status: rascunho
-    publico: false
   - id: pb_mig_ava_t2
     exemplo: "Expandir: nova coluna ao lado da antiga. Migrar: copiar e ler dos dois. Contrair: remover a coluna antiga. Em cada fase, o texto diz como voltar: desligar a leitura nova, restaurar a cópia ou manter a coluna antiga. Avança quando as duas colunas têm os mesmos valores por 48 horas e o erro de leitura fica abaixo de 0,1%."
     resumo: "Objetivo: planejar em fases reversíveis (expandir, migrar, contrair), com rollback e critério de avanço em cada uma."
@@ -663,18 +586,12 @@ playbooks:
     - "Passo sem caminho de volta"
     - "Critério de avanço sem número"
     tecnicas: [tec_deploy_gradual, tec_rollback, tec_slo_sli]
-    status: rascunho
-    publico: false
   - id: pb_mig_ava_e1
     exemplo: "A raia Avaliação e plano de migração devolve «Plano de migração pronto» entregando Plano de migração; em Avaliação e plano de migração (mig_orq_c1), o fluxo segue para «Verificar a prontidão (Definition of Ready)». Por exemplo, Plano de migração: Expandir: coluna nova; migrar: escrita dupla e cópia em lotes; contrair: leitura só da nova; rollback em cada passo."
     resumo: Retorno «Plano de migração pronto» da raia Avaliação e plano de migração. Quem chamou a raia segue por este retorno.
-    status: rascunho
-    publico: false
   - id: pb_mig_lim_s0
     exemplo: "A raia Limpeza pós-migração começa; o primeiro passo é «Remover o caminho antigo e o código de transição»."
     resumo: 'Início da raia Limpeza pós-migração. Responsabilidade: remover o caminho antigo depois que o novo está provado em produção.'
-    status: rascunho
-    publico: false
   - id: pb_mig_lim_t1
     exemplo: "A busca estática não acha mais leitura da coluna antiga; o código de leitura dupla foi removido. As 2 flags de transição saíram da configuração e a réplica de leitura temporária foi desligada. A suíte passa e o teste de regressão de pedidos antigos continua verde."
     resumo: "Objetivo: remover o caminho antigo, as flags e o código de transição, sem quebrar o que já funcionava."
@@ -687,96 +604,66 @@ playbooks:
     - "Deixar flag de transição esquecida"
     - "Remover sem rodar a regressão"
     tecnicas: [tec_analise_estatica, tec_feature_flags, tec_teste_regressao]
-    status: rascunho
-    publico: false
   - id: pb_mig_lim_e1
     exemplo: "A raia Limpeza pós-migração devolve «Legado removido» entregando Remoção do legado; em Limpeza pós-migração (mig_orq_c9), o fluxo segue para «Migração concluída e legado removido». Por exemplo, Remoção do legado: PR que remove a coluna antiga, a escrita dupla e a flag de transição."
     resumo: Retorno «Legado removido» da raia Limpeza pós-migração. Quem chamou a raia segue por este retorno.
-    status: rascunho
-    publico: false
   - id: pb_mig_orq_s0
     exemplo: "A raia Orquestração: migração e upgrade começa; o primeiro passo é «Avaliação e plano de migração»."
     resumo: 'Migração boa é reversível em cada passo: expandir, migrar, contrair. O caminho antigo só sai quando o novo está provado.'
-    status: rascunho
-    publico: false
   - id: pb_mig_orq_c1
     exemplo: "Chama a raia Avaliação e plano de migração; «Plano de migração pronto» leva a «Verificar a prontidão (Definition of Ready)». Por exemplo, Plano de migração: Expandir: coluna nova; migrar: escrita dupla e cópia em lotes; contrair: leitura só da nova; rollback em cada passo."
     resumo: Chama a raia Avaliação e plano de migração. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: plano_de_migracao_pronto'
-    status: rascunho
-    publico: false
   - id: pb_mig_orq_c2
     exemplo: "Chama a raia Prontidão (Definition of Ready); «Pronto para iniciar» leva a «Execução das tarefas». Por exemplo, Plano de migração: Expandir: coluna nova; migrar: escrita dupla e cópia em lotes; contrair: leitura só da nova; rollback em cada passo."
     resumo: Chama a raia Verificar a prontidão (Definition of Ready). O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: pronto_para_iniciar'
-    status: rascunho
-    publico: false
   - id: pb_mig_orq_c3
     exemplo: "Chama a raia Execução por papéis; «Execução integrada e pronta para validar» leva a «Testes automatizados»."
     resumo: Chama a raia Execução das tarefas. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: execucao_integrada'
-    status: rascunho
-    publico: false
   - id: pb_mig_orq_c4
     exemplo: "Chama a raia Testes automatizados e regressão; «Testes da feature aprovados» leva a «Testes de performance»; «Testes reprovados depois de 3 tentativas» leva a «Execução das tarefas»."
     resumo: Chama a raia Testes automatizados. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: testes_aprovados, testes_reprovados'
-    status: rascunho
-    publico: false
   - id: pb_mig_orq_c5
     exemplo: "Chama a raia Testes de performance; «Metas de performance atendidas» leva a «Testes integrados»; «Metas de performance não atendidas» leva a «Execução das tarefas»; «Sem requisito de performance» leva a «Testes integrados»."
     resumo: Chama a raia Testes de performance. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: aprovado, reprovado, nao_aplicavel'
-    status: rascunho
-    publico: false
   - id: pb_mig_orq_c6
     exemplo: "Chama a raia Testes integrados; «Testes integrados aprovados» leva a «Implantação»; «Reprovada nos testes integrados» leva a «Execução das tarefas»."
     resumo: Chama a raia Testes integrados. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: testes_integrados_aprovados, reprovado'
-    status: rascunho
-    publico: false
   - id: pb_mig_orq_c7
     exemplo: "Chama a raia Implantação; «Implantada e saudável em produção» leva a «Validação em produção e monitoramento»; «Implantação revertida» leva a «Execução das tarefas»."
     resumo: Chama a raia Implantação. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: implantado, implantacao_revertida'
-    status: rascunho
-    publico: false
   - id: pb_mig_orq_c8
-    exemplo: "Chama a raia Validação em produção e monitoramento; «Feature validada em produção» leva a «Limpeza pós-migração»; «Incidente acionado pela feature» leva a «Incidente acionado em produção»."
+    exemplo: "Chama a raia Validação em produção e monitoramento; «Mudança validada em produção» leva a «Limpeza pós-migração»; «Incidente acionado pela feature» leva a «Incidente acionado em produção»."
     resumo: Chama a raia Validação em produção e monitoramento. O fluxo segue pelo retorno que a raia devolver.
     fazer:
-      - 'Retornos possíveis: feature_validada, incidente_acionado'
-    status: rascunho
-    publico: false
+      - 'Retornos possíveis: mudanca_validada, incidente_acionado'
   - id: pb_mig_orq_c9
     exemplo: "Chama a raia Limpeza pós-migração; «Legado removido» leva a «Migração concluída e legado removido». Por exemplo, Remoção do legado: PR que remove a coluna antiga, a escrita dupla e a flag de transição."
     resumo: Chama a raia Limpeza pós-migração. O fluxo segue pelo retorno que a raia devolver.
     fazer:
       - 'Retornos possíveis: legado_removido'
-    status: rascunho
-    publico: false
   - id: pb_mig_orq_e1
     exemplo: "A demanda termina em «Migração concluída e legado removido»: migração concluída e legado removido, com Remoção do legado. Por exemplo, Remoção do legado: PR que remove a coluna antiga, a escrita dupla e a flag de transição."
     resumo: Migração concluída e legado removido. Fim da demanda.
-    status: rascunho
-    publico: false
   - id: pb_mig_orq_e2
     exemplo: "A demanda termina em «Incidente acionado em produção»: incidente acionado em produção."
     resumo: Incidente acionado em produção. Fim da demanda.
-    status: rascunho
-    publico: false
   - id: pb_mig_ava_g2
     exemplo: "O arquiteto confere o Inventário da migração: «sim, alinhar com o time dependente» leva a «Alinhar com o time dependente»; «não» leva a «Planejar expandir, migrar e contrair». Por exemplo, o data warehouse de outro time lê a coluna."
     resumo: "Time dependente é a causa clássica de migração que quebra outro time: se o inventário achou algo fora do escopo, converse antes de planejar."
-    status: rascunho
-    publico: false
   - id: pb_mig_ava_t3
     exemplo: "O time de dados é dono do data warehouse que lê a coluna; recebeu o inventário e a data prevista. O time de dados adapta a leitura até a segunda semana e confirma por escrito."
     resumo: "Objetivo: alinhar com o time responsável por consumidor ou dado fora do escopo e registrar o que ficou combinado."
@@ -787,13 +674,9 @@ playbooks:
     evitar:
     - "Planejar e avisar depois"
     tecnicas: [tec_mapa_de_interessados, tec_checklist_revisao]
-    status: rascunho
-    publico: false
   - id: pb_mig_ava_g1
     exemplo: "O arquiteto confere o Plano de migração, com aprovação do tech lead: «sim» leva a «Plano de migração pronto»; «não, completar o rollback» volta a «Planejar expandir, migrar e contrair»."
     resumo: "A estratégia é expandir e contrair para sempre existir caminho de volta: a decisão confere que cada passo tem o seu."
-    status: rascunho
-    publico: false
   - id: pb_mig_lim_t2
     exemplo: "A contagem e a soma de valor batem nas 40 milhões de linhas; 12 linhas têm arredondamento diferente. As 12 linhas foram explicadas pelo arredondamento novo, aceito pelo financeiro."
     resumo: "Objetivo: provar que origem e destino têm os mesmos dados antes de remover o caminho antigo."
@@ -804,18 +687,12 @@ playbooks:
     evitar:
     - "Remover o legado sem comparar os dados"
     tecnicas: [tec_data_lineage, tec_checklist_revisao]
-    status: rascunho
-    publico: false
   - id: pb_mig_lim_g1
     exemplo: "O SRE confere o Plano de migração e o Relatório de reconciliação, com aprovação do tech lead: «sim, remover o legado» leva a «Remover o caminho antigo»; «não, seguir observando» leva a «Ainda em uso». Por exemplo, ainda há leituras da coluna antiga."
     resumo: "Remover o caminho antigo é o passo irreversível: só com o novo provado em produção e ninguém mais lendo do legado."
-    status: rascunho
-    publico: false
   - id: pb_mig_lim_e2
     exemplo: "A raia devolve «Ainda em uso» entregando o Relatório de reconciliação."
     resumo: "Retorno «Ainda em uso» da raia de limpeza: o caminho antigo ainda tem leituras. Quem chamou a raia volta ao monitoramento antes de tentar remover."
-    status: rascunho
-    publico: false
 celulas:
   - demanda: migracao
     requisito: funcional
@@ -825,7 +702,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: migracao
     requisito: nao_funcional
     perguntas_chave: []
@@ -834,7 +710,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: migracao
     requisito: restricao
     perguntas_chave: []
@@ -843,7 +718,6 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
   - demanda: migracao
     requisito: probabilistico_ia
     perguntas_chave: []
@@ -852,96 +726,69 @@ celulas:
     padroes: []
     estrategias: []
     categorias_ferramenta: []
-    publico: false
 perguntas:
   - id: pq_mig_ava_t1_1
     responde_com: [tec_analise_de_dependencias]
     registra_em: [inventario_da_migracao]
     texto: "O que muda, em quais componentes, dados e esquemas?"
     depende_de: [mig_ava_t1]
-    status: rascunho
-    publico: false
   - id: pq_mig_ava_t2_1
     responde_com: [tec_deploy_gradual]
     registra_em: [plano_de_migracao]
     texto: "Quais são as fases e o que cada uma deixa funcionando?"
     depende_de: [mig_ava_t2]
-    status: rascunho
-    publico: false
   - id: pq_mig_lim_t1_1
     responde_com: [tec_analise_estatica]
     registra_em: [remocao_do_legado]
     texto: "Ainda há referência ao caminho antigo?"
     depende_de: [mig_lim_t1]
-    status: rascunho
-    publico: false
   - id: pq_mig_ava_t1_2
     responde_com: [tec_contract_testing]
     registra_em: [inventario_da_migracao]
     texto: "Quem consome o que muda, e o que espera do contrato atual?"
     depende_de: [mig_ava_t1]
-    status: rascunho
-    publico: false
   - id: pq_mig_ava_t1_3
     responde_com: [tec_data_lineage]
     registra_em: [inventario_da_migracao]
     texto: "De onde vêm os dados, para onde vão e quanto é afetado?"
     depende_de: [mig_ava_t1]
-    status: rascunho
-    publico: false
   - id: pq_mig_ava_t3_1
     responde_com: [tec_mapa_de_interessados]
     registra_em: [inventario_da_migracao]
     texto: "Quem é o time dono do que ficou fora do escopo?"
     depende_de: [mig_ava_t3]
-    status: rascunho
-    publico: false
   - id: pq_mig_ava_t3_2
     responde_com: [tec_checklist_revisao]
     registra_em: [inventario_da_migracao]
     texto: "O que o time combinou, e até quando?"
     depende_de: [mig_ava_t3]
-    status: rascunho
-    publico: false
   - id: pq_mig_ava_t2_2
     responde_com: [tec_rollback]
     registra_em: [plano_de_migracao]
     texto: "Qual é o rollback de cada passo?"
     depende_de: [mig_ava_t2]
-    status: rascunho
-    publico: false
   - id: pq_mig_ava_t2_3
     responde_com: [tec_slo_sli]
     registra_em: [plano_de_migracao]
     texto: "Que medida diz que a fase pode avançar?"
     depende_de: [mig_ava_t2]
-    status: rascunho
-    publico: false
   - id: pq_mig_lim_t2_1
     responde_com: [tec_data_lineage]
     registra_em: [relatorio_de_reconciliacao]
     texto: "Origem e destino têm os mesmos dados?"
     depende_de: [mig_lim_t2]
-    status: rascunho
-    publico: false
   - id: pq_mig_lim_t2_2
     responde_com: [tec_checklist_revisao]
     registra_em: [relatorio_de_reconciliacao]
     texto: "Cada diferença foi explicada ou corrigida?"
     depende_de: [mig_lim_t2]
-    status: rascunho
-    publico: false
   - id: pq_mig_lim_t1_2
     responde_com: [tec_feature_flags]
     registra_em: [remocao_do_legado]
     texto: "As flags e a infraestrutura de transição foram removidas?"
     depende_de: [mig_lim_t1]
-    status: rascunho
-    publico: false
   - id: pq_mig_lim_t1_3
     responde_com: [tec_teste_regressao]
     registra_em: [remocao_do_legado]
     texto: "A suíte passa sem o caminho antigo?"
     depende_de: [mig_lim_t1]
-    status: rascunho
-    publico: false

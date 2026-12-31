@@ -38,7 +38,6 @@ fontes:
 fonte_ids:
   - skill_xlsx
 status: rascunho
-publico: true
 aliases:
   - xlsx
 tags:

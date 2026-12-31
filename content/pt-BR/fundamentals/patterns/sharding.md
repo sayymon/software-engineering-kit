@@ -17,25 +17,12 @@ quando_usar:
 quando_evitar:
   - Dados que cabem em um nó com réplicas de leitura
   - Consultas que cruzam muitos shards com frequência
-status: revisado
-publico: false
+status: rascunho
 fontes:
   - id: azure_sharding
     tipo: artigo
     titulo: Sharding pattern (Azure Architecture Center)
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: azure_patterns_index
-    tipo: artigo
-    titulo: Cloud design patterns (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
-  - id: aws_reliability
-    tipo: artigo
-    titulo: Reliability pillar (AWS Well-Architected Framework)
-    link: https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html
     status_revisao: revisada
     proxima_revisao: 2027-11-22
 categorias:
@@ -51,6 +38,15 @@ tradeoffs:
 consequencias:
   - A escolha da chave é difícil de reverter
   - Resharding precisa de estratégia desde o início
+sinais:
+  compensa:
+    - "A escrita não cabe mais numa máquina, mesmo depois de índice, arquivo morto e máquina maior"
+    - "Existe uma chave presente em quase toda consulta"
+    - "Um cliente grande atrapalha os outros"
+  nao_compensa:
+    - "O problema é de leitura, que réplica ou cache resolvem"
+    - "As consultas cruzam dados de todas as partes"
+    - "O volume ainda cabe com folga numa máquina"
 padroes:
   - "[[cache_aside|Cache-aside]]"
   - "[[cqrs|CQRS]]"

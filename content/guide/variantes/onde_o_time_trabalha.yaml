@@ -1,0 +1,39 @@
+# Eixo de variantes: onde as pessoas do time trabalham.
+eixos_de_variante:
+- id: onde_o_time_trabalha
+  nome: Onde o time trabalha
+  pergunta: As pessoas trabalham no mesmo lugar?
+  selecao: uma
+  opcoes:
+  - id: mesmo_lugar
+    nome: No mesmo lugar
+    descricao: O time divide o mesmo espaço.
+    deltas:
+    - complementa: ftm_int_t2
+      item: artefato
+      texto: Decisões escritas, mesmo as tomadas em conversa
+      motivo: A decisão de corredor não chega a quem faltou.
+      fontes: [tec_adrs]
+  - id: remoto
+    nome: Remoto, no mesmo horário
+    descricao: Cada pessoa num lugar, com o mesmo horário.
+    deltas:
+    - complementa: ftm_int_t1
+      item: artefato
+      texto: Uma pessoa de referência e uma conversa por dia nas primeiras semanas
+      motivo: À distância, quem chega não vê a quem perguntar.
+      fontes: [tec_mapa_de_interessados]
+  - id: fusos
+    nome: Em fusos diferentes
+    descricao: Há poucas horas em comum por dia.
+    deltas:
+    - complementa: ftm_com_t2
+      item: artefato
+      texto: Horas em comum entre os fusos, antes de definir os papéis
+      motivo: Sem horas em comum, toda dúvida custa um dia.
+      fontes: [tec_follow_the_sun]
+    - complementa: ftm_int_t2
+      item: artefato
+      texto: O que se resolve por escrito e o rodízio de horário das reuniões
+      motivo: A reunião no horário de um é a madrugada do outro.
+      fontes: [tec_handoff_de_turno]

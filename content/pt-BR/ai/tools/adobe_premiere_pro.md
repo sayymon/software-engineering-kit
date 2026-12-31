@@ -29,7 +29,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -118,7 +118,7 @@ Editor de vídeo profissional da [[adobe|Adobe]], com recursos de IA.
 ## Compatibilidade e Plataformas
 - **Plataformas:** windows, macos
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Exportação em alta resolução e recursos de IA variam por plano

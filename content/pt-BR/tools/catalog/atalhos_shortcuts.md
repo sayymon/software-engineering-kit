@@ -22,7 +22,7 @@ plataformas:
 linguagens:
   - agnostica
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -60,7 +60,7 @@ Aplicativo da [[apple|Apple]] para automatizar tarefas com blocos visuais no iPh
 ## Compatibilidade e Plataformas
 - **Plataformas:** ios, macos
 - **Linguagens:** agnostica
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - Disponível somente no iOS e iPadOS, confira a versão mínima do sistema na App Store

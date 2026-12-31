@@ -3,7 +3,6 @@ id: tech_lead_manager
 tipo: cargo
 nome: Tech lead manager (TLM)
 descricao: Acumula liderança técnica e gestão de pessoas de um time pequeno.
-publico: false
 trilha: gestao_de_engenharia
 nomesDeMercado:
 - Líder técnico com gestão de pessoas

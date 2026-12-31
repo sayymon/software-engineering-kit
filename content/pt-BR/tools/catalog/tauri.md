@@ -28,7 +28,7 @@ linguagens:
   - javascript
   - typescript
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -66,7 +66,7 @@ Apps multiplataforma leves e seguros com interface web renderizada no WebView na
 ## Compatibilidade e Plataformas
 - **Plataformas:** windows, macos, linux, android, ios, desktop
 - **Linguagens:** rust, javascript, typescript
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - interface renderizada no WebView nativo do sistema: o comportamento visual varia entre Windows, macOS e Linux

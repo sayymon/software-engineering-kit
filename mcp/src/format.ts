@@ -189,7 +189,7 @@ export const GuideSchema = z
           .strict(),
       ),
     ),
-    /** Company sizes each tool declares it fits (`porte` of the tool note: pessoa-fisica, pequena, media, grande). */
+    /** Company sizes each tool declares it fits (`porte` of the tool note: freelance, pequena, media, grande). */
     toolSizes: z.record(Id, Ids),
     /** Weights of the build, buy or subscribe decision, per goal (`decisor.yaml`). */
     decision: z.object({ criteria: Ids, weights: z.record(Id, z.record(Id, z.number())) }).strict(),

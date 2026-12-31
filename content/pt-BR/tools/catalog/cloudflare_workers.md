@@ -25,7 +25,7 @@ linguagens:
   - rust
   - python
 porte:
-  - pessoa-fisica
+  - freelance
   - pequena
   - media
   - grande
@@ -62,7 +62,7 @@ Funções na borda da [[cloudflare|Cloudflare]] com plano gratuito generoso.
 ## Compatibilidade e Plataformas
 - **Plataformas:** cloud, cli, api
 - **Linguagens:** javascript, typescript, rust, python
-- **Porte:** pessoa-fisica, pequena, media, grande
+- **Porte:** freelance, pequena, media, grande
 - **Segmentos:** geral
 ## Restrições e Especificações
 - sem restrições relevantes registradas

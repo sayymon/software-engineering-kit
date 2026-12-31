@@ -3,7 +3,6 @@ id: product_designer
 tipo: cargo
 nome: Product designer
 descricao: Desenha jornadas e interfaces, valida com usuários e colabora com PM e engenharia.
-publico: false
 trilha: design
 nomesDeMercado:
 - Designer de produto

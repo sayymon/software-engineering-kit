@@ -34,6 +34,7 @@ const I18N = JSON.stringify({
   'flow.sub.contagem.um': '1 subtarefa',
 });
 const original = PERSPECTIVAS.mermaid as Renderizador;
+delete PERSPECTIVAS['3d']; // these tests draw with a stand-in: without the 3D the flow opens on it
 let estados: EstadoDiagrama[];
 let controlador: ControladorDaIlha;
 

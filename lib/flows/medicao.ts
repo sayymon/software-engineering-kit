@@ -12,7 +12,7 @@ export type MedicaoDemanda = {
   nos: number;
   tarefas: number;
   gates: number;
-  tarefasPublicas: number;
+  tarefasPublicadas: number;
   /** Tasks whose playbook has a `resumo`, and those whose `resumo` starts with "Objetivo:". */
   comResumo: number;
   comObjetivo: number;
@@ -61,6 +61,7 @@ export function medirFluxos(doc: GuideDoc): MedicaoDemanda[] {
   const nos = lista(doc.decisoes) as GuideDoc[];
 
   const porDemanda = new Map<string, GuideDoc[]>();
+  const publicadas = new Set((lista(doc.demandas) as GuideDoc[]).filter((d) => d.status === 'publicado').map((d) => d.id));
   for (const d of lista(doc.demandas) as Array<{ id: string }>) porDemanda.set(d.id, []);
   for (const n of nos) {
     const d = demandaDaRaia.get(n.raia);
@@ -73,7 +74,7 @@ export function medirFluxos(doc: GuideDoc): MedicaoDemanda[] {
       nos: doDemanda.length,
       tarefas: 0,
       gates: 0,
-      tarefasPublicas: 0,
+      tarefasPublicadas: 0,
       comResumo: 0,
       comObjetivo: 0,
       comFazer: 0,
@@ -119,7 +120,7 @@ export function medirFluxos(doc: GuideDoc): MedicaoDemanda[] {
       }
       if (n.tipo !== 'tarefa') continue;
       m.tarefas++;
-      if (n.publico) m.tarefasPublicas++;
+      if (publicadas.has(demanda)) m.tarefasPublicadas++; // a task has the editorial state of its demand
       const subs = lista(n.subtarefas) as GuideDoc[];
       m.subtarefas += subs.length;
       if (subs.length) m.tarefasComSubtarefas++;
@@ -165,4 +166,44 @@ export function somarMedicao(linhas: MedicaoDemanda[]): MedicaoDemanda {
     (total[k] as number) = linhas.reduce((s, l) => s + (l[k] as number), 0);
   }
   return total;
+}
+
+/** A step that hands work over to another demand only in its text, with no `ligacoes` (spec lacunas-por-papel, area of scale, E7). */
+export type PassagemSemLigacao = { no: string; texto: string; destino: string };
+
+const DESTINOS_NO_TEXTO: Array<[string, RegExp]> = [
+  ['feature', /\b(demanda de feature|como feature|abrir feature)\b/iu],
+  ['divida_tecnica', /\b(abrir|registrar|encaminhar|vincular)\b[^.;]*(?<!\p{L})dívida técnica(?!\p{L})/iu],
+  ['incidente', /\babrir o incidente\b|\bfluxo de incidente\b/iu],
+  ['bug', /\babrir o bug\b|\bcomo bug\b/iu],
+];
+
+/** Only labels and conditions count. The step passes when it, the step before or the step after links to the demand it names. */
+export function passagensSemLigacao(doc: GuideDoc): PassagemSemLigacao[] {
+  type No = {
+    id: string;
+    raia?: string;
+    rotulo?: string;
+    condicao?: string;
+    proximo?: Array<{ para: string; condicao?: string }>;
+    subtarefas?: Array<{ rotulo?: string }>;
+    ligacoes?: Array<{ demanda_destino: string }>;
+  };
+  const nos = (doc.decisoes ?? []) as No[];
+  const demandaDaRaia = new Map(((doc.raias ?? []) as Array<{ id: string; demanda: string }>).map((r) => [r.id, r.demanda]));
+  const liga = (n: No | undefined, destino: string): boolean => !!n?.ligacoes?.some((l) => l.demanda_destino === destino);
+  const porId = new Map(nos.map((n) => [n.id, n]));
+  const antes = new Map<string, No[]>();
+  for (const n of nos) for (const p of n.proximo ?? []) antes.set(p.para, [...(antes.get(p.para) ?? []), n]);
+  return nos.flatMap((n) => {
+    const textos = [n.rotulo, n.condicao, ...(n.proximo ?? []).map((p) => p.condicao), ...(n.subtarefas ?? []).map((s) => s.rotulo)].filter(
+      (t): t is string => !!t,
+    );
+    const vizinhos = [n, ...(n.proximo ?? []).map((p) => porId.get(p.para)), ...(antes.get(n.id) ?? [])];
+    return DESTINOS_NO_TEXTO.flatMap(([destino, padrao]) => {
+      if (demandaDaRaia.get(n.raia ?? '') === destino) return [];
+      const texto = textos.find((t) => padrao.test(t));
+      return texto && !vizinhos.some((v) => liga(v, destino)) ? [{ no: n.id, texto, destino }] : [];
+    });
+  });
 }

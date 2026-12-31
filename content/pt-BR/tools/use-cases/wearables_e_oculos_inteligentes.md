@@ -20,7 +20,7 @@ criteriosDesempate:
   - lock-in
 criterioPadrao: privacidade-de-dados
 porte:
-  - pessoa-fisica
+  - freelance
 segmentos:
   - saude
   - geral

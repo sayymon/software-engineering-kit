@@ -46,13 +46,24 @@ const respostaDe = (l: Leitura, gate: string, para: string): string =>
 export function textoDoConflito(l: Leitura, c: Conflito): string {
   const [primeira = '', ...resto] = c.opcoes;
   // Without a rule the team decides, whatever the kind of meeting.
-  const chave = c.regra === undefined ? 'corte' : c.tipo;
+  const chave = c.regra === undefined ? 'corte' : c.tipo === 'corte' ? 'corte.regra' : c.tipo;
   return l.t(`flow.conflito.${chave}`, {
     opcoes: nomesDasOpcoes(l, c.opcoes),
     primeira: nomesDasOpcoes(l, [primeira]),
     resto: nomesDasOpcoes(l, resto),
   });
 }
+
+/** The meeting in words. When a rule of the guide settles a cut, its text follows. */
+function linhaDoConflito(l: Leitura, c: Conflito): HTMLElement {
+  const p = el(l.doc, 'p', 'mudancas__conflito', textoDoConflito(l, c));
+  p.dataset.conflito = c.tipo;
+  const regra = c.tipo === 'corte' ? l.dados.regras.find((r) => r.id === c.regra) : undefined;
+  if (regra) p.append(' ', doGuia(l, el(l.doc, 'span', undefined, `${regra.texto}.`)));
+  return p;
+}
+
+const encontros = (l: Leitura, id: string): HTMLElement[] => l.com.resultado.conflitos.filter((c) => c.passo === id).map((c) => linhaDoConflito(l, c));
 
 function porque(l: Leitura, origens: readonly string[], motivo?: string): HTMLElement {
   const p = el(l.doc, 'p', 'mudancas__porque muted');
@@ -86,7 +97,7 @@ function queSairam(l: Leitura, ids: readonly string[]): HTMLElement[] {
     nomes.append(
       ...g.ids.map((id) => {
         const item = el(l.doc, 'li');
-        item.append(verNoFluxo(l, id));
+        item.append(verNoFluxo(l, id), ...encontros(l, id));
         return item;
       }),
     );
@@ -110,11 +121,7 @@ function doPasso(l: Leitura, id: string): HTMLElement[] {
   }
   for (const item of [...(r.complementos.get(id) ?? []), ...(r.mudancas.get(id) ?? [])])
     linhas.push(doGuia(l, el(l.doc, 'p', undefined, textoDoItem(l, item))), porque(l, item.origens, item.motivo));
-  for (const c of r.conflitos.filter((x) => x.passo === id)) {
-    const p = el(l.doc, 'p', 'mudancas__conflito', textoDoConflito(l, c));
-    p.dataset.conflito = c.tipo;
-    linhas.push(p);
-  }
+  linhas.push(...encontros(l, id));
   return linhas;
 }
 
@@ -173,6 +180,7 @@ export function mudancasDoPasso(l: Leitura, id: string): HTMLElement[] | undefin
     return [
       el(l.doc, 'p', 'mudancas__conflito', l.t('flow.variantes.fora.por', { opcoes: nomesDasOpcoes(l, origens) })),
       ...razoes.map((z) => porque(l, z.origens, z.motivo)),
+      ...encontros(l, id),
     ];
   }
   const grupos = new Map<string, HTMLElement[]>();
@@ -202,10 +210,6 @@ export function mudancasDoPasso(l: Leitura, id: string): HTMLElement[] | undefin
     ul.append(...itens);
     return [h, ul];
   });
-  for (const c of r.conflitos.filter((x) => x.passo === id)) {
-    const p = el(l.doc, 'p', 'mudancas__conflito', textoDoConflito(l, c));
-    p.dataset.conflito = c.tipo;
-    blocos.push(p);
-  }
+  blocos.push(...encontros(l, id));
   return blocos.length ? blocos : undefined;
 }

@@ -28,6 +28,11 @@ const t = ctx.t;
       <button type="submit">{t('search.button')}</button>
     </form>
     <p id="search-status" class="muted" role="status" aria-live="polite"></p>
+    <section id="search-definicao" class="search-definicao" aria-labelledby="search-definicao-titulo" hidden>
+      <h2 id="search-definicao-titulo">{t('search.definicao')}</h2>
+      <p><a></a> <span class="muted"></span></p>
+      <p></p>
+    </section>
     <ol id="search-results" class="search-results"></ol>
     <noscript><p class="banner">{t('search.noscript')}</p></noscript>
   </div>

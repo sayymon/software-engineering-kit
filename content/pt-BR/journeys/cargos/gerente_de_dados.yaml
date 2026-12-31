@@ -3,7 +3,6 @@ id: gerente_de_dados
 tipo: cargo
 nome: Gerente de dados
 descricao: Lidera times de engenharia de dados, de análise ou de ciência de dados.
-publico: false
 trilha: dados
 nomesDeMercado:
 - Gerente de dados
