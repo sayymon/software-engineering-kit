@@ -511,8 +511,9 @@ const DESENHOS = {
       c.arc(128, 128, 76, 0, 7);
       c.fill();
       texto(c, '{ }', 74, 150, 66, '#fff3df', MONO, 700);
-      texto(c, 'Leia', 32, 270, 46, '#5a2b1d', TEXTO, 800);
-      texto(c, 'o código', 32, 318, 40, '#5a2b1d', TEXTO, 800);
+      texto(c, 'Leia', 32, 252, 44, '#5a2b1d', TEXTO, 800);
+      texto(c, 'o código', 32, 294, 40, '#5a2b1d', TEXTO, 800);
+      texto(c, '★ GitHub', 32, 338, 32, '#c23a25', TEXTO, 800);
     },
   },
   cidade: {

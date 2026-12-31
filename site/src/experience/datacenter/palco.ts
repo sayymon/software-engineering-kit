@@ -380,6 +380,7 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
         bot: t('dc.ui.assistente'),
         recepcao: t('dc.ui.recepcao'),
         campainha: t('dc.ui.campainha'),
+        cartaz: t('dc.ui.cartaz'),
         painel: t('dc.ui.saude.titulo'),
         guarda: t('dc.ui.guarda'),
         voltar: t('dc.ui.sair'),
@@ -397,7 +398,10 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
           if (tipo === 'bot') void abrirAssistente();
           else if (tipo === 'campainha') tocarSino();
           else if (tipo === 'painel') abrirSaude();
-          else if (tipo === 'segredo') abrirPassagem();
+          else if (id === 'cartaz') {
+            dizer(t('dc.ui.estrela'), 'feliz');
+            open(host.dataset.repo, '_blank', 'noopener');
+          } else if (tipo === 'segredo') abrirPassagem();
           else if (tipo === 'saida') irPelaCena({});
           else if (tipo === 'inicio') location.assign(paginaInicial);
           else if (tipo === 'porta') irPelaCena({ sala: id as SalaId });

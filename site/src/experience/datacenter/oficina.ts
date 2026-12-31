@@ -264,7 +264,7 @@ export class Oficina {
       if (chave === 'chao') malha.renderOrder = 1;
       if (chave === 'vidro' || chave === 'feixe') malha.renderOrder = 2;
       malha.userData.chao = chave === 'chao';
-      malha.userData.segredo = chave === 'cerebro' || chave === 'rede';
+      malha.userData.segredo = /^(cerebro|rede|cartaz)$/.test(chave) && chave;
       malha.userData.passa = chave === 'chao' || chave === 'vidro' || chave === 'feixe';
       grupo.add(malha);
     }

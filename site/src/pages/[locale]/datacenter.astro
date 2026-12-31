@@ -5,6 +5,7 @@
 import '../../experience/datacenter/styles.css';
 import Base from '../../layouts/Base.astro';
 import { buildLocales, ctxFor, siteIndex } from '../../common/kit';
+import { REPO } from '../../common/repo';
 import { messages } from '../../common/i18n';
 import { DATACENTER_SLUG } from '../../common/render/routes';
 import { renderDatacenter } from '../../experience/render/datacenter';
@@ -19,7 +20,7 @@ const DO_INICIO = ['site.title', 'site.tagline', 'home.lede', 'home.search.place
 const textos = Object.fromEntries(Object.entries(messages[locale]).filter(([k]) => k.startsWith('dc.ui.') || k.startsWith('tipo.') || DO_INICIO.includes(k)));
 ---
 <Base locale={locale} title={t('dc.titulo')} slug={DATACENTER_SLUG} base={ctx.base} description={t('dc.lede')} layer="site" tipo="datacenter" area="catalog">
-  <div class="dc" data-island="datacenter" data-base={ctx.base} data-locale={locale}>
+  <div class="dc" data-island="datacenter" data-base={ctx.base} data-locale={locale} data-repo={REPO}>
     <header class="entity-head">
       <h1>{t('dc.titulo')}</h1>
       <p class="lede">{t('dc.lede')}</p>

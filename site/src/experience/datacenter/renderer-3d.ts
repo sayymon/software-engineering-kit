@@ -252,7 +252,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
   const clarear = (dura = 0.45): Passo => ({ dura, faz: (k) => veuEm(1 - k), fim: () => veuEm(0) });
 
   /** Walk by the points. The person looks where they go, and at the end turns to what the stop shows. */
-  function andar(pontos: () => readonly Ponto[], fim: Olhar, opcoes: { ritmo?: number; seguir?: boolean; robo?: boolean } = {}): Passo {
+  function andar(pontos: () => readonly Ponto[], fim: Olhar, opcoes: { ritmo?: number; seguir?: boolean; robo?: boolean; calma?: boolean } = {}): Passo {
     let de: Olhar;
     let curva: CatmullRomCurve3 | undefined;
     const p: Passo = {
@@ -263,7 +263,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
         for (const { x, z } of [...pontos(), fim]) if (v.at(-1)!.distanceTo(new Vector3(x, 0, z)) > 0.15) v.push(new Vector3(x, 0, z));
         curva = v.length > 1 ? new CatmullRomCurve3(v, false, 'centripetal') : undefined;
         const m = curva?.getLength() ?? 0;
-        p.dura = opcoes.ritmo ? Math.max(1, m / opcoes.ritmo) : Math.min(4.4, 0.8 + m * 0.16);
+        p.dura = opcoes.ritmo ? Math.max(1, m / opcoes.ritmo) : Math.min(4.4, 0.8 + m * 0.16) * (opcoes.calma ? 1.9 : 1);
         robo.apontar(!!opcoes.robo && m > 3);
       },
       faz(k) {
@@ -313,7 +313,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     let f: Object3D | undefined;
     let x = 0;
     return {
-      dura: 0.6,
+      dura: 1,
       comeca() {
         f = qual();
         x = f?.position.x ?? 0;
@@ -354,12 +354,12 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
               ]
             : caminhoAtePorta(i).slice(1),
         parada,
-        { seguir: true, robo: true },
+        { seguir: true, robo: true, calma: true },
       ),
     );
     correr(abrirPorta(() => predio?.portas.get(e.sala)?.folha));
     const dentro = { ...parada, x: porta.x - porta.lado * 0.2 };
-    const passa = andar(() => [], dentro);
+    const passa = andar(() => [], dentro, { calma: true });
     const faz = passa.faz!;
     passa.faz = (k) => {
       faz(k);
@@ -838,7 +838,8 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     if (rede && rede.distance < longe) {
       const partes = lugar!.grupo.children.filter((x) => x.name !== 'espelho' && !lugar!.alvos.includes(x as Mesh));
       const primeiro = raio.intersectObjects(partes).find((t) => !t.object.userData.passa);
-      if (primeiro?.object.userData.segredo) vale(rede.distance, { tipo: 'segredo', id: '', nome: '' });
+      const qual = primeiro?.object.userData.segredo;
+      if (qual) vale(rede.distance, { tipo: 'segredo', id: qual, nome: qual === 'cartaz' ? saida.cartaz : '' });
     }
     const pagina = predio && raio.intersectObject(predio.avesso.alvo)[0];
     if (pagina) vale(pagina.distance, { tipo: 'inicio', id: '', nome: saida.inicio.nome });

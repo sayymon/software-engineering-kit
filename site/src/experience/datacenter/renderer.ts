@@ -56,6 +56,8 @@ export interface Saida {
   recepcao: string;
   campainha: string;
   painel: string;
+  /** Poster on the walls, that leads to the repository. */
+  cartaz: string;
   /** Name of the security bot: the first letters go on its badge. */
   guarda: string;
   voltar: string;

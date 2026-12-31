@@ -43,11 +43,11 @@ Cada categoria com itens fica em uma única sala. A divisão abaixo foi conferid
 | Armazenamento | Gavetas de HDs | Bancos, cache, dados analíticos, vetores e objetos | 22 |
 | Redes e comunicação | Switches, cabos e antenas | Gateways, mensageria, CDN, DNS e comunicação de equipe | 10 |
 | Nuvem | Plataforma suspensa com contêineres | Nuvem pública, PaaS, contêineres, infraestrutura como código e CI/CD | 10 |
-| Cofre | Porta-forte e câmeras | Segurança, segredos, identidade e privacidade | 15 |
+| Segurança | Porta-forte e câmeras | Segurança, segredos, identidade e privacidade | 15 |
 | Estúdio | Câmeras, mesa de som e telas | Criação de imagem, vídeo, áudio e 3D | 9 |
 | Bancada | Celulares, notebooks e relógios | Aplicativos por dispositivo e dispositivos inteligentes | 16 |
 
-Cofre, Estúdio e Bancada não estavam na ideia original. O dono as aprovou (decisão 2) porque 40 categorias não cabiam nos temas citados.
+Segurança (antes Cofre), Estúdio e Bancada não estavam na ideia original. O dono as aprovou (decisão 2) porque 40 categorias não cabiam nos temas citados.
 
 ## Requisitos
 
@@ -145,6 +145,8 @@ Cofre, Estúdio e Bancada não estavam na ideia original. O dono as aprovou (dec
 12. **Visita guiada, campainha e segurança** (2026-12-31). A visita guiada sai dos controles da cena e fica no painel do SEK AI Bot, ao lado de "Sobre mim", em qualquer página; durante a visita, a cena mostra "Parar a visita". A campainha do balcão pergunta se a pessoa quer a visita, que só começa com o sim. Com mais de três toques o SEK Bot fica vermelho de raiva e um robô segurança leva a pessoa para fora, pela página inicial. Pausa e tela cheia são ícones com nome acessível.
 
 13. **Painel de saúde dos provedores** (2026-12-31). O painel da esquerda da recepção e o do fundo da Sala de Servidores abrem a mesma experiência: a pessoa caminha até a tela, que mostra a saúde dos provedores de nuvem e dos serviços do catálogo, no espírito do Downdetector, e as ferramentas de monitoramento do catálogo, com filtro. Os dados são os das páginas oficiais de status, lidos pelo navegador só quando o painel abre. Provedor que não permite a leitura, como a Azure, mostra o link oficial, sem estado estimado. O botão "Saúde dos provedores" abre o painel também na lista.
+
+14. **Sala Segurança, caminhada mais calma e cartaz do código** (2026-12-31). A sala Cofre passa a se chamar Segurança; o id `cofre` continua nos endereços, para não quebrar links. A caminhada até a porta e a entrada na sala ficam quase duas vezes mais lentas. O cartaz "Leia o código" abre o repositório no GitHub em outra aba, com o convite para deixar uma estrela.
 
 ## O que o protótipo mostrou (2026-12-30)
 

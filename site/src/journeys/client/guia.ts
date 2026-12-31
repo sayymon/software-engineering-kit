@@ -4,11 +4,11 @@ import { ASSUNTOS, type AssuntoDaCategoria, type ItemDoGuia } from '@lib/common/
 import { type Estado, type Parte, responder } from '@lib/common/guia/conversa';
 import type { Intencao } from '@lib/common/guia/entender';
 import { BOTOES, paginaDe, relacionados, TODOS_OS_BOTOES } from '@lib/common/guia/pagina';
+import { REPO } from '../../common/repo';
 import { menosMovimento } from '../../common/scripts/movimento';
 import { el } from './dom';
 import { type Entrada, guardarMemoria, lerMemoria, ligarModelo, modeloLigado } from './guia-memoria';
 
-const REPO = 'https://github.com/sayymon/software-engineering-kit';
 /** Pages of the kit about what the bot uses. */
 const CONCEITOS = [
   ['empresa', 'ai/companies/hugging_face_inc'],

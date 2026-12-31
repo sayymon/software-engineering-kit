@@ -131,7 +131,7 @@ test('sem JavaScript, a página lista todas as salas e racks com links', async (
   const page = await (await browser.newContext({ javaScriptEnabled: false, baseURL: test.info().project.use.baseURL })).newPage();
   await page.goto(URL_PT);
   await expect(page.locator('.dc-sala:visible')).toHaveCount(11);
-  await page.getByRole('link', { name: 'Cofre', exact: true }).click();
+  await page.getByRole('link', { name: 'Segurança', exact: true }).click();
   await expect(page).toHaveURL(/#sala=cofre$/);
   await page.locator('[data-rack="banco_relacional"] a').click();
   await expect(page.locator('h1')).toHaveText('Banco relacional');
@@ -310,6 +310,20 @@ test.describe('cena 3D', () => {
       await expect(saude(page)).toBeHidden();
       await expect(page.locator('#dc-fala')).toBeVisible();
     });
+
+  test('o cartaz "Leia o código" abre o repositório em outra aba', async ({ page, context }) => {
+    await context.route('https://github.com/**', (r) => r.fulfill({ body: 'ok' }));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`${URL_PT}#sala=servidores`);
+    await comCena(page);
+    await expect.poll(() => desenhos(page)).toBeGreaterThan(10);
+    const aba = context.waitForEvent('page');
+    // Beside the door, seen by who turns to it.
+    for (let i = 0; i < 3; i++) await page.locator('#dc-direita').click();
+    await clicarEm(page, 'segredo', faixa(0.05, 0.95, 0.03), faixa(0.2, 0.6, 0.04));
+    expect((await aba).url()).toBe('https://github.com/sayymon/software-engineering-kit');
+    await expect(page.locator('#dc-linha')).toContainText('estrela no GitHub');
+  });
 
   test('um toque na campainha pergunta da visita guiada e só começa com o sim', async ({ page }) => {
     await page.goto(URL_PT);
