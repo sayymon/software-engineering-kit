@@ -72,7 +72,7 @@ async function rodarCaso(client: Anthropic, o: Opcoes, ferramentas: Anthropic.Be
   });
   const fallback = (resposta.usage.iterations ?? []).some((it) => it.type === 'fallback_message');
   if (resposta.stop_reason === 'refusal') {
-    return { id: caso.id, pedido: caso.pedido, esperado: caso.ferramenta, chamada: null, nota: 'errado', motivo: `recusa (${resposta.stop_details?.category ?? 'sem categoria'})`, fallback, uso: resposta.usage };
+    return { id: caso.id, pedido: caso.pedido, esperado: caso.ferramenta, chamada: null, nota: 'errado', motivo: `recusa (${(resposta.stop_details?.type === 'refusal' ? resposta.stop_details.category : null) ?? 'sem categoria'})`, fallback, uso: resposta.usage };
   }
   const uso = resposta.content.find((b): b is Anthropic.Beta.BetaToolUseBlock => b.type === 'tool_use');
   const chamada: Chamada = uso ? { nome: uso.name, args: (uso.input ?? {}) as Record<string, unknown> } : null;

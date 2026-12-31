@@ -86,7 +86,7 @@
     "jsdom": "31.3.0",
     "mermaid": "12.4.1",
     "tsx": "^4.23.16",
-    "typescript": "^7.1.2",
+    "typescript": "~7.0.2",
     "vitest": "^5.1.2"
   },
   "overrides": {
