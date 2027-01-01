@@ -54,7 +54,9 @@ test('Comece por aqui está nos mapas e todos os links da página existem', asyn
   await expect(page.locator('h1')).toHaveText('Comece por aqui');
   const links = await page.locator('main a[href^="/pt-BR/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''));
   expect(links.length).toBeGreaterThan(10);
-  await expect(page.locator('main a[href*="/issues/"]')).toHaveCount(2);
+  // Every topic has its note now, so nothing on the page points to a gap in the issue tracker.
+  await expect(page.locator('main a[href*="/issues/"]')).toHaveCount(0);
+  await expect(page.locator('main a[href="/pt-BR/journeys/jornada_primeiros_passos/"]')).toHaveCount(2);
   for (const href of links) expect((await request.get(href)).status(), href).toBe(200);
 });
 

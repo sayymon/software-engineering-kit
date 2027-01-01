@@ -424,7 +424,7 @@ export function renderEntity(ctx: Ctx, page: Page, notas: Notas): Rendered {
   const texto = html`${meio.html}${!soCorpo && anchored(ctx, page, notas.tipos)}${prose}`;
   // The same HTML, escaped by the renderer: ligarNoHtml only wraps words of the text in links to the glossary.
   const comTermos = ctx.ligador ? raw(ligarNoHtml(texto.__html, ctx.ligador, new Set([page.id])), 'markdown') : texto;
-  const corpo = html`<div class="entity-body">${comTermos}${notas.depoisDoTexto?.map((secao) => secao(ctx, page))}${fontes(ctx, page.entity.data)}${skills(ctx, page)}${estrategia?.depoisDasSkills?.(ctx, page)}${inbound(ctx, page)}${notas.secoesFinais.map((secao) => secao(ctx, page))}</div>`;
+  const corpo = html`<div class="entity-body">${comTermos}${!soCorpo && notas.depoisDoTexto?.map((secao) => secao(ctx, page))}${fontes(ctx, page.entity.data)}${skills(ctx, page)}${estrategia?.depoisDasSkills?.(ctx, page)}${inbound(ctx, page)}${notas.secoesFinais.map((secao) => secao(ctx, page))}</div>`;
   const pagina = html`${head(ctx, page, estrategia)}${corpo}${!soCorpo && indiceDaNota(ctx, corpo)}`;
   return { html: pagina.__html, diagrams, flow: meio.flow ?? false };
 }
