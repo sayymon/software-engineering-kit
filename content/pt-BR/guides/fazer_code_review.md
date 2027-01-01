@@ -9,17 +9,33 @@ quando_usar:
   - Uma mudança de código precisa de uma segunda visão antes de entrar na base principal.
   - O tempo de espera ou a qualidade das revisões do time estão irregulares.
 quando_evitar:
-  - Quando a mudança é de baixo risco e já passa em checagens automáticas que o time aceitou como suficientes.
+  - Quando a mudança é mecânica, feita por automação, e o time combinou por escrito que as checagens bastam. Nas demais, pequena ou não, outra pessoa lê.
 fonte_ids:
+  - eng_practices_velocidade
+  - eng_practices_mudanca_pequena
   - google_eng_practices_review
+  - google_padrao_da_revisao
+  - google_comentarios_da_revisao
 fontes:
   - id: google_eng_practices_review
     tipo: artigo
     titulo: Code Review Developer Guide (Google Engineering Practices)
     link: https://google.github.io/eng-practices/review/
     status_revisao: revisada
-    proxima_revisao: 2027-11-23
-status: rascunho
+    proxima_revisao: 2028-01-01
+  - id: google_padrao_da_revisao
+    tipo: artigo
+    titulo: "The Standard of Code Review (Google Engineering Practices)"
+    link: https://google.github.io/eng-practices/review/reviewer/standard.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: google_comentarios_da_revisao
+    tipo: artigo
+    titulo: "How to write code review comments (Google Engineering Practices)"
+    link: https://google.github.io/eng-practices/review/reviewer/comments.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+status: publicado
 raias:
   - id: rev_orq
     nome: Orquestração da revisão
@@ -393,14 +409,50 @@ variacoes:
   - revisao-qualidade-padroes
   - cicd-revisao-pr
 certificacoes: []
-dataVerificacao: 2026-11-23
+dataVerificacao: 2027-01-01
 tags:
   - guia-pratico
 ---
 # Como fazer code review
 
 ## Se é a primeira vez
-Trabalhando só, abra um pull request no próprio repositório e revise no dia seguinte, como se fosse de outra pessoa: entendo o porquê? há teste? algo pode ser removido? Com outra pessoa, comece por perguntas, não por ordens. Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
+**Code review** é outra pessoa ler a sua mudança antes de ela entrar no projeto. Ao final você sabe pedir e dar uma revisão útil. Reserve meia hora.
+
+**Para pedir**
+1. Deixe a mudança pequena e com um assunto só.
+2. Leia a própria mudança primeiro, na tela do pull request. Você acha metade dos problemas.
+3. Escreva o que mudou, por quê e como testar.
+
+**Para revisar**, responda nesta ordem:
+1. Entendi o motivo? Se não, pergunte antes de ler o resto.
+2. A ideia faz sentido aqui?
+3. O que acontece com lista vazia, valor negativo e erro?
+4. Há teste, e ele falharia sem a mudança?
+5. Entendo os nomes sem perguntar ao autor?
+
+**Escreva sobre o código, nunca sobre a pessoa**, e diga o porquê:
+
+| Em vez de | Escreva |
+|---|---|
+| "Por que você fez isso assim?" | "Com a lista vazia, esta linha falha. Que tal devolver zero nesse caso?" |
+| "Está confuso." | "Levei um tempo para ver que `x` é o total. `totalComFrete` deixaria claro." |
+| "Errado." | "Bloqueia: sem conferir o dono, uma pessoa vê o pedido de outra." |
+
+Diga o que **bloqueia** e o que é só **sugestão**. Elogie o que aprendeu.
+
+**Deu certo se** quem recebeu sabe o que fazer com cada comentário.
+
+**Quem está começando pode revisar.** Perguntar "não entendi esta parte" mostra onde o código precisa melhorar. Trabalhando só, revise no dia seguinte, como se fosse de outra pessoa.
+
+Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
+
+## Para quem já tem experiência
+- **O critério é melhorar, e não ser perfeito.** Aprove quando a mudança deixa o sistema melhor do que estava, mesmo que você fizesse diferente.
+- **Responda em até um dia útil.** Revisão lenta empurra o time a juntar tudo em mudanças grandes.
+- **Mudança grande demais:** peça para dividir antes de ler linha por linha.
+- **Aponte o problema e deixe a solução com quem escreveu**, quando houver tempo. A pessoa aprende e conhece melhor o contexto.
+- **Peça código mais simples**, e não uma explicação no comentário. Quem ler depois não verá a conversa.
+- **Revisão automática ajuda e não aprova.** Intenção e risco continuam com uma pessoa, também quando um agente escreveu o código.
 
 ## Relacionamentos
 - **Hub:** [[hub_guides|Mapa de Guias Práticos]], [[hub_stacks|Mapa de Stacks de Engenharia]], [[hub_tools|Mapa de Ferramentas de Engenharia]] e [[hub_patterns|Mapa de Padrões de Engenharia]]

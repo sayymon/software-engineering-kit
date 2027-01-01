@@ -11,12 +11,13 @@ import { loadContent } from '@lib/kit';
 import { SITE_LAYERS, SiteIndex, readData } from '@lib/kit';
 import { areaDeRota, siteRoutes } from '../../site/src/common/render/routes';
 import { renderJourneys, renderTrilha } from '../../site/src/journeys';
-import { secoesDaNota } from '../../site/src/common/render/entity';
+import { secoesDaNota, separarAbertura } from '../../site/src/common/render/entity';
 import { renderSection } from '../../site/src/common/render/layers';
 import { iaDoPapel } from '../../site/src/flows/render/papel';
 import { renderDemand } from '../../site/src/flows/render/flow';
 import { caminhoDaNota, lugaresNasJornadas } from '../../site/src/journeys/render/caminho';
 import { renderComece } from '../../site/src/common/render/comece';
+import { raw } from '../../site/src/common/render/html';
 import { NOTAS_JOURNEYS } from '../../site/src/journeys/render/notas';
 import type { Ctx } from '../../site/src/common/render/util';
 import { makeT } from '../../site/src/common/i18n';
@@ -539,5 +540,19 @@ describe('página Comece', () => {
     const links = [...renderComece(ctx).__html.matchAll(/href="\/[^/]+\/([^"#]+?)\/"/g)].map((m) => m[1] as string);
     expect(links.length).toBeGreaterThan(20);
     expect(links.filter((l) => !rotas.has(l) && l !== 'catalog')).toEqual([]);
+  });
+});
+
+describe('abertura dos guias (spec sessao-editorial, requisito 8)', () => {
+  it('separa o bloco de quem está começando do resto do texto', () => {
+    const prosa = raw('<div class="prose"><h2 id="se-e-a-primeira-vez">Se é a primeira vez</h2><p>a $& b</p><h2 id="x">Resto</h2></div>', 'markdown');
+    const [abertura, resto] = separarAbertura(prosa);
+    expect(abertura?.__html).toContain('<p>a $& b</p>');
+    expect(resto.__html).toBe('<div class="prose"><h2 id="x">Resto</h2></div>');
+  });
+
+  it('deixa como está a nota sem o bloco', () => {
+    const prosa = raw('<div class="prose"><h2 id="x">Resto</h2></div>', 'markdown');
+    expect(separarAbertura(prosa)).toEqual([null, prosa]);
   });
 });

@@ -14,6 +14,9 @@ fonte_ids:
   - rfc_6749_oauth2
   - aws_idempotent_retries
   - openapi_spec
+  - rfc_9700_oauth_seguranca
+  - aws_timeouts_jitter
+  - github_webhook_assinatura
 fontes:
   - id: rfc_6749_oauth2
     tipo: artigo
@@ -21,7 +24,25 @@ fontes:
     link: https://www.rfc-editor.org/rfc/rfc6749.html
     status_revisao: revisada
     proxima_revisao: 2027-11-23
-status: rascunho
+  - id: rfc_9700_oauth_seguranca
+    tipo: artigo
+    titulo: "RFC 9700: Best Current Practice for OAuth 2.0 Security (IETF)"
+    link: https://www.rfc-editor.org/rfc/rfc9700.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: aws_timeouts_jitter
+    tipo: artigo
+    titulo: "Timeouts, retries, and backoff with jitter (Amazon Builders Library)"
+    link: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: github_webhook_assinatura
+    tipo: artigo
+    titulo: "Validating webhook deliveries (GitHub Docs)"
+    link: https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+status: publicado
 raias:
   - id: itp_orq
     nome: Orquestração da integração
@@ -420,6 +441,7 @@ perguntasDecisao:
     eixo: time_maturidade
 objetivo: Entregar uma integração resiliente, segura e observável com o fornecedor, na abordagem (assinar, orquestrar ou construir) que melhor atende ao prazo, ao volume e ao controle dos dados.
 preRequisitos:
+  - "Entender métodos, códigos de resposta e repetição segura: [[http_e_rest|HTTP e REST]]."
   - Lista das trocas de dados necessárias, com origem, destino e frequência.
   - Acesso à documentação, ao ambiente de testes e aos termos do fornecedor.
   - Local seguro para guardar credenciais.
@@ -538,11 +560,51 @@ variacoes:
   - api-webhooks-recebimento
   - proc-integracao-saas
 certificacoes: []
-dataVerificacao: 2026-11-23
+dataVerificacao: 2027-01-01
 tags:
   - guia-pratico
 ---
 # Como integrar com uma API de terceiros
+
+## Se é a primeira vez
+Integrar é fazer o seu programa pedir algo a um serviço que **não é seu**: ele pode ficar lento, cair ou mudar. Ao final você tem uma chamada que sabe esperar, repetir e desistir. Reserve uma hora.
+
+1. **Leia a documentação do serviço** procurando quatro respostas: como me identifico, quantas chamadas posso fazer, como vêm os erros e se há ambiente de testes.
+2. **Faça uma chamada à mão**, com `curl`, e guarde a resposta. Ela vira o seu exemplo.
+3. **Escreva a chamada com limite de espera.** Salve em `busca.mjs`:
+
+```js
+export async function buscar(url, tentativas = 3) {
+  for (let i = 1; ; i++) {
+    try {
+      const resposta = await fetch(url, { signal: AbortSignal.timeout(3000) });
+      const passageiro = resposta.status === 429 || resposta.status >= 500;
+      if (!passageiro || i === tentativas) return resposta;
+    } catch (erro) {
+      if (i === tentativas) throw erro;
+    }
+    const espera = Math.random() * 200 * 2 ** i;
+    await new Promise((resolve) => setTimeout(resolve, espera));
+  }
+}
+```
+
+4. **Entenda cada decisão:** desiste depois de 3 segundos; repete só o que pode passar sozinho (429, erro do servidor, falha de rede); não repete um 404; espera cada vez mais, com um tanto de sorteio para não voltar junto com todo mundo.
+5. **Guarde a chave fora do código**, numa variável de ambiente. Veja [[proteger_codigo_dependencias_segredos|Como proteger código, dependências e segredos]].
+
+**Deu certo se**, com a rede desligada, o programa avisa o erro em poucos segundos em vez de ficar parado.
+
+**Cuidado:** este código serve para **ler**. Repetir um pagamento sem chave de idempotência pode cobrar duas vezes.
+
+Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
+
+## Para quem já tem experiência
+- **Repita em uma camada só.** Se cada camada repete por conta própria, a carga se multiplica justo quando o serviço já está mal.
+- **Chave de idempotência nasce na intenção**, e não na tentativa: gere uma vez, grave e reuse em todas as repetições.
+- **Evento recebido:** confira a assinatura sobre o corpo bruto, com comparação de tempo constante, antes de interpretar o conteúdo. Responda rápido e processe depois, contando com evento repetido e fora de ordem.
+- **OAuth:** siga a RFC 9700, que atualiza a RFC 6749. Ela proíbe o fluxo que recebe a senha da pessoa e exige PKCE de cliente público.
+- **Traduza na borda.** O formato do fornecedor não entra no seu modelo: [[anti_corruption_layer|Anti-Corruption Layer]].
+- Assuma que o contrato muda: teste contra a resposta gravada e confira de tempos em tempos contra o ambiente de testes deles.
 
 ## Relacionamentos
 - **Hub:** [[hub_guides|Mapa de Guias Práticos]], [[hub_stacks|Mapa de Stacks de Engenharia]], [[hub_tools|Mapa de Ferramentas de Engenharia]] e [[hub_patterns|Mapa de Padrões de Engenharia]]

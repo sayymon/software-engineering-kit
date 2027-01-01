@@ -5,6 +5,7 @@ demandas:
     descricao: "Um comportamento diferente do esperado: reproduzir, classificar, corrigir, validar a entrega e prevenir a repetição."
     sigla: bug
     desfecho_principal: bug_orq_e4
+    status: publicado
     # Sem isto o trajeto mais curto seria o do hotfix, que pula o ambiente de testes e a regressão.
     caminho_passa_por: [bug_tri_t7, bug_orq_c6]
     eixos_aceitos: [origem_do_defeito, modo_ia, camada, ia_produto]
@@ -403,7 +404,7 @@ decisoes:
     ligacoes:
     - demanda_destino: incidente
       para: inc_orq_s0
-      condicao: "vários clientes relatam o mesmo problema ao mesmo tempo (o time define quantos)"
+      condicao: "vários clientes relatam o mesmo problema ao mesmo tempo (o time define quantos), ou o relato indica perda de dados, dinheiro ou acesso indevido, mesmo sem reproduzir"
       tipo: aciona
       rotulo: "Relatos em volume abrem o incidente"
     estado:
@@ -914,7 +915,7 @@ decisoes:
     ligacoes:
     - demanda_destino: incidente
       para: inc_orq_s0
-      condicao: "pelo menos um critério: raio de impacto (quantos usuários, creators ou compras afetados), perda ou corrupção de dados, segurança ou compliance, dinheiro (pagamentos, repasses), degradação crescente ou sem contorno"
+      condicao: "pelo menos um critério: raio de impacto (quantas pessoas ou compras afetadas), perda ou corrupção de dados, segurança ou compliance, dinheiro (pagamentos, repasses), degradação crescente ou sem contorno"
       tipo: aciona
       rotulo: "Bug vira potencial incidente"
     entradas: [passos_de_reproducao, criterios_incidente, potencial_incidente, logs_do_bug, ambiente_do_bug]
@@ -2255,31 +2256,28 @@ playbooks:
     exemplo: "Chama a raia Reprodução; «Reproduzido» leva a «Triar e classificar o bug»; «Não reproduzido» leva a «Fechado sem reprodução (reabrir se reaparecer)». Por exemplo, Ambiente do bug: Versão 4.12.0, iPhone 13 com iOS 17, conta de teste comprador_recorrente_02, flag de cupom ligada, 14h32."
     resumo: 'Chama a raia Reprodução: reproduzir o problema relatado. O fluxo segue pelo retorno que a raia devolver.'
     fazer:
-    - 'Retornos possíveis: reproduzido, nao_reproduzido'
-    - Siga a saída que corresponde ao retorno da raia chamada
+    - 'Siga a saída que a raia devolver: «Reproduzido»; «Não reproduzido»'
   - id: pb_bug_orq_c2
     exemplo: "Chama a raia Triagem e classificação; «Hotfix» leva a «Corrigir a causa raiz»; «Backlog» leva a «Corrigir a causa raiz»; «Comportamento esperado» leva a «Esclarecido como comportamento esperado»; «Pedido de feature» leva a «Encaminhado ao fluxo de feature». Por exemplo, Card do hotfix: Branch hotfix/tela-branca-ios e ticket com escopo mínimo: só a validação do campo de cupom."
     resumo: 'Chama a raia Triagem e classificação: classificar o relato e priorizar a correção. O fluxo segue pelo retorno que a raia devolver.'
     fazer:
-    - 'Retornos possíveis: hotfix, backlog, comportamento_esperado, pedido_feature'
-    - Siga a saída que corresponde ao retorno da raia chamada
+    - 'Siga a saída que a raia devolver: «Hotfix»; «Backlog»; «Comportamento esperado»; «Pedido de feature»; «Duplicado»; «Reclassificar como segurança»'
   - id: pb_bug_orq_c3
     exemplo: "Chama a raia Correção; «Correção pronta com teste de regressão» leva a «É hotfix?». Por exemplo, Entrega integrada: PR de integração com os 3 PRs da onda 2 e os ajustes das pessoas."
     resumo: 'Chama a raia Correção: isolar a causa raiz e corrigir com teste de regressão. O fluxo segue pelo retorno que a raia devolver.'
     fazer:
-    - 'Retornos possíveis: correcao_pronta'
-    - Siga a saída que corresponde ao retorno da raia chamada
+    - 'Siga a saída que a raia devolver: «Correção pronta com teste de regressão»'
   - id: pb_bug_orq_c4
     exemplo: "Chama a raia Publicação em ambiente de testes; «Publicada no ambiente de testes» leva a «Testes regressivos do bug e das funcionalidades core»; «Falha na publicação» leva a «Corrigir a causa raiz». Por exemplo, Entrega integrada: PR de integração com os 3 PRs da onda 2 e os ajustes das pessoas."
     resumo: 'A correção sobe para um ambiente de testes pela mesma estratégia de versionamento das outras entregas, antes de qualquer teste integrado. Falha na publicação volta para a correção.'
     perguntas_chave: [pq_bug_orq_c4_1]
     fazer:
-    - 'Retornos possíveis: publicado, falha_na_publicacao'
+    - 'Siga a saída que a raia devolver: «Publicada no ambiente de testes»; «Falha na publicação»'
   - id: pb_bug_orq_c5
     resumo: 'Testes regressivos em duas frentes: o teste que reproduzia o defeito agora passa, e a suíte das funcionalidades core continua verde. Reprovação volta para a correção.'
     perguntas_chave: [pq_bug_orq_c5_1, pq_bug_orq_c5_2]
     fazer:
-    - 'Retornos possíveis: testes_aprovados, testes_reprovados'
+    - 'Siga a saída que a raia devolver: «Testes da feature aprovados»; «Testes reprovados depois de 3 tentativas»'
     evitar:
     - Rodar só o teste do bug e pular a suíte core
     exemplo: Teste do cupom expirado verde; 85 testes core verdes em 7 minutos.
@@ -2288,26 +2286,24 @@ playbooks:
     resumo: 'Regressão de ponta a ponta das jornadas que o bug afeta e das jornadas core que não podem quebrar. Reprovação volta para a correção.'
     perguntas_chave: [pq_bug_orq_c6_1]
     fazer:
-    - 'Retornos possíveis: aprovado, reprovado, nao_aplicavel'
+    - 'Siga a saída que a raia devolver: «Jornadas críticas aprovadas»; «Jornada crítica reprovada»; «Sem jornada de usuário afetada»'
   - id: pb_bug_orq_c9
     exemplo: "A correção trocou a versão de uma biblioteca: a análise de dependências confirma que a nova não tem falha conhecida, e o bug segue para a entrega."
-    resumo: 'Correção também abre falha. No hotfix, rode ao menos a análise de código, de dependências e de segredos; o teste da aplicação em execução segue as condições da raia.'
+    resumo: 'Correção também abre falha. O hotfix não passa por esta etapa: nele, as análises de código, de dependências e de segredos rodam no próprio PR.'
     fazer:
-    - 'Retornos possíveis: aprovado, aprovado_com_risco_aceito, reprovado'
+    - 'Siga a saída que a raia devolver: «Segurança aprovada»; «Vulnerabilidade alta ou crítica aberta»; «Aprovada com risco aceito»'
   - id: pb_bug_orq_c7
     exemplo: "Chama a raia Validação e entrega; «Corrigido e fechado» leva a «Analisar o escape e registrar a prevenção»; «Volta para a correção» leva a «Corrigir a causa raiz». Por exemplo, Aviso de correção: Corrigimos o erro ao aplicar cupom expirado na versão 4.12.1; agora aparece a mensagem de cupom inválido."
     resumo: 'Chama a raia Validação e entrega: validar a correção, entregá-la e verificar em produção. O fluxo segue pelo retorno que a raia devolver.'
     fazer:
-    - 'Retornos possíveis: verificado, nao_corrigido'
-    - Siga a saída que corresponde ao retorno da raia chamada
+    - 'Siga a saída que a raia devolver: «Corrigido e fechado»; «Volta para a correção»'
   - id: pb_bug_orq_c8
     exemplo: "Chama a raia Prevenção; «Ação preventiva registrada» leva a «Bug corrigido, verificado e fechado». Por exemplo, Registro da ação preventiva: Card: teste de contrato de cupons, dono do time de checkout, prazo de 2 semanas, pronto quando roda no pipeline."
     resumo: 'Chama a raia Prevenção: descobrir por que o bug escapou e registrar a ação preventiva. O fluxo segue pelo retorno que a raia devolver.'
     fazer:
-    - 'Retornos possíveis: acao_registrada'
-    - Siga a saída que corresponde ao retorno da raia chamada
+    - 'Siga a saída que a raia devolver: «Ação preventiva registrada»'
   - evitar:
-    - Fechar sem avisar o reporter
+    - Fechar sem avisar quem reportou
     fazer:
     - Documente o que foi tentado e peça para reabrir se voltar com novas evidências
     id: pb_bug_orq_e1
@@ -2371,7 +2367,7 @@ playbooks:
     resumo: "Objetivo: reunir novas evidências e tentar reproduzir uma segunda e última vez antes de fechar por falta de reprodução. Peça logs, horário, identificador da operação, versão e dados. Procure o rastro nos registros de produção."
     perguntas_chave: [pq_bug_rep_t2_1, pq_bug_rep_t2_2]
     fazer:
-    - "Peça ao reporter passos, captura e horário"
+    - "Peça a quem reportou passos, captura e horário"
     - "Procure o rastro nos logs e traços"
     - "Tente com dados e configuração de produção (sem copiar dados sensíveis)"
     evitar:
@@ -2381,18 +2377,19 @@ playbooks:
   - evitar:
     - Manter o bug aberto para sempre sem ação
     fazer:
-    - Se não reproduz, feche com o motivo e deixe a porta aberta para reabrir
+    - Se não reproduz e o dano relatado é pequeno, feche com o motivo e deixe a porta aberta para reabrir
+    - 'Se o relato fala em perda de dados, dinheiro ou acesso indevido, não feche: abra o incidente ou a demanda de segurança mesmo sem reproduzir'
     id: pb_bug_rep_g2
     exemplo: "Mesmo com horário e identificador, o erro não aparece em 10 tentativas: o ticket é fechado com o motivo \"não reproduzido\"."
     resumo: Segunda e última tentativa antes de fechar por falta de reprodução.
   - id: pb_bug_rep_e1
-    exemplo: "A raia Reprodução devolve «Reproduzido» entregando Passos de reprodução, Bug reproduzido e Ambiente do bug; em Reproduzir o problema (bug_orq_c1), o fluxo segue para «Triar e classificar o bug». Por exemplo, Passos de reprodução: 1. Abrir o checkout no iPhone. 2. Aplicar um cupom. 3. Tocar em pagar. Resultado: tela branca."
+    exemplo: "A raia Reprodução devolve «Reproduzido» entregando Passos de reprodução, Bug reproduzido e Ambiente do bug; em Reproduzir o problema, o fluxo segue para «Triar e classificar o bug». Por exemplo, Passos de reprodução: 1. Abrir o checkout no iPhone. 2. Aplicar um cupom. 3. Tocar em pagar. Resultado: tela branca."
     resumo: 'Retorno «Reproduzido» da raia Reprodução: reproduzido. Quem chamou a raia segue por este retorno.'
   - id: pb_bug_rep_e2
-    exemplo: "A raia Reprodução devolve «Não reproduzido» entregando Bug reproduzido, Ambiente do bug e Logs e rastros do bug; em Reproduzir o problema (bug_orq_c1), o fluxo segue para «Fechado sem reprodução (reabrir se reaparecer)». Por exemplo, Ambiente do bug: Versão 4.12.0, iPhone 13 com iOS 17, conta de teste comprador_recorrente_02, flag de cupom ligada, 14h32."
+    exemplo: "A raia Reprodução devolve «Não reproduzido» entregando Bug reproduzido, Ambiente do bug e Logs e rastros do bug; em Reproduzir o problema, o fluxo segue para «Fechado sem reprodução (reabrir se reaparecer)». Por exemplo, Ambiente do bug: Versão 4.12.0, iPhone 13 com iOS 17, conta de teste comprador_recorrente_02, flag de cupom ligada, 14h32."
     resumo: 'Retorno «Não reproduzido» da raia Reprodução: não reproduzido. Quem chamou a raia segue por este retorno.'
   - id: pb_bug_tri_s0
-    exemplo: "A raia Triagem e classificação começa recebendo Relato do bug, Passos de reprodução e Ambiente do bug; o primeiro passo é «Defeito, comportamento esperado ou feature?». Por exemplo, Relato do bug: No celular, ao tocar em pagar, a tela fica branca. Acontece desde ontem, no navegador do iPhone."
+    exemplo: "A raia Triagem e classificação começa recebendo Relato do bug, Passos de reprodução e Ambiente do bug; o primeiro passo é «Já existe bug aberto com o mesmo sintoma ou a mesma causa?». Por exemplo, Relato do bug: No celular, ao tocar em pagar, a tela fica branca. Acontece desde ontem, no navegador do iPhone."
     resumo: 'Início da raia Triagem e classificação. Responsabilidade: classificar o relato e priorizar a correção.'
   - evitar:
     - Chamar de "bug" tudo o que incomoda
@@ -2406,7 +2403,7 @@ playbooks:
     resumo: Compare o comportamento com o requisito ou a spec. Se não há requisito, a discussão é de produto, não de defeito.
   - id: pb_bug_tri_t1
     exemplo: "O time responde que o cupom só vale para a primeira compra, cita o requisito e propõe uma mensagem mais clara na tela."
-    resumo: "Objetivo: explicar ao relator que o comportamento é esperado e, se a surpresa for frequente, melhorar a documentação ou a interface. Explique ao reporter por que é esperado e, se a surpresa for frequente, melhore a documentação ou a interface."
+    resumo: "Objetivo: explicar ao relator que o comportamento é esperado e, se a surpresa for frequente, melhorar a documentação ou a interface."
     perguntas_chave: [pq_bug_tri_t1_1, pq_bug_tri_t1_2]
     fazer:
     - "Se mais de uma pessoa se confundiu, a melhoria de UX ou de texto vira item de backlog"
@@ -2415,7 +2412,7 @@ playbooks:
     tecnicas: [tec_criterios_aceitacao, tec_mapa_de_interessados]
   - id: pb_bug_tri_t2
     exemplo: "O pedido \"aceitar carteira digital\" sai do fluxo de bug e entra no de feature, com o relato e o print do relator."
-    resumo: "Objetivo: encaminhar o pedido como demanda de feature, com o contexto do relator, e avisá-lo do novo caminho. Reclassifique e envie ao fluxo de feature, com o contexto do reporter."
+    resumo: "Objetivo: encaminhar o pedido como demanda de feature, com o contexto do relator, e avisá-lo do novo caminho. Reclassifique e envie ao fluxo de feature, com o contexto de quem reportou."
     perguntas_chave: [pq_bug_tri_t2_1, pq_bug_tri_t2_2]
     fazer:
     - "Leve o contexto do relator (quem, quando, o que esperava) para a demanda de produto"
@@ -2431,7 +2428,7 @@ playbooks:
     - Considere também a janela crítica (pico sazonal, evento repentino) como critério adicional e registre janela_critica e tipo_janela
     - Registre potencial_incidente e os critérios atendidos no ticket
     - Na dúvida, trate como potencial incidente e reavalie em 10 minutos
-    - 'Critério da saída «sim, pelo menos um critério atendido»: sim, pelo menos um critério: raio de impacto (quantos usuários, creators ou compras afetados), perda ou corrupção de dados, segurança ou compliance, dinheiro (pagamentos, repasses), degradação crescente ou sem contorno, ou janela crítica ativa (pico sazonal, evento repentino) que amplia o dano'
+    - 'Critério da saída «sim, pelo menos um critério atendido»: sim, pelo menos um critério: raio de impacto (quantas pessoas ou compras afetadas), perda ou corrupção de dados, segurança ou compliance, dinheiro (pagamentos, repasses), degradação crescente ou sem contorno, ou janela crítica ativa (pico sazonal, evento repentino) que amplia o dano'
     evitar:
     - Decidir pela gravidade do relato e não pelo impacto medido
     - Esperar a correção para avisar o plantão
@@ -2461,13 +2458,13 @@ playbooks:
     - "Rebaixar bug de segurança por ser raro"
     tecnicas: [tec_matriz_severidade, tec_classes_de_servi_o]
   - id: pb_bug_tri_g3
-    exemplo: "O bug foi relatado em plena semana de um lançamento de creator, então a janela crítica está ativa e o fluxo segue pelo caminho \"sim\"."
+    exemplo: "O bug foi relatado em plena semana de um lançamento importante, então a janela crítica está ativa e o fluxo segue pelo caminho \"sim\"."
     resumo: Janela crítica altera a prioridade do bug. Confira o calendário antes de decidir hotfix ou backlog.
     perguntas_chave: [pq_bug_tri_g3_1, pq_bug_tri_g3_2]
     fazer:
     - Use o valor de janela_critica registrado no mapeamento de potencial incidente e reconfirme
     - Confira o calendário de eventos críticos e o status de janela
-    - 'Critério da saída «sim, há janela crítica ativa»: (pico sazonal, lançamento de creator, fechamento financeiro de período, datas promocionais, freeze, manutenção ou evento repentino)'
+    - 'Critério da saída «sim, há janela crítica ativa»: (pico sazonal, lançamento importante, fechamento financeiro de período, datas promocionais, freeze, manutenção ou evento repentino)'
     - 'Critério da saída «não, sem janela crítica»: avaliar bloqueio e impacto normalmente'
     evitar:
     - Priorizar sem olhar o calendário
@@ -2538,16 +2535,16 @@ playbooks:
     - "Backlog de bugs eterno"
     tecnicas: [tec_classes_de_servi_o]
   - id: pb_bug_tri_e1
-    exemplo: "A raia Triagem e classificação devolve «Hotfix» entregando Tipo do relato, Severidade do bug e Prioridade da correção; em Triar e classificar o bug (bug_orq_c2), o fluxo segue para «Corrigir a causa raiz». Por exemplo, Card do hotfix: Branch hotfix/tela-branca-ios e ticket com escopo mínimo: só a validação do campo de cupom."
+    exemplo: "A raia Triagem e classificação devolve «Hotfix» entregando Tipo do relato, Severidade do bug e Prioridade da correção; em Triar e classificar o bug, o fluxo segue para «Corrigir a causa raiz». Por exemplo, Card do hotfix: Branch hotfix/tela-branca-ios e ticket com escopo mínimo: só a validação do campo de cupom."
     resumo: 'Retorno «Hotfix» da raia Triagem e classificação: hotfix. Quem chamou a raia segue por este retorno.'
   - id: pb_bug_tri_e2
-    exemplo: "A raia Triagem e classificação devolve «Backlog» entregando Tipo do relato, Severidade do bug e Prioridade da correção; em Triar e classificar o bug (bug_orq_c2), o fluxo segue para «Corrigir a causa raiz». Por exemplo, Item de backlog: Bug de arredondamento no resumo do pedido, prioridade média, dono: time de pagamentos, prazo: próxima sprint."
+    exemplo: "A raia Triagem e classificação devolve «Backlog» entregando Tipo do relato, Severidade do bug e Prioridade da correção; em Triar e classificar o bug, o fluxo segue para «Corrigir a causa raiz». Por exemplo, Item de backlog: Bug de arredondamento no resumo do pedido, prioridade média, dono: time de pagamentos, prazo: próxima sprint."
     resumo: 'Retorno «Backlog» da raia Triagem e classificação: backlog. Quem chamou a raia segue por este retorno.'
   - id: pb_bug_tri_e3
-    exemplo: "A raia Triagem e classificação devolve «Comportamento esperado» entregando Tipo do relato e Resposta ao relator; em Triar e classificar o bug (bug_orq_c2), o fluxo segue para «Esclarecido como comportamento esperado». Por exemplo, Resposta ao relator: Esse comportamento está previsto no requisito RF-09: o cupom vale só para o primeiro pagamento."
+    exemplo: "A raia Triagem e classificação devolve «Comportamento esperado» entregando Tipo do relato e Resposta ao relator; em Triar e classificar o bug, o fluxo segue para «Esclarecido como comportamento esperado». Por exemplo, Resposta ao relator: Esse comportamento está previsto no requisito RF-09: o cupom vale só para o primeiro pagamento."
     resumo: 'Retorno «Comportamento esperado» da raia Triagem e classificação: comportamento esperado. Quem chamou a raia segue por este retorno.'
   - id: pb_bug_tri_e4
-    exemplo: "A raia Triagem e classificação devolve «Pedido de feature» entregando Tipo do relato e Demanda de feature; em Triar e classificar o bug (bug_orq_c2), o fluxo segue para «Encaminhado ao fluxo de feature». Por exemplo, Demanda de feature: Permitir cupom por produto no checkout, pedido por vários produtores nas últimas semanas."
+    exemplo: "A raia Triagem e classificação devolve «Pedido de feature» entregando Tipo do relato e Demanda de feature; em Triar e classificar o bug, o fluxo segue para «Encaminhado ao fluxo de feature». Por exemplo, Demanda de feature: Permitir cupom por produto no checkout, pedido por vários clientes nas últimas semanas."
     resumo: 'Retorno «Pedido de feature» da raia Triagem e classificação: pedido de feature. Quem chamou a raia segue por este retorno.'
   - id: pb_bug_cor_s0
     exemplo: "A raia Correção começa recebendo Passos de reprodução, Logs e rastros do bug e Estado dos dados; o primeiro passo é «Isolar a causa raiz». Por exemplo, Passos de reprodução: 1. Abrir o checkout no iPhone. 2. Aplicar um cupom. 3. Tocar em pagar. Resultado: tela branca."
@@ -2577,7 +2574,7 @@ playbooks:
     - "Teste que passa antes e depois da correção"
     tecnicas: [tec_teste_regressao, tec_tdd, tec_code_review, tec_feature_flags]
   - id: pb_bug_cor_e1
-    exemplo: "A raia Correção devolve «Correção pronta com teste de regressão» entregando Entrega integrada, Causa raiz e Teste que reproduz o defeito; em Corrigir a causa raiz (bug_orq_c3), o fluxo segue para «É hotfix?». Por exemplo, Entrega integrada: PR de integração com os 3 PRs da onda 2 e os ajustes das pessoas."
+    exemplo: "A raia Correção devolve «Correção pronta com teste de regressão» entregando Entrega integrada, Causa raiz e Teste que reproduz o defeito; em Corrigir a causa raiz, o fluxo segue para «É hotfix?». Por exemplo, Entrega integrada: PR de integração com os 3 PRs da onda 2 e os ajustes das pessoas."
     resumo: 'Retorno «Correção pronta com teste de regressão» da raia Correção: correção pronta com teste de regressão. Quem chamou a raia segue por este retorno.'
   - id: pb_bug_ent_s0
     exemplo: "A raia Validação e entrega começa recebendo Entrega integrada, Teste que reproduz o defeito e Causa raiz; o primeiro passo é «Review humano da correção». Por exemplo, Entrega integrada: PR de integração com os 3 PRs da onda 2 e os ajustes das pessoas."
@@ -2666,10 +2663,10 @@ playbooks:
     - "Fechar sem avisar quem reportou"
     tecnicas: [tec_checklist_revisao, tec_mapa_de_interessados]
   - id: pb_bug_ent_e1
-    exemplo: "A raia Validação e entrega devolve «Corrigido e fechado» entregando Aviso de correção e Verificação em produção; em Validar, entregar e verificar em produção (bug_orq_c7), o fluxo segue para «Analisar o escape e registrar a prevenção». Por exemplo, Aviso de correção: Corrigimos o erro ao aplicar cupom expirado na versão 4.12.1; agora aparece a mensagem de cupom inválido."
+    exemplo: "A raia Validação e entrega devolve «Corrigido e fechado» entregando Aviso de correção e Verificação em produção; em Validar, entregar e verificar em produção, o fluxo segue para «Analisar o escape e registrar a prevenção». Por exemplo, Aviso de correção: Corrigimos o erro ao aplicar cupom expirado na versão 4.12.1; agora aparece a mensagem de cupom inválido."
     resumo: 'Retorno «Corrigido e fechado» da raia Validação e entrega: corrigido e fechado. Quem chamou a raia segue por este retorno.'
   - id: pb_bug_ent_e2
-    exemplo: "A raia Validação e entrega devolve «Volta para a correção»; em Validar, entregar e verificar em produção (bug_orq_c7), o fluxo segue para «Corrigir a causa raiz»."
+    exemplo: "A raia Validação e entrega devolve «Volta para a correção»; em Validar, entregar e verificar em produção, o fluxo segue para «Corrigir a causa raiz»."
     resumo: 'Retorno «Volta para a correção» da raia Validação e entrega: não corrigido, reabrir a causa raiz. Quem chamou a raia segue por este retorno.'
   - id: pb_bug_pre_s0
     exemplo: "A raia Prevenção começa recebendo Causa raiz, Relato do bug e Verificação em produção; o primeiro passo é «Analisar por onde o defeito escapou». Por exemplo, Causa raiz: A consulta de saldo do cupom não trata cupom expirado e lança exceção; entrou na versão 4.11 junto com o cache de cupons."
@@ -2760,19 +2757,20 @@ playbooks:
     fazer:
     - "Registre a ação no backlog com dono, prazo e critério de pronto"
     - "Acompanhe a taxa de escape de defeitos"
-    - "Este nó também recebe ações vindas de post-mortems de incidente (ligação alimenta de inc_pos_t2)"
+    - "Esta etapa também recebe as ações que saem da análise de um incidente"
     evitar:
     - "Ação genérica (\"melhorar testes\")"
     - "Registrar e não acompanhar"
     tecnicas: [tec_escape_analysis, tec_acoes_corretivas, tec_mapa_de_interessados]
   - id: pb_bug_pre_e1
-    exemplo: "A raia Prevenção devolve «Ação preventiva registrada» entregando Registro da ação preventiva e Ação preventiva; em Analisar o escape e registrar a prevenção (bug_orq_c8), o fluxo segue para «Bug corrigido, verificado e fechado». Por exemplo, Registro da ação preventiva: Card: teste de contrato de cupons, dono do time de checkout, prazo de 2 semanas, pronto quando roda no pipeline."
+    exemplo: "A raia Prevenção devolve «Ação preventiva registrada» entregando Registro da ação preventiva e Ação preventiva; em Analisar o escape e registrar a prevenção, o fluxo segue para «Bug corrigido, verificado e fechado». Por exemplo, Registro da ação preventiva: Card: teste de contrato de cupons, dono do time de checkout, prazo de 2 semanas, pronto quando roda no pipeline."
     resumo: 'Retorno «Ação preventiva registrada» da raia Prevenção: ação preventiva registrada. Quem chamou a raia segue por este retorno.'
   - id: pb_bug_orq_g1
     resumo: 'O hotfix tem escopo mínimo e urgência: segue direto para a validação e entrega, com review, validação de QA ou por par, implantação e verificação em produção. A correção de backlog passa antes pela publicação em ambiente de testes e pela regressão.'
     perguntas_chave: [pq_bug_orq_g1_1, pq_bug_orq_g1_2]
     fazer:
-    - Manter o teste de regressão do defeito mesmo no hotfix
+    - 'Manter o teste de regressão do defeito mesmo no hotfix'
+    - 'No hotfix, confira no PR as análises de código, de dependências e de segredos: ele não passa pela etapa de testes de segurança'
     evitar:
     - Usar o hotfix para encaixar mudanças fora do escopo mínimo
     exemplo: Hotfix da tela branca no checkout vai direto para o review e a implantação; depois da implantação, o monitoramento confirma que nada degradou.
@@ -2781,7 +2779,7 @@ playbooks:
     resumo: 'Chama a raia comum Validação em produção e monitoramento: confirma que a correção não degradou nada. Se a correção causar incidente, a raia aciona o fluxo de incidente e o bug volta para a correção.'
     perguntas_chave: [pq_bug_ent_c3_1]
     fazer:
-    - 'Retornos possíveis: mudanca_validada, incidente_acionado'
+    - 'Siga a saída que a raia devolver: «Mudança validada em produção»; «Incidente acionado pela feature»'
   - id: pb_bug_pre_t1
     resumo: "Objetivo: descobrir por qual barreira o defeito passou: teste, requisito, revisão, observabilidade ou proteção da mudança. Antes de escolher a ação, descubra por qual barreira o defeito passou: teste, requisito, revisão, observabilidade ou proteção da mudança. A ação certa fecha a barreira que falhou."
     exemplo: "O defeito passou pelo review e pelos testes; a barreira certa era o teste de contrato entre checkout e cupons."
@@ -2916,7 +2914,7 @@ perguntas:
     texto: "O usuário esperava algo razoável que nunca prometemos?"
     depende_de: [bug_tri_g1]
   - id: pq_bug_tri_g2_1
-    texto: "Quantos usuários, creators ou compras são afetados?"
+    texto: "Quantas pessoas ou compras são afetadas?"
     depende_de: [bug_tri_g2]
   - id: pq_bug_tri_g2_2
     texto: "Há perda ou corrupção de dados?"
@@ -2951,7 +2949,7 @@ perguntas:
     texto: "Há risco de dados ou segurança?"
     depende_de: [bug_tri_t4]
   - id: pq_bug_tri_g3_1
-    texto: "Estamos em pico sazonal, lançamento de creator, fechamento financeiro de período ou data promocional?"
+    texto: "Estamos em pico sazonal, lançamento importante, fechamento financeiro de período ou data promocional?"
     depende_de: [bug_tri_g3]
   - id: pq_bug_tri_g3_2
     texto: "Há freeze ou manutenção em vigor?"

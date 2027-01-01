@@ -1,0 +1,102 @@
+# Caminho de quem está chegando, parte 2: os guias práticos e a demanda Bug da jornada Primeiros passos.
+lote: 2
+nome: primeiros-passos-guias
+data: 2027-01-01
+papel: tech_lead
+itens:
+  - id: configurar_ide
+    estado: revisado
+    fontes_relidas:
+      - { id: vscode_setup_overview, data: 2027-01-01 }
+      - { id: vscode_keybindings, data: 2027-01-01 }
+      - { id: vscode_ai_features, data: 2027-01-01 }
+      - { id: vscode_debug, data: 2027-01-01 }
+      - { id: vscode_workspace_trust, data: 2027-01-01 }
+      - { id: vscode_cli, data: 2027-01-01 }
+      - { id: cursor_shortcuts, data: 2027-01-01 }
+      - { id: kiro_ide_shortcuts, data: 2027-01-01 }
+      - { id: kiro_installation, data: 2027-01-01 }
+      - { id: kiro_steering, data: 2027-01-01 }
+      - { id: kiro_mcp, data: 2027-01-01 }
+      - { id: kiro_permissions, data: 2027-01-01 }
+    correcoes:
+      - 'Atalhos do Cursor atualizados: a página mudou de endereço e agora traz Windows e Linux'
+      - 'Caminho curto com depuração passo a passo no começo da página'
+    pendencia: 'Instalação, regras, MCP e permissões do Cursor seguem não verificados.'
+  - id: configurar_git_github
+    estado: publicado
+    fontes_relidas:
+      - { id: github_set_up_git, data: 2027-01-01 }
+      - { id: github_ssh_key, data: 2027-01-01 }
+      - { id: github_cli_auth_login, data: 2027-01-01 }
+      - { id: github_protected_branches, data: 2027-01-01 }
+      - { id: github_commit_email, data: 2027-01-01 }
+      - { id: github_saml_sso, data: 2027-01-01 }
+      - { id: git_config_includes, data: 2027-01-01 }
+    correcoes:
+      - 'O padrão de identidade por URL do remoto não funcionava; testado e corrigido'
+      - 'Comando de chave SSH igual ao que a documentação recomenda hoje'
+      - 'A proteção de branch não vale para quem administra, a não ser que se marque'
+      - 'SSO exige o GitHub Enterprise Cloud'
+  - id: escrever_testes
+    estado: publicado
+    fontes_relidas:
+      - { id: swe_google_testing, data: 2027-01-01 }
+      - { id: swe_google_unit_testing, data: 2027-01-01 }
+      - { id: node_test_runner, data: 2027-01-01 }
+    correcoes:
+      - 'Exemplo executado, com a etapa de quebrar o código de propósito'
+      - 'Tirar teste instável da suíte exige dono e prazo'
+  - id: criar_api
+    estado: publicado
+    fontes_relidas:
+      - { id: rfc_9457_problem_details, data: 2027-01-01 }
+      - { id: openapi_spec, data: 2027-01-01 }
+      - { id: owasp_rest, data: 2027-01-01 }
+    correcoes:
+      - 'Exemplo de API executado, com respostas de sucesso e de erro'
+  - id: integrar_api_terceiros
+    estado: publicado
+    fontes_relidas:
+      - { id: aws_idempotent_retries, data: 2027-01-01 }
+      - { id: aws_timeouts_jitter, data: 2027-01-01 }
+      - { id: rfc_9700_oauth_seguranca, data: 2027-01-01 }
+      - { id: github_webhook_assinatura, data: 2027-01-01 }
+    correcoes:
+      - 'OAuth passa a seguir a RFC 9700, que atualiza a RFC 6749'
+      - 'Exemplo de repetição segura executado contra um servidor que falha'
+  - id: investigar_bug
+    estado: publicado
+    fontes_relidas:
+      - { id: sre_book_troubleshooting, data: 2027-01-01 }
+    correcoes:
+      - 'Exemplo completo, do sintoma ao teste que impede a volta'
+  - id: fazer_code_review
+    estado: publicado
+    fontes_relidas:
+      - { id: google_eng_practices_review, data: 2027-01-01 }
+      - { id: google_padrao_da_revisao, data: 2027-01-01 }
+      - { id: google_comentarios_da_revisao, data: 2027-01-01 }
+      - { id: eng_practices_velocidade, data: 2027-01-01 }
+      - { id: eng_practices_mudanca_pequena, data: 2027-01-01 }
+    correcoes:
+      - 'Dispensar a revisão só vale para mudança mecânica combinada por escrito'
+      - 'Roteiro e exemplos de comentário'
+  - id: proteger_codigo_dependencias_segredos
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_secrets, data: 2027-01-01 }
+      - { id: owasp_top10, data: 2027-01-01 }
+      - { id: github_remover_dado_sensivel, data: 2027-01-01 }
+      - { id: github_protecao_de_envio, data: 2027-01-01 }
+      - { id: npm_audit, data: 2027-01-01 }
+    correcoes:
+      - 'Padrões relacionados eram de outro assunto'
+      - 'Chave publicada: revogar primeiro; em geral não é preciso reescrever o histórico'
+  - id: bug
+    estado: publicado
+    correcoes:
+      - 'Relato grave não é mais fechado só por não reproduzir: abre incidente ou segurança'
+      - 'O texto mandava o hotfix fazer testes numa etapa por onde ele não passa'
+      - 'Códigos internos saíram da tela'
+      - 'Jargão de um negócio específico trocado por termos gerais'

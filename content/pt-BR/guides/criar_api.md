@@ -13,14 +13,21 @@ quando_evitar:
 fonte_ids:
   - openapi_spec
   - rfc_9457_problem_details
+  - owasp_rest
 fontes:
   - id: rfc_9457_problem_details
     tipo: artigo
     titulo: "RFC 9457: Problem Details for HTTP APIs (IETF)"
     link: https://www.rfc-editor.org/rfc/rfc9457.html
     status_revisao: revisada
-    proxima_revisao: 2027-11-23
-status: rascunho
+    proxima_revisao: 2028-01-01
+  - id: owasp_rest
+    tipo: artigo
+    titulo: "REST Security Cheat Sheet (OWASP)"
+    link: https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+status: publicado
 raias:
   - id: api_orq
     nome: Orquestração da API
@@ -609,14 +616,90 @@ variacoes:
   - api-teste-contrato
 certificacoes:
   - "[[aws_certified_developer_associate_dva_c02|AWS Certified Developer Associate (DVA-C02)]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2027-01-01
 tags:
   - guia-pratico
 ---
 # Como criar uma API
 
 ## Se é a primeira vez
-Faça uma API com um recurso só, na sua máquina: criar, listar, ler um e responder erro quando não existe. Valide a entrada, use parâmetros nas consultas e escreva um teste por operação. Autenticação, versão e publicação entram depois. Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
+Uma **API** é a porta pela qual outro programa conversa com o seu. Ao final você tem uma API de tarefas rodando na sua máquina, que responde certo também quando o pedido está errado. Reserve duas horas.
+
+O exemplo usa Node.js, sem instalar nada. Num projeto real, um framework cuida das rotas; aqui você vê o que ele faz por você.
+
+1. **Escreva o contrato antes do código:**
+
+| Pedido | Dá certo | Dá errado |
+|---|---|---|
+| `GET /tarefas` | 200 e a lista | |
+| `GET /tarefas/1` | 200 e a tarefa | 404 se não existe |
+| `POST /tarefas` com `{"titulo": "..."}` | 201 e a tarefa criada | 400 se não é JSON, 422 se falta o título |
+
+2. **Salve em `api.mjs`:**
+
+```js
+import { createServer } from 'node:http';
+
+const tarefas = new Map();
+let proximoId = 1;
+
+const servidor = createServer(async (req, res) => {
+  const responder = (status, corpo, tipo = 'application/json') => {
+    res.writeHead(status, { 'Content-Type': tipo });
+    res.end(JSON.stringify(corpo));
+  };
+  const erro = (status, title) => responder(status, { title, status }, 'application/problem+json');
+
+  const id = /^\/tarefas\/(\d+)$/.exec(req.url)?.[1];
+  if (req.method === 'GET' && req.url === '/tarefas') return responder(200, [...tarefas.values()]);
+  if (req.method === 'GET' && id) {
+    const tarefa = tarefas.get(Number(id));
+    return tarefa ? responder(200, tarefa) : erro(404, 'Tarefa não encontrada');
+  }
+  if (req.method === 'POST' && req.url === '/tarefas') {
+    let texto = '';
+    for await (const parte of req) {
+      texto += parte;
+      if (texto.length > 10_000) return erro(413, 'Corpo grande demais');
+    }
+    let dados;
+    try {
+      dados = JSON.parse(texto);
+    } catch {
+      return erro(400, 'O corpo não é um JSON válido');
+    }
+    if (typeof dados?.titulo !== 'string' || !dados.titulo.trim()) return erro(422, 'O campo titulo é obrigatório');
+    const tarefa = { id: proximoId++, titulo: dados.titulo.trim() };
+    tarefas.set(tarefa.id, tarefa);
+    return responder(201, tarefa);
+  }
+  return erro(404, 'Rota não encontrada');
+});
+
+servidor.listen(3000, '127.0.0.1', () => console.log('http://localhost:3000/tarefas'));
+```
+
+3. **Rode** com `node api.mjs` e, em outro terminal, faça um pedido certo e um errado:
+
+```bash
+curl -i -X POST http://localhost:3000/tarefas -H 'Content-Type: application/json' -d '{"titulo":"Estudar HTTP"}'
+curl -i -X POST http://localhost:3000/tarefas -H 'Content-Type: application/json' -d '{}'
+```
+
+4. **Escreva um teste por linha da tabela.** O caminho está em [[escrever_testes|Como escrever testes]].
+
+**Deu certo se** o primeiro pedido devolve 201, o segundo devolve 422 e nenhum derruba o programa.
+
+**O que falta para publicar:** guardar num banco com consulta por parâmetro, identificar quem chama, conferir se o registro é dessa pessoa e servir só por HTTPS. Não publique sem isso.
+
+Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
+
+## Para quem já tem experiência
+- **Autorização é por registro e por operação.** Rota autenticada que não confere o dono do dado é a falha mais comum: [[owasp_top_10_2025|OWASP Top 10]], item A01.
+- **Erro num formato só.** A RFC 9457 define `application/problem+json`, com `type`, `title`, `status`, `detail` e `instance`. Não devolva a pilha de execução.
+- **Códigos que ajudam quem chama:** 405 para método não aceito, 413 para corpo grande, 415 para tipo de conteúdo e 429 para excesso de chamadas.
+- **Criação precisa de chave de idempotência** se o cliente pode repetir o pedido. A mesma chave com outro conteúdo é erro, e não repetição.
+- **Contrato testado na esteira.** A descrição em OpenAPI só vale enquanto algo falha quando ela diverge do código.
 
 ## Relacionamentos
 - **Hub:** [[hub_guides|Mapa de Guias Práticos]], [[hub_stacks|Mapa de Stacks de Engenharia]], [[hub_tools|Mapa de Ferramentas de Engenharia]] e [[hub_patterns|Mapa de Padrões de Engenharia]]

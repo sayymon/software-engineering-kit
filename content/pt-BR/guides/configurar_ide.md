@@ -20,38 +20,59 @@ fonte_ids:
   - cursor_shortcuts
   - kiro_ide_shortcuts
   - kiro_permissions
+  - vscode_debug
+  - vscode_workspace_trust
+  - vscode_cli
 fontes:
   - id: vscode_setup_overview
     tipo: artigo
     titulo: Download and install Visual Studio Code (VS Code Docs)
     link: https://code.visualstudio.com/docs/setup/setup-overview
     status_revisao: revisada
-    proxima_revisao: 2027-11-23
+    proxima_revisao: 2028-01-01
   - id: vscode_keybindings
     tipo: artigo
     titulo: Default keyboard shortcuts (VS Code Docs)
     link: https://code.visualstudio.com/docs/reference/default-keybindings
     status_revisao: revisada
-    proxima_revisao: 2027-05-28
+    proxima_revisao: 2028-01-01
   - id: vscode_ai_features
     tipo: artigo
     titulo: AI features cheat sheet (VS Code Docs)
     link: https://code.visualstudio.com/docs/copilot/reference/copilot-vscode-features
     status_revisao: revisada
-    proxima_revisao: 2027-05-28
+    proxima_revisao: 2028-01-01
   - id: cursor_shortcuts
     tipo: artigo
-    titulo: Keyboard shortcuts (Cursor Docs)
-    link: https://cursor.com/docs/reference/keyboard-shortcuts
+    titulo: Agents Window keyboard shortcuts (documentação do Cursor)
+    link: https://docs.grok.com/build/agents-window/reference/keyboard-shortcuts
     status_revisao: revisada
-    proxima_revisao: 2027-05-28
+    proxima_revisao: 2028-01-01
   - id: kiro_ide_shortcuts
     tipo: artigo
     titulo: Keyboard shortcuts (Kiro Docs)
     link: https://kiro.dev/docs/ide/editor/keyboard-shortcuts/
     status_revisao: revisada
-    proxima_revisao: 2027-05-28
-status: rascunho
+    proxima_revisao: 2028-01-01
+  - id: vscode_debug
+    tipo: artigo
+    titulo: "Debug code (VS Code Docs)"
+    link: https://code.visualstudio.com/docs/debugtest/debugging
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: vscode_workspace_trust
+    tipo: artigo
+    titulo: "Workspace Trust (VS Code Docs)"
+    link: https://code.visualstudio.com/docs/editing/workspaces/workspace-trust
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: vscode_cli
+    tipo: artigo
+    titulo: "Command line interface (VS Code Docs)"
+    link: https://code.visualstudio.com/docs/configure/command-line
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+status: revisado
 raias:
   - id: ide_orq
     nome: Orquestração da IDE
@@ -430,7 +451,7 @@ preRequisitos:
   - Permissão para instalar software na máquina.
 passos:
   - id: ctx.necessidades_e_restricoes
-    titulo: Definir necessidades e restrições de a IDE
+    titulo: Definir necessidades e restrições da IDE
     descricao: Registrar o que a pessoa ou o time precisa fazer, os sistemas envolvidos, as regras de segurança e de dados da organização e o orçamento disponível.
     verificacao: A lista de necessidades, restrições e orçamento está escrita e foi aceita por quem decide.
     depende: []
@@ -570,20 +591,40 @@ variacoes:
   - par-ide-autocomplete
   - bug-depurador-ide
 certificacoes: []
-dataVerificacao: 2026-11-23
+dataVerificacao: 2027-01-01
 tags:
   - guia-pratico
 ---
 # Como configurar a IDE
 
 ## Se é a primeira vez
-Instale um editor só, abra um projeto pequeno que já funciona e faça três coisas: rodar, pôr um ponto de parada e renomear uma variável pelo editor. Deixe extensões e assistentes de IA para depois que o básico estiver confortável. Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
+**IDE** é o editor onde você escreve, roda e investiga o código. Ao final você abre um projeto, roda, para numa linha e vê o valor das variáveis. Reserve uma hora.
+
+1. **Instale um editor só.** Na dúvida, o VS Code: é gratuito e tem muito material para iniciantes. Trocar depois custa pouco.
+2. **Abra a pasta do projeto**, e não um arquivo solto: `File > Open Folder`. Se o editor perguntar se você confia nos autores e você não conhece o projeto, responda que não. Ele abre em modo restrito, sem executar nada.
+3. **Instale a extensão oficial da sua linguagem** e nenhuma outra por enquanto.
+4. **Pare o programa numa linha.** Clique na margem ao lado do número da linha, ou aperte `F9`: aparece um ponto vermelho. Aperte `F5` para rodar. Quando parar, veja as variáveis no painel lateral e avance uma linha com `F10`.
+5. **Renomeie uma variável** com `F2`. O editor troca todos os usos de uma vez, o que é mais seguro do que buscar e substituir.
+
+**Deu certo se** o programa parou no ponto vermelho e você viu o valor de uma variável mudar.
+
+**Se travar:** no macOS, o comando `code` no terminal só funciona depois que você roda, na paleta de comandos, "Shell Command: Install 'code' command in PATH".
+
+Assistente de IA vem depois que esse básico estiver confortável: você vai precisar julgar o que ele escreve.
+
+Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
+
+## Para quem já tem experiência
+- A regra de formatação mora no projeto e roda na integração contínua. O editor só a aplica ao salvar.
+- Extensão executa código com as suas permissões. Trate a lista recomendada como dependência: com dono, motivo e revisão.
+- Versione as recomendações de extensões, a depuração e as instruções do agente. Não versione preferência pessoal, como tema e fonte.
+- O teste do ambiente é um clone limpo: se a pessoa nova precisa perguntar algo, falta escrever isso no README.
 
 ## Como fazer hoje: setup, atalhos e comandos
-Verificado em 2026-11-28 nas páginas oficiais listadas nas fontes. Formato: macOS / Windows e Linux. Conecte só os servidores MCP necessários, mantenha credenciais em variáveis de ambiente ou em um gerenciador de segredos e valide o setup com uma mudança pequena revisada por uma pessoa. Como configurar o agente de terminal está em [[configurar_code_agents|Como configurar code agents]].
+Verificado em 2027-01-01 nas páginas oficiais listadas nas fontes. Formato: macOS / Windows e Linux. Conecte só os servidores MCP necessários, mantenha credenciais em variáveis de ambiente ou em um gerenciador de segredos e valide o setup com uma mudança pequena revisada por uma pessoa. Como configurar o agente de terminal está em [[configurar_code_agents|Como configurar code agents]].
 
 ### VS Code
-Versão: não informada na página (atualizada em 2026-11-25).
+Versão: não informada na página de atalhos.
 
 | Intenção | Atalhos |
 |---|---|
@@ -595,16 +636,16 @@ Versão: não informada na página (atualizada em 2026-11-25).
 | Trocar contexto | `⇧⌘P` / `Ctrl+Shift+P` paleta; `` ⌃` `` / `` Ctrl+` `` terminal |
 
 ### Cursor
-Versão: não informada. A página oficial só lista os atalhos de macOS. Instalação, arquivo de regras, local do MCP e permissões: **não verificado** (as páginas consultadas não abriram).
+Versão: não informada. Em 2027-01-01, o endereço da documentação do Cursor leva a `docs.grok.com`, que chama o editor de Grok Build, enquanto o site do produto segue com o nome Cursor. Os atalhos abaixo são os dessa página. Instalação, arquivo de regras, local do MCP e permissões: **não verificado**.
 
-| Intenção | Atalhos (macOS) |
+| Intenção | Atalhos |
 |---|---|
-| Navegar | `Cmd+Shift+P` paleta de comandos |
-| Editar | `Tab` aceita a sugestão; `Cmd+→` aceita a próxima palavra |
-| Planejar e IA | `Cmd+I` painel; `Shift+Tab` alterna os modos do agente |
-| Revisar | `Cmd+Enter` aceita todas as mudanças; `Cmd+Shift+Backspace` rejeita |
+| Navegar | `Cmd+Shift+P` / `Ctrl+Shift+P` paleta de comandos |
+| Editar | `Tab` aceita a sugestão; `Cmd+→` / `Ctrl+→` aceita a próxima palavra |
+| Planejar e IA | `Cmd+I` / `Ctrl+I` abre ou fecha o painel lateral; `Shift+Tab` alterna os modos do agente |
+| Revisar | `Cmd+Enter` / `Ctrl+Enter` aceita todas as mudanças; `Cmd+Shift+Backspace` / `Ctrl+Shift+Backspace` rejeita |
 | Desfazer | não verificado |
-| Trocar contexto | `Cmd+N` novo chat; `Cmd+Shift+L` leva a seleção ao chat |
+| Trocar contexto | `Cmd+N` / `Ctrl+N` novo chat; `Cmd+Shift+L` / `Ctrl+Shift+L` leva a seleção ao chat |
 
 ### Kiro IDE
 Versão: IDE 1.x.
@@ -621,5 +662,6 @@ Versão: IDE 1.x.
 | Revisar | `Ctrl+Shift+G` controle de código-fonte |
 | Desfazer | `Cmd+Z` / `Ctrl+Z`; checkpoints do chat para voltar a um ponto anterior |
 | Trocar contexto | `Cmd+Shift+P` / `Ctrl+Shift+P` paleta; `` Ctrl+` `` terminal; `#` adiciona contexto no chat |
+
 ## Relacionamentos
 - **Hub:** [[hub_guides|Mapa de Guias Práticos]], [[hub_stacks|Mapa de Stacks de Engenharia]], [[hub_tools|Mapa de Ferramentas de Engenharia]] e [[hub_patterns|Mapa de Padrões de Engenharia]]
