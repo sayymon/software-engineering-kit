@@ -78,17 +78,17 @@ async function provedoresDeTeste(page: Page): Promise<string[]> {
   await page.route(
     (u) => u.hostname !== 'localhost' && u.hostname !== '127.0.0.1',
     (r) => {
-      const url = r.request().url();
-      pedidos.push(url);
+      const { href, hostname, pathname } = new URL(r.request().url());
+      pedidos.push(href);
       const json = (dados: unknown) => r.fulfill({ json: dados, headers: { 'access-control-allow-origin': '*' } });
-      if (url.includes('sentry')) return r.abort();
-      if (url.endsWith('all.rss')) return r.fulfill({ body: '<rss><channel></channel></rss>', headers: { 'access-control-allow-origin': '*' } });
-      if (url.includes('status.cloud.google.com')) return json([]);
-      if (url.endsWith('/incidents.json'))
+      if (hostname === 'status.sentry.io') return r.abort();
+      if (hostname === 'status.aws.amazon.com') return r.fulfill({ body: '<rss><channel></channel></rss>', headers: { 'access-control-allow-origin': '*' } });
+      if (hostname === 'status.cloud.google.com') return json([]);
+      if (pathname.endsWith('/incidents.json'))
         return json({
           incidents: [{ name: 'Falha de teste', status: 'investigating', impact: 'major', created_at: new Date().toISOString(), resolved_at: null }],
         });
-      return json({ status: { indicator: url.includes('github') ? 'major' : 'none' } });
+      return json({ status: { indicator: hostname === 'www.githubstatus.com' ? 'major' : 'none' } });
     },
   );
   return pedidos;
