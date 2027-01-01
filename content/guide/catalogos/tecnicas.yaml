@@ -698,18 +698,27 @@ tecnicas:
     status: rascunho
   - id: tec_tdd
     nome: TDD
-    descricao: 'Test-Driven Development: escrever o teste antes do código, ver falhar, implementar o mínimo e refatorar.'
+    descricao: 'Desenvolvimento guiado por testes (Test-Driven Development): escrever um teste pequeno antes do código, fazê-lo passar e então melhorar o código, em ciclos curtos.'
     quando_usar:
-    - Lógica de negócio e correções de falhas
+    - Ao escrever regra de negócio com entrada e saída claras
+    - 'Ao corrigir um defeito: o teste que falha prova que você o entendeu'
     quando_evitar:
-    - Exploração descartável
-    exemplo: Teste novo de recusa com motivo escrito antes da correção; falhou, passou e o código foi simplificado.
+    - Em código descartável, feito para explorar uma ideia
+    - Quando ainda não se sabe o que deveria acontecer; descubra isso primeiro
+    exemplo: 'Para a regra "cupom vencido não dá desconto", a pessoa escreve o teste e o vê falhar. Depois acrescenta a verificação da data, vê passar e por fim separa o cálculo numa função com nome claro.'
     como_aplicar:
-    - Escreva um teste que falha
-    - Implemente o mínimo para passar
-    - Refatore com os testes verdes
-    resultado_esperado: Código coberto por testes que nasceram com ele.
-    status: rascunho
+    - Liste os casos que a regra precisa cobrir e escolha o mais simples
+    - Escreva o teste desse caso e veja-o falhar pelo motivo certo
+    - Escreva só o código necessário para passar
+    - Melhore o código novo e o antigo com os testes passando; é o passo mais esquecido
+    - Risque o caso da lista, acrescente os que lembrou e repita
+    resultado_esperado: 'Código com testes que nasceram com ele e uma interface pensada por quem a usa.'
+    checklist:
+    - "Vi cada teste falhar antes de passar?"
+    - "Parei para melhorar o código, e não só para fazê-lo passar?"
+    fonte_ids: [fowler_tdd]
+    status: publicado
+
   - id: tec_wip_limits
     nome: WIP limits
     descricao: Limites de trabalho em andamento por etapa do fluxo, para terminar antes de começar.
@@ -1485,13 +1494,29 @@ tecnicas:
     nome: Reprodução mínima
     glossario: true
     aliases: ["repro"]
-    descricao: Reduzir o problema ao menor conjunto de passos e dados que mostra a falha.
+    descricao: Reduzir o problema ao menor conjunto de passos, código e dados que ainda mostra a falha.
     quando_usar:
-    - Qualquer bug
+    - Antes de corrigir um defeito cuja causa não é óbvia
+    - 'Ao pedir ajuda a outra pessoa, a um fornecedor ou a um projeto aberto'
     quando_evitar:
-    - Falhas só visíveis em produção sem rastro (use observabilidade)
-    status: rascunho
-    exemplo: Bug reproduzido com um carrinho de 1 item, cupom expirado e boleto.
+    - 'Durante um incidente, antes de conter o dano'
+    - Quando a falha só aparece em produção e não há como repeti-la; junte antes registros e métricas
+    exemplo: 'De um relato com carrinho de doze itens, a pessoa tira um de cada vez e chega a um item, cupom vencido e pagamento por boleto.'
+    como_aplicar:
+    - Repita a falha do jeito que foi relatada e anote versão, ambiente e dados
+    - Tire uma coisa de cada vez e confira se a falha continua
+    - Se ela sumiu, devolva o que tirou; isso faz parte da causa
+    - Troque dado real por dado inventado, sem informação de ninguém
+    - Confira se outra pessoa consegue repetir só com o que você escreveu
+    - Transforme o resultado num teste que falha
+    resultado_esperado: 'Poucos passos que qualquer pessoa repete, com o resultado visto e o esperado. Muitas vezes a causa aparece no caminho.'
+    checklist:
+    - "Ainda falha com tudo o que sobrou e deixa de falhar sem qualquer parte?"
+    - "Traz o resultado visto e o esperado?"
+    - "Está livre de dado pessoal e de segredo?"
+    fonte_ids: [sscce, sre_book_troubleshooting]
+    status: publicado
+
   - id: tec_logs_e_rastreamento
     nome: Logs estruturados e rastreamento distribuído
     descricao: Logs com campos padronizados e um id de correlação que liga a requisição por todos os serviços que ela atravessa.
@@ -1533,13 +1558,28 @@ tecnicas:
     nome: Bisseção do histórico
     glossario: true
     aliases: ["bisseção"]
-    descricao: Busca binária no histórico de commits ou dados para achar a mudança que introduziu a falha.
+    descricao: 'Achar a mudança que introduziu uma falha testando sempre o meio do histórico e descartando metade a cada passo.'
     quando_usar:
-    - Regressões com histórico conhecido
+    - 'Quando algo funcionava numa versão conhecida e deixou de funcionar'
+    - Quando há muitas mudanças no intervalo e ler todas levaria tempo demais
     quando_evitar:
-    - Falhas intermitentes sem teste confiável
-    status: rascunho
-    exemplo: Bisseção em 9 commits achou a mudança que introduziu o erro de arredondamento.
+    - Em falha intermitente, sem um teste que responda sempre igual
+    - Quando a causa está fora do código, como dado, configuração ou serviço externo
+    exemplo: 'Entre a versão boa e a ruim há mil commits. Com cerca de dez testes, a bisseção aponta o commit que mudou o arredondamento.'
+    como_aplicar:
+    - Tenha um teste rápido que diga "bom" ou "ruim" sem dúvida
+    - Marque uma versão ruim e uma boa, e confirme as duas
+    - Teste o commit do meio e marque o resultado
+    - Repita até sobrar um; pule o que não compila
+    - Automatize com um comando, se o teste puder rodar sozinho
+    - Volte ao estado inicial e leia a mudança apontada para entender o porquê
+    resultado_esperado: 'O commit exato que introduziu a falha, com o contexto de quem o escreveu.'
+    checklist:
+    - "Confirmei que a versão boa é mesmo boa?"
+    - "O teste dá sempre a mesma resposta?"
+    fonte_ids: [git_bisect_doc]
+    status: publicado
+
   - id: tec_teste_regressao
     nome: Teste de regressão
     glossario: true
@@ -1587,13 +1627,14 @@ tecnicas:
     nome: Revisão de código
     glossario: true
     aliases: ["revisão de código"]
-    descricao: Revisão por outra pessoa antes de integrar a mudança.
+    descricao: 'Outra pessoa lê a mudança antes de ela entrar, para achar problemas cedo e espalhar o conhecimento do código.'
     quando_usar:
-    - Toda correção
+    - Em toda mudança que vai para a linha principal, inclusive correção pequena
+    - Quando um agente de IA escreveu o código; a responsabilidade continua sendo de uma pessoa
     quando_evitar:
     - Revisão apenas formal, sem leitura real
-    status: rascunho
-    exemplo: Revisão por uma pessoa do papel antes do merge, com comentários classificados.
+    status: publicado
+    exemplo: 'Numa mudança de oitenta linhas, quem revisa pergunta o que acontece com a lista vazia, marca isso como bloqueante e deixa como sugestão um nome melhor para a função.'
     como_aplicar:
     - "Peça a revisão a quem conhece aquela parte do código"
     - "Mantenha a mudança pequena: cerca de 100 linhas costuma ser razoável, e 1.000 costuma ser demais"
@@ -1625,7 +1666,8 @@ tecnicas:
     - Responda a cada comentário, mesmo que só para dizer que foi feito
     - Se a conversa passar de duas idas e voltas, fale ao vivo e registre a conclusão
     resultado_esperado: Uma mudança pequena, com descrição e teste, que outra pessoa entende sem perguntar.
-    status: rascunho
+    fonte_ids: [eng_practices_mudanca_pequena, eng_practices_descricao]
+    status: publicado
     exemplo: Um PR de 120 linhas corrige o cálculo do cupom, traz o teste que falhava antes e explica em três frases a causa e como conferir.
     checklist:
     - "A mudança trata um assunto só?"
@@ -2075,13 +2117,28 @@ tecnicas:
     - "Se há branch de versão, está escrito por quê e até quando?"
   - id: tec_piramide_de_testes
     nome: Pirâmide de testes
-    descricao: Muitos testes unitários rápidos, menos de integração e contrato, poucos de ponta a ponta.
+    descricao: 'Regra prática para distribuir os testes: muitos pequenos e rápidos na base, alguns que juntam partes reais no meio e poucos que percorrem o sistema inteiro no topo.'
     quando_usar:
-    - Planejar e revisar a suíte de testes
+    - Ao planejar os testes de um sistema novo
+    - Quando a suíte está lenta, instável ou ninguém confia nela
     quando_evitar:
-    - Usar só testes de ponta a ponta para tudo
-    status: rascunho
-    exemplo: 120 unitários, 18 de integração, 6 de contrato e 6 de ponta a ponta.
+    - Como proporção obrigatória; num sistema quase sem regra própria, o risco está na integração
+    exemplo: 'Num sistema de pedidos, dezenas de testes de unidade cobrem o cálculo do desconto, alguns de integração conferem a gravação no banco e dois de ponta a ponta fazem uma compra inteira.'
+    como_aplicar:
+    - Liste o que não pode quebrar, do mais ao menos grave
+    - Para cada risco, pergunte qual é o teste mais baixo que o pega
+    - Cubra regra e casos de limite com teste de unidade
+    - Confira com teste de integração onde o código encontra banco, fila ou outro serviço
+    - Reserve a ponta a ponta para as poucas jornadas mais importantes
+    - Quando um teste do topo achar um defeito, escreva um mais baixo que também o pegue
+    resultado_esperado: 'Uma suíte que responde em minutos, aponta onde quebrou e dá confiança para mudar.'
+    checklist:
+    - "Cada risco importante tem ao menos um teste?"
+    - "A mesma regra não é repetida em vários níveis?"
+    - "Os testes do topo cabem numa lista curta?"
+    fonte_ids: [fowler_piramide_de_testes]
+    status: publicado
+
   - id: tec_teste_de_carga
     nome: Teste de carga e estresse
     descricao: Mede latência, vazão e ponto de ruptura sob carga controlada.
@@ -2414,21 +2471,29 @@ tecnicas:
     status: rascunho
   - id: tec_commits_convencionais
     nome: Commits convencionais
-    descricao: 'Formato de mensagem que comunica tipo, escopo e impacto da mudança e permite changelog e versionamento automáticos.'
+    descricao: 'Formato de mensagem de commit que diz o tipo da mudança, a parte afetada e um resumo, de modo que pessoas e programas entendam o histórico.'
     quando_usar:
-    - Repositório com release, changelog e consumidores
-    - Time que quer histórico legível e rastreável
+    - 'Em projeto com versões publicadas, para gerar a lista de mudanças e escolher o próximo número'
+    - Quando o time quer um histórico fácil de ler e de filtrar
     quando_evitar:
-    - Repositório descartável ou spike sem histórico
-    - Como substituto de descrição de pull request
-    exemplo: 'feat(catalogo): adiciona filtro por linguagem e fix(api): corrige timeout da fila.'
+    - Em repositório descartável
+    - Como substituto da descrição; o tipo não explica o porquê
+    exemplo: '"feat(catalogo): adiciona filtro por linguagem" é uma novidade. "fix(api): respeita o tempo limite da fila" é uma correção. Um "!" antes dos dois pontos avisa que a mudança quebra quem usa.'
     como_aplicar:
-    - Defina os tipos e os escopos aceitos
-    - Valide a mensagem no hook ou na integração
-    - Gere changelog a partir do histórico
-    - Conecte a mudança ao versionamento semântico
-    resultado_esperado: Histórico consistente e release rastreável.
-    status: rascunho
+    - 'Escreva no formato "tipo(parte): resumo"; a parte é opcional'
+    - 'Use "feat" para novidade e "fix" para correção; combine com o time os outros tipos, como "docs" e "test"'
+    - Marque a mudança que quebra compatibilidade e explique no rodapé o que fazer
+    - Conte no corpo por que a mudança foi feita
+    - Confira o formato de forma automática antes de juntar
+    - 'Ligue ao número da versão: correção sobe o último, novidade sobe o do meio e quebra sobe o primeiro'
+    resultado_esperado: 'Histórico que se lê de relance, com lista de mudanças e versão geradas a partir dele.'
+    checklist:
+    - "O tipo está certo?"
+    - "O resumo diz o que muda sem abrir o código?"
+    - "Mudança que quebra está marcada?"
+    fonte_ids: [conventional_commits]
+    status: publicado
+
   - id: tec_atestacao_de_cadeia_de_suprimentos
     nome: Atestação de cadeia de suprimentos
     descricao: 'Produz prova de origem e integridade do artefato: quem construiu, de qual commit, com quais dependências e se houve alteração.'

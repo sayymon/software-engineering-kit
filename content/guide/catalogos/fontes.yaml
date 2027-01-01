@@ -2075,3 +2075,76 @@ fontes:
     papel_no_kit: citada
     status_revisao: revisada
     proxima_revisao: 2027-12-30
+
+  - id: fowler_piramide_de_testes
+    tipo: artigo
+    titulo: "The Practical Test Pyramid"
+    publicador: "Martin Fowler"
+    link: https://martinfowler.com/articles/practical-test-pyramid.html
+    consultado_em: 2027-01-01
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+
+  - id: fowler_tdd
+    tipo: artigo
+    titulo: "Test Driven Development"
+    publicador: "Martin Fowler"
+    link: https://martinfowler.com/bliki/TestDrivenDevelopment.html
+    consultado_em: 2027-01-01
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+
+  - id: sscce
+    tipo: artigo
+    titulo: "Short, Self Contained, Correct Example"
+    publicador: "sscce.org"
+    link: https://sscce.org/
+    consultado_em: 2027-01-01
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+
+  - id: git_bisect_doc
+    tipo: artigo
+    titulo: "git bisect, documentação"
+    publicador: "Git"
+    link: https://git-scm.com/docs/git-bisect
+    consultado_em: 2027-01-01
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+
+  - id: conventional_commits
+    tipo: norma
+    titulo: "Conventional Commits 1.0.0"
+    publicador: "Conventional Commits"
+    link: https://www.conventionalcommits.org/pt-br/v1.0.0/
+    consultado_em: 2027-01-01
+    edicao: "1.0.0"
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+
+  - id: eng_practices_descricao
+    tipo: artigo
+    titulo: "Writing good CL descriptions"
+    publicador: "Google"
+    link: https://google.github.io/eng-practices/review/developer/cl-descriptions.html
+    consultado_em: 2027-01-01
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01

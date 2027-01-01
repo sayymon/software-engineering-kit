@@ -15,7 +15,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [plugin-para-agentes](plugin-para-agentes/) | desde 2026-12-26, aprovada pelo dono. As skills `clarify-demand` e `run-demand` existem e passaram num ensaio de uma execução por caso (18 de 18, em 2026-12-27); faltam a rodada completa dos evals pelo dono (tarefas 3 e 11) e a publicação. |
 | [recomendacao-e-selos](recomendacao-e-selos/) | A fase 1 (selos fora da tela) saiu em 2026-12-07; o relatório, os critérios, a lista de revisores e a licença do radar, em 2026-12-29. As tarefas 2.3, 2.4, 3.2, 3.4 e 4.x voltam ao dono. |
 | [seo-e-indexacao](seo-e-indexacao/) | desde 2026-12-25, a pedido do dono. Separa o item "SEO" da spec `monetizacao-e-divulgacao`, porque a indexação demora e não depende do patrocínio. |
-| [sessao-editorial](sessao-editorial/) | desde 2026-12-29. O relatório, o critério, a trava e o selo existem. A limpeza de `publico` saiu em 2026-12-30. Faltam os lotes de revisão. |
+| [sessao-editorial](sessao-editorial/) | desde 2026-12-29. O relatório, o critério, a trava e o selo existem. A limpeza de `publico` saiu em 2026-12-30. O lote 1, com os fundamentos e as técnicas da jornada Primeiros passos, foi revisado em 2027-01-01. Faltam os demais lotes. |
 | [simulador-de-demandas](simulador-de-demandas/) | desde 2026-12-29, por ideia do dono, com o design aprovado no mesmo dia (decisões 1 a 12). O registro de feedback é a primeira entrega. A segunda parte de `variantes-e-fluxos-3d`, que vinha antes, já está na `main`. |
 
 ## Rascunho (12)

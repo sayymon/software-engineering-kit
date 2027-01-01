@@ -6,10 +6,11 @@ import { type Notas, type Rendered, renderEntity as renderNota } from './common/
 import type { Ctx } from './common/render/util';
 import { NOTAS_CATALOG, linhasQueDeclaram } from './catalog';
 import { NOTAS_FLOWS } from './flows';
-import { NOTAS_JOURNEYS } from './journeys';
+import { NOTAS_JOURNEYS, caminhoDaNota } from './journeys';
 
 export const NOTAS: Notas = {
   tipos: { ...NOTAS_CATALOG, ...NOTAS_JOURNEYS, ...NOTAS_FLOWS },
+  depoisDoTexto: [caminhoDaNota],
   secoesFinais: [linhasQueDeclaram],
 };
 

@@ -11,70 +11,111 @@ quando_usar:
 quando_evitar:
   - Como dogma aplicado sem contexto
   - Para justificar abstração antes de existir o segundo caso real
-status: rascunho
+status: publicado
 fonte_ids:
-  - ousterhout
-  - martin_design
+  - ousterhout_modulos
+  - ousterhout_complexidade
+  - entrevista_dry
+  - fowler_yagni
+  - lei_de_demeter
+  - martin_solid
 fontes:
-  - id: ousterhout
-    tipo: livro
-    titulo: A Philosophy of Software Design
-    link: https://web.stanford.edu/~ouster/cgi-bin/book.php
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-  - id: martin_design
+  - id: ousterhout_modulos
     tipo: artigo
-    titulo: Design Principles and Design Patterns
-    link: https://www.csc2.ncsu.edu/faculty/xie/teaching/csc326/readings/DesignPrinciplesAndDesignPatterns.pdf
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-dataVerificacao: 2026-12-02
+    titulo: "CS 190, Modular Design (notas de aula de John Ousterhout)"
+    link: https://web.stanford.edu/~ouster/cgi-bin/cs190-winter18/lecture.php?topic=modularDesign
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: ousterhout_complexidade
+    tipo: artigo
+    titulo: "CS 190, The Nature of Complexity (notas de aula de John Ousterhout)"
+    link: https://web.stanford.edu/~ouster/cgi-bin/cs190-winter18/lecture.php?topic=complexity
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: entrevista_dry
+    tipo: artigo
+    titulo: "Orthogonality and the DRY Principle (entrevista com Andy Hunt e Dave Thomas)"
+    link: https://www.artima.com/articles/orthogonality-and-the-dry-principle
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: fowler_yagni
+    tipo: artigo
+    titulo: "Yagni (Martin Fowler)"
+    link: https://martinfowler.com/bliki/Yagni.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: lei_de_demeter
+    tipo: artigo
+    titulo: "Law of Demeter, General Formulation"
+    link: https://www2.ccs.neu.edu/research/demeter/demeter-method/LawOfDemeter/general-formulation.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: martin_solid
+    tipo: artigo
+    titulo: "Solid Relevance (Robert C. Martin)"
+    link: https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+dataVerificacao: 2027-01-01
 tags:
   - fundamentos
   - design
   - codigo
 ---
 # Princípios de design de software
-Design é decidir onde colocar fronteira e dependência. O critério não é seguir sigla, é reduzir o custo de entender e mudar sem esconder complexidade essencial.
+Design é decidir como dividir o código em partes e o que cada parte precisa saber das outras. O critério não é seguir uma sigla: é deixar o código fácil de entender e de mudar.
 
-## Coesão e acoplamento
-- Coesão: o que muda junto fica junto.
-- Acoplamento: quanto uma mudança obriga a mexer em outro lugar.
-- Dependa de abstração estável, não de detalhe volátil.
-- Fronteira explícita reduz efeito colateral e facilita teste.
-- Acoplamento temporal esconde dependência em ordem de chamada.
+## O mínimo para começar
+- **Módulo** é uma parte com um trabalho: uma função, uma classe ou um pacote.
+- **Interface** é tudo o que quem usa o módulo precisa saber: nomes, parâmetros, erros e regras de uso.
+- **Coesão** é manter junto o que muda junto.
+- **Acoplamento** é o quanto uma mudança aqui obriga a mexer ali. Quanto menos, melhor.
+- **Abstração** é uma visão simples que esconde o detalhe sem esconder o que quem usa precisa decidir.
+- **Regra de bolso:** se é difícil dar um nome ou escrever um teste, a divisão provavelmente está no lugar errado.
 
-## Abstração
-- Módulo profundo: interface pequena para funcionalidade relevante.
-- Módulo raso só acrescenta camada e obriga a conhecer os dois lados.
-- Abstração esconde detalhe, mas não pode esconder decisão que o consumidor precisa.
-- Informação deve ficar no menor escopo possível.
-- Nome e contrato são parte do design, não cosmético.
+## De onde vem a complexidade
+Complexidade é tudo o que dificulta entender ou mudar o sistema. Ela nasce de **dependência** (mudar uma parte obriga a mudar outra) e de **obscuridade** (não dá para ver como funciona, nem por quê). Três sintomas ajudam a reconhecê-la:
+
+| Sintoma | Como aparece |
+|---|---|
+| Mudança que se espalha | Trocar uma cor exige editar dez arquivos |
+| Carga mental | É preciso lembrar de muita coisa para mexer com segurança |
+| Desconhecido que ninguém avisa | Falta uma informação, e nada no código mostra que ela falta |
+
+Ela cresce aos poucos, em pequenas concessões. Por isso o cuidado diário vale mais que uma grande reforma.
+
+## Módulos profundos
+Um módulo **profundo** entrega muita coisa por uma interface pequena. Ler um arquivo é um exemplo: poucas operações escondem disco, cache e permissões. Um módulo **raso** tem uma interface quase tão complicada quanto o que faz, e só acrescenta uma camada para aprender.
+
+- Deixe cada decisão de projeto num lugar só, fora da interface.
+- Divida pelo que cada parte sabe, e não pela ordem em que as coisas acontecem.
+- Classe pequena não é objetivo. Muitas classes rasas também são complexidade.
 
 ## Princípios clássicos
-- Responsabilidade única: um motivo claro para mudar.
-- Aberto para extensão, fechado para modificação quando a variação é prevista.
-- Substituição: subtipo não quebra o contrato do tipo base.
-- Interface segregada: cliente não depende do que não usa.
-- Inversão de dependência: política não depende de detalhe de infraestrutura.
-- Composição antes de herança quando o comportamento varia.
-- Lei de Demeter: fale com o vizinho, não com o vizinho do vizinho.
-- DRY: duplique conhecimento, não texto; duas telas parecidas podem ter regra diferente.
-- KISS e YAGNI: a solução mais simples que atende hoje.
+| Princípio | O que pede | Quando vira exagero |
+|---|---|---|
+| Responsabilidade única | Um motivo para mudar | Uma classe por linha de regra |
+| Aberto e fechado | Variação prevista entra sem reescrever o que existe | Ponto de extensão que ninguém usa |
+| Substituição | O subtipo cumpre o que o tipo base promete | |
+| Interface segregada | Ninguém depende do que não usa | Uma interface por método |
+| Inversão de dependência | A regra de negócio não depende do detalhe técnico | Interface com uma implementação só, sem motivo |
+| DRY | Cada **conhecimento** tem uma só representação | Juntar trechos parecidos que mudam por motivos diferentes |
+| YAGNI | Não construa o que só talvez seja preciso | Usar como desculpa para não manter o código limpo |
+| Lei de Demeter | Fale só com quem está perto | Camada que só repassa chamada |
 
-## Complexidade
-- Complexidade vem de dependência e obscuridade.
-- Mudança pequena que exige entender o sistema inteiro é sinal de design ruim.
-- Exceção e estado global espalham entendimento.
-- Comentário explica intenção e decisão; código não deve precisar de tradutor.
-- Excesso de abstração também é complexidade.
+**DRY não é "nunca repita código".** Duas telas podem ter trechos iguais e regras diferentes. E uma mesma regra pode estar repetida com nomes diferentes, no código, no banco e na documentação: essa é a repetição que custa caro.
 
-## Sinais de alerta
-- Classe ou módulo que faz tudo.
-- Interface que só repassa chamada.
-- Herança usada para reutilizar código.
-- Duplicação de regra com nomes diferentes.
-- Dependência circular entre pacotes.
-- Teste difícil por falta de fronteira.
+## Erros comuns
+- Abstrair no primeiro caso. Espere o segundo ou o terceiro para ver o que de fato varia.
+- Usar herança só para reaproveitar código. Prefira compor.
+- Criar uma classe que faz tudo, ou dois pacotes que dependem um do outro.
+- Depender da ordem de chamada sem avisar: chamar `iniciar` antes de `salvar`, por exemplo.
+- Aplicar um princípio porque ele tem nome. Diga qual mudança ele deixa mais fácil.
+
+## Pratique
+Pegue um código seu e escolha uma mudança provável, como uma nova forma de desconto. Conte quantos arquivos teria de editar. Reorganize para que a decisão fique num lugar só, com os testes passando antes e depois, e conte de novo.
+
+## Para ir mais fundo
+O livro "A Philosophy of Software Design", de John Ousterhout, desenvolve a ideia de módulo profundo. As notas de aula dele, nas fontes, são abertas.
 
 Relacionado: [[clean_architecture|Arquitetura limpa]], [[arquitetura_hexagonal|Arquitetura hexagonal]], [[monolito_modular|Monolito modular]] e [[anti_corruption_layer|Anti-corruption layer]].

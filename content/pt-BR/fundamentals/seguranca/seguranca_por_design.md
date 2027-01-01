@@ -11,83 +11,88 @@ quando_usar:
 quando_evitar:
   - Como substituto de teste, revisão especializada ou resposta a incidente.
   - Para tratar segurança como checklist único no fim do projeto.
-status: rascunho
+status: publicado
 fonte_ids:
+  - saltzer_schroeder
+  - owasp_threat_modeling
+  - owasp_top10
   - nist_ssdf
   - owasp_asvs
-  - saltzer_schroeder
 fontes:
   - id: saltzer_schroeder
     tipo: artigo
-    titulo: The Protection of Information in Computer Systems
-    link: https://doi.org/10.1109/PROC.1975.9939
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-dataVerificacao: 2026-12-02
+    titulo: "The Protection of Information in Computer Systems (Saltzer e Schroeder, 1975)"
+    link: https://web.mit.edu/Saltzer/www/publications/protection/Basic.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+dataVerificacao: 2027-01-01
 tags:
   - fundamentos
   - seguranca
 ---
 # Segurança por design
-Segurança por design é uma decisão de engenharia: quem pode fazer o quê, sobre qual dado, em qual contexto e com qual evidência. Ela começa no requisito e termina na resposta ao incidente, não em uma etapa separada.
+Segurança por design é decidir, antes de construir, quem pode fazer o quê, com qual dado, e o que acontece quando algo dá errado. Consertar depois custa mais, e às vezes o dado já vazou.
+
+## O mínimo para começar
+Cinco hábitos evitam boa parte dos problemas:
+
+1. **Não confie no que chega de fora.** Formulário, endereço, arquivo e resposta de outro sistema podem ser manipulados. Confira no servidor, sempre.
+2. **Confira a permissão em cada pedido.** Estar logado não basta: a pessoa pode ver **este** pedido, ou só os dela?
+3. **Dê só o acesso necessário.** Vale para pessoas, serviços e chaves.
+4. **Segredo fica fora do código.** Nem no repositório, nem no log. Veja [[secrets_management|Gestão de segredos]].
+5. **Na dúvida, negue.** Se a verificação falhar, o resultado é "não".
+
+Dois termos que se confundem: **autenticação** prova quem é a pessoa; **autorização** decide o que ela pode fazer.
+
+## Quatro perguntas para qualquer mudança
+É a essência da [[threat_modeling|modelagem de ameaças]], e cabe em quinze minutos:
+
+1. **No que estamos trabalhando?** Desenhe as partes, os dados e por onde eles passam. Marque onde a confiança muda: internet, parceiro, rede interna, operador.
+2. **O que pode dar errado?** Quem ganharia algo abusando disto, e como?
+3. **O que vamos fazer?** Para cada ameaça: reduzir, eliminar, transferir ou aceitar, com responsável.
+4. **Fizemos um bom trabalho?** Confira se a proteção existe e funciona. Refaça quando o desenho mudar.
 
 ## Princípios
-- Menor privilégio: cada identidade recebe o mínimo para a tarefa.
-- Defesa em profundidade: nenhum controle isolado é a única barreira.
-- Falhar fechado: erro de autorização, validação ou criptografia nega acesso.
-- Mediação completa: toda operação relevante passa por verificação.
-- Superfície mínima: menos endpoints, portas, permissões e dados expostos.
-- Padrão seguro: a configuração inicial já é a mais restritiva.
-- Não confiar na entrada: cliente, integração e ferramenta externa são não confiáveis.
-- Economia de mecanismo: menos mecanismos, menos caminhos para errar.
+Os seis primeiros vêm de um artigo de 1975 e continuam atuais.
 
-## Modelagem de ameaças
-1. Liste ativos: dado, credencial, dinheiro, reputação e disponibilidade.
-2. Desenhe fronteiras: internet, parceiro, rede interna, operador e modelo.
-3. Identifique adversários e o que eles ganham em cada etapa.
-4. Para cada ameaça, registre o controle, o que ele não cobre e como detectar.
-5. Refaça quando o desenho, o dado ou a exposição mudar.
-
-## Identidade e autorização
-- Autenticação prova quem é; autorização decide o que pode.
-- Sessão, token e credencial de serviço têm ciclo de vida, escopo e revogação.
-- Autorize por recurso e por ação, não só por rota.
-- Delegação e integração de terceiro exigem escopo mínimo e auditoria.
-- Segredo não vai no código, no log nem no repositório; use [[secrets_management|Gestão de segredos]].
+| Princípio | Na prática |
+|---|---|
+| Menor privilégio | O serviço de relatório só lê, e só o que precisa |
+| Padrão que nega | Rota nova nasce fechada até alguém liberar |
+| Mediação completa | Toda leitura e escrita passa pela verificação, inclusive a interna |
+| Economia de mecanismo | Um só caminho de autorização, pequeno e revisável |
+| Projeto aberto | A proteção depende da chave, e não de ninguém conhecer o código |
+| Fácil de usar certo | Se o caminho seguro é difícil, as pessoas desviam dele |
+| Defesa em profundidade | Se uma barreira falhar, há outra |
+| Superfície mínima | Menos rotas, portas, permissões e dados guardados |
 
 ## Dados
-- Classifique antes de armazenar; minimização reduz impacto.
-- Criptografe em trânsito e em repouso; chave e rotação fazem parte do desenho.
-- Tokenize ou mascare dado pessoal quando o valor original não é necessário.
-- Retenção e descarte explícitos evitam acúmulo sem dono.
-- Log de auditoria registra quem fez o quê, sem vazar o conteúdo sensível.
+- Pergunte primeiro se precisa guardar. O dado que você não tem não vaza.
+- Classifique: público, interno, pessoal, sensível. A proteção depende disso.
+- Cifre no caminho e em repouso, e planeje a troca das chaves.
+- Defina por quanto tempo guarda e como apaga.
+- Registre quem fez o quê, sem copiar para o log o conteúdo sensível.
 
-## Cadeia de suprimentos
-- Toda dependência é código de terceiro com licença, atualização e vulnerabilidade.
-- SBOM e proveniência tornam a composição rastreável.
-- Atualização automatizada e varredura contínua reduzem janela de exposição.
-- Dependência abandonada é risco mesmo sem CVE publicada.
+## Dependências
+Cada biblioteca é código de outra pessoa rodando com os seus acessos. Mantenha a lista do que usa, atualize com frequência e desconfie do que foi abandonado. Veja [[sbom_provenance|SBOM e proveniência]].
 
-## Ciclo de vida
-- Requisito: abuso, privacidade, autorização e limite de taxa entram no critério de aceite.
-- Desenho: modelo de ameaças e decisão de arquitetura registrada.
-- Código: revisão, análise estática e teste de autorização.
-- Verificação: teste dinâmico, análise de composição e teste de penetração autorizado.
-- Operação: alerta, runbook, resposta e aprendizado.
+## Em cada etapa
+| Etapa | O que fazer |
+|---|---|
+| Requisito | Escrever também o abuso: "o que acontece se trocarem o número no endereço?" |
+| Desenho | As quatro perguntas, com a decisão registrada |
+| Código | Revisão, [[sast_dast_sca|análise automática]] e teste de permissão |
+| Entrega | [[security_testing|Testes de segurança]] conforme o risco |
+| Operação | Alerta, plano de resposta e aprendizado |
 
-## Verificação
-- [[security_testing|Testes de segurança]] cobrem o comportamento esperado e o abuso.
-- [[sast_dast_sca|SAST, DAST e SCA]] olham código, execução e dependência.
-- [[sbom_provenance|SBOM e proveniência]] respondem o que compõe a entrega.
-- [[threat_modeling|Modelagem de ameaças]] conecta ativo, ameaça e controle.
-- [[aplicacoes_perifericas|Aplicações periféricas]] lembram que a superfície cresce fora do core.
+## Erros comuns
+- Validar só no navegador. Quem ataca não usa o seu formulário.
+- Esconder o botão e deixar a rota aberta.
+- Dar permissão ampla para resolver um caso e nunca mais voltar.
+- Mostrar o erro completo para quem está de fora.
+- Aceitar um risco sem dono nem prazo.
 
-## Sinais de alerta
-- Segurança tratada como tarefa do fim do ciclo.
-- Permissão ampla para resolver um caso pontual.
-- Validação apenas no cliente.
-- Segredo em variável de ambiente sem rotação.
-- Log com dado pessoal ou token.
-- Exceção de segurança sem dono e sem prazo.
+## Pratique
+Num projeto seu com login, crie dois usuários. Entre como o primeiro, copie o endereço de um item dele e abra como o segundo. Se abrir, você achou uma falha de controle de acesso, a primeira da [[owasp_top_10_2025|lista da OWASP]]. Corrija no servidor e deixe um teste que tente de novo.
 
-Relacionado: [[threat_modeling|Modelagem de ameaças]], [[defense_in_depth|Defesa em profundidade]], [[least_privilege|Menor privilégio]], [[zero_trust|Confiança zero]], [[fail_secure|Falhar fechado]] e [[incident_response|Resposta a incidentes]].
+Relacionado: [[threat_modeling|Modelagem de ameaças]], [[defense_in_depth|Defesa em profundidade]], [[least_privilege|Menor privilégio]], [[zero_trust|Confiança zero]], [[fail_secure|Falhar fechado]], [[aplicacoes_perifericas|Aplicações periféricas]] e [[incident_response|Resposta a incidentes]].

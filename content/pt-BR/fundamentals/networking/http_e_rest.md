@@ -10,11 +10,18 @@ quando_usar:
 quando_evitar:
   - Para conversa contínua nos dois sentidos, como um jogo ou um editor compartilhado; avalie uma conexão persistente.
   - Quando a operação não cabe bem em recursos e forçar o modelo deixa a API confusa.
-status: rascunho
+status: publicado
 fonte_ids:
   - rfc_http_semantica
   - rfc_http_cache
+  - rfc_http_patch
 fontes:
+  - id: rfc_http_patch
+    tipo: artigo
+    titulo: "RFC 5789, PATCH Method for HTTP"
+    link: https://www.rfc-editor.org/rfc/rfc5789.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
   - id: rfc_http_semantica
     tipo: artigo
     titulo: "RFC 9110, HTTP Semantics"
@@ -27,7 +34,7 @@ fontes:
     link: https://www.rfc-editor.org/rfc/rfc9111.html
     status_revisao: revisada
     proxima_revisao: 2027-12-29
-dataVerificacao: 2026-12-29
+dataVerificacao: 2027-01-01
 tags:
   - fundamentos
   - redes
@@ -42,7 +49,7 @@ HTTP é uma conversa de pedido e resposta. O pedido leva um método, um endereç
 - **2xx** deu certo, **3xx** está em outro lugar, **4xx** o pedido tem problema e **5xx** o servidor falhou.
 - **Cabeçalhos** levam o que não é o conteúdo: formato, autenticação, validade do cache.
 - **Seguro** é o método que só lê, como o GET. Ele não deve mudar nada no servidor.
-- **Idempotente** é o que tem o mesmo efeito se chegar uma ou várias vezes. GET, PUT e DELETE são; POST não é.
+- **Idempotente** é o que tem o mesmo efeito se chegar uma ou várias vezes. GET, PUT e DELETE são. POST e PATCH não dão essa garantia.
 - **Contrato** é o combinado sobre endereços, campos e erros. Mudar o contrato quebra quem usa.
 
 ## Códigos que mais aparecem
@@ -65,7 +72,7 @@ A rede falha depois que o servidor fez o trabalho e antes de a resposta chegar. 
 ## Cache
 - O servidor diz por quanto tempo a resposta vale.
 - Com um identificador de versão, o cliente pergunta "mudou?" e recebe 304, sem corpo, quando não mudou.
-- Resposta com dado de uma pessoa não pode ficar em cache compartilhado.
+- Resposta com dado de uma pessoa não pode ficar em cache compartilhado. Marque-a como privada.
 
 ## Erros comuns
 - Responder 200 com uma mensagem de erro no corpo. Quem chama acha que deu certo.

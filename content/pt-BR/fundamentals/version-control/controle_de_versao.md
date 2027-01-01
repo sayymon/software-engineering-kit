@@ -10,17 +10,31 @@ quando_usar:
 quando_evitar:
   - Como cópia de segurança de arquivos grandes e gerados; guarde o que gera o arquivo, não o arquivo.
   - Para guardar senha, chave ou dado pessoal; a história mantém o que foi apagado depois.
-status: rascunho
+status: publicado
 fonte_ids:
   - pro_git
+  - pro_git_rebase
+  - git_merge
 fontes:
+  - id: pro_git_rebase
+    tipo: livro
+    titulo: "Pro Git, Rebasing"
+    link: https://git-scm.com/book/en/v2/Git-Branching-Rebasing
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: git_merge
+    tipo: artigo
+    titulo: "git merge, documentação"
+    link: https://git-scm.com/docs/git-merge
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
   - id: pro_git
     tipo: livro
     titulo: "Pro Git, Branching and Merging"
     link: https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging
     status_revisao: revisada
     proxima_revisao: 2027-12-29
-dataVerificacao: 2026-12-29
+dataVerificacao: 2027-01-01
 tags:
   - fundamentos
   - controle-de-versao
@@ -48,7 +62,7 @@ Não reaplique commits que já estão na cópia compartilhada e que alguém pode
 1. Leia os dois lados e entenda a intenção de cada um.
 2. Escreva o resultado certo, que pode não ser nenhum dos dois.
 3. Rode os testes antes de concluir a junção.
-4. Se perdeu o fio, cancele a junção e comece de novo. Nada se perde.
+4. Se perdeu o fio, cancele a junção e comece de novo. Para isso ser seguro, faça commit do seu trabalho **antes** de juntar: o que não estava num commit pode se perder.
 
 ## Erros comuns
 - Guardar uma semana de trabalho num commit só. Ninguém revisa bem, e desfazer leva tudo junto.

@@ -58,7 +58,12 @@ export type NotasPorTipo = Readonly<Record<string, EstrategiaDeNota>>;
 export type SecaoFinal = (ctx: Ctx, page: Page) => Html;
 
 /** What the skeleton receives from the composition root: the strategies by tipo and the closing sections. */
-export type Notas = { readonly tipos: NotasPorTipo; readonly secoesFinais: readonly SecaoFinal[] };
+export type Notas = {
+  readonly tipos: NotasPorTipo;
+  /** What comes right after the text, before the sources. */
+  readonly depoisDoTexto?: readonly SecaoFinal[];
+  readonly secoesFinais: readonly SecaoFinal[];
+};
 
 const SEM_CAMPOS: Campos = { facts: [], rels: [] };
 
@@ -419,7 +424,7 @@ export function renderEntity(ctx: Ctx, page: Page, notas: Notas): Rendered {
   const texto = html`${meio.html}${!soCorpo && anchored(ctx, page, notas.tipos)}${prose}`;
   // The same HTML, escaped by the renderer: ligarNoHtml only wraps words of the text in links to the glossary.
   const comTermos = ctx.ligador ? raw(ligarNoHtml(texto.__html, ctx.ligador, new Set([page.id])), 'markdown') : texto;
-  const corpo = html`<div class="entity-body">${comTermos}${fontes(ctx, page.entity.data)}${skills(ctx, page)}${estrategia?.depoisDasSkills?.(ctx, page)}${inbound(ctx, page)}${notas.secoesFinais.map((secao) => secao(ctx, page))}</div>`;
+  const corpo = html`<div class="entity-body">${comTermos}${notas.depoisDoTexto?.map((secao) => secao(ctx, page))}${fontes(ctx, page.entity.data)}${skills(ctx, page)}${estrategia?.depoisDasSkills?.(ctx, page)}${inbound(ctx, page)}${notas.secoesFinais.map((secao) => secao(ctx, page))}</div>`;
   const pagina = html`${head(ctx, page, estrategia)}${corpo}${!soCorpo && indiceDaNota(ctx, corpo)}`;
   return { html: pagina.__html, diagrams, flow: meio.flow ?? false };
 }

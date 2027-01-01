@@ -1,0 +1,155 @@
+# Caminho de quem está chegando: as notas de fundamentos e as técnicas da jornada Primeiros passos. Os guias e a demanda Bug entram no próximo lote.
+lote: 1
+nome: primeiros-passos-fundamentos
+data: 2027-01-01
+papel: tech_lead
+itens:
+  - id: controle_de_versao
+    estado: publicado
+    fontes_relidas:
+      - { id: pro_git_rebase, data: 2027-01-01 }
+      - { id: git_merge, data: 2027-01-01 }
+    correcoes:
+      - 'Cancelar uma junção só é seguro com tudo em commit; a nota dizia que nada se perde'
+  - id: principios_de_design
+    estado: publicado
+    fontes_relidas:
+      - { id: ousterhout_modulos, data: 2027-01-01 }
+      - { id: ousterhout_complexidade, data: 2027-01-01 }
+      - { id: entrevista_dry, data: 2027-01-01 }
+      - { id: fowler_yagni, data: 2027-01-01 }
+      - { id: lei_de_demeter, data: 2027-01-01 }
+      - { id: martin_solid, data: 2027-01-01 }
+    correcoes:
+      - 'DRY estava ao contrário: dizia "duplique conhecimento, não texto"'
+      - 'Texto reescrito com o mínimo para começar, erros comuns e prática'
+      - 'Livro que não foi lido deixou de ser fonte e virou leitura sugerida'
+  - id: analise_estatica_e_formatacao
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_ferramentas_de_analise, data: 2027-01-01 }
+      - { id: eng_practices_o_que_revisar, data: 2027-01-01 }
+      - { id: git_blame_ignorar, data: 2027-01-01 }
+    correcoes:
+      - 'Mudar a ordem dos imports pode mudar o comportamento; a nota dizia que nunca muda'
+      - 'Limites da análise de segurança descritos como na fonte'
+      - 'Mínimo para começar, erros comuns e prática'
+  - id: teoria_de_testes
+    estado: publicado
+    fontes_relidas:
+      - { id: fowler_piramide_de_testes, data: 2027-01-01 }
+      - { id: fowler_dubles, data: 2027-01-01 }
+      - { id: fowler_cobertura, data: 2027-01-01 }
+      - { id: fowler_testes_nao_deterministicos, data: 2027-01-01 }
+    correcoes:
+      - 'Tipos de dublê completos, com o dummy, e mock separado de spy como na fonte'
+      - 'Texto reescrito com o mínimo para começar, erros comuns e prática'
+  - id: http_e_rest
+    estado: publicado
+    fontes_relidas:
+      - { id: rfc_http_semantica, data: 2027-01-01 }
+      - { id: rfc_http_cache, data: 2027-01-01 }
+      - { id: rfc_http_patch, data: 2027-01-01 }
+    correcoes:
+      - 'PATCH também não garante idempotência'
+  - id: fundamentos_de_redes
+    estado: publicado
+    fontes_relidas:
+      - { id: rfc_tcp, data: 2027-01-01 }
+      - { id: rfc_tls, data: 2027-01-01 }
+      - { id: rfc_http3, data: 2027-01-01 }
+      - { id: rfc_udp, data: 2027-01-01 }
+    correcoes:
+      - 'Perda no TCP segura todos os pedidos da conexão; a nota falava em bloqueio no receptor'
+      - 'Repetir sozinho só o que é idempotente'
+      - 'Texto reescrito com o mínimo para começar, erros comuns e prática'
+  - id: consultas_sql
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_sqli, data: 2027-01-01 }
+      - { id: sql_expressoes_de_tabela, data: 2027-01-01 }
+      - { id: sql_limite, data: 2027-01-01 }
+      - { id: sql_paginacao_por_chave, data: 2027-01-01 }
+    correcoes:
+      - 'Paginação precisa de uma ordem sem empate'
+  - id: modelagem_indices_e_transacoes
+    estado: publicado
+    fontes_relidas:
+      - { id: banco_isolamento, data: 2027-01-01 }
+      - { id: banco_travas, data: 2027-01-01 }
+      - { id: banco_indice_composto, data: 2027-01-01 }
+      - { id: banco_tipos_de_indice, data: 2027-01-01 }
+      - { id: banco_indice_parcial, data: 2027-01-01 }
+      - { id: banco_indice_de_expressao, data: 2027-01-01 }
+      - { id: banco_leitura_so_do_indice, data: 2027-01-01 }
+      - { id: banco_registro_antecipado, data: 2027-01-01 }
+      - { id: banco_plano, data: 2027-01-01 }
+    correcoes:
+      - 'Índice composto rende mais nas primeiras colunas, e não "define o que ele consegue filtrar"'
+      - 'Texto reescrito com o mínimo para começar, erros comuns e prática'
+  - id: depuracao_sistematica
+    estado: publicado
+    fontes_relidas:
+      - { id: sre_book_troubleshooting, data: 2027-01-01 }
+  - id: seguranca_por_design
+    estado: publicado
+    fontes_relidas:
+      - { id: saltzer_schroeder, data: 2027-01-01 }
+      - { id: owasp_threat_modeling, data: 2027-01-01 }
+    correcoes:
+      - 'Princípios separados entre os do artigo de 1975 e os demais'
+      - 'Modelagem de ameaças reduzida às quatro perguntas da fonte'
+      - 'Texto reescrito com o mínimo para começar, erros comuns e prática'
+  - id: owasp_top_10_2025
+    estado: revisado
+    fontes_relidas:
+      - { id: owasp_top10, data: 2027-01-01 }
+    pendencia: 'A página mostra a família "Arquitetura distribuída". Falta criar a família Segurança para os padrões dessa área.'
+    correcoes:
+      - 'Ids internos apareciam na tela no lugar dos nomes'
+      - 'Injeção apontava só para validação de entradas; a defesa principal é a consulta com parâmetro'
+      - 'A07 e A10 ganharam a defesa certa'
+      - 'Explicação de cada risco, como usar, erros comuns e prática'
+  - id: tec_piramide_de_testes
+    estado: publicado
+    fontes_relidas:
+      - { id: fowler_piramide_de_testes, data: 2027-01-01 }
+    correcoes:
+      - 'Como aplicar, resultado esperado e fonte'
+  - id: tec_tdd
+    estado: publicado
+    fontes_relidas:
+      - { id: fowler_tdd, data: 2027-01-01 }
+    correcoes:
+      - 'Lista de casos antes do ciclo e melhoria do código como passo próprio'
+  - id: tec_reproducao_minima
+    estado: publicado
+    fontes_relidas:
+      - { id: sscce, data: 2027-01-01 }
+      - { id: sre_book_troubleshooting, data: 2027-01-01 }
+    correcoes:
+      - 'Como aplicar, resultado esperado e fonte'
+  - id: tec_bisect
+    estado: publicado
+    fontes_relidas:
+      - { id: git_bisect_doc, data: 2027-01-01 }
+    correcoes:
+      - 'Como aplicar, resultado esperado e fonte'
+  - id: tec_commits_convencionais
+    estado: publicado
+    fontes_relidas:
+      - { id: conventional_commits, data: 2027-01-01 }
+    correcoes:
+      - 'Formato, tipos e relação com a versão descritos como na especificação'
+  - id: tec_preparar_pull_request
+    estado: publicado
+    fontes_relidas:
+      - { id: eng_practices_mudanca_pequena, data: 2027-01-01 }
+      - { id: eng_practices_descricao, data: 2027-01-01 }
+  - id: tec_code_review
+    estado: publicado
+    fontes_relidas:
+      - { id: eng_practices_velocidade, data: 2027-01-01 }
+      - { id: eng_practices_mudanca_pequena, data: 2027-01-01 }
+    correcoes:
+      - 'Vale para toda mudança, e não só para correção'

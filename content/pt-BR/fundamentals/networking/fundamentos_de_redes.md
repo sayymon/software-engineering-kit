@@ -11,79 +11,104 @@ quando_usar:
 quando_evitar:
   - Como substituto de medição no caminho real; topologia e tráfego mudam o resultado.
   - Para justificar otimização de rede antes de medir o tempo de aplicação e de banco.
-status: rascunho
+status: publicado
 fonte_ids:
-  - kurose_ross
   - rfc_tcp
   - rfc_tls
+  - rfc_http3
+  - rfc_udp
 fontes:
-  - id: kurose_ross
-    tipo: livro
-    titulo: Computer Networking, a Top-Down Approach
-    link: https://www.pearson.com/en-us/subject-catalog/p/computer-networking-a-top-down-approach/P200000003335
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
   - id: rfc_tcp
     tipo: artigo
-    titulo: RFC 9293, Transmission Control Protocol
+    titulo: "RFC 9293, Transmission Control Protocol"
     link: https://www.rfc-editor.org/rfc/rfc9293.html
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
   - id: rfc_tls
     tipo: artigo
-    titulo: RFC 8446, The Transport Layer Security Protocol
+    titulo: "RFC 8446, The Transport Layer Security Protocol"
     link: https://www.rfc-editor.org/rfc/rfc8446.html
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-dataVerificacao: 2026-12-02
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: rfc_http3
+    tipo: artigo
+    titulo: "RFC 9114, HTTP/3"
+    link: https://www.rfc-editor.org/rfc/rfc9114.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: rfc_udp
+    tipo: artigo
+    titulo: "RFC 8085, UDP Usage Guidelines"
+    link: https://www.rfc-editor.org/rfc/rfc8085.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+dataVerificacao: 2027-01-01
 tags:
   - fundamentos
   - redes
   - distribuidos
 ---
 # Fundamentos de redes
-Uma aplicação não conversa com outra diretamente. Ela entrega bytes a uma pilha de protocolos que resolve nomes, escolhe rotas, controla perda e ordem, protege o conteúdo e só então entrega a mensagem. Cada camada adiciona custo e ponto de falha.
+Uma aplicação não conversa direto com a outra. Ela entrega os dados a uma pilha de protocolos, que acha o endereço, escolhe o caminho, trata perda e protege o conteúdo. Cada etapa leva tempo e pode falhar.
 
-## Camadas e responsabilidades
-- Aplicação: formato da mensagem, métodos, códigos de resposta, cabeçalhos e cache.
-- Transporte: entrega fim a fim, com ou sem garantia de ordem e confiabilidade.
-- Rede: endereçamento e roteamento entre redes.
-- Enlace e físico: acesso ao meio, quadros e sinal.
+## O mínimo para começar
+Ao abrir um site, acontece nesta ordem:
 
-## Nomes, endereços e portas
-- Nome legível resolve para endereço de rede; a resolução pode ser cacheada e pode falhar.
-- Endereço identifica a máquina; porta identifica o processo.
-- Tradução de endereço e proxy escondem a origem e mudam o que o servidor enxerga.
-- Balanceamento distribui conexões, mas não corrige uma aplicação lenta.
+1. **Nome:** o navegador pergunta ao DNS qual é o endereço de `exemplo.com`.
+2. **Conexão:** ele abre um canal com esse endereço, numa **porta** (o número que diz qual programa atende; na web segura é a 443).
+3. **Segurança:** o **TLS** confirma quem é o servidor e combina as chaves que cifram a conversa.
+4. **Pedido e resposta:** só agora o [[http_e_rest|HTTP]] pede a página.
 
-## Transporte
-- TCP entrega em ordem, detecta perda, retransmite e ajusta a taxa ao congestionamento; paga handshake e cabeçalho.
-- UDP não garante ordem nem entrega; serve para tempo real, telemetria e protocolos que tratam a perda na aplicação.
-- Controle de fluxo protege o receptor; controle de congestionamento protege a rede.
-- Multiplexação permite várias requisições na mesma conexão, mas não elimina bloqueio no receptor.
+Três palavras aparecem em todo problema de rede:
+- **Latência:** o tempo de ida e volta. Distância custa, e nenhum servidor rápido compensa.
+- **Perda:** um pacote não chegou e foi preciso mandar de novo.
+- **Timeout:** o tempo máximo de espera. Sem ele, um serviço lento trava quem o chama.
 
-## Segurança na rede
-- TLS autentica o servidor, negocia chaves e criptografa o canal; certificado inválido deve falhar fechado.
-- Autenticação mútua acrescenta a identidade do cliente, útil entre serviços.
-- Criptografia em trânsito não protege dado em repouso nem autoriza acesso.
-- Terminar a segurança em um proxy exige decidir quem vê o conteúdo e onde ele fica.
+## Camadas
+| Camada | Cuida de | Exemplo de problema |
+|---|---|---|
+| Aplicação | Formato e sentido da mensagem | Código 500, cabeçalho errado |
+| Transporte | Entrega entre programas | Conexão recusada, perda |
+| Rede | Endereço e caminho | Rota errada, bloqueio |
+| Enlace e físico | O meio: cabo, rádio | Wi-Fi fraco |
 
-## Latência e falha
-- Ida e volta, resolução de nome, handshake, fila e serialização somam antes do primeiro byte útil.
-- Perda e retransmissão elevam a cauda de latência, não só a média.
-- Timeout curto demais gera retrabalho; longo demais segura recurso. Combine com [[retry_backoff_exponencial|Retry com backoff]] e [[circuit_breaker|Circuit breaker]].
-- Repetição sem idempotência duplica efeito; limite a repetição a operações seguras.
-- [[backpressure|Backpressure]], [[load_shedding|Load shedding]] e [[rate_limiting|Rate limiting]] protegem o receptor quando a demanda excede a capacidade.
+## TCP e UDP
+- **TCP** entrega tudo e em ordem. Detecta perda, reenvia e reduz o ritmo quando a rede congestiona. Paga por isso com a abertura da conexão.
+- **UDP** só envia. Não garante entrega, nem ordem, nem controla o ritmo. Serve para voz, vídeo ao vivo e para protocolos que tratam a perda por conta própria.
+- No TCP, **um pacote perdido segura tudo o que vem depois dele**, mesmo de pedidos diferentes na mesma conexão. É um dos motivos do HTTP/3, que usa QUIC sobre UDP.
 
-## Caminho de entrada
-- [[api_gateway|API gateway]] concentra autenticação, roteamento e limite.
-- [[service_mesh|Service mesh]] move políticas de tráfego e segurança para junto do serviço.
-- Cache e entrega de borda reduzem distância, mas criam invalidação e consistência a resolver.
+## Segurança no caminho
+- O TLS sempre autentica o servidor. Autenticar também o cliente é opcional e útil entre serviços.
+- Certificado inválido deve interromper a conexão. Não desligue a verificação "só para testar".
+- Cifrar o caminho não protege o dado guardado nem decide quem tem permissão.
+- Se um intermediário encerra o TLS, ele vê o conteúdo. Decida isso de propósito.
+
+## Quando a rede falha
+- O pedido pode ter sido atendido mesmo sem a resposta chegar. Só repita sozinho o que é [[http_e_rest|idempotente]].
+- Repita com espera crescente e com limite: [[retry_backoff_exponencial|Retry com backoff]].
+- Pare de insistir num serviço que caiu: [[circuit_breaker|Circuit breaker]].
+- Proteja quem recebe: [[backpressure|Backpressure]], [[load_shedding|Load shedding]] e [[rate_limiting|Rate limiting]].
+- Olhe os casos mais lentos, e não só a média. A perda aparece na cauda.
+
+## Entre o cliente e o serviço
+- **Balanceador** reparte as conexões, mas não conserta aplicação lenta.
+- **[[api_gateway|API gateway]]** concentra autenticação, rotas e limites.
+- **[[service_mesh|Service mesh]]** leva regras de tráfego e segurança para perto de cada serviço.
+- **Cache na borda** encurta a distância e cria o trabalho de invalidar.
 
 ## Como investigar
-1. Meça o tempo por etapa: nome, conexão, segurança, envio, espera e resposta.
-2. Compare cliente e servidor; a diferença mostra onde o tempo é gasto.
-3. Verifique perda, retransmissão, fila e saturação antes de culpar a aplicação.
-4. Reproduza com o mesmo caminho de rede e a mesma carga; laboratório limpo engana.
+1. Meça cada etapa: nome, conexão, segurança, espera e resposta.
+2. Compare o tempo visto no cliente com o visto no servidor. A diferença é o caminho.
+3. Verifique perda, fila e saturação antes de culpar o código.
+4. Repita pelo mesmo caminho e com a mesma carga.
+
+## Erros comuns
+- Chamar outro serviço sem timeout.
+- Repetir tudo que falhou, sem espera nem limite, e derrubar quem já estava mal.
+- Fazer dez chamadas em sequência quando uma só traria tudo.
+- Testar na própria máquina e concluir que a rede é rápida.
+
+## Pratique
+Abra as ferramentas do navegador, aba de rede, e recarregue um site. Num pedido, ache o tempo de nome, conexão, TLS e espera. Recarregue e veja quais somem, porque a conexão foi reaproveitada. Por fim, simule uma rede lenta e anote o que muda.
 
 Relacionado: [[consistencia_e_consenso|Consistência e consenso]], [[timeout|Timeout]], [[retry_backoff_exponencial|Retry com backoff]] e [[circuit_breaker|Circuit breaker]].
