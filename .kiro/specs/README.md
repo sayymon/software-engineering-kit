@@ -9,7 +9,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | Spec | Detalhe |
 |---|---|
 | [autoavaliacao-com-ia-local](autoavaliacao-com-ia-local/) | ; em 2026-12-08, depois de quatro protótipos, a direção passou a ser conversa guiada com classificador por similaridade, sem modelo gerativo. |
-| [catalogo-data-center-3d](catalogo-data-center-3d/) | desde 2026-12-30, com as decisões 1 a 7 tomadas pelo dono no mesmo dia. O dono avaliou o protótipo e confirmou os quatro pontos dele. A fase 1 (página com as salas em lista, sem 3D) está pronta. A fase 2 (a cena 3D com a recepção, as salas e os racks) foi construída em 2026-12-31 e espera a avaliação do dono. Faltam o SEK Bot na cena, os cenários das demais salas e o fechamento. |
+| [catalogo-data-center-3d](catalogo-data-center-3d/) | desde 2026-12-30. A visita em primeira pessoa foi aprovada pelo dono e publicada na 2.21.0, em 2027-01-01. Faltam a chamada do SEK AI Bot para as salas (3.1 a 3.2b), a medição num celular real, a trava de peso no build e o fechamento (fase 5). |
 | [formacao-e-certificacoes](formacao-e-certificacoes/) | desde 2026-12-08, aprovada pelo dono. Levantamento em `docs/registros/pesquisas/formacao-e-certificacoes.md`. |
 | [identidade-visual](identidade-visual/) | desde 2026-12-29, a pedido do dono, para a divulgação do kit. |
 | [plugin-para-agentes](plugin-para-agentes/) | desde 2026-12-26, aprovada pelo dono. As skills `clarify-demand` e `run-demand` existem e passaram num ensaio de uma execução por caso (18 de 18, em 2026-12-27); faltam a rodada completa dos evals pelo dono (tarefas 3 e 11) e a publicação. |
@@ -18,7 +18,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [sessao-editorial](sessao-editorial/) | desde 2026-12-29. O relatório, o critério, a trava e o selo existem. A limpeza de `publico` saiu em 2026-12-30. Faltam os lotes de revisão. |
 | [simulador-de-demandas](simulador-de-demandas/) | desde 2026-12-29, por ideia do dono, com o design aprovado no mesmo dia (decisões 1 a 12). O registro de feedback é a primeira entrega. A segunda parte de `variantes-e-fluxos-3d`, que vinha antes, já está na `main`. |
 
-## Rascunho (11)
+## Rascunho (12)
 
 | Spec | Detalhe |
 |---|---|
@@ -26,6 +26,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [afericao-enriquece-kit](afericao-enriquece-kit/) | Aberta em 2026-12-08 pelo dono, depois do teste da ferramenta `assess` do sek-mcp no Claude Code (spec `servidor-mcp`, tarefa 12, PR #232). |
 | [artefatos-utilizaveis](artefatos-utilizaveis/) | Aberta em 2026-12-04 a partir da avaliação holística por papel (`docs/registros/reviews/avaliacao-holistica-por-papel.md`, problema 2 e direção 4 do dono). |
 | [catalogo-tela-inicial-por-grupos](catalogo-tela-inicial-por-grupos/) |  |
+| [competencias-e-cargos](competencias-e-cargos/) | Aberta em 2027-01-01, por ideia do dono, depois da 2.21.0. Espera as decisões 1 a 8 e não começa antes delas. |
 | [decisor-no-site](decisor-no-site/) | em 2026-12-01, vindo do backlog (checkpoint 3.12 do guia). Já feito: `content/data/matriz.json` saiu e `lib/decisor.ts` lê o bloco do guia; falta a revisão dos pesos e a decisão sobre o HTML. |
 | [estimativa-por-pontos-de-funcao](estimativa-por-pontos-de-funcao/) |  |
 | [guia-juridico](guia-juridico/) |  |
