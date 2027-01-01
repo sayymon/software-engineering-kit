@@ -11,101 +11,94 @@ quando_usar:
 quando_evitar:
   - Como meta de cobertura ou quantidade; teste sem risco coberto é custo.
   - Para substituir revisão, teste exploratório ou validação em produção quando o risco pede.
-status: rascunho
+status: publicado
 fonte_ids:
-  - myers
-  - goos
-  - fowler_test_pyramid
+  - fowler_piramide_de_testes
+  - fowler_dubles
+  - fowler_cobertura
+  - fowler_testes_nao_deterministicos
 fontes:
-  - id: myers
-    tipo: livro
-    titulo: The Art of Software Testing
-    link: https://www.wiley.com/en-us/The+Art+of+Software+Testing%2C+3rd+Edition-p-9781118031964
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-  - id: goos
-    tipo: livro
-    titulo: Growing Object-Oriented Software, Guided by Tests
-    link: https://www.growing-object-oriented-software.com/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-  - id: fowler_test_pyramid
+  - id: fowler_dubles
     tipo: artigo
-    titulo: The Practical Test Pyramid
-    link: https://martinfowler.com/articles/practical-test-pyramid.html
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-dataVerificacao: 2026-12-02
+    titulo: "Test Double (Martin Fowler)"
+    link: https://martinfowler.com/bliki/TestDouble.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: fowler_cobertura
+    tipo: artigo
+    titulo: "Test Coverage (Martin Fowler)"
+    link: https://martinfowler.com/bliki/TestCoverage.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+dataVerificacao: 2027-01-01
 tags:
   - fundamentos
   - testes
   - qualidade
 ---
 # Teoria de testes
-Teste é uma comparação entre o comportamento observado e o comportamento esperado. Sem oráculo claro, o teste vira teatro: executa código e passa sem provar nada.
+Um teste compara o que o código fez com o que ele deveria fazer. Se não está claro o que deveria acontecer, o teste executa código e passa sem provar nada.
 
-## Por que testar
-- Reduz risco de regressão em uma área que muda.
-- Dá feedback rápido sobre o desenho e o contrato.
-- Documenta a regra com um exemplo executável.
-- Protege a evolução de quem não participou da mudança original.
+## O mínimo para começar
+- **Caso:** uma situação com entrada conhecida e resultado esperado.
+- **Preparar, agir, conferir:** monte a situação, execute uma ação e compare o resultado. Um teste, uma razão para falhar.
+- **Comece por três casos:** o comum, o limite (zero, vazio, último dia) e o erro.
+- **Veja falhar primeiro:** teste que nunca falhou pode não estar testando nada.
+- **Teste o resultado,** e não como o código chegou nele. Assim dá para reorganizar o código sem reescrever os testes.
+- **Regressão:** todo defeito corrigido deixa um teste que falharia se ele voltasse.
 
-## Oráculo
-- Especificação: o resultado esperado vem do requisito ou da regra.
-- Propriedade: a relação deve valer para qualquer entrada válida.
-- Invariante: o estado precisa continuar consistente antes e depois.
-- Comparação: o resultado novo bate com uma referência conhecida.
-- Sem oráculo, o teste só confirma que o código rodou.
-
-## Dublês
-- Stub devolve uma resposta controlada.
-- Fake implementa uma versão simplificada, como um repositório em memória.
-- Spy registra chamadas para inspeção.
-- Mock verifica interação, e por isso acopla o teste ao desenho.
-- Prefira dublê no limite do sistema; dublê demais testa a maquete, não o comportamento.
+## Como saber o que é certo
+A referência que diz se o resultado está correto se chama **oráculo**. Ela pode ser:
+- **uma regra:** o requisito diz que o frete é grátis acima de 200;
+- **uma propriedade:** ordenar duas vezes dá o mesmo que ordenar uma;
+- **algo que nunca muda:** o saldo total é o mesmo antes e depois da transferência;
+- **uma comparação:** o cálculo novo bate com o antigo.
 
 ## Níveis
-| Nível | Prova | Custo e fragilidade |
+| Nível | O que prova | Custo |
 |---|---|---|
-| Unidade | Regra isolada, com dependências controladas | Baixo e rápido |
-| Integração | Contrato entre componentes reais | Médio |
-| Contrato | Acordo entre consumidor e provedor | Médio, com boa cobertura de interface |
-| Ponta a ponta | Jornada completa | Alto, lento e mais frágil |
+| Unidade | Uma regra, com as dependências controladas | Rápido e barato |
+| Integração | As partes reais conversam, como código e banco | Médio |
+| Contrato | Quem consome e quem oferece uma API combinam | Médio |
+| Ponta a ponta | A jornada da pessoa funciona | Lento e mais frágil |
 
-A distribuição depende do risco. Muita unidade com pouca integração esconde falha de contrato; muita ponta a ponta deixa a suíte lenta e instável.
+A [[tec_piramide_de_testes]] resume duas ideias: tenha testes de tamanhos diferentes, e menos testes quanto mais alto o nível. A proporção exata depende do risco do sistema.
 
-## Técnicas
-- Exemplo concreto para regra de negócio.
-- Teste baseado em propriedade para entradas amplas.
-- Teste de mutação para medir a força do oráculo.
-- Fuzzing para entrada hostil ou malformada.
-- Teste de regressão para o defeito que já aconteceu.
-- Teste exploratório para descobrir o que o script não previu.
-- Teste de contrato para integrar times sem subir o sistema inteiro.
+## Dublês
+Dublê é o que entra no lugar de uma parte real durante o teste.
 
-## Testabilidade
-- Separe regra de infraestrutura para permitir teste sem rede e sem banco.
-- Controle tempo, aleatoriedade e identificadores.
-- Prepare e limpe estado de forma determinística.
-- Um teste deve falhar por um motivo claro e apontar para a regra quebrada.
+| Tipo | O que faz |
+|---|---|
+| Dummy | Só preenche um parâmetro; ninguém usa |
+| Stub | Devolve uma resposta pronta |
+| Fake | Funciona de verdade, de um jeito simples, como um banco em memória |
+| Spy | Responde e anota como foi chamado |
+| Mock | Já nasce sabendo quais chamadas espera e falha se não vierem |
 
-## Teste frágil
-- Dependência de ordem, relógio, rede ou dado compartilhado.
-- Espera fixa em vez de condição observável.
-- Seletor acoplado ao layout em vez do comportamento acessível.
-- Teste que passa quando o código está errado.
-- Trate como defeito: isole, corrija ou remova; quarentena sem prazo vira dívida.
+Use dublê na borda do sistema: rede, relógio, pagamento. Com dublês demais, você testa a maquete e não o prédio.
 
 ## Cobertura
-- Cobertura de linha mostra o que executou, não o que foi verificado.
-- Cobertura de ramo é melhor, mas ainda não prova regra.
-- Cobertura de comportamento e de risco orienta o esforço.
-- Meta de cobertura sem critério incentiva teste vazio.
+Cobertura mostra o que **não** foi testado. Ela não diz se o que foi testado está bem testado: um teste sem nenhuma conferência também aumenta o número. Use para achar buracos, e não como meta. Dois sinais melhores: poucos defeitos chegam à produção, e ninguém tem medo de mudar o código.
 
-## Em produção
-- Canário e liberação gradual reduzem o raio de impacto.
-- Observabilidade mostra o que o teste não conseguiu prever.
-- Teste em produção exige proteção, reversão e dado controlado.
-- Aprendizado do incidente volta para a suíte como regressão.
+## Teste instável
+É o que ora passa, ora falha, sem mudança no código. As causas mais comuns são dado compartilhado entre testes, espera por tempo fixo, relógio e serviço externo. Isole o teste para não contaminar a suíte e corrija logo, porque quarentena sem prazo vira esquecimento.
+
+## Além do básico
+- **Por propriedade:** gera muitas entradas e confere uma regra que vale para todas.
+- **Mutação:** altera o código de propósito e vê se algum teste reclama. Mede a força dos testes.
+- **Fuzzing:** manda entrada malformada para achar falha de segurança ou de robustez.
+- **Exploratório:** uma pessoa investiga com um objetivo e tempo fixo, e acha o que ninguém previu.
+- **Em produção:** liberação gradual e observabilidade pegam o que nenhum teste previu, com proteção e volta rápida.
+
+## Erros comuns
+- Conferir só que uma função foi chamada, e não o que ela produziu.
+- Testar o que o framework já garante e esquecer a regra de negócio.
+- Repetir a conta do código dentro do teste: os dois erram juntos.
+- Perseguir uma porcentagem de cobertura.
+
+## Pratique
+Escolha uma regra pequena, como "frete grátis acima de 200". Escreva os testes para 199,99, 200 e 200,01, e veja cada um falhar antes de passar. Depois troque `>` por `>=` no código. Se nenhum teste reclamar, falta um caso.
+
+Próximo nível: [[escrever_testes|Como escrever testes]] e [[tec_tdd]].
 
 Relacionado: [[security_testing|Testes de segurança]], [[sast_dast_sca|SAST, DAST e SCA]], [[incident_response|Resposta a incidentes]] e [[concorrencia_e_paralelismo|Concorrência e paralelismo]].

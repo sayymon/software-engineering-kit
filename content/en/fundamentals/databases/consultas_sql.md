@@ -1,7 +1,7 @@
 ---
 id: consultas_sql
 tipo: abordagem
-source_hash: f9fc8fcc66ca3b6e83e4243d302b278df0d67767c1fcf897c5d12c3b5c66745a
+source_hash: c12e16c1cdcc154d6ba751dc0122f35c3667645afc5441bc88219fe3aff9a61c
 nome: SQL queries
 descricao: "How to ask a relational database: select, filter, join, group and paginate, always with parameters instead of assembled text."
 ---

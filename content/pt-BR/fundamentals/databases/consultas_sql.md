@@ -10,18 +10,32 @@ quando_usar:
 quando_evitar:
   - Para processar linha a linha na aplicação o que o banco faz melhor em conjunto.
   - Como primeira resposta à lentidão; veja antes o plano da consulta.
-status: rascunho
+status: publicado
 fonte_ids:
   - owasp_sqli
   - sql_expressoes_de_tabela
+  - sql_limite
+  - sql_paginacao_por_chave
 fontes:
+  - id: sql_limite
+    tipo: artigo
+    titulo: "LIMIT and OFFSET, documentação de um banco relacional"
+    link: https://www.postgresql.org/docs/current/queries-limit.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: sql_paginacao_por_chave
+    tipo: artigo
+    titulo: "We need tool support for keyset pagination (Markus Winand)"
+    link: https://use-the-index-luke.com/no-offset
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
   - id: sql_expressoes_de_tabela
     tipo: artigo
     titulo: "Table Expressions, documentação de um banco relacional"
     link: https://www.postgresql.org/docs/current/queries-table-expressions.html
     status_revisao: revisada
     proxima_revisao: 2027-12-29
-dataVerificacao: 2026-12-29
+dataVerificacao: 2027-01-01
 tags:
   - fundamentos
   - banco-de-dados
@@ -56,7 +70,7 @@ Nome de tabela e de coluna não aceita parâmetro. Quando ele vem de fora, escol
 Juntar pedidos com itens repete o pedido uma vez para cada item. Somar o total do pedido depois disso conta demais. Resuma os itens antes de juntar, ou some a coluna do item.
 
 ## Paginar
-Pular linhas (`OFFSET`) fica caro nas páginas distantes e pode repetir ou perder linhas quando os dados mudam. Prefira continuar a partir da última linha vista: "criado antes desta data e deste id".
+Pular linhas (`OFFSET`) fica caro nas páginas distantes e pode repetir ou perder linhas quando os dados mudam. Prefira continuar a partir da última linha vista: "criado antes desta data e deste id". A ordem precisa terminar numa coluna sem repetição, como o id, para não haver empate.
 
 ## Erros comuns
 - Atualizar ou apagar sem `WHERE`. Rode antes um `SELECT` com o mesmo filtro.

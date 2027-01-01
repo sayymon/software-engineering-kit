@@ -1,6 +1,6 @@
 # Requirements: sessão editorial
 
-Estado: ativa desde 2026-12-29. O relatório, o critério, a trava e o selo existem. A limpeza de `publico` saiu em 2026-12-30. Faltam os lotes de revisão.
+Estado: ativa desde 2026-12-29. O relatório, o critério, a trava e o selo existem. A limpeza de `publico` saiu em 2026-12-30. O lote 1, com os fundamentos e as técnicas da jornada Primeiros passos, foi revisado em 2027-01-01. Faltam os demais lotes.
 
 Aberta em 2026-12-04 a partir da avaliação holística por papel (`docs/registros/reviews/avaliacao-holistica-por-papel.md`, problema 3 e item 5 da direção do dono): "sessão editorial para migrar para publicado o que já não é rascunho".
 
@@ -121,6 +121,15 @@ Todas as 333 têm `publico: false`, exceto 2 guias e as 33 skills. As notas de c
 ### 7. Regras comuns
 - THE cada lote SHALL entrar com `npm run validate`, a suíte da área tocada e o smoke verdes.
 - THE texto corrigido SHALL seguir `.kiro/steering/conteudo-agnostico.md` e citar fonte com data. O que não foi confirmado fica "não verificado".
+
+### 8. Didática e direção (pedido do dono em 2027-01-01)
+Público: de quem acabou de chegar, sem saber o que procurar, a quem tem muita experiência.
+- THE nota de fundamento revisada SHALL começar pelo mínimo que uma pessoa iniciante precisa, com os termos explicados, e seguir para a profundidade que serve a quem é experiente.
+- THE nota de fundamento revisada SHALL ter erros comuns e uma prática que a pessoa consegue fazer sozinha.
+- THE nota que faz parte de uma jornada SHALL dizer em que etapa ela está e qual é o próximo item.
+- THE página Comece SHALL perguntar o que a pessoa precisa e levar cada resposta a um só lugar.
+- THE fonte que não foi lida SHALL NOT contar como fonte revisada. Livro não lido pode virar leitura sugerida no texto.
+- THE ordem dos lotes SHALL começar pelo caminho de quem chega (a jornada Primeiros passos) e seguir pela ordem de uso.
 
 ## Decisões para o dono
 

@@ -15,6 +15,8 @@ import { secoesDaNota } from '../../site/src/common/render/entity';
 import { renderSection } from '../../site/src/common/render/layers';
 import { iaDoPapel } from '../../site/src/flows/render/papel';
 import { renderDemand } from '../../site/src/flows/render/flow';
+import { caminhoDaNota, lugaresNasJornadas } from '../../site/src/journeys/render/caminho';
+import { renderComece } from '../../site/src/common/render/comece';
 import { NOTAS_JOURNEYS } from '../../site/src/journeys/render/notas';
 import type { Ctx } from '../../site/src/common/render/util';
 import { makeT } from '../../site/src/common/i18n';
@@ -504,5 +506,38 @@ describe('IA no papel (spec ia-e-carreira-por-papel, R2, R5, R7, R9)', () => {
 
   it('nenhuma nota do piloto publica número lido só por fonte secundária', () => {
     for (const n of notas) expect(JSON.stringify(n.entity.data)).not.toContain('"fonte_secundaria":true');
+  });
+});
+
+describe('próximo passo das notas (spec sessao-editorial, requisito 8)', () => {
+  const ctx = ctxOf('pt-BR');
+  const lugar = (id: string) => lugaresNasJornadas(ctx, id).find((l) => l.jornada.id === 'jornada_primeiros_passos');
+
+  it('aponta o item seguinte da mesma etapa, o primeiro da etapa seguinte e o fim da jornada', () => {
+    expect(lugar('http_e_rest')).toMatchObject({ numero: 4, total: 9, proximo: { id: 'fundamentos_de_redes' } });
+    expect(lugar('modelagem_indices_e_transacoes')).toMatchObject({ numero: 5, proximo: { id: 'depuracao_sistematica' } });
+    expect(lugar('bug')).toMatchObject({ numero: 9, proximo: undefined });
+  });
+
+  it('não mostra o bloco na nota que nenhuma jornada cita', () => {
+    const fora = ctx.index.byId.get('singleton');
+    expect(fora && String(caminhoDaNota(ctx, fora))).toBe('');
+  });
+
+  it('mostra a jornada, a etapa e o link do próximo', () => {
+    const nota = ctx.index.byId.get('teoria_de_testes');
+    const saida = nota ? caminhoDaNota(ctx, nota).__html : '';
+    expect(saida).toContain('Etapa 3 de 9: Testes');
+    expect(saida).toContain('tec_piramide_de_testes');
+  });
+});
+
+describe('página Comece', () => {
+  it.each(['pt-BR', 'en'] as const)('leva só a páginas que existem (%s)', (locale) => {
+    const ctx = ctxOf(locale);
+    const rotas = new Set(siteRoutes(ctx.index).map((r) => r.slug));
+    const links = [...renderComece(ctx).__html.matchAll(/href="\/[^/]+\/([^"#]+?)\/"/g)].map((m) => m[1] as string);
+    expect(links.length).toBeGreaterThan(20);
+    expect(links.filter((l) => !rotas.has(l) && l !== 'catalog')).toEqual([]);
   });
 });
