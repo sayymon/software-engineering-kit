@@ -7,7 +7,7 @@ import { COMECE_SLUG } from '../common/render/comece';
 import { GLOSSARIO_SLUG } from '../common/render/glossario';
 import { MCP_SLUG } from '../common/render/mcp';
 import { siteRoutes } from '../common/render/routes';
-import { DATACENTER_SLUG } from '../experience/render/datacenter';
+import { DATACENTER_SLUG } from '../common/render/routes';
 import { type Seo, seoDaPagina, sitemapXml } from '../common/render/seo';
 
 export const GET: APIRoute = ({ site }) => {

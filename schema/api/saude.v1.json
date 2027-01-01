@@ -1,0 +1,97 @@
+{
+  "title": "api/saude.json v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "links": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "categorias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "status_incidentes",
+              "observabilidade_apm",
+              "gestao_incidentes_on_call"
+            ]
+          },
+          "nome": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "nome"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ferramentas": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nome": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string"
+          },
+          "semNota": {
+            "type": "boolean",
+            "const": true
+          },
+          "resumo": {
+            "type": "string"
+          },
+          "idioma": {
+            "type": "string",
+            "const": "pt-BR"
+          },
+          "categorias": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "status_incidentes",
+                "observabilidade_apm",
+                "gestao_incidentes_on_call"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "nome",
+          "categorias"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "links",
+    "categorias",
+    "ferramentas"
+  ],
+  "additionalProperties": false
+}

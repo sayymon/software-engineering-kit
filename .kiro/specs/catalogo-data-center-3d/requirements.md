@@ -1,6 +1,6 @@
 # Requirements: catálogo como data center em 3D
 
-Estado: ativa desde 2026-12-30, com as decisões 1 a 7 tomadas pelo dono no mesmo dia. O dono avaliou o protótipo e confirmou os quatro pontos dele. A fase 1 (página com as salas em lista, sem 3D) está pronta. Falta a cena.
+Estado: ativa desde 2026-12-30, com as decisões 1 a 7 tomadas pelo dono no mesmo dia. O dono avaliou o protótipo e confirmou os quatro pontos dele. A fase 1 (página com as salas em lista, sem 3D) está pronta. A fase 2 (a cena 3D com a recepção, as salas e os racks) foi construída em 2026-12-31 e espera a avaliação do dono. Faltam o SEK Bot na cena, os cenários das demais salas e o fechamento.
 
 ## Ideia do dono
 
@@ -43,11 +43,11 @@ Cada categoria com itens fica em uma única sala. A divisão abaixo foi conferid
 | Armazenamento | Gavetas de HDs | Bancos, cache, dados analíticos, vetores e objetos | 22 |
 | Redes e comunicação | Switches, cabos e antenas | Gateways, mensageria, CDN, DNS e comunicação de equipe | 10 |
 | Nuvem | Plataforma suspensa com contêineres | Nuvem pública, PaaS, contêineres, infraestrutura como código e CI/CD | 10 |
-| Cofre | Porta-forte e câmeras | Segurança, segredos, identidade e privacidade | 15 |
+| Segurança | Porta-forte e câmeras | Segurança, segredos, identidade e privacidade | 15 |
 | Estúdio | Câmeras, mesa de som e telas | Criação de imagem, vídeo, áudio e 3D | 9 |
 | Bancada | Celulares, notebooks e relógios | Aplicativos por dispositivo e dispositivos inteligentes | 16 |
 
-Cofre, Estúdio e Bancada não estavam na ideia original. O dono as aprovou (decisão 2) porque 40 categorias não cabiam nos temas citados.
+Segurança (antes Cofre), Estúdio e Bancada não estavam na ideia original. O dono as aprovou (decisão 2) porque 40 categorias não cabiam nos temas citados.
 
 ## Requisitos
 
@@ -59,18 +59,20 @@ Cofre, Estúdio e Bancada não estavam na ideia original. O dono as aprovou (dec
 - WHEN a pessoa escolhe um rack, THE página SHALL mostrar a categoria com a descrição e os itens dela.
 - WHEN a pessoa escolhe um item, THE página SHALL mostrar o resumo e o link da nota.
 - THE página SHALL oferecer "Ver na lista", que abre o catálogo atual já filtrado pela categoria ou pelo tipo.
-- THE catálogo em lista SHALL ter um link para o data center.
+- THE página do catálogo em lista SHALL NOT ter atalho próprio para o data center (decisão 8). O menu e os botões 3D levam a ele (decisão 10).
 - THE câmera SHALL ir sozinha ao destino escolhido. A pessoa SHALL NOT precisar andar com teclas nem mirar para chegar a um item.
 
 ### 2. SEK Bot como guia
 
-- THE data center SHALL usar o SEK AI Bot que já existe, com a mesma conversa e a mesma memória da aba. SHALL NOT existir um segundo bot.
+- THE data center SHALL usar o SEK AI Bot que já existe, com a mesma conversa e a mesma memória da aba. A conversa do balcão só procura lugares do data center e passa para o SEK AI Bot o que não achar (decisão 9).
 - WHEN a página abre, THE bot SHALL aparecer na recepção como personagem 3D e perguntar o que a pessoa procura.
-- THE bot SHALL oferecer as salas como botões e aceitar texto livre.
+- THE bot SHALL oferecer sugestões como botões e aceitar texto livre. As portas do corredor e a lista levam às salas.
+- WHEN a pessoa aceita uma sugestão, THE bot SHALL ir na frente pelo corredor até a sala, com um botão para pular a caminhada.
+- THE pessoa SHALL poder pedir uma visita guiada, que passa por todas as salas e para quando ela quiser.
 - WHEN o bot responde com um item do kit, THE resposta SHALL oferecer "Me leve até lá", além do link da nota.
 - WHEN a pessoa aceita, THE câmera SHALL ir até o rack, com o item destacado.
 - WHEN a resposta não tem lugar no data center (uma demanda ou uma jornada, por exemplo), THE bot SHALL oferecer só o link.
-- THE pergunta do bot SHALL poder ser fechada, e ele SHALL NOT insistir na mesma visita.
+- THE pergunta do bot SHALL NOT roubar o foco nem impedir o uso das portas e da lista.
 - THE regras de privacidade do bot SHALL continuar valendo: o texto da pessoa não sai do aparelho.
 
 ### 3. Salas e racks
@@ -125,13 +127,26 @@ Cofre, Estúdio e Bancada não estavam na ideia original. O dono as aprovou (dec
 
 ## Decisões do dono (2026-12-30)
 
-1. **A lista continua sendo a entrada do catálogo.** O data center fica em página própria, com link nos dois sentidos.
+1. **A lista continua sendo a entrada do catálogo.** O data center fica em página própria. O link nos dois sentidos foi revisto pela decisão 8.
 2. **As salas Cofre, Estúdio e Bancada entram.**
 3. **Servidores guarda SaaS e plataformas de negócio.** Ferramentas de desenvolvimento, frameworks e bibliotecas ficam no Coworking.
-4. **Câmera guiada,** com giro livre ao arrastar. Não há movimento em primeira pessoa.
+4. **Câmera guiada,** com giro livre ao arrastar. A parte que dizia não haver primeira pessoa foi revista pela decisão 9.
 5. **Visual em formas simples geradas por código,** sem modelos 3D prontos.
 6. **A spec `catalogo-tela-inicial-por-grupos` continua,** com as mesmas salas no lugar dos 16 grupos.
 7. **Os fluxos em 3D (`variantes-e-fluxos-3d`) vêm antes.** Esta spec começa depois deles, ao contrário da recomendação, que era fazer primeiro o protótipo do data center. Eles saíram na 2.19.0, no mesmo dia, e o dono liberou o protótipo.
+8. **O catálogo em lista não tem atalho para o data center** (2026-12-31). A lista segue como o catálogo original, e o data center passa a ser a experiência em 3D. O "Ver na lista" do data center continua.
+
+9. **O data center é uma visita em primeira pessoa** (2026-12-31). O dono viu a primeira cena, uma maquete vista de cima, e recusou: o bot parecia um boneco mal acabado e faltavam imersão e detalhe. Ele pediu uma recepção em que o SEK Bot pergunta o que a pessoa procura e sugere um lugar, corredores que levam às salas, animação guiada e cada sala bem construída com o seu tema, como leitores biométricos e telas de código no Cofre, e bancadas com notebooks, quadros e post-its no Coworking.
+
+10. **O data center é a entrada do Catálogo** (2026-12-31). "Catálogo" no menu e os botões 3D da página inicial e do menu abrem o data center, que tem o link para a lista. A lista segue em `/catalog/`, com os filtros e os links que já existiam. A visão 3D do Ecossistema virou surpresa: abre na antena do SEK Bot e nas redes neurais das salas. Clicar no corpo do bot abre o SEK AI Bot. O contorno de luz em volta do que está sob o ponteiro saiu, porque atrapalhava a cena.
+
+11. **O que fica atrás da pessoa** (2026-12-31). Na recepção, quem se vira vê a página inicial do site pelo avesso, com o texto espelhado, como se tivesse entrado por ela; um clique volta para lá. Em toda sala, a parede de trás tem a porta por onde a pessoa entrou, e um clique nela volta à recepção.
+
+12. **Visita guiada, campainha e segurança** (2026-12-31). A visita guiada sai dos controles da cena e fica no painel do SEK AI Bot, ao lado de "Sobre mim", em qualquer página; durante a visita, a cena mostra "Parar a visita". A campainha do balcão pergunta se a pessoa quer a visita, que só começa com o sim. Com mais de três toques o SEK Bot fica vermelho de raiva e um robô segurança leva a pessoa para fora, pela página inicial. Pausa e tela cheia são ícones com nome acessível.
+
+13. **Painel de saúde dos provedores** (2026-12-31). O painel da esquerda da recepção e o do fundo da Sala de Servidores abrem a mesma experiência: a pessoa caminha até a tela, que mostra a saúde dos provedores de nuvem e dos serviços do catálogo, no espírito do Downdetector, e as ferramentas de monitoramento do catálogo, com filtro. Os dados são os das páginas oficiais de status, lidos pelo navegador só quando o painel abre. Provedor que não permite a leitura, como a Azure, mostra o link oficial, sem estado estimado. O botão "Saúde dos provedores" abre o painel também na lista.
+
+14. **Sala Segurança, caminhada mais calma e cartaz do código** (2026-12-31). A sala Cofre passa a se chamar Segurança; o id `cofre` continua nos endereços, para não quebrar links. A caminhada até a porta e a entrada na sala ficam quase duas vezes mais lentas. O cartaz "Leia o código" abre o repositório no GitHub em outra aba, com o convite para deixar uma estrela.
 
 ## O que o protótipo mostrou (2026-12-30)
 

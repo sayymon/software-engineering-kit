@@ -66,6 +66,10 @@ export const AREA_DE_CAMADA: Record<SiteLayer, Area> = {
  */
 export const AREA_ENTRADA: Record<Area, string> = { flows: 'flows', journeys: 'journeys', catalog: 'catalog' };
 
+/** Where the header takes to: the Catalogo opens as the 3D data center, which links to the list (spec catalogo-data-center-3d, decision 10). */
+export const DATACENTER_SLUG = 'datacenter';
+export const ENTRADA_NO_MENU: Record<Area, string> = { ...AREA_ENTRADA, catalog: DATACENTER_SLUG };
+
 /**
  * Area of a page slug: an Area home, an entity page (by tipo), a section (Area of its pages) or a layer
  * listing. Undefined for pages outside any Area (home, search).

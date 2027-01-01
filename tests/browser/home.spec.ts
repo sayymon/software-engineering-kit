@@ -76,7 +76,7 @@ test('na cena de fluxos o foco num chip mostra a legenda e o clique abre o fluxo
   await expect(page).toHaveURL(/\/pt-BR\/flows\/bug\/$/);
 });
 
-test('catálogo: chips levam às listas, sem "Ver em lista", e o 3D explica a perspectiva', async ({ page }) => {
+test('catálogo: chips levam às listas, sem "Ver em lista", e o 3D abre o data center', async ({ page }) => {
   await abrir(page);
   await expect(page.locator('.home-count')).toHaveCount(0);
   await page.locator('[data-cena-link="catalogo"]').click();
@@ -89,9 +89,9 @@ test('catálogo: chips levam às listas, sem "Ver em lista", e o 3D explica a pe
   await page.locator('[data-cena="catalogo"] [data-grupo="fundamentos"]').hover();
   await expect(page.locator('[data-cena="catalogo"] .flow-nome')).toHaveText('Fundamentos');
   const tres = page.locator('[data-cena="catalogo"] [data-acao="3d"]');
-  await expect(tres).toHaveAttribute('href', /\/pt-BR\/ecossistema\/$/);
+  await expect(tres).toHaveAttribute('href', /\/pt-BR\/datacenter\/$/);
   await tres.hover();
-  await expect(page.locator('[data-cena="catalogo"] .flow-desc')).toContainText('perspectiva em 3D do Kit');
+  await expect(page.locator('[data-cena="catalogo"] .flow-desc')).toContainText('catálogo em 3D');
   await page.locator('[data-cena="catalogo"] [data-grupo="fundamentos"]').click();
   await expect(page).toHaveURL(/\/pt-BR\/fundamentals\/$/);
 });
@@ -250,7 +250,7 @@ test('com movimento reduzido a home vira seções estáticas com os mesmos links
   await expect(page.locator('canvas#palco')).toHaveCount(0);
   for (const id of CENAS) await expect(page.locator(`[data-cena="${id}"]`)).toBeVisible();
   const links = await page.locator('main a[href]').evaluateAll((as) => [...new Set(as.map((a) => (a as HTMLAnchorElement).getAttribute('href')))]);
-  for (const l of ['/pt-BR/tools/', '/pt-BR/flows/', '/pt-BR/journeys/', '/pt-BR/certifications/', '/pt-BR/ecossistema/', '/pt-BR/hubs/'])
+  for (const l of ['/pt-BR/tools/', '/pt-BR/flows/', '/pt-BR/journeys/', '/pt-BR/certifications/', '/pt-BR/datacenter/', '/pt-BR/hubs/'])
     expect(links).toContain(l);
   await expect(page.locator('#fim [data-mapa]')).toHaveCount(13);
   await ctx.close();

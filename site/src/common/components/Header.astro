@@ -1,6 +1,6 @@
 ---
 // SPDX-License-Identifier: MIT
-import { AREAS, AREA_ENTRADA, type Area } from '../render/routes';
+import { AREAS, DATACENTER_SLUG, ENTRADA_NO_MENU, type Area } from '../render/routes';
 import type { T } from '../i18n';
 import { mcpNoSite } from '../mcp';
 interface Props {
@@ -24,13 +24,13 @@ const here = (l: string) => `${base}/${l}/${slug ? `${slug}/` : ''}`;
     <div class="marca-grupo">
       <img class="marca-simbolo" src={`${base}/favicon.svg`} alt="" width="40" height="40" />
       <a class="hero-title marca-viva" href={home} data-hero-title><span class="hero-title-text">{t('site.title')}</span></a>
-      <a class="nav-eco selo-3d" href={`${home}ecossistema/`} aria-label={t('nav.ecosystem')} title={t('nav.ecosystem')}>3D</a>
+      <a class="nav-eco selo-3d" href={`${home}${DATACENTER_SLUG}/`} aria-label={t('nav.view3d')} title={t('nav.view3d')}>3D</a>
       {mcp && <a class="nav-eco selo-3d selo-mcp" href={`${home}mcp/`} aria-label={t('nav.mcp')} title={t('nav.mcp')} aria-current={slug === 'mcp' ? 'page' : undefined}>MCP</a>}
     </div>
     <nav class="site-nav" aria-label={t('nav.label')}>
       <ul>
         {AREAS.map((a) => (
-          <li data-satelite={a}><a href={`${home}${AREA_ENTRADA[a]}/`} aria-current={current === a ? 'page' : undefined}>{t(`nav.area.${a}`)}</a></li>
+          <li data-satelite={a}><a href={`${home}${ENTRADA_NO_MENU[a]}/`} aria-current={current === a ? 'page' : undefined}>{t(`nav.area.${a}`)}</a></li>
         ))}
       </ul>
     </nav>
@@ -57,12 +57,12 @@ const here = (l: string) => `${base}/${l}/${slug ? `${slug}/` : ''}`;
       <nav class="site-nav" aria-label={t('nav.label')}>
         <ul>
           {AREAS.map((a) => (
-            <li><a href={`${home}${AREA_ENTRADA[a]}/`} aria-current={current === a ? 'page' : undefined}>{t(`nav.area.${a}`)}</a></li>
+            <li><a href={`${home}${ENTRADA_NO_MENU[a]}/`} aria-current={current === a ? 'page' : undefined}>{t(`nav.area.${a}`)}</a></li>
           ))}
         </ul>
       </nav>
       <div class="header-tools">
-        <a class="nav-eco" href={`${home}ecossistema/`} aria-current={slug.split('/')[0] === 'ecossistema' ? 'page' : undefined}><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={ICON_ECO} /></svg><span>{t('nav.ecosystem')}</span></a>
+        <a class="nav-eco" href={`${home}${DATACENTER_SLUG}/`} aria-current={slug === DATACENTER_SLUG ? 'page' : undefined}><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={ICON_ECO} /></svg><span>{t('nav.view3d')}</span></a>
         {mcp && <a class="nav-eco selo-mcp" href={`${home}mcp/`} aria-label={t('nav.mcp')} title={t('nav.mcp')} aria-current={slug === 'mcp' ? 'page' : undefined}>MCP</a>}
         <form class="search-box" role="search" action={`${home}search/`} method="get">
           <label class="sr-only" for="header-q">{t('search.label')}</label>

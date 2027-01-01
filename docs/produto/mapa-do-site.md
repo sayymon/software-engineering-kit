@@ -18,7 +18,7 @@ Cada tipo pertence a exatamente uma área. O item atual da área recebe `aria-cu
 
 "Catálogo" nomeia a área e também a tabela de itens de uma demanda (Catálogo da Demanda). O contexto da página diz qual é qual.
 
-A página `/{locale}/datacenter/` mostra o Catálogo por salas, racks e itens, com link na página do Catálogo. O mapa das salas está na spec `catalogo-data-center-3d`.
+A página `/{locale}/datacenter/` mostra o Catálogo por salas, racks e itens, numa visita 3D em primeira pessoa guiada pelo SEK Bot e em lista. É para onde levam o item Catálogo do menu e os botões 3D; a lista com filtros segue em `/{locale}/catalog/`. O Ecossistema 3D abre pela antena do SEK Bot e pelas redes neurais das salas. O mapa das salas está na spec `catalogo-data-center-3d`.
 
 A página `/{locale}/glossario/` fica fora das áreas, com link no rodapé. Ela lista as notas marcadas com `glossario: true` e a seção "Como ler o kit".
 

@@ -9,7 +9,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | Spec | Detalhe |
 |---|---|
 | [autoavaliacao-com-ia-local](autoavaliacao-com-ia-local/) | ; em 2026-12-08, depois de quatro protótipos, a direção passou a ser conversa guiada com classificador por similaridade, sem modelo gerativo. |
-| [catalogo-data-center-3d](catalogo-data-center-3d/) | desde 2026-12-30, com as decisões 1 a 7 tomadas pelo dono no mesmo dia. O dono avaliou o protótipo e confirmou os quatro pontos dele. A fase 1 (página com as salas em lista, sem 3D) está pronta. Falta a cena. |
+| [catalogo-data-center-3d](catalogo-data-center-3d/) | desde 2026-12-30, com as decisões 1 a 7 tomadas pelo dono no mesmo dia. O dono avaliou o protótipo e confirmou os quatro pontos dele. A fase 1 (página com as salas em lista, sem 3D) está pronta. A fase 2 (a cena 3D com a recepção, as salas e os racks) foi construída em 2026-12-31 e espera a avaliação do dono. Faltam o SEK Bot na cena, os cenários das demais salas e o fechamento. |
 | [formacao-e-certificacoes](formacao-e-certificacoes/) | desde 2026-12-08, aprovada pelo dono. Levantamento em `docs/registros/pesquisas/formacao-e-certificacoes.md`. |
 | [identidade-visual](identidade-visual/) | desde 2026-12-29, a pedido do dono, para a divulgação do kit. |
 | [plugin-para-agentes](plugin-para-agentes/) | desde 2026-12-26, aprovada pelo dono. As skills `clarify-demand` e `run-demand` existem e passaram num ensaio de uma execução por caso (18 de 18, em 2026-12-27); faltam a rodada completa dos evals pelo dono (tarefas 3 e 11) e a publicação. |

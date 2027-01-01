@@ -9,7 +9,7 @@ Cada fase termina com algo que o dono pode abrir e avaliar. A fase 2 só começa
 ### Fase 0: decisões e protótipo
 
 - [x] 0.1 Levar as decisões 1 a 7 ao dono e registrar as respostas em `requirements.md` (2026-12-30). _Decisões 1 a 7_
-- [ ] 0.1b Rever o design com o que os fluxos em 3D entregaram: câmera, rótulos e medidas no celular. _Decisão 7_
+- [x] 0.1b Rever o design com o que os fluxos em 3D entregaram: câmera, rótulos e medidas no celular. _Decisão 7_
 - [x] 0.2 Protótipo descartável, fora de `site/`: recepção, sala de Armazenamento e o caminho do bot até um rack, com dados reais. Saiu com as 11 salas (2026-12-30). _Requirements 1, 2, 3_
 - [ ] 0.3 Medir no protótipo as chamadas de desenho, os quadros por segundo num celular real e quantas ações levam até um item. O dono decide se segue. O dono decidiu seguir em 2026-12-30. Falta medir no celular real; o resto está em `requirements.md`. _Requirement 7_
 
@@ -28,24 +28,31 @@ Já é útil sozinha: a página funciona sem WebGL.
 
 ### Fase 2: a cena
 
-- [ ] 2.1 `planta.ts`: posição de salas, racks e unidades, com teste de sobreposição. _Requirement 3_
-- [ ] 2.2 `renderer.ts` e `renderer-3d.ts`: recepção, esqueleto de sala, racks em instâncias, câmera e limpeza da memória. _Requirements 1, 3, 7_
-- [ ] 2.3 Rótulos em HTML, teclado, anúncio ao leitor de tela, pausa e menos movimento. _Requirement 5_
-- [ ] 2.4 Primeiras salas completas: Armazenamento, Biblioteca e Coworking. _Requirement 3_
-- [ ] 2.5 Troca entre cena e lista, falta de WebGL e falha de carga. _Requirement 6_
+- [x] 2.1 `planta.ts`: posição de salas, racks e unidades, com teste de sobreposição. _Requirement 3_
+- [x] 2.2 `renderer.ts` e `renderer-3d.ts`: recepção, esqueleto de sala, racks em instâncias, câmera e limpeza da memória. _Requirements 1, 3, 7_
+- [x] 2.3 Rótulos em HTML, teclado, anúncio ao leitor de tela, pausa e menos movimento. _Requirement 5_
+- [x] 2.4 Primeiras salas completas: Armazenamento, Biblioteca e Coworking. _Requirement 3_
+- [x] 2.5 Troca entre cena e lista, falta de WebGL e falha de carga. _Requirement 6_
+- [x] 2.6 Refazer a cena em primeira pessoa: saguão, corredor, portas, caminhada guiada e visita guiada (2026-12-31). _Decisão 9_
+- [x] 2.7 Balcão: conversa com o SEK Bot, procura por racks e itens e sugestões. _Decisão 9, Requirement 2_
 
 ### Fase 3: o SEK Bot na cena
 
 - [ ] 3.1 Página `datacenter` em `pagina.ts`, com saudação e salas como botões. _Requirement 2_
 - [ ] 3.2 "Me leve até lá" nos cartões e o evento `guia:levar`. _Requirement 2_
-- [ ] 3.2b Busca do bot por nome e texto do rack, e apelidos em português nas categorias que só têm nome em inglês. _Requirement 2_
-- [ ] 3.3 Personagem 3D e a pergunta no balcão. _Requirement 2_
+- [ ] 3.2b No painel do SEK AI Bot (no balcão já está feito): busca do bot por nome e texto do rack, e apelidos em português nas categorias que só têm nome em inglês. _Requirement 2_
+- [x] 3.3 Personagem 3D e a pergunta no balcão. _Requirement 2_
 
 ### Fase 4: as demais salas
 
-- [ ] 4.1 Laboratório de IA, com as cinco alas. _Requirement 3_
-- [ ] 4.2 Aprendizagem, Servidores, Redes e Nuvem. _Requirement 3_
-- [ ] 4.3 Cofre, Estúdio e Bancada (decisão 2). _Requirement 3_
+- [x] 4.1 Laboratório de IA, com as cinco alas. _Requirement 3_
+- [x] 4.2 Aprendizagem, Servidores, Redes e Nuvem. _Requirement 3_
+- [x] 4.3 Cofre, Estúdio e Bancada (decisão 2). _Requirement 3_
+- [x] 4.4 Entrada do Catálogo e dos botões 3D, conversa pelo clique no bot e passagens para o Ecossistema. _Decisão 10_
+- [x] 4.5 Página inicial pelo avesso na recepção e porta de saída em todas as salas. _Decisão 11_
+- [x] 4.6 Visita guiada no SEK AI Bot e na campainha, robô segurança e controles em ícones. _Decisão 12_
+- [x] 4.7 Painel de saúde dos provedores na recepção, na Sala de Servidores e na lista. _Decisão 13_
+- [x] 4.8 Sala Segurança, caminhada mais calma e cartaz que leva ao repositório. _Decisão 14_
 
 ### Fase 5: fechamento
 

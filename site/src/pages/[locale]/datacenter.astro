@@ -1,29 +1,65 @@
 ---
 // SPDX-License-Identifier: MIT
-// Data center of the catalog, phase 1 (spec catalogo-data-center-3d): rooms, racks and items as a list. The HTML has every room and
-// rack; the items of a room are downloaded when the person opens one of its racks.
+// Data center of the catalog (spec catalogo-data-center-3d): a first person visit over the list of rooms, racks and items. The HTML has
+// every room and rack; the items of a room are downloaded when the person opens one of its racks.
 import '../../experience/datacenter/styles.css';
 import Base from '../../layouts/Base.astro';
 import { buildLocales, ctxFor, siteIndex } from '../../common/kit';
+import { REPO } from '../../common/repo';
 import { messages } from '../../common/i18n';
-import { DATACENTER_SLUG, renderDatacenter } from '../../experience/render/datacenter';
+import { DATACENTER_SLUG } from '../../common/render/routes';
+import { renderDatacenter } from '../../experience/render/datacenter';
 export function getStaticPaths() {
   return buildLocales().map((locale) => ({ params: { locale } }));
 }
 const locale = Astro.params.locale as 'pt-BR' | 'en';
 const ctx = ctxFor(locale);
 const t = ctx.t;
-const textos = Object.fromEntries(Object.entries(messages[locale]).filter(([k]) => k.startsWith('dc.ui.') || k.startsWith('tipo.')));
+/** Words of the home page, seen from behind at the back of the lobby. */
+const DO_INICIO = ['site.title', 'site.tagline', 'home.lede', 'home.search.placeholder', 'search.button'];
+const textos = Object.fromEntries(Object.entries(messages[locale]).filter(([k]) => k.startsWith('dc.ui.') || k.startsWith('tipo.') || DO_INICIO.includes(k)));
 ---
 <Base locale={locale} title={t('dc.titulo')} slug={DATACENTER_SLUG} base={ctx.base} description={t('dc.lede')} layer="site" tipo="datacenter" area="catalog">
-  <div class="dc" data-island="datacenter" data-base={ctx.base} data-locale={locale}>
+  <div class="dc" data-island="datacenter" data-base={ctx.base} data-locale={locale} data-repo={REPO}>
     <header class="entity-head">
       <h1>{t('dc.titulo')}</h1>
       <p class="lede">{t('dc.lede')}</p>
       <p><a href={ctx.href('catalog')}>{t('dc.catalogo')}</a></p>
+      <p class="dc-acoes"><button type="button" id="dc-vista" hidden></button><button type="button" id="dc-saude-abrir" hidden>{t('dc.ui.saude.titulo')}</button></p>
     </header>
     <nav class="dc-trilha" id="dc-trilha" aria-label={t('dc.trilha')} data-pagefind-ignore hidden><ol></ol></nav>
     <p class="banner" id="dc-aviso" role="status" data-pagefind-ignore hidden></p>
+    <p class="banner" id="dc-semcena" role="status" data-pagefind-ignore hidden>{t('dc.semCena')}</p>
+    <div id="dc-palco" data-pagefind-ignore hidden>
+      <div id="dc-tela">
+        <div id="dc-veu" aria-hidden="true"></div>
+        <div id="dc-hud"></div>
+        <div class="dc-controles" role="group" aria-label={t('dc.controles')}>
+          <button type="button" id="dc-pular" hidden>{t('dc.pular')}</button>
+          <button type="button" id="dc-visita" hidden>{t('dc.ui.pararVisita')}</button>
+          <button type="button" class="dc-icone" id="dc-pausa" aria-label={t('dc.ui.pausar')} title={t('dc.ui.pausar')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /><path d="M8 5.500l10 6.500-10 6.500z" /></svg></button>
+          <button type="button" class="dc-icone" id="dc-cheia" aria-label={t('dc.ui.telaCheia')} title={t('dc.ui.telaCheia')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" /></svg></button>
+        </div>
+        <div class="dc-passos" id="dc-passos" role="group" aria-label={t('dc.passos')} hidden>
+          <button type="button" id="dc-esquerda" aria-label={t('dc.girarEsquerda')} title={t('dc.girarEsquerda')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6" /></svg></button>
+          <button type="button" id="dc-avancar" aria-label={t('dc.avancar')} title={t('dc.avancar')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6" /></svg></button>
+          <button type="button" id="dc-recuar" aria-label={t('dc.recuar')} title={t('dc.recuar')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6" /></svg></button>
+          <button type="button" id="dc-direita" aria-label={t('dc.girarDireita')} title={t('dc.girarDireita')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6" /></svg></button>
+        </div>
+        <section class="dc-fala" id="dc-fala" aria-label="SEK Bot" tabindex="-1">
+          <p class="dc-fala__nome" aria-hidden="true">SEK Bot</p>
+          <p id="dc-linha" aria-live="polite"></p>
+          <form id="dc-form" role="search" hidden>
+            <label class="sr-only" for="dc-campo">{t('dc.campo')}</label>
+            <input id="dc-campo" type="search" autocomplete="off" maxlength="120" placeholder={t('dc.exemplo')} />
+            <button type="submit">{t('dc.procurar')}</button>
+          </form>
+          <div class="dc-opcoes" id="dc-opcoes"></div>
+        </section>
+        <span id="dc-dica" aria-hidden="true" hidden></span>
+      </div>
+    </div>
+    <section id="dc-saude" aria-labelledby="sd-titulo" data-pagefind-ignore hidden></section>
     <Fragment set:html={String(renderDatacenter(ctx, siteIndex('pt-BR')))} />
     <section id="dc-painel" data-pagefind-ignore hidden></section>
   </div>

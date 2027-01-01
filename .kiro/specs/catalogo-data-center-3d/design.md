@@ -2,6 +2,26 @@
 
 Estado do design: proposta de 2026-12-30, ajustada às [decisões do dono](requirements.md#decisões-do-dono-2026-12-30). A fase 1 foi construída no mesmo dia, depois da avaliação do [protótipo](requirements.md#o-que-o-protótipo-mostrou-2026-12-30).
 
+## Revisão de 2026-12-31: a visita em primeira pessoa (decisão 9)
+
+A primeira cena da fase 2, uma maquete vista de cima com rótulos em HTML, foi recusada pelo dono e saiu do código. O que vale agora:
+
+- **Prédio com planta fixa** (`planta.ts`): saguão com balcão, corredor com as 11 portas alternadas dos dois lados e, em cada sala, um corredor de racks com nichos temáticos entre eles e uma peça principal no fundo. A câmera anda na altura dos olhos, por um caminho calculado que não atravessa o balcão nem as paredes (há teste).
+- **Só um lugar montado por vez:** o saguão com o corredor, ou uma sala. A troca acontece quando a pessoa passa pela porta.
+- **Cenário por código** (`oficina.ts`): cada sala descreve as peças com sólidos simples, e tudo do mesmo material vira uma malha só. O piso reflete a sala com uma cópia dela de cabeça para baixo, sem desenhar a cena numa textura.
+- **Telas vivas** (`telas.ts`): chuva de código, terminal, gráficos, câmeras e quadros são desenhados no navegador. Nenhuma imagem é baixada.
+- **SEK Bot** (`robo.ts`): o mesmo rosto do ícone do site, com visor que pisca, fala, pensa e sorri. Ele recebe no balcão, acena e vai na frente mostrando o caminho.
+- **Conversa no balcão** (`palco.ts` e `procura.ts`): procura racks por nome, descrição e apelido, e itens pelo índice que o SEK AI Bot já usa. O texto não sai do aparelho. O que não é achado vai para o SEK AI Bot, que segue sendo o único assistente do site.
+- **O painel do rack e a trilha ficam dentro da cena,** e voltam para a página quando a pessoa prefere a lista. A lista continua abaixo da cena e é o caminho do teclado e do leitor de tela.
+- **Nomes dentro da cena:** portas, racks e gavetas têm placas desenhadas, o que substitui a D4. O texto em HTML está na lista, no painel e na conversa.
+- **Três níveis de qualidade:** com brilho e reflexo; só com reflexo; e o mais leve, usado também quando não há placa de vídeo. A cena desce de nível sozinha quando os quadros atrasam.
+- **Cliques:** porta, rack, gaveta e piso andam. O corpo do bot abre o SEK AI Bot. A antena e as redes neurais (`segredo` em `oficina.ts`) levam a `/ecossistema/`, e só valem quando nada as esconde. São surpresa, então não têm dica; pelo teclado, o Ecossistema segue nos links do SEK AI Bot.
+- **Atrás da pessoa:** `avesso.ts` desenha a página inicial com os textos do site num plano visto pelas costas, com circuitos e partículas além do vidro. A porta das salas é a mesma peça das portas do corredor. O giro dá a volta completa.
+- **Campainha:** o primeiro toque oferece a visita, com os botões de sim e não, e os dois seguintes mostram impaciência. No quarto, `expulsar` em `renderer-3d.ts` monta o robô segurança (`criarRobo` com outras cores), vira a câmera e atravessa a página inicial. Com menos movimento, a fala aparece e a página troca sem caminhada.
+- **Visita pedida de fora:** o painel do SEK AI Bot dispara `sek:visita` no data center, ou abre `/datacenter/?visita`.
+- **Painel de saúde:** `lib/experience/datacenter/saude.ts` tem os provedores e a leitura de cada formato (Statuspage, RSS da AWS e JSON do Google Cloud), sem dependências. `site/src/experience/datacenter/saude.ts` desenha o painel e só é baixado no clique, fora do peso inicial. `api/saude.json` traz as ferramentas de monitoramento do catálogo e os links dos provedores, e o build falha se um deles sair do catálogo. A leitura se repete a cada 2 minutos com o painel aberto. Resposta em formato desconhecido vira "Sem resposta", nunca "Sem incidentes".
+- **Não medido:** quadros por segundo num celular real (tarefas 0.3 e 5.3).
+
 ## Ideia em uma frase
 
 Um mapa diz em que sala mora cada item. A cena, a lista de salas e o SEK Bot leem esse mesmo mapa.
@@ -25,10 +45,10 @@ Um mapa diz em que sala mora cada item. A cena, a lista de salas e o SEK Bot lee
 | D1 | Página própria, `/<idioma>/datacenter/` | Modo dentro do catálogo | O catálogo não carrega nada a mais, e a cena usa a tela toda |
 | D2 | A sala de uma categoria sai do **grupo**, com exceções por id | Campo `sala` em cada categoria | Categoria nova já nasce com sala, e o conteúdo não passa a depender da cena |
 | D3 | O mapa usa o grupo em pt-BR, no build | Resolver no navegador | O nome do grupo é traduzido: na versão en ele seria outro texto |
-| D4 | Nomes são **botões HTML** posicionados pela câmera. O WebGL desenha só o cenário | Texto dentro do WebGL | Nitidez, teclado e leitor de tela. É a mesma decisão dos fluxos em 3D |
-| D5 | A cena é gerada por código, com peças repetidas em `InstancedMesh` | Modelos GLTF baixados | Sem licença de terceiros nem download, e poucas chamadas de desenho |
+| D4 (revista) | Nomes são **botões HTML** posicionados pela câmera. O WebGL desenha só o cenário | Texto dentro do WebGL | Nitidez, teclado e leitor de tela. É a mesma decisão dos fluxos em 3D |
+| D5 | A cena é gerada por código, com a geometria juntada por material | Modelos GLTF baixados | Sem licença de terceiros nem download, e poucas chamadas de desenho |
 | D6 | Só a sala atual fica montada | Prédio inteiro na memória | A maior sala tem 41 racks. As 189 categorias somam 192 |
-| D7 | O bot avisa o destino por um **evento do documento**, e a cena escuta | O bot importa a cena | O bot está em todas as páginas e não pode carregar o Three.js |
+| D7 (fase 3) | O SEK AI Bot avisa o destino por um **evento do documento**, e a cena escuta | O bot importa a cena | O bot está em todas as páginas e não pode carregar o Three.js |
 | D8 | Sem `3d-force-graph` | Reusar o renderizador do Ecossistema | Não há grafo aqui, e aquele pacote com o Three.js pesa 258 kB com gzip |
 
 ## Peças
@@ -54,9 +74,10 @@ flowchart LR
 |---|---|---|
 | `lib/experience/datacenter/salas.ts` | Mapa das salas e `lugarDoItem(tipo, categorias)` | Build e navegador |
 | `lib/experience/datacenter/payload.ts` | Monta e valida `api/datacenter/<sala>.json` (Zod) | Build |
-| `lib/experience/datacenter/planta.ts` | Posição de salas, racks e unidades, calculada e fixa | Navegador e testes |
+| `lib/experience/datacenter/planta.ts` | Planta do prédio, caminhos e gavetas dos racks, calculados e fixos | Navegador e testes |
+| `lib/experience/datacenter/procura.ts` | Do que a pessoa pede para salas, racks e itens | Navegador e testes |
 | `lib/experience/datacenter/estado.ts` | Lê e escreve o endereço | Navegador e testes |
-| `site/src/experience/datacenter/` | `main.ts`, `painel.ts`, `rotulos.ts`, `renderer.ts` (interface), `renderer-3d.ts` e `salas/` (um cenário por sala) | Navegador |
+| `site/src/experience/datacenter/` | `main.ts`, `palco.ts` (conversa, visita e controles), `renderer.ts` (interface), `renderer-3d.ts`, `cenario.ts`, `oficina.ts`, `telas.ts`, `placas.ts`, `robo.ts` e `salas/` (um tema por sala) | Navegador |
 | `site/src/pages/[locale]/datacenter.astro` | Página com a lista de salas pronta em HTML | Build |
 
 O contexto é o `experience` (ADR 0008). A página só importa os outros contextos pelo `index.ts` deles.
@@ -123,29 +144,28 @@ O HTML da página traz as salas e os racks. Cada sala tem o seu arquivo, `api/da
 3. O clique dispara `guia:levar`, com o id, o tipo e as categorias do item. A cena responde e muda o endereço.
 4. O personagem 3D é só a presença do bot na cena. Clicar nele abre o painel que já existe.
 
-A chamada do balcão é um botão com a pergunta "O que você procura?". O painel não abre sozinho nem rouba o foco. Sem a cena, o botão continua na página e o destino abre na lista de salas.
+No balcão, a pergunta "O que você procura no catálogo hoje?" já aparece com um campo e sugestões, sem roubar o foco. Os itens 1 a 3 são da fase 3 e valem para o painel do SEK AI Bot.
 
 ## Cena
 
-- **Recepção:** balcão, bot e as portas em semicírculo, cada uma com nome e ícone.
-- **Sala:** cenário próprio e racks em fileiras. Todas as salas usam o mesmo esqueleto, e o que muda são as peças do cenário.
-- **Rack:** até 40 unidades, uma por item. A categoria com 76 itens ocupa dois racks.
-- **Rótulos:** só os da sala atual. Os distantes somem da vista, mas ficam na lista de salas para teclado e leitor de tela.
-- **Câmera:** vai ao destino em até 1 segundo. Arrastar gira dentro de um limite, e "Recentrar" volta ao enquadramento.
-- **Celular:** a lista de salas e o painel sobem de baixo, e a cena ocupa o topo.
+- **Recepção:** saguão com vista para a cidade, balcão, SEK Bot e a entrada do corredor.
+- **Sala:** todas usam o mesmo esqueleto (`cenario.ts`). O que muda é o tema: cores, desenho da gaveta, três ou quatro nichos, o que pende do teto e a peça do fundo.
+- **Rack:** até 40 gavetas, uma por item. Parada em frente, a pessoa lê o nome em cada uma e pode clicar.
+- **Câmera:** cada caminhada dura até 4,4 segundos, e um clique ou "Pular a caminhada" leva ao fim. Arrastar olha em volta, clicar no piso anda.
+- **Celular:** a conversa e o painel sobem de baixo, e a cena ocupa o topo.
 
-O clique num rack usa o `Raycaster`, que informa qual instância foi atingida (`instanceId`). Ao trocar de sala, geometrias, materiais e instâncias são liberados com `dispose()`.
+Ao trocar de lugar, a geometria e as placas são liberadas com `dispose()`. Parada, a cena desenha a 30 quadros por segundo; pausada, fora da tela ou com a aba escondida, não desenha.
 
 ## Limites
 
 | Medida | Limite | Referência medida |
 |---|---|---|
-| JavaScript da página, com gzip | 200 kB | Three.js: 145 kB |
+| JavaScript da página, com gzip | 200 kB | Página inteira: 194 kB, dos quais 146 kB do Three.js |
 | `api/datacenter/<sala>.json`, com gzip | 60 kB por sala | Maior: 39 kB (Biblioteca) |
-| Chamadas de desenho por quadro | 150 | não verificado |
+| Chamadas de desenho por quadro | 150 | 134 na recepção, 47 a 99 nas salas |
 | Quadros por segundo no celular | 30 | não verificado |
 
-Se o celular não chegar a 30 quadros por segundo, a cena baixa a resolução, depois tira sombras e por fim para os personagens. Se ainda assim não chegar, a página sugere a lista de salas.
+Quando os quadros atrasam, a cena tira o brilho e depois o reflexo, e baixa a resolução. A lista está sempre a um botão.
 
 ## Como verificar
 

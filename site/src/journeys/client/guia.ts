@@ -4,10 +4,11 @@ import { ASSUNTOS, type AssuntoDaCategoria, type ItemDoGuia } from '@lib/common/
 import { type Estado, type Parte, responder } from '@lib/common/guia/conversa';
 import type { Intencao } from '@lib/common/guia/entender';
 import { BOTOES, paginaDe, relacionados, TODOS_OS_BOTOES } from '@lib/common/guia/pagina';
+import { REPO } from '../../common/repo';
+import { menosMovimento } from '../../common/scripts/movimento';
 import { el } from './dom';
 import { type Entrada, guardarMemoria, lerMemoria, ligarModelo, modeloLigado } from './guia-memoria';
 
-const REPO = 'https://github.com/sayymon/software-engineering-kit';
 /** Pages of the kit about what the bot uses. */
 const CONCEITOS = [
   ['empresa', 'ai/companies/hugging_face_inc'],
@@ -36,7 +37,7 @@ const PEDIDO: Partial<Record<Intencao, string>> = {
 const AREAS = [
   ['fluxos', 'flows'],
   ['jornadas', 'journeys'],
-  ['catalogo', 'catalog'],
+  ['catalogo', 'datacenter'],
   ['ecossistema', 'ecossistema'],
   ['busca', 'search'],
 ] as const;
@@ -144,6 +145,8 @@ function montarPainel(doc: Document, locale: string, raiz: string, textos: Recor
   sobreBotao.setAttribute('aria-pressed', 'false');
   const nome = el(doc, 'span', 'guia__nome');
   nome.append(robo(doc), el(doc, 'strong', '', t('guia.titulo')), sobreBotao);
+  // The tour is a walk: it is not offered to who asked for less motion.
+  if (!menosMovimento()) nome.append(botao(t('guia.visita'), 'guia__chip', visitar));
   const topo = el(doc, 'header', 'guia__topo');
   const direita = el(doc, 'span', 'guia__nome');
   direita.append(
@@ -223,6 +226,16 @@ function montarPainel(doc: Document, locale: string, raiz: string, textos: Recor
   painel.append(topo, sobre, consentimento, conversa, opcoes, form);
   doc.body.append(painel);
   for (const e of memoria?.entradas ?? []) desenharEntrada(e);
+
+  /** Guided tour of the data center: starts here when the page is the data center, or takes the person there. */
+  function visitar(): void {
+    if (!doc.querySelector('[data-island="datacenter"]')) {
+      win.location.assign(`${raiz}/datacenter/?visita`);
+      return;
+    }
+    abrir(false);
+    win.dispatchEvent(new Event('sek:visita'));
+  }
 
   function alternarSobre(): void {
     const mostrar = Boolean(sobre.hidden);
