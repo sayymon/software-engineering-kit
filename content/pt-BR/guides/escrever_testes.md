@@ -12,14 +12,28 @@ quando_evitar:
   - Quando o código é descartável e vive poucos dias, e a verificação manual basta.
 fonte_ids:
   - swe_google_testing
+  - swe_google_unit_testing
+  - node_test_runner
 fontes:
   - id: swe_google_testing
     tipo: artigo
     titulo: Software Engineering at Google, Testing Overview (Abseil)
     link: https://abseil.io/resources/swe-book/html/ch11.html
     status_revisao: revisada
-    proxima_revisao: 2027-11-23
-status: rascunho
+    proxima_revisao: 2028-01-01
+  - id: swe_google_unit_testing
+    tipo: artigo
+    titulo: "Software Engineering at Google, Unit Testing (Abseil)"
+    link: https://abseil.io/resources/swe-book/html/ch12.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: node_test_runner
+    tipo: artigo
+    titulo: "Test runner (documentação do Node.js)"
+    link: https://nodejs.org/api/test.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+status: publicado
 raias:
   - id: tst_orq
     nome: Orquestração dos testes
@@ -340,7 +354,7 @@ passos:
       - exec.testes_de_integracao_com_dependencias_reais
   - id: val.eliminar_testes_instaveis
     titulo: Eliminar testes instáveis
-    descricao: Executar a suíte repetidas vezes, isolar falhas intermitentes, corrigir a causa ou retirar o teste da suíte principal até o conserto.
+    descricao: Executar a suíte repetidas vezes, isolar falhas intermitentes e corrigir a causa. Se precisar tirar o teste da suíte principal, registre dono e prazo para ele voltar.
     verificacao: A suíte passa em dez execuções seguidas sem falhas intermitentes.
     depende:
       - exec.testes_ponta_a_ponta_dos_fluxos_criticos
@@ -392,14 +406,62 @@ variacoes:
   - teste-integracao
   - teste-e2e-navegador
 certificacoes: []
-dataVerificacao: 2026-11-23
+dataVerificacao: 2027-01-01
 tags:
   - guia-pratico
 ---
 # Como escrever testes
 
 ## Se é a primeira vez
-Escolha uma função sua que faz uma conta. Escreva um teste para o caso comum, um para o limite e um para o erro. Mude a função para quebrar de propósito e veja o teste falhar. Integração contínua e testes de navegador vêm depois. Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
+Um **teste automatizado** é um programa pequeno que chama o seu código e confere a resposta. Ao final você tem três testes que avisam quando alguém quebra a regra. Reserve uma hora.
+
+O exemplo usa Node.js 22 ou mais novo, que já traz um executor de testes. Em outra linguagem, os passos são os mesmos.
+
+1. **Escolha uma função que faz uma conta.** Salve em `desconto.mjs`:
+
+```js
+export function comDesconto(preco, percentual) {
+  if (percentual < 0 || percentual > 100) throw new RangeError('percentual fora de 0 a 100');
+  return preco - (preco * percentual) / 100;
+}
+```
+
+2. **Escreva três testes:** o caso comum, o limite e o erro. Salve em `desconto.test.mjs`:
+
+```js
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { comDesconto } from './desconto.mjs';
+
+test('aplica 10% de desconto', () => {
+  assert.equal(comDesconto(200, 10), 180);
+});
+
+test('desconto de 100% zera o preço', () => {
+  assert.equal(comDesconto(200, 100), 0);
+});
+
+test('recusa percentual acima de 100', () => {
+  assert.throws(() => comDesconto(200, 101), RangeError);
+});
+```
+
+3. **Rode** com `node --test`. Os três passam.
+4. **Quebre de propósito:** troque `/ 100` por `/ 10` e rode de novo. Dois testes falham e dizem o valor que veio e o esperado. Desfaça a troca.
+
+**Deu certo se** você viu os testes falharem. Teste que nunca falhou ainda não provou nada.
+
+**Próximos, nesta ordem:** um teste que grava e lê no banco, depois um que percorre a tela. A escolha de plataforma paga, mais abaixo, só interessa a times.
+
+Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
+
+## Para quem já tem experiência
+- **Proporção é guia, não meta.** O livro de engenharia do Google cita cerca de 80% de testes estreitos, 15% médios e 5% amplos, e chama isso de orientação aproximada.
+- **Separe tamanho de escopo.** Velocidade e previsibilidade vêm do que o teste pode usar (processo, rede, disco), e não de quanto código ele cobre.
+- **Teste comportamento pela interface pública**, e não método por método. O teste só deveria mudar quando a regra muda.
+- **Repetir um teste instável só adia a causa.** Quando o time perde a confiança, para de reagir às falhas.
+- **Cobertura mostra o que não foi executado.** Ela não diz se alguém conferiu o resultado.
+- Num teste, um pouco de repetição que deixa o caso legível vale mais do que um auxiliar esperto.
 
 ## Relacionamentos
 - **Hub:** [[hub_guides|Mapa de Guias Práticos]], [[hub_stacks|Mapa de Stacks de Engenharia]], [[hub_tools|Mapa de Ferramentas de Engenharia]] e [[hub_patterns|Mapa de Padrões de Engenharia]]

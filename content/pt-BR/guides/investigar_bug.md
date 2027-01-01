@@ -12,7 +12,7 @@ quando_evitar:
   - Quando o sistema está fora do ar e o primeiro objetivo é restaurar o serviço (veja o guia de resposta a incidentes).
 fonte_ids:
   - sre_book_troubleshooting
-status: rascunho
+status: publicado
 raias:
   - id: dbg_orq
     nome: Orquestração da investigação
@@ -386,14 +386,50 @@ variacoes:
   - bug-erros-em-producao
   - bug-causa-raiz
 certificacoes: []
-dataVerificacao: 2026-11-23
+dataVerificacao: 2027-01-01
 tags:
   - guia-pratico
 ---
 # Como investigar e corrigir um bug
 
 ## Se é a primeira vez
-Sem logs nem ambiente separado, o caminho é: escreva o que aconteceu e o que devia acontecer, reproduza na sua máquina com o menor caso, siga o dado até ele ficar errado, corrija e guarde o teste. As raias abaixo servem quando há um sistema em produção. Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
+Um **bug** é a diferença entre o que o programa faz e o que deveria fazer. Ao final você corrige um com método, sem tentativa e erro. Reserve uma hora.
+
+O exemplo: uma loja mostra 10 como menor preço da lista 10, 9 e 30.
+
+1. **Escreva o que viu e o que esperava.** "Com 10, 9 e 30, mostra 10. Esperado: 9."
+2. **Repita com o menor caso.** Salve em `menor.mjs` e rode com `node menor.mjs`:
+
+```js
+const menorPreco = (precos) => precos.sort()[0];
+console.log(menorPreco([10, 9, 30])); // mostra 10
+```
+
+3. **Levante uma hipótese que dê para testar.** "A ordenação está errada." Mostre o meio do caminho: `console.log([10, 9, 30].sort())` imprime `[ 10, 30, 9 ]`.
+4. **Explique a causa em uma frase.** `sort()` sem argumento compara como texto, e "10" vem antes de "9". Se você não consegue explicar, ainda não achou.
+5. **Escreva o teste que falha**, e só então corrija na origem:
+
+```js
+const menorPreco = (precos) => Math.min(...precos);
+```
+
+6. **Procure o mesmo erro** em outros lugares: onde mais há `sort()` com números?
+
+**Deu certo se** o teste falhava antes, passa agora e você sabe dizer por quê.
+
+**Se travar:** volte à última versão que funcionava e divida o caminho ao meio, com a técnica [[tec_bisect]]. Explicar o problema em voz alta também ajuda.
+
+A parte de escolher plataforma de erros, mais abaixo, serve a sistemas em produção.
+
+Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
+
+## Para quem já tem experiência
+- **Em produção, estanque antes de investigar.** Reverter a entrega recente costuma ser mais rápido do que achar a causa. Guarde registros e estado antes de reiniciar.
+- **Mude uma coisa por vez e anote**, inclusive o que não deu em nada: resultado negativo também elimina caminho.
+- **Correlação não é causa.** Uma hipótese boa explica todos os sintomas, inclusive por que antes funcionava.
+- **Falha intermitente:** aumente a frequência (carga, atraso forçado, ordem trocada) antes de tentar entender.
+- **Dado já corrompido não volta com o código corrigido.** Planeje o reparo à parte.
+- Em time, o caminho completo, com papéis e prioridade, está na demanda [[bug|Bug]].
 
 ## Relacionamentos
 - **Hub:** [[hub_guides|Mapa de Guias Práticos]], [[hub_stacks|Mapa de Stacks de Engenharia]], [[hub_tools|Mapa de Ferramentas de Engenharia]] e [[hub_patterns|Mapa de Padrões de Engenharia]]

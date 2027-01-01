@@ -14,7 +14,29 @@ fonte_ids:
   - owasp_top10
   - owasp_secrets
   - nist_ssdf
-status: rascunho
+  - github_remover_dado_sensivel
+  - github_protecao_de_envio
+  - npm_audit
+fontes:
+  - id: github_remover_dado_sensivel
+    tipo: artigo
+    titulo: "Removing sensitive data from a repository (GitHub Docs)"
+    link: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: github_protecao_de_envio
+    tipo: artigo
+    titulo: "About push protection (GitHub Docs)"
+    link: https://docs.github.com/en/code-security/concepts/secret-security/about-push-protection
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: npm_audit
+    tipo: artigo
+    titulo: "npm audit (documentação do npm)"
+    link: https://docs.npmjs.com/cli/v11/commands/npm-audit
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+status: publicado
 raias:
   - id: seg_orq
     nome: Orquestração da proteção
@@ -422,9 +444,9 @@ validacao:
   - Achados críticos bloqueiam a integração e os demais têm prazo por severidade.
   - Permissões e credenciais são revisadas periodicamente.
 padroes:
-  - "[[guardrails_llm|Guardrails]]"
-  - "[[rate_limiting|Rate Limiting (padrão)]]"
-  - "[[anti_corruption_layer|Anti-Corruption Layer]]"
+  - "[[least_privilege|Menor privilégio]]"
+  - "[[secrets_management|Gestão de segredos]]"
+  - "[[dependency_supply_chain_security|Segurança de dependências e supply chain]]"
 categorias:
   - "[[seguranca_codigo|Análise estática de segurança (SAST)]]"
   - "[[senhas_segredos|Gerenciador de senhas]]"
@@ -448,11 +470,42 @@ variacoes:
 certificacoes:
   - "[[comptia_security_plus|CompTIA Security+]]"
   - "[[certified_kubernetes_security_specialist_cks|Certified Kubernetes Security Specialist (CKS)]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2027-01-01
 tags:
   - guia-pratico
 ---
 # Como proteger código, dependências e segredos
+
+## Se é a primeira vez
+Um **segredo** é qualquer valor que dá acesso: senha, chave de API, token. Uma **dependência** é código de outra pessoa que o seu projeto usa. Ao final, nenhum segredo está no histórico e você sabe se alguma dependência tem falha conhecida. Reserve uma hora.
+
+1. **Ligue a verificação em dois fatores** no e-mail e no GitHub. É a proteção que mais rende pelo esforço.
+2. **Guarde o segredo fora do código.** Crie um arquivo `.env` com `CHAVE_DA_API=...` e impeça que ele entre no Git:
+
+```bash
+echo ".env" >> .gitignore
+git check-ignore .env   # deve responder: .env
+git ls-files .env       # não deve responder nada
+```
+
+3. **Leia pelo ambiente.** Em Node.js, rode `node --env-file=.env app.mjs` e use `process.env.CHAVE_DA_API`. Versione um `.env.exemplo` só com os nomes.
+4. **Confira as dependências.** Com npm, `npm audit` lista as falhas conhecidas. Atualize, rode os testes e só então junte.
+5. **Dê só a permissão necessária.** Se a chave só precisa ler, crie uma que só lê, com prazo para vencer.
+
+**Deu certo se** um clone novo do projeto não traz nenhum segredo e o README diz quais variáveis preencher.
+
+**Publicou uma chave sem querer?** Revogue **primeiro**, no serviço que a criou, e gere outra. Apagar o arquivo não resolve: ele continua no histórico e em qualquer cópia. Não é vergonha, acontece com gente experiente; o que importa é a velocidade.
+
+Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
+
+## Para quem já tem experiência
+- **Revogado o segredo, em geral não é preciso reescrever o histórico.** O GitHub recomenda a reescrita só para o que não dá para revogar, como dado pessoal.
+- **Barre antes do push.** A proteção contra envio de segredos do GitHub vem ligada por conta em repositórios públicos; no repositório, alguém precisa ativar.
+- **Troque por credencial de vida curta** onde a plataforma permitir, e rotacione conforme o risco, não só pelo calendário.
+- **Falha em dependência indireta se resolve na direta.** Antes de priorizar, veja se o trecho vulnerável é alcançável, e anote a análise.
+- **Sem correção disponível**, aplique a mitigação do fornecedor, teste e registre prazo para rever.
+- **Varra também o que já foi publicado.** Falha nova aparece em versão antiga.
+- O quadro completo está em [[seguranca_por_design|Segurança por design]].
 
 ## Relacionamentos
 - **Hub:** [[hub_guides|Mapa de Guias Práticos]], [[hub_stacks|Mapa de Stacks de Engenharia]], [[hub_tools|Mapa de Ferramentas de Engenharia]] e [[hub_patterns|Mapa de Padrões de Engenharia]]

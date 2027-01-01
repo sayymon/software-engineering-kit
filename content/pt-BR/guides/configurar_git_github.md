@@ -14,26 +14,54 @@ fonte_ids:
   - github_set_up_git
   - github_ssh_key
   - github_cli_auth_login
+  - github_protected_branches
+  - github_commit_email
+  - github_saml_sso
+  - git_config_includes
 fontes:
   - id: github_set_up_git
     tipo: artigo
     titulo: Set up Git (GitHub Docs)
     link: https://docs.github.com/en/get-started/getting-started-with-git/set-up-git
     status_revisao: revisada
-    proxima_revisao: 2027-11-23
+    proxima_revisao: 2028-01-01
   - id: github_ssh_key
     tipo: artigo
     titulo: Generating a new SSH key and adding it to the ssh-agent (GitHub Docs)
     link: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
     status_revisao: revisada
-    proxima_revisao: 2027-11-23
+    proxima_revisao: 2028-01-01
   - id: github_cli_auth_login
     tipo: artigo
     titulo: gh auth login (GitHub CLI manual)
     link: https://cli.github.com/manual/gh_auth_login
     status_revisao: revisada
-    proxima_revisao: 2027-11-23
-status: rascunho
+    proxima_revisao: 2028-01-01
+  - id: github_protected_branches
+    tipo: artigo
+    titulo: "About protected branches (GitHub Docs)"
+    link: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: github_commit_email
+    tipo: artigo
+    titulo: "Setting your commit email address (GitHub Docs)"
+    link: https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: github_saml_sso
+    tipo: artigo
+    titulo: "About identity and access management with SAML single sign-on (GitHub Docs)"
+    link: https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/about-identity-and-access-management-with-saml-single-sign-on
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: git_config_includes
+    tipo: artigo
+    titulo: "git config, inclusão condicional (documentação do Git)"
+    link: https://git-scm.com/docs/git-config
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+status: publicado
 raias:
   - id: git_orq
     nome: Orquestração do Git com GitHub
@@ -195,7 +223,7 @@ nos:
     retorno: github_enterprise
     saida:
       tipo: comprar
-      justificativa: SSO, auditoria e políticas centralizadas pedem o plano de organização do GitHub, que entrega controle de acesso e trilha de auditoria sem montar infraestrutura própria.
+      justificativa: SSO, auditoria e políticas centralizadas pedem o GitHub Enterprise Cloud, que entrega controle de acesso e trilha de auditoria sem montar infraestrutura própria.
       eixos:
         - orcamento
         - compliance_dados
@@ -541,7 +569,7 @@ passos:
       - exec.conectar_repositorio_e_publicar
   - id: ent.proteger_branch_principal
     titulo: Proteger a branch principal
-    descricao: Exigir pull request com revisão e verificações antes de qualquer merge na branch principal.
+    descricao: Exigir pull request com revisão e verificações antes de qualquer merge na branch principal, e aplicar a regra também a quem administra o repositório, que por padrão fica de fora.
     verificacao: Um push direto na branch principal é recusado e o merge exige revisão e verificações verdes.
     depende:
       - val.verificar_acesso_e_autoria
@@ -585,9 +613,9 @@ comoFazerHoje:
   - passo: exec.autenticar_no_github
     variante: ssh
     comandos:
-      - ssh-keygen -t ed25519 -C "<SEU_EMAIL>"
+      - ssh-keygen -t ecdsa -b 384 -C "<SEU_EMAIL>"
       - eval "$(ssh-agent -s)"
-      - ssh-add ~/.ssh/id_ed25519
+      - ssh-add ~/.ssh/id_ecdsa
       - gh auth login --web --git-protocol ssh
       - gh auth status
     versaoTestada: não verificado
@@ -596,8 +624,8 @@ comoFazerHoje:
   - passo: exec.autenticar_no_github
     variante: ssh-varias-identidades
     comandos:
-      - ssh-keygen -t ed25519 -C "<EMAIL_DA_IDENTIDADE>" -f ~/.ssh/id_ed25519_<IDENTIDADE>
-      - ssh-add ~/.ssh/id_ed25519_<IDENTIDADE>
+      - ssh-keygen -t ecdsa -b 384 -C "<EMAIL_DA_IDENTIDADE>" -f ~/.ssh/id_ecdsa_<IDENTIDADE>
+      - ssh-add ~/.ssh/id_ecdsa_<IDENTIDADE>
     versaoTestada: não verificado
     dataVerificacao: 2026-11-23
     fonteUrl: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
@@ -615,11 +643,11 @@ comoFazerHoje:
     variante: ssh-identidades-por-url-do-remoto
     comandos:
       - "# 1. um alias de host por conta em ~/.ssh/config (placeholders: account-a, account-b)"
-      - "# Host github-account-a / HostName github.com / User git / IdentityFile ~/.ssh/id_ed25519_account-a / IdentitiesOnly yes"
-      - "# Host github-account-b / HostName github.com / User git / IdentityFile ~/.ssh/id_ed25519_account-b / IdentitiesOnly yes"
+      - "# Host github-account-a / HostName github.com / User git / IdentityFile ~/.ssh/id_ecdsa_account-a / IdentitiesOnly yes"
+      - "# Host github-account-b / HostName github.com / User git / IdentityFile ~/.ssh/id_ecdsa_account-b / IdentitiesOnly yes"
       - "# 2. um arquivo de configuração por perfil: ~/.gitconfig-account-a e ~/.gitconfig-account-b, cada um com [user] name e email"
-      - "git config --global --add 'includeIf.hasconfig:remote.*.url:git@github-account-a:**.path' ~/.gitconfig-account-a"
-      - "git config --global --add 'includeIf.hasconfig:remote.*.url:git@github-account-b:**.path' ~/.gitconfig-account-b"
+      - "git config --global --add 'includeIf.hasconfig:remote.*.url:git@github-account-a:*/**.path' ~/.gitconfig-account-a"
+      - "git config --global --add 'includeIf.hasconfig:remote.*.url:git@github-account-b:*/**.path' ~/.gitconfig-account-b"
       - git clone git@github-account-a:<ORGANIZACAO_OU_USUARIO>/<REPOSITORIO>.git
       - git -C <REPOSITORIO> config --show-origin user.email
       - ssh -T git@github-account-a
@@ -628,8 +656,8 @@ comoFazerHoje:
       - gh alias set swa 'auth switch --user account-a'
       - gh alias set swb 'auth switch --user account-b'
       - gh auth status
-    versaoTestada: não verificado
-    dataVerificacao: 2026-11-24
+    versaoTestada: "Git 2.45.2 (seleção da identidade pela URL; SSH e gh conferidos só na documentação)"
+    dataVerificacao: 2027-01-01
     fonteUrl: https://git-scm.com/docs/git-config
 checklistRefs:
   exec.instalar_e_definir_identidade: amb.ambiente_reproduzivel
@@ -653,8 +681,8 @@ validacao:
   - As chaves e os tokens ativos estão listados e têm revisão agendada.
   - Com várias identidades, cada repositório mostra o autor do seu perfil e o repositório sem remoto mostra a identidade padrão.
 padroes:
-  - "[[human_in_the_loop|Human-in-the-Loop]]"
-  - "[[guardrails_llm|Guardrails]]"
+  - "[[least_privilege|Menor privilégio]]"
+  - "[[secrets_management|Gestão de segredos]]"
 categorias:
   - "[[controle_versao_colaboracao|Controle de versão e colaboração]]"
   - "[[ci_cd_deploy|CI-CD e deploy]]"
@@ -677,14 +705,55 @@ variacoes:
   - cicd-revisao-pr
 certificacoes:
   - "[[github_foundations_gh_900|GitHub Foundations (GH-900)]]"
-dataVerificacao: 2026-11-23
+dataVerificacao: 2027-01-01
 tags:
   - guia-pratico
 ---
 # Como configurar Git com GitHub
 
 ## Se é a primeira vez
-Escolha a autenticação por HTTPS com a ferramenta de linha de comando do GitHub, que é o caminho com menos passos. Crie um repositório privado de estudo, faça um commit e confira na página se o autor é você. Políticas de organização e várias identidades podem esperar. Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
+**Git** guarda o histórico do projeto na sua máquina. **GitHub** é um site que hospeda esse histórico para você compartilhar. Ao final você publica uma mudança e vê o seu nome nela. Reserve uma hora.
+
+1. **Crie a conta** no GitHub e ligue a verificação em dois fatores.
+2. **Instale** o Git e o GitHub CLI, o comando `gh`.
+3. **Diga ao Git quem você é.** O e-mail fica visível em todo commit público. Se preferir esconder o seu, use o endereço `noreply` que o GitHub oferece nas configurações de e-mail.
+
+```bash
+git config --global user.name "<SEU_NOME>"
+git config --global user.email "<SEU_EMAIL>"
+```
+
+4. **Entre na conta** pelo navegador, sem criar chave nem copiar senha:
+
+```bash
+gh auth login --web --git-protocol https
+gh auth status
+```
+
+5. **Crie um repositório privado de estudo** no site, com um README, e traga para a sua máquina com `git clone` e o endereço dele. Entre na pasta.
+6. **Faça a primeira mudança num ramo:**
+
+```bash
+git switch -c minha-primeira-mudanca
+# edite o README no editor
+git add README.md
+git commit -m "docs: conta do que trata o projeto"
+git push -u origin minha-primeira-mudanca
+```
+
+7. **Abra um pull request** no site e junte a mudança.
+
+**Deu certo se** o commit aparece no GitHub com a sua foto. Se aparece um nome cinza, o e-mail do passo 3 não está na sua conta.
+
+Chave SSH, commits assinados e várias contas na mesma máquina podem esperar até você precisar.
+
+Este guia faz parte da jornada [[jornada_primeiros_passos|Primeiros passos em engenharia de software]].
+
+## Para quem já tem experiência
+- **HTTPS ou SSH:** o GitHub recomenda HTTPS. O `gh` guarda a credencial no cofre do sistema e, se não houver cofre, grava em texto puro: confira com `gh auth status`. Ele pede credenciais que expiram, e para elas recomenda Git 2.46 ou mais novo.
+- **Proteção de branch:** por padrão, a regra **não vale para quem administra** o repositório. Marque "Do not allow bypassing the above settings" se ela deve valer para todos.
+- **SSO com SAML** exige o plano GitHub Enterprise Cloud.
+- **Identidade por URL do remoto:** o padrão precisa casar com a barra do caminho. `git@conta:*/**` funciona e `git@conta:**` falha sem avisar. Confira sempre com `git config --show-origin user.email`.
 
 ## Relacionamentos
 - **Hub:** [[hub_guides|Mapa de Guias Práticos]], [[hub_stacks|Mapa de Stacks de Engenharia]], [[hub_tools|Mapa de Ferramentas de Engenharia]] e [[hub_patterns|Mapa de Padrões de Engenharia]]

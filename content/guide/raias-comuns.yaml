@@ -5136,7 +5136,7 @@ playbooks:
     - Registre janela_critica e tipo_janela (sazonal, repentina, freeze, manutencao ou nenhuma)
     - 'Orçamento de erro esgotado vale como congelamento: só entra correção urgente ou de segurança'
     - Em dúvida, trate como janela ativa e reavalie quando a dúvida for resolvida
-    - 'Critério da saída «sim, há janela crítica ativa»: pico sazonal de vendas, lançamento de creator, fechamento financeiro de período, datas promocionais de alto volume, congelamento de mudanças, janela de manutenção ou evento repentino'
+    - 'Critério da saída «sim, há janela crítica ativa»: pico sazonal de vendas, lançamento importante, fechamento financeiro de período, datas promocionais de alto volume, congelamento de mudanças, janela de manutenção ou evento repentino'
     - 'Critério da saída «não, sem janela crítica»: seguir com a entrega no plano normal'
     evitar:
     - Descobrir o freeze só depois do deploy
@@ -5987,7 +5987,7 @@ perguntas:
   - id: pq_com_etg_g1_1
     responde_com: [tec_calendario_eventos_criticos]
     registra_em: [estrategia_de_liberacao]
-    texto: "Estamos perto de um pico sazonal, de um lançamento de creator ou de um fechamento financeiro de período?"
+    texto: "Estamos perto de um pico sazonal, de um lançamento importante ou de um fechamento financeiro de período?"
     depende_de: [com_etg_g1]
   - id: pq_com_etg_g1_2
     responde_com: [tec_code_freeze]
@@ -5997,7 +5997,7 @@ perguntas:
   - id: pq_com_etg_g1_3
     responde_com: [tec_escalonamento]
     registra_em: [estrategia_de_liberacao]
-    texto: "Ocorreu um evento repentino (viral de creator, falha de provedor, ataque)?"
+    texto: "Ocorreu um evento repentino (conteúdo que viralizou, falha de provedor, ataque)?"
     depende_de: [com_etg_g1, inc_cls_g1]
   - id: pq_com_etg_g1_4
     responde_com: [tec_error_budget]

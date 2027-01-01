@@ -457,7 +457,7 @@ artefatos:
   - id: demanda_de_feature
     nome: "Demanda de feature"
     descricao: "Ticket convertido em pedido de produto"
-    exemplo: "Permitir cupom por produto no checkout, pedido por vários produtores nas últimas semanas"
+    exemplo: "Permitir cupom por produto no checkout, pedido por vários clientes nas últimas semanas"
     tipo: acao
     subtipo: card
     status: rascunho

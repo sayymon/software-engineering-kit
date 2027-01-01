@@ -1902,7 +1902,7 @@ tecnicas:
     exemplo: Incidente passa da equipe de São Paulo para a da Europa com handoff confirmado.
   - id: tec_calendario_eventos_criticos
     nome: Calendário de eventos críticos
-    descricao: Calendário compartilhado com picos sazonais de vendas, lançamentos de creators, fechamentos financeiros de período, datas promocionais, freezes e manutenções.
+    descricao: Calendário compartilhado com picos sazonais de vendas, lançamentos importantes, fechamentos financeiros de período, datas promocionais, freezes e manutenções.
     quando_usar:
     - Antes de decidir severidade, contenção ou deploy
     - Planejar mudanças e capacidade

@@ -410,6 +410,22 @@ export function notaConceitual(ctx: Ctx, page: Page, campos: Campos): Html {
   }${itens.length ? section(label(ctx, 'checklist'), html`<pre><code>${itens.map((i) => `- [ ] ${i}`).join('\n')}</code></pre>`) : null}`;
 }
 
+/**
+ * Who is starting reads the short path first (spec sessao-editorial, requirement 8): the section "Se é a primeira vez" leaves the
+ * end of the page, after diagrams and decision tables, and opens it. A note without the section stays as it is.
+ */
+export function separarAbertura(prose: Html): [Html | null, Html] {
+  const secao = /<h2 id="se-e-a-primeira-vez"[\s\S]*?(?=<h2[ >])/.exec(prose.__html)?.[0];
+  if (!secao) return [null, prose];
+  return [
+    raw(`<div class="prose abertura">${secao}</div>`, 'markdown'),
+    raw(
+      prose.__html.replace(secao, () => ''),
+      'markdown',
+    ),
+  ];
+}
+
 export function renderEntity(ctx: Ctx, page: Page, notas: Notas): Rendered {
   const estrategia = notas.tipos[page.tipo];
   const campos = estrategia?.campos ?? SEM_CAMPOS;
@@ -421,7 +437,8 @@ export function renderEntity(ctx: Ctx, page: Page, notas: Notas): Rendered {
   const prose = body(ctx, page);
   const diagrams = (meio.diagrams ?? 0) + prose.__html.split('data-island="mermaid"').length - 1;
   // A demand page ends with "Referenciado por" only (spec fluxo-de-demanda): its Nós, Subtarefas and questions open in the panel.
-  const texto = html`${meio.html}${!soCorpo && anchored(ctx, page, notas.tipos)}${prose}`;
+  const [abertura, resto] = separarAbertura(prose);
+  const texto = html`${abertura}${meio.html}${!soCorpo && anchored(ctx, page, notas.tipos)}${resto}`;
   // The same HTML, escaped by the renderer: ligarNoHtml only wraps words of the text in links to the glossary.
   const comTermos = ctx.ligador ? raw(ligarNoHtml(texto.__html, ctx.ligador, new Set([page.id])), 'markdown') : texto;
   const corpo = html`<div class="entity-body">${comTermos}${!soCorpo && notas.depoisDoTexto?.map((secao) => secao(ctx, page))}${fontes(ctx, page.entity.data)}${skills(ctx, page)}${estrategia?.depoisDasSkills?.(ctx, page)}${inbound(ctx, page)}${notas.secoesFinais.map((secao) => secao(ctx, page))}</div>`;

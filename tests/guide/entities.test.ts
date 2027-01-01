@@ -112,6 +112,12 @@ describe('editorial state of what belongs to a demand', () => {
         for (const i of (d[lista] as Array<Record<string, unknown>> | undefined) ?? []) expect(i.status, String(i.id)).toBeUndefined();
     const derivados = entities.filter((e) => ['raia', 'tarefa', 'decisao', 'no', 'subtarefa', 'playbook', 'pergunta'].includes(e.tipo));
     expect(derivados.length).toBeGreaterThan(1000);
-    for (const e of derivados) expect(e.data.status, e.id).toBe('rascunho');
+    // What belongs to one demand takes its state; a common lane serves several, so it stays a draft until it is reviewed.
+    const publicadas = [...demandas].filter(([, d]) => d.status === 'publicado').map(([id]) => id);
+    expect(publicadas).toContain('bug');
+    for (const e of derivados) {
+      const dona = [...demandas.values()].find((d) => e.id.replace(/^(pb|pq)_/, '').startsWith(`${d.sigla}_`));
+      expect(e.data.status, e.id).toBe(dona?.status ?? 'rascunho');
+    }
   });
 });

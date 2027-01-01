@@ -760,7 +760,7 @@ decisoes:
     subtarefas:
       - id: inc_cls_t2_st1
         categorias_ferramenta: [cf_rastreio_de_tarefas]
-        exemplo: "É a semana de um grande lançamento de creator: um incidente que seria SEV3 passa a valer no mínimo SEV2 até o fim da janela."
+        exemplo: "É a semana de um grande lançamento: um incidente que seria SEV3 passa a valer no mínimo SEV2 até o fim da janela."
         rotulo: "Elevar a severidade mínima da janela"
         papel: sre
         apoio: [stakeholder]
@@ -1495,7 +1495,7 @@ decisoes:
           - tecnica: tec_comunicacao_incidente
             uso: obrigatoria
             porque: "cadência combinada mantém a confiança sem travar o time"
-        exemplo: "15h: lentidão no relatório de vendas para creators; causa em investigação; próxima atualização às 16h."
+        exemplo: "15h: lentidão no relatório de vendas dos lojistas; causa em investigação; próxima atualização às 16h."
       - id: inc_com_t2_st2
         categorias_ferramenta: [cf_comunicacao_da_equipe]
         rotulo: "Explicar a mudança de severidade no comunicado"
@@ -2645,14 +2645,14 @@ playbooks:
     - "Rebaixar severidade para \"não fazer barulho\""
     tecnicas: [tec_matriz_severidade]
   - id: pb_inc_cls_g1
-    exemplo: "O incidente acontece na semana de um grande lançamento de creator, então a janela crítica está ativa e o fluxo segue pelo caminho \"sim\"."
+    exemplo: "O incidente acontece na semana de um grande lançamento, então a janela crítica está ativa e o fluxo segue pelo caminho \"sim\"."
     resumo: O contexto temporal muda a ação. Confira se existe janela crítica, evento repentino ou sazonalidade antes de decidir severidade e contenção.
     perguntas_chave: [pq_inc_cls_g1_1, pq_com_etg_g1_2, pq_com_etg_g1_3]
     fazer:
     - Consulte o calendário de eventos críticos e o status de janela
     - Registre janela_critica e tipo_janela (sazonal, repentina, freeze, manutencao ou nenhuma)
     - Em dúvida, trate como janela ativa e reavalie quando a dúvida for resolvida
-    - 'Critério da saída «sim, há janela crítica ativa»: pico sazonal de vendas, lançamento de creator, fechamento financeiro de período, datas promocionais de alto volume, congelamento de mudanças, janela de manutenção ou evento repentino (viral de creator, falha de provedor, ataque)'
+    - 'Critério da saída «sim, há janela crítica ativa»: pico sazonal de vendas, lançamento importante, fechamento financeiro de período, datas promocionais de alto volume, congelamento de mudanças, janela de manutenção ou evento repentino (conteúdo que viralizou, falha de provedor, ataque)'
     - 'Critério da saída «não, sem janela crítica»: seguir com a severidade classificada'
     evitar:
     - Decidir a severidade só pelo sintoma, ignorando o momento
@@ -2913,7 +2913,7 @@ playbooks:
     - "O IC escrevendo mensagens enquanto coordena"
     tecnicas: [tec_war_room, tec_status_page, tec_comunicacao_incidente, tec_incident_command]
   - id: pb_inc_com_t2
-    exemplo: "15h: lentidão no relatório de vendas para creators; causa em investigação; próxima atualização às 16h. Atualização: o incidente desceu para SEV2 depois do rollback."
+    exemplo: "15h: lentidão no relatório de vendas dos lojistas; causa em investigação; próxima atualização às 16h. Atualização: o incidente desceu para SEV2 depois do rollback."
     resumo: "Objetivo: manter os stakeholders afetados informados a cada 60 minutos. SEV2 pede comunicação dirigida a quem é afetado, com atualização a cada 60 minutos."
     perguntas_chave: [pq_inc_com_t2_1, pq_inc_com_t2_2]
     fazer:
@@ -3291,7 +3291,7 @@ perguntas:
     texto: "Existe contorno para o cliente?"
     depende_de: [inc_cls_t1]
   - id: pq_inc_cls_g1_1
-    texto: "Estamos em pico sazonal, lançamento de creator, fechamento financeiro de período ou data promocional de alto volume?"
+    texto: "Estamos em pico sazonal, lançamento importante, fechamento financeiro de período ou data promocional de alto volume?"
     depende_de: [inc_cls_g1]
   - id: pq_inc_cls_t2_1
     responde_com: [tec_calendario_eventos_criticos]
