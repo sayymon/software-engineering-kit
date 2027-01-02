@@ -18,7 +18,7 @@ export const Padrao = z.strictObject({
   ...conceitualShape,
   tipo: z.literal('padrao'),
   categorias: wikilinks.optional(),
-  familia: z.enum(['distribuido-arquitetura', 'gof', 'ia']),
+  familia: z.enum(['distribuido-arquitetura', 'gof', 'ia', 'seguranca']),
   subfamilia: z.string().optional(),
   problema: z.string().optional(),
   tradeoffs: tradeoffs.optional(),

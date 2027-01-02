@@ -17,18 +17,17 @@ quando_usar:
 quando_evitar:
   - Quando perder um evento ocasional é aceitável
   - Quando o broker já oferece transações atômicas com o banco usado
-status: rascunho
+status: publicado
 fontes:
   - id: aws_pg_outbox
     tipo: artigo
     titulo: Transactional outbox pattern (AWS Prescriptive Guidance)
     link: https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html
     status_revisao: revisada
-    proxima_revisao: 2027-11-22
+    proxima_revisao: 2028-01-01
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[captura_mudancas_event_store|Captura de mudanças (CDC)]]"
-  - "[[event_store|Event store]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"
 familia: distribuido-arquitetura
 subfamilia: Consistência e dados
@@ -61,12 +60,39 @@ casosDeUso:
 variacoes:
   - arq-mensageria
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 ---
 # Transactional Outbox
 <!-- padrao:gen -->
+
+## Em palavras simples
+Você precisa salvar o pedido **e** avisar o estoque. Se o programa cair entre um e outro, sobra pedido sem aviso. A saída: grave o aviso no mesmo banco, na mesma transação. Ou ficam os dois, ou nenhum. Outro processo envia o aviso depois.
+
+```sql
+BEGIN;
+INSERT INTO pedidos (id, situacao) VALUES (42, 'novo');
+INSERT INTO outbox (id, tipo, dados) VALUES (1001, 'PedidoCriado', '{"pedido": 42}');
+COMMIT;
+```
+
+O processo de envio lê a tabela `outbox` em ordem, publica e marca a linha como enviada.
+
+## Erros comuns
+- Achar que o aviso chega uma vez só. Se o envio cair depois de publicar e antes de marcar, publica de novo. Quem recebe precisa aceitar repetição: [[inbox_idempotent_consumer|Idempotência]].
+- Publicar direto em um ponto do código e esquecer a tabela. Nada no banco avisa que faltou.
+- Deixar a tabela crescer sem limpeza.
+- Vários processos enviando ao mesmo tempo e trocando a ordem dos avisos do mesmo pedido.
+
+## Como enviar
+- **Consultar a tabela de tempos em tempos:** mais simples. Comece por aqui.
+- **Ler o diário do banco**, com [[change_data_capture|Change Data Capture]]: menos atraso e menos carga, com mais uma peça para operar.
+
+## Para quem já tem experiência
+- Use o identificador do evento como chave para reconhecer repetição, e o do pedido como chave de ordenação.
+- Alerte pela idade da linha mais antiga não enviada. Contar linhas engana quando o volume varia.
+- O oposto é a [[escrita_dupla|Escrita dupla sem outbox]]: funciona no teste e falha na primeira queda.
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]

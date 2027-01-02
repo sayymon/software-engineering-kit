@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Times grandes que precisam de deploy e escala independentes por módulo
   - Módulos com requisitos de runtime radicalmente diferentes
-status: rascunho
+status: publicado
 fontes: []
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
@@ -28,7 +28,7 @@ subfamilia: Estilo arquitetural
 problema: Monolitos sem fronteiras viram uma bola de lama, e microsserviços cedo demais trazem complexidade distribuída antes de o domínio estar entendido.
 tradeoffs:
   - "Ganha: simplicidade operacional e refatoração barata; paga: disciplina para manter as fronteiras sem a ajuda da rede"
-  - "Ganha: caminho natural para extrair serviços depois; paga: deploy e escala continuam atrelados ao conjunto"
+  - "Ganha: extrair um serviço depois fica viável, se as fronteiras forem respeitadas; paga: deploy e escala continuam atrelados ao conjunto"
 consequencias:
   - Regras de dependência entre módulos precisam de testes automatizados
   - Evite compartilhar tabelas entre módulos
@@ -54,12 +54,33 @@ casosDeUso:
   - "[[arquitetura_e_system_design|Arquitetura e system design]]"
 variacoes: []
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 ---
 # Monolito Modular
 <!-- padrao:gen -->
+
+## Em palavras simples
+É um sistema só, publicado de uma vez, mas arrumado por dentro em partes com porta de entrada. Pedidos não mexe nas tabelas de Estoque: pede ao módulo Estoque.
+
+## Se você está começando
+Comece por aqui. Chamar uma função é mais simples do que chamar outro serviço pela rede, e mover uma fronteira errada custa pouco enquanto tudo está no mesmo lugar.
+
+1. Crie uma pasta por assunto do negócio: `pedidos`, `estoque`, `cobranca`.
+2. Em cada uma, escolha um arquivo de entrada. Os outros módulos só importam dele.
+3. Dê a cada módulo as suas tabelas.
+4. Faça a verificação do projeto falhar quando alguém importar o interior de outro módulo.
+
+## Erros comuns
+- Pastas separadas com todas as tabelas compartilhadas. O acoplamento continua, só mudou de lugar.
+- Um módulo `comum` que cresce até conter a regra de todos.
+- Dividir por camada técnica (telas, serviços, banco) e chamar isso de módulo.
+
+## Para quem já tem experiência
+- **Módulo bom facilita a extração, e não a garante.** O próprio autor de "Monolith First" diz ter poucos relatos de divisão que funcionou e trata o conselho como provisório.
+- Extraia quando houver motivo medido, como ritmo de publicação ou carga muito diferente, e comece pela borda, com [[strangler_fig|Strangler Fig]].
+- Uma transação que cruza dois módulos mostra uma fronteira a rever. Se virarem serviços, ela vai exigir uma [[saga_orquestrada|saga]].
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]

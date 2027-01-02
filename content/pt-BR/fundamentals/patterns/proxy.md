@@ -2,8 +2,7 @@
 id: proxy
 tipo: padrao
 nome: Proxy
-aliases:
-  - Proxy
+aliases: []
 descricao: Fornece um substituto ou representante de outro objeto que controla o acesso a ele (lazy loading, cache, controle de acesso, chamada remota).
 fonte_ids:
   - gof_proxy
@@ -16,14 +15,14 @@ quando_usar:
 quando_evitar:
   - Quando o acesso direto é suficiente
   - Quando a indireção esconde custos de rede que o cliente deveria enxergar
-status: rascunho
+status: publicado
 fontes:
   - id: gof_proxy
     tipo: artigo
     titulo: Proxy (refactoring.guru)
     link: https://refactoring.guru/design-patterns/proxy
     status_revisao: revisada
-    proxima_revisao: 2027-11-22
+    proxima_revisao: 2028-01-01
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[orm_acesso_dados|ORM e acesso a dados]]"
@@ -34,10 +33,10 @@ subfamilia: Estrutural
 problema: É preciso controlar ou adiar o acesso a um objeto (caro, remoto ou protegido) sem que o cliente perceba a diferença.
 tradeoffs:
   - "Ganha: acesso controlado sem alterar o objeto real; paga: latência e complexidade adicionais"
-  - "Ganha: o cliente ignora detalhes do acesso; paga: depuração mais difícil por camadas dinâmicas"
+  - "Ganha: o cliente ignora detalhes do acesso; paga: mais uma camada para percorrer ao investigar um erro"
 consequencias:
   - Frameworks geram proxies dinâmicos para transações, segurança e cache
-  - Proxies remotos mostram a ligação com Service Mesh e Sidecar
+  - O proxy de rede, como o de um service mesh, aplica a mesma ideia fora do processo
 padroes:
   - "[[adapter|Adapter (GoF)]]"
   - "[[decorator|Decorator (GoF)]]"
@@ -49,12 +48,40 @@ casosDeUso:
   - "[[observabilidade_em_producao|Observabilidade em produção]]"
 variacoes: []
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 ---
 # Proxy
 <!-- padrao:gen -->
+
+## Em palavras simples
+Um objeto fica na frente de outro, com a mesma interface, e decide o que fazer antes de repassar a chamada: conferir permissão, guardar o resultado ou adiar a criação.
+
+```js
+const relatorio = { gerar: (mes) => `relatório de ${mes}` };
+
+const comPermissao = (real, usuario) => ({
+  gerar(mes) {
+    if (usuario.papel !== 'financeiro') throw new Error('sem permissão');
+    return real.gerar(mes);
+  },
+});
+
+console.log(comPermissao(relatorio, { papel: 'financeiro' }).gerar('maio')); // relatório de maio
+```
+
+Quem chama usa `gerar` do mesmo jeito, com ou sem o intermediário.
+
+## Erros comuns
+- Esconder uma chamada de rede atrás do que parece um método comum. Quem usa não espera lentidão nem falha.
+- Guardar resultado que depende de quem pediu sem incluir a pessoa na chave.
+- Conferir a permissão só no intermediário e deixar o objeto real acessível por outro caminho.
+
+## Qual escolher
+- **Proxy:** mesma interface, controla o acesso.
+- **[[decorator|Decorator (GoF)]]:** mesma interface, acrescenta comportamento, e quem usa monta as camadas.
+- **[[adapter|Adapter (GoF)]]:** muda a interface.
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]

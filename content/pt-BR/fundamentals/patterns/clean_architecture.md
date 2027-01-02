@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Aplicações pequenas ou de curta vida
   - Quando a equipe ainda não domina a separação de camadas e a cerimônia atrasa a entrega
-status: rascunho
+status: publicado
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"
@@ -49,12 +49,37 @@ casosDeUso:
   - "[[testes_de_software_e_qa|Testes de software e QA]]"
 variacoes: []
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 ---
 # Clean Architecture
 <!-- padrao:gen -->
+
+## Em palavras simples
+O código é dividido em círculos. No centro ficam as regras do negócio; na borda, tela, banco e framework. Há uma regra só: **o código de dentro não cita nada do que está fora**, nem pelo nome.
+
+| Círculo | O que guarda | Exemplo |
+|---|---|---|
+| Entidades | Regras gerais do negócio | Um pedido não pode ter total negativo |
+| Casos de uso | O que esta aplicação faz | Fechar um pedido |
+| Adaptadores | Tradução entre o centro e o mundo | Transformar a requisição em dados simples |
+| Frameworks e drivers | Detalhes trocáveis | Servidor web, banco |
+
+Os quatro círculos são um desenho. O autor diz que podem ser mais; a regra de dependência é que não muda.
+
+## Como o centro grava no banco sem conhecê-lo?
+O caso de uso declara a interface de que precisa, e a camada de fora a implementa. O controle vai para fora, e a dependência do código aponta para dentro. É a inversão de dependência. O exemplo em código está em [[arquitetura_hexagonal|Arquitetura Hexagonal]].
+
+## Erros comuns
+- Criar as quatro pastas e deixar a entidade importar o framework. Pasta não é fronteira.
+- Passar a linha do banco para dentro. O que atravessa é dado simples, no formato melhor para o centro.
+- Aplicar tudo num cadastro simples e mexer em cinco arquivos para incluir um campo.
+
+## Para quem já tem experiência
+- Escreva um teste que falhe quando o centro importar a borda. Sem ele, a regra dura até o primeiro prazo apertado.
+- Organize primeiro por assunto do negócio e, dentro dele, por camada.
+- Trocar de banco raramente acontece. O ganho de todo dia é testar a regra sem subir nada.
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]

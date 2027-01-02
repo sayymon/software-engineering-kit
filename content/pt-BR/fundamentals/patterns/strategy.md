@@ -3,7 +3,6 @@ id: strategy
 tipo: padrao
 nome: Strategy
 aliases:
-  - Strategy
   - Estratégia
 descricao: Define uma família de algoritmos intercambiáveis, encapsulados em classes ou funções, e permite escolher qual usar em tempo de execução.
 fonte_ids:
@@ -13,18 +12,18 @@ exemplo: O checkout recebe uma EstrategiaDeFrete (econômica, expressa ou retira
 quando_usar:
   - Algoritmos alternativos escolhidos por contexto
   - Eliminar condicionais longos sobre tipo ou configuração
-  - Injetar políticas (preço, retry, autenticação) via DI
+  - Políticas de preço, de nova tentativa ou de autenticação recebidas de fora
 quando_evitar:
   - Poucas variantes estáveis, em que um if simples basta
   - Linguagens em que passar uma função resolve sem classes
-status: rascunho
+status: publicado
 fontes:
   - id: gof_strategy
     tipo: artigo
     titulo: Strategy (refactoring.guru)
     link: https://refactoring.guru/design-patterns/strategy
     status_revisao: revisada
-    proxima_revisao: 2027-11-22
+    proxima_revisao: 2028-01-01
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[autenticacao_autorizacao_libs|Autenticação e autorização]]"
@@ -33,7 +32,7 @@ subfamilia: Comportamental
 problema: Um comportamento com várias variantes (cálculo de frete, ordenação, autenticação) vira uma cadeia de condicionais difícil de estender.
 tradeoffs:
   - "Ganha: algoritmos trocáveis e testáveis isoladamente; paga: o cliente precisa conhecer as estratégias disponíveis"
-  - "Ganha: abre-fecha sem alterar o contexto; paga: mais objetos ou funções para manter"
+  - "Ganha: opção nova entra sem mexer em quem usa; paga: mais objetos ou funções para manter"
 consequencias:
   - Formas de autenticação trocáveis atrás da mesma interface são estratégias
   - Funções de primeira classe reduzem o padrão a passar uma função
@@ -51,12 +50,41 @@ casosDeUso:
   - "[[operacao_de_loja_virtual|Operação de loja virtual]]"
 variacoes: []
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 ---
 # Strategy
 <!-- padrao:gen -->
+
+## Em palavras simples
+O mesmo trabalho pode ser feito de vários jeitos, e você escolhe o jeito na hora.
+
+```js
+const fretes = {
+  economico: (peso) => 10 + peso,
+  expresso: (peso) => 25 + 2 * peso,
+  retirada: () => 0,
+};
+const calcularFrete = (tipo, peso) => {
+  const calcular = fretes[tipo];
+  if (!calcular) throw new Error(`frete desconhecido: ${tipo}`);
+  return calcular(peso);
+};
+console.log(calcularFrete('expresso', 3)); // 31
+```
+
+Um frete novo é uma linha nova. O cálculo do pedido não muda.
+
+## Erros comuns
+- Criar interface e três classes para dois casos que nunca mudam. Um `if` é mais fácil de ler.
+- Dar a cada estratégia parâmetros diferentes. Quem chama volta a precisar do `if`.
+- Não tratar a opção desconhecida.
+
+## Qual escolher
+- **Strategy:** quem chama escolhe, e as opções não se conhecem.
+- **[[state|State (GoF)]]:** o objeto muda de comportamento conforme o estado, e um estado pode levar a outro.
+- **[[template_method|Template Method (GoF)]]:** a sequência é fixa e herdada, e só alguns passos mudam.
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]

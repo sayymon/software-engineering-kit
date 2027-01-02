@@ -9,7 +9,6 @@ descricao: Isola o núcleo de negócio de detalhes externos por meio de portas (
 fonte_ids:
   - cockburn_hexagonal
   - martin_clean
-  - azure_patterns_index
 exemplo: O caso de uso CriarPedido depende da porta PedidoRepository, implementada por um adaptador de banco em produção e por um em memória nos testes.
 quando_usar:
   - Domínios ricos que precisam de testes rápidos sem infraestrutura
@@ -18,7 +17,7 @@ quando_usar:
 quando_evitar:
   - CRUDs simples e protótipos descartáveis
   - Equipes pequenas em que a indireção de portas e adaptadores supera o benefício
-status: rascunho
+status: publicado
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[frameworks_testes|Frameworks de testes]]"
@@ -30,7 +29,7 @@ tradeoffs:
   - "Ganha: testabilidade e independência de tecnologia; paga: mais interfaces e mapeamentos"
   - "Ganha: o domínio evolui sem arrastar frameworks; paga: curva de aprendizado e risco de excesso de abstração"
 consequencias:
-  - Regras de dependência devem ser verificadas automaticamente (ArchUnit)
+  - Um teste automático precisa impedir que o centro importe a borda
   - Mapear objetos entre camadas é custo recorrente
 sinais:
   compensa:
@@ -53,12 +52,44 @@ casosDeUso:
   - "[[entregar_produto_b2b|Software B2B (média empresa)]]"
 variacoes: []
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 ---
 # Arquitetura Hexagonal
 <!-- padrao:gen -->
+
+## Em palavras simples
+A regra de negócio fica no centro e não sabe se foi chamada por uma tela, um teste ou uma fila, nem onde os dados são guardados. Ela diz do que precisa por uma **porta**, e um **adaptador** atende.
+
+```js
+// centro: só conhece a porta "pedidos", com o método salvar
+const criarPedido = (pedidos) => (itens) => {
+  if (itens.length === 0) throw new Error('pedido sem itens');
+  return pedidos.salvar({ itens, situacao: 'novo' });
+};
+
+// adaptador para teste: guarda na memória
+const pedidosEmMemoria = () => {
+  const salvos = [];
+  return { salvar: (pedido) => salvos[salvos.push(pedido) - 1] };
+};
+
+console.log(criarPedido(pedidosEmMemoria())(['livro']).situacao); // novo
+```
+
+Em produção, outro adaptador com o mesmo método `salvar` grava no banco. A regra não muda.
+
+## Por onde começar
+Escolha uma regra difícil de testar hoje. Separe a conta do acesso ao banco e passe o acesso como parâmetro. Se o teste ficou rápido e simples, siga para a próxima. Não reorganize o projeto inteiro de uma vez.
+
+## Erros comuns
+- Porta com cara de tecnologia, como `executarSql`. Ela deve falar a língua do negócio: `salvarPedido`.
+- Uma porta para cada classe. Porta é uma conversa com o mundo de fora, e um sistema costuma ter poucas.
+- Achar que o número seis do hexágono quer dizer algo. O desenho só dá espaço para mais de dois lados.
+
+## E a Clean Architecture?
+A ideia central é a mesma: a dependência aponta para dentro. A [[clean_architecture|Clean Architecture]] detalha as camadas do centro; a hexagonal só separa dentro e fora.
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]

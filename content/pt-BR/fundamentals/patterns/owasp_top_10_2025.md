@@ -18,8 +18,8 @@ tradeoffs:
   - "Ganha: linguagem comum entre times; paga: cada item é amplo e precisa virar um teste concreto"
 fonte_ids:
   - owasp_top10
-status: revisado
-familia: distribuido-arquitetura
+status: publicado
+familia: seguranca
 dataVerificacao: 2027-01-01
 tags:
   - categoria:referencia_owasp

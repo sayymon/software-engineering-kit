@@ -6,7 +6,7 @@ descricao: Malware voltado à coleta não autorizada de informações sobre pess
 fonte_ids:
   - nist_spyware
 status: rascunho
-familia: distribuido-arquitetura
+familia: seguranca
 fontes:
   - id: nist_spyware
     tipo: artigo

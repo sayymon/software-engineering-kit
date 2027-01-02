@@ -1,0 +1,142 @@
+# Erros de conteúdo do registro. Livro citado como origem do padrão não foi relido e por isso não aparece em fontes_relidas.
+# A técnica de severidade cabe ao papel sre; as demais notas, ao arquiteto.
+lote: 3
+nome: erros-do-registro
+data: 2027-01-01
+papel: arquiteto
+itens:
+  - id: owasp_llm_top_10_2026
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_llm_2026, data: 2027-01-01 }
+    correcoes:
+      - 'A nota só listava os títulos; agora cada risco tem uma frase, uma defesa e por onde começar'
+      - 'Dois riscos diziam não ter defesa; a fonte traz defesas para os dez'
+  - id: owasp_top_10_2025
+    estado: publicado
+    correcoes:
+      - 'Pendência do lote 1 resolvida: família Segurança criada'
+  - id: cqrs
+    estado: publicado
+    fontes_relidas:
+      - { id: ms_cqrs, data: 2027-01-01 }
+      - { id: fowler_cqrs, data: 2027-01-01 }
+      - { id: azure_cqrs, data: 2027-01-01 }
+    correcoes:
+      - 'Três níveis de adoção, e só o último traz atraso na leitura'
+  - id: event_sourcing
+    estado: publicado
+    fontes_relidas:
+      - { id: ms_event_sourcing, data: 2027-01-01 }
+      - { id: fowler_event_sourcing, data: 2027-01-01 }
+      - { id: azure_event_sourcing, data: 2027-01-01 }
+    correcoes:
+      - 'Dado pessoal: a primeira opção é guardar fora do evento, e não cifrar'
+      - 'Aviso de que a maioria dos sistemas não precisa do padrão'
+      - 'Diferença entre armazenamento de eventos e intermediário de mensagens'
+  - id: change_data_capture
+    estado: publicado
+    fontes_relidas:
+      - { id: ms_log_tailing, data: 2027-01-01 }
+      - { id: debezium_faq, data: 2027-01-01 }
+    correcoes:
+      - 'Eventos podem se repetir depois de uma falha; a nota não dizia'
+      - 'Fonte que não falava do padrão saiu'
+      - 'Categoria de event store retirada'
+  - id: transactional_outbox
+    estado: publicado
+    fontes_relidas:
+      - { id: ms_transactional_outbox, data: 2027-01-01 }
+      - { id: aws_pg_outbox, data: 2027-01-01 }
+    correcoes:
+      - 'Ordem dos avisos e risco de esquecer a tabela'
+      - 'Categoria de event store retirada'
+  - id: saga_orquestrada
+    estado: publicado
+    fontes_relidas:
+      - { id: ms_saga, data: 2027-01-01 }
+      - { id: azure_saga, data: 2027-01-01 }
+    correcoes:
+      - 'Ponto sem volta, e compensação que também pode falhar'
+  - id: database_per_service
+    estado: publicado
+    fontes_relidas:
+      - { id: ms_db_per_service, data: 2027-01-01 }
+      - { id: aws_pg_db_per_service, data: 2027-01-01 }
+    correcoes:
+      - 'Deixa claro que o padrão não exige um servidor de banco por serviço'
+  - id: monolito_modular
+    estado: publicado
+    fontes_relidas:
+      - { id: fowler_monolith_first, data: 2027-01-01 }
+    correcoes:
+      - 'Dizia que extrair serviços depois é natural; a fonte tem poucos relatos disso'
+  - id: cache_aside
+    estado: publicado
+    fontes_relidas:
+      - { id: azure_cache_aside, data: 2027-01-01 }
+      - { id: aws_cache_desafios, data: 2027-01-01 }
+    correcoes:
+      - 'Ordem da gravação: primeiro a fonte, depois a cópia'
+      - 'Duas fontes que não falavam de cache saíram'
+  - id: arquitetura_hexagonal
+    estado: publicado
+    fontes_relidas:
+      - { id: cockburn_hexagonal, data: 2027-01-01 }
+      - { id: martin_clean, data: 2027-01-01 }
+    correcoes:
+      - 'Nome de ferramenta retirado do texto'
+      - 'Fonte que não falava do padrão saiu'
+  - id: clean_architecture
+    estado: publicado
+    fontes_relidas:
+      - { id: martin_clean, data: 2027-01-01 }
+      - { id: cockburn_hexagonal, data: 2027-01-01 }
+      - { id: fowler_layering, data: 2027-01-01 }
+    correcoes:
+      - 'Os quatro círculos são um desenho, e a regra de dependência é o que vale'
+  - id: singleton
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_singleton, data: 2027-01-01 }
+    correcoes:
+      - 'Criação da instância com mais de uma thread'
+  - id: observer
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_observer, data: 2027-01-01 }
+    correcoes:
+      - 'Ligação com observabilidade retirada: é outro assunto'
+      - 'A ordem dos avisos não é garantida'
+  - id: chain_of_responsibility
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_chain_of_responsibility, data: 2027-01-01 }
+    correcoes:
+      - 'Separa a forma original da variação usada em middleware'
+  - id: composite
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_composite, data: 2027-01-01 }
+    correcoes:
+      - 'Exemplo executado e limites da interface comum'
+  - id: proxy
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_proxy, data: 2027-01-01 }
+    correcoes:
+      - 'Diferença entre Proxy, Decorator e Adapter'
+  - id: strategy
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_strategy, data: 2027-01-01 }
+    correcoes:
+      - 'Diferença entre Strategy, State e Template Method'
+  - id: tec_matriz_severidade
+    estado: publicado
+    fontes_relidas:
+      - { id: pagerduty_severidade, data: 2027-01-01 }
+      - { id: pagerduty_durante_incidente, data: 2027-01-01 }
+    correcoes:
+      - 'Prazos de comunicação apresentados como ponto de partida do kit, a ajustar com o contrato'
+      - 'Passo de adaptar a matriz ao próprio sistema'

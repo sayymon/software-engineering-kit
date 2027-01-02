@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Operações dentro de um único banco, em que uma transação local basta
   - Fluxos simples de dois passos sem necessidade de compensação
-status: rascunho
+status: publicado
 categorias:
   - "[[orquestracao_workflows_sagas|Orquestração de workflows e sagas]]"
   - "[[mensageria_streaming|Mensageria e streaming]]"
@@ -27,11 +27,12 @@ familia: distribuido-arquitetura
 subfamilia: Consistência e dados
 problema: Com Database per Service não existe transação ACID entre serviços, e uma operação como criar pedido, reservar estoque e cobrar precisa terminar consistente ou ser desfeita.
 tradeoffs:
-  - "Ganha: fluxo explícito, fácil de testar e observar; paga: o orquestrador vira ponto de acoplamento e de operação"
+  - "Ganha: fluxo explícito, fácil de testar e observar; paga: o orquestrador vira ponto de falha e de operação"
   - "Ganha: sem dependências cíclicas entre serviços; paga: lógica de compensação para cada passo"
 consequencias:
   - "Isolamento ausente: leituras intermediárias exigem contramedidas semânticas"
   - Passos e compensações precisam ser idempotentes
+  - "A compensação também pode falhar, e precisa de nova tentativa e de alerta"
 sinais:
   compensa:
     - "O processo atravessa mais de um serviço, com vários passos e exceções"
@@ -56,12 +57,40 @@ casosDeUso:
 variacoes:
   - arq-mensageria
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 ---
 # SAGA Orquestrada
 <!-- padrao:gen -->
+
+## Em palavras simples
+Uma compra passa por três serviços, e não dá para desfazer os três com um comando só. Um coordenador chama cada passo e, se um falhar, chama o que desfaz os anteriores.
+
+| Passo | Ação | Se um passo seguinte falhar |
+|---|---|---|
+| 1 | Criar o pedido como pendente | Cancelar o pedido |
+| 2 | Reservar o estoque | Liberar a reserva |
+| 3 | Cobrar | Ponto sem volta: daqui em diante só se avança |
+| 4 | Confirmar o pedido | Não desfaz: repete até dar certo |
+
+Desfazer não apaga o passado. É uma ação nova, com efeito contrário: o estorno aparece no extrato ao lado da cobrança.
+
+## Erros comuns
+- Deixar o passo que não se desfaz no meio. Ponha depois dele só o que pode ser repetido até dar certo.
+- Não planejar a falha de quem desfaz. Precisa haver nova tentativa e, no fim, alerta para uma pessoa.
+- Mostrar o estado intermediário como se fosse final. Use "pendente".
+- Guardar o andamento só na memória do coordenador. Se ele cair, ninguém sabe onde parou.
+
+## Orquestrada ou coreografada?
+- **Orquestrada:** um coordenador manda. O fluxo fica num lugar só. Melhor com muitos passos ou exceções.
+- **[[saga_coreografada|Coreografada]]:** cada serviço reage ao evento do anterior. Serve a poucos passos; cresce mal, porque ninguém enxerga o todo.
+
+## Para quem já tem experiência
+- Outra transação pode ler o dado entre dois passos. Marque o registro como em andamento, releia antes de gravar ou reordene os passos.
+- Passos e compensações recebem a mesma chave de idempotência em toda repetição.
+- O coordenador decide a ordem. Regra de negócio continua no serviço dono.
+- Antes de tudo, pergunte se os dois serviços não deveriam ser um.
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]

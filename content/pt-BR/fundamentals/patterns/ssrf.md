@@ -7,7 +7,7 @@ fonte_ids:
   - owasp_ssrf
   - owasp_top10
 status: rascunho
-familia: distribuido-arquitetura
+familia: seguranca
 fontes:
   - id: owasp_ssrf
     tipo: artigo

@@ -7,7 +7,7 @@ fonte_ids:
   - owasp_llm_pi
   - owasp_llm_2026
 status: rascunho
-familia: distribuido-arquitetura
+familia: seguranca
 fontes:
   - id: owasp_llm_pi
     tipo: artigo

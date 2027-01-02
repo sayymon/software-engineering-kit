@@ -6,7 +6,7 @@ descricao: Malware que se replica ao anexar-se a arquivos ou programas hospedeir
 fonte_ids:
   - nist_computer_virus
 status: rascunho
-familia: distribuido-arquitetura
+familia: seguranca
 fontes:
   - id: nist_computer_virus
     tipo: artigo

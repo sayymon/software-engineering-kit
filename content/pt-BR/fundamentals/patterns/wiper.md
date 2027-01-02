@@ -6,7 +6,7 @@ descricao: Malware cujo comportamento principal destrói ou torna indisponíveis
 fonte_ids:
   - mitre_whispergate
 status: rascunho
-familia: distribuido-arquitetura
+familia: seguranca
 fontes:
   - id: mitre_whispergate
     tipo: artigo
