@@ -1,0 +1,54 @@
+# Notas novas do tema Dados e armazenamento (spec temas-de-fundamentos). Das páginas e artigos longos foram lidos os trechos ligados a cada nota, e não o texto completo.
+lote: 13
+nome: dados-e-armazenamento
+data: 2027-01-02
+papel: engenheiro_de_dados
+itens:
+  - id: tipos_de_banco_de_dados
+    estado: publicado
+    fontes_relidas:
+      - { id: modelos_de_banco, data: 2027-01-02 }
+      - { id: persistencia_poliglota, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: indices_de_banco
+    estado: publicado
+    fontes_relidas:
+      - { id: intro_indices, data: 2027-01-02 }
+      - { id: indice_concatenado, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: isolamento_de_transacoes
+    estado: publicado
+    fontes_relidas:
+      - { id: niveis_de_isolamento, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: replicacao_de_dados
+    estado: publicado
+    fontes_relidas:
+      - { id: solucoes_de_replicacao, data: 2027-01-02 }
+      - { id: replica_em_espera, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: bloco_arquivo_e_objeto
+    estado: publicado
+    fontes_relidas:
+      - { id: comparacao_de_armazenamento, data: 2027-01-02 }
+      - { id: armazenamento_redhat, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: backup_e_restauracao
+    estado: publicado
+    fontes_relidas:
+      - { id: cisa_opcoes_de_backup, data: 2027-01-02 }
+      - { id: cisa_guia_ransomware, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: linha_e_coluna
+    estado: publicado
+    fontes_relidas:
+      - { id: colunas_contra_linhas, data: 2027-01-02 }
+      - { id: motor_analitico, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'

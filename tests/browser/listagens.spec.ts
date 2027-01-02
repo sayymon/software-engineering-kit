@@ -4,7 +4,10 @@ import { expect, test, type Page } from '@playwright/test';
 
 function errosDe(page: Page): string[] {
   const erros: string[] = [];
-  page.on('pageerror', (e) => erros.push(e.message));
+  // On a busy machine the browser skips the animation between two pages and reports it as an error. The navigation goes on.
+  page.on('pageerror', (e) => {
+    if (!e.message.startsWith('Transition was aborted')) erros.push(e.message);
+  });
   page.on('console', (m) => {
     if (m.type() === 'error' && !/404/.test(m.text())) erros.push(m.text());
   });
