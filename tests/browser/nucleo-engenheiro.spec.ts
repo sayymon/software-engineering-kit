@@ -26,7 +26,7 @@ test('com_set_t1 shows tool categories and practical guides as links, on an opaq
 test('a key question shows how to answer it and where to record it', async ({ page }) => {
   await abrirTarefa(page);
   await secao(page, 'mapa').locator('button[data-flow-item="pergunta"]', { hasText: 'só o acesso' }).click();
-  await expect(secao(page, 'como-responder').locator('a[href*="tec_menor_privilegio"]')).toBeVisible();
+  await expect(secao(page, 'como-responder').locator('a[href*="least_privilege"]')).toBeVisible();
   await expect(secao(page, 'onde-registrar').locator('a[href*="ambiente_de_desenvolvimento"]')).toBeVisible();
 });
 
