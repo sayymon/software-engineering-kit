@@ -8,7 +8,6 @@ descricao: O evento carrega o estado necessário para os consumidores, que mant�
 fonte_ids:
   - fowler_event_driven
   - book_richardson
-  - azure_patterns_index
 exemplo: O evento ClienteAtualizado leva nome e endereço, e o serviço de entregas atualiza sua tabela local de clientes.
 quando_usar:
   - Serviços que precisam de dados de outro contexto em leituras frequentes
@@ -17,7 +16,7 @@ quando_usar:
 quando_evitar:
   - Dados sensíveis que não devem ser copiados entre contextos
   - Estados que mudam com tanta frequência que a replicação custa mais que a consulta
-status: rascunho
+status: publicado
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"
@@ -51,12 +50,46 @@ casosDeUso:
 variacoes:
   - arq-mensageria
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 ---
 # Event-Carried State Transfer
 <!-- padrao:gen -->
+
+## A ideia
+O aviso já leva os dados. Quem recebe guarda uma cópia e não precisa voltar para perguntar.
+
+```mermaid
+flowchart TD
+  C["Clientes publica: endereço mudou para Rua Nova, 10"]:::base --> E["Entregas recebe"]:::foco --> L[("Cópia local do endereço")]:::bom
+  L --> R["Calcula a rota sem chamar Clientes"]:::bom
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+```
+
+Se Clientes sair do ar, Entregas continua trabalhando com a última cópia.
+
+## Só avisar ou mandar os dados?
+| | Só avisa | Leva os dados |
+|---|---|---|
+| A mensagem diz | "o cliente 42 mudou" | "o cliente 42 agora mora na Rua Nova, 10" |
+| Quem recebe | Volta e pergunta | Usa a cópia |
+| Se a origem cai | Para | Continua |
+| Preço | Mais chamadas | Cópias para manter em dia |
+
+## Erros comuns
+- Mandar o registro inteiro por precaução. Todo campo enviado vira um contrato com alguém.
+- Tratar a cópia como original. Quem recebe lê, mas não altera.
+- Aplicar um evento antigo por cima de um novo. Mande um número de versão e ignore o que for menor.
+- Espalhar dado pessoal sem necessidade. Cada cópia também precisa ser apagada quando a pessoa pedir.
+
+## Para quem já tem experiência
+- Um consumidor novo começa sem cópia. Planeje a carga inicial, e não só os eventos dali em diante.
+- Compare a cópia com a origem de tempos em tempos. Evento perdido não avisa.
+- Exclusão também é evento. Sem ela, a cópia guarda para sempre quem já saiu.
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]

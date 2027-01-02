@@ -8,8 +8,9 @@ descricao: O consumidor sinaliza ao produtor a sua capacidade, e o produtor redu
 fonte_ids:
   - reactive_manifesto
   - aws_load_shedding
-  - azure_competing_consumers
-exemplo: Em Reactive Streams, o subscriber chama request(n) e o publisher entrega no máximo n itens.
+  - azure_pubsub
+  - reactive_glossario
+exemplo: Quem consome pede 50 itens por vez, e quem produz só envia os próximos depois de um novo pedido.
 quando_usar:
   - Pipelines de streaming e processamento reativo
   - Filas com consumidores de vazão variável
@@ -17,14 +18,20 @@ quando_usar:
 quando_evitar:
   - Fluxos de baixo volume, em que o buffer simples basta
   - Cenários em que descartar dados é a política correta (use Load Shedding)
-status: rascunho
+status: publicado
 fontes:
   - id: reactive_manifesto
     tipo: artigo
     titulo: The Reactive Manifesto
     link: https://www.reactivemanifesto.org/
     status_revisao: revisada
-    proxima_revisao: 2027-11-22
+    proxima_revisao: 2028-01-01
+  - id: reactive_glossario
+    tipo: guia
+    titulo: "Glossary: Back-Pressure (The Reactive Manifesto)"
+    link: https://www.reactivemanifesto.org/glossary
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[frameworks_backend|Frameworks de backend]]"
@@ -58,12 +65,46 @@ casosDeUso:
 variacoes:
   - arq-mensageria
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 ---
 # Backpressure
 <!-- padrao:gen -->
+
+## A ideia
+Quem recebe diz quanto aguenta, e quem envia se ajusta. É a torneira que você fecha um pouco quando a pia começa a encher.
+
+```mermaid
+flowchart TD
+  P["Quem produz: 100 por segundo"]:::base --> F["Fila com limite"]:::foco --> C["Quem consome: 40 por segundo"]:::bom
+  C -. "estou cheio, vá mais devagar" .-> F
+  F -. "aviso chega a quem produz" .-> P
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+```
+
+Sem o aviso de volta, a fila cresce até acabar a memória. Com ele, quem produz passa a enviar 40.
+
+## O que fazer quando a fila enche
+| Opção | Serve quando |
+|---|---|
+| Fazer quem produz esperar | Dá para esperar, como ao ler um arquivo |
+| Guardar em disco ou mensageria | O pico passa, e nada pode se perder |
+| Descartar | O dado envelhece rápido, como a posição num mapa |
+| Aumentar quem consome | O volume subiu de vez |
+
+## Erros comuns
+- Fila sem limite. Ela não resolve a diferença de ritmo, só adia a queda.
+- Um trecho da cadeia que ignora o aviso: o problema se acumula bem ali.
+- Achar que uma fila maior resolve. Se o consumo é sempre menor, ela sempre enche.
+
+## Para quem já tem experiência
+- Na borda, o aviso vira recusa: 429 com o tempo para voltar.
+- O usuário na tela não desacelera. Nesse caso, combine com [[load_shedding|Load Shedding]].
+- Observe a idade do item mais antigo da fila. Ela mostra o atraso melhor que o tamanho.
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]
