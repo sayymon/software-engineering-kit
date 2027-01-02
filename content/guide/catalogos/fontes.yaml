@@ -1379,46 +1379,46 @@ fontes:
     titulo: "Business Process Model and Notation 2.0.2"
     publicador: "Object Management Group"
     link: https://www.omg.org/spec/BPMN/2.0.2/About-BPMN
-    consultado_em: 2026-12-29
+    consultado_em: 2027-01-02
     edicao: "2.0.2"
     acesso: livre
     licenca: "não verificado"
     papel_no_kit: citada
     status_revisao: revisada
-    proxima_revisao: 2027-12-29
+    proxima_revisao: 2028-01-02
   - id: bpmn_primer
     tipo: guia
     titulo: "BPMN Primer"
     publicador: "Camunda"
     link: https://docs.camunda.io/docs/components/modeler/bpmn/bpmn-primer/
-    consultado_em: 2026-12-29
+    consultado_em: 2027-01-02
     acesso: livre
     licenca: "não verificado"
     papel_no_kit: citada
     status_revisao: revisada
-    proxima_revisao: 2027-12-29
+    proxima_revisao: 2028-01-02
   - id: aa_backlog
     tipo: site
     titulo: "Agile Glossary, Backlog"
     publicador: "Agile Alliance"
     link: https://agilealliance.org/glossary/backlog/
-    consultado_em: 2026-12-29
+    consultado_em: 2027-01-02
     acesso: livre
     licenca: "não verificado"
     papel_no_kit: citada
     status_revisao: revisada
-    proxima_revisao: 2027-12-29
+    proxima_revisao: 2028-01-02
   - id: scrum_guide
     tipo: guia
     titulo: "The Scrum Guide"
     publicador: "Ken Schwaber e Jeff Sutherland"
     link: https://scrumguides.org/scrum-guide.html
-    consultado_em: 2026-12-29
+    consultado_em: 2027-01-02
     acesso: livre
     licenca: "não verificado"
     papel_no_kit: citada
     status_revisao: revisada
-    proxima_revisao: 2027-12-29
+    proxima_revisao: 2028-01-02
   - id: mastg
     tipo: guia
     titulo: "OWASP Mobile Application Security Testing Guide"
@@ -1717,45 +1717,45 @@ fontes:
     titulo: "Opportunity Solution Trees"
     publicador: "Product Talk"
     link: https://www.producttalk.org/opportunity-solution-trees/
-    consultado_em: 2026-12-29
+    consultado_em: 2027-01-02
     acesso: livre
     licenca: "não verificado"
     papel_no_kit: citada
     status_revisao: revisada
-    proxima_revisao: 2027-12-29
+    proxima_revisao: 2028-01-02
   - id: producttalk_descoberta
     tipo: artigo
     titulo: "Product Discovery"
     publicador: "Product Talk"
     link: https://www.producttalk.org/product-discovery/
-    consultado_em: 2026-12-29
+    consultado_em: 2027-01-02
     acesso: livre
     licenca: "não verificado"
     papel_no_kit: citada
     status_revisao: revisada
-    proxima_revisao: 2027-12-29
+    proxima_revisao: 2028-01-02
   - id: svpg_descoberta_e_entrega
     tipo: artigo
     titulo: "Discovery vs. Delivery"
     publicador: "Silicon Valley Product Group"
     link: https://www.svpg.com/discovery-vs-delivery/
-    consultado_em: 2026-12-29
+    consultado_em: 2027-01-02
     acesso: livre
     licenca: "não verificado"
     papel_no_kit: citada
     status_revisao: revisada
-    proxima_revisao: 2027-12-29
+    proxima_revisao: 2028-01-02
   - id: svpg_times_de_produto
     tipo: artigo
     titulo: "Product vs. Feature Teams"
     publicador: "Silicon Valley Product Group"
     link: https://www.svpg.com/product-vs-feature-teams/
-    consultado_em: 2026-12-29
+    consultado_em: 2027-01-02
     acesso: livre
     licenca: "não verificado"
     papel_no_kit: citada
     status_revisao: revisada
-    proxima_revisao: 2027-12-29
+    proxima_revisao: 2028-01-02
   - id: opengitops
     tipo: artigo
     titulo: "OpenGitOps: principles"
@@ -2181,3 +2181,36 @@ fontes:
     papel_no_kit: citada
     status_revisao: revisada
     proxima_revisao: 2028-01-01
+  - id: sre_managing_incidents
+    tipo: guia
+    titulo: "Managing Incidents (Google SRE Book)"
+    publicador: "Google"
+    link: https://sre.google/sre-book/managing-incidents/
+    consultado_em: 2027-01-02
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+  - id: nng_teste_ab
+    tipo: guia
+    titulo: "A/B Testing 101 (Nielsen Norman Group)"
+    publicador: "Nielsen Norman Group"
+    link: https://www.nngroup.com/articles/ab-testing/
+    consultado_em: 2027-01-02
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+  - id: camunda_modelos_legiveis
+    tipo: guia
+    titulo: "Creating readable process models (Camunda)"
+    publicador: "Camunda"
+    link: https://docs.camunda.io/docs/components/best-practices/modeling/creating-readable-process-models/
+    consultado_em: 2027-01-02
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02

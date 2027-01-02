@@ -1,7 +1,7 @@
 ---
 id: mvp
 tipo: abordagem
-source_hash: a9684d55ddcdfed4e1080ac68edc84d32906218d97305bdd4674c787839e6b0c
+source_hash: 4ff4c3fd46f4b26bd09134a8d2348b091d6218047b7668c71121436a5fe98b8b
 nome: MVP
 descricao: The smallest version of a product that already lets you learn from real people whether the idea solves the problem.
 ---
