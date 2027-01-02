@@ -8,7 +8,7 @@ import { TemasDeFundamentos } from '@lib/catalog/schema/temas';
 import { makeT } from '../../site/src/common/i18n';
 import { renderEntity } from '../../site/src/common/render/entity';
 import { renderLayer, renderSection } from '../../site/src/common/render/layers';
-import { areaDeRota, siteRoutes } from '../../site/src/common/render/routes';
+import { areaDeRota, rotasDeRedirecionamento, siteRoutes } from '../../site/src/common/render/routes';
 import { renderTema } from '../../site/src/common/render/temas';
 import type { Ctx } from '../../site/src/common/render/util';
 import { NOTAS_CATALOG } from '../../site/src/catalog/render/notas';
@@ -111,6 +111,11 @@ describe('telas dos temas', () => {
     expect(tecnicas).toContain('Entregar e operar');
     expect(tecnicas.length).toBeGreaterThan(5);
     expect(titulos(String(renderSection(ctx, 'fundamentals', 'fundamentals/patterns')), 'h3')).toContain('Arquitetura distribuída');
+  });
+
+  it('o endereço antigo de uma técnica que virou nota fica na pasta das técnicas', () => {
+    const [rota] = rotasDeRedirecionamento(ctx.index, { tec_roadmap: 'roadmap_por_resultado' });
+    expect(rota).toEqual({ slug: 'fundamentals/techniques/tec_roadmap', kind: 'redirect', para: 'fundamentals/product/roadmap_por_resultado' });
   });
 
   it('cada tema tem uma rota na Área Catálogo', () => {

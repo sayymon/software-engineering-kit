@@ -86,6 +86,13 @@ describe('entities derived from the guide YAML', () => {
     for (const d of doc.decisoes as Array<{ subtarefas?: Array<{ id: string }> }>)
       for (const s of d.subtarefas ?? []) expect(index.resolve(s.id), s.id).toBeDefined();
     expect(index.resolve('tec_circuit_breaker')?.id).toBe('circuit_breaker');
+    for (const [tecnica, nota] of [
+      ['tec_roadmap', 'roadmap_por_resultado'],
+      ['tec_modelagem_de_ameacas', 'threat_modeling'],
+      ['tec_menor_privilegio', 'least_privilege'],
+      ['tec_ddd_estrategico', 'ddd_estrategico'],
+    ] as const)
+      expect(index.resolve(tecnica)?.id).toBe(nota);
   });
   it('links entities in both directions through relacoes', () => {
     const index = new SiteIndex('pt-BR', entities);

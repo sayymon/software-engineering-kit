@@ -20,7 +20,7 @@ papeis:
 tarefas:
   - "[[com_set_t8]]"
 tecnicas:
-  - "[[tec_roadmap]]"
+  - "[[roadmap_por_resultado]]"
 invocacao: manual
 acoesExternas: true
 repositorio: https://github.com/mattpocock/skills

@@ -844,7 +844,7 @@ Valem para qualquer agente. Cada prática aponta para a técnica que a explica.
 | Definir um critério de pronto que dê para verificar | [[tec_criterios_aceitacao]] |
 | Começar pelos testes e deixar o agente rodá-los | [[tec_tdd]] |
 | Dar só o contexto relevante e abrir uma sessão por tarefa | [[tec_prompt_engineering]] |
-| Liberar ferramentas com escopo mínimo | [[tec_protocolo_de_ferramentas_para_agentes]], [[tec_menor_privilegio]] |
+| Liberar ferramentas com escopo mínimo | [[tec_protocolo_de_ferramentas_para_agentes]], [[least_privilege]] |
 | Revisar o diff antes de aceitar | [[tec_revisao_de_pr]] |
 | Trabalhar em fatias pequenas | [[tec_slicing_vertical]] |
 

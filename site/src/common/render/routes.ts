@@ -101,7 +101,8 @@ export function rotasDeRedirecionamento(index: SiteIndex, redirecionamentos: Rec
   for (const [de, para] of Object.entries(redirecionamentos)) {
     const alvo = index.byId.get(para);
     if (!alvo) continue;
-    const dir = alvo.route.split('/').slice(0, -1).join('/');
+    // A technique that became a note lived in the folder of the techniques, not in the folder of the note.
+    const dir = de.startsWith('tec_') ? 'fundamentals/techniques' : alvo.route.split('/').slice(0, -1).join('/');
     out.push({ slug: `${dir}/${de}`, kind: 'redirect', para: alvo.route });
   }
   return out;

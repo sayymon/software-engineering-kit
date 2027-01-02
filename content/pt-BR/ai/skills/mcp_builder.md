@@ -21,7 +21,7 @@ tarefas:
   - "[[com_set_t6]]"
 tecnicas:
   - "[[tec_protocolo_de_ferramentas_para_agentes]]"
-  - "[[tec_menor_privilegio]]"
+  - "[[least_privilege]]"
 invocacao: ambas
 acoesExternas: false
 repositorio: https://github.com/anthropics/skills

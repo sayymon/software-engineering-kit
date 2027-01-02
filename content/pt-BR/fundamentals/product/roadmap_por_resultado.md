@@ -30,6 +30,8 @@ dataVerificacao: 2027-01-02
 tags:
   - fundamentos
   - produto
+guia_ids:
+  - tec_roadmap
 ---
 # Roadmap por resultado
 

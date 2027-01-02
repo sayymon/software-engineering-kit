@@ -21,7 +21,7 @@ tarefas:
   - "[[feat_spc_t3]]"
   - "[[feat_spc_t5]]"
 tecnicas:
-  - "[[tec_ddd_estrategico]]"
+  - "[[ddd_estrategico]]"
   - "[[tec_adrs]]"
 artefatos:
   - "[[adrs_da_feature]]"

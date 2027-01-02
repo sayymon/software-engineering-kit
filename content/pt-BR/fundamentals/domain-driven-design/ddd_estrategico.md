@@ -47,6 +47,8 @@ tags:
   - fundamentos
   - arquitetura
   - dominio
+guia_ids:
+  - tec_ddd_estrategico
 ---
 # DDD estratégico
 
