@@ -150,6 +150,9 @@ O **nível de isolamento** diz quais delas o banco impede. Do mais fraco ao mais
 ## Pratique
 Crie uma tabela de pedidos com cem mil linhas inventadas. Busque os de um cliente e veja o plano. Crie o índice, veja de novo e compare. Depois abra duas conexões, comece uma transação em cada uma e atualize as mesmas duas linhas em ordem trocada: você acaba de provocar um deadlock.
 
+## Próximo passo
+Um assunto de cada vez: [[indices_de_banco|Índices]], [[isolamento_de_transacoes|Isolamento de transações]] e [[replicacao_de_dados|Replicação]].
+
 ## Para ir mais fundo
 "Designing Data-Intensive Applications", de Martin Kleppmann, trata de isolamento, réplicas e particionamento com profundidade.
 
