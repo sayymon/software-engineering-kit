@@ -18,7 +18,7 @@ quando_usar:
 quando_evitar:
   - Uma única categoria de entrada
   - Quando o roteador erra com frequência e a classificação não pode ser validada
-status: rascunho
+status: publicado
 categorias:
   - "[[orquestracao_llm|Orquestração de LLM]]"
   - "[[modelo_decisao|Modelo de decisão]]"
@@ -43,12 +43,45 @@ casosDeUso:
   - "[[modelos_de_decisao_e_fine_tuning|Modelos de decisão e fine-tuning]]"
 variacoes: []
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 ---
 # Routing
 <!-- padrao:gen -->
+
+## A ideia
+É a triagem do hospital: alguém olha o caso e manda para o lugar certo. Cada lugar é bom numa coisa.
+
+```mermaid
+flowchart TD
+  P["Chega o pedido"]:::base --> R{"Que tipo é?"}:::foco
+  R -- "reembolso" --> A["Fluxo financeiro"]:::bom
+  R -- "defeito" --> B["Fluxo de suporte"]:::bom
+  R -- "não sei" --> C["Pergunta ou passa a uma pessoa"]:::base
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+```
+
+A saída "não sei" é a mais importante. Sem ela, todo caso estranho vai para o lugar errado, sem aviso.
+
+## Erros comuns
+- Não medir o acerto da triagem. Separe exemplos reais e confira cada tipo.
+- Tipos que se sobrepõem. Se duas pessoas discordam do tipo, o modelo também vai errar.
+- Usar um modelo quando uma regra basta, como o menu que a pessoa já escolheu.
+- Supor um assunto por mensagem. "Quero o dinheiro de volta porque veio quebrado" tem dois.
+
+## Qual escolher
+- **Routing:** decide **antes**, olhando o pedido.
+- **[[model_cascade|Model Cascade]]:** decide **depois**, olhando a resposta do modelo barato.
+- **[[orchestrator_workers|Orchestrator-Workers]]:** um pedido vira várias tarefas.
+
+## Para quem já tem experiência
+- Um classificador pequeno, treinado com os seus exemplos, pode ser mais barato e estável que um modelo de linguagem.
+- Veja a matriz de erros por tipo. A média esconde a rota rara que sempre falha.
+- A rota não é controle de acesso. Cada fluxo confere a permissão por conta própria.
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]

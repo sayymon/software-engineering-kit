@@ -1,0 +1,205 @@
+# Padrões de IA. Dos artigos científicos foi relido o resumo, e não o texto completo; das documentações e dos guias, as seções sobre o padrão.
+lote: 7
+nome: padroes-de-ia
+data: 2027-01-01
+papel: engenheiro_de_ia
+itens:
+  - id: tool_use
+    estado: publicado
+    fontes_relidas:
+      - { id: claude_tool_use, data: 2027-01-01 }
+      - { id: arxiv_toolformer, data: 2027-01-01 }
+      - { id: anthropic_agents, data: 2027-01-01 }
+    correcoes:
+      - 'Quem executa é a aplicação, e não o modelo'
+      - 'Argumento inventado quando falta um dado'
+      - 'Permissão da pessoa, e não do sistema'
+      - 'Exemplo em palavras, sem código'
+  - id: structured_output
+    estado: publicado
+    fontes_relidas:
+      - { id: openai_structured, data: 2027-01-01 }
+      - { id: claude_tool_use, data: 2027-01-01 }
+      - { id: anthropic_agents, data: 2027-01-01 }
+    correcoes:
+      - 'Formato certo não garante conteúdo certo'
+      - 'Campo para "não encontrei", recusa e resposta cortada'
+      - 'Nomes de bibliotecas retirados'
+  - id: prompt_chaining
+    estado: publicado
+    fontes_relidas:
+      - { id: anthropic_agents, data: 2027-01-01 }
+      - { id: gcp_agentic_patterns, data: 2027-01-01 }
+      - { id: azure_ai_agent_patterns, data: 2027-01-01 }
+    correcoes:
+      - 'Começar com uma chamada só e dividir onde ela falha'
+      - 'Conferir com código sempre que possível'
+  - id: routing_llm
+    estado: publicado
+    fontes_relidas:
+      - { id: anthropic_agents, data: 2027-01-01 }
+      - { id: gcp_agentic_patterns, data: 2027-01-01 }
+      - { id: azure_ai_agent_patterns, data: 2027-01-01 }
+    correcoes:
+      - 'Saída "não sei" e pedido com dois assuntos'
+      - 'Diferença para a cascata: antes ou depois da resposta'
+  - id: parallelization_llm
+    estado: publicado
+    fontes_relidas:
+      - { id: anthropic_agents, data: 2027-01-01 }
+      - { id: gcp_agentic_patterns, data: 2027-01-01 }
+    correcoes:
+      - 'Votação não corrige erro que se repete'
+      - 'Parte que falha e tempo da mais lenta'
+  - id: orchestrator_workers
+    estado: publicado
+    fontes_relidas:
+      - { id: anthropic_agents, data: 2027-01-01 }
+      - { id: azure_ai_agent_patterns, data: 2027-01-01 }
+      - { id: gcp_agentic_patterns, data: 2027-01-01 }
+      - { id: anthropic_pesquisa_multiagente, data: 2027-01-01 }
+    correcoes:
+      - 'O que dizer a cada ajudante'
+      - 'Conflito entre ajudantes e limite de quantidade'
+      - 'Fonte sobre um sistema real acrescentada'
+  - id: multi_agent
+    estado: publicado
+    fontes_relidas:
+      - { id: arxiv_autogen, data: 2027-01-01 }
+      - { id: anthropic_agents, data: 2027-01-01 }
+      - { id: azure_ai_agent_patterns, data: 2027-01-01 }
+      - { id: anthropic_pesquisa_multiagente, data: 2027-01-01 }
+    correcoes:
+      - 'Três motivos concretos para dividir'
+      - 'Custo relatado, com data e fonte'
+      - 'Jeitos de organizar, com link para cada um'
+  - id: react_agente
+    estado: publicado
+    fontes_relidas:
+      - { id: arxiv_react, data: 2027-01-01 }
+      - { id: anthropic_agents, data: 2027-01-01 }
+    correcoes:
+      - 'Três freios obrigatórios e o que fazer ao parar'
+      - 'Raciocínio escrito ajuda a depurar, mas não é prova'
+  - id: plan_and_execute
+    estado: publicado
+    fontes_relidas:
+      - { id: anthropic_agents, data: 2027-01-01 }
+      - { id: gcp_agentic_patterns, data: 2027-01-01 }
+      - { id: langchain_planejar_executar, data: 2027-01-01 }
+    correcoes:
+      - 'Aprovar o plano não aprova as ações perigosas'
+      - 'O artigo citado tratava de instrução no prompt, e não de planejador e executor; fonte trocada'
+  - id: reflection
+    estado: publicado
+    fontes_relidas:
+      - { id: arxiv_reflexion, data: 2027-01-01 }
+      - { id: anthropic_agents, data: 2027-01-01 }
+      - { id: arxiv_autocorrecao, data: 2027-01-01 }
+    correcoes:
+      - 'Autocrítica sem sinal externo tem ganho contestado: afirmação corrigida e fonte acrescentada'
+      - 'Ordem de preferência para o sinal'
+      - 'Guardar a melhor versão, e não a última'
+  - id: evaluator_optimizer
+    estado: publicado
+    fontes_relidas:
+      - { id: anthropic_agents, data: 2027-01-01 }
+      - { id: arxiv_llm_judge, data: 2027-01-01 }
+      - { id: arxiv_reflexion, data: 2027-01-01 }
+    correcoes:
+      - 'Duas perguntas para saber se o ciclo ajuda'
+      - 'Editor que sempre aprova e limite de voltas'
+  - id: llm_as_judge
+    estado: publicado
+    fontes_relidas:
+      - { id: arxiv_llm_judge, data: 2027-01-01 }
+      - { id: anthropic_agents, data: 2027-01-01 }
+    correcoes:
+      - 'Passo a passo para conferir o juiz com pessoas'
+      - 'Três vícios descritos na fonte, com o que fazer'
+  - id: guardrails_llm
+    estado: publicado
+    fontes_relidas:
+      - { id: arxiv_nemo_guardrails, data: 2027-01-01 }
+      - { id: anthropic_agents, data: 2027-01-01 }
+      - { id: owasp_injecao_de_prompt, data: 2027-01-01 }
+    correcoes:
+      - 'Filtro reduz o risco, mas não elimina: permissões vêm primeiro'
+      - 'Instrução no prompt não é trava'
+      - 'Conteúdo de documentos e ferramentas também é entrada'
+  - id: human_in_the_loop
+    estado: publicado
+    fontes_relidas:
+      - { id: langgraph_hitl, data: 2027-01-01 }
+      - { id: anthropic_agents, data: 2027-01-01 }
+      - { id: gcp_agentic_patterns, data: 2027-01-01 }
+    correcoes:
+      - 'Onde pôr a parada, por frequência e por volta'
+      - 'A aprovação vale para aquela ação e aqueles dados'
+      - 'Link que só redirecionava trocado pelo atual'
+  - id: agent_memory
+    estado: publicado
+    fontes_relidas:
+      - { id: arxiv_memgpt, data: 2027-01-01 }
+      - { id: anthropic_engenharia_de_contexto, data: 2027-01-01 }
+    correcoes:
+      - 'O modelo não lembra sozinho: a memória é do sistema'
+      - 'Começar com uma tabela simples'
+      - 'Memória envenenada e fato que mudou'
+  - id: rag
+    estado: publicado
+    fontes_relidas:
+      - { id: arxiv_rag, data: 2027-01-01 }
+      - { id: anthropic_agents, data: 2027-01-01 }
+    correcoes:
+      - 'A maior parte do trabalho está na busca'
+      - 'Quando mandar o documento inteiro é melhor'
+      - 'Medir a busca antes de ligar o modelo'
+      - 'Permissão aplicada na busca'
+  - id: busca_hibrida_reranking
+    estado: publicado
+    fontes_relidas:
+      - { id: anthropic_recuperacao_contextual, data: 2027-01-01 }
+      - { id: azure_rrf, data: 2027-01-01 }
+    correcoes:
+      - 'As fontes não falavam de busca híbrida nem de reordenação: trocadas'
+      - 'A releitura só reordena; não acha o que a busca não trouxe'
+      - 'Juntar pela posição, e não pela nota'
+      - 'Ordem de adoção'
+  - id: agentic_rag
+    estado: publicado
+    fontes_relidas:
+      - { id: arxiv_agentic_rag, data: 2027-01-01 }
+      - { id: arxiv_selfrag, data: 2027-01-01 }
+      - { id: anthropic_agents, data: 2027-01-01 }
+    correcoes:
+      - 'Como saber se o problema é a busca ou o número de buscas'
+      - 'Dizer o que não foi achado ao bater no limite'
+  - id: graphrag
+    estado: publicado
+    fontes_relidas:
+      - { id: arxiv_graphrag, data: 2027-01-01 }
+      - { id: msft_graphrag, data: 2027-01-01 }
+    correcoes:
+      - 'Três perguntas para escolher entre trecho, mapa e consulta ao banco'
+      - 'Nomes repetidos e ligação inventada'
+      - 'Resumo de grupo pode vazar o que a pessoa não veria'
+  - id: semantic_caching
+    estado: publicado
+    fontes_relidas:
+      - { id: gptcache_repo, data: 2027-01-01 }
+      - { id: arxiv_frugalgpt, data: 2027-01-01 }
+    correcoes:
+      - 'Parecida não é igual: exemplo de negação'
+      - 'Três alternativas mais simples antes'
+      - 'Medir acertos errados'
+  - id: model_cascade
+    estado: publicado
+    fontes_relidas:
+      - { id: arxiv_frugalgpt, data: 2027-01-01 }
+      - { id: anthropic_agents, data: 2027-01-01 }
+    correcoes:
+      - 'Tudo depende da conferência: formas em ordem de confiança'
+      - 'Quem sobe paga e espera os dois modelos'
+      - 'Nome de um método publicado saiu dos apelidos do padrão'
+      - 'Fonte que não fala do padrão retirada'

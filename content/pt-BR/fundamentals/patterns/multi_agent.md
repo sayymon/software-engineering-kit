@@ -10,6 +10,7 @@ fonte_ids:
   - arxiv_autogen
   - anthropic_agents
   - azure_ai_agent_patterns
+  - anthropic_pesquisa_multiagente
 exemplo: Um agente pesquisador reúne fontes, outro redige o relatório e um terceiro o revisa antes da entrega.
 quando_usar:
   - Tarefas que se dividem em papéis distintos (pesquisa, escrita, revisão)
@@ -18,14 +19,14 @@ quando_usar:
 quando_evitar:
   - Tarefas que um agente único resolve bem
   - Quando o custo e a latência de coordenar vários agentes superam o ganho
-status: rascunho
+status: publicado
 fontes:
   - id: arxiv_autogen
     tipo: artigo
     titulo: "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation (Wu et al.)"
     link: https://arxiv.org/abs/2308.08155
     status_revisao: revisada
-    proxima_revisao: 2027-11-22
+    proxima_revisao: 2028-01-01
 categorias:
   - "[[framework_agentes|Framework de agentes]]"
   - "[[orquestracao_llm|Orquestração de LLM]]"
@@ -51,7 +52,7 @@ casosDeUso:
 variacoes: []
 notaCompleta:
   - "[[sistemas_multiagentes|Sistemas Multiagentes]]"
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 guia_ids:
@@ -59,6 +60,45 @@ guia_ids:
 ---
 # Multi-Agent
 <!-- padrao:gen -->
+
+## A ideia
+Vários agentes, cada um com a sua função, as suas instruções e as suas ferramentas, como numa redação: um apura, outro escreve, outro revisa.
+
+```mermaid
+flowchart TD
+  P["Pedido: relatório de mercado"]:::base --> A["Pesquisador: só busca"]:::foco --> B["Redator: só escreve"]:::foco --> C["Revisor: confere com as fontes"]:::foco
+  C -- "aprovado" --> E["Entrega"]:::bom
+  C -- "falta fonte" --> A
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+```
+
+## Você precisa disto?
+Comece com **um** agente e boas ferramentas. Divida quando houver um destes motivos:
+- o material não cabe no contexto de um só;
+- as partes podem andar ao mesmo tempo;
+- cada parte exige permissões diferentes.
+
+Custa caro: num relato de 2025, um sistema de pesquisa com vários agentes gastou cerca de 15 vezes mais texto processado que uma conversa comum.
+
+## Erros comuns
+- Criar agentes por cargo, como numa empresa, sem diferença real entre eles.
+- Dividir trabalho em que todos precisam saber de tudo. A passagem perde informação.
+- Dois agentes conversando sem fim. Ponha limite de rodadas.
+- Um acreditar no erro do outro. O que foi inventado no começo vira fato no fim.
+
+## Jeitos de organizar
+- **Em fila:** um passa ao outro. Veja [[prompt_chaining|Prompt Chaining]].
+- **Ao mesmo tempo:** veja [[parallelization_llm|Parallelization]].
+- **Com um coordenador:** veja [[orchestrator_workers|Orchestrator-Workers]].
+- **Um faz, outro confere:** veja [[evaluator_optimizer|Evaluator-Optimizer]].
+
+## Para quem já tem experiência
+- Dê a cada agente só as permissões da função dele. Este é um dos melhores motivos para dividir.
+- Um agente só deve escrever em cada lugar. Estado dividido entre agentes paralelos causa conflito.
+- Sem rastrear a execução inteira, não dá para saber qual agente errou.
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]
