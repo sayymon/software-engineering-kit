@@ -29,8 +29,6 @@ tags:
   - seguranca
 padroes:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
-notaCompleta:
-  - "[[security_logging_monitoring|Logging e monitoramento de segurança]]"
 ---
 # Logging e monitoramento de segurança
 

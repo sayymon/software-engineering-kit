@@ -1,7 +1,7 @@
 ---
 id: bounded_context
 tipo: padrao
-source_hash: cbc52e47af3bcebd874ad40047dd498c4a61949fd26389d39b83283ead1d923a
+source_hash: 113b70b01465dcc00e37943240f355110e03d1ea5c7ceab1c9c43e1a6aad0526
 nome: Bounded context
 descricao: Explicit boundary inside which a model and its language hold, with an owner and a contract for whoever is outside.
 exemplo: In Support, customer is who opened the ticket; in Billing, it is who pays the invoice. Each context has its own Customer class, linked by the same identifier.

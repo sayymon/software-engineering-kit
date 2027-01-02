@@ -16,8 +16,6 @@ padroes:
   - "[[owasp_top_10_2025|OWASP Top 10]]"
   - "[[owasp_api_security_top_10_2023|OWASP API Security Top 10]]"
   - "[[owasp_mobile_top_10_2024|OWASP Mobile Top 10]]"
-notaCompleta:
-  - "[[security_misconfiguration|Configuração insegura]]"
 ---
 # Configuração insegura
 

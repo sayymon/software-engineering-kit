@@ -45,8 +45,6 @@ casosDeUso:
   - "[[integracao_de_apis_e_webhooks|Integração de APIs e webhooks]]"
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
 variacoes: []
-notaCompleta:
-  - "[[middleware|Middleware]]"
 dataVerificacao: 2026-11-22
 tags:
   - padrao

@@ -22,8 +22,6 @@ tags:
   - seguranca
 padroes:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
-notaCompleta:
-  - "[[input_validation|Validação de entradas]]"
 ---
 # Validação de entradas
 

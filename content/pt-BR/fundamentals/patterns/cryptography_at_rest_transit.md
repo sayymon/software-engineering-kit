@@ -30,8 +30,6 @@ tags:
   - seguranca
 padroes:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
-notaCompleta:
-  - "[[cryptography_at_rest_transit|Criptografia em trânsito e repouso]]"
 ---
 # Criptografia em trânsito e repouso
 

@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Muitos recursos e sujeitos com regras repetidas difíceis de administrar
   - Políticas que dependem de atributos contextuais ou de relações complexas
-status: rascunho
+status: publicado
 categorias:
   - "[[autenticacao_autorizacao_libs|Autenticação e autorização]]"
 familia: distribuido-arquitetura
@@ -43,9 +43,7 @@ padroes:
 casosDeUso:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
 variacoes: []
-notaCompleta:
-  - "[[access_control_list|Access Control List (ACL)]]"
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
   - seguranca
@@ -53,13 +51,42 @@ guia_ids:
   - tec_access_control_list
 ---
 # Access Control List (ACL)
+<!-- padrao:gen -->
 
-Access Control List é um modelo de autorização que registra permissões ou negações por recurso, sujeito ou grupo. Nesta nota, ACL significa **Access Control List**. O padrão [[anti_corruption_layer|Anti-Corruption Layer]] também usa a sigla ACL em outro domínio, como camada de tradução entre modelos, e não é um modelo de autorização.
+## A ideia
+Cada recurso carrega a sua lista de quem pode o quê. É o "compartilhar" de um documento.
 
-**Conteúdo completo:** [[access_control_list|Access Control List (ACL)]]
+```mermaid
+flowchart TD
+  P["Caio quer editar o relatório"]:::base --> L["Lista do relatório: Ana edita, Caio lê"]:::foco
+  L --> E{"Caio pode editar?"}:::foco
+  E -- "a lista permite" --> S["Permite"]:::bom
+  E -- "não permite" --> N["Nega"]:::ruim
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
+```
+
+Caio está na lista, mas só para ler. O pedido de edição é negado.
+
+## Quando é a escolha certa
+Quando o dono de cada item decide com quem dividir, e as listas são diferentes entre si. Se quase todas são iguais, use [[rbac|RBAC]]. Se a resposta depende de dados como filial ou horário, use [[abac|ABAC]].
+
+## Erros comuns
+- Pôr pessoas em vez de grupos. Quando alguém sai da empresa, você procura em milhares de listas.
+- Não combinar o que vale quando a pessoa está em dois grupos, um permitindo e outro negando. O mais seguro é a negação vencer.
+- Lista vazia que libera para todos. Vazia deve negar.
+- Nunca revisar. Acesso dado "só por hoje" fica para sempre; ponha data de fim.
+
+## Para quem já tem experiência
+- "Quem acessa este item?" é fácil. "O que esta pessoa acessa?" exige varrer tudo ou manter um índice inverso.
+- Herança de pasta para arquivo ajuda, mas defina o que acontece ao mover o arquivo.
+- Mudança em massa pede ferramenta com prévia e registro de quem mudou.
+
+A sigla ACL também é usada para [[anti_corruption_layer|Anti-Corruption Layer]], que traduz modelos entre sistemas e não trata de permissões.
 
 ## Relacionamentos
-
-- **[[rbac|RBAC]]:** [[rbac|RBAC]] centraliza permissões em papéis; uma ACL detalha o acesso por recurso.
-- **[[abac|ABAC]]:** [[abac|ABAC]] calcula a decisão a partir de atributos e contexto, enquanto a ACL consulta entradas associadas ao recurso.
-- **Enforcement:** [[middleware|Middleware]] pode consultar ou aplicar a lista, mas não é o modelo de autorização.
+- **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]
+- **Aplicação:** [[middleware|Middleware]] pode consultar a lista, mas não é o modelo de autorização.

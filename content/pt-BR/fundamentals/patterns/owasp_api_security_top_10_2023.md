@@ -22,8 +22,6 @@ padroes:
   - "[[threat_modeling|Modelagem de ameaças]]"
   - "[[security_testing|Testes de segurança]]"
   - "[[least_privilege|Menor privilégio]]"
-notaCompleta:
-  - "[[owasp_api_security_top_10_2023|OWASP API Security Top 10]]"
 ---
 # OWASP API Security Top 10
 

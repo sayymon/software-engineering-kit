@@ -24,8 +24,6 @@ tags:
   - seguranca
 padroes:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
-notaCompleta:
-  - "[[threat_modeling|Modelagem de ameaças]]"
 ---
 # Modelagem de ameaças
 Olhar o desenho do sistema com os olhos de quem quer abusar dele, para decidir os controles antes de o código existir. É uma prática de prevenção, não uma garantia de ausência de risco.

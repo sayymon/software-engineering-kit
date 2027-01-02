@@ -22,8 +22,6 @@ tags:
   - seguranca
 padroes:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
-notaCompleta:
-  - "[[secrets_management|Gestão de segredos]]"
 ---
 # Gestão de segredos
 

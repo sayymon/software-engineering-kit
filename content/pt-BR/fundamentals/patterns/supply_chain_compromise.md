@@ -17,8 +17,6 @@ padroes:
   - "[[owasp_top_10_2025|OWASP Top 10]]"
   - "[[owasp_llm_top_10_2026|OWASP Top 10 for LLM Applications]]"
   - "[[owasp_mobile_top_10_2024|OWASP Mobile Top 10]]"
-notaCompleta:
-  - "[[supply_chain_compromise|Comprometimento de supply chain]]"
 ---
 # Comprometimento de supply chain
 

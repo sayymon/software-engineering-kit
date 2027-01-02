@@ -29,8 +29,6 @@ tags:
   - seguranca
 padroes:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
-notaCompleta:
-  - "[[incident_response|Resposta a incidentes]]"
 ---
 # Resposta a incidentes
 

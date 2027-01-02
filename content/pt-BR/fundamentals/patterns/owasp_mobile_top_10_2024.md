@@ -15,8 +15,6 @@ padroes:
   - "[[threat_modeling|Modelagem de ameaças]]"
   - "[[security_testing|Testes de segurança]]"
   - "[[least_privilege|Menor privilégio]]"
-notaCompleta:
-  - "[[owasp_mobile_top_10_2024|OWASP Mobile Top 10]]"
 ---
 # OWASP Mobile Top 10
 

@@ -22,8 +22,6 @@ tags:
 padroes:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
   - "[[owasp_llm_top_10_2026|OWASP Top 10 for LLM Applications]]"
-notaCompleta:
-  - "[[prompt_injection|Prompt injection]]"
 ---
 # Prompt injection
 

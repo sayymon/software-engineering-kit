@@ -8,6 +8,7 @@ aliases:
 descricao: Autoriza ações a partir de papéis que agrupam permissões, mantendo a decisão de acesso separada da identidade individual.
 fonte_ids:
   - nist_rbac
+  - owasp_authorization
 exemplo: Uma API atribui os papéis leitor, operador e administrador e permite apenas as ações previstas para cada papel.
 quando_usar:
   - Sistemas com papéis estáveis e responsabilidades bem definidas
@@ -16,14 +17,14 @@ quando_usar:
 quando_evitar:
   - Regras que dependem principalmente de atributos dinâmicos do usuário, recurso ou contexto
   - Cenários em que a explosão de papéis torna as permissões difíceis de revisar
-status: rascunho
+status: publicado
 fontes:
   - id: nist_rbac
     tipo: artigo
-    titulo: A Revised Model for Role-Based Access Control
-    link: https://csrc.nist.gov/publications/detail/conference-paper/1996/08/01/a-revised-model-for-role-based-access-control/final
+    titulo: Role Based Access Control (NIST, projeto arquivado)
+    link: https://csrc.nist.gov/projects/role-based-access-control
     status_revisao: revisada
-    proxima_revisao: 2027-11-22
+    proxima_revisao: 2028-01-01
 categorias:
   - "[[autenticacao_autorizacao_libs|Autenticação e autorização]]"
 familia: distribuido-arquitetura
@@ -52,9 +53,7 @@ casosDeUso:
 variacoes:
   - Hierarchical RBAC
   - Constrained RBAC
-notaCompleta:
-  - "[[rbac|RBAC]]"
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
   - seguranca
@@ -62,19 +61,52 @@ guia_ids:
   - tec_rbac
 ---
 # RBAC
-Padrão de autorização que agrupa permissões em papéis e atribui esses papéis a identidades. O controle continua revisável quando a organização cresce, desde que cada papel tenha escopo claro e revisão periódica.
-**Conteúdo completo:** [[rbac|RBAC]]
-## Comparação dos modelos de autorização
+<!-- padrao:gen -->
 
-| Modelo | Unidade da decisão | Administração e auditabilidade | Granularidade e crescimento das regras |
-| --- | --- | --- | --- |
-| RBAC | Papel atribuído ao sujeito e permissões desse papel | Administração e auditoria claras por função, com revisão das atribuições | Granularidade intermediária; muitos papéis e exceções podem causar explosão de papéis |
-| [[abac|ABAC]] | Atributos do sujeito, recurso, ação e contexto avaliados por uma política | Exige governança das fontes, validade e proprietários dos atributos; a decisão precisa registrar os atributos usados | Alta granularidade contextual; políticas e combinações de atributos aumentam o custo de teste e operação |
-| [[access_control_list|Access Control List (ACL)]] | Entrada de permissão ou negação para sujeito ou grupo em um recurso | Auditoria direta por recurso e sujeito, mas alterações em massa exigem sincronização e revisão | Granularidade por recurso; listas crescem com a quantidade de sujeitos, grupos e recursos |
+## A ideia
+Você não dá permissão para cada pessoa. Dá para um **papel**, como "atendente", e liga a pessoa ao papel.
 
-Os modelos podem ser compostos. Por exemplo, RBAC pode estabelecer o conjunto base de permissões, [[abac|ABAC]] pode aplicar restrições contextuais e uma ACL pode registrar uma exceção por recurso. Essa composição aumenta a expressividade, mas também exige definir precedência, negações e uma trilha de auditoria única.
+```mermaid
+flowchart TD
+  A["Ana"]:::base --> P1["Papel: atendente"]:::foco
+  B["Caio"]:::base --> P1
+  B --> P2["Papel: gerente"]:::foco
+  P1 --> L["Ver pedidos"]:::bom
+  P2 --> E["Estornar pagamento"]:::bom
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+```
+
+Ana mudou de área? Troque o papel dela. Nenhuma permissão precisa ser refeita.
+
+## Se você está começando
+1. Liste as ações do sistema: ver pedido, cancelar, estornar.
+2. Agrupe por função de trabalho. Três a cinco papéis resolvem muitos sistemas.
+3. No código, pergunte pela **permissão** ("pode estornar?"), e não pelo papel ("é gerente?"). Assim você muda os papéis sem mexer no código.
+4. Na dúvida, negue.
+
+## Qual modelo escolher
+| Decide por | Boa para | Cuidado |
+|---|---|---|
+| **RBAC:** papel da pessoa | Funções estáveis | Papéis demais |
+| **[[access_control_list|ACL]]:** lista em cada recurso | Documento dividido com alguns | Difícil saber tudo que alguém acessa |
+| **[[abac|ABAC]]:** dados da situação | "Só os da minha filial" | Mais difícil de testar |
+
+Dá para combinar: o papel abre a porta, e um atributo limita quais registros.
+
+## Erros comuns
+- Parar no papel. "Atendente vê pedidos" não diz **quais**. Sem conferir o dono, Ana vê o pedido de qualquer cliente trocando o número no endereço.
+- Um papel novo para cada exceção. Quando os papéis se aproximam do número de pessoas, o modelo não serve mais.
+- Acumular papéis antigos a cada mudança de área.
+- Conferir só na tela. O botão escondido não impede a chamada direta.
+
+## Para quem já tem experiência
+- Separe funções que não podem se juntar, como pedir e aprovar o mesmo pagamento.
+- Revise as ligações entre pessoas e papéis com data marcada, e tire as sem uso.
+- Vários clientes no mesmo sistema pedem mais que papel. A OWASP recomenda preferir atributos ou relações nesse caso.
 
 ## Relacionamentos
-- **ABAC:** use autorização baseada em atributos quando a decisão depender do sujeito, recurso, ação ou contexto, em vez de papéis estáveis.
-- **[[access_control_list|Access Control List]]:** [[access_control_list|Access Control List (ACL)]] detalha permissões por recurso, sujeito ou grupo, com custo operacional proporcional ao número de entradas.
-- **[[middleware|Middleware]]:** [[middleware|Middleware]] pode aplicar a decisão de autorização; [[chain_of_responsibility|Chain of Responsibility]] pode compor a interceptação da requisição, mas nenhum dos dois substitui a decisão de autorização.
+- **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]
+- **Aplicação:** [[middleware|Middleware]] pode aplicar a decisão, mas não é o modelo de autorização.

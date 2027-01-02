@@ -13,7 +13,7 @@ quando_usar:
 quando_evitar:
   - "Um time, um vocabulário e poucas regras"
   - "Divisão feita só para ter mais serviços"
-status: rascunho
+status: publicado
 fonte_ids:
   - fowler_bounded_context
   - azure_analise_de_dominio
@@ -23,13 +23,13 @@ fontes:
     titulo: "Bounded Context (Martin Fowler)"
     link: https://martinfowler.com/bliki/BoundedContext.html
     status_revisao: revisada
-    proxima_revisao: 2027-12-29
+    proxima_revisao: 2028-01-01
   - id: azure_analise_de_dominio
     tipo: artigo
     titulo: "Domain analysis for microservices (Azure Architecture Center)"
     link: https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis
     status_revisao: revisada
-    proxima_revisao: 2027-12-29
+    proxima_revisao: 2028-01-01
 categorias:
   - "[[system_design_arquitetura|System design e arquitetura]]"
 familia: distribuido-arquitetura
@@ -61,12 +61,38 @@ casosDeUso:
   - "[[migracao_e_modernizacao_de_codigo|Migração e modernização de código]]"
 variacoes: []
 notaCompleta: []
-dataVerificacao: 2026-12-29
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 ---
 # Contexto delimitado
-A fronteira é de significado, não de infraestrutura. Um contexto pode ser um módulo dentro de um sistema só, e continua valendo.
+<!-- padrao:gen -->
+
+## A ideia
+A mesma palavra quer dizer coisas diferentes em áreas diferentes. Em vez de forçar uma definição única, trace uma fronteira: dentro dela, cada palavra tem um só significado.
+
+```mermaid
+flowchart TD
+  subgraph S["Suporte"]
+    A["Cliente: quem abriu o chamado"]:::base
+  end
+  subgraph C["Cobrança"]
+    B["Cliente: quem paga a fatura"]:::base
+  end
+  A -- "mesmo identificador" --- B
+  style S fill:transparent,stroke:#8a94a6,stroke-dasharray:4 3,color:#8a94a6
+  style C fill:transparent,stroke:#8a94a6,stroke-dasharray:4 3,color:#8a94a6
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+```
+
+A fronteira é de significado, e não de infraestrutura. Um contexto pode ser um módulo dentro de um sistema só.
+
+## Como encontrar uma fronteira
+1. Converse com quem trabalha em cada área e anote as palavras que usam.
+2. Marque as que mudam de sentido. "Qual cliente?" é o melhor sinal.
+3. Veja quem decide sobre cada regra. Dono diferente costuma ser contexto diferente.
+4. Desenhe os contextos e o que passa de um para o outro.
 
 ## Sinais de fronteira errada
 - Uma mudança simples exige alterar e publicar dois contextos juntos.
@@ -74,6 +100,11 @@ A fronteira é de significado, não de infraestrutura. Um contexto pode ser um m
 - Os dois lados trocam quase o modelo inteiro em cada mensagem.
 - Ninguém sabe dizer quem é o dono de um dado.
 
+## Para quem já tem experiência
+- Contexto não é sinônimo de microsserviço. Um serviço não deve atravessar contextos, mas um contexto pode ter vários serviços.
+- Registre a relação entre eles: quem fornece, quem consome e quem negocia. Às vezes a melhor relação é nenhuma.
+- Para se proteger do modelo do outro lado, use uma [[anti_corruption_layer|Anti-Corruption Layer]].
+
 ## Relacionamentos
+- **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]
 - **Conceito:** [[ddd_estrategico|DDD estratégico]] traz os tipos de subdomínio e o mapa de contextos.
-- **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]]
