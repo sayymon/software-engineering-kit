@@ -199,7 +199,9 @@ export function relations(ctx: Ctx, d: Record<string, unknown>, keys: string[]):
 }
 
 export function conceitual(ctx: Ctx, d: Record<string, unknown>): Html {
-  const list = (key: string) => section(label(ctx, key), val(ctx, d[key], key));
+  // Nobody "uses" an attack or a malware: their notes say when to worry and when it is something else.
+  const ameaca = Array.isArray(d.tags) && d.tags.some((t) => t === 'categoria:ataque' || t === 'categoria:malware');
+  const list = (key: string) => section(label(ctx, ameaca ? `${key}.ameaca` : key), val(ctx, d[key], key));
   return html`${d.exemplo ? section(label(ctx, 'exemplo'), html`<p>${inline(ctx, String(d.exemplo))}</p>`) : null}${list('quando_usar')}${list('quando_evitar')}`;
 }
 

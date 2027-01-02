@@ -1368,12 +1368,12 @@ fontes:
     titulo: "OWASP Vulnerable Dependency Management"
     publicador: "OWASP Foundation"
     link: https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
-    consultado_em: 2026-11-30
+    consultado_em: 2027-01-02
     acesso: livre
     licenca: "não verificado"
     papel_no_kit: citada
-    status_revisao: pendente
-    proxima_revisao: 2027-11-30
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
   - id: omg_bpmn
     tipo: norma
     titulo: "Business Process Model and Notation 2.0.2"
