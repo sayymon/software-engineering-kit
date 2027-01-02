@@ -1,0 +1,32 @@
+# Notas novas do tema Escrever e testar código (spec temas-de-fundamentos). Das páginas e capítulos longos foram lidos os trechos ligados a cada nota, e não o texto completo.
+lote: 16
+nome: codigo-e-testes
+data: 2027-01-02
+papel: qa
+itens:
+  - id: niveis_de_teste
+    estado: publicado
+    fontes_relidas:
+      - { id: fowler_piramide_de_testes, data: 2027-01-02 }
+      - { id: tamanhos_de_teste, data: 2027-01-02 }
+      - { id: menos_ponta_a_ponta, data: 2027-01-02 }
+      - { id: formatos_de_teste, data: 2027-01-02 }
+      - { id: visao_geral_de_testes, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: dubles_de_teste
+    estado: publicado
+    fontes_relidas:
+      - { id: fowler_tipos_de_duble, data: 2027-01-02 }
+      - { id: fowler_mocks_e_stubs, data: 2027-01-02 }
+      - { id: dubles_no_livro_de_engenharia, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: cobertura_de_teste
+    estado: publicado
+    fontes_relidas:
+      - { id: fowler_cobertura_de_teste, data: 2027-01-02 }
+      - { id: boas_praticas_de_cobertura, data: 2027-01-02 }
+      - { id: teste_de_mutacao_na_pratica, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'

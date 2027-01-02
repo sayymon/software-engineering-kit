@@ -37,6 +37,23 @@ tags:
   - qualidade
 ---
 # Teoria de testes
+
+## A ideia
+Imagine uma balança que mostra 70 kg para todo mundo. Ela sempre dá uma resposta, e não serve para nada. Um teste é igual: só vale se ele **reclama quando o resultado está errado**.
+
+```mermaid
+flowchart TD
+  P["Preparar: compra de 250"]:::base --> A["Agir: calcular o frete"]:::base
+  A --> C{"Conferir: deu zero, como diz a regra?"}:::foco
+  C -- "sim" --> B["Passa"]:::bom
+  C -- "não" --> X["Falha e mostra onde olhar"]:::ruim
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
+```
+
 Um teste compara o que o código fez com o que ele deveria fazer. Se não está claro o que deveria acontecer, o teste executa código e passa sem provar nada.
 
 ## O mínimo para começar
@@ -55,30 +72,13 @@ A referência que diz se o resultado está correto se chama **oráculo**. Ela po
 - **uma comparação:** o cálculo novo bate com o antigo.
 
 ## Níveis
-| Nível | O que prova | Custo |
-|---|---|---|
-| Unidade | Uma regra, com as dependências controladas | Rápido e barato |
-| Integração | As partes reais conversam, como código e banco | Médio |
-| Contrato | Quem consome e quem oferece uma API combinam | Médio |
-| Ponta a ponta | A jornada da pessoa funciona | Lento e mais frágil |
-
-A [[tec_piramide_de_testes]] resume duas ideias: tenha testes de tamanhos diferentes, e menos testes quanto mais alto o nível. A proporção exata depende do risco do sistema.
+Um teste pode provar uma regra, algumas partes juntas ou a jornada inteira. Quanto mais alto o nível, mais confiança e mais custo. Teste cada coisa no nível mais baixo em que o erro aparece. Como escolher: [[niveis_de_teste|Níveis de teste]].
 
 ## Dublês
-Dublê é o que entra no lugar de uma parte real durante o teste.
-
-| Tipo | O que faz |
-|---|---|
-| Dummy | Só preenche um parâmetro; ninguém usa |
-| Stub | Devolve uma resposta pronta |
-| Fake | Funciona de verdade, de um jeito simples, como um banco em memória |
-| Spy | Responde e anota como foi chamado |
-| Mock | Já nasce sabendo quais chamadas espera e falha se não vierem |
-
-Use dublê na borda do sistema: rede, relógio, pagamento. Com dublês demais, você testa a maquete e não o prédio.
+Dublê é o que entra no lugar de uma parte real durante o teste. Use na borda do sistema: rede, relógio, pagamento. Com dublês demais, você testa a maquete e não o prédio. Os tipos e a escolha: [[dubles_de_teste|Dublês de teste]].
 
 ## Cobertura
-Cobertura mostra o que **não** foi testado. Ela não diz se o que foi testado está bem testado: um teste sem nenhuma conferência também aumenta o número. Use para achar buracos, e não como meta. Dois sinais melhores: poucos defeitos chegam à produção, e ninguém tem medo de mudar o código.
+Cobertura mostra o que **não** foi testado, e não diz se o resto foi bem testado. Use para achar buracos, e não como meta. Como ler o relatório: [[cobertura_de_teste|Cobertura de teste]].
 
 ## Teste instável
 É o que ora passa, ora falha, sem mudança no código. As causas mais comuns são dado compartilhado entre testes, espera por tempo fixo, relógio e serviço externo. Isole o teste para não contaminar a suíte e corrija logo, porque quarentena sem prazo vira esquecimento.
