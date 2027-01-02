@@ -1,0 +1,52 @@
+# Notas novas do tema Projetar software (spec temas-de-fundamentos). Cada uma nasce revisada; do artigo de Parnas foram lidos o resumo, a hierarquia e a conclusão.
+lote: 11
+nome: projetar-software
+data: 2027-01-02
+papel: arquiteto
+itens:
+  - id: acoplamento_e_coesao
+    estado: publicado
+    fontes_relidas:
+      - { id: fowler_acoplamento, data: 2027-01-02 }
+      - { id: wiki_coesao, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: modularidade
+    estado: publicado
+    fontes_relidas:
+      - { id: parnas_modulos, data: 2027-01-02 }
+      - { id: ousterhout_aula_modulos, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: tratamento_de_erros
+    estado: publicado
+    fontes_relidas:
+      - { id: ousterhout_erros, data: 2027-01-02 }
+      - { id: falhar_cedo, data: 2027-01-02 }
+      - { id: owasp_tratamento_de_erros, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: refatoracao
+    estado: publicado
+    fontes_relidas:
+      - { id: fowler_definicao_refatoracao, data: 2027-01-02 }
+      - { id: fowler_refatoracao_oportuna, data: 2027-01-02 }
+      - { id: fowler_mau_cheiro, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: conceito_de_divida_tecnica
+    estado: publicado
+    fontes_relidas:
+      - { id: fowler_divida, data: 2027-01-02 }
+      - { id: fowler_quadrante_divida, data: 2027-01-02 }
+      - { id: cunningham_divida, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: design_de_api
+    estado: publicado
+    fontes_relidas:
+      - { id: api_boas_praticas, data: 2027-01-02 }
+      - { id: api_compatibilidade, data: 2027-01-02 }
+      - { id: rfc_9457, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'

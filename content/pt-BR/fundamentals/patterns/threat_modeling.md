@@ -30,6 +30,8 @@ tags:
   - seguranca
 padroes:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
+guia_ids:
+  - tec_modelagem_de_ameacas
 ---
 # Modelagem de ameaças
 <!-- padrao:gen -->

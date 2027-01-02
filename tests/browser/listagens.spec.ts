@@ -87,6 +87,8 @@ test('Fundamentos leva do tema ao item, e a busca do tema esconde os grupos vazi
   await page.getByRole('link', { name: 'Arquitetura e sistemas distribuídos' }).click();
   await expect(page).toHaveURL(/fundamentals\/temas\/arquitetura\/$/);
   await expect(page.locator('.tema-comece li')).toHaveCount(3);
+  // The click does not wait for the script of the filter: typing before it loads filters nothing.
+  await page.waitForLoadState('load');
   await page.locator('[data-lista-busca] input').fill('multi-tenancy');
   await expect(page.locator('main h3:visible')).toHaveText([/Isolamento de clientes/]);
   await page.getByRole('link', { name: 'Multi-tenancy', exact: true }).click();

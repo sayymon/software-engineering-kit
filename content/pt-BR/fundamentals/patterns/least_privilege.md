@@ -38,6 +38,8 @@ tags:
   - seguranca
 padroes:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
+guia_ids:
+  - tec_menor_privilegio
 ---
 # Menor privilégio
 <!-- padrao:gen -->

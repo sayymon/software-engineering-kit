@@ -118,4 +118,7 @@ Pegue um código seu e escolha uma mudança provável, como uma nova forma de de
 ## Para ir mais fundo
 O livro "A Philosophy of Software Design", de John Ousterhout, desenvolve a ideia de módulo profundo. As notas de aula dele, nas fontes, são abertas.
 
+## Próximo passo
+Uma ideia de cada vez: [[acoplamento_e_coesao|Acoplamento e coesão]], depois [[modularidade|Modularidade]], [[tratamento_de_erros|Tratamento de erros]] e [[design_de_api|Design de API]].
+
 Relacionado: [[clean_architecture|Arquitetura limpa]], [[arquitetura_hexagonal|Arquitetura hexagonal]], [[monolito_modular|Monolito modular]] e [[anti_corruption_layer|Anti-corruption layer]].

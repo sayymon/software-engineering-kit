@@ -42,7 +42,6 @@
           "ids": [
             "tec_okrs",
             "tec_okrs_por_sprint",
-            "tec_roadmap",
             "tec_criterio_de_parada",
             "tec_guardrail_metrics",
             "tec_teste_ab",
@@ -162,9 +161,9 @@
         "en": "Split the system into parts you can understand and change."
       },
       "comece": [
+        "acoplamento_e_coesao",
         "principios_de_design",
-        "ddd_estrategico",
-        "grande_bola_de_lama"
+        "ddd_estrategico"
       ],
       "grupos": [
         {
@@ -212,8 +211,7 @@
             }
           ],
           "ids": [
-            "tec_event_storming",
-            "tec_ddd_estrategico"
+            "tec_event_storming"
           ]
         },
         {
@@ -963,8 +961,7 @@
           "ids": [
             "identidade_e_acesso",
             "least_privilege",
-            "zero_trust",
-            "tec_menor_privilegio"
+            "zero_trust"
           ]
         },
         {
@@ -982,7 +979,6 @@
           "ids": [
             "tec_requisitos_de_seguranca_verificaveis",
             "tec_devsecops",
-            "tec_modelagem_de_ameacas",
             "tec_patch_virtual",
             "tec_atestacao_de_cadeia_de_suprimentos"
           ]
