@@ -1,0 +1,309 @@
+# Padrões de segurança: ataques, malware, defesas e listas do OWASP. Das publicações do NIST foi relido o resumo; dos guias, as seções sobre o tema.
+lote: 8
+nome: padroes-de-seguranca
+data: 2027-01-02
+papel: seguranca
+itens:
+  - id: authentication_failure
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_authn, data: 2027-01-02 }
+      - { id: owasp_top10, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" com a diferença entre autenticação e autorização'
+      - 'Erros comuns: troca mensal, mensagem que revela conta e bloqueio permanente'
+      - 'Tamanho mínimo de senha conferido na fonte'
+  - id: broken_access_control
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_authorization, data: 2027-01-02 }
+      - { id: owasp_top10, data: 2027-01-02 }
+      - { id: owasp_a01_2025, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" com o caso mais comum: trocar o número no endereço'
+      - 'Teste com duas contas'
+      - 'Fonte específica do item de 2025'
+  - id: injection
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_sqli, data: 2027-01-02 }
+      - { id: owasp_secure_coding, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" mostra a diferença entre colar e passar como parâmetro'
+      - 'Outros alvos além do banco'
+      - 'Filtrar caracteres não resolve'
+  - id: xss
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_xss, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" com o comentário que vira código'
+      - 'Três origens, em palavras simples'
+      - 'Tratar na saída, conforme o lugar'
+  - id: ssrf
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_ssrf, data: 2027-01-02 }
+      - { id: owasp_top10, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" explica por que o servidor alcança mais'
+      - 'Onde costuma aparecer'
+      - 'Conferir o destino real e cada redirecionamento'
+  - id: desserializacao
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_deser, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" explica a palavra e o perigo'
+      - 'Conferir antes de montar, e não depois'
+      - 'Cifra não substitui assinatura'
+  - id: prototype_pollution
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_proto, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" usa a imagem do molde comum'
+      - 'Selar não protege, e congelar pede teste: conferido na fonte'
+  - id: insecure_mobile_storage
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_mobile_2024, data: 2027-01-02 }
+      - { id: owasp_mobile_m9_2024, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" começa por não guardar'
+      - 'Lugares esquecidos: registro, foto da tela, cópia de segurança'
+      - 'Fonte específica do item M9'
+  - id: prompt_injection
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_llm_pi, data: 2027-01-02 }
+      - { id: owasp_llm_2026, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" com a página que dá ordens'
+      - 'Erros comuns e regra das três capacidades'
+      - 'Separar quem lê de quem age'
+  - id: security_misconfiguration
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_top10, data: 2027-01-02 }
+      - { id: owasp_a02_2025, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" compara configurar à mão e por arquivo revisado'
+      - 'Cinco perguntas para começar'
+      - 'Fonte específica do item A02 de 2025, no lugar só da página do projeto'
+  - id: supply_chain_compromise
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_vdm, data: 2027-01-02 }
+      - { id: nist_ssdf, data: 2027-01-02 }
+      - { id: owasp_cadeia_de_software, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" com a biblioteca tomada'
+      - 'Primeiras horas: trocar segredos, e não só remover o pacote'
+      - 'Diferença entre atualizar na hora e nunca atualizar'
+      - 'Fonte sobre a cadeia de software acrescentada'
+  - id: webhook_forjado
+    estado: publicado
+    fontes_relidas:
+      - { id: gh_webhooks, data: 2027-01-02 }
+      - { id: owasp_webhook, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" com a campainha e as duas conferências'
+      - 'Assinatura sobre o conteúdo como chegou, conferido na fonte'
+      - 'Fonte agnóstica acrescentada, além da documentação de um provedor'
+  - id: computer_virus
+    estado: publicado
+    fontes_relidas:
+      - { id: nist_computer_virus, data: 2027-01-02 }
+    correcoes:
+      - 'Link da fonte dava erro 404: trocado pela página atual do glossário'
+      - 'Diferença entre vírus, worm e trojan'
+      - 'Como se proteger, em palavras simples'
+  - id: worm
+    estado: publicado
+    fontes_relidas:
+      - { id: nist_worm, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" mostra a propagação sem ninguém clicar'
+      - 'Defesa principal: corrigir e dividir a rede'
+      - 'Sinal típico na rede'
+  - id: trojan
+    estado: publicado
+    fontes_relidas:
+      - { id: nist_trojan_horse, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" com o cavalo de Troia'
+      - 'Assinatura prova quem publicou, e não que é seguro'
+      - 'Quem desenvolve é alvo'
+  - id: ransomware
+    estado: publicado
+    fontes_relidas:
+      - { id: cisa_ransomware, data: 2027-01-02 }
+    correcoes:
+      - 'Link da fonte levava a uma página genérica: trocado pelo guia específico'
+      - 'Cobrança dupla: trancar e ameaçar publicar'
+      - 'Preparo, primeiros passos e por que fechar a entrada antes de restaurar'
+  - id: wiper
+    estado: publicado
+    fontes_relidas:
+      - { id: mitre_whispergate, data: 2027-01-02 }
+      - { id: mitre_destruicao_de_dados, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" separa wiper de ransomware'
+      - 'Réplica não é cópia de segurança'
+      - 'Fonte sobre a técnica de destruição, além do exemplo de um caso'
+  - id: spyware
+    estado: publicado
+    fontes_relidas:
+      - { id: nist_spyware, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" mostra a coleta silenciosa'
+      - 'Três perguntas para separar coleta legítima de espionagem'
+      - 'Cuidado quando há perseguição de uma pessoa'
+  - id: rootkit
+    estado: publicado
+    fontes_relidas:
+      - { id: nist_rootkit, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia": não perguntar à máquina suspeita'
+      - 'Reinstalar no lugar de limpar'
+      - 'Comparar a visão da máquina com a da rede'
+  - id: botnet
+    estado: publicado
+    fontes_relidas:
+      - { id: nist_botnet, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" mostra a arma de aluguel e os dois lados'
+      - 'Por que limitar só por endereço não basta'
+      - 'Teto de gasto no aumento automático'
+  - id: least_privilege
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_authorization, data: 2027-01-02 }
+      - { id: nist_menor_privilegio, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia": decide o tamanho do estrago, e não impede a entrada'
+      - 'A fonte não falava do princípio: trocada pela definição oficial e por um guia'
+      - 'Programas, pipeline e agentes também têm permissões'
+  - id: defense_in_depth
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_secure_design, data: 2027-01-02 }
+      - { id: nist_defesa_em_profundidade, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" com o castelo e o teste de independência entre camadas'
+      - 'Fonte de definição acrescentada'
+  - id: zero_trust
+    estado: publicado
+    fontes_relidas:
+      - { id: nist_zero_trust, data: 2027-01-02 }
+      - { id: owasp_zero_trust, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" com o crachá em cada porta'
+      - 'Não é um produto: por onde começar'
+      - 'Guia prático acrescentado à publicação do NIST, da qual foi relido o resumo'
+  - id: fail_secure
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_fail_securely, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia": três respostas, e o erro segue o caminho do não'
+      - 'O erro clássico de começar liberado'
+      - 'Quando liberar é o certo'
+  - id: input_validation
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_secure_coding, data: 2027-01-02 }
+      - { id: owasp_validacao_de_entrada, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia": formato e sentido são duas perguntas'
+      - 'O que a validação não faz'
+      - 'Fonte específica acrescentada'
+  - id: cryptography_at_rest_transit
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_cryptographic, data: 2027-01-02 }
+      - { id: owasp_tls, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia": o que vale é onde fica a chave'
+      - 'O que cada tipo cobre e o que nenhum cobre'
+      - 'Senha não se cifra'
+      - 'Fonte sobre proteção em trânsito acrescentada'
+  - id: secrets_management
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_secrets, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" com o cofre'
+      - 'Ordem certa quando vaza: cancelar antes de limpar'
+      - 'Trocar sem parar o sistema'
+  - id: dependency_supply_chain_security
+    estado: publicado
+    fontes_relidas:
+      - { id: nist_ssdf, data: 2027-01-02 }
+      - { id: owasp_vdm, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia": saber o que usa, de onde veio e quem troca'
+      - 'Três perguntas para decidir a urgência'
+      - 'Fonte específica sobre dependências vulneráveis acrescentada'
+  - id: security_logging_monitoring
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_logging, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia": registrar é metade, avisar alguém é a outra'
+      - 'O que registrar primeiro e o que nunca registrar'
+      - 'Alertar sobre o silêncio'
+  - id: incident_response
+    estado: publicado
+    fontes_relidas:
+      - { id: nist_sp_800_61r3, data: 2027-01-02 }
+    correcoes:
+      - 'A fonte era uma página geral: trocada pela publicação específica de resposta a incidentes, da qual foi relido o resumo'
+      - '"A ideia": conter vem antes de entender tudo'
+      - 'Mínimo para hoje e primeira hora'
+  - id: security_testing
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_asvs, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" com a pergunta que muda'
+      - 'Começar por testes de negação, com o que já existe'
+      - 'Autorização por escrito'
+  - id: threat_modeling
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_threat_modeling, data: 2027-01-02 }
+      - { id: threat_modeling_manifesto, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" com a planta da casa'
+      - 'Roteiro de 30 minutos para a primeira vez'
+      - 'Dois métodos não verificados em fonte saíram da nota, e a tabela de ameaças virou lista para caber no celular'
+      - 'A fonte sobre desenvolvimento seguro em geral saiu, porque há duas específicas'
+  - id: tokenizacao_pii
+    estado: publicado
+    fontes_relidas:
+      - { id: nist_pseudonimizacao, data: 2027-01-02 }
+    correcoes:
+      - '"A ideia" com a chapelaria'
+      - 'Ficha, cifra, máscara e dado anônimo: as diferenças'
+      - 'Resumo simples de documento não protege'
+      - 'A fonte não falava da técnica: trocada pela definição de pseudonimização, que cobre a troca por valor sorteado'
+  - id: owasp_api_security_top_10_2023
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_api_2023, data: 2027-01-02 }
+      - { id: owasp_api_2023_lista, data: 2027-01-02 }
+    correcoes:
+      - 'A tabela mostrava códigos internos e dizia "vazio" em dois riscos: agora cada um tem uma frase e uma defesa'
+      - '"A ideia": três dos dez itens são sobre autorização'
+      - 'Link direto para a lista da edição de 2023'
+  - id: owasp_mobile_top_10_2024
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_mobile_2024, data: 2027-01-02 }
+      - { id: owasp_mobile_2024_lista, data: 2027-01-02 }
+    correcoes:
+      - 'A tabela mostrava códigos internos e dizia "vazio" em dois riscos: agora cada um tem uma frase e uma defesa'
+      - '"A ideia": o aparelho é de outra pessoa'
+      - 'Link direto para a lista da edição de 2024'
