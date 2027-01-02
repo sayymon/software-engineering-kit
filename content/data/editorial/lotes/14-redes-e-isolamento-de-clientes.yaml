@@ -1,0 +1,53 @@
+# Notas novas do tema Arquitetura e sistemas distribuídos (spec temas-de-fundamentos). Das páginas e normas longas foram lidos os trechos ligados a cada nota, e não o texto completo.
+lote: 14
+nome: redes-e-isolamento-de-clientes
+data: 2027-01-02
+papel: arquiteto
+itens:
+  - id: resolucao_de_nomes_dns
+    estado: publicado
+    fontes_relidas:
+      - { id: rfc_dns, data: 2027-01-02 }
+      - { id: mdn_nome_de_dominio, data: 2027-01-02 }
+      - { id: rfc_cache_negativo_dns, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: tls_e_certificados
+    estado: publicado
+    fontes_relidas:
+      - { id: mdn_tls, data: 2027-01-02 }
+      - { id: owasp_tls, data: 2027-01-02 }
+      - { id: emissao_de_certificado, data: 2027-01-02 }
+      - { id: certificados_de_45_dias, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: balanceamento_de_carga
+    estado: publicado
+    fontes_relidas:
+      - { id: balanceamento_no_datacenter, data: 2027-01-02 }
+      - { id: balanceamento_na_entrada, data: 2027-01-02 }
+      - { id: metodos_de_balanceamento, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: rede_de_distribuicao_de_conteudo
+    estado: publicado
+    fontes_relidas:
+      - { id: guia_de_cdn, data: 2027-01-02 }
+      - { id: mdn_cache_http, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: single_tenancy
+    estado: publicado
+    fontes_relidas:
+      - { id: modelos_de_locacao, data: 2027-01-02 }
+      - { id: isolamento_em_silo, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: como_escolher_isolamento_de_clientes
+    estado: publicado
+    fontes_relidas:
+      - { id: modelos_de_locacao, data: 2027-01-02 }
+      - { id: isolamento_em_silo, data: 2027-01-02 }
+      - { id: isolamento_em_pool, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
