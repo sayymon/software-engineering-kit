@@ -10,11 +10,14 @@ import { type Ctx, type TemasDoSite, anchor, buscaDaLista, cardList, contagem, s
 const rotaDoTema = (tema: TemaDeFundamentos): string => `${TEMAS_SLUG}/${tema.id}`;
 const ancora = (grupo: GrupoDeTema): string => `g-${grupo.id}`;
 
-const paginasDe = (ctx: Ctx, tema: TemaDeFundamentos, grupo?: GrupoDeTema): Page[] =>
-  ctx.index.ofLayer('fundamentals').filter((p) => {
+function paginasDe(ctx: Ctx, tema: TemaDeFundamentos, grupo?: GrupoDeTema): Page[] {
+  const paginas = ctx.index.ofLayer('fundamentals').filter((p) => {
     const lugar = ctx.temas?.lugarDe.get(p.id);
     return lugar?.tema.id === tema.id && (!grupo || lugar.grupo.id === grupo.id);
   });
+  const ordem = grupo?.em_ordem && grupo.ids;
+  return ordem ? paginas.sort((a, b) => ordem.indexOf(a.id) - ordem.indexOf(b.id)) : paginas;
+}
 
 export const nomeDoTema = (ctx: Ctx, id: string): string | undefined => ctx.temas?.lugarDe.get(id)?.tema.nome[ctx.locale];
 
@@ -80,7 +83,7 @@ export function renderTema(ctx: Ctx, tema: TemaDeFundamentos): Html {
     html`${atalhos}${buscaDaLista(ctx)}${juntar(
       grupos.map(
         ({ g, paginas }) =>
-          html`<h3 id="${ancora(g)}">${g.nome[locale]} <span class="count">${contagem(ctx, paginas.length)}</span></h3>${cardList(ctx, paginas)}`,
+          html`<h3 id="${ancora(g)}">${g.nome[locale]} <span class="count">${contagem(ctx, paginas.length)}</span></h3>${cardList(ctx, paginas, true, g.em_ordem)}`,
       ),
     )}`,
   )}`;

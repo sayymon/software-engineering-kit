@@ -24,6 +24,7 @@ etapas:
     titulo: Código legível
     descricao: "Escreva para quem vai ler depois, inclusive você."
     itens:
+      - "[[arte_de_codar|A arte de codar]]"
       - "[[principios_de_design|Princípios de design de software]]"
       - "[[analise_estatica_e_formatacao|Análise estática e formatação]]"
     pronto_quando:

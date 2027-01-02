@@ -32,7 +32,7 @@ A lista é o ponto de partida. Antes de escrever, cada item é conferido com as 
 | Tema | Notas |
 |---|---|
 | Projetar software | Acoplamento e coesão, modularidade, tratamento de erros, refatoração, dívida técnica, design de API |
-| Escrever e testar código | Níveis de teste, dublês de teste, cobertura de teste |
+| Escrever e testar código | Níveis de teste, dublês de teste, cobertura de teste; e o grupo Fundamentos de programação: a arte de codar, lógica, variáveis e tipos, operadores, decisões e repetições, funções, do código à máquina, tipos de linguagem, linguagens do navegador e programação embarcada |
 | Computação e algoritmos | Condição de corrida, deadlock, modelos de execução, programação assíncrona, processo e memória, máquina virtual e contêiner |
 | Dados e armazenamento | Bloco, arquivo e objeto; backup; replicação; linha e coluna; isolamento de transações; índices; tipos de banco |
 | Arquitetura e sistemas distribuídos | DNS, TLS, balanceamento e CDN, single-tenancy, como escolher o isolamento de clientes |

@@ -26,6 +26,7 @@ Um guia cujo assunto é um produto pode descrever os recursos necessários dele,
 - `fonte_ids`: a nota abstrata cita uma referência do catálogo (`content/guide/catalogos/fontes.yaml`) só por esse campo. Wikilink para a referência no texto continua proibido.
 - Nota cujo assunto é uma referência com edição (por exemplo, uma lista OWASP) nomeia a edição.
 - Nome de linguagem ou de plataforma no texto de uma categoria que existe por causa dela (por exemplo, frameworks de backend por linguagem) é aceito. O que não vale é ligar a nota concreta.
+- Nota de fundamento com a tag `linguagens`, cujo assunto são as linguagens de programação, pode citar nomes de linguagens como exemplo, sem link e sem versão. Ferramenta, framework e empresa continuam proibidos.
 - Os slots de uma stack podem listar ferramentas, porque a stack é concreta.
 
 ## Como é conferido

@@ -100,6 +100,15 @@ describe('telas dos temas', () => {
       }
   });
 
+  it('o grupo em ordem de estudo segue a lista do mapa, e não o alfabeto', () => {
+    const tema = mapa.temas.find((x) => x.id === 'codigo')!;
+    const html = String(renderTema(ctx, tema));
+    const posicoes = tema.grupos[0]!.ids!.map((id) => html.lastIndexOf(`${ctx.index.byId.get(id)!.route}/"`));
+    expect(tema.grupos[0]!.em_ordem).toBe(true);
+    expect(posicoes.every((p) => p > 0)).toBe(true);
+    expect(posicoes).toEqual([...posicoes].sort((a, b) => a - b));
+  });
+
   it('a trilha da nota leva ao grupo do tema', () => {
     const { html } = renderEntity(ctx, ctx.index.byId.get('multi_tenancy')!, { tipos: NOTAS_CATALOG, secoesFinais: [] });
     expect(html).toContain('href="/pt-BR/fundamentals/temas/arquitetura/#g-clientes"');

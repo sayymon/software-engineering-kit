@@ -194,8 +194,8 @@ export function groupBy<T>(items: T[], key: (item: T) => string, locale: string)
   return [...map.entries()].sort(([a], [b]) => a.localeCompare(b, locale));
 }
 
-export function cardList(ctx: Ctx, pages: Page[], withDescription = true): Html {
-  const sorted = [...pages].sort((a, b) => a.nome.localeCompare(b.nome, ctx.locale));
+export function cardList(ctx: Ctx, pages: Page[], withDescription = true, emOrdem = false): Html {
+  const sorted = emOrdem ? pages : [...pages].sort((a, b) => a.nome.localeCompare(b.nome, ctx.locale));
   return html`<ul class="cards">${sorted.map((p) => {
     const d = withDescription ? String(p.entity.data.descricao ?? '') : '';
     const short = d.length > 160 ? `${d.slice(0, 157)}...` : d;

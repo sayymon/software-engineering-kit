@@ -23,6 +23,8 @@ export interface ContextoEditorial {
   hoje: string;
   /** Names of tools, models and companies found in a text. */
   nomesConcretos: (texto: string) => string[];
+  /** The name is of a programming language, which a note tagged `linguagens` may give as an example. */
+  ehLinguagem: (nome: string) => boolean;
   temRotulo: (campo: string, valor: string) => boolean;
   variacaoExiste: (id: string) => boolean;
   /** Some step of a flow delivers the artifact and says who does it. */
@@ -117,7 +119,8 @@ export function falhasDePublicacao(item: ItemEditorial, ctx: ContextoEditorial):
     const { implementacao: _implementacao, ...conceito } = campos;
     const prosa = [...textos(conceito), body.replace(/^(```|~~~)[\s\S]*?^\1[ \t]*$/gm, ' ')].join('\n').replace(/`[^`\n]+`/g, ' ');
     const semLinks = parseWikilinks(prosa).reduce((t, l) => t.replace(l.raw, ' '), prosa);
-    for (const nome of ctx.nomesConcretos(semLinks)) falha(5, `cita ${nome}`);
+    const sobreLinguagens = Array.isArray(data.tags) && data.tags.includes('linguagens');
+    for (const nome of ctx.nomesConcretos(semLinks)) if (!(sobreLinguagens && ctx.ehLinguagem(nome))) falha(5, `cita ${nome}`);
   }
   if (TRAVESSAO.test(tudo)) falha(6, 'travessão no texto');
   return falhas;
