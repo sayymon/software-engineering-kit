@@ -1,0 +1,140 @@
+# Os padrões GoF que faltavam, e o Middleware, que estava nessa família por engano. O livro citado como origem não foi relido e por isso não aparece em fontes_relidas.
+lote: 6
+nome: padroes-gof
+data: 2027-01-01
+papel: arquiteto
+itens:
+  - id: factory_method
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_factory_method, data: 2027-01-01 }
+    correcoes:
+      - 'Função que escolhe o tipo não é Factory Method'
+      - 'Quando uma função simples basta'
+  - id: abstract_factory
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_abstract_factory, data: 2027-01-01 }
+    correcoes:
+      - 'Peça nova mexe em todas as fábricas; família nova não'
+      - 'Quando trocar só a configuração basta'
+  - id: builder
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_builder, data: 2027-01-01 }
+    correcoes:
+      - 'Quando os argumentos com nome já resolvem'
+      - 'Validação no fim e montador reutilizado'
+      - 'Exemplo em palavras, sem código'
+  - id: prototype
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_prototype, data: 2027-01-01 }
+    correcoes:
+      - 'Cópia rasa e cópia profunda explicadas'
+      - 'Identificador e conexão não se copiam'
+      - 'Linguagem com protótipos não copia o objeto; delega a ele'
+  - id: adapter
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_adapter, data: 2027-01-01 }
+    correcoes:
+      - 'Erro e resposta do provedor não podem vazar'
+      - 'Comparação com os quatro padrões parecidos'
+  - id: bridge
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_bridge, data: 2027-01-01 }
+    correcoes:
+      - 'Exemplo com duas dimensões e a conta das classes'
+      - 'Como reconhecer pelo nome das classes'
+  - id: decorator
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_decorator, data: 2027-01-01 }
+    correcoes:
+      - 'A ordem das camadas explicada com um exemplo'
+      - 'Exemplo e consequências sem nome de produto'
+  - id: facade
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_facade, data: 2027-01-01 }
+    correcoes:
+      - 'Falha parcial atrás da fachada'
+      - 'Referência a um recurso de produto que usa o mesmo nome retirada'
+  - id: flyweight
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_flyweight, data: 2027-01-01 }
+    correcoes:
+      - 'Reserva de conexões não é Flyweight: a conexão tem um usuário por vez e muda'
+      - 'Medir antes de usar'
+  - id: command
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_command, data: 2027-01-01 }
+    correcoes:
+      - 'Comando é ordem e evento é fato: o exemplo anterior misturava os dois'
+      - 'Dois caminhos para desfazer'
+      - 'Exemplo e consequências sem nome de produto'
+  - id: interpreter
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_interpreter, data: 2027-01-01 }
+    correcoes:
+      - 'Alternativas mais simples antes de criar uma linguagem'
+      - 'Nunca executar o texto da pessoa como código'
+      - 'Ler o texto não faz parte do padrão'
+  - id: iterator
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_iterator, data: 2027-01-01 }
+    correcoes:
+      - 'O laço da linguagem já é este padrão'
+      - 'Fluxo que empurra dados é o contrário de um iterador'
+  - id: mediator
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_mediator, data: 2027-01-01 }
+    correcoes:
+      - 'O mediador decide; um barramento de eventos só entrega'
+      - 'Bibliotecas com esse nome costumam só despachar comandos'
+  - id: memento
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_memento, data: 2027-01-01 }
+    correcoes:
+      - 'A foto restaura o objeto, e não o que já saiu do sistema'
+      - 'Estado, ação ou todos os fatos: comparação'
+      - 'Consequência sem nome de produto'
+  - id: state
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_state, data: 2027-01-01 }
+    correcoes:
+      - 'Desenhar as fases e o que não pode acontecer antes do código'
+      - 'Tabela de transições para casos simples'
+      - 'Só a saga orquestrada guarda o estado num lugar'
+  - id: template_method
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_template_method, data: 2027-01-01 }
+    correcoes:
+      - 'Passar uma função como alternativa mais simples'
+      - 'Passo vazio como sinal de esqueleto errado'
+  - id: visitor
+    estado: publicado
+    fontes_relidas:
+      - { id: gof_visitor, data: 2027-01-01 }
+    correcoes:
+      - 'Uma pergunta decide: mudam mais os tipos ou as operações?'
+      - 'Termo "dupla despacho" corrigido'
+      - 'Exemplo em palavras comuns e sem nome de produto'
+  - id: middleware
+    estado: publicado
+    fontes_relidas:
+      - { id: middleware_md, data: 2027-01-01 }
+    correcoes:
+      - 'Não é um padrão GoF: mudou para integração e borda'
+      - 'Ordem das etapas'
+      - 'Conferir o papel não basta para saber quais registros'
