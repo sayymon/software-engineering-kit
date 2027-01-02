@@ -34,6 +34,7 @@ const DONO_DA_PASTA: ReadonlyArray<readonly [string, string]> = [
   ['fundamentals/data-structures', 'dev'],
   ['fundamentals/data', 'engenheiro_de_dados'],
   ['fundamentals/storage', 'engenheiro_de_dados'],
+  ['fundamentals/ai', 'engenheiro_de_ia'],
   ['fundamentals/mlops', 'engenheiro_de_ia'],
   ['ai/', 'engenheiro_de_ia'],
   ['fundamentals/reliability', 'sre'],

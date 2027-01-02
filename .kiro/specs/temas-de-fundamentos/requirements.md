@@ -1,6 +1,6 @@
 # Requirements: temas de Fundamentos
 
-Estado: ativa desde 2027-01-02. A etapa 1 (temas na tela) está em PR. Faltam as repetições e as notas novas.
+Estado: concluída em 2027-01-02. Os 11 temas estão na tela e as notas novas entraram nos dois idiomas, nos lotes editoriais até o 18.
 
 ## Objetivo
 
