@@ -9,6 +9,7 @@ fonte_ids:
   - ms_circuit_breaker
   - fowler_circuit_breaker
   - azure_circuit_breaker
+  - aws_timeouts_retries
 exemplo: Após 50% de falhas em 10 s, o circuito do provedor de e-mail abre por 30 s e as chamadas vão para um provedor secundário.
 quando_usar:
   - Chamadas de rede a serviços ou APIs de terceiros
@@ -16,21 +17,21 @@ quando_usar:
   - Combinação com fallback e failover
 quando_evitar:
   - Chamadas locais em memória
-  - Operações idempotentes de baixíssima taxa em que o ruído estatístico impede decisões úteis
-status: rascunho
+  - Chamadas raras, em que poucas amostras não permitem decidir
+status: publicado
 fontes:
   - id: fowler_circuit_breaker
     tipo: artigo
     titulo: CircuitBreaker (Martin Fowler)
     link: https://martinfowler.com/bliki/CircuitBreaker.html
     status_revisao: revisada
-    proxima_revisao: 2027-11-22
+    proxima_revisao: 2028-01-01
   - id: azure_circuit_breaker
     tipo: artigo
     titulo: Circuit Breaker pattern (Azure Architecture Center)
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker
     status_revisao: revisada
-    proxima_revisao: 2027-11-22
+    proxima_revisao: 2028-01-01
 categorias:
   - "[[frameworks_backend|Frameworks de backend]]"
   - "[[gateway_api_service_mesh|Gateway de API]]"
@@ -70,24 +71,53 @@ casosDeUso:
   - "[[integracao_de_apis_e_webhooks|Integração de APIs e webhooks]]"
 variacoes: []
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 guia_ids:
   - tec_circuit_breaker
 ---
 # Circuit Breaker
-
-Padrao de resiliencia que protege sistemas de falhas em cascata, monitorando chamadas a servicos externos e "abrindo o circuito" quando detecta muitas falhas.
-
-**Conteudo completo:** Padroes de Resiliencia
-
-## Relacionamentos
-- Padroes de Resiliencia
-- [[retry_backoff_exponencial|Retry]]
-- [[timeout|Timeout]]
-- [[bulkhead|Bulkhead]]
 <!-- padrao:gen -->
+
+## A ideia
+Funciona como o disjuntor de casa. Quando uma dependência falha demais, ele abre, e as chamadas seguintes falham na hora, sem esperar. Depois de um tempo, deixa passar poucas chamadas para testar.
+
+```mermaid
+flowchart TD
+  F["Fechado: as chamadas passam"]:::bom -- "falhas demais" --> A["Aberto: recusa na hora"]:::ruim
+  A -- "passou o tempo" --> M["Meio aberto: deixa passar poucas"]:::foco
+  M -- "deram certo" --> F
+  M -- "falhou de novo" --> A
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
+```
+
+Fechado é o estado normal. O nome confunde: como na eletricidade, circuito fechado é o que deixa passar.
+
+## O que responder com o circuito aberto
+Decida isto antes de instalar o disjuntor, com quem cuida do produto:
+- uma resposta guardada, mesmo um pouco velha;
+- outro fornecedor;
+- a tela sem aquela parte, com um aviso claro.
+
+## Erros comuns
+- Contar qualquer erro. "Cliente não encontrado" é resposta normal, e não falha da dependência.
+- Um disjuntor só para várias dependências: uma derruba o acesso às outras.
+- Abrir com poucas chamadas. Uma falha em duas já dá 50%; exija um volume mínimo.
+- Não avisar ninguém quando ele abre.
+
+## Repetir ou abrir o circuito?
+- **[[retry_backoff_exponencial|Retry]]** aposta que a falha passa em instantes.
+- **Circuit Breaker** supõe que ela vai durar e para de insistir.
+- Juntos, a repetição precisa parar quando o circuito está aberto.
+
+## Para quem já tem experiência
+- Ele cria dois modos de funcionamento, difíceis de testar, e pode alongar a recuperação. Uma cota de repetições às vezes basta.
+- Dê à equipe um jeito de abrir e fechar à mão.
+- Cada instância costuma ter o seu estado. Com muitas instâncias, elas abrem em momentos diferentes.
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]

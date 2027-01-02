@@ -1095,6 +1095,28 @@ fontes:
     papel_no_kit: citada
     status_revisao: revisada
     proxima_revisao: 2027-11-22
+  - id: azure_pubsub
+    tipo: guia
+    titulo: "Publisher-Subscriber pattern (Azure Architecture Center)"
+    publicador: "Microsoft"
+    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber
+    consultado_em: 2027-01-01
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
+  - id: stripe_rate_limiters
+    tipo: artigo
+    titulo: "Scaling your API with rate limiters (Stripe)"
+    publicador: "Stripe"
+    link: https://stripe.com/blog/rate-limiters
+    consultado_em: 2027-01-01
+    acesso: livre
+    licenca: "não verificado"
+    papel_no_kit: citada
+    status_revisao: revisada
+    proxima_revisao: 2028-01-01
   - id: aws_reliability
     tipo: guia
     titulo: "Reliability pillar (AWS Well-Architected Framework)"

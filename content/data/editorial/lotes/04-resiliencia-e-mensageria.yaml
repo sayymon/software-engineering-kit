@@ -1,0 +1,164 @@
+# Padrões de resiliência, mensageria, consistência e escala. Livro citado como origem do padrão não foi relido e por isso não aparece em fontes_relidas.
+lote: 4
+nome: resiliencia-e-mensageria
+data: 2027-01-01
+papel: arquiteto
+itens:
+  - id: timeout
+    estado: publicado
+    fontes_relidas:
+      - { id: aws_timeouts_retries, data: 2027-01-01 }
+    correcoes:
+      - 'O valor sai da latência medida e da perda aceita; a nota só dizia p99'
+      - 'Passar do limite não prova que a operação falhou'
+      - 'Duas fontes genéricas retiradas'
+  - id: retry_backoff_exponencial
+    estado: publicado
+    fontes_relidas:
+      - { id: azure_retry, data: 2027-01-01 }
+      - { id: aws_timeouts_retries, data: 2027-01-01 }
+    correcoes:
+      - 'Quando não repetir, caso a caso'
+      - 'Repetição em várias camadas multiplica a carga: 243 vezes no exemplo da fonte'
+      - 'O exemplo misturava chamada e fila de mensagens'
+  - id: circuit_breaker
+    estado: publicado
+    fontes_relidas:
+      - { id: ms_circuit_breaker, data: 2027-01-01 }
+      - { id: fowler_circuit_breaker, data: 2027-01-01 }
+      - { id: azure_circuit_breaker, data: 2027-01-01 }
+      - { id: aws_timeouts_retries, data: 2027-01-01 }
+    correcoes:
+      - 'Os três estados agora têm desenho'
+      - 'Volume mínimo de chamadas e erros que não contam como falha'
+      - 'Crítica da própria fonte da AWS ao padrão incluída'
+      - '"Quando evitar" falava em idempotência, que não tem relação com o caso'
+  - id: bulkhead
+    estado: publicado
+    fontes_relidas:
+      - { id: azure_bulkhead, data: 2027-01-01 }
+    correcoes:
+      - 'O que continua compartilhado depois da divisão'
+      - 'Por onde começar, com duas partes'
+      - 'Fonte genérica retirada'
+  - id: rate_limiting
+    estado: publicado
+    fontes_relidas:
+      - { id: azure_rate_limiting, data: 2027-01-01 }
+      - { id: aws_load_shedding, data: 2027-01-01 }
+      - { id: stripe_rate_limiters, data: 2027-01-01 }
+      - { id: cloudflare_contagem, data: 2027-01-01 }
+    correcoes:
+      - 'Os dois lados do limite: quem recebe e quem chama'
+      - 'Comparação das formas de contar; a janela fixa deixa passar até o dobro na virada'
+      - 'Diferença para Load Shedding'
+      - 'Fonte que não fala do padrão trocada por duas que falam'
+  - id: load_shedding
+    estado: publicado
+    fontes_relidas:
+      - { id: aws_load_shedding, data: 2027-01-01 }
+      - { id: stripe_rate_limiters, data: 2027-01-01 }
+    correcoes:
+      - 'Descarte e criação de máquinas pelo mesmo limite se anulam; o exemplo antigo caía nisso'
+      - 'Medir o que foi atendido a tempo'
+      - 'Duas fontes que não falam do padrão retiradas'
+  - id: backpressure
+    estado: publicado
+    fontes_relidas:
+      - { id: reactive_manifesto, data: 2027-01-01 }
+      - { id: aws_load_shedding, data: 2027-01-01 }
+      - { id: azure_pubsub, data: 2027-01-01 }
+      - { id: reactive_glossario, data: 2027-01-01 }
+    correcoes:
+      - 'O que fazer quando a fila enche, com quatro opções'
+      - 'Fila sem limite só adia a queda'
+      - 'Fonte trocada por uma que trata do assunto'
+      - 'O exemplo com código virou um exemplo de arquivo'
+  - id: failover
+    estado: publicado
+    fontes_relidas:
+      - { id: ms_circuit_breaker, data: 2027-01-01 }
+      - { id: aws_failover, data: 2027-01-01 }
+      - { id: aws_estrategias_dr, data: 2027-01-01 }
+    correcoes:
+      - 'Quatro níveis de reserva, com custo e tempo'
+      - 'Oscilação, volta cedo demais e perda do que não foi copiado'
+      - 'Página específica sobre o assunto no lugar de duas fontes genéricas'
+  - id: dead_letter_queue
+    estado: publicado
+    fontes_relidas:
+      - { id: eip_dlq, data: 2027-01-01 }
+      - { id: azure_competing_consumers, data: 2027-01-01 }
+    correcoes:
+      - 'Passo a passo para tratar a mensagem parada'
+      - 'A nota prometia "nenhuma mensagem perdida"; a fila de falhas também tem prazo'
+      - 'Exemplo sem nome de produto'
+  - id: competing_consumers
+    estado: publicado
+    fontes_relidas:
+      - { id: azure_competing_consumers, data: 2027-01-01 }
+    correcoes:
+      - 'Mensagem pode ser processada duas vezes, com o motivo'
+      - 'Diferença para Publish-Subscribe e como juntar os dois'
+  - id: publish_subscribe
+    estado: publicado
+    fontes_relidas:
+      - { id: azure_pubsub, data: 2027-01-01 }
+      - { id: fowler_event_driven, data: 2027-01-01 }
+    correcoes:
+      - 'Garantias de entrega comparadas'
+      - 'Aviso não é ordem'
+      - 'Controle de quem publica e quem assina'
+  - id: claim_check
+    estado: publicado
+    fontes_relidas:
+      - { id: azure_claim_check, data: 2027-01-01 }
+    correcoes:
+      - 'Ordem entre guardar e avisar'
+      - 'Não pôr credencial na mensagem'
+      - 'Uso para dado sensível'
+      - 'Exemplo sem nome de produto'
+  - id: event_carried_state_transfer
+    estado: publicado
+    fontes_relidas:
+      - { id: fowler_event_driven, data: 2027-01-01 }
+    correcoes:
+      - 'Comparação com o evento que só avisa'
+      - 'Versão no evento, carga inicial e exclusão'
+      - 'Fonte genérica retirada'
+  - id: inbox_idempotent_consumer
+    estado: publicado
+    fontes_relidas:
+      - { id: ms_idempotent_consumer, data: 2027-01-01 }
+    correcoes:
+      - 'Gravar com valor único em vez de consultar antes'
+      - 'Efeito fora do banco não cabe na transação'
+      - 'Diferença entre operação já segura e operação que precisa da anotação'
+  - id: saga_coreografada
+    estado: publicado
+    fontes_relidas:
+      - { id: ms_saga, data: 2027-01-01 }
+      - { id: azure_saga, data: 2027-01-01 }
+      - { id: fowler_event_driven, data: 2027-01-01 }
+    correcoes:
+      - 'O desfazer agora aparece no fluxo'
+      - 'Pergunta que ajuda a escolher entre as duas sagas'
+      - 'Como notar uma saga parada'
+  - id: leader_election
+    estado: publicado
+    fontes_relidas:
+      - { id: azure_leader_election, data: 2027-01-01 }
+    correcoes:
+      - 'Duas cópias podem se achar líderes, e como o recurso se protege'
+      - 'Alternativas mais simples antes de adotar'
+      - 'Nomes de produto retirados'
+      - 'Fontes genéricas retiradas'
+  - id: sharding
+    estado: publicado
+    fontes_relidas:
+      - { id: azure_sharding, data: 2027-01-01 }
+    correcoes:
+      - 'O que tentar antes de dividir'
+      - 'Critérios para a chave e quatro formas de divisão comparadas'
+      - 'Resto da divisão move quase tudo ao crescer'
+      - 'Fontes genéricas retiradas'

@@ -18,14 +18,7 @@ quando_usar:
 quando_evitar:
   - Comunicação ponto a ponto que exige resposta imediata
   - Fluxos com ordem estrita global sem partições adequadas
-status: rascunho
-fontes:
-  - id: azure_pubsub
-    tipo: artigo
-    titulo: Publisher-Subscriber pattern (Azure Architecture Center)
-    link: https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber
-    status_revisao: revisada
-    proxima_revisao: 2027-11-22
+status: publicado
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
 familia: distribuido-arquitetura
@@ -60,12 +53,48 @@ casosDeUso:
 variacoes:
   - arq-mensageria
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 ---
 # Publish-Subscribe
 <!-- padrao:gen -->
+
+## A ideia
+Quem publica avisa um canal, e não cada interessado. Quem quer saber assina o canal e recebe a sua cópia.
+
+```mermaid
+flowchart TD
+  P["Pedidos publica: pedido pago"]:::base --> T["Canal: pedidos pagos"]:::foco
+  T --> A["E-mail envia o recibo"]:::bom
+  T --> B["Estoque separa o produto"]:::bom
+  T --> C["Faturamento emite a nota"]:::bom
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+```
+
+Pedidos não conhece nenhum dos três. Um quarto interessado assina o canal, e Pedidos não muda.
+
+## Erros comuns
+- Usar aviso quando queria dar uma ordem. Se você precisa que **um** serviço faça algo e responda, chame-o direto.
+- Mudar o formato da mensagem sem combinar. Acrescente campos opcionais; para mudança que quebra, crie uma versão nova.
+- Contar com a ordem ou com entrega única. Nenhuma das duas é garantida por padrão.
+- Não saber quem assina. Mantenha uma lista de assinantes por canal.
+
+## Entrega
+| Garantia | O que pode acontecer |
+|---|---|
+| No máximo uma vez | Perder mensagem |
+| Ao menos uma vez | Receber repetida. É a mais comum |
+| Exatamente uma vez | Mais lenta, e depende da mensageria |
+
+## Para quem já tem experiência
+- Mande um identificador de correlação em toda mensagem. Sem ele, não há como seguir o caminho de ponta a ponta.
+- Canal amplo faz o assinante filtrar; canal estreito multiplica canais. Escolha de propósito.
+- Controle quem publica e quem assina cada canal. Mensagem falsa faz tanto estrago quanto leitura indevida.
+- Ao gravar e publicar na mesma operação, use [[transactional_outbox|Transactional Outbox]].
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]

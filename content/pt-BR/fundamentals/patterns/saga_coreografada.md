@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Fluxos longos com muitas ramificações, em que o caminho fica difícil de seguir
   - Processos que exigem auditoria centralizada do estado
-status: rascunho
+status: publicado
 categorias:
   - "[[mensageria_streaming|Mensageria e streaming]]"
   - "[[system_design_arquitetura|System design e arquitetura]]"
@@ -52,12 +52,44 @@ casosDeUso:
 variacoes:
   - arq-mensageria
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 ---
 # SAGA Coreografada
 <!-- padrao:gen -->
+
+## A ideia
+Ninguém manda. Cada serviço faz a sua parte quando ouve o aviso do anterior, como dançarinos que conhecem a coreografia.
+
+```mermaid
+flowchart TD
+  A["Pedidos cria o pedido pendente"]:::base -- "pedido criado" --> B["Estoque reserva"]:::base
+  B -- "estoque reservado" --> C["Pagamentos cobra"]:::foco
+  C -- "pagamento aprovado" --> D["Pedidos confirma"]:::bom
+  C -. "pagamento recusado" .-> X["Estoque libera a reserva e Pedidos cancela"]:::ruim
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
+```
+
+O desfazer também é aviso. Estoque e Pedidos ouvem "pagamento recusado", e cada um desfaz a sua parte.
+
+## Erros comuns
+- Não desenhar o fluxo em lugar nenhum. Ele fica espalhado no código de vários serviços, e só aparece observando o sistema no ar.
+- Crescer sem parar. Quando cada serviço precisa ouvir quase todos, passe para a [[saga_orquestrada|SAGA Orquestrada]].
+- Serviços que esperam um pelo outro em círculo.
+- Gravar e publicar em separado. Use [[transactional_outbox|Transactional Outbox]].
+
+## Coreografada ou orquestrada?
+Comece por uma pergunta: **alguém vai querer saber em que passo está este pedido?** Se sim, a orquestrada já responde. Se o processo tem dois ou três passos e quase não muda, a coreografada é mais simples.
+
+## Para quem já tem experiência
+- Um identificador que acompanha o pedido em todos os avisos é obrigatório. Monte com ele uma visão do andamento.
+- Detecte o que parou: se o próximo aviso não chega no prazo, alguém precisa saber.
+- Outras operações enxergam o estado intermediário. Use "pendente" e releia antes de gravar.
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]
