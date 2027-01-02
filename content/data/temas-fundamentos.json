@@ -1178,15 +1178,15 @@
       },
       "comece": [
         "acessibilidade_e_i18n",
-        "tec_teste_de_usabilidade",
-        "tec_entrevista_com_usuario"
+        "teclado_e_foco",
+        "tec_teste_de_usabilidade"
       ],
       "grupos": [
         {
           "id": "acessibilidade",
           "nome": {
-            "pt-BR": "Acessibilidade",
-            "en": "Accessibility"
+            "pt-BR": "Acessibilidade e idiomas",
+            "en": "Accessibility and languages"
           },
           "seletores": [
             {
