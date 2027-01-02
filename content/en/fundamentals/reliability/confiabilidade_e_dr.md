@@ -1,7 +1,7 @@
 ---
 id: confiabilidade_e_dr
 tipo: abordagem
-source_hash: 366244c2ba7c25c291bf45cd76c655bc8b61fc11bb983faf82fc7f320c28dcb0
+source_hash: 4ce570830b0ce49b4c515258a26fe9bca5ca6b03ead9306fc33c30926b1b4a0a
 nome: Reliability and disaster recovery
 descricao: Set the service level, prepare for failure and prove that the system comes back within the accepted time and data loss.
 exemplo: A service with a 99.9% objective keeps an error margin, rehearses losing a region and measures the real time to return.
@@ -14,7 +14,23 @@ quando_evitar:
   - To justify expensive redundancy in a low-impact internal service
 ---
 # Reliability and disaster recovery
-Reliability is the probability that the service does what it promised over a period. Disaster recovery is the ability to come back after a large loss, with acceptable time and data.
+
+## The idea
+Two questions before any technology: **how long** can we be down? **How much of what was written** can we lose?
+
+```mermaid
+flowchart TD
+  C["Last copy: 2 am"]:::base -- "RPO: what is lost" --> F["Failure: 5 am"]:::ruim
+  F -- "RTO: how long it takes" --> V["Back: 6 am"]:::bom
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
+```
+
+In this example, three hours of writes are lost and the service is back in one hour. If that is not good enough, copy more often or prepare a faster way back. Both cost more.
+
+**Reliability** is doing what was promised day to day. **Disaster recovery** is coming back after a large loss.
 
 ## Service level
 - SLI is the observed measure; SLO is the target; SLA is the commitment with a consequence.
@@ -52,5 +68,15 @@ Reliability is the probability that the service does what it promised over a per
 - A service without resource limits and without degradation.
 - An alert nobody knows how to act on.
 - A single dependency for authentication, database or network.
+
+## For experienced readers
+- 99.9% over 30 days is about 43 minutes down. State the target in minutes, and the conversation changes.
+- No target above your worst mandatory dependency holds up.
+- Measure the RTO in a rehearsal, with the team that would be on call. The number in the plan is usually optimistic.
+- Automatic failover also makes mistakes: a false alarm takes down what was healthy. Choose with care what is automatic.
+- Rehearse the **way back** to the original place too.
+
+## Next step
+Having a problem right now? Open [[incidente|Incident]].
 
 Related: [[consistencia_e_consenso|Consistency and consensus]], [[teoria_de_testes|Testing theory]] and [[plataforma_e_devex|Platform and developer experience]].

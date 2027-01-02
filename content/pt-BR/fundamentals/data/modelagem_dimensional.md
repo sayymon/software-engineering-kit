@@ -13,17 +13,33 @@ quando_usar:
 quando_evitar:
   - "Banco que atende o sistema no dia a dia, com muitas gravações pequenas"
   - "Análise única, que ninguém vai repetir"
-status: rascunho
+status: publicado
 fonte_ids:
   - kimball_modelagem_dimensional
-dataVerificacao: 2026-12-29
+dataVerificacao: 2027-01-02
 tags:
   - fundamentos
   - dados
   - modelagem
 ---
 # Modelagem dimensional
-A pergunta que abre tudo é: o que uma linha representa? Essa resposta se chama grão, e vem antes de qualquer coluna.
+
+## A ideia
+Uma nota fiscal tem o que foi vendido e, em volta, quem comprou, onde e quando. Aqui é igual: **uma tabela com os números no centro** e, em volta, **as descrições** para filtrar.
+
+```mermaid
+flowchart TD
+  F["Fato: um item vendido"]:::foco
+  P["Produto"]:::base --- F
+  L["Loja"]:::base --- F
+  F --- D["Data"]:::base
+  F --- C["Cliente"]:::base
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+```
+
+A pergunta que abre tudo é: **o que uma linha representa?** Essa resposta se chama grão, e vem antes de qualquer coluna.
 
 ## Na ordem
 1. **Processo:** o que você quer medir, como venda ou entrega.
@@ -57,5 +73,14 @@ O tipo 1 muda totais já publicados. Avise quem usa.
 - [ ] Todo número da tabela vale para esse grão?
 - [ ] As dimensões comuns têm os mesmos valores em todos os fatos?
 - [ ] Cada coluna que muda tem um tipo escolhido?
+
+## Para quem já tem experiência
+- Guarde o fato no menor grão que a origem oferece. Somar depois é fácil; separar, não.
+- Percentual não se soma. Guarde o numerador e o denominador, e calcule na consulta.
+- Saldo e estoque somam entre lojas, mas não entre dias. Escreva isso na descrição da coluna.
+- Cliente que ainda não chegou na carga ganha uma linha provisória, em vez de a venda sumir do total.
+
+## Próximo passo
+Os números precisam bater entre áreas? Combine as definições num [[contratos_de_dados_e_lakehouse|contrato de dados]].
 
 Relacionado: [[contratos_de_dados_e_lakehouse|Contratos de dados e lakehouse]] e [[observabilidade_de_dados|Observabilidade de dados]].

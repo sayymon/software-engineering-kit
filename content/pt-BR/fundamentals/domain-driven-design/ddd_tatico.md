@@ -11,24 +11,48 @@ quando_usar:
 quando_evitar:
   - CRUD simples em que o modelo anêmico resolve
   - Time sem acesso a especialista de domínio para validar o vocabulário
-status: rascunho
+status: publicado
 fonte_ids:
-  - evans_ddd
+  - fowler_classificacao_de_evans
+  - fowler_agregado
 fontes:
-  - id: evans_ddd
-    tipo: livro
-    titulo: Domain-Driven Design, Tackling Complexity in the Heart of Software
-    link: https://www.domainlanguage.com/ddd/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-dataVerificacao: 2026-12-02
+  - id: fowler_classificacao_de_evans
+    tipo: artigo
+    titulo: "Evans Classification (Martin Fowler)"
+    link: https://martinfowler.com/bliki/EvansClassification.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+  - id: fowler_agregado
+    tipo: artigo
+    titulo: "DDD Aggregate (Martin Fowler)"
+    link: https://martinfowler.com/bliki/DDD_Aggregate.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+dataVerificacao: 2027-01-02
 tags:
   - fundamentos
   - arquitetura
   - dominio
 ---
 # DDD tático
-[[ddd_estrategico|DDD estratégico]] decide fronteiras e linguagem; DDD tático decide como representar a regra dentro de uma fronteira. O objetivo é deixar a regra explícita, proteger invariantes e reduzir o acoplamento com banco e framework.
+
+## A ideia
+O pedido é uma caixa lacrada com **uma tampa só**. Para mexer no que está dentro, você fala com a tampa, e ela recusa o que quebraria a regra.
+
+```mermaid
+flowchart TD
+  Q["Quero pôr mais um item"]:::base --> P["Pedido confere: já foi pago?"]:::foco
+  P -- "não" --> I["Inclui e refaz o total"]:::bom
+  P -- "sim" --> R["Recusa"]:::ruim
+  P -. "só guarda o número" .-> G["Pagamento é outra caixa"]:::base
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
+```
+
+Essa caixa se chama **agregado**. O objetivo do DDD tático é pôr a regra do negócio num lugar só, longe do banco e da tela.
 
 ## Blocos
 - Entidade: tem identidade e ciclo de vida; dois objetos com os mesmos atributos podem ser diferentes.
@@ -63,5 +87,15 @@ tags:
 - Evento com entidade inteira serializada.
 - Serviço de domínio que só orquestra infraestrutura.
 - Vocabulário diferente para o mesmo conceito em times que precisam conversar.
+
+## Para quem já tem experiência
+- Desenhe o agregado pela regra que precisa valer **na mesma hora**, e não pelo que aparece junto na tela.
+- Na dúvida, menor. Agregado grande faz duas pessoas disputarem o mesmo registro sem motivo.
+- Objeto de valor é o bloco mais barato e menos usado. Dinheiro, período e e-mail merecem um.
+- Repositório para tudo é exagero. Consulta de relatório pode ir direto ao banco.
+- Os blocos sem a linguagem do negócio são só pastas com nomes novos.
+
+## Próximo passo
+As fronteiras já estão claras? Se não, comece por [[ddd_estrategico|DDD estratégico]].
 
 Relacionado: [[monolito_modular|Monolito modular]], [[microservices|Microsserviços]], [[arquitetura_hexagonal|Arquitetura hexagonal]] e [[clean_architecture|Arquitetura limpa]].

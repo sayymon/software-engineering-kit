@@ -11,35 +11,52 @@ quando_usar:
 quando_evitar:
   - Sistema pequeno em que a duplicação de infraestrutura custa mais que o risco
   - Sem roteamento e operação capazes de mover cliente entre células
-status: rascunho
+status: publicado
 fonte_ids:
-  - cell_based
-  - shuffle_sharding
+  - aws_celulas
+  - aws_shuffle_sharding
 fontes:
-  - id: cell_based
+  - id: aws_celulas
     tipo: artigo
-    titulo: Cell-based Architecture
-    link: https://aws.amazon.com/solutions/guidance/cell-based-architecture-on-aws/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-  - id: shuffle_sharding
+    titulo: "What is a cell-based architecture? (AWS Well-Architected)"
+    link: https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+  - id: aws_shuffle_sharding
     tipo: artigo
-    titulo: Workload Isolation Using Shuffle Sharding
-    link: https://aws.amazon.com/builders-library/workload-isolation-using-shuffle-sharding/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-dataVerificacao: 2026-12-02
+    titulo: "Workload isolation using shuffle sharding (AWS)"
+    link: https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+dataVerificacao: 2027-01-02
 tags:
   - fundamentos
   - distribuidos
   - arquitetura
 ---
 # Arquitetura baseada em células
-Célula é uma unidade de implantação com cota, dado e falha próprios. O sistema é a soma de células independentes, e o roteamento decide qual célula atende cada requisição ou tenant.
+
+## A ideia
+Um navio tem paredes que dividem o casco. Se um lado fura, só aquele compartimento enche. Aqui, o sistema é dividido em **cópias pequenas e completas**, e cada cliente vive em uma delas.
+
+```mermaid
+flowchart TD
+  P["Pedidos de todos os clientes"]:::base --> R["Roteador: de quem é?"]:::foco
+  R --> A["Célula 1"]:::bom
+  R --> B["Célula 2, com falha"]:::ruim
+  R --> C["Célula 3"]:::bom
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
+```
+
+Com dez células iguais, a falha de uma atinge cerca de um em cada dez clientes, e os outros nem percebem. Cada célula tem a própria capacidade, o próprio dado e a própria falha.
 
 ## Desenho
 - Cada célula tem capacidade limitada e conhecida.
-- Roteamento por tenant, região, conta ou chave estável.
+- Roteamento por cliente, região, conta ou chave estável.
 - Célula não depende de outra célula para atender.
 - Falha de uma célula não consome recurso das demais.
 - Implantação pode ser gradual por célula.
@@ -50,7 +67,7 @@ Célula é uma unidade de implantação com cota, dado e falha próprios. O sist
 - [[rate_limiting|Rate limiting]] e cota protegem a vizinhança.
 - [[multi_tenancy|Multi-tenancy]] define o que é compartilhado e o que é dedicado.
 - Cliente grande pode ter célula dedicada.
-- Shuffle sharding reduz a chance de dois clientes problemáticos caírem na mesma célula.
+- Sorteio de combinações (shuffle sharding) reduz a chance de dois clientes dividirem exatamente os mesmos recursos.
 
 ## Operação
 - Mover cliente entre células exige idempotência e janela.
@@ -71,5 +88,14 @@ Célula é uma unidade de implantação com cota, dado e falha próprios. O sist
 - Roteamento sem mapa e sem teste de migração.
 - Painel só com número agregado.
 - Implantação que troca todas as células de uma vez.
+
+## Para quem já tem experiência
+- O roteador é a parte que todos dividem. Faça dele o pedaço mais simples do sistema, e quase sem mudança.
+- Publique uma célula por vez e espere. É aí que a divisão mais paga o custo.
+- Defina o tamanho máximo de uma célula com teste de carga. Cresceu, crie outra, e não aumente a mesma.
+- Espalhar cada cliente por um par diferente de máquinas reduz muito a chance de dois clientes dividirem exatamente o mesmo destino.
+
+## Próximo passo
+Não precisa de células ainda? Comece isolando recursos com [[bulkhead|Bulkhead]].
 
 Relacionado: [[multi_tenancy|Multi-tenancy]], [[bulkhead|Bulkhead]], [[sharding|Sharding]] e [[confiabilidade_e_dr|Confiabilidade e recuperação de desastre]].

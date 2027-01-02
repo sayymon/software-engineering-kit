@@ -15,31 +15,54 @@ quando_usar:
 quando_evitar:
   - Como promessa de disponibilidade sem medir e sem orçamento
   - Para justificar redundância cara em serviço interno de baixo impacto
-status: rascunho
+status: publicado
 fonte_ids:
-  - google_sre
   - nist_800_34
+  - sre_book_slo
+  - aws_recuperacao_de_desastre
 fontes:
-  - id: google_sre
-    tipo: livro
-    titulo: Site Reliability Engineering
-    link: https://sre.google/sre-book/table-of-contents/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
   - id: nist_800_34
     tipo: artigo
     titulo: NIST Special Publication 800-34, Contingency Planning Guide
     link: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-dataVerificacao: 2026-12-02
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+  - id: sre_book_slo
+    tipo: artigo
+    titulo: "Service Level Objectives (Google SRE Book)"
+    link: https://sre.google/sre-book/service-level-objectives/
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+  - id: aws_recuperacao_de_desastre
+    tipo: artigo
+    titulo: "Disaster recovery options in the cloud (AWS)"
+    link: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+dataVerificacao: 2027-01-02
 tags:
   - fundamentos
   - confiabilidade
   - sre
 ---
 # Confiabilidade e recuperação de desastre
-Confiabilidade é a probabilidade de o serviço cumprir o que prometeu em um período. Recuperação de desastre é a capacidade de voltar após uma perda grande, com tempo e dado aceitáveis.
+
+## A ideia
+Duas perguntas antes de qualquer tecnologia: **quanto tempo** podemos ficar fora do ar? **Quanto do que foi gravado** podemos perder?
+
+```mermaid
+flowchart TD
+  C["Última cópia: 2h"]:::base -- "RPO: o que se perde" --> F["Falha: 5h"]:::ruim
+  F -- "RTO: quanto demora" --> V["De volta: 6h"]:::bom
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
+```
+
+Neste exemplo, perdem-se três horas de gravação, e o serviço volta em uma hora. Se isso não serve, copie mais vezes ou prepare uma volta mais rápida. Os dois custam mais.
+
+**Confiabilidade** é cumprir o que foi prometido no dia a dia. **Recuperação de desastre** é voltar depois de uma perda grande.
 
 ## Nível de serviço
 - SLI é a medida observada; SLO é a meta; SLA é o compromisso com consequência.
@@ -77,5 +100,15 @@ Confiabilidade é a probabilidade de o serviço cumprir o que prometeu em um per
 - Serviço sem limite de recurso e sem degradação.
 - Alerta que ninguém sabe o que fazer.
 - Dependência única para autenticação, banco ou rede.
+
+## Para quem já tem experiência
+- 99,9% em 30 dias são cerca de 43 minutos fora. Diga a meta em minutos, e a conversa muda.
+- Nenhuma meta acima da sua pior dependência obrigatória se sustenta.
+- Meça o RTO num ensaio, com a equipe que estaria de plantão. O número do plano costuma ser otimista.
+- Passar sozinho para a cópia também erra: um alarme falso derruba quem estava bem. Decida com cuidado o que é automático.
+- Ensaie também a **volta** para o lugar original.
+
+## Próximo passo
+Está com um problema agora? Abra [[incidente|Incidente]].
 
 Relacionado: [[consistencia_e_consenso|Consistência e consenso]], [[teoria_de_testes|Teoria de testes]] e [[plataforma_e_devex|Plataforma e experiência de desenvolvimento]].

@@ -11,7 +11,7 @@ quando_usar:
 quando_evitar:
   - "Produto pequeno, com um time e um vocabulário só"
   - "Domínio ainda desconhecido, em que a fronteira vai mudar toda semana"
-status: rascunho
+status: publicado
 fonte_ids:
   - fowler_bounded_context
   - ms_subdominio
@@ -23,32 +23,49 @@ fontes:
     titulo: "Bounded Context (Martin Fowler)"
     link: https://martinfowler.com/bliki/BoundedContext.html
     status_revisao: revisada
-    proxima_revisao: 2027-12-29
+    proxima_revisao: 2028-01-02
   - id: ms_subdominio
     tipo: artigo
     titulo: "Pattern: Decompose by subdomain (microservices.io)"
     link: https://microservices.io/patterns/decomposition/decompose-by-subdomain.html
     status_revisao: revisada
-    proxima_revisao: 2027-12-29
+    proxima_revisao: 2028-01-02
   - id: azure_analise_de_dominio
     tipo: artigo
     titulo: "Domain analysis for microservices (Azure Architecture Center)"
     link: https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis
     status_revisao: revisada
-    proxima_revisao: 2027-12-29
+    proxima_revisao: 2028-01-02
   - id: ddd_crew_mapa
     tipo: guia
     titulo: "Context Mapping (ddd-crew)"
     link: https://github.com/ddd-crew/context-mapping
     status_revisao: revisada
-    proxima_revisao: 2027-12-29
-dataVerificacao: 2026-12-29
+    proxima_revisao: 2028-01-02
+dataVerificacao: 2027-01-02
 tags:
   - fundamentos
   - arquitetura
   - dominio
 ---
 # DDD estratégico
+
+## A ideia
+Na mesma loja, "cliente" quer dizer coisas diferentes: para Vendas, é quem compra; para Suporte, é quem abriu chamado. Em vez de brigar por uma definição só, **desenhe a fronteira** e deixe cada lado com a sua.
+
+```mermaid
+flowchart TD
+  N["O negócio inteiro"]:::base --> A["Núcleo: o que só você faz bem"]:::bom
+  N --> S["Suporte: necessário, sem diferenciar"]:::base
+  N --> G["Genérico: igual em todo lugar"]:::base
+  A --> A2["Construa, com o melhor time"]:::bom
+  S --> S2["Faça simples"]:::base
+  G --> G2["Assine ou compre"]:::base
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+```
+
 O DDD estratégico decide fronteiras, linguagem e investimento. O [[ddd_tatico|DDD tático]] decide como escrever a regra dentro de cada fronteira.
 
 ## Tipos de subdomínio
@@ -83,3 +100,13 @@ Mostra os contextos, quem é dono de cada um e que tipo de relação existe entr
 - O mapa mostra só sistemas, sem dono nem tipo de relação.
 - A fronteira segue o organograma ou as tabelas do banco, e não a linguagem.
 - Tudo foi classificado como núcleo.
+
+## Para quem já tem experiência
+- Ache a fronteira ouvindo. Onde a mesma palavra muda de sentido, ou onde as pessoas precisam "traduzir", há uma.
+- Poucos domínios são núcleo de verdade. Se tudo é, ninguém escolheu.
+- O mapa descreve relações de **poder** entre times. Um fornecedor que não ouve ninguém é fato, e pede camada de tradução.
+- Contexto não é sinônimo de serviço. Vários podem viver bem num sistema só.
+- Refaça o mapa quando os times mudam. Ele envelhece com o organograma.
+
+## Próximo passo
+Achou uma fronteira? Veja como tratá-la em [[bounded_context|Contexto delimitado]].

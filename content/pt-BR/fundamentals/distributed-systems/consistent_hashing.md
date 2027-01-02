@@ -11,25 +11,41 @@ quando_usar:
 quando_evitar:
   - Poucos nós e carga pequena
   - Quando a distribuição precisa ser perfeitamente uniforme e simples
-status: rascunho
+status: publicado
 fonte_ids:
-  - karger_1997
-  - ddia
+  - wiki_consistent_hashing
 fontes:
-  - id: karger_1997
+  - id: wiki_consistent_hashing
     tipo: artigo
-    titulo: Consistent Hashing and Random Trees
-    link: https://doi.org/10.1145/258533.258660
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-dataVerificacao: 2026-12-02
+    titulo: "Consistent hashing (Wikipedia)"
+    link: https://en.wikipedia.org/wiki/Consistent_hashing
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+dataVerificacao: 2027-01-02
 tags:
   - fundamentos
   - distribuidos
   - sharding
 ---
 # Consistent hashing
-Hash comum muda o mapa inteiro quando o número de nós muda. Consistent hashing coloca nós e chaves no mesmo anel e cada chave pertence ao próximo nó no sentido do anel.
+
+## A ideia
+Imagine uma mesa redonda com garçons em volta. Cada cliente é atendido pelo **próximo garçom à direita**. Se um sai, só os clientes dele mudam de garçom.
+
+```mermaid
+flowchart TD
+  C["Um servidor saiu. O que muda de lugar?"]:::foco --> S["Conta simples: resto da divisão"]:::base
+  C --> A["Anel: próximo servidor à frente"]:::base
+  S --> X["Quase todas as chaves"]:::ruim
+  A --> B["Só as chaves do servidor que saiu"]:::bom
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
+```
+
+Servidores e chaves ficam no mesmo círculo, e cada chave pertence ao próximo servidor no sentido do anel.
 
 ## Como funciona
 - Nó e chave recebem um valor de hash no mesmo espaço.
@@ -62,5 +78,14 @@ Hash comum muda o mapa inteiro quando o número de nós muda. Consistent hashing
 - Mapa diferente entre clientes.
 - Rebalanceamento sem aquecimento e sem limite de taxa.
 - Replicação que não segue a ordem do anel.
+
+## Para quem já tem experiência
+- De quatro para três servidores, a conta simples move cerca de três quartos das chaves. O anel move cerca de um quarto.
+- Sem nós virtuais, tudo o que era do servidor que saiu cai em cima de **um** vizinho, que pode cair também.
+- Chave muito acessada pede outra solução: cópia em mais de um servidor ou cache perto de quem lê.
+- Muitos sistemas preferem um número fixo de partições com um mapa explícito. É mais fácil de enxergar e de mover aos poucos.
+
+## Próximo passo
+Vai dividir um banco? Leia antes [[sharding|Sharding]].
 
 Relacionado: [[sharding|Sharding]], [[cache_aside|Cache aside]], [[multi_tenancy|Multi-tenancy]] e [[leader_election|Leader election]].

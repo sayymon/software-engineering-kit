@@ -11,25 +11,47 @@ quando_usar:
 quando_evitar:
   - Como detalhe interno sem impacto na carga real
   - Para justificar troca de banco sem medir o padrão de acesso
-status: rascunho
+status: publicado
 fonte_ids:
-  - ddia
   - lsm_paper
+  - rocksdb_visao_geral
 fontes:
   - id: lsm_paper
     tipo: artigo
     titulo: The Log-Structured Merge-Tree
     link: https://www.cs.umb.edu/~poneil/lsmtree.pdf
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-dataVerificacao: 2026-12-02
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+  - id: rocksdb_visao_geral
+    tipo: artigo
+    titulo: "RocksDB Overview"
+    link: https://github.com/facebook/rocksdb/wiki/RocksDB-Overview
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+dataVerificacao: 2027-01-02
 tags:
   - fundamentos
   - banco-de-dados
   - armazenamento
 ---
 # Motores de armazenamento
-O motor define como o dado é gravado, encontrado e recuperado. A mesma consulta pode ser barata em um modelo e caríssima em outro, mesmo com o mesmo volume.
+
+## A ideia
+Você pode guardar cada papel **já na pasta certa** ou jogar tudo numa bandeja e **arquivar depois**. O primeiro jeito é rápido para achar. O segundo é rápido para guardar.
+
+```mermaid
+flowchart TD
+  G["Guardar um dado"]:::base --> A["Árvore: põe logo no lugar certo"]:::foco
+  G --> B["Log: anota no fim e organiza depois"]:::foco
+  A --> A2["Ler é rápido, gravar custa mais"]:::bom
+  B --> B2["Gravar é rápido, ler custa mais"]:::bom
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+```
+
+O motor de armazenamento é essa escolha, feita por dentro do banco. Ela explica por que a mesma consulta é barata em um e cara em outro.
 
 ## Estruturas
 - [[b_tree|B-tree]] mantém página ordenada e favorece busca por faixa e leitura pontual.
@@ -67,5 +89,15 @@ O motor define como o dado é gravado, encontrado e recuperado. A mesma consulta
 - Compactação atrasada consumindo disco e latência.
 - Cache tratado como fonte da verdade.
 - Backup no mesmo domínio de falha do dado.
+
+## Para quem já tem experiência
+- Você escolhe o que sacrificar entre leitura, escrita e espaço. Melhorar dois costuma piorar o terceiro.
+- Compactação é dívida com hora marcada. Se ela não acompanha a escrita, a leitura piora e o disco enche.
+- Cada índice é mais uma escrita. Liste os que nenhuma consulta usou no último mês.
+- Teste com mais dado do que cabe na memória. Abaixo disso, quase todo motor parece ótimo.
+- Confirme o que "gravado" quer dizer na configuração em uso: na memória, no disco ou em outra máquina.
+
+## Próximo passo
+Está escolhendo índices? Veja [[modelagem_indices_e_transacoes|Modelagem, índices e transações]].
 
 Relacionado: [[modelagem_indices_e_transacoes|Modelagem, índices e transações]], [[consistencia_e_consenso|Consistência e consenso]] e [[analise_de_complexidade|Análise de complexidade]].
