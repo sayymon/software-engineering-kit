@@ -1,0 +1,195 @@
+# Conceitos de produto e de processo: as palavras que o próprio kit usa. Da norma BPMN foi relida a página de apresentação, e não a especificação.
+lote: 9
+nome: produto-e-processo
+data: 2027-01-02
+papel: tech_lead
+itens:
+  - id: backlog
+    estado: publicado
+    fontes_relidas:
+      - { id: aa_backlog, data: 2027-01-02 }
+      - { id: scrum_guide, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+  - id: bug_incidente_ou_melhoria
+    estado: publicado
+    fontes_relidas:
+      - { id: sre_managing_incidents, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+      - 'A tabela de quatro colunas virou lista, para caber no celular'
+      - 'Fonte acrescentada sobre quando declarar um incidente; a nota não tinha nenhuma'
+  - id: ciclo_de_vida_da_feature
+    estado: publicado
+    fontes_relidas:
+      - { id: svpg_descoberta_e_entrega, data: 2027-01-02 }
+      - { id: gov_retirar_servico, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+      - 'Fonte sobre a retirada acrescentada: a anterior só falava de descobrir e entregar'
+  - id: descoberta_continua
+    estado: publicado
+    fontes_relidas:
+      - { id: producttalk_descoberta, data: 2027-01-02 }
+      - { id: producttalk_arvore, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+  - id: descoberta_e_entrega
+    estado: publicado
+    fontes_relidas:
+      - { id: svpg_descoberta_e_entrega, data: 2027-01-02 }
+      - { id: svpg_duas_trilhas, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+      - 'Fonte sobre as duas trilhas em paralelo acrescentada'
+      - 'Exemplo sem gênero nos papéis'
+  - id: hipotese_de_produto
+    estado: publicado
+    fontes_relidas:
+      - { id: producttalk_descoberta, data: 2027-01-02 }
+      - { id: nng_teste_ab, data: 2027-01-02 }
+      - { id: svpg_quatro_riscos, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+      - 'Fontes sobre riscos de produto e sobre experimento acrescentadas'
+  - id: metrica_norte_e_guardrail
+    estado: publicado
+    fontes_relidas:
+      - { id: nng_teste_ab, data: 2027-01-02 }
+      - { id: amplitude_metrica_norte, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+      - 'A fonte era a página de divulgação de um livro, sem falar do assunto: trocada por duas específicas'
+  - id: metricas_de_produto
+    estado: publicado
+    fontes_relidas:
+      - { id: nng_teste_ab, data: 2027-01-02 }
+      - { id: gov_metricas, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+      - 'As duas fontes eram páginas de divulgação de livros: trocadas por um guia público de métricas e um de experimento'
+      - 'Termos em inglês trocados por palavras comuns'
+  - id: mvp
+    estado: publicado
+    fontes_relidas:
+      - { id: aa_mvp, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+  - id: priorizacao_de_produto
+    estado: publicado
+    fontes_relidas:
+      - { id: nng_priorizacao, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+      - 'A fonte falava de tipos de time, e não de priorização: trocada por uma sobre os métodos'
+  - id: resultado_e_entrega
+    estado: publicado
+    fontes_relidas:
+      - { id: svpg_times_de_produto, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+  - id: roadmap_por_resultado
+    estado: publicado
+    fontes_relidas:
+      - { id: svpg_alternativa_ao_roadmap, data: 2027-01-02 }
+      - { id: gov_roadmap, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+      - 'A fonte falava de tipos de time: trocada por duas sobre roadmap'
+  - id: artefato_de_trabalho
+    estado: publicado
+    fontes_relidas:
+      - { id: nist_artifact, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+  - id: decisao_do_fluxo
+    estado: publicado
+    fontes_relidas:
+      - { id: omg_bpmn, data: 2027-01-02 }
+      - { id: bpmn_primer, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+  - id: demanda_de_trabalho
+    estado: publicado
+    fontes_relidas:
+      - { id: aa_backlog, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+  - id: matriz_raci
+    estado: publicado
+    fontes_relidas:
+      - { id: raci_chart, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+  - id: modelagem_de_processo
+    estado: publicado
+    fontes_relidas:
+      - { id: omg_bpmn, data: 2027-01-02 }
+      - { id: bpmn_primer, data: 2027-01-02 }
+      - { id: camunda_modelos_legiveis, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+      - 'Fonte sobre diagramas legíveis acrescentada'
+  - id: papel_no_time
+    estado: publicado
+    fontes_relidas:
+      - { id: nist_role, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+  - id: playbook
+    estado: publicado
+    fontes_relidas:
+      - { id: sre_introducao, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+  - id: raia
+    estado: publicado
+    fontes_relidas:
+      - { id: omg_bpmn, data: 2027-01-02 }
+      - { id: camunda_modelos_legiveis, data: 2027-01-02 }
+      - { id: camunda_raias, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+      - 'As fontes anteriores não explicavam raia: acrescentada uma que explica'
+      - 'O diagrama mostra as trocas de mãos'
+  - id: requisito
+    estado: publicado
+    fontes_relidas:
+      - { id: nist_requirement, data: 2027-01-02 }
+      - { id: wiki_nao_funcional, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+      - 'Fonte sobre a diferença entre funcional e não funcional acrescentada'
+  - id: rito
+    estado: publicado
+    fontes_relidas:
+      - { id: scrum_guide, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+  - id: tarefa_do_fluxo
+    estado: publicado
+    fontes_relidas:
+      - { id: omg_bpmn, data: 2027-01-02 }
+      - { id: bpmn_primer, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+  - id: tecnica_de_trabalho
+    estado: publicado
+    fontes_relidas:
+      - { id: wiki_boa_pratica, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+      - 'A definição estava sem fonte e marcada como não verificada: fonte acrescentada e aviso retirado'
+  - id: trem_de_entregas
+    estado: publicado
+    fontes_relidas:
+      - { id: atlassian_safe, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'
+      - 'A fonte mal citava o conjunto de times: trocada por uma que o define'
+  - id: variavel_do_fluxo
+    estado: publicado
+    fontes_relidas:
+      - { id: bpmn_primer, data: 2027-01-02 }
+    correcoes:
+      - 'Bloco "A ideia" com diagrama, parte para quem já tem experiência e próximo passo dentro do kit'

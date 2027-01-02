@@ -1,7 +1,7 @@
 ---
 id: playbook
 tipo: abordagem
-source_hash: a89a7c8820427e30c1ab105622c97dba603b319e8f1ef5b56c86a703674554be
+source_hash: c7ea900f7c35219efad7ef57a4abc4f2a4b998ac670809d0fcd7ea498ea15598
 nome: Playbook
 descricao: A short guide on what to ask, do and avoid in a situation that repeats.
 ---

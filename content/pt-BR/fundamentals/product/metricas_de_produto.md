@@ -3,7 +3,7 @@ id: metricas_de_produto
 tipo: abordagem
 nome: Métricas de produto
 descricao: Escolher poucos indicadores ligados ao valor entregue e ao comportamento do usuário, para decidir com evidência em vez de opinião.
-exemplo: Retenção semanal cai após uma mudança de onboarding; o funil mostra em qual etapa o usuário abandona.
+exemplo: Depois de mudar o cadastro, menos gente volta na segunda semana. O número por etapa mostra que a desistência está na tela de documentos.
 quando_usar:
   - Ao definir meta de produto, experimento ou prioridade
   - Ao revisar se uma funcionalidade entregou o resultado esperado
@@ -11,31 +11,43 @@ quando_usar:
 quando_evitar:
   - Como painel de vaidade sem decisão associada
   - Para medir pessoa em vez de comportamento agregado
-status: rascunho
+status: publicado
 fonte_ids:
-  - lean_analytics
-  - trustworthy_metrics
+  - nng_teste_ab
+  - gov_metricas
 fontes:
-  - id: lean_analytics
-    tipo: livro
-    titulo: Lean Analytics
-    link: https://leananalyticsbook.com/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-  - id: trustworthy_metrics
+  - id: gov_metricas
     tipo: artigo
-    titulo: Trustworthy Online Controlled Experiments
-    link: https://experimentguide.com/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-dataVerificacao: 2026-12-02
+    titulo: "GOV.UK Service Manual, How to set performance metrics for your service"
+    link: https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+dataVerificacao: 2027-01-02
 tags:
   - fundamentos
   - produto
   - dados
 ---
 # Métricas de produto
-Métrica de produto responde se o comportamento mudou e se isso importa para o resultado. Ela precisa de definição, fonte, janela e dono, senão vira número disputável.
+
+## A ideia
+Um número só serve se **muda uma decisão**. Comece pela pergunta, e não pelo painel.
+
+```mermaid
+flowchart TD
+  P["Para que o produto existe?"]:::base --> H["O que achamos que ajuda?"]:::base
+  H --> M["O que medir para saber?"]:::foco
+  M --> D{"O número muda o que vamos fazer?"}:::foco
+  D -- "sim" --> U["Acompanhe"]:::bom
+  D -- "não" --> X["Tire do painel"]:::ruim
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
+```
+
+Três ou quatro números bastam para responder "isto está funcionando?". O resto é detalhe para investigar.
 
 ## Tipos
 - Métrica principal: o resultado que o produto persegue.
@@ -44,8 +56,7 @@ Métrica de produto responde se o comportamento mudou e se isso importa para o r
 - Engajamento: frequência e profundidade de uso.
 - Funil: etapa em que o usuário avança ou abandona.
 - Coorte: grupo com a mesma origem ou data, comparado ao longo do tempo.
-- Guardrail: o que não pode piorar no experimento.
-- Contra-métrica: efeito colateral que o ganho pode esconder.
+- Proteção: o que não pode piorar enquanto o resto melhora.
 
 ## Boa métrica
 - Acionável: muda uma decisão.
@@ -60,15 +71,15 @@ Métrica de produto responde se o comportamento mudou e se isso importa para o r
 2. Defina numerador, denominador, janela e fonte.
 3. Estabeleça linha de base e segmento.
 4. Meça antes e depois com o mesmo critério.
-5. Compare com guardrail e contra-métrica.
+5. Confira se a proteção não piorou.
 6. Registre a decisão e revise depois.
 
 ## Armadilhas
 - Métrica que só cresce e nunca orienta ação.
 - Mudança de definição no meio da comparação.
-- Sazonalidade tratada como efeito da feature.
+- Sazonalidade tratada como efeito da funcionalidade.
 - Média que esconde segmento pequeno e crítico.
-- Experimento sem guardrail.
+- Teste sem métrica de proteção.
 - Dado pessoal sem base legal e sem minimização.
 
 ## Sinais de alerta
@@ -79,5 +90,15 @@ Métrica de produto responde se o comportamento mudou e se isso importa para o r
 - Funil sem etapa de valor.
 
 Para escolher: [[metrica_norte_e_guardrail|Métrica norte e métricas de proteção]] e [[resultado_e_entrega|Resultado contra entrega]]. Para decidir depois: [[ciclo_de_vida_da_feature|Ciclo de vida da funcionalidade]].
+
+## Para quem já tem experiência
+- Escreva a definição ao lado do número: o que conta, em que janela, de onde vem, quem cuida.
+- Olhe por grupo de chegada. A média esconde que os novos estão indo embora.
+- Combine número com conversa. O número diz **onde** dói; a pessoa diz **por quê**.
+- Prepare a medição junto com a funcionalidade. Depois do lançamento não há mais o "antes" para comparar.
+- Colete o mínimo de dado pessoal. Veja [[privacidade_no_ciclo_de_vida_do_dado|Privacidade no ciclo de vida do dado]].
+
+## Próximo passo
+Só vai escolher um número? Comece pela [[metrica_norte_e_guardrail|métrica norte]].
 
 Relacionado: [[teoria_de_testes|Teoria de testes]], [[plataforma_e_devex|Plataforma e experiência de desenvolvimento]] e [[acessibilidade_e_i18n|Acessibilidade e internacionalização]].

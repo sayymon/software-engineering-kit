@@ -13,13 +13,6 @@ quando_evitar:
 fonte_ids:
   - sre_managing_incidents
   - sre_book_postmortem
-fontes:
-  - id: sre_managing_incidents
-    tipo: artigo
-    titulo: Managing Incidents (Google SRE Book)
-    link: https://sre.google/sre-book/managing-incidents/
-    status_revisao: revisada
-    proxima_revisao: 2027-11-23
 status: rascunho
 raias:
   - id: rsp_orq

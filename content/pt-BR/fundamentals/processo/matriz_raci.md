@@ -14,7 +14,7 @@ quando_usar:
 quando_evitar:
   - "Em um time pequeno que já combina tudo na mesma conversa"
   - "Para tarefas de minutos"
-status: rascunho
+status: publicado
 fonte_ids:
   - raci_chart
 fontes:
@@ -23,14 +23,30 @@ fontes:
     titulo: "Understanding and using RACI charts"
     link: https://www.atlassian.com/work-management/project-management/raci-chart
     status_revisao: revisada
-    proxima_revisao: 2027-12-29
-dataVerificacao: 2026-12-29
+    proxima_revisao: 2028-01-02
+dataVerificacao: 2027-01-02
 tags:
   - fundamentos
   - processo
 ---
 # Matriz RACI
-RACI vem das iniciais em inglês de responsável, aprovador, consultado e informado.
+
+## A ideia
+Quando duas pessoas acham que a decisão é da outra, ninguém decide. A matriz responde, para cada tarefa: **quem faz, quem responde, quem opina e quem fica sabendo**.
+
+```mermaid
+flowchart TD
+  T["Publicar a versão"]:::foco
+  T --> R["R: quem opera faz"]:::base
+  T --> A["A: a liderança técnica responde, e só ela"]:::bom
+  T --> O["C: segurança opina antes. I: atendimento fica sabendo"]:::base
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+```
+
+As letras são as iniciais em inglês.
 
 | Letra | Significado | Quantos |
 |---|---|---|
@@ -48,5 +64,14 @@ RACI vem das iniciais em inglês de responsável, aprovador, consultado e inform
 ## Erros comuns
 - Colocar todo mundo como consultado para não desagradar ninguém.
 - Usar nomes de pessoas. Papéis duram mais.
+
+## Para quem já tem experiência
+- R e A na mesma pessoa é comum em time pequeno. Nesse caso, garanta uma segunda leitura.
+- Faça só para o que cruza times ou já deu confusão. Uma matriz de cem linhas ninguém consulta.
+- Um agente de IA pode ser R. O A continua sendo uma pessoa.
+- Releia depois de um incidente: a dúvida sobre quem decide costuma aparecer ali.
+
+## Próximo passo
+As demandas do kit já trazem quem faz e quem aprova cada tarefa. Abra [[feature|Feature]] e compare com o seu time.
 
 Relacionado: [[papel_no_time|Papel]] e [[tarefa_do_fluxo|Tarefa]].
