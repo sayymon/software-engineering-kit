@@ -1,0 +1,1236 @@
+{
+  "temas": [
+    {
+      "id": "trabalho",
+      "nome": {
+        "pt-BR": "Como o trabalho acontece",
+        "en": "How work happens"
+      },
+      "descricao": {
+        "pt-BR": "Entender o pedido, decidir o que fazer e combinar quem faz.",
+        "en": "Understand the request, decide what to do and agree on who does it."
+      },
+      "comece": [
+        "demanda_de_trabalho",
+        "bug_incidente_ou_melhoria",
+        "mvp"
+      ],
+      "grupos": [
+        {
+          "id": "processo",
+          "nome": {
+            "pt-BR": "Palavras do processo",
+            "en": "Words of the process"
+          },
+          "seletores": [
+            {
+              "pasta": "processo"
+            }
+          ]
+        },
+        {
+          "id": "produto",
+          "nome": {
+            "pt-BR": "Produto",
+            "en": "Product"
+          },
+          "seletores": [
+            {
+              "pasta": "product"
+            }
+          ],
+          "ids": [
+            "tec_okrs",
+            "tec_okrs_por_sprint",
+            "tec_roadmap",
+            "tec_criterio_de_parada",
+            "tec_guardrail_metrics",
+            "tec_teste_ab",
+            "tec_an_lise_de_dados"
+          ]
+        },
+        {
+          "id": "descoberta",
+          "nome": {
+            "pt-BR": "Descobrir o problema certo",
+            "en": "Finding the right problem"
+          },
+          "ids": [
+            "tec_jobs_to_be_done",
+            "tec_kano_model",
+            "tec_gemba_observa_o",
+            "tec_impact_mapping",
+            "tec_opportunity_solution_tree",
+            "tec_story_mapping",
+            "tec_x5_whys",
+            "tec_coleta_de_relato",
+            "tec_prototipacao",
+            "tec_poc",
+            "tec_triagem"
+          ]
+        },
+        {
+          "id": "metodos",
+          "nome": {
+            "pt-BR": "Métodos e reuniões",
+            "en": "Methods and meetings"
+          },
+          "ids": [
+            "tec_shape_up",
+            "tec_cascata",
+            "tec_modelo_em_v",
+            "tec_rup",
+            "tec_scrum_guide",
+            "tec_sprint_goal",
+            "tec_sprint_review",
+            "tec_retrospectiva",
+            "tec_release_train",
+            "tec_wip_limits",
+            "tec_classes_de_servi_o",
+            "tec_x3_amigos",
+            "tec_definition_of_ready",
+            "tec_demo_driven_development",
+            "tec_matriz_de_alocacao",
+            "tec_metricas_dora_e_fluxo"
+          ]
+        },
+        {
+          "id": "planejar",
+          "nome": {
+            "pt-BR": "Estimar, priorizar e planejar",
+            "en": "Estimating, prioritizing and planning"
+          },
+          "ids": [
+            "tec_planning_poker",
+            "tec_estimativa_tres_pontos",
+            "tec_estimativa_por_analogia",
+            "tec_moscow",
+            "tec_wsjf",
+            "tec_rice",
+            "tec_wbs",
+            "tec_gantt",
+            "tec_roam",
+            "tec_timebox",
+            "tec_slicing_vertical",
+            "tec_calendario_eventos_criticos"
+          ]
+        },
+        {
+          "id": "decidir",
+          "nome": {
+            "pt-BR": "Decidir, comprar e apresentar",
+            "en": "Deciding, buying and presenting"
+          },
+          "ids": [
+            "tec_tco",
+            "tec_construir_comprar_assinar",
+            "tec_avaliacao_de_fornecedores",
+            "tec_caso_de_negocio",
+            "tec_mapa_de_interessados",
+            "tec_principio_da_piramide",
+            "tec_ensaio_com_plateia"
+          ]
+        },
+        {
+          "id": "aprender",
+          "nome": {
+            "pt-BR": "Aprender e ensinar",
+            "en": "Learning and teaching"
+          },
+          "seletores": [
+            {
+              "pasta": "aprendizado"
+            }
+          ],
+          "ids": [
+            "tec_modelo_grow",
+            "tec_metas_smart",
+            "tec_feedback_sbi",
+            "tec_pratica_deliberada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projetar",
+      "nome": {
+        "pt-BR": "Projetar software",
+        "en": "Designing software"
+      },
+      "descricao": {
+        "pt-BR": "Dividir o sistema em partes que dá para entender e mudar.",
+        "en": "Split the system into parts you can understand and change."
+      },
+      "comece": [
+        "principios_de_design",
+        "ddd_estrategico",
+        "grande_bola_de_lama"
+      ],
+      "grupos": [
+        {
+          "id": "principios",
+          "nome": {
+            "pt-BR": "Princípios de design",
+            "en": "Design principles"
+          },
+          "seletores": [
+            {
+              "pasta": "software-design"
+            }
+          ],
+          "ids": [
+            "tec_padroes_de_projeto"
+          ]
+        },
+        {
+          "id": "requisitos",
+          "nome": {
+            "pt-BR": "Requisitos",
+            "en": "Requirements"
+          },
+          "ids": [
+            "tec_requisitos_funcionais",
+            "tec_requisitos_n_o_funcionais",
+            "tec_invest",
+            "tec_criterios_aceitacao",
+            "tec_spec_driven_development"
+          ]
+        },
+        {
+          "id": "dominio",
+          "nome": {
+            "pt-BR": "Modelar o negócio",
+            "en": "Modeling the business"
+          },
+          "seletores": [
+            {
+              "pasta": "domain-driven-design"
+            },
+            {
+              "pasta": "patterns",
+              "subfamilia": "Estrutura"
+            }
+          ],
+          "ids": [
+            "tec_event_storming",
+            "tec_ddd_estrategico"
+          ]
+        },
+        {
+          "id": "decisoes",
+          "nome": {
+            "pt-BR": "Registrar e evoluir decisões",
+            "en": "Recording and evolving decisions"
+          },
+          "ids": [
+            "tec_adrs",
+            "tec_design_docs",
+            "tec_modelo_c4",
+            "tec_uml_sequencia",
+            "tec_tech_radar",
+            "tec_architecture_fitness",
+            "tec_evolutionary_architecture"
+          ]
+        },
+        {
+          "id": "criacionais",
+          "nome": {
+            "pt-BR": "Padrões para criar objetos",
+            "en": "Creational patterns"
+          },
+          "seletores": [
+            {
+              "pasta": "patterns",
+              "subfamilia": "Criacional"
+            }
+          ]
+        },
+        {
+          "id": "estruturais",
+          "nome": {
+            "pt-BR": "Padrões para compor objetos",
+            "en": "Structural patterns"
+          },
+          "seletores": [
+            {
+              "pasta": "patterns",
+              "subfamilia": "Estrutural"
+            }
+          ]
+        },
+        {
+          "id": "comportamentais",
+          "nome": {
+            "pt-BR": "Padrões para dividir comportamento",
+            "en": "Behavioral patterns"
+          },
+          "seletores": [
+            {
+              "pasta": "patterns",
+              "subfamilia": "Comportamental"
+            }
+          ]
+        },
+        {
+          "id": "antipadroes",
+          "nome": {
+            "pt-BR": "Antipadrões",
+            "en": "Antipatterns"
+          },
+          "seletores": [
+            {
+              "pasta": "antipatterns"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codigo",
+      "nome": {
+        "pt-BR": "Escrever e testar código",
+        "en": "Writing and testing code"
+      },
+      "descricao": {
+        "pt-BR": "Mudar o código com segurança e provar que funciona.",
+        "en": "Change code safely and prove that it works."
+      },
+      "comece": [
+        "controle_de_versao",
+        "teoria_de_testes",
+        "depuracao_sistematica"
+      ],
+      "grupos": [
+        {
+          "id": "qualidade",
+          "nome": {
+            "pt-BR": "Qualidade do código",
+            "en": "Code quality"
+          },
+          "seletores": [
+            {
+              "pasta": "code-quality"
+            }
+          ],
+          "ids": [
+            "tec_linters",
+            "tec_analise_estatica",
+            "tec_code_review",
+            "tec_checklist_revisao",
+            "tec_revisao_de_pr",
+            "tec_piramide_de_revisao_de_pr",
+            "tec_preparar_pull_request"
+          ]
+        },
+        {
+          "id": "versao",
+          "nome": {
+            "pt-BR": "Controle de versão",
+            "en": "Version control"
+          },
+          "seletores": [
+            {
+              "pasta": "version-control"
+            }
+          ],
+          "ids": [
+            "tec_estrategia_de_branches",
+            "tec_trunk_based_development",
+            "tec_commits_convencionais",
+            "tec_versionamento_semantico"
+          ]
+        },
+        {
+          "id": "testar",
+          "nome": {
+            "pt-BR": "Estratégia de testes",
+            "en": "Testing strategy"
+          },
+          "seletores": [
+            {
+              "pasta": "testing"
+            }
+          ],
+          "ids": [
+            "tec_piramide_de_testes",
+            "tec_testing_trophy",
+            "tec_risk_based_testing",
+            "tec_tdd",
+            "tec_bdd_gherkin",
+            "tec_atdd",
+            "tec_dados_de_teste",
+            "tec_quarentena_de_teste_instavel"
+          ]
+        },
+        {
+          "id": "casos",
+          "nome": {
+            "pt-BR": "Escolher o que testar",
+            "en": "Choosing what to test"
+          },
+          "ids": [
+            "tec_equivalence_partitioning",
+            "tec_boundary_value_analysis",
+            "tec_pairwise_testing",
+            "tec_teste_exploratorio",
+            "tec_teste_regressao",
+            "tec_contract_testing",
+            "tec_property_based_testing",
+            "tec_mutation_testing",
+            "tec_fuzzing"
+          ]
+        },
+        {
+          "id": "carga",
+          "nome": {
+            "pt-BR": "Carga e desempenho",
+            "en": "Load and performance"
+          },
+          "ids": [
+            "tec_teste_de_carga",
+            "tec_soak_testing",
+            "tec_spike_testing",
+            "tec_profiling_e_flame_graph"
+          ]
+        },
+        {
+          "id": "defeitos",
+          "nome": {
+            "pt-BR": "Achar e corrigir defeitos",
+            "en": "Finding and fixing defects"
+          },
+          "ids": [
+            "tec_reproducao_minima",
+            "tec_bisect",
+            "tec_ciclo_de_vida_do_defeito",
+            "tec_escape_analysis",
+            "tec_hotfix"
+          ]
+        },
+        {
+          "id": "reversa",
+          "nome": {
+            "pt-BR": "Engenharia reversa",
+            "en": "Reverse engineering"
+          },
+          "seletores": [
+            {
+              "pasta": "reverse-engineering"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computacao",
+      "nome": {
+        "pt-BR": "Computação e algoritmos",
+        "en": "Computing and algorithms"
+      },
+      "descricao": {
+        "pt-BR": "Escolher a estrutura e o algoritmo que aguentam o tamanho do problema.",
+        "en": "Choose the structure and the algorithm that hold up to the size of the problem."
+      },
+      "comece": [
+        "analise_de_complexidade",
+        "array",
+        "concorrencia_e_paralelismo"
+      ],
+      "grupos": [
+        {
+          "id": "custo",
+          "nome": {
+            "pt-BR": "Custo e complexidade",
+            "en": "Cost and complexity"
+          },
+          "seletores": [
+            {
+              "pasta": "complexity"
+            }
+          ]
+        },
+        {
+          "id": "concorrencia",
+          "nome": {
+            "pt-BR": "Concorrência",
+            "en": "Concurrency"
+          },
+          "seletores": [
+            {
+              "pasta": "concurrency"
+            }
+          ]
+        },
+        {
+          "id": "lineares",
+          "nome": {
+            "pt-BR": "Estruturas lineares",
+            "en": "Linear structures"
+          },
+          "seletores": [
+            {
+              "pasta": "data-structures",
+              "familia": "linear"
+            },
+            {
+              "pasta": "data-structures",
+              "familia": "associativa"
+            }
+          ]
+        },
+        {
+          "id": "arvores",
+          "nome": {
+            "pt-BR": "Árvores e grafos",
+            "en": "Trees and graphs"
+          },
+          "seletores": [
+            {
+              "pasta": "data-structures",
+              "familia": "arvore"
+            },
+            {
+              "pasta": "data-structures",
+              "familia": "grafo"
+            }
+          ]
+        },
+        {
+          "id": "especializadas",
+          "nome": {
+            "pt-BR": "Estruturas especializadas",
+            "en": "Specialized structures"
+          },
+          "seletores": [
+            {
+              "pasta": "data-structures",
+              "familia": "especializada"
+            }
+          ]
+        },
+        {
+          "id": "ordenacao",
+          "nome": {
+            "pt-BR": "Algoritmos de ordenação",
+            "en": "Sorting algorithms"
+          },
+          "seletores": [
+            {
+              "pasta": "algorithms",
+              "area": "ordenacao"
+            }
+          ]
+        },
+        {
+          "id": "busca",
+          "nome": {
+            "pt-BR": "Algoritmos de busca",
+            "en": "Search algorithms"
+          },
+          "seletores": [
+            {
+              "pasta": "algorithms",
+              "area": "busca"
+            }
+          ]
+        },
+        {
+          "id": "grafos",
+          "nome": {
+            "pt-BR": "Algoritmos em grafos",
+            "en": "Graph algorithms"
+          },
+          "seletores": [
+            {
+              "pasta": "algorithms",
+              "area": "grafos"
+            }
+          ]
+        },
+        {
+          "id": "strings",
+          "nome": {
+            "pt-BR": "Algoritmos em texto",
+            "en": "String algorithms"
+          },
+          "seletores": [
+            {
+              "pasta": "algorithms",
+              "area": "strings"
+            }
+          ]
+        },
+        {
+          "id": "estrategias",
+          "nome": {
+            "pt-BR": "Estratégias de solução",
+            "en": "Solving strategies"
+          },
+          "seletores": [
+            {
+              "pasta": "algorithms",
+              "area": "backtracking"
+            },
+            {
+              "pasta": "algorithms",
+              "area": "divisao-e-conquista"
+            },
+            {
+              "pasta": "algorithms",
+              "area": "guloso"
+            },
+            {
+              "pasta": "algorithms",
+              "area": "programacao-dinamica"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dados",
+      "nome": {
+        "pt-BR": "Dados e armazenamento",
+        "en": "Data and storage"
+      },
+      "descricao": {
+        "pt-BR": "Guardar, consultar e confiar nos dados, sem esquecer a privacidade.",
+        "en": "Store, query and trust data, without forgetting privacy."
+      },
+      "comece": [
+        "modelagem_indices_e_transacoes",
+        "consultas_sql",
+        "storage_engines"
+      ],
+      "grupos": [
+        {
+          "id": "bancos",
+          "nome": {
+            "pt-BR": "Modelar e consultar",
+            "en": "Modeling and querying"
+          },
+          "seletores": [
+            {
+              "pasta": "databases"
+            }
+          ],
+          "ids": [
+            "tec_modelagem_er",
+            "modelagem_dimensional"
+          ]
+        },
+        {
+          "id": "motores",
+          "nome": {
+            "pt-BR": "Armazenamento",
+            "en": "Storage"
+          },
+          "seletores": [
+            {
+              "pasta": "storage"
+            }
+          ]
+        },
+        {
+          "id": "confianca",
+          "nome": {
+            "pt-BR": "Qualidade e privacidade",
+            "en": "Quality and privacy"
+          },
+          "seletores": [
+            {
+              "pasta": "data"
+            }
+          ],
+          "ids": [
+            "tec_contrato_de_dados",
+            "tec_data_lineage",
+            "tec_mascaramento_de_dados"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arquitetura",
+      "nome": {
+        "pt-BR": "Arquitetura e sistemas distribuídos",
+        "en": "Architecture and distributed systems"
+      },
+      "descricao": {
+        "pt-BR": "Escolher um estilo, ligar as partes e aguentar a falha de uma delas.",
+        "en": "Choose a style, connect the parts and survive the failure of one of them."
+      },
+      "comece": [
+        "arquitetura_em_camadas",
+        "fundamentos_de_redes",
+        "consistencia_e_consenso"
+      ],
+      "grupos": [
+        {
+          "id": "estilos",
+          "nome": {
+            "pt-BR": "Estilos de arquitetura",
+            "en": "Architecture styles"
+          },
+          "seletores": [
+            {
+              "pasta": "patterns",
+              "subfamilia": "Estilo arquitetural"
+            }
+          ]
+        },
+        {
+          "id": "redes",
+          "nome": {
+            "pt-BR": "Redes",
+            "en": "Networking"
+          },
+          "seletores": [
+            {
+              "pasta": "networking"
+            }
+          ]
+        },
+        {
+          "id": "integracao",
+          "nome": {
+            "pt-BR": "Integração e borda",
+            "en": "Integration and edge"
+          },
+          "seletores": [
+            {
+              "pasta": "patterns",
+              "subfamilia": "Integração e borda"
+            }
+          ]
+        },
+        {
+          "id": "mensageria",
+          "nome": {
+            "pt-BR": "Mensageria",
+            "en": "Messaging"
+          },
+          "seletores": [
+            {
+              "pasta": "patterns",
+              "subfamilia": "Mensageria"
+            }
+          ]
+        },
+        {
+          "id": "consistencia",
+          "nome": {
+            "pt-BR": "Consistência entre serviços",
+            "en": "Consistency between services"
+          },
+          "seletores": [
+            {
+              "pasta": "distributed-systems"
+            },
+            {
+              "pasta": "patterns",
+              "subfamilia": "Consistência e dados"
+            }
+          ]
+        },
+        {
+          "id": "escala",
+          "nome": {
+            "pt-BR": "Escala",
+            "en": "Scale"
+          },
+          "seletores": [
+            {
+              "pasta": "patterns",
+              "subfamilia": "Escalabilidade"
+            }
+          ],
+          "ids": [
+            "consistent_hashing"
+          ]
+        },
+        {
+          "id": "resiliencia",
+          "nome": {
+            "pt-BR": "Resiliência",
+            "en": "Resilience"
+          },
+          "seletores": [
+            {
+              "pasta": "patterns",
+              "subfamilia": "Resiliência"
+            }
+          ],
+          "ids": [
+            "tec_degradacao_controlada",
+            "tec_blast_radius"
+          ]
+        },
+        {
+          "id": "clientes",
+          "nome": {
+            "pt-BR": "Isolamento de clientes",
+            "en": "Customer isolation"
+          },
+          "seletores": [
+            {
+              "pasta": "tenancy"
+            }
+          ],
+          "ids": [
+            "cell_based_architecture"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operar",
+      "nome": {
+        "pt-BR": "Entregar e operar",
+        "en": "Delivering and operating"
+      },
+      "descricao": {
+        "pt-BR": "Levar a mudança até quem usa, perceber problemas cedo e voltar rápido.",
+        "en": "Take the change to the people who use it, notice problems early and recover fast."
+      },
+      "comece": [
+        "ambientes",
+        "implantacao",
+        "confiabilidade_e_dr"
+      ],
+      "grupos": [
+        {
+          "id": "plataforma",
+          "nome": {
+            "pt-BR": "Ambientes e plataforma",
+            "en": "Environments and platform"
+          },
+          "seletores": [
+            {
+              "pasta": "platform-engineering"
+            }
+          ],
+          "ids": [
+            "tec_ci_cd",
+            "tec_gitops",
+            "tec_deteccao_de_drift",
+            "tec_platform_engineering"
+          ]
+        },
+        {
+          "id": "liberar",
+          "nome": {
+            "pt-BR": "Liberar uma mudança",
+            "en": "Releasing a change"
+          },
+          "ids": [
+            "tec_deploy_gradual",
+            "tec_canary_release",
+            "tec_blue_green",
+            "tec_rolling_deploy",
+            "tec_shadow_traffic",
+            "tec_dark_launch",
+            "tec_feature_flags",
+            "tec_kill_switch",
+            "tec_rollback",
+            "tec_code_freeze",
+            "tec_status_de_janela"
+          ]
+        },
+        {
+          "id": "confiabilidade",
+          "nome": {
+            "pt-BR": "Confiabilidade",
+            "en": "Reliability"
+          },
+          "seletores": [
+            {
+              "pasta": "reliability"
+            }
+          ],
+          "ids": [
+            "tec_slo_sli",
+            "tec_sla",
+            "tec_error_budget",
+            "tec_little_s_law",
+            "tec_failover_dr",
+            "tec_chaos_engineering",
+            "tec_game_day",
+            "tec_capacity_planning_sazonal"
+          ]
+        },
+        {
+          "id": "observar",
+          "nome": {
+            "pt-BR": "Observabilidade",
+            "en": "Observability"
+          },
+          "ids": [
+            "tec_logs_e_rastreamento",
+            "tec_telemetria_padronizada",
+            "tec_alertas"
+          ]
+        },
+        {
+          "id": "incidentes",
+          "nome": {
+            "pt-BR": "Incidentes e plantão",
+            "en": "Incidents and on-call"
+          },
+          "ids": [
+            "metricas_de_incidente",
+            "tec_incident_command",
+            "tec_runbook",
+            "tec_matriz_severidade",
+            "tec_war_room",
+            "tec_status_page",
+            "tec_comunicacao_incidente",
+            "tec_oncall_rotation",
+            "tec_escalonamento",
+            "tec_handoff_de_turno",
+            "tec_follow_the_sun",
+            "tec_linha_do_tempo"
+          ]
+        },
+        {
+          "id": "depois",
+          "nome": {
+            "pt-BR": "Aprender com a falha",
+            "en": "Learning from failure"
+          },
+          "ids": [
+            "tec_blameless_postmortem",
+            "tec_analise_de_causa_raiz",
+            "tec_ishikawa",
+            "tec_pareto",
+            "tec_acoes_corretivas"
+          ]
+        },
+        {
+          "id": "custos",
+          "nome": {
+            "pt-BR": "Custo e energia",
+            "en": "Cost and energy"
+          },
+          "seletores": [
+            {
+              "pasta": "finops"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seguranca",
+      "nome": {
+        "pt-BR": "Segurança",
+        "en": "Security"
+      },
+      "descricao": {
+        "pt-BR": "Saber o que proteger, de quem, e o que fazer primeiro.",
+        "en": "Know what to protect, from whom, and what to do first."
+      },
+      "comece": [
+        "seguranca_por_design",
+        "threat_modeling",
+        "owasp_top_10_2025"
+      ],
+      "grupos": [
+        {
+          "id": "conceitos",
+          "nome": {
+            "pt-BR": "Conceitos",
+            "en": "Concepts"
+          },
+          "seletores": [
+            {
+              "pasta": "seguranca"
+            }
+          ]
+        },
+        {
+          "id": "acesso",
+          "nome": {
+            "pt-BR": "Identidade e acesso",
+            "en": "Identity and access"
+          },
+          "seletores": [
+            {
+              "pasta": "patterns",
+              "subfamilia": "Autorização"
+            }
+          ],
+          "ids": [
+            "identidade_e_acesso",
+            "least_privilege",
+            "zero_trust",
+            "tec_menor_privilegio"
+          ]
+        },
+        {
+          "id": "defesas",
+          "nome": {
+            "pt-BR": "Defesas",
+            "en": "Defenses"
+          },
+          "seletores": [
+            {
+              "pasta": "patterns",
+              "tag": "categoria:defesa"
+            }
+          ],
+          "ids": [
+            "tec_requisitos_de_seguranca_verificaveis",
+            "tec_devsecops",
+            "tec_modelagem_de_ameacas",
+            "tec_patch_virtual",
+            "tec_atestacao_de_cadeia_de_suprimentos"
+          ]
+        },
+        {
+          "id": "testes",
+          "nome": {
+            "pt-BR": "Testar a segurança",
+            "en": "Testing security"
+          },
+          "ids": [
+            "security_testing",
+            "sast_dast_sca",
+            "tec_dast",
+            "tec_analise_de_dependencias",
+            "tec_varredura_de_segredos",
+            "tec_red_teaming_de_agentes",
+            "tec_teste_de_injecao_de_prompt"
+          ]
+        },
+        {
+          "id": "vulnerabilidades",
+          "nome": {
+            "pt-BR": "Vulnerabilidades",
+            "en": "Vulnerabilities"
+          },
+          "ids": [
+            "cve",
+            "priorizacao_de_vulnerabilidades",
+            "tec_cvss",
+            "tec_priorizacao_por_exploracao",
+            "tec_gestao_de_superficie_de_ataque"
+          ]
+        },
+        {
+          "id": "listas",
+          "nome": {
+            "pt-BR": "Listas de referência",
+            "en": "Reference lists"
+          },
+          "seletores": [
+            {
+              "pasta": "patterns",
+              "tag": "categoria:referencia_owasp"
+            }
+          ]
+        },
+        {
+          "id": "ataques",
+          "nome": {
+            "pt-BR": "Ataques e falhas comuns",
+            "en": "Common attacks and flaws"
+          },
+          "seletores": [
+            {
+              "pasta": "patterns",
+              "tag": "categoria:ataque"
+            }
+          ]
+        },
+        {
+          "id": "malware",
+          "nome": {
+            "pt-BR": "Programas maliciosos",
+            "en": "Malware"
+          },
+          "seletores": [
+            {
+              "pasta": "patterns",
+              "tag": "categoria:malware"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ia",
+      "nome": {
+        "pt-BR": "Inteligência artificial",
+        "en": "Artificial intelligence"
+      },
+      "descricao": {
+        "pt-BR": "Usar modelos e agentes com qualidade, custo e limites claros.",
+        "en": "Use models and agents with clear quality, cost and limits."
+      },
+      "comece": [
+        "tool_use",
+        "rag",
+        "guardrails_llm"
+      ],
+      "grupos": [
+        {
+          "id": "usar",
+          "nome": {
+            "pt-BR": "Trabalhar com modelos",
+            "en": "Working with models"
+          },
+          "ids": [
+            "tec_prompt_engineering",
+            "tec_agente_de_codigo",
+            "tec_protocolo_de_ferramentas_para_agentes"
+          ]
+        },
+        {
+          "id": "contexto",
+          "nome": {
+            "pt-BR": "Responder com os seus dados",
+            "en": "Answering with your own data"
+          },
+          "seletores": [
+            {
+              "pasta": "patterns",
+              "subfamilia": "RAG"
+            }
+          ]
+        },
+        {
+          "id": "agentes",
+          "nome": {
+            "pt-BR": "Agentes e fluxos",
+            "en": "Agents and workflows"
+          },
+          "seletores": [
+            {
+              "pasta": "patterns",
+              "subfamilia": "Agentes e fluxos"
+            }
+          ]
+        },
+        {
+          "id": "qualidade",
+          "nome": {
+            "pt-BR": "Qualidade e limites",
+            "en": "Quality and limits"
+          },
+          "seletores": [
+            {
+              "pasta": "patterns",
+              "subfamilia": "Qualidade e segurança"
+            }
+          ],
+          "ids": [
+            "tec_evals"
+          ]
+        },
+        {
+          "id": "desempenho",
+          "nome": {
+            "pt-BR": "Custo e desempenho",
+            "en": "Cost and performance"
+          },
+          "seletores": [
+            {
+              "pasta": "patterns",
+              "subfamilia": "Custo e desempenho"
+            }
+          ]
+        },
+        {
+          "id": "operacao",
+          "nome": {
+            "pt-BR": "Operar modelos",
+            "en": "Operating models"
+          },
+          "seletores": [
+            {
+              "pasta": "mlops"
+            }
+          ],
+          "ids": [
+            "tec_observabilidade_de_llm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interface",
+      "nome": {
+        "pt-BR": "Interface e acessibilidade",
+        "en": "Interface and accessibility"
+      },
+      "descricao": {
+        "pt-BR": "Fazer telas que todas as pessoas conseguem usar.",
+        "en": "Make screens that everyone can use."
+      },
+      "comece": [
+        "acessibilidade_e_i18n",
+        "tec_teste_de_usabilidade",
+        "tec_entrevista_com_usuario"
+      ],
+      "grupos": [
+        {
+          "id": "acessibilidade",
+          "nome": {
+            "pt-BR": "Acessibilidade",
+            "en": "Accessibility"
+          },
+          "seletores": [
+            {
+              "pasta": "accessibility"
+            }
+          ],
+          "ids": [
+            "tec_teste_de_acessibilidade"
+          ]
+        },
+        {
+          "id": "pesquisa",
+          "nome": {
+            "pt-BR": "Ouvir e observar quem usa",
+            "en": "Listening to and watching users"
+          },
+          "ids": [
+            "tec_entrevista_com_usuario",
+            "tec_teste_de_usabilidade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "licencas",
+      "nome": {
+        "pt-BR": "Licenças",
+        "en": "Licenses"
+      },
+      "descricao": {
+        "pt-BR": "Saber o que você pode fazer com o código e o conteúdo dos outros.",
+        "en": "Know what you can do with other people's code and content."
+      },
+      "comece": [
+        "guia_de_escolha_de_licenca",
+        "mit",
+        "gpl_3_0"
+      ],
+      "grupos": [
+        {
+          "id": "licencas",
+          "nome": {
+            "pt-BR": "Licenças de código e de conteúdo",
+            "en": "Code and content licenses"
+          },
+          "seletores": [
+            {
+              "pasta": "licenses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

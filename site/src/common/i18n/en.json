@@ -389,7 +389,7 @@
   "layerdesc.ai": "AI tools, models, benchmarks and use cases.",
   "layerdesc.certifications": "Technical, AI and soft skill certifications.",
   "layerdesc.flows": "Flows per demand type: lanes, decisions and playbooks.",
-  "layerdesc.fundamentals": "Patterns, data structures, algorithms, engineering techniques and licenses.",
+  "layerdesc.fundamentals": "The basis for building software: from the request to the code, from architecture to security. Choose a theme and see where to start.",
   "layerdesc.guides": "Common engineering tasks with decision diagrams and verifiable steps.",
   "layerdesc.hubs": "Maps of each layer.",
   "layerdesc.journeys": "Study journeys and the engineer competency map.",
@@ -2127,5 +2127,15 @@
   "dc.ui.carregando": "Loading the items of the room.",
   "dc.ui.falha": "The items of this room could not be loaded.",
   "dc.ui.tentar": "Try again",
-  "dc.ui.perdido": "The place in this link no longer exists. You are at the closest point to it."
+  "dc.ui.perdido": "The place in this link no longer exists. You are at the closest point to it.",
+  "count.item": "{n} item",
+  "temas.titulo": "Choose a theme",
+  "temas.grupos": "All items",
+  "temas.ir": "Go to",
+  "temas.parte": "Part of the theme",
+  "temas.outras": "Other ways to look",
+  "temas.listas.techniques": "Every technique, grouped by theme.",
+  "temas.listas.patterns": "Every pattern, grouped by family.",
+  "temas.listas.glossario": "What the terms of the kit mean, from A to Z.",
+  "temas.listas.fontes": "The books, articles and guides used as sources."
 }

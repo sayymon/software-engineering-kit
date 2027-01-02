@@ -69,6 +69,7 @@ npm run skills:restore # restaura as versões fixadas no skills-lock.json
 - Um conceito, uma nota, um tipo. Fluxos, stacks e guias apontam para a nota e nunca copiam o conteúdo.
 - Conteúdo abstrato (padrões, fundamentos, técnicas, artefatos, requisitos, categorias, casos de uso) é agnóstico: não cita ferramenta, empresa nem versão. A nota concreta aponta para a abstrata, nunca o contrário, e o check `nivel` do `npm run validate` falha se isso for quebrado. Regra completa em `.kiro/steering/conteudo-agnostico.md`.
 - Ferramenta ou linha de tabela nova nasce com plano em `content/data/precos` ou com o motivo em `tools/precos/sem-plano.json`; o `npm run validate` falha sem um dos dois.
+- Nota ou técnica nova de Fundamentos entra num grupo de tema em `content/data/temas-fundamentos.json`; o check `temas` do `npm run validate` falha sem isso.
 - Dados com fonte e data. O que não foi confirmado fica como "não verificado".
 - Texto de `content/` sem travessões e sem emojis (check `estilo` do `npm run validate`).
 - Conteúdo nasce em pt-BR. Ids e campos estruturais ficam fora do overlay `en`.

@@ -8,6 +8,7 @@ export type SiteRoute =
   | { slug: string; kind: 'area'; area: Area }
   | { slug: string; kind: 'section'; layer: SiteLayer; dir: string }
   | { slug: string; kind: 'licenses' }
+  | { slug: string; kind: 'tema'; tema: string }
   | { slug: string; kind: 'carreira'; trilha: string }
   | { slug: string; kind: 'redirect'; para: string };
 
@@ -81,10 +82,13 @@ export function areaDeRota(index: SiteIndex, slug: string): Area | undefined {
   const inDir = index.pages.find((p) => p.route.split('/').slice(0, -1).join('/') === slug);
   if (inDir) return areaDePagina(inDir);
   if (slug.startsWith(`${CARREIRA_SLUG}/`)) return 'journeys';
+  if (slug.startsWith(`${TEMAS_SLUG}/`)) return 'catalog';
   return Object.hasOwn(AREA_DE_CAMADA, slug) ? AREA_DE_CAMADA[slug as SiteLayer] : undefined;
 }
 
 export const LICENSES_SLUG = 'fundamentals/licenses';
+/** Folder of the theme pages of Fundamentos (spec temas-de-fundamentos). */
+export const TEMAS_SLUG = 'fundamentals/temas';
 /** Folder of the career pages, one per track with cargos (spec cargos-e-carreira, R5.3). */
 export const CARREIRA_SLUG = 'journeys/carreira';
 
@@ -103,7 +107,8 @@ export function rotasDeRedirecionamento(index: SiteIndex, redirecionamentos: Rec
   return out;
 }
 
-export function siteRoutes(index: SiteIndex): SiteRoute[] {
+/** `temas`: ids of the themes of Fundamentos, which come from the data and not from the index. */
+export function siteRoutes(index: SiteIndex, temas: readonly string[] = []): SiteRoute[] {
   const routes: SiteRoute[] = index.pages.map((p) => ({ slug: p.route, kind: 'entity', id: p.id }));
   const taken = new Set(routes.map((r) => r.slug));
   const add = (r: SiteRoute) => {
@@ -128,6 +133,7 @@ export function siteRoutes(index: SiteIndex): SiteRoute[] {
     add({ slug: dir, kind: 'section', layer: dir.split('/')[0] as SiteLayer, dir });
   }
   add({ slug: LICENSES_SLUG, kind: 'licenses' });
+  for (const tema of temas) add({ slug: `${TEMAS_SLUG}/${tema}`, kind: 'tema', tema });
   const trilhas = new Set(index.ofTipo('cargo').map((c) => String(c.entity.data.trilha)));
   for (const trilha of TRILHAS_DE_CARGO) if (trilhas.has(trilha)) add({ slug: `${CARREIRA_SLUG}/${trilha}`, kind: 'carreira', trilha });
   return routes;

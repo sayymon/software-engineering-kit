@@ -8,7 +8,7 @@
 // checks the route kinds and the smoke (`checkAreasAndLegacyRoutes`) checks them again over the built output.
 import type { Page } from '@lib/kit';
 import { type Html, html, juntar } from './html';
-import { type Ctx, anchor, cardList } from './util';
+import { type Ctx, anchor, cardList, contagem } from './util';
 import { LICENSES_SLUG, areaDePagina, type Area } from './routes';
 
 /** Groups of each Area, in display order. */
@@ -222,7 +222,7 @@ export function renderArea(ctx: Ctx, area: Area, opts: { extra?: Html; inline?: 
         .map((r) => {
           const name = r.route ? html`<a href="${ctx.href(r.route)}">${r.label}</a>` : html`${r.label}`;
           const split = r.tipos.length > 0 && html`<span class="muted">${r.tipos.map((t) => `${t.count} ${ctx.t(`tipo.${t.tipo}`)}`).join(' · ')}</span>`;
-          return html`<li data-row="${r.key}">${name}${split}<span class="count">${ctx.t('count.items', { n: r.count })}</span></li>`;
+          return html`<li data-row="${r.key}">${name}${split}<span class="count">${contagem(ctx, r.count)}</span></li>`;
         });
       const loose = inline ? g.rows.filter((r) => !r.route) : [];
       const listed =
@@ -231,7 +231,7 @@ export function renderArea(ctx: Ctx, area: Area, opts: { extra?: Html; inline?: 
           : loose.length === 1 && cards.length === 0
             ? listaDePaginas(ctx, area, loose[0] as AreaRow)
             : loose.map((r) => html`<h3>${r.label} <span class="count">${r.count}</span></h3>${listaDePaginas(ctx, area, r)}`);
-      return html`<section class="block area-group" id="g-${g.id}" data-group="${g.id}" data-total="${g.total}"><h2>${ctx.t(`areas.group.${g.id}`)} <span class="count">${ctx.t('count.items', { n: g.total })}</span></h2>${
+      return html`<section class="block area-group" id="g-${g.id}" data-group="${g.id}" data-total="${g.total}"><h2>${ctx.t(`areas.group.${g.id}`)} <span class="count">${contagem(ctx, g.total)}</span></h2>${
         cards.length > 0 && html`<ul class="cards">${cards}</ul>`
       }${listed}</section>`;
     });
@@ -239,6 +239,6 @@ export function renderArea(ctx: Ctx, area: Area, opts: { extra?: Html; inline?: 
   const island = area === 'catalog' && html`<div data-island="catalog" data-area="catalog" hidden></div>`;
   const cabecalho =
     opts.cabecalho !== false &&
-    html`<header class="entity-head"><p class="eyebrow">${ctx.t('areas.eyebrow')}</p><h1>${ctx.t(`nav.area.${area}`)}</h1><p class="lede">${ctx.t(`areadesc.${area}`)} <span class="count" data-area-total="${total}">${ctx.t('count.items', { n: total })}</span></p></header>`;
+    html`<header class="entity-head"><p class="eyebrow">${ctx.t('areas.eyebrow')}</p><h1>${ctx.t(`nav.area.${area}`)}</h1><p class="lede">${ctx.t(`areadesc.${area}`)} <span class="count" data-area-total="${total}">${contagem(ctx, total)}</span></p></header>`;
   return html`${cabecalho}${island}${opts.grupos === false ? null : body}${opts.extra}`;
 }

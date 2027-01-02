@@ -2,8 +2,9 @@
 // Listing pages: home, layer hubs, sections, licenses hub and the Area Jornadas_e_Competencias. Static lists, search is handled by Pagefind.
 import type { Page, SiteLayer } from '@lib/kit';
 import { type Html, html, juntar, raw, vazio } from './html';
-import { type Ctx, anchor, cardList, cardText, groupBy, section, table, val, sectionTitle } from './util';
+import { type Ctx, anchor, buscaDaLista, cardList, cardText, contagem, groupBy, section, table, val, sectionTitle } from './util';
 import { AREA_DE_CAMADA, DATACENTER_SLUG, LICENSES_SLUG } from './routes';
+import { linkDosTemas, nomeDoTema, renderFundamentos } from './temas';
 import { licenseNotice } from './entity';
 import { GRUPOS } from '@lib/experience/ecosystem/camadas';
 import { COMECE_SLUG } from './comece';
@@ -25,7 +26,7 @@ export function sectionsOf(ctx: Ctx, layer: SiteLayer): Array<{ dir: string; key
     .map(([dir, list]) => ({ dir, key: dir === layer ? 'root' : dir.slice(layer.length + 1).replace(/\//g, '.'), pages: list }));
 }
 
-function groupKey(_ctx: Ctx, p: Page): string {
+function groupKey(ctx: Ctx, p: Page): string {
   const d = p.entity.data;
   switch (p.tipo) {
     case 'algoritmo':
@@ -42,11 +43,18 @@ function groupKey(_ctx: Ctx, p: Page): string {
       return String(d.familia ?? '');
     case 'stack':
       return String(d.dominio ?? '');
+    case 'tecnica':
+      return nomeDoTema(ctx, p.id) ?? '';
     case 'modelo':
       return String(d.familia ?? '');
     default:
       return '';
   }
+}
+
+function rotuloDoGrupo(ctx: Ctx, grupo: string): string {
+  const chave = [`area.${grupo}`, `v.familia.${grupo}`].find((k) => ctx.t.has(k));
+  return chave ? ctx.t(chave) : grupo || '-';
 }
 
 function groupedList(ctx: Ctx, pages: Page[]): Html {
@@ -55,7 +63,7 @@ function groupedList(ctx: Ctx, pages: Page[]): Html {
   return juntar(
     groups.map(
       ([g, list]) =>
-        html`<h3 id="g-${g.toLowerCase().replace(/[^a-z0-9]+/g, '-')}">${ctx.t.has(`area.${g}`) ? ctx.t(`area.${g}`) : g || '-'} <span class="count">${list.length}</span></h3>${cardList(ctx, list)}`,
+        html`<h3 id="g-${g.toLowerCase().replace(/[^a-z0-9]+/g, '-')}">${rotuloDoGrupo(ctx, g)} <span class="count">${list.length}</span></h3>${cardList(ctx, list)}`,
     ),
   );
 }
@@ -79,6 +87,7 @@ function renderMapas(ctx: Ctx): Html {
 
 export function renderLayer(ctx: Ctx, layer: SiteLayer): Html {
   if (layer === 'hubs') return renderMapas(ctx);
+  if (layer === 'fundamentals' && ctx.temas) return renderFundamentos(ctx, ctx.temas);
   const secs = sectionsOf(ctx, layer);
   const hubs = ctx.index
     .ofTipo('hub')
@@ -87,8 +96,7 @@ export function renderLayer(ctx: Ctx, layer: SiteLayer): Html {
   const direct = secs.find((s) => s.dir === layer);
   const sectionLinks = secs.filter((s) => s.dir !== layer);
   const cards = sectionLinks.map(
-    (s) =>
-      html`<li><a href="${ctx.href(s.dir)}">${sectionTitle(ctx, layer, s.key)}</a><span class="muted">${ctx.t('count.items', { n: s.pages.length })}</span></li>`,
+    (s) => html`<li><a href="${ctx.href(s.dir)}">${sectionTitle(ctx, layer, s.key)}</a><span class="muted">${contagem(ctx, s.pages.length)}</span></li>`,
   );
   return html`<header class="entity-head"><p class="eyebrow">${ctx.t('layer.label')}</p><h1>${ctx.t(`layer.${layer}`)}</h1><p class="lede">${ctx.t(
     `layerdesc.${layer}`,
@@ -103,6 +111,9 @@ export function renderLayer(ctx: Ctx, layer: SiteLayer): Html {
   }${hubs.length > 0 && section(ctx.t('s.maps'), html`<ul class="links">${hubs.map((h) => html`<li>${anchor(ctx, h)}</li>`)}</ul>`)}`;
 }
 
+/** Title of a section page, also in the browser tab. */
+export const tituloDaSecao = (ctx: Ctx, layer: SiteLayer, dir: string): string => sectionTitle(ctx, layer, dir.slice(layer.length + 1).replace(/\//g, '.'));
+
 /** `abertura`: what a context puts before the cards of its own listing (the role by demand matrix). */
 export function renderSection(ctx: Ctx, layer: SiteLayer, dir: string, abertura?: Html): Html {
   const pages = ctx.index.ofLayer(layer).filter((p) => p.route.split('/').slice(0, -1).join('/') === dir);
@@ -111,7 +122,7 @@ export function renderSection(ctx: Ctx, layer: SiteLayer, dir: string, abertura?
     ctx,
     layer,
     key,
-  )}</h1><p class="lede">${ctx.t('count.items', { n: pages.length })}</p>${abrirNoCatalogo(ctx, layer, pages)}</header>${introDaSecao(ctx, key)}${abertura}${buscaDaLista(ctx)}${groupedList(ctx, pages)}`;
+  )}</h1><p class="lede">${contagem(ctx, pages.length)}</p>${linkDosTemas(ctx, pages)}${abrirNoCatalogo(ctx, layer, pages)}</header>${introDaSecao(ctx, key)}${abertura}${buscaDaLista(ctx)}${groupedList(ctx, pages)}`;
 }
 
 /** Editorial opening of a listing, for the folders that have one (spec ia-e-carreira-por-papel). */
@@ -120,13 +131,6 @@ const INTRODUCOES: Record<string, string[]> = { 'ia-no-papel': ['1', '2', '3', '
 function introDaSecao(ctx: Ctx, key: string): Html {
   const chaves = INTRODUCOES[key];
   return chaves ? html`<section class="block">${chaves.map((c) => html`<p>${ctx.t(c)}</p>`)}</section>` : html``;
-}
-
-/** Local filter of a listing (spec palco-nas-paginas, Requirement 1.4): hidden until the script in Base.astro runs. */
-export function buscaDaLista(ctx: Ctx): Html {
-  return html`<search class="lista-busca" data-lista-busca hidden data-pagefind-ignore><input type="search" aria-label="${ctx.t('lista.busca')}" placeholder="${ctx.t(
-    'lista.busca',
-  )}"><p class="muted" data-lista-vazia hidden>${ctx.t('lista.vazia')}</p></search>`;
 }
 
 /** "Abrir no Catálogo" when every page of the listing has one tipo the Catalogo filters (Requirement 1.5). */

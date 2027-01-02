@@ -79,3 +79,27 @@ for (const url of ['/pt-BR/ai/skills/', '/pt-BR/hubs/', '/pt-BR/nao-existe/']) {
     expect(await semRolagemX(page)).toBe(true);
   });
 }
+
+// spec temas-de-fundamentos
+test('Fundamentos leva do tema ao item, e a busca do tema esconde os grupos vazios', async ({ page }) => {
+  const erros = errosDe(page);
+  await page.goto('/pt-BR/fundamentals/');
+  await page.getByRole('link', { name: 'Arquitetura e sistemas distribuídos' }).click();
+  await expect(page).toHaveURL(/fundamentals\/temas\/arquitetura\/$/);
+  await expect(page.locator('.tema-comece li')).toHaveCount(3);
+  await page.locator('[data-lista-busca] input').fill('multi-tenancy');
+  await expect(page.locator('main h3:visible')).toHaveText([/Isolamento de clientes/]);
+  await page.getByRole('link', { name: 'Multi-tenancy', exact: true }).click();
+  await expect(page.locator('h1')).toHaveText('Multi-tenancy');
+  await page.locator('.eyebrow').getByRole('link', { name: 'Arquitetura e sistemas distribuídos' }).click();
+  await expect(page).toHaveURL(/temas\/arquitetura\/#g-clientes$/);
+  expect(erros).toEqual([]);
+});
+
+test('as páginas de tema cabem no celular', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const rota of ['fundamentals', 'fundamentals/temas/trabalho', 'fundamentals/temas/seguranca', 'fundamentals/temas/licencas']) {
+    await page.goto(`/pt-BR/${rota}/`);
+    expect(await semRolagemX(page), rota).toBe(true);
+  }
+});

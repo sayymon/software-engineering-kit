@@ -3,18 +3,26 @@
 // One route for every page of a locale: entity pages and the generated listings (see render/routes.ts).
 import { aberturaDosModelos } from '../../catalog';
 import Base from '../../layouts/Base.astro';
-import { buildLocales, ctxFor, redirecionamentos, siteIndex } from '../../common/kit';
+import { buildLocales, ctxFor, redirecionamentos, siteIndex, temasDeFundamentos } from '../../common/kit';
 import { areaDeRota, rotasDeRedirecionamento, siteRoutes } from '../../common/render/routes';
 import { descricaoDaNota } from '../../common/render/seo';
 import { renderEntity } from '../../notas';
 import { contextoDoCatalogo } from '../../catalog';
 import { renderLayer, renderLicenses, renderSection } from '../../common/render/layers';
+import { renderTema } from '../../common/render/temas';
+import { tituloDaSecao } from '../../common/render/layers';
 import { cicloDoPrograma, matrizDePapeis } from '../../flows';
 import { renderJourneys, renderTrilha } from '../../journeys';
 import { renderArea, renderFluxos } from '../../common/render/areas';
 export function getStaticPaths() {
   return buildLocales().flatMap((locale) =>
-    [...siteRoutes(siteIndex(locale)), ...rotasDeRedirecionamento(siteIndex(locale), redirecionamentos())].map((route) => ({
+    [
+      ...siteRoutes(
+        siteIndex(locale),
+        temasDeFundamentos().map((t) => t.id),
+      ),
+      ...rotasDeRedirecionamento(siteIndex(locale), redirecionamentos()),
+    ].map((route) => ({
       params: { locale, slug: route.slug },
       props: { route },
     })),
@@ -58,10 +66,20 @@ switch (route.kind) {
     break;
   case 'section':
     html = String(renderSection(ctx, route.layer, route.dir, ABERTURAS[route.dir]?.(ctx)));
-    title = route.dir;
+    title = tituloDaSecao(ctx, route.layer, route.dir);
     layer = route.layer;
     tipo = 'section';
     break;
+  case 'tema': {
+    const tema = ctx.temas?.lista.find((t) => t.id === route.tema);
+    if (!tema) throw new Error(`unknown theme: ${route.tema}`);
+    html = String(renderTema(ctx, tema));
+    title = tema.nome[locale];
+    description = tema.descricao[locale];
+    layer = 'fundamentals';
+    tipo = 'section';
+    break;
+  }
   case 'licenses':
     html = String(renderLicenses(ctx));
     title = ctx.t('licenses.title');

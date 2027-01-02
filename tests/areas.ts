@@ -89,6 +89,7 @@ export const AREAS_DE_TESTE = {
       'tests/site/rotas.test.ts',
       'tests/site/seo.test.ts',
       'tests/site/listagens.test.ts',
+      'tests/site/temas.test.ts',
       'tests/site/notas-diagrama.test.ts',
       'tests/site/notas-de-ameaca.test.ts',
       'tests/site/html.test.ts',
