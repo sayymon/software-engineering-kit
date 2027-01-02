@@ -1,0 +1,51 @@
+# Notas novas do tema Computação e algoritmos (spec temas-de-fundamentos). Dos capítulos, guias e páginas longas foram lidos os trechos ligados a cada nota, e não o texto completo.
+lote: 12
+nome: computacao
+data: 2027-01-02
+papel: dev
+itens:
+  - id: processo_e_memoria
+    estado: publicado
+    fontes_relidas:
+      - { id: ostep_processo, data: 2027-01-02 }
+      - { id: ostep_memoria, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: maquina_virtual_e_conteiner
+    estado: publicado
+    fontes_relidas:
+      - { id: nist_conteineres, data: 2027-01-02 }
+      - { id: o_que_e_conteiner, data: 2027-01-02 }
+      - { id: ostep_maquina_virtual, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: condicao_de_corrida
+    estado: publicado
+    fontes_relidas:
+      - { id: cwe_corrida, data: 2027-01-02 }
+      - { id: detector_de_corrida, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: deadlock
+    estado: publicado
+    fontes_relidas:
+      - { id: ostep_defeitos_concorrencia, data: 2027-01-02 }
+      - { id: postgres_travas, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: programacao_assincrona
+    estado: publicado
+    fontes_relidas:
+      - { id: mdn_assincrono, data: 2027-01-02 }
+      - { id: nao_bloqueie_o_laco, data: 2027-01-02 }
+      - { id: asyncio_cuidados, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: modelos_de_execucao
+    estado: publicado
+    fontes_relidas:
+      - { id: threads_virtuais, data: 2027-01-02 }
+      - { id: ostep_eventos, data: 2027-01-02 }
+      - { id: wiki_atores, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'

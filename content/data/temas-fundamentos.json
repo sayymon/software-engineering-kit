@@ -426,15 +426,27 @@
         "en": "Computing and algorithms"
       },
       "descricao": {
-        "pt-BR": "Escolher a estrutura e o algoritmo que aguentam o tamanho do problema.",
-        "en": "Choose the structure and the algorithm that hold up to the size of the problem."
+        "pt-BR": "Entender como o programa roda e escolher a estrutura e o algoritmo que aguentam o tamanho do problema.",
+        "en": "Understand how the program runs and choose the structure and the algorithm that hold up to the size of the problem."
       },
       "comece": [
+        "processo_e_memoria",
         "analise_de_complexidade",
-        "array",
         "concorrencia_e_paralelismo"
       ],
       "grupos": [
+        {
+          "id": "maquina",
+          "nome": {
+            "pt-BR": "Como o programa roda",
+            "en": "How the program runs"
+          },
+          "seletores": [
+            {
+              "pasta": "operating-systems"
+            }
+          ]
+        },
         {
           "id": "custo",
           "nome": {

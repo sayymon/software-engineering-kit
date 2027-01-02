@@ -112,6 +112,6 @@ O risco dos dois é o mesmo: duas tarefas mexendo **na mesma coisa** ao mesmo te
 - Aumentar o número de conexões ao banco costuma piorar. O limite dele é menor do que parece.
 
 ## Próximo passo
-A disputa é por conexão ou serviço externo? Veja [[bulkhead|Bulkhead]].
+Um defeito que aparece às vezes? Veja [[condicao_de_corrida|Condição de corrida]]. Sistema congelado? [[deadlock|Deadlock]]. Escolhendo como atender muita gente? [[modelos_de_execucao|Modelos de execução]].
 
 Relacionado: [[analise_de_complexidade|Análise de complexidade]], [[consistencia_e_consenso|Consistência e consenso]] e [[backpressure|Backpressure]].
