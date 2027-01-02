@@ -6,7 +6,7 @@ descricao: Conjunto de componentes que busca ocultar presença ou manter acesso 
 fonte_ids:
   - nist_rootkit
 status: rascunho
-familia: distribuido-arquitetura
+familia: seguranca
 fontes:
   - id: nist_rootkit
     tipo: artigo

@@ -6,7 +6,7 @@ descricao: Controla criação, armazenamento, distribuição, rotação e revoga
 fonte_ids:
   - owasp_secrets
 status: rascunho
-familia: distribuido-arquitetura
+familia: seguranca
 tradeoffs:
   - "Ganha: segredo fora do código e com troca rápida; paga: mais um serviço essencial para operar"
   - "Ganha: registro de quem leu cada segredo; paga: a aplicação depende dele para subir"

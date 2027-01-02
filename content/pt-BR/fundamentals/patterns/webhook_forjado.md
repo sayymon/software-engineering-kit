@@ -6,7 +6,7 @@ descricao: Um receptor de eventos aceita chamada falsa ou repetida como se viess
 fonte_ids:
   - gh_webhooks
 status: rascunho
-familia: distribuido-arquitetura
+familia: seguranca
 fontes:
   - id: gh_webhooks
     tipo: artigo

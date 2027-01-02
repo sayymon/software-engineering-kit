@@ -8,7 +8,7 @@ fonte_ids:
   - owasp_threat_modeling
   - threat_modeling_manifesto
 status: rascunho
-familia: distribuido-arquitetura
+familia: seguranca
 tradeoffs:
   - "Ganha: risco discutido antes de o código existir; paga: horas de pessoas experientes"
   - "Ganha: controles escolhidos pelo risco real; paga: o modelo envelhece e precisa ser revisto"

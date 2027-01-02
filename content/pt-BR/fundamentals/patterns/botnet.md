@@ -6,7 +6,7 @@ descricao: Conjunto de dispositivos comprometidos sob controle coordenado de ter
 fonte_ids:
   - nist_botnet
 status: rascunho
-familia: distribuido-arquitetura
+familia: seguranca
 fontes:
   - id: nist_botnet
     tipo: artigo

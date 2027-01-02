@@ -6,7 +6,7 @@ descricao: Protege dados com algoritmos e gerenciamento de chaves adequados ao c
 fonte_ids:
   - owasp_cryptographic
 status: rascunho
-familia: distribuido-arquitetura
+familia: seguranca
 fontes:
   - id: owasp_cryptographic
     tipo: artigo

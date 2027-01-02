@@ -161,7 +161,8 @@
       "enum": [
         "distribuido-arquitetura",
         "gof",
-        "ia"
+        "ia",
+        "seguranca"
       ]
     },
     "subfamilia": {

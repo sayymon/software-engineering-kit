@@ -6,7 +6,7 @@ descricao: Governa dependências, artefatos, atualizações e integridade do pro
 fonte_ids:
   - nist_ssdf
 status: rascunho
-familia: distribuido-arquitetura
+familia: seguranca
 tradeoffs:
   - "Ganha: vulnerabilidade de terceiro conhecida cedo; paga: fluxo contínuo de atualizações"
   - "Ganha: origem do pacote verificada; paga: build mais lento e exceções para administrar"

@@ -7,7 +7,7 @@ fonte_ids:
   - owasp_authorization
   - owasp_top10
 status: rascunho
-familia: distribuido-arquitetura
+familia: seguranca
 dataVerificacao: 2026-11-28
 tags:
   - categoria:ataque

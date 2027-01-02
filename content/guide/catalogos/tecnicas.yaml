@@ -1404,17 +1404,19 @@ tecnicas:
     descricao: Tabela escrita que liga impacto e alcance ao nível de severidade e à resposta esperada.
     quando_usar:
     - Triagem de incidentes e bugs
+    - Combinar antes, com o negócio e o suporte, o que acorda alguém de madrugada
     quando_evitar:
     - Matriz tão complexa que ninguém usa
-    status: rascunho
+    status: publicado
     exemplo: "12% das compras falham. Sem outro meio de pagamento, é SEV2. Com outro meio funcionando, é SEV3: o contorno decide."
     matriz:
       colunas: ["Nível", "Impacto", "Exemplo", "Quem é acionado", "Comunicação", "Contenção", "Aprendizado"]
       linhas:
-      - ["SEV1", "Função central fora do ar para todos ou quase todos, perda de dados, dado pessoal exposto ou prazo de contrato sendo violado", "Ninguém consegue concluir uma compra", "Plantão a qualquer hora, incident commander e segundo plantão; liderança avisada", "Primeira em até 15 minutos (não verificado), depois a cada 30 minutos; página de status; a PM aprova o texto", "Agressiva: voltar a versão, desligar o sinalizador, isolar", "Post-mortem formal"]
-      - ["SEV2", "Função central degradada, ou fora para parte dos clientes, sem contorno razoável; ou consumo que vai esgotar o orçamento de erro", "12% das compras falham no único meio de pagamento de uma região", "Plantão a qualquer hora; incident commander quando há mais de um time", "Primeira em até 30 minutos (não verificado), depois a cada 60 minutos (não verificado), para quem foi afetado", "Seletiva: sinalizador e degradação controlada", "Post-mortem formal"]
+      - ["SEV1", "Função central fora do ar para todos ou quase todos, perda de dados, dado pessoal exposto ou prazo de contrato sendo violado", "Ninguém consegue concluir uma compra", "Plantão a qualquer hora, incident commander e segundo plantão; liderança avisada", "Primeira em até 15 minutos, depois a cada 30 minutos; página de status; a PM aprova o texto", "Agressiva: voltar a versão, desligar o sinalizador, isolar", "Post-mortem formal"]
+      - ["SEV2", "Função central degradada, ou fora para parte dos clientes, sem contorno razoável; ou consumo que vai esgotar o orçamento de erro", "12% das compras falham no único meio de pagamento de uma região", "Plantão a qualquer hora; incident commander quando há mais de um time", "Primeira em até 30 minutos, depois a cada 60 minutos, para quem foi afetado", "Seletiva: sinalizador e degradação controlada", "Post-mortem formal"]
       - ["SEV3", "Impacto limitado e com contorno, ou função não central, sem risco a dados", "12% das compras falham num meio de pagamento, e os outros funcionam", "Dono do serviço no horário de trabalho; ninguém acorda", "Aviso ao dono e ticket", "Só se houver risco de piorar", "Registro leve"]
     como_aplicar:
+    - "Ajuste a matriz antes do primeiro incidente: troque os exemplos pelos do seu sistema, com porcentagem de clientes afetados, e confira os prazos com o seu contrato. Os daqui são um ponto de partida do kit"
     - "Meça o alcance: quantos clientes, qual função e se há dado em risco"
     - "Ache a linha da matriz pelo impacto, e não pelo susto"
     - "Na dúvida entre dois níveis, use o mais alto e reveja no post-mortem"

@@ -18,26 +18,26 @@ quando_evitar:
   - "A maioria dos sistemas: o padrão acrescenta complexidade e risco, e só vale em partes do domínio que ganham com ele"
   - CRUD simples, em que o modelo único resolve
   - Leitura em banco próprio sem um time que saiba lidar com consistência eventual
-status: rascunho
+status: publicado
 fontes:
   - id: ms_cqrs
     tipo: artigo
     titulo: "Pattern: Command Query Responsibility Segregation (microservices.io)"
     link: https://microservices.io/patterns/data/cqrs.html
     status_revisao: revisada
-    proxima_revisao: 2027-11-22
+    proxima_revisao: 2028-01-01
   - id: fowler_cqrs
     tipo: artigo
     titulo: CQRS (Martin Fowler)
     link: https://martinfowler.com/bliki/CQRS.html
     status_revisao: revisada
-    proxima_revisao: 2027-11-22
+    proxima_revisao: 2028-01-01
   - id: azure_cqrs
     tipo: artigo
     titulo: CQRS pattern (Azure Architecture Center)
     link: https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs
     status_revisao: revisada
-    proxima_revisao: 2027-11-22
+    proxima_revisao: 2028-01-01
 categorias:
   - "[[system_design_arquitetura|System design e arquitetura]]"
   - "[[mensageria_streaming|Mensageria e streaming]]"
@@ -79,12 +79,49 @@ variacoes:
   - arq-escolha-dados
   - arq-mensageria
 notaCompleta: []
-dataVerificacao: 2026-12-30
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 ---
 # CQRS
 <!-- padrao:gen -->
+
+## A ideia
+Um caminho para mudar dados e outro para mostrar dados. A mudança passa pelas regras do negócio; a consulta entrega pronto o que a tela precisa.
+
+```mermaid
+flowchart TD
+  U["Pessoa"]:::base -- "muda algo" --> C["Comando: fechar pedido"]:::foco
+  C --> R["Regras do negócio"]:::foco --> E[("Modelo de escrita")]:::bom
+  E -- "atualiza" --> L[("Modelo de leitura")]:::bom
+  U -- "quer ver" --> Q["Consulta: meus pedidos"]:::base --> L
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+```
+
+## Comece pelo nível mais simples
+| Nível | O que muda | Atraso na leitura |
+|---|---|---|
+| 1. Código separado | Uma função que fecha o pedido, outra que lista pedidos, no mesmo banco | Não |
+| 2. Modelo de leitura no mesmo banco | Uma visão ou tabela já no formato da tela, atualizada na mesma transação | Não |
+| 3. Banco de leitura próprio | A escrita publica eventos, e a leitura se atualiza por eles | Sim |
+
+Cada nível custa mais do que o anterior. Só suba quando o de baixo não atender, com medição na mão.
+
+**Precisa de mensageria ou de Event Sourcing?** Não. São combinações possíveis, e cada uma traz o próprio custo.
+
+## Erros comuns
+- Aplicar no sistema inteiro. A recomendação é usar só na parte do domínio que ganha com isso.
+- Ir direto ao nível 3 e descobrir que a pessoa salva e não vê o que salvou.
+- Pôr regra de negócio na leitura.
+
+## Para quem já tem experiência
+- No nível 3, publique com [[transactional_outbox|Transactional Outbox]] e faça a projeção aceitar evento repetido.
+- Meça o atraso da projeção e tenha um jeito ensaiado de reconstruí-la do zero.
+- Para a pessoa que acabou de salvar, leia da escrita ou mostre o resultado do próprio comando.
+- Dê ao comando o nome da intenção: `ReservarQuarto`, e não `AtualizarSituacao`.
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]

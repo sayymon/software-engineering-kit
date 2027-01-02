@@ -7,7 +7,7 @@ fonte_ids:
   - owasp_vdm
   - nist_ssdf
 status: rascunho
-familia: distribuido-arquitetura
+familia: seguranca
 dataVerificacao: 2026-11-28
 tags:
   - categoria:ataque

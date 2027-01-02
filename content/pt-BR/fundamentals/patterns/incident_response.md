@@ -6,7 +6,7 @@ descricao: Coordena detecção, contenção, erradicação, recuperação e apre
 fonte_ids:
   - nist_csf
 status: rascunho
-familia: distribuido-arquitetura
+familia: seguranca
 fontes:
   - id: nist_csf
     tipo: artigo

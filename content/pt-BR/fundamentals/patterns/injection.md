@@ -7,7 +7,7 @@ fonte_ids:
   - owasp_sqli
   - owasp_secure_coding
 status: rascunho
-familia: distribuido-arquitetura
+familia: seguranca
 dataVerificacao: 2026-11-28
 tags:
   - categoria:ataque

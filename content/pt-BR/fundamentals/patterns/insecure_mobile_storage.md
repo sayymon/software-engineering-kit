@@ -6,7 +6,7 @@ descricao: Dados ou credenciais sensíveis são armazenados no dispositivo sem p
 fonte_ids:
   - owasp_mobile_2024
 status: rascunho
-familia: distribuido-arquitetura
+familia: seguranca
 dataVerificacao: 2026-11-28
 tags:
   - categoria:ataque

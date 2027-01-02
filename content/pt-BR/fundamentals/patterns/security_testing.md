@@ -6,7 +6,7 @@ descricao: Verifica controles e regressões com testes proporcionais ao risco e 
 fonte_ids:
   - owasp_asvs
 status: rascunho
-familia: distribuido-arquitetura
+familia: seguranca
 tradeoffs:
   - "Ganha: falha encontrada antes de publicar; paga: tempo no pipeline e triagem de falso positivo"
   - "Ganha: cobertura contínua de erro conhecido; paga: não substitui revisão nem teste por pessoa"
