@@ -10,7 +10,8 @@
 - [x] 5.2 Computação: processo e memória, máquina virtual e contêiner, condição de corrida, deadlock, programação assíncrona e modelos de execução, nos dois idiomas. Arquivo `12-computacao.yaml`. _Requirement 5_ Feito em 2027-01-02.
 - [x] 5.3 Dados: tipos de banco, índices, isolamento de transações, replicação, bloco, arquivo e objeto, backup, e linha e coluna, nos dois idiomas. Arquivo `13-dados-e-armazenamento.yaml`. _Requirement 5_ Feito em 2027-01-02.
 - [x] 5.4 Arquitetura: DNS, TLS e certificados, balanceamento de carga, CDN, single-tenancy e como escolher o isolamento de clientes, nos dois idiomas. Arquivo `14-redes-e-isolamento-de-clientes.yaml`. _Requirement 5_ Feito em 2027-01-02.
-- [ ] 5.5 Notas novas dos outros temas, um lote por tema. Ordem: Interface, Código, IA, Operar. _Requirement 5_
+- [x] 5.5 Interface: princípios de acessibilidade, teclado e foco, leitor de tela, contraste e cor, e internacionalização, nos dois idiomas; `acessibilidade_e_i18n` reescrita como mapa do tema. Arquivo `15-interface-e-acessibilidade.yaml`. _Requirement 5_ Feito em 2027-01-02.
+- [ ] 5.6 Notas novas dos outros temas, um lote por tema. Ordem: Código, IA, Operar. _Requirement 5_
 - [ ] 6. No fim: `Estado: concluída` e `npm run specs`.
 
 A 4 e a 5 dependem da 1.
