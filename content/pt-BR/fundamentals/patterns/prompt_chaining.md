@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Tarefas simples que um prompt resolve
   - Fluxos que exigem decisões dinâmicas sobre os passos (use ReAct ou Orchestrator-Workers)
-status: rascunho
+status: publicado
 categorias:
   - "[[orquestracao_llm|Orquestração de LLM]]"
   - "[[framework_agentes|Framework de agentes]]"
@@ -42,12 +42,49 @@ casosDeUso:
   - "[[resumo_de_documentos|Resumo de documentos]]"
 variacoes: []
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 ---
 # Prompt Chaining
 <!-- padrao:gen -->
+
+## A ideia
+Uma linha de montagem: cada chamada ao modelo faz uma parte pequena e passa adiante. No meio, o seu código confere.
+
+```mermaid
+flowchart TD
+  A["Faz o roteiro"]:::base --> C{"Tem as 4 seções pedidas?"}:::foco
+  C -- "sim" --> B["Escreve o texto"]:::base --> D["Traduz"]:::bom
+  C -- "não" --> X["Para e avisa"]:::ruim
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
+```
+
+O erro aparece na etapa em que nasce, e não só no fim.
+
+## Se você está começando
+Tente primeiro **uma** chamada com uma boa instrução. Divida quando ela falhar sempre no mesmo ponto: esse ponto vira uma etapa.
+
+## Erros comuns
+- Não conferir entre as etapas. O erro da primeira cresce nas seguintes.
+- Conferir com outro modelo o que um código simples resolve, como contar seções.
+- Passar adiante tudo o que já foi dito. Passe só o que a próxima etapa precisa.
+- Dividir demais. Cada etapa soma demora e custo.
+
+## Qual escolher
+- **Prompt Chaining:** os passos são conhecidos e têm ordem.
+- **[[parallelization_llm|Parallelization]]:** os passos não dependem uns dos outros.
+- **[[routing_llm|Routing]]:** cada pedido segue um caminho diferente.
+- **[[react_agente|ReAct]]:** não dá para saber os passos antes de começar.
+
+## Para quem já tem experiência
+- Guarde a saída de cada etapa. Você retoma do meio e avalia cada uma em separado.
+- Cada etapa pode usar um modelo diferente. Comece pelo mais barato que passa na avaliação dela.
+- É o fluxo mais fácil de testar; só saia dele com motivo.
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]

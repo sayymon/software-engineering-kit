@@ -164,6 +164,7 @@
     "anthropic",
     "anthropic_agents",
     "anthropic_define_success_evals",
+    "anthropic_pesquisa_multiagente",
     "anthropic_prompt_caching",
     "anthropic_skills",
     "anti_corruption_layer",

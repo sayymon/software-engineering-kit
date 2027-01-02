@@ -17,7 +17,7 @@ quando_usar:
 quando_evitar:
   - Tarefas com resposta objetiva verificável por código (teste automatizado é melhor)
   - Decisões de alto risco sem validação por humanos
-status: rascunho
+status: publicado
 categorias:
   - "[[evals_observabilidade|Evals e observabilidade]]"
 familia: ia
@@ -43,12 +43,51 @@ casosDeUso:
   - "[[construcao_de_agentes|Construção de agentes]]"
 variacoes: []
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 ---
 # LLM-as-Judge
 <!-- padrao:gen -->
+
+## A ideia
+Um modelo corrige as provas de outro, com um gabarito de critérios. Dá para avaliar milhares de respostas, o que pessoas não conseguiriam.
+
+```mermaid
+flowchart TD
+  R["Resposta do assistente"]:::base --> J["Juiz: segue os critérios escritos"]:::foco
+  F["Fonte usada na resposta"]:::base --> J
+  J --> N["Aprovado ou reprovado, com o motivo"]:::bom
+  H["Notas dadas por pessoas"]:::base -. "conferem o juiz" .-> J
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+```
+
+O juiz também erra. Antes de confiar nele, compare com notas dadas por pessoas.
+
+## Como começar
+1. Junte de 50 a 100 respostas reais e peça a pessoas que as avaliem.
+2. Escreva **um** critério por vez, com resposta sim ou não.
+3. Rode o juiz nas mesmas respostas.
+4. Leia as discordâncias e ajuste o critério.
+5. Só então use em escala, e repita a conferência de tempos em tempos.
+
+## Vícios conhecidos
+- **Posição:** numa comparação, tende a preferir uma das posições. Inverta a ordem e compare.
+- **Tamanho:** tende a preferir a resposta longa.
+- **Semelhança:** tende a favorecer texto do próprio modelo.
+
+## Erros comuns
+- Usar juiz no que um código confere, como formato ou conta.
+- Nota de 1 a 10 sem dizer o que é um 7.
+- Mudar o modelo juiz e comparar com as notas antigas.
+
+## Para quem já tem experiência
+- Olhe separadamente quanto ele aprova o ruim e quanto reprova o bom. A concordância geral engana quando quase tudo é bom.
+- O texto avaliado pode trazer instruções para o juiz. Separe-o como dado.
+- Fixe a versão do modelo e da instrução do juiz junto com o resultado.
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]

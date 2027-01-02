@@ -14,7 +14,8 @@
 - [x] 6.1 Lote 4: 17 padrões de resiliência, mensageria, consistência e escala, com o bloco "A ideia" e as fontes relidas. Arquivo `04-resiliencia-e-mensageria.yaml`. _Requirements 5, 7_ Feito em 2027-01-01. O dono pediu o bloco com diagrama em todos os conceitos fundamentais, e por isso estes padrões passaram à frente das raias comuns.
 - [x] 6.2 Lote 5: 13 padrões de estilo arquitetural, integração, borda e autorização, no mesmo formato. Arquivo `05-estilos-borda-e-autorizacao.yaml`. _Requirements 5, 7_ Feito em 2027-01-01. Com ele, toda a família de arquitetura distribuída está revisada. No mesmo lote saiu o campo `notaCompleta` de 34 notas em que ele apontava para a própria página.
 - [x] 6.3 Lote 6: os 17 padrões GoF que faltavam e o Middleware, que estava na família GoF por engano e passou para integração e borda. Arquivo `06-padroes-gof.yaml`. _Requirements 5, 7_ Feito em 2027-01-01.
-- [ ] 6.4 Bloco "A ideia", com diagrama, nos demais conceitos de `content/pt-BR/fundamentals`, um grupo por lote: padrões de IA (21) e de segurança (35), e depois as outras pastas. _Requirement 5_
+- [x] 6.4 Lote 7: os 21 padrões de IA, no mesmo formato. Arquivo `07-padroes-de-ia.yaml`. _Requirements 5, 7_ Feito em 2027-01-01.
+- [ ] 6.5 Bloco "A ideia", com diagrama, nos demais conceitos de `content/pt-BR/fundamentals`, um grupo por lote: padrões de segurança (35), e depois as outras pastas. _Requirement 5_
 - [ ] 7. Raias comuns. _Requirement 5_
 - [ ] 8. Lotes seguintes: técnicas, artefatos, papéis, ritos e variáveis, pela ordem do relatório, até 60 itens por lote. Técnica e artefato ganham `fonte_ids` (decisão 5). _Requirement 5_
 - [ ] 9. Lotes seguintes: uma demanda por lote, começando por bug, incidente, segurança e migração. _Requirement 5_
