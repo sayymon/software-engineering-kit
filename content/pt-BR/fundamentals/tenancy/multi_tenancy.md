@@ -53,6 +53,7 @@ Dividir a estrutura reduz o custo. Em troca, você precisa **provar** o isolamen
 - Banco por tenant: isolamento forte, custo e automação maiores.
 - Instância dedicada: atende contrato ou regulação, com custo mais alto.
 - Escolha por dado e por cliente; é possível combinar modelos.
+- Na dúvida entre eles, siga o roteiro de [[como_escolher_isolamento_de_clientes|Como escolher o isolamento de clientes]].
 
 ## Isolamento
 - Tenant faz parte da identidade e da autorização, não só do filtro.

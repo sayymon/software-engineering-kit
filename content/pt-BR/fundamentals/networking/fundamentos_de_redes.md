@@ -111,4 +111,7 @@ Três palavras aparecem em todo problema de rede:
 ## Pratique
 Abra as ferramentas do navegador, aba de rede, e recarregue um site. Num pedido, ache o tempo de nome, conexão, TLS e espera. Recarregue e veja quais somem, porque a conexão foi reaproveitada. Por fim, simule uma rede lenta e anote o que muda.
 
+## Próximo passo
+Siga o caminho de um pedido, uma parada por vez: [[resolucao_de_nomes_dns|DNS]], [[tls_e_certificados|TLS e certificados]], [[balanceamento_de_carga|Balanceamento de carga]] e [[rede_de_distribuicao_de_conteudo|CDN]].
+
 Relacionado: [[consistencia_e_consenso|Consistência e consenso]], [[timeout|Timeout]], [[retry_backoff_exponencial|Retry com backoff]] e [[circuit_breaker|Circuit breaker]].
