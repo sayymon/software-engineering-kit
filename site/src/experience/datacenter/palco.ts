@@ -42,10 +42,11 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
   const pular = porId<HTMLButtonElement>('dc-pular');
   const cheia = porId<HTMLButtonElement>('dc-cheia');
   const passos = porId('dc-passos');
+  const hud = porId('dc-hud');
 
   // The panel and the trail live inside the stage while it is open, and in the page when it is not.
   const moveis = [
-    [porId('dc-trilha'), porId('dc-hud')],
+    [porId('dc-trilha'), hud],
     [porId('dc-painel'), tela],
     [porId('dc-saude'), tela],
   ].map(([no, dentro]) => {
@@ -365,7 +366,9 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
   function cobrir(): void {
     const painel = moveis[1]!.no;
     if (!painel.hidden && estado?.nivel === 'sala' && estado.rack)
-      return void (largo.matches ? cena?.cobrir(painel.offsetWidth + 16 - fala.offsetWidth * 0.55, 0) : cena?.cobrir(0, painel.offsetHeight));
+      return void (largo.matches
+        ? cena?.cobrir(painel.offsetWidth + 16 - fala.offsetWidth * 0.55, 0)
+        : cena?.cobrir(0, painel.offsetHeight + 8, hud.offsetTop + hud.offsetHeight));
     cena?.cobrir(0, fala.offsetHeight * (largo.matches ? 0.75 : 0.95));
   }
   const medida = new ResizeObserver(cobrir);
@@ -423,6 +426,8 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
       pausa.hidden = quieto;
       cena.pausar(parado || quieto);
       if (estado) {
+        // Before the walk, which stops where what is free of the stage shows the rack.
+        cobrir();
         cena.mostrar(estado, !quieto);
         conversar(estado);
       }
@@ -487,6 +492,7 @@ export function criarPalco(host: HTMLElement, { t, ir, racks, itens }: Pagina) {
       estado = novo;
       if (visita && (novo.nivel !== 'sala' || novo.rack)) pararVisita();
       if (cena) {
+        cobrir();
         cena.mostrar(novo, !menosMovimento());
         conversar(novo);
         if (outraSala && !parado && !menosMovimento()) anunciar(novo.sala);

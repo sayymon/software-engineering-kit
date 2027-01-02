@@ -147,6 +147,7 @@ Segurança (antes Cofre), Estúdio e Bancada não estavam na ideia original. O d
 13. **Painel de saúde dos provedores** (2026-12-31). O painel da esquerda da recepção e o do fundo da Sala de Servidores abrem a mesma experiência: a pessoa caminha até a tela, que mostra a saúde dos provedores de nuvem e dos serviços do catálogo, no espírito do Downdetector, e as ferramentas de monitoramento do catálogo, com filtro. Os dados são os das páginas oficiais de status, lidos pelo navegador só quando o painel abre. Provedor que não permite a leitura, como a Azure, mostra o link oficial, sem estado estimado. O botão "Saúde dos provedores" abre o painel também na lista.
 
 14. **Sala Segurança, caminhada mais calma e cartaz do código** (2026-12-31). A sala Cofre passa a se chamar Segurança; o id `cofre` continua nos endereços, para não quebrar links. A caminhada até a porta e a entrada na sala ficam quase duas vezes mais lentas. O cartaz "Leia o código" abre o repositório no GitHub em outra aba, com o convite para deixar uma estrela.
+15. **Toque e enquadramento no celular** (2027-01-01). Na cena, a pinça aproxima e afasta (de 0,75 a 4 vezes), e o dedo olha para os lados, para cima e para baixo: a cena acompanha o dedo, como num mapa. Um dedo na cena não rola a página; a rolagem fica na conversa, no painel e fora do palco. Com o painel embaixo, a câmera se afasta até a estante caber inteira na parte livre, e o SEK Bot fica ao lado dela. O zoom volta a 1 a cada caminhada.
 
 ## O que o protótipo mostrou (2026-12-30)
 

@@ -44,7 +44,7 @@ export interface Cena {
   /** The bell rang too much: the security bot comes (`chegou`) and takes the person out through the home page (`saiu`). */
   expulsar(chegou: () => void, saiu: () => void): void;
   /** Part of the stage covered by the panel, in pixels: the scene moves to what is left. */
-  cobrir(esquerda: number, embaixo: number): void;
+  cobrir(esquerda: number, embaixo: number, emCima?: number): void;
   pausar(parado: boolean): void;
   destruir(): void;
 }

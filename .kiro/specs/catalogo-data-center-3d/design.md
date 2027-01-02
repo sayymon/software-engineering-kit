@@ -152,7 +152,7 @@ No balcão, a pergunta "O que você procura no catálogo hoje?" já aparece com 
 - **Sala:** todas usam o mesmo esqueleto (`cenario.ts`). O que muda é o tema: cores, desenho da gaveta, três ou quatro nichos, o que pende do teto e a peça do fundo.
 - **Rack:** até 40 gavetas, uma por item. Parada em frente, a pessoa lê o nome em cada uma e pode clicar.
 - **Câmera:** cada caminhada dura até 4,4 segundos, e um clique ou "Pular a caminhada" leva ao fim. Arrastar olha em volta, clicar no piso anda.
-- **Celular:** a conversa e o painel sobem de baixo, e a cena ocupa o topo.
+- **Celular:** a conversa e o painel sobem de baixo, e a cena ocupa o topo. `lib/experience/datacenter/olhar.ts` calcula, a partir do que o painel e a trilha cobrem, a distância até a estante e o lugar e o tamanho do robô. A pinça muda `camera.zoom` e mantém no lugar o que está entre os dedos.
 
 Ao trocar de lugar, a geometria e as placas são liberadas com `dispose()`. Parada, a cena desenha a 30 quadros por segundo; pausada, fora da tela ou com a aba escondida, não desenha.
 
