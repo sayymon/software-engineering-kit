@@ -31,6 +31,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { giroDaPinca, limitar, type Moldura, moldura, SOBE, ZOOM } from '@lib/experience/datacenter/olhar';
 import {
   ATRIO,
   caminhoAtePorta,
@@ -176,8 +177,14 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
   let salaMontada: string | undefined;
   let estado: Estado | undefined;
   let eu: Olhar = para(CHEGADA);
-  /** What the person added to the view by dragging. */
-  const desvio = { giro: 0, sobe: 0, alvoGiro: 0, alvoSobe: 0 };
+  /** What the person added to the view by dragging and with two fingers. */
+  const desvio = { giro: 0, sobe: 0, zoom: 1, alvoGiro: 0, alvoSobe: 0, alvoZoom: 1 };
+  const olharReto = (): void => {
+    desvio.alvoGiro = desvio.alvoSobe = 0;
+    desvio.alvoZoom = 1;
+  };
+  /** With the panel below the scene, how it shows the rack the person stands in front of. */
+  let quadroDoRack: Moldura | undefined;
   let passos: Passo[] = [];
   let atual: { p: Passo; t: number } | undefined;
   let andava = false;
@@ -192,7 +199,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
   let relogio = 1;
   let largura = 1;
   let altura = 1;
-  const coberto = { x: 0, y: 0, alvoX: 0, alvoY: 0 };
+  const coberto = { x: 0, y: 0, alvoX: 0, alvoY: 0, topo: 0, base: 0 };
   const roboVai = new Vector3(0, 1.3, -1.1);
   let velocidade = 0;
 
@@ -305,7 +312,10 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
   function roboAoLado(o: Olhar): void {
     if (!salao) return void roboVai.set(0, 1.42, -0.95);
     const largo = largura / altura > 1;
-    if (noRack()) roboVai.copy(naFrente(o, 2, largo ? 1.55 : 0.75, largo ? 1.22 : 1.9));
+    if (noRack() && quadroDoRack) {
+      const { frente: f, direita, sobe } = quadroDoRack.robo;
+      roboVai.copy(naFrente(o, f, direita, o.y + Math.tan(o.sobe) * f + sobe));
+    } else if (noRack()) roboVai.copy(naFrente(o, 2, largo ? 1.55 : 0.75, largo ? 1.22 : 1.9));
     else roboVai.copy(naFrente(o, 3.7, largo ? 1.75 : 0.4, 1.1));
   }
 
@@ -397,7 +407,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     // The walk starts from where the person is looking, after any number of turns.
     eu.giro = perto(0, eu.giro + desvio.giro);
     desvio.giro = 0;
-    desvio.alvoGiro = desvio.alvoSobe = 0;
+    olharReto();
     robo.apontar(false);
 
     if (novo.nivel === 'recepcao') {
@@ -471,16 +481,27 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     const parada = paradaDoRack(r);
     if (!estreito) parada.x += r.lado * 0.2;
     const o = para(parada);
+    quadroDoRack = coberto.topo ? moldura({ largura, altura, topo: coberto.topo, base: coberto.base, fov: abertura() }, !!e.item) : undefined;
     porNomes(e, r, i);
     const cel = e.item ? celulasDoRack[e.unidades?.findIndex((u) => u.id === e.item) ?? -1] : undefined;
     if (cel) {
       const f = r.x - r.lado * (RACK.profundidade / 2);
-      o.x = f - r.lado * (estreito ? 1.7 : 1.45);
+      o.x = f - r.lado * (quadroDoRack?.longe ?? (estreito ? 1.7 : 1.45));
       o.y = Math.max(0.85, Math.min(1.75, cel.y + 0.12));
       // The local x of the front runs along z, mirrored on the right wall.
       const z = r.z + r.lado * cel.x;
       o.z = z;
       o.sobe = Math.atan2(cel.y - o.y, 1.5);
+    }
+    if (quadroDoRack) {
+      if (!cel) {
+        o.x = r.x - r.lado * (RACK.profundidade / 2 + quadroDoRack.longe);
+        o.y = RACK.altura / 2 + 0.05;
+        o.sobe = 0;
+      }
+      const aoLado = naFrente(o, 0, quadroDoRack.passo, o.y);
+      o.x = aoLado.x;
+      o.z = aoLado.z;
     }
     const longe = Math.abs(eu.z - r.z);
     const rumo = Math.sign(r.z - eu.z);
@@ -497,6 +518,13 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
         { seguir: longe > 5, robo: longe > 5 },
       ),
     );
+  }
+
+  /** The stage or what covers it changed: who stands in front of a rack steps to where it fits again. */
+  function reenquadrar(): void {
+    if (!noRack() || !salao || expulsando || atual || passos.length || (!quadroDoRack && !coberto.topo)) return;
+    dentroDaSala(estado as Extract<Estado, { nivel: 'sala' }>);
+    if (!anima) terminar();
   }
 
   /** Names over the drawers of the rack the person stands in front of. */
@@ -570,7 +598,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     guardaVai.copy(guarda.corpo.position);
     expulsando = true;
     portasNoPiso(false);
-    desvio.alvoGiro = desvio.alvoSobe = 0;
+    olharReto();
     roboVai.set(0, 1.5, -0.5);
     const entra = (): void => {
       guardaVai.set(1.2, 1.3, 1.5);
@@ -624,7 +652,8 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     if (tela && !expulsando) {
       anima = animar && !parado;
       eu.giro = perto(0, eu.giro + desvio.giro);
-      desvio.giro = desvio.alvoGiro = desvio.alvoSobe = 0;
+      desvio.giro = 0;
+      olharReto();
       const { x, y, z } = tela.position;
       const { width, height } = (tela.geometry as BoxGeometry).parameters;
       const longe = Math.max(height, width / camera.aspect) / 2 / Math.tan((camera.fov * Math.PI) / 360);
@@ -674,6 +703,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     if (anda !== andava) saida.andando((andava = anda));
   }
 
+  const naTela = new Vector3();
   const alvoDoOlhar = new Vector3();
   const passada = new Vector3();
   function moverRobo(dt: number): void {
@@ -684,7 +714,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     velocidade += (v - velocidade) * Math.min(1, dt * 6);
     const olhaPra = velocidade > 0.9 ? Math.atan2(-passada.x, -passada.z) : Math.atan2(eu.x - corpo.position.x, eu.z - corpo.position.z);
     corpo.rotation.y += (perto(corpo.rotation.y, olhaPra) - corpo.rotation.y) * Math.min(1, dt * 5);
-    const cabe = salao ? (noRack() && !andava ? 0.68 : 1.05) : andava && estado?.nivel === 'sala' ? 1.05 : 1.45;
+    const cabe = salao ? (noRack() && !andava ? (quadroDoRack?.robo.escala ?? 0.68) : 1.05) : andava && estado?.nivel === 'sala' ? 1.05 : 1.45;
     corpo.scale.setScalar(corpo.scale.x + (cabe - corpo.scale.x) * Math.min(1, dt * 4));
     robo.olhar(alvoDoOlhar.set(eu.x, eu.y, eu.z));
     robo.atualizar(relogio, dt, velocidade);
@@ -698,6 +728,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     }
   }
 
+  const abertura = (): number => (largura / altura < 1 ? 74 : 60);
   function enquadrar(): void {
     coberto.x += (coberto.alvoX - coberto.x) * 0.16;
     coberto.y += (coberto.alvoY - coberto.y) * 0.16;
@@ -706,7 +737,8 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
       coberto.y = coberto.alvoY;
     }
     camera.aspect = largura / altura;
-    camera.fov = largura / altura < 1 ? 74 : 60;
+    camera.fov = abertura();
+    camera.zoom = desvio.zoom;
     if (Math.abs(coberto.x) + Math.abs(coberto.y) > 1) camera.setViewOffset(largura, altura, -coberto.x / 2, coberto.y / 2, largura, altura);
     else camera.clearViewOffset();
     camera.updateProjectionMatrix();
@@ -715,9 +747,11 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
   function pintar(dt: number): void {
     desvio.giro += (desvio.alvoGiro - desvio.giro) * Math.min(1, dt * 9);
     desvio.sobe += (desvio.alvoSobe - desvio.sobe) * Math.min(1, dt * 9);
+    desvio.zoom += (desvio.alvoZoom - desvio.zoom) * Math.min(1, dt * 9);
     if (!anima) {
       desvio.giro = desvio.alvoGiro;
       desvio.sobe = desvio.alvoSobe;
+      desvio.zoom = desvio.alvoZoom;
     }
     enquadrar();
     // Breathing keeps the view alive without moving it.
@@ -747,6 +781,9 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     if (nivel === 2) composer.render(dt);
     else renderer.render(cena, camera);
     host.dataset.desenhos = String(renderer.info.render.calls);
+    host.dataset.olhar = [desvio.giro, desvio.sobe, desvio.zoom].map((v) => v.toFixed(3)).join(' ');
+    naTela.copy(robo.corpo.position).project(camera);
+    host.dataset.robo = `${Math.round(((naTela.x + 1) / 2) * largura)} ${Math.round(((1 - naTela.y) / 2) * altura)}`;
   }
 
   const qualidade = (): void => {
@@ -765,7 +802,8 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     }
     const passou = antes ? (agora - antes) / 1000 : 0.016;
     // Standing still, thirty frames a second are enough.
-    if (antes && !andava && anima && passou < 0.03 && Math.abs(desvio.alvoGiro - desvio.giro) < 0.001) {
+    const gira = Math.abs(desvio.alvoGiro - desvio.giro) + Math.abs(desvio.alvoSobe - desvio.sobe) + Math.abs(desvio.alvoZoom - desvio.zoom);
+    if (antes && !andava && anima && passou < 0.03 && gira < 0.001) {
       quadro = requestAnimationFrame(laco);
       return;
     }
@@ -848,19 +886,52 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     const { origin, direction } = raio.ray;
     if (salao && direction.y < -0.05) return { tipo: 'chao', id: '', nome: '', z: origin.z - (origin.y / direction.y) * direction.z };
   }
-  let arrasto: { x: number; y: number; giro: number; sobe: number; moveu: boolean } | undefined;
+  let arrasto: { id: number; x: number; y: number; giro: number; sobe: number; moveu: boolean } | undefined;
+  /** Fingers on the scene. With two, they zoom and carry the view. */
+  const dedos = new Map<number, { x: number; y: number }>();
+  let pinca: { abertos: number; x: number; y: number } | undefined;
+  const entreDedos = (): { abertos: number; x: number; y: number } => {
+    const [a, b] = [...dedos.values()] as [{ x: number; y: number }, { x: number; y: number }];
+    const r = canvas.getBoundingClientRect();
+    return { abertos: Math.max(24, Math.hypot(a.x - b.x, a.y - b.y)), x: (a.x + b.x) / 2 - r.left, y: (a.y + b.y) / 2 - r.top };
+  };
+  const pegar = (id: number, x: number, y: number, moveu: boolean): void => {
+    arrasto = { id, x, y, giro: desvio.alvoGiro, sobe: desvio.alvoSobe, moveu };
+  };
+  function pincar(): void {
+    const novo = entreDedos();
+    const velho = pinca!;
+    pinca = novo;
+    const antesDela = desvio.alvoZoom;
+    const zoom = limitar((antesDela * novo.abertos) / velho.abertos, ZOOM);
+    // Tangent of one pixel, and the middle of the view, which moves with what covers the stage.
+    const px = (2 * Math.tan((abertura() * Math.PI) / 360)) / altura;
+    const g = giroDaPinca((velho.x - (largura + coberto.x) / 2) * px, ((altura - coberto.y) / 2 - velho.y) * px, antesDela, zoom);
+    desvio.alvoZoom = zoom;
+    desvio.alvoGiro += g.giro + ((novo.x - velho.x) * px) / zoom;
+    desvio.alvoSobe = limitar(desvio.alvoSobe + g.sobe + ((novo.y - velho.y) * px) / zoom, SOBE);
+    pedir();
+  }
   canvas.addEventListener('pointerdown', (e) => {
-    arrasto = { x: e.clientX, y: e.clientY, giro: desvio.alvoGiro, sobe: desvio.alvoSobe, moveu: false };
+    if (e.pointerType === 'touch') dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (dedos.size === 2 && !expulsando) {
+      arrasto = undefined;
+      pinca = entreDedos();
+    } else if (dedos.size < 2) pegar(e.pointerId, e.clientX, e.clientY, false);
   });
   canvas.addEventListener('pointermove', (e) => {
-    if (arrasto) {
+    const dedo = dedos.get(e.pointerId);
+    if (dedo) [dedo.x, dedo.y] = [e.clientX, e.clientY];
+    if (pinca) return pincar();
+    if (arrasto?.id === e.pointerId) {
       const dx = e.clientX - arrasto.x;
       const dy = e.clientY - arrasto.y;
       if (!arrasto.moveu && Math.hypot(dx, dy) < 7) return;
       if (!arrasto.moveu) canvas.setPointerCapture(e.pointerId);
       arrasto.moveu = true;
-      desvio.alvoGiro = arrasto.giro + dx * 0.0042;
-      if (e.pointerType === 'mouse') desvio.alvoSobe = Math.max(-0.5, Math.min(0.6, arrasto.sobe + dy * 0.003));
+      // The scene follows the finger; close up, the same stroke turns less.
+      desvio.alvoGiro = arrasto.giro + (dx * 0.0042) / desvio.alvoZoom;
+      desvio.alvoSobe = limitar(arrasto.sobe + (dy * 0.003) / desvio.alvoZoom, SOBE);
       saida.apontar(undefined, 0, 0);
       return pedir();
     }
@@ -875,6 +946,15 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     saida.apontar(undefined, 0, 0);
   });
   const soltou = (e: PointerEvent): void => {
+    dedos.delete(e.pointerId);
+    if (pinca) {
+      // The finger that stays goes on looking around, and lifting it is not a tap.
+      pinca = dedos.size > 1 ? entreDedos() : undefined;
+      const [resta] = dedos;
+      if (!pinca && resta) pegar(resta[0], resta[1].x, resta[1].y, true);
+      return;
+    }
+    if (arrasto && arrasto.id !== e.pointerId) return;
     const a = arrasto;
     arrasto = undefined;
     if (e.type !== 'pointerup' || !a || a.moveu || expulsando) return;
@@ -903,7 +983,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
   }
   function passo(z: number, ritmo?: number): void {
     if (!salao || passos.length || atual) return;
-    desvio.alvoGiro = desvio.alvoSobe = 0;
+    olharReto();
     correr(andar(() => [], para(paradaDoCorredorDaSala(z, salao.planta.comprimento)), ritmo ? { ritmo, seguir: true, robo: true } : {}));
     if (!anima) terminar();
     pedir();
@@ -914,6 +994,7 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     largura = Math.max(1, host.clientWidth);
     altura = Math.max(1, host.clientHeight);
     qualidade();
+    reenquadrar();
     pedir();
   });
   medir.observe(host);
@@ -950,9 +1031,13 @@ export function criarCena(host: HTMLElement, veu: HTMLElement, saida: Saida): Ce
     },
     expulsar,
     olharPainel,
-    cobrir(x, y) {
+    cobrir(x, y, topo = 0) {
+      const mudou = topo !== coberto.topo || y !== coberto.base;
       coberto.alvoX = x;
-      coberto.alvoY = y;
+      coberto.alvoY = y - topo;
+      coberto.topo = topo;
+      coberto.base = y;
+      if (mudou) reenquadrar();
       pedir();
     },
     pausar(sim) {

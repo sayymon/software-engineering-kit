@@ -5,6 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 const URL_PT = '/pt-BR/datacenter/';
 const pronta = (page: Page) => expect(page.locator('[data-island="datacenter"][data-pronto="true"]')).toBeVisible();
+const comCena = (page: Page) => expect(page.locator('#dc-tela[data-pronta="true"]')).toBeVisible({ timeout: 20_000 });
 const titulo = (page: Page) => page.locator('.dc h2:visible');
 const violacoes = async (page: Page) =>
   (await new AxeBuilder({ page }).include('.dc').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()).violations.map((v) => v.id);
@@ -150,8 +151,6 @@ for (const largura of [1280, 320])
   });
 
 test.describe('cena 3D', () => {
-  const comCena = (page: Page) => expect(page.locator('#dc-tela[data-pronta="true"]')).toBeVisible({ timeout: 20_000 });
-
   const desenhos = async (page: Page) => Number(await page.locator('#dc-tela').getAttribute('data-desenhos'));
 
   test('o SEK Bot recebe, sugere um lugar e leva até o rack, com no máximo 150 chamadas de desenho', async ({ page }) => {
@@ -390,4 +389,76 @@ test.describe('cena 3D', () => {
     await expect(page.getByRole('button', { name: 'Sobre mim' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Visita guiada' })).toHaveCount(0);
   });
+});
+
+test.describe('no celular', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const olhar = async (page: Page) => {
+    const [giro, sobe, zoom] = ((await page.locator('#dc-tela').getAttribute('data-olhar')) ?? '0 0 1').split(' ').map(Number);
+    return { giro: giro!, sobe: sobe!, zoom: zoom! };
+  };
+  /** Strokes of one or two fingers over the scene, as the browser sends them. */
+  async function dedos(page: Page, de: Array<[number, number]>, ate: Array<[number, number]>): Promise<void> {
+    const cdp = await page.context().newCDPSession(page);
+    const em = (k: number) => de.map(([x, y], i) => ({ id: i, x: x + (ate[i]![0] - x) * k, y: y + (ate[i]![1] - y) * k }));
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: em(0) });
+    for (let n = 1; n <= 8; n++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: em(n / 8) });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  }
+  /** A point of the stage, in the window. */
+  async function ponto(page: Page, x: number, y: number): Promise<[number, number]> {
+    const c = (await page.locator('#dc-tela').boundingBox())!;
+    return [c.x + c.width * x, c.y + c.height * y];
+  }
+
+  test('a pinça aproxima e afasta, e o dedo olha para cima e para baixo sem rolar a página', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`${URL_PT}#sala=coworking`);
+    await comCena(page);
+    await page.locator('#dc-palco').scrollIntoViewIfNeeded();
+    const rolagem = await page.evaluate(() => scrollY);
+    const [x, y] = await ponto(page, 0.4, 0.5);
+
+    await dedos(page, [[x, y]], [[x, y + 90]]);
+    await expect.poll(async () => (await olhar(page)).sobe).toBeGreaterThan(0.2);
+    await dedos(page, [[x, y + 90]], [[x, y - 90]]);
+    await expect.poll(async () => (await olhar(page)).sobe).toBeLessThan(-0.2);
+    expect(await page.evaluate(() => scrollY)).toBe(rolagem);
+
+    const juntos: Array<[number, number]> = [
+      [x - 30, y],
+      [x + 30, y],
+    ];
+    const abertos: Array<[number, number]> = [
+      [x - 75, y],
+      [x + 75, y],
+    ];
+    await dedos(page, juntos, abertos);
+    await expect.poll(async () => (await olhar(page)).zoom).toBeCloseTo(2.5, 1);
+    await dedos(page, abertos, juntos);
+    await expect.poll(async () => (await olhar(page)).zoom).toBeCloseTo(1, 1);
+    // Two fingers never count as a tap on what is under them.
+    await expect(page).toHaveURL(/#sala=coworking$/);
+  });
+
+  for (const [sala, rack] of [
+    ['coworking', 'agente_codigo'],
+    ['armazenamento', 'banco_relacional&item=postgresql'],
+  ] as const)
+    test(`na estante ${rack} o SEK Bot aparece na parte livre da tela`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(`${URL_PT}#sala=${sala}&rack=${rack}`);
+      await comCena(page);
+      await expect(page.locator('#dc-painel h2')).toBeVisible();
+      const caixa = async (id: string) => (await page.locator(id).boundingBox())!;
+      const tela = await caixa('#dc-tela');
+      const painel = await caixa('#dc-painel');
+      const hud = await caixa('#dc-hud');
+      await expect
+        .poll(async () => {
+          const [x, y] = ((await page.locator('#dc-tela').getAttribute('data-robo')) ?? '0 0').split(' ').map(Number);
+          return x! > tela.width / 2 && x! < tela.width - 30 && y! > hud.y + hud.height - tela.y && y! < painel.y - tela.y;
+        })
+        .toBe(true);
+    });
 });

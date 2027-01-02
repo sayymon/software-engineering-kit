@@ -53,6 +53,7 @@ Já é útil sozinha: a página funciona sem WebGL.
 - [x] 4.6 Visita guiada no SEK AI Bot e na campainha, robô segurança e controles em ícones. _Decisão 12_
 - [x] 4.7 Painel de saúde dos provedores na recepção, na Sala de Servidores e na lista. _Decisão 13_
 - [x] 4.8 Sala Segurança, caminhada mais calma e cartaz que leva ao repositório. _Decisão 14_
+- [x] 4.9 Pinça, olhar vertical com o dedo e enquadramento da estante e do SEK Bot no celular. _Decisão 15_
 
 ### Fase 5: fechamento
 
