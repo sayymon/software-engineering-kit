@@ -896,6 +896,7 @@
             "en": "Observability"
           },
           "ids": [
+            "observabilidade",
             "tec_logs_e_rastreamento",
             "tec_telemetria_padronizada",
             "tec_alertas"
@@ -1097,7 +1098,7 @@
         "en": "Use models and agents with clear quality, cost and limits."
       },
       "comece": [
-        "tool_use",
+        "modelo_de_linguagem",
         "rag",
         "guardrails_llm"
       ],
@@ -1109,6 +1110,7 @@
             "en": "Working with models"
           },
           "ids": [
+            "modelo_de_linguagem",
             "tec_prompt_engineering",
             "tec_agente_de_codigo",
             "tec_protocolo_de_ferramentas_para_agentes"
@@ -1125,6 +1127,9 @@
               "pasta": "patterns",
               "subfamilia": "RAG"
             }
+          ],
+          "ids": [
+            "embeddings"
           ]
         },
         {
@@ -1153,6 +1158,7 @@
             }
           ],
           "ids": [
+            "avaliacao_e_deriva",
             "tec_evals"
           ]
         },

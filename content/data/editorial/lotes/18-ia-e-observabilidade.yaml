@@ -1,0 +1,41 @@
+# Notas novas de Inteligência artificial e de Entregar e operar (spec temas-de-fundamentos). Das páginas longas foram lidos os trechos ligados a cada nota, e dos artigos científicos, o resumo.
+lote: 18
+nome: ia-e-observabilidade
+data: 2027-01-02
+papel: engenheiro_de_ia
+itens:
+  - id: modelo_de_linguagem
+    estado: publicado
+    fontes_relidas:
+      - { id: ml_crash_llm, data: 2027-01-02 }
+      - { id: ml_crash_transformers, data: 2027-01-02 }
+      - { id: attention_is_all_you_need, data: 2027-01-02 }
+      - { id: why_models_hallucinate, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: embeddings
+    estado: publicado
+    fontes_relidas:
+      - { id: ml_crash_embeddings, data: 2027-01-02 }
+      - { id: ml_crash_espaco, data: 2027-01-02 }
+      - { id: sentence_embeddings, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: avaliacao_e_deriva
+    estado: publicado
+    fontes_relidas:
+      - { id: ml_crash_divisao, data: 2027-01-02 }
+      - { id: ml_crash_metricas, data: 2027-01-02 }
+      - { id: ml_crash_monitoramento, data: 2027-01-02 }
+      - { id: regras_de_ml, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: observabilidade
+    estado: publicado
+    fontes_relidas:
+      - { id: primer_observabilidade, data: 2027-01-02 }
+      - { id: propagacao_de_contexto, data: 2027-01-02 }
+      - { id: sre_monitoramento, data: 2027-01-02 }
+      - { id: praticas_de_instrumentacao, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'

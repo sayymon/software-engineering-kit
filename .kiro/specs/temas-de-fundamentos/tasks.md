@@ -13,7 +13,7 @@
 - [x] 5.5 Interface: princípios de acessibilidade, teclado e foco, leitor de tela, contraste e cor, e internacionalização, nos dois idiomas; `acessibilidade_e_i18n` reescrita como mapa do tema. Arquivo `15-interface-e-acessibilidade.yaml`. _Requirement 5_ Feito em 2027-01-02.
 - [x] 5.6 Código: níveis de teste, dublês de teste e cobertura de teste, nos dois idiomas; `teoria_de_testes` ganha "A ideia" e aponta para as três. Arquivo `16-codigo-e-testes.yaml`. _Requirement 5_ Feito em 2027-01-02.
 - [x] 5.7 Fundamentos de programação (pedido de 2027-01-02): dez notas nos dois idiomas, em ordem de estudo, antes de Qualidade do código. "Comece por aqui" abre com `arte_de_codar`, no lugar de `controle_de_versao`. Pseudocódigo em português é aceito só neste grupo, porque ler código é o assunto. Arquivo `17-fundamentos-de-programacao.yaml`. _Requirement 5_ Feito em 2027-01-02.
-- [ ] 5.8 Notas novas dos outros temas, um lote por tema. Ordem: IA, Operar. _Requirement 5_
-- [ ] 6. No fim: `Estado: concluída` e `npm run specs`.
+- [x] 5.8 IA e Operar: como funciona um modelo de linguagem, embeddings, avaliação e deriva, e observabilidade, nos dois idiomas. O tema de IA passa a começar por `modelo_de_linguagem`, no lugar de `tool_use`. Arquivo `18-ia-e-observabilidade.yaml`. _Requirement 5_ Feito em 2027-01-02.
+- [x] 6. No fim: `Estado: concluída` e `npm run specs`. Feito em 2027-01-02.
 
 A 4 e a 5 dependem da 1.
