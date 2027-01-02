@@ -8,7 +8,8 @@
 - [x] 4. Uma página só para os quatro nomes repetidos, com o endereço antigo em `techniques/` levando à nota. _Requirement 4_ Feito em 2027-01-02.
 - [x] 5.1 Projetar software: acoplamento e coesão, modularidade, tratamento de erros, refatoração, dívida técnica e design de API, nos dois idiomas. Arquivo `11-projetar-software.yaml`. _Requirement 5_ Feito em 2027-01-02.
 - [x] 5.2 Computação: processo e memória, máquina virtual e contêiner, condição de corrida, deadlock, programação assíncrona e modelos de execução, nos dois idiomas. Arquivo `12-computacao.yaml`. _Requirement 5_ Feito em 2027-01-02.
-- [ ] 5.3 Notas novas dos outros temas, um lote por tema. Ordem: Dados, Arquitetura, Interface, Código, IA, Operar. _Requirement 5_
+- [x] 5.3 Dados: tipos de banco, índices, isolamento de transações, replicação, bloco, arquivo e objeto, backup, e linha e coluna, nos dois idiomas. Arquivo `13-dados-e-armazenamento.yaml`. _Requirement 5_ Feito em 2027-01-02.
+- [ ] 5.4 Notas novas dos outros temas, um lote por tema. Ordem: Arquitetura, Interface, Código, IA, Operar. _Requirement 5_
 - [ ] 6. No fim: `Estado: concluída` e `npm run specs`.
 
 A 4 e a 5 dependem da 1.

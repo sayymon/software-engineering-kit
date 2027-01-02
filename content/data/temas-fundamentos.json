@@ -608,9 +608,9 @@
         "en": "Store, query and trust data, without forgetting privacy."
       },
       "comece": [
+        "tipos_de_banco_de_dados",
         "modelagem_indices_e_transacoes",
-        "consultas_sql",
-        "storage_engines"
+        "backup_e_restauracao"
       ],
       "grupos": [
         {
