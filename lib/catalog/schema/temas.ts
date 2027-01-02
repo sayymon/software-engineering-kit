@@ -20,6 +20,8 @@ const GrupoDoTema = z.strictObject({
   seletores: z.array(SeletorDeTema).min(1).optional(),
   /** An id wins over every selector. */
   ids: z.array(z.string().min(1)).min(1).optional(),
+  /** Shows the notes in the order of `ids`, for a group meant to be studied in sequence. Otherwise the order is alphabetical. */
+  em_ordem: z.literal(true).optional(),
 });
 
 /** content/data/temas-fundamentos.json (spec temas-de-fundamentos): how the Fundamentos layer is presented, apart from its folders. */

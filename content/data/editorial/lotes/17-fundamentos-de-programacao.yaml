@@ -1,0 +1,84 @@
+# Fundamentos de programação, no tema Escrever e testar código (spec temas-de-fundamentos). Das páginas e livros longos foram lidos os trechos ligados a cada nota, e não o texto completo.
+lote: 17
+nome: fundamentos-de-programacao
+data: 2027-01-02
+papel: dev
+itens:
+  - id: arte_de_codar
+    estado: publicado
+    fontes_relidas:
+      - { id: cs50_algoritmos, data: 2027-01-02 }
+      - { id: htdp_prefacio, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: logica_de_programacao
+    estado: publicado
+    fontes_relidas:
+      - { id: cs50_algoritmos, data: 2027-01-02 }
+      - { id: htdp_prefacio, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: variaveis_e_tipos
+    estado: publicado
+    fontes_relidas:
+      - { id: mdn_variaveis, data: 2027-01-02 }
+      - { id: mdn_tipos_de_dados, data: 2027-01-02 }
+      - { id: mdn_tipagem_estatica, data: 2027-01-02 }
+      - { id: mdn_tipagem_dinamica, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: operadores_e_expressoes
+    estado: publicado
+    fontes_relidas:
+      - { id: expressoes_python, data: 2027-01-02 }
+      - { id: ponto_flutuante, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: decisoes_e_repeticoes
+    estado: publicado
+    fontes_relidas:
+      - { id: mdn_decisoes, data: 2027-01-02 }
+      - { id: mdn_lacos, data: 2027-01-02 }
+      - { id: controle_de_fluxo, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: funcoes
+    estado: publicado
+    fontes_relidas:
+      - { id: mdn_funcoes, data: 2027-01-02 }
+      - { id: controle_de_fluxo, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: do_codigo_a_maquina
+    estado: publicado
+    fontes_relidas:
+      - { id: mapa_dos_interpretadores, data: 2027-01-02 }
+      - { id: ciclo_de_instrucao, data: 2027-01-02 }
+      - { id: glossario_python, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: linguagens_de_programacao
+    estado: publicado
+    fontes_relidas:
+      - { id: mapa_dos_interpretadores, data: 2027-01-02 }
+      - { id: mdn_tipagem_estatica, data: 2027-01-02 }
+      - { id: mdn_tipagem_dinamica, data: 2027-01-02 }
+      - { id: glossario_python, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: linguagens_do_navegador
+    estado: publicado
+    fontes_relidas:
+      - { id: mdn_o_que_e_javascript, data: 2027-01-02 }
+      - { id: mdn_como_o_navegador_funciona, data: 2027-01-02 }
+      - { id: mdn_webassembly, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'
+  - id: programacao_embarcada
+    estado: publicado
+    fontes_relidas:
+      - { id: livro_rust_embarcado, data: 2027-01-02 }
+      - { id: ambiente_sem_sistema, data: 2027-01-02 }
+      - { id: micropython_em_microcontrolador, data: 2027-01-02 }
+    correcoes:
+      - 'Nota nova, no formato "A ideia" com diagrama, nos dois idiomas'

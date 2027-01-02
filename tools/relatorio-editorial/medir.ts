@@ -45,6 +45,7 @@ const DONO_DA_PASTA: ReadonlyArray<readonly [string, string]> = [
   ['fundamentals/concurrency', 'dev'],
   ['fundamentals/operating-systems', 'dev'],
   ['fundamentals/code-quality', 'dev'],
+  ['fundamentals/programming', 'dev'],
   ['fundamentals/testing', 'qa'],
   ['fundamentals/accessibility', 'designer'],
   ['fundamentals/product', 'pm'],
@@ -62,6 +63,11 @@ const ROTULOS = fileURLToPath(new URL('../../site/src/common/i18n/pt-BR.json', i
 export function contextoEditorial(entidades: LoadedEntity[], partes: readonly Parte[], hoje: string): ContextoEditorial {
   const rotulos = JSON.parse(readFileSync(ROTULOS, 'utf8')) as Record<string, string>;
   const nomes = buscadorDeNomes(entidades, new Set(['ferramenta', 'modelo', 'empresa']));
+  const linguagens = new Set(
+    entidades
+      .filter((e) => e.tipo === 'ferramenta' && ((e.data.categorias ?? []) as unknown[]).some((c) => idDe(c) === 'linguagens_programacao'))
+      .flatMap((e) => [e.data.nome, ...((e.data.aliases ?? []) as unknown[])].map(String)),
+  );
   const variacoes = new Set(
     entidades.filter((e) => e.tipo === 'caso-de-uso').flatMap((e) => ((e.data.variacoes ?? []) as Array<{ id?: string }>).map((v) => String(v.id))),
   );
@@ -70,6 +76,7 @@ export function contextoEditorial(entidades: LoadedEntity[], partes: readonly Pa
   return {
     hoje,
     nomesConcretos: (texto) => [...new Set(nomes(texto).map((n) => n.nome))].filter((n) => !PALAVRAS_COMUNS.has(n)),
+    ehLinguagem: (nome) => linguagens.has(nome),
     temRotulo: (campo, valor) => `v.${campo}.${valor}` in rotulos,
     variacaoExiste: (id) => variacoes.has(id),
     artefatoTemDono: (id) => entregues.has(id),

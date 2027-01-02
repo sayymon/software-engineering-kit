@@ -11,7 +11,8 @@ import type { Ctx } from '../../site/src/common/render/util';
 
 const ctx: ContextoEditorial = {
   hoje: '2026-12-29',
-  nomesConcretos: (t) => (t.includes('Acme') ? ['Acme'] : []),
+  nomesConcretos: (t) => ['Acme', 'Linguix'].filter((n) => t.includes(n)),
+  ehLinguagem: (n) => n === 'Linguix',
   temRotulo: (_c, v) => v === 'gof',
   variacaoExiste: (id) => id === 'existe',
   artefatoTemDono: (id) => id === 'entregue',
@@ -55,6 +56,11 @@ describe('publishing rules', () => {
     ['dash', { exemplo: 'Um \u2014 dois.' }, '', 6],
   ])('%s breaks only its rule', (_nome, extra, body, regra) => {
     expect(regras(padrao(extra, body))).toEqual([regra]);
+  });
+  it('only a note tagged `linguagens` may name a language, and still no product', () => {
+    expect(regras(padrao({ exemplo: 'Em Linguix.' }))).toEqual([5]);
+    expect(regras(padrao({ exemplo: 'Em Linguix.', tags: ['linguagens'] }))).toEqual([]);
+    expect(regras(padrao({ exemplo: 'Em Linguix, com o Acme.', tags: ['linguagens'] }))).toEqual([5]);
   });
   it('the reference implementation may name its language, and an artifact needs a step that delivers it', () => {
     expect(regras(padrao({ implementacao: { linguagemReferencia: 'Acme' } }, '```\nAcme\n```\n'))).toEqual([]);

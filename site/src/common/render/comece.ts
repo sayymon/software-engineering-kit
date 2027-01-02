@@ -28,7 +28,7 @@ const SITUACOES: Array<[string, string]> = [
 
 /** Items of competencia_fundamentos with the note that covers each one. */
 const TRILHA: Array<[string, string]> = [
-  ['logica', 'fundamentals/algorithms'],
+  ['logica', 'fundamentals/programming/logica_de_programacao'],
   ['estruturas', 'fundamentals/data-structures'],
   ['codigo', 'fundamentals/software-design/principios_de_design'],
   ['testes', 'fundamentals/testing/teoria_de_testes'],

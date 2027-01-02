@@ -290,15 +290,35 @@
         "en": "Writing and testing code"
       },
       "descricao": {
-        "pt-BR": "Mudar o código com segurança e provar que funciona.",
-        "en": "Change code safely and prove that it works."
+        "pt-BR": "Aprender a programar, mudar o código com segurança e provar que funciona.",
+        "en": "Learn to program, change code safely and prove that it works."
       },
       "comece": [
-        "controle_de_versao",
+        "arte_de_codar",
         "teoria_de_testes",
         "depuracao_sistematica"
       ],
       "grupos": [
+        {
+          "id": "programar",
+          "nome": {
+            "pt-BR": "Fundamentos de programação",
+            "en": "Programming fundamentals"
+          },
+          "em_ordem": true,
+          "ids": [
+            "arte_de_codar",
+            "logica_de_programacao",
+            "variaveis_e_tipos",
+            "operadores_e_expressoes",
+            "decisoes_e_repeticoes",
+            "funcoes",
+            "do_codigo_a_maquina",
+            "linguagens_de_programacao",
+            "linguagens_do_navegador",
+            "programacao_embarcada"
+          ]
+        },
         {
           "id": "qualidade",
           "nome": {
