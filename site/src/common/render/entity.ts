@@ -7,6 +7,7 @@ import { parseWikilinks } from '@lib/common/wikilinks';
 import type { Page } from '@lib/kit';
 import { seloEditorial } from './editorial';
 import { type Html, html, juntar, raw } from './html';
+import { linkDoTema } from './temas';
 import { LICENSES_SLUG } from './routes';
 import {
   type Ctx,
@@ -161,6 +162,8 @@ export const EXTRA_FIELD_KEYS = [
 function listagemDaNota(ctx: Ctx, page: Page): Html | string {
   const partes = page.route.split('/');
   if (partes.length <= 2 || page.layer === 'hubs') return ctx.t(`tipo.${page.tipo}`);
+  const tema = linkDoTema(ctx, page.id);
+  if (tema) return tema;
   const dir = partes.slice(0, -1).join('/');
   const chave = partes.slice(1, -1).join('.');
   const titulo = dir === LICENSES_SLUG ? ctx.t('licenses.title') : sectionTitle(ctx, partes[0]!, chave);

@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FsContentRepository, LOCALES, type Locale } from '@lib/kit';
 import { medicoesPorModelo } from '@lib/catalog/medicoes';
+import { type TemaDeFundamentos, TemasDeFundamentos } from '@lib/catalog/schema/temas';
+import { ARQUIVO_DE_TEMAS, distribuirPorTema, itemDeTema } from '@lib/catalog/temas';
 import type { Plano } from '@lib/catalog/schema/planos';
 import { SiteIndex, planosPorProduto, readData, tabelaRows } from '@lib/kit';
 import type { TabelaRow } from '@lib/catalog/schema/tabela';
@@ -87,6 +89,9 @@ export function data<T>(name: string): T {
   return shared.data.get(name) as T;
 }
 
+/** Themes of the Fundamentos layer, in the order of the page. */
+export const temasDeFundamentos = (): TemaDeFundamentos[] => TemasDeFundamentos.parse(data(ARQUIVO_DE_TEMAS)).temas;
+
 export function flowDoc(locale: Locale): Doc {
   let doc = shared.docs.get(locale);
   if (!doc) {
@@ -105,6 +110,8 @@ export function ctxFor(locale: Locale): Ctx {
     const index = siteIndex(locale);
     const rowList = rows();
     const rowById = new Map(rowList.map((r) => [r.id, r]));
+    const temas = temasDeFundamentos();
+    const itens = index.ofLayer('fundamentals').flatMap((p) => itemDeTema(p.id, p.route, p.entity.data) ?? []);
     const rowsByCategory = new Map<string, TabelaRow[]>();
     for (const r of rowList) for (const c of r.categorias) (rowsByCategory.get(c) ?? rowsByCategory.set(c, []).get(c)!).push(r);
     const rowsByRef = new Map<string, TabelaRow[]>();
@@ -121,6 +128,7 @@ export function ctxFor(locale: Locale): Ctx {
       medicoes: medicoesPorModelo(contentRoot),
       revisoes: revisoesPorItem(arquivosDeLotes(contentRoot).map((l) => LoteEditorial.parse(l.conteudo))),
       href: (route: string) => (route ? `${base}/${locale}/${route}/` : `${base}/${locale}/`),
+      temas: { lista: temas, lugarDe: distribuirPorTema({ temas }, itens).lugarDe },
       data,
       doc: () => flowDoc(locale),
     };

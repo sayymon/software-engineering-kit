@@ -389,7 +389,7 @@
   "layerdesc.ai": "Ferramentas, modelos, benchmarks e casos de uso de IA.",
   "layerdesc.certifications": "Certificações técnicas, de IA e de soft skills.",
   "layerdesc.flows": "Fluxos por tipo de demanda: raias, decisões e playbooks.",
-  "layerdesc.fundamentals": "Padrões, estruturas de dados, algoritmos, técnicas de engenharia e licenças.",
+  "layerdesc.fundamentals": "A base para construir software: do pedido ao código, da arquitetura à segurança. Escolha um tema e veja por onde começar.",
   "layerdesc.guides": "Tarefas comuns de engenharia com diagramas de decisão e passos verificáveis.",
   "layerdesc.hubs": "Mapas de cada camada.",
   "layerdesc.journeys": "Jornadas de estudo e mapa de competências do engenheiro.",
@@ -2127,5 +2127,15 @@
   "dc.ui.carregando": "Carregando os itens da sala.",
   "dc.ui.falha": "Não foi possível carregar os itens desta sala.",
   "dc.ui.tentar": "Tentar de novo",
-  "dc.ui.perdido": "O lugar deste link não existe mais. Você está no ponto mais próximo dele."
+  "dc.ui.perdido": "O lugar deste link não existe mais. Você está no ponto mais próximo dele.",
+  "count.item": "{n} item",
+  "temas.titulo": "Escolha um tema",
+  "temas.grupos": "Todos os itens",
+  "temas.ir": "Ir para",
+  "temas.parte": "Faz parte do tema",
+  "temas.outras": "Outras formas de procurar",
+  "temas.listas.techniques": "Todas as técnicas, separadas por tema.",
+  "temas.listas.patterns": "Todos os padrões, separados por família.",
+  "temas.listas.glossario": "O significado dos termos do kit, de A a Z.",
+  "temas.listas.fontes": "Os livros, artigos e guias usados como fonte."
 }

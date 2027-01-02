@@ -4,7 +4,7 @@
 
 Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 
-## Ativa (9)
+## Ativa (10)
 
 | Spec | Detalhe |
 |---|---|
@@ -17,6 +17,7 @@ Estados: `ativa`, `rascunho`, `pausada`, `concluída`, `superada`, `abandonada`.
 | [seo-e-indexacao](seo-e-indexacao/) | desde 2026-12-25, a pedido do dono. Separa o item "SEO" da spec `monetizacao-e-divulgacao`, porque a indexação demora e não depende do patrocínio. |
 | [sessao-editorial](sessao-editorial/) | desde 2026-12-29. O relatório, o critério, a trava e o selo existem. A limpeza de `publico` saiu em 2026-12-30. O lote 1, com os fundamentos e as técnicas da jornada Primeiros passos, e o lote 2, com os guias e a demanda Bug da mesma jornada, foram revisados em 2027-01-01, assim como o lote 3, com os erros do registro. Faltam os demais lotes. |
 | [simulador-de-demandas](simulador-de-demandas/) | desde 2026-12-29, por ideia do dono, com o design aprovado no mesmo dia (decisões 1 a 12). O registro de feedback é a primeira entrega. A segunda parte de `variantes-e-fluxos-3d`, que vinha antes, já está na `main`. |
+| [temas-de-fundamentos](temas-de-fundamentos/) | desde 2027-01-02. A etapa 1 (temas na tela) está em PR. Faltam as repetições e as notas novas. |
 
 ## Rascunho (12)
 

@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT
 // HTML helpers shared by the page renderers, built with the safe template (./html): every value is escaped by default.
+import type { LugarNoTema } from '@lib/catalog/temas';
+import type { TemaDeFundamentos } from '@lib/catalog/schema/temas';
 import type { Ligador, Termo } from '@lib/common/glossario';
 import { NAO_VERIFICADO } from '@lib/common/verificacao';
 import type { RevisaoEditorial } from '@lib/common/content/editorial';
@@ -12,6 +14,11 @@ import type { Doc } from '@lib/flows';
 import type { T } from '../i18n';
 import { TERMOS } from '../i18n/termos';
 import { type Html, type Valor, html, vazio } from './html';
+
+export interface TemasDoSite {
+  lista: TemaDeFundamentos[];
+  lugarDe: ReadonlyMap<string, LugarNoTema>;
+}
 
 export type Ctx = {
   locale: 'pt-BR' | 'en';
@@ -33,6 +40,8 @@ export type Ctx = {
   revisoes?: ReadonlyMap<string, RevisaoEditorial>;
   /** Finds the terms of the glossary in a text. Absent: the text gets no links. */
   ligador?: Ligador<Termo>;
+  /** Theme and group of each note of Fundamentos (spec temas-de-fundamentos). Absent: the breadcrumb names the folder. */
+  temas?: TemasDoSite;
   data: <T>(name: string) => T;
   doc: () => Doc;
 };
@@ -194,8 +203,18 @@ export function cardList(ctx: Ctx, pages: Page[], withDescription = true): Html 
   })}</ul>`;
 }
 
+/** "1 item", "12 itens". */
+export const contagem = (ctx: Ctx, n: number): string => ctx.t(n === 1 ? 'count.item' : 'count.items', { n });
+
 /** Title of the listing of a folder (`layer` plus the rest of the path). */
 export function sectionTitle(ctx: Ctx, layer: string, key: string): string {
   const k = `section.${layer}.${key}`;
   return ctx.t.has(k) ? ctx.t(k) : key;
+}
+
+/** Local filter of a listing (spec palco-nas-paginas, Requirement 1.4): hidden until the script in Base.astro runs. */
+export function buscaDaLista(ctx: Ctx): Html {
+  return html`<search class="lista-busca" data-lista-busca hidden data-pagefind-ignore><input type="search" aria-label="${ctx.t('lista.busca')}" placeholder="${ctx.t(
+    'lista.busca',
+  )}"><p class="muted" data-lista-vazia hidden>${ctx.t('lista.vazia')}</p></search>`;
 }

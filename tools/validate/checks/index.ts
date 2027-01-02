@@ -26,6 +26,7 @@ import { salas } from './salas';
 import { schema } from './schema';
 import { skills } from './skills';
 import { specs } from './specs';
+import { temas } from './temas';
 import { terms } from './terms';
 import { tipos } from './tipos';
 
@@ -55,6 +56,7 @@ export const CHECKS: Check[] = [
   medicoes,
   destaques,
   salas,
+  temas,
   specs,
   plugin,
   tipos,
