@@ -43,6 +43,7 @@ const DONO_DA_PASTA: ReadonlyArray<readonly [string, string]> = [
   ['fundamentals/algorithms', 'dev'],
   ['fundamentals/complexity', 'dev'],
   ['fundamentals/concurrency', 'dev'],
+  ['fundamentals/operating-systems', 'dev'],
   ['fundamentals/code-quality', 'dev'],
   ['fundamentals/testing', 'qa'],
   ['fundamentals/accessibility', 'designer'],
