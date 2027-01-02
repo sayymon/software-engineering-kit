@@ -46,8 +46,6 @@ casosDeUso:
   - "[[atendimento_e_suporte|Atendimento e suporte]]"
   - "[[base_de_conhecimento_pessoal|Base de conhecimento pessoal]]"
 variacoes: []
-notaCompleta:
-  - "[[rag|RAG]]"
 dataVerificacao: 2026-11-22
 tags:
   - padrao

@@ -60,8 +60,6 @@ casosDeUso:
   - "[[conectar_vendedores_e_compradores_em_escala|Conectar vendedores e compradores em escala]]"
   - "[[pagamentos_e_cobranca|Pagamentos e cobrança]]"
 variacoes: []
-notaCompleta:
-  - "[[rate_limiting|Rate Limiting]]"
 dataVerificacao: 2027-01-01
 tags:
   - padrao

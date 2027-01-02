@@ -9,7 +9,7 @@ fonte_ids:
   - ms_service_mesh
   - azure_sidecar
   - book_richardson
-exemplo: O Istio aplica mTLS entre todos os pods e faz canary de 5% do tráfego para a nova versão.
+exemplo: A malha cifra todas as chamadas internas e manda 5% do tráfego para a versão nova.
 quando_usar:
   - Dezenas de serviços com políticas de rede e segurança uniformes
   - Requisito de mTLS ponta a ponta entre serviços
@@ -17,14 +17,14 @@ quando_usar:
 quando_evitar:
   - Poucos serviços, em que uma biblioteca resolve
   - Equipes sem capacidade de operar a malha e o cluster
-status: rascunho
+status: publicado
 fontes:
   - id: ms_service_mesh
     tipo: artigo
     titulo: "Pattern: Service mesh (microservices.io)"
     link: https://microservices.io/patterns/deployment/service-mesh.html
     status_revisao: revisada
-    proxima_revisao: 2027-11-22
+    proxima_revisao: 2028-01-01
 categorias:
   - "[[gateway_api_service_mesh|Gateway de API]]"
   - "[[malha_de_servicos|Service mesh]]"
@@ -61,12 +61,53 @@ casosDeUso:
   - "[[sustentar_sistemas_financeiros_em_escala|Sustentar sistemas financeiros em escala]]"
 variacoes: []
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 ---
 # Service Mesh
 <!-- padrao:gen -->
+
+## A ideia
+Toda chamada entre serviços passa por um intermediário de rede, que cifra, repete, limita e mede. As regras ficam num lugar só, fora do código.
+
+```mermaid
+flowchart TD
+  C["Painel de controle: as regras"]:::foco
+  A["Pedidos"]:::bom --> PA["Intermediário"]:::base
+  PA -- "cifrado e medido" --> PB["Intermediário"]:::base --> B["Pagamentos"]:::bom
+  C -. "envia as regras" .-> PA
+  C -. "envia as regras" .-> PB
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+```
+
+Pedidos chama Pagamentos como sempre fez. Quem cuida da rede é a malha.
+
+## Você precisa disto?
+Responda antes de adotar:
+1. São **dezenas** de serviços, em linguagens diferentes?
+2. Cifrar e identificar **toda** chamada interna é exigência?
+3. Existe um time para operar e atualizar a malha?
+
+Com menos de dois "sim", prefira uma biblioteca em comum ou o que a sua plataforma já oferece.
+
+## Erros comuns
+- Adotar para resolver um problema de poucos serviços.
+- Repetir na malha **e** no código. As tentativas se multiplicam. Veja [[retry_backoff_exponencial|Retry]].
+- Ligar tudo de uma vez. Comece medindo, depois cifre, e só então mude rotas.
+- Achar que ela substitui a autorização. A malha sabe qual **serviço** chamou, e não se aquela **pessoa** pode ver o pedido.
+
+## Gateway ou malha?
+- **[[api_gateway|API Gateway]]:** quem vem de fora.
+- **Service Mesh:** um serviço chamando outro, dentro de casa.
+
+## Para quem já tem experiência
+- Há malhas sem um intermediário por instância. Gastam menos recurso; compare o que cada uma oferece.
+- A malha só repete com segurança o que pode ser repetido. Ela não sabe disso sozinha: configure por rota.
+- Meça a demora e o consumo antes e depois, com a sua carga.
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]

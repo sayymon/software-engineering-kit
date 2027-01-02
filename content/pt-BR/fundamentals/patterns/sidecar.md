@@ -9,7 +9,7 @@ fonte_ids:
   - azure_sidecar
   - ms_sidecar
   - book_richardson
-exemplo: Um sidecar Envoy ao lado de cada pod faz mTLS e coleta métricas de todas as chamadas.
+exemplo: Um auxiliar ao lado de cada instância cifra as chamadas e coleta as métricas, sem mudar o código do serviço.
 quando_usar:
   - Funções transversais independentes da linguagem do serviço
   - Adotar proxy, telemetria ou segurança sem alterar o código legado
@@ -17,14 +17,14 @@ quando_usar:
 quando_evitar:
   - Serviços únicos em que a biblioteca é mais simples
   - Ambientes com restrições severas de memória e CPU por instância
-status: rascunho
+status: publicado
 fontes:
   - id: ms_sidecar
     tipo: artigo
     titulo: "Pattern: Service mesh / Sidecar (microservices.io)"
     link: https://microservices.io/patterns/deployment/sidecar.html
     status_revisao: revisada
-    proxima_revisao: 2027-11-22
+    proxima_revisao: 2028-01-01
 categorias:
   - "[[containers_orquestracao|Containers e orquestração]]"
   - "[[gateway_api_service_mesh|Gateway de API]]"
@@ -58,12 +58,49 @@ casosDeUso:
   - "[[conectar_vendedores_e_compradores_em_escala|Conectar vendedores e compradores em escala]]"
 variacoes: []
 notaCompleta: []
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
 ---
 # Sidecar
 <!-- padrao:gen -->
+
+## A ideia
+Como o carrinho ao lado da moto: um programa auxiliar vai junto com o seu, na mesma máquina. Ele cuida do apoio, e o seu cuida do negócio.
+
+```mermaid
+flowchart TD
+  subgraph I["Uma instância do serviço"]
+    A["Seu programa: regras do negócio"]:::bom --- S["Auxiliar: rede segura, registros e métricas"]:::foco
+  end
+  S --> O["Outros serviços"]:::base
+  style I fill:transparent,stroke:#8a94a6,stroke-dasharray:4 3,color:#8a94a6
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+```
+
+Cada cópia do serviço tem o seu auxiliar. Eles nascem e morrem juntos.
+
+## Sidecar, biblioteca ou serviço?
+| Opção | Escolha quando |
+|---|---|
+| Biblioteca | Os serviços usam a mesma linguagem. É o mais simples |
+| Sidecar | Há várias linguagens, ou outro time cuida dessa parte |
+| Serviço separado | O apoio precisa crescer em ritmo diferente do seu |
+| A plataforma já oferece | Use o dela, e não acrescente nada |
+
+## Erros comuns
+- Esquecer o custo. Memória e processador se multiplicam pelo número de cópias.
+- Ordem errada ao ligar e desligar. Se o auxiliar sobe depois ou sai antes, o serviço fica sem rede.
+- Usar entre partes que conversam o tempo todo. Cada conversa ganha uma pequena demora.
+- Pôr regra de negócio no auxiliar.
+
+## Para quem já tem experiência
+- Dê limite próprio de memória e processador ao auxiliar, para ele não sufocar o principal.
+- Atualizar o auxiliar em geral recria a instância. Planeje como uma publicação.
+- Combine o que o serviço faz quando o auxiliar não responde.
 
 ## Relacionamentos
 - **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]

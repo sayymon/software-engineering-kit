@@ -1,0 +1,128 @@
+# Padrões de estilo arquitetural, integração, borda e autorização. Livro citado como origem do padrão não foi relido e por isso não aparece em fontes_relidas.
+lote: 5
+nome: estilos-borda-e-autorizacao
+data: 2027-01-01
+papel: arquiteto
+itens:
+  - id: arquitetura_em_camadas
+    estado: publicado
+    fontes_relidas:
+      - { id: fowler_layering, data: 2027-01-01 }
+      - { id: martin_clean, data: 2027-01-01 }
+      - { id: azure_n_camadas, data: 2027-01-01 }
+    correcoes:
+      - 'Dividir por assunto antes de dividir por camada'
+      - 'Camada é divisão lógica, e não servidor separado'
+      - '"Nenhuma camada acessa a de cima" com exemplo em palavras comuns'
+      - 'Fonte específica no lugar do índice geral'
+  - id: arquitetura_orientada_a_eventos
+    estado: publicado
+    fontes_relidas:
+      - { id: fowler_event_driven, data: 2027-01-01 }
+      - { id: azure_event_driven_style, data: 2027-01-01 }
+    correcoes:
+      - 'Por um tempo as partes discordam, e a tela precisa dizer isso'
+      - 'Evento é fato, e não ordem'
+      - 'Duas formas de organizar comparadas'
+      - 'Fonte específica no lugar do índice geral'
+  - id: microservices
+    estado: publicado
+    fontes_relidas:
+      - { id: fowler_microservices, data: 2027-01-01 }
+      - { id: fowler_monolith_first, data: 2027-01-01 }
+      - { id: fowler_trocas_microsservicos, data: 2027-01-01 }
+    correcoes:
+      - 'Começar por um sistema só, com o que a fonte diz sobre isso'
+      - 'Sinais concretos de que vale dividir'
+      - 'Monolito distribuído e cadeia longa de chamadas'
+  - id: bounded_context
+    estado: publicado
+    fontes_relidas:
+      - { id: fowler_bounded_context, data: 2027-01-01 }
+      - { id: azure_analise_de_dominio, data: 2027-01-01 }
+    correcoes:
+      - 'Passo a passo para encontrar uma fronteira'
+      - 'Contexto não é sinônimo de microsserviço'
+  - id: api_gateway
+    estado: publicado
+    fontes_relidas:
+      - { id: ms_api_gateway, data: 2027-01-01 }
+      - { id: azure_gateway_routing, data: 2027-01-01 }
+    correcoes:
+      - 'O que fica no gateway e o que fica no serviço'
+      - 'O serviço também confere o acesso'
+      - 'Exemplo sem nome de produto'
+  - id: backend_for_frontend
+    estado: publicado
+    fontes_relidas:
+      - { id: newman_bff, data: 2027-01-01 }
+      - { id: azure_bff, data: 2027-01-01 }
+      - { id: ms_api_gateway, data: 2027-01-01 }
+    correcoes:
+      - 'Um por experiência, e não por aparelho'
+      - 'Resposta parcial quando um serviço falha'
+      - 'Quando não precisa'
+  - id: strangler_fig
+    estado: publicado
+    fontes_relidas:
+      - { id: fowler_strangler, data: 2027-01-01 }
+      - { id: ms_strangler, data: 2027-01-01 }
+      - { id: azure_strangler, data: 2027-01-01 }
+    correcoes:
+      - 'Passo a passo, com apagar a versão antiga em cada rodada'
+      - 'Dono de cada dado durante a migração'
+      - 'Chamadas internas do sistema antigo não passam pela fachada'
+  - id: anti_corruption_layer
+    estado: publicado
+    fontes_relidas:
+      - { id: azure_acl, data: 2027-01-01 }
+    correcoes:
+      - 'O que entra e o que não entra na camada'
+      - 'Código desconhecido falha com aviso'
+      - 'Fonte que não fala do padrão retirada'
+  - id: sidecar
+    estado: publicado
+    fontes_relidas:
+      - { id: azure_sidecar, data: 2027-01-01 }
+      - { id: ms_sidecar, data: 2027-01-01 }
+    correcoes:
+      - 'Comparação com biblioteca, serviço separado e recurso da plataforma'
+      - 'Ordem de ligar e desligar'
+      - 'Exemplo sem nome de produto'
+  - id: service_mesh
+    estado: publicado
+    fontes_relidas:
+      - { id: ms_service_mesh, data: 2027-01-01 }
+      - { id: azure_sidecar, data: 2027-01-01 }
+    correcoes:
+      - 'Três perguntas antes de adotar'
+      - 'Repetir na malha e no código multiplica tentativas'
+      - 'A malha identifica o serviço, e não a pessoa'
+      - 'Exemplo sem nome de produto'
+  - id: rbac
+    estado: publicado
+    fontes_relidas:
+      - { id: nist_rbac, data: 2027-01-01 }
+      - { id: owasp_authorization, data: 2027-01-01 }
+    correcoes:
+      - 'Papel não diz quais registros; falta conferir o dono'
+      - 'Perguntar pela permissão no código, e não pelo papel'
+      - 'Comparação dos três modelos simplificada'
+      - 'Link do NIST que dava 404 trocado'
+  - id: abac
+    estado: publicado
+    fontes_relidas:
+      - { id: nist_abac, data: 2027-01-01 }
+      - { id: owasp_authorization, data: 2027-01-01 }
+    correcoes:
+      - 'Por onde começar, um atributo por vez'
+      - 'O dado vem da origem confiável, e não do cliente'
+      - 'Link do NIST que dava 404 trocado'
+  - id: access_control_list
+    estado: publicado
+    fontes_relidas:
+      - { id: owasp_authorization, data: 2027-01-01 }
+    correcoes:
+      - 'O que vale quando uma regra permite e outra nega'
+      - 'Grupos em vez de pessoas, e acesso com data de fim'
+      - 'As duas perguntas que a lista responde bem e mal'

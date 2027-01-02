@@ -8,6 +8,7 @@ aliases:
 descricao: Modelo de autorização que decide o acesso avaliando atributos do sujeito, recurso, ação e contexto contra uma política.
 fonte_ids:
   - nist_abac
+  - owasp_authorization
 exemplo: Uma política permite que uma pessoa do time financeiro aprove uma transação apenas durante o expediente e quando o valor estiver dentro do limite do seu departamento.
 quando_usar:
   - Regras que dependem de atributos dinâmicos do sujeito, recurso, ação ou contexto
@@ -16,14 +17,14 @@ quando_usar:
 quando_evitar:
   - Sistemas pequenos com papéis estáveis e regras simples
   - Políticas sem atributos confiáveis, atualizados e auditáveis
-status: rascunho
+status: publicado
 fontes:
   - id: nist_abac
     tipo: artigo
     titulo: Guide to Attribute Based Access Control (ABAC) Definition and Considerations
-    link: https://csrc.nist.gov/pubs/special-publication/800/162/final
+    link: https://csrc.nist.gov/pubs/sp/800/162/upd2/final
     status_revisao: revisada
-    proxima_revisao: 2027-11-22
+    proxima_revisao: 2028-01-01
 categorias:
   - "[[autenticacao_autorizacao_libs|Autenticação e autorização]]"
 familia: distribuido-arquitetura
@@ -49,9 +50,7 @@ padroes:
 casosDeUso:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
 variacoes: []
-notaCompleta:
-  - "[[abac|ABAC]]"
-dataVerificacao: 2026-11-22
+dataVerificacao: 2027-01-01
 tags:
   - padrao
   - seguranca
@@ -59,13 +58,43 @@ guia_ids:
   - tec_abac
 ---
 # ABAC
+<!-- padrao:gen -->
 
-Modelo de autorização que avalia atributos do sujeito, do recurso, da ação e do contexto contra uma política. É mais granular que uma regra baseada apenas em papéis, mas exige governança dos atributos e das políticas.
+## A ideia
+A decisão sai de uma regra que olha os dados da situação: quem pede, o que pede, para fazer o quê e em que momento.
 
-**Conteúdo completo:** [[abac|ABAC]]
+```mermaid
+flowchart TD
+  Q["Quem: Ana, filial Recife"]:::base --> R
+  O["O quê: aprovar 300, pedido de Recife"]:::base --> R
+  M["Quando: 10 h de uma terça"]:::base --> R
+  R{"Regra: mesma filial, até 500, no expediente"}:::foco
+  R -- "tudo bate" --> S["Permite"]:::bom
+  R -- "algo não bate" --> N["Nega"]:::ruim
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
+```
+
+Com papéis, você criaria "aprovador Recife até 500", "aprovador Olinda até 500" e assim por diante. Aqui é uma regra só.
+
+## Por onde começar
+Mantenha o [[rbac|RBAC]] para o grosso e acrescente um atributo por vez. O primeiro costuma ser o dono do registro: "só os pedidos da minha filial".
+
+## Erros comuns
+- Acreditar em dado que veio do cliente. A filial sai do cadastro, e não do que o navegador mandou.
+- Dado velho na origem. Quem mudou de filial continua aprovando na antiga.
+- Permitir quando falta um dado. Sem resposta, negue.
+- Testar só o que deve passar. Teste também cada motivo de recusa.
+
+## Para quem já tem experiência
+- Escolha entre decidir num lugar central ou dentro de cada serviço. O central facilita a revisão; o local evita uma chamada a mais.
+- Registre a decisão com os dados usados. Sem isso, ninguém explica uma recusa de ontem.
+- Listar é diferente de conferir um: transforme a regra em filtro da consulta, em vez de testar registro por registro.
+- Se a regra é "amigo de", "membro de" ou "dono da pasta que contém", veja os modelos baseados em relação.
 
 ## Relacionamentos
-
-- **[[rbac|RBAC]]:** [[rbac|RBAC]] agrupa permissões por papéis estáveis; ABAC é adequado quando a decisão depende de atributos e contexto.
-- **[[access_control_list|Access Control List]]:** [[access_control_list|Access Control List]] associa permissões a sujeitos ou grupos por recurso.
-- **Enforcement:** [[middleware|Middleware]] pode aplicar a decisão da política, mas não é o modelo de autorização.
+- **Hub:** [[hub_patterns|Mapa de Padrões de Engenharia]] e [[hub_tools|Mapa de Ferramentas de Engenharia]]
+- **Aplicação:** [[middleware|Middleware]] pode aplicar a decisão, mas não é o modelo de autorização.

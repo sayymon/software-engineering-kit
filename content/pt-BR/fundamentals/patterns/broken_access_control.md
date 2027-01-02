@@ -15,8 +15,6 @@ tags:
 padroes:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
   - "[[owasp_top_10_2025|OWASP Top 10]]"
-notaCompleta:
-  - "[[broken_access_control|Falha de controle de acesso]]"
 ---
 # Falha de controle de acesso
 

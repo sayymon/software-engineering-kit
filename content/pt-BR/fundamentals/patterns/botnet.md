@@ -20,8 +20,6 @@ tags:
   - seguranca
 padroes:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
-notaCompleta:
-  - "[[botnet|Botnet]]"
 ---
 # Botnet
 

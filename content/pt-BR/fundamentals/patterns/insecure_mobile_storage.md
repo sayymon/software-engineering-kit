@@ -14,8 +14,6 @@ tags:
 padroes:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
   - "[[owasp_mobile_top_10_2024|OWASP Mobile Top 10]]"
-notaCompleta:
-  - "[[insecure_mobile_storage|Armazenamento móvel inseguro]]"
 ---
 # Armazenamento móvel inseguro
 

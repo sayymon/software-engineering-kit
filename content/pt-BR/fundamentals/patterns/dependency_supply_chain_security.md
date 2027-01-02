@@ -22,8 +22,6 @@ tags:
   - seguranca
 padroes:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
-notaCompleta:
-  - "[[dependency_supply_chain_security|Segurança de dependências e supply chain]]"
 ---
 # Segurança de dependências e supply chain
 

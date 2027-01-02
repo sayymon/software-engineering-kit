@@ -22,8 +22,6 @@ tags:
 padroes:
   - "[[seguranca_de_codigo_e_dependencias|Segurança de código e dependências]]"
   - "[[owasp_top_10_2025|OWASP Top 10]]"
-notaCompleta:
-  - "[[authentication_failure|Falha de autenticação]]"
 ---
 # Falha de autenticação
 
