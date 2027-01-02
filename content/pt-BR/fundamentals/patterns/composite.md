@@ -54,18 +54,21 @@ tags:
 # Composite
 <!-- padrao:gen -->
 
-## Em palavras simples
+## A ideia
 Uma parte e um conjunto de partes respondem à mesma pergunta. Quem pergunta não precisa saber com qual dos dois está falando.
 
-```js
-const arquivo = (bytes) => ({ tamanho: () => bytes });
-const pasta = (...itens) => ({ tamanho: () => itens.reduce((soma, item) => soma + item.tamanho(), 0) });
-
-const projeto = pasta(arquivo(100), pasta(arquivo(50), arquivo(25)));
-console.log(projeto.tamanho()); // 175
+```mermaid
+flowchart TD
+  P["Pasta projeto: 175 KB"]:::foco --> A["Arquivo: 100 KB"]:::bom
+  P --> S["Pasta imagens: 75 KB"]:::foco
+  S --> B["Arquivo: 50 KB"]:::bom
+  S --> C["Arquivo: 25 KB"]:::bom
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
 ```
 
-Não há nenhum `if` perguntando se o item é arquivo ou pasta.
+Pergunte o tamanho a qualquer item. O arquivo responde o dele, e a pasta soma o dos filhos.
 
 ## Erros comuns
 - Forçar a mesma interface em coisas diferentes. Se o arquivo precisa de um método `adicionar` que só lança erro, a interface está larga demais.

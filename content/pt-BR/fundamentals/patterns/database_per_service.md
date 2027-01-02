@@ -69,8 +69,19 @@ tags:
 # Database per Service
 <!-- padrao:gen -->
 
-## Em palavras simples
+## A ideia
 Cada serviço tem os seus dados, e ninguém mais mexe neles. Quem precisa de uma informação pede ao dono.
+
+```mermaid
+flowchart TD
+  P["Serviço Pedidos"]:::foco -- "pede pela API" --> C["Serviço Clientes"]:::foco
+  P --> DP[("Dados de Pedidos")]:::bom
+  C --> DC[("Dados de Clientes")]:::bom
+  P -. "nunca direto" .-x DC
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+```
 
 **Não quer dizer um servidor de banco por serviço.** Há três níveis, do mais leve ao mais isolado:
 

@@ -56,8 +56,17 @@ tags:
 # Clean Architecture
 <!-- padrao:gen -->
 
-## Em palavras simples
-O código é dividido em círculos. No centro ficam as regras do negócio; na borda, tela, banco e framework. Há uma regra só: **o código de dentro não cita nada do que está fora**, nem pelo nome.
+## A ideia
+O código é dividido em círculos. No centro ficam as regras do negócio; na borda, tela, banco e framework. Há uma regra só: **o código de dentro não cita nada do que está fora**, nem pelo nome. As setas mostram quem pode conhecer quem.
+
+```mermaid
+flowchart TD
+  F["Frameworks e drivers"]:::base --> A["Adaptadores"]:::base --> U["Casos de uso"]:::foco --> E["Entidades"]:::bom
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+```
 
 | Círculo | O que guarda | Exemplo |
 |---|---|---|
@@ -69,7 +78,7 @@ O código é dividido em círculos. No centro ficam as regras do negócio; na bo
 Os quatro círculos são um desenho. O autor diz que podem ser mais; a regra de dependência é que não muda.
 
 ## Como o centro grava no banco sem conhecê-lo?
-O caso de uso declara a interface de que precisa, e a camada de fora a implementa. O controle vai para fora, e a dependência do código aponta para dentro. É a inversão de dependência. O exemplo em código está em [[arquitetura_hexagonal|Arquitetura Hexagonal]].
+O caso de uso declara a interface de que precisa, e a camada de fora a implementa. O controle vai para fora, e a dependência do código aponta para dentro. É a inversão de dependência. O desenho com as portas está em [[arquitetura_hexagonal|Arquitetura Hexagonal]].
 
 ## Erros comuns
 - Criar as quatro pastas e deixar a entidade importar o framework. Pasta não é fronteira.

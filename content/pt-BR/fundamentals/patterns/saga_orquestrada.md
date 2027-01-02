@@ -64,8 +64,20 @@ tags:
 # SAGA Orquestrada
 <!-- padrao:gen -->
 
-## Em palavras simples
+## A ideia
 Uma compra passa por três serviços, e não dá para desfazer os três com um comando só. Um coordenador chama cada passo e, se um falhar, chama o que desfaz os anteriores.
+
+```mermaid
+flowchart TD
+  A["1. Criar pedido pendente"]:::base --> B["2. Reservar estoque"]:::base --> C["3. Cobrar"]:::foco --> D["4. Confirmar pedido"]:::bom
+  B -. "falhou" .-> X["Cancelar o pedido"]:::ruim
+  C -. "falhou" .-> Y["Liberar a reserva"]:::ruim --> X
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
+```
 
 | Passo | Ação | Se um passo seguinte falhar |
 |---|---|---|

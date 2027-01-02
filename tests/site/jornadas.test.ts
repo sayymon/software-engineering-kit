@@ -551,8 +551,8 @@ describe('abertura dos guias (spec sessao-editorial, requisito 8)', () => {
     expect(resto.__html).toBe('<div class="prose"><h2 id="x">Resto</h2></div>');
   });
 
-  it('vale também para "Em palavras simples" dos padrões', () => {
-    const prosa = raw('<div class="prose"><h2 id="em-palavras-simples">Em palavras simples</h2><p>a</p><h2 id="x">Resto</h2></div>', 'markdown');
+  it('vale também para "A ideia" dos padrões', () => {
+    const prosa = raw('<div class="prose"><h2 id="a-ideia">A ideia</h2><p>a</p><h2 id="x">Resto</h2></div>', 'markdown');
     expect(separarAbertura(prosa)[0]?.__html).toContain('<p>a</p>');
   });
 

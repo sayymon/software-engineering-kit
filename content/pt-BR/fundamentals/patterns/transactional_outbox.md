@@ -67,17 +67,25 @@ tags:
 # Transactional Outbox
 <!-- padrao:gen -->
 
-## Em palavras simples
+## A ideia
 Você precisa salvar o pedido **e** avisar o estoque. Se o programa cair entre um e outro, sobra pedido sem aviso. A saída: grave o aviso no mesmo banco, na mesma transação. Ou ficam os dois, ou nenhum. Outro processo envia o aviso depois.
 
-```sql
-BEGIN;
-INSERT INTO pedidos (id, situacao) VALUES (42, 'novo');
-INSERT INTO outbox (id, tipo, dados) VALUES (1001, 'PedidoCriado', '{"pedido": 42}');
-COMMIT;
+```mermaid
+flowchart TD
+  S["Serviço de pedidos"]:::base --> T
+  subgraph T["Uma transação só"]
+    P[("Tabela de pedidos")]:::bom
+    O[("Tabela de saída: PedidoCriado")]:::foco
+  end
+  O -. "lê em ordem" .-> R["Processo de envio"]:::base --> M["Intermediário de mensagens"]:::base --> E["Serviço de estoque"]:::bom
+  style T fill:transparent,stroke:#8a94a6,stroke-dasharray:4 3,color:#8a94a6
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
 ```
 
-O processo de envio lê a tabela `outbox` em ordem, publica e marca a linha como enviada.
+O processo de envio publica cada aviso e marca a linha como enviada.
 
 ## Erros comuns
 - Achar que o aviso chega uma vez só. Se o envio cair depois de publicar e antes de marcar, publica de novo. Quem recebe precisa aceitar repetição: [[inbox_idempotent_consumer|Idempotência]].

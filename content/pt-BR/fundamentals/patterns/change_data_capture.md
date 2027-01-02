@@ -76,19 +76,23 @@ tags:
 # Change Data Capture
 <!-- padrao:gen -->
 
-## Em palavras simples
+## A ideia
 O banco anota toda mudança num diário interno antes de confirmar. Um leitor acompanha esse diário e avisa os outros sistemas, sem ninguém mexer na aplicação.
 
-```json
-{
-  "tabela": "clientes",
-  "operacao": "alteracao",
-  "antes": { "id": 7, "cidade": "Recife" },
-  "depois": { "id": 7, "cidade": "Olinda" }
-}
+```mermaid
+flowchart TD
+  A["Aplicação muda a cidade do cliente"]:::base --> B[("Banco")]:::base --> D["Diário de mudanças"]:::foco
+  D --> L["Leitor do diário"]:::foco
+  L --> S["Índice de busca"]:::bom
+  L --> C["Cache"]:::bom
+  L --> O["Outro serviço"]:::bom
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
 ```
 
-Repare no que falta: o evento diz **o que** mudou, e não **por quê**. Foi mudança de endereço ou correção de cadastro?
+O evento diz **o que** mudou, de Recife para Olinda, e não **por quê**. Foi mudança de endereço ou correção de cadastro?
 
 ## Erros comuns
 - Supor que cada mudança chega uma vez só. Depois de uma queda, o leitor recomeça de um ponto anterior e repete eventos.

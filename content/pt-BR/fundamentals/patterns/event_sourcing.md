@@ -79,20 +79,21 @@ tags:
 # Event Sourcing
 <!-- padrao:gen -->
 
-## Em palavras simples
+## A ideia
 Em vez de guardar só o saldo, guarde cada depósito e cada saque. O saldo é a soma deles, como num extrato.
 
-```js
-const eventos = [
-  { tipo: 'DepositoRealizado', valor: 100 },
-  { tipo: 'SaqueRealizado', valor: 30 },
-  { tipo: 'SaqueEstornado', valor: 30 }, // corrige sem apagar o passado
-];
-const aplicar = (saldo, { tipo, valor }) => (tipo === 'SaqueRealizado' ? saldo - valor : saldo + valor);
-
-console.log(eventos.reduce(aplicar, 0)); // 100
-console.log(eventos.slice(0, 2).reduce(aplicar, 0)); // 70, o saldo antes do estorno
+```mermaid
+flowchart TD
+  A["Depósito de 100"]:::base --> B["Saque de 30"]:::base --> C["Estorno do saque de 30"]:::foco
+  B -. "somando até aqui" .-> S1["Saldo naquele dia: 70"]:::bom
+  C -. "somando tudo" .-> S2["Saldo atual: 100"]:::bom
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
 ```
+
+O saque errado continua na história. A correção é um evento novo, e por isso dá para saber o saldo de qualquer data.
 
 ## Antes de adotar
 Para a maioria dos sistemas, guardar o estado atual basta, e uma tabela de histórico atende a auditoria. Sair do padrão depois é caro. Se adotar, use só na parte que ganha com isso, como o livro de lançamentos, e não no cadastro de clientes.

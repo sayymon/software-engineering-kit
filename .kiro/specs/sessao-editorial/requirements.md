@@ -127,7 +127,7 @@ Público: de quem acabou de chegar, sem saber o que procurar, a quem tem muita e
 - THE nota de fundamento revisada SHALL começar pelo mínimo que uma pessoa iniciante precisa, com os termos explicados, e seguir para a profundidade que serve a quem é experiente.
 - THE nota de fundamento revisada SHALL ter erros comuns e uma prática que a pessoa consegue fazer sozinha.
 - THE nota que faz parte de uma jornada SHALL dizer em que etapa ela está e qual é o próximo item.
-- THE guia com o bloco "Se é a primeira vez" e THE padrão com o bloco "Em palavras simples" SHALL mostrá-lo logo depois do cabeçalho.
+- THE guia com o bloco "Se é a primeira vez" e THE padrão com o bloco "A ideia", explicado por um diagrama e não por código, SHALL mostrá-lo logo depois do cabeçalho.
 - THE comando ou exemplo de código de um guia revisado SHALL ter sido executado, ou dizer que foi conferido só na documentação.
 - THE página Comece SHALL perguntar o que a pessoa precisa e levar cada resposta a um só lugar.
 - THE fonte que não foi lida SHALL NOT contar como fonte revisada. Livro não lido pode virar leitura sugerida no texto.

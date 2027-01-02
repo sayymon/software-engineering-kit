@@ -61,8 +61,22 @@ tags:
 # Monolito Modular
 <!-- padrao:gen -->
 
-## Em palavras simples
+## A ideia
 É um sistema só, publicado de uma vez, mas arrumado por dentro em partes com porta de entrada. Pedidos não mexe nas tabelas de Estoque: pede ao módulo Estoque.
+
+```mermaid
+flowchart TD
+  subgraph S["Uma publicação só"]
+    direction TB
+    P["Módulo Pedidos"]:::foco -- "pede pela entrada" --> E["Módulo Estoque"]:::foco
+    P --> TP[("Tabelas de Pedidos")]:::bom
+    E --> TE[("Tabelas de Estoque")]:::bom
+  end
+  style S fill:transparent,stroke:#8a94a6,stroke-dasharray:4 3,color:#8a94a6
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+```
 
 ## Se você está começando
 Comece por aqui. Chamar uma função é mais simples do que chamar outro serviço pela rede, e mover uma fronteira errada custa pouco enquanto tudo está no mesmo lugar.

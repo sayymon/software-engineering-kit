@@ -59,26 +59,25 @@ tags:
 # Arquitetura Hexagonal
 <!-- padrao:gen -->
 
-## Em palavras simples
+## A ideia
 A regra de negócio fica no centro e não sabe se foi chamada por uma tela, um teste ou uma fila, nem onde os dados são guardados. Ela diz do que precisa por uma **porta**, e um **adaptador** atende.
 
-```js
-// centro: só conhece a porta "pedidos", com o método salvar
-const criarPedido = (pedidos) => (itens) => {
-  if (itens.length === 0) throw new Error('pedido sem itens');
-  return pedidos.salvar({ itens, situacao: 'novo' });
-};
-
-// adaptador para teste: guarda na memória
-const pedidosEmMemoria = () => {
-  const salvos = [];
-  return { salvar: (pedido) => salvos[salvos.push(pedido) - 1] };
-};
-
-console.log(criarPedido(pedidosEmMemoria())(['livro']).situacao); // novo
+```mermaid
+flowchart TD
+  T["Adaptador: tela"]:::base --> PE(["Porta: criar pedido"]):::foco
+  F["Adaptador: fila"]:::base --> PE
+  X["Adaptador: teste"]:::base --> PE
+  PE --> N["Regra de negócio"]:::bom
+  N --> PS(["Porta: salvar pedido"]):::foco
+  PS --> B["Adaptador: banco"]:::base
+  PS --> M["Adaptador: memória, nos testes"]:::base
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
 ```
 
-Em produção, outro adaptador com o mesmo método `salvar` grava no banco. A regra não muda.
+Trocar o banco pela memória no teste não mexe na regra.
 
 ## Por onde começar
 Escolha uma regra difícil de testar hoje. Separe a conta do acesso ao banco e passe o acesso como parâmetro. Se o teste ficou rápido e simples, siga para a próxima. Não reorganize o projeto inteiro de uma vez.

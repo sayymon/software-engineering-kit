@@ -55,23 +55,22 @@ tags:
 # Proxy
 <!-- padrao:gen -->
 
-## Em palavras simples
+## A ideia
 Um objeto fica na frente de outro, com a mesma interface, e decide o que fazer antes de repassar a chamada: conferir permissão, guardar o resultado ou adiar a criação.
 
-```js
-const relatorio = { gerar: (mes) => `relatório de ${mes}` };
-
-const comPermissao = (real, usuario) => ({
-  gerar(mes) {
-    if (usuario.papel !== 'financeiro') throw new Error('sem permissão');
-    return real.gerar(mes);
-  },
-});
-
-console.log(comPermissao(relatorio, { papel: 'financeiro' }).gerar('maio')); // relatório de maio
+```mermaid
+flowchart TD
+  Q["Quem chama pede o relatório"]:::base --> X{"Proxy: tem permissão?"}:::foco
+  X -- "não" --> N["Recusa"]:::ruim
+  X -- "sim" --> R["Objeto real gera o relatório"]:::bom
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
 ```
 
-Quem chama usa `gerar` do mesmo jeito, com ou sem o intermediário.
+Quem chama faz o pedido do mesmo jeito, com ou sem o intermediário.
 
 ## Erros comuns
 - Esconder uma chamada de rede atrás do que parece um método comum. Quem usa não espera lentidão nem falha.

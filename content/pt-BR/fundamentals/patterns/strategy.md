@@ -57,24 +57,25 @@ tags:
 # Strategy
 <!-- padrao:gen -->
 
-## Em palavras simples
+## A ideia
 O mesmo trabalho pode ser feito de vários jeitos, e você escolhe o jeito na hora.
 
-```js
-const fretes = {
-  economico: (peso) => 10 + peso,
-  expresso: (peso) => 25 + 2 * peso,
-  retirada: () => 0,
-};
-const calcularFrete = (tipo, peso) => {
-  const calcular = fretes[tipo];
-  if (!calcular) throw new Error(`frete desconhecido: ${tipo}`);
-  return calcular(peso);
-};
-console.log(calcularFrete('expresso', 3)); // 31
+```mermaid
+flowchart TD
+  C["Checkout precisa do valor do frete"]:::base --> E{"Qual opção a pessoa escolheu?"}:::foco
+  E --> A["Econômico"]:::bom
+  E --> B["Expresso"]:::bom
+  E --> D["Retirada"]:::bom
+  A --> V["Valor do frete"]:::base
+  B --> V
+  D --> V
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
 ```
 
-Um frete novo é uma linha nova. O cálculo do pedido não muda.
+Uma opção nova entra ao lado das outras. O checkout não muda.
 
 ## Erros comuns
 - Criar interface e três classes para dois casos que nunca mudam. Um `if` é mais fácil de ler.

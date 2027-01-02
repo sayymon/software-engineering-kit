@@ -52,17 +52,18 @@ tags:
 # Singleton
 <!-- padrao:gen -->
 
-## Em palavras simples
+## A ideia
 A classe só deixa existir um objeto dela e diz onde encontrá-lo. Quem pede duas vezes recebe o mesmo.
 
-```js
-class Config {
-  static #unica;
-  static obter() {
-    return (Config.#unica ??= new Config());
-  }
-}
-console.log(Config.obter() === Config.obter()); // true
+```mermaid
+flowchart TD
+  P["Alguém pede o objeto"]:::base --> E{"Já existe?"}:::foco
+  E -- "não" --> C["Cria e guarda"]:::bom --> R["Entrega o objeto único"]:::bom
+  E -- "sim" --> R
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
 ```
 
 ## Se você está começando

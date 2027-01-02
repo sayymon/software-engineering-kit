@@ -55,29 +55,22 @@ tags:
 # Observer
 <!-- padrao:gen -->
 
-## Em palavras simples
+## A ideia
 Um objeto guarda uma lista de interessados e avisa todos quando muda. É como assinar um aviso: entra e sai da lista quem quiser.
 
-```js
-class Carrinho {
-  #itens = [];
-  #observadores = new Set();
-  assinar(avisar) {
-    this.#observadores.add(avisar);
-    return () => this.#observadores.delete(avisar); // cancela a assinatura
-  }
-  adicionar(item) {
-    this.#itens.push(item);
-    for (const avisar of this.#observadores) avisar(this.#itens.length);
-  }
-}
-
-const carrinho = new Carrinho();
-const cancelar = carrinho.assinar((total) => console.log(`${total} no carrinho`));
-carrinho.adicionar('livro'); // 1 no carrinho
-cancelar();
-carrinho.adicionar('caneta'); // ninguém é avisado
+```mermaid
+flowchart TD
+  M["Um item entra no carrinho"]:::base --> C["Carrinho avisa quem está na lista"]:::foco
+  C --> A["Contador de itens"]:::bom
+  C --> B["Total da compra"]:::bom
+  C --> D["Aviso de frete grátis"]:::bom
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
 ```
+
+O carrinho não sabe o que cada um faz com o aviso. Um interessado novo entra na lista, e o carrinho não muda.
 
 ## Erros comuns
 - Não cancelar a assinatura. O objeto antigo continua na lista, recebe avisos e não sai da memória.

@@ -54,20 +54,24 @@ tags:
 # Chain of Responsibility
 <!-- padrao:gen -->
 
-## Em palavras simples
+## A ideia
 O pedido passa por uma fila de etapas. Cada uma resolve, recusa ou passa adiante.
 
-```js
-const exigirLogin = (pedido, proximo) => (pedido.usuario ? proximo() : 'recusado: sem login');
-const validar = (pedido, proximo) => (pedido.valor > 0 ? proximo() : 'recusado: valor inválido');
-const atender = () => 'aceito';
-
-const executar = ([etapa, ...resto], pedido) => etapa(pedido, () => executar(resto, pedido));
-
-const cadeia = [exigirLogin, validar, atender];
-console.log(executar(cadeia, { valor: 10 })); // recusado: sem login
-console.log(executar(cadeia, { usuario: 'ana', valor: 10 })); // aceito
+```mermaid
+flowchart TD
+  P["Pedido"]:::base --> L{"Tem login?"}:::foco
+  L -- "não" --> R1["Recusado: sem login"]:::ruim
+  L -- "sim" --> V{"Dados válidos?"}:::foco
+  V -- "não" --> R2["Recusado: dados inválidos"]:::ruim
+  V -- "sim" --> A["Atendido"]:::bom
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
 ```
+
+Cada etapa só conhece a seguinte. Dá para incluir, tirar ou reordenar sem mexer nas outras.
 
 ## Duas formas de usar
 - **Só um atende:** o pedido anda até achar quem sabe tratá-lo. É a forma original.

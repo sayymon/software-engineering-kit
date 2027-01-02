@@ -73,28 +73,19 @@ tags:
 # Cache-aside
 <!-- padrao:gen -->
 
-## Em palavras simples
+## A ideia
 Antes de ir ao banco, a aplicação olha uma cópia rápida. Se a cópia não existe, busca no banco e guarda para a próxima vez.
 
-```js
-const banco = new Map([[1, 'caneta']]);
-const cache = new Map();
-
-function ler(id) {
-  const guardado = cache.get(id);
-  if (guardado && guardado.venceEm > Date.now()) return guardado.valor;
-  const valor = banco.get(id);
-  cache.set(id, { valor, venceEm: Date.now() + 60_000 });
-  return valor;
-}
-function gravar(id, valor) {
-  banco.set(id, valor); // primeiro a fonte
-  cache.delete(id); // depois a cópia
-}
-
-ler(1);
-gravar(1, 'lápis');
-console.log(ler(1)); // lápis
+```mermaid
+flowchart TD
+  L["Ler um produto"]:::base --> E{"Está no cache?"}:::foco
+  E -- "sim" --> R["Devolve"]:::bom
+  E -- "não" --> B["Lê do banco"]:::base --> G["Guarda no cache, com prazo"]:::base --> R
+  W["Gravar um produto"]:::base --> W1["1. Muda o banco"]:::foco --> W2["2. Apaga a cópia do cache"]:::foco
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
 ```
 
 **A ordem na gravação importa.** Se você apaga a cópia antes de mudar o banco, alguém pode ler o valor antigo nesse intervalo e guardá-lo de novo.

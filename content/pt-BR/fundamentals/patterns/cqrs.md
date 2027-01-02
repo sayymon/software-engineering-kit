@@ -86,8 +86,20 @@ tags:
 # CQRS
 <!-- padrao:gen -->
 
-## Em palavras simples
+## A ideia
 Um caminho para mudar dados e outro para mostrar dados. A mudança passa pelas regras do negócio; a consulta entrega pronto o que a tela precisa.
+
+```mermaid
+flowchart TD
+  U["Pessoa"]:::base -- "muda algo" --> C["Comando: fechar pedido"]:::foco
+  C --> R["Regras do negócio"]:::foco --> E[("Modelo de escrita")]:::bom
+  E -- "atualiza" --> L[("Modelo de leitura")]:::bom
+  U -- "quer ver" --> Q["Consulta: meus pedidos"]:::base --> L
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+```
 
 ## Comece pelo nível mais simples
 | Nível | O que muda | Atraso na leitura |

@@ -119,7 +119,7 @@ itens:
     fontes_relidas:
       - { id: gof_composite, data: 2027-01-01 }
     correcoes:
-      - 'Exemplo executado e limites da interface comum'
+      - 'Limites da interface comum'
   - id: proxy
     estado: publicado
     fontes_relidas:
