@@ -13,17 +13,33 @@ quando_usar:
 quando_evitar:
   - "Tabela que ninguém usa: apague em vez de vigiar"
   - "Alerta sem dono, que ninguém vai ler"
-status: rascunho
+status: publicado
 fonte_ids:
   - sre_workbook_pipelines_de_dados
-dataVerificacao: 2026-12-29
+dataVerificacao: 2027-01-02
 tags:
   - fundamentos
   - dados
   - observabilidade
 ---
 # Observabilidade de dados
-Um pipeline pode terminar com sucesso e entregar dado errado. A observabilidade do serviço diz se ele rodou. A do dado diz se dá para confiar no resultado.
+
+## A ideia
+O entregador avisou "entregue", mas a caixa veio pela metade. Um pipeline também pode terminar **com sucesso** e entregar dado errado.
+
+```mermaid
+flowchart TD
+  P["O pipeline terminou sem erro"]:::base --> Q{"Chegou a tempo, inteiro e fazendo sentido?"}:::foco
+  Q -- "sim" --> U["Pode usar"]:::bom
+  Q -- "não" --> A["Segura e avisa quem usa"]:::ruim
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
+```
+
+A observabilidade do serviço diz se ele rodou. A do dado diz se dá para **confiar no resultado**.
 
 ## Cinco sinais
 | Sinal | Pergunta | Exemplo de regra |
@@ -53,5 +69,14 @@ Os números são exemplos. Tire os seus do histórico e do que quem usa o dado p
 - [ ] As tabelas críticas têm prazo de chegada combinado?
 - [ ] Um dia com zero linhas geraria alerta?
 - [ ] Quem usa fica sabendo antes de decidir com dado errado?
+
+## Para quem já tem experiência
+- Zero linhas é o erro que mais passa. Muitas regras comparam percentuais e ficam quietas sem dado nenhum.
+- Faixa aprendida do histórico precisa conhecer feriado e fim de mês. Sem isso, o alerta vira ruído nesses dias.
+- Confira perto da origem, para achar a causa, e na tabela final, para proteger quem usa.
+- Separe o que **barra** do que só **avisa**. Barrar por qualquer coisa deixa a empresa sem dado.
+
+## Próximo passo
+Não sabe quem é dono do dado? Comece por um [[contratos_de_dados_e_lakehouse|contrato de dados]].
 
 Relacionado: [[contratos_de_dados_e_lakehouse|Contratos de dados e lakehouse]] e [[modelagem_dimensional|Modelagem dimensional]].

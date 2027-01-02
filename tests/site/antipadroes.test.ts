@@ -25,9 +25,9 @@ const pagina = (id: string): string => renderEntity(ctx, index.byId.get(id)!, { 
 const titulos = (html: string): string[] => [...html.matchAll(/<h2[^>]*>(?:<a[^>]*>)?([^<]+)/g)].map((m) => m[1]!);
 
 describe('antipattern page', () => {
-  it('goes from the symptom to the way out, and to the patterns that fix it', () => {
+  it('opens with the idea and goes from the symptom to the way out, and to the patterns that fix it', () => {
     const html = pagina('escrita_dupla');
-    expect(titulos(html).slice(0, 4)).toEqual(['Sintomas', 'Causas', 'Consequências', 'Como sair']);
+    expect(titulos(html).slice(0, 5)).toEqual(['A ideia', 'Sintomas', 'Causas', 'Consequências', 'Como sair']);
     expect(html).toContain('Padrões que corrigem');
     expect(html).toContain(`href="${ctx.href(index.byId.get('transactional_outbox')!.route)}"`);
   });

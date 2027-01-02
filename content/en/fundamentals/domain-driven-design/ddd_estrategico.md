@@ -1,7 +1,7 @@
 ---
 id: ddd_estrategico
 tipo: abordagem
-source_hash: 67a95d3359b79d978c909a43dcdcd29742180047b002734880f24fdcbfdf03f4
+source_hash: 206c66e5cc617847864d5fc72fa37d84cb0dc27dce851cb044a4766a34ee648b
 nome: Strategic DDD
 descricao: Splits a large business into parts with their own model and language, decides where to invest in each and draws how they talk.
 exemplo: In a store, Promotions is the core and stays with the in-house team; Payments is generic and is subscribed to; Orders and Promotions each have their own meaning of customer.

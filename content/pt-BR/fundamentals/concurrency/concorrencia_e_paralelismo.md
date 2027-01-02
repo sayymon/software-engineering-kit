@@ -11,31 +11,55 @@ quando_usar:
 quando_evitar:
   - Quando o gargalo é o banco ou a rede e mais paralelismo só aumenta a contenção.
   - Quando a complexidade de coordenação custa mais do que o ganho de tempo.
-status: rascunho
+status: publicado
 fonte_ids:
-  - ostep
-  - amdahl
+  - ostep_threads
+  - go_concorrencia
+  - wiki_amdahl
 fontes:
-  - id: ostep
-    tipo: livro
-    titulo: Operating Systems, Three Easy Pieces
-    link: https://pages.cs.wisc.edu/~remzi/OSTEP/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-  - id: amdahl
+  - id: ostep_threads
     tipo: artigo
-    titulo: Amdahl's Law
-    link: https://dl.acm.org/doi/10.1145/1465482.1465560
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-dataVerificacao: 2026-12-02
+    titulo: "Operating Systems, Three Easy Pieces: Concurrency, an Introduction"
+    link: https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+  - id: go_concorrencia
+    tipo: artigo
+    titulo: "Concurrency is not parallelism (The Go Blog)"
+    link: https://go.dev/blog/waza-talk
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+  - id: wiki_amdahl
+    tipo: artigo
+    titulo: "Amdahl's law (Wikipedia)"
+    link: https://en.wikipedia.org/wiki/Amdahl%27s_law
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+dataVerificacao: 2027-01-02
 tags:
   - fundamentos
   - concorrencia
   - desempenho
 ---
 # Concorrência e paralelismo
-Concorrência é lidar com várias tarefas em andamento; paralelismo é executar tarefas ao mesmo tempo em mais de um núcleo. Um sistema pode ser concorrente sem ser paralelo, e ganhar paralelismo sem resolver a concorrência.
+
+## A ideia
+**Concorrência** é uma pessoa na cozinha com três panelas: enquanto uma ferve, ela mexe a outra. **Paralelismo** são três pessoas cozinhando ao mesmo tempo.
+
+```mermaid
+flowchart TD
+  L["Está lento. Por quê?"]:::base --> Q{"O que ele faz mais?"}:::foco
+  Q -- "espera rede ou disco" --> C["Concorrência: adiante outra coisa enquanto espera"]:::bom
+  Q -- "calcula sem parar" --> P["Paralelismo: mais núcleos"]:::bom
+  Q -- "disputa o mesmo recurso" --> D["Nenhum dos dois: reduza a disputa"]:::ruim
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
+```
+
+O risco dos dois é o mesmo: duas tarefas mexendo **na mesma coisa** ao mesmo tempo.
 
 ## Modelos de execução
 - Processo: isolamento de memória, comunicação por mensagem ou memória compartilhada explícita.
@@ -79,5 +103,15 @@ Concorrência é lidar com várias tarefas em andamento; paralelismo é executar
 2. Defina o limite de concorrência por dependência, não um número global.
 3. Prefira o modelo mais simples que atende; só adicione paralelismo depois de medir.
 4. Teste com a carga real e observe fila, latência e erros.
+
+## Para quem já tem experiência
+- Se 10% do trabalho só pode ser feito em sequência, nem com infinitos núcleos o ganho passa de dez vezes.
+- A melhor trava é a que não existe: dado imutável, ou um único dono para cada dado.
+- Defeito de corrida some quando você liga o depurador. Use a ferramenta de detecção da sua linguagem nos testes.
+- Pegue as travas sempre na mesma ordem. É a forma mais barata de evitar o bloqueio mútuo.
+- Aumentar o número de conexões ao banco costuma piorar. O limite dele é menor do que parece.
+
+## Próximo passo
+A disputa é por conexão ou serviço externo? Veja [[bulkhead|Bulkhead]].
 
 Relacionado: [[analise_de_complexidade|Análise de complexidade]], [[consistencia_e_consenso|Consistência e consenso]] e [[backpressure|Backpressure]].

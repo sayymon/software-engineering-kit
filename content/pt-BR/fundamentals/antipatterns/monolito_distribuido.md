@@ -27,7 +27,7 @@ corrigidoPor:
   - "[[monolito_modular|Monolito Modular]]"
   - "[[database_per_service|Database per Service]]"
   - "[[arquitetura_orientada_a_eventos|Arquitetura Orientada a Eventos]]"
-status: rascunho
+status: publicado
 fonte_ids:
   - gremlin_monolito_distribuido
   - dotnet_comunicacao
@@ -37,14 +37,42 @@ fontes:
     titulo: "Is your microservice a distributed monolith? (Gremlin)"
     link: https://www.gremlin.com/blog/is-your-microservice-a-distributed-monolith
     status_revisao: revisada
-    proxima_revisao: 2027-12-29
+    proxima_revisao: 2028-01-02
   - id: dotnet_comunicacao
     tipo: artigo
     titulo: "Communication in a microservice architecture (Microsoft Learn)"
     link: https://learn.microsoft.com/en-us/dotnet/architecture/microservices/architect-microservice-container-applications/communication-in-microservice-architecture
     status_revisao: revisada
-    proxima_revisao: 2027-12-29
-dataVerificacao: 2026-12-29
+    proxima_revisao: 2028-01-02
+dataVerificacao: 2027-01-02
 tags:
   - antipadrao
 ---
+# Monolito distribuído
+
+## A ideia
+A empresa se dividiu em três prédios, mas ninguém assina nada sem os outros dois. Agora há **os custos de três prédios** e a mesma espera de antes.
+
+```mermaid
+flowchart TD
+  M["Mudar o cálculo do frete"]:::base --> A["Serviço 1 muda"]:::ruim
+  M --> B["Serviço 2 muda"]:::ruim
+  M --> C["Serviço 3 muda"]:::ruim
+  A --> P["Só dá para publicar os três juntos"]:::ruim
+  B --> P
+  C --> P
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
+```
+
+O teste é simples: **dá para publicar um sozinho, numa terça à tarde, sem avisar ninguém?**
+
+## Para quem já tem experiência
+- O histórico mostra a verdade: liste os serviços que mudaram juntos nos últimos três meses.
+- Juntar de novo não é derrota. Módulos num sistema só custam menos do que uma fronteira errada.
+- Biblioteca compartilhada com o modelo de negócio prende todos à mesma versão. Compartilhe utilidade, e não regra.
+- Contrato testado dos dois lados permite publicar separado. Sem ele, o ambiente completo vira obrigação.
+
+## Próximo passo
+Pensando em juntar? Veja [[monolito_modular|Monolito Modular]].

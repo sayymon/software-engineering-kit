@@ -1,7 +1,7 @@
 ---
 id: ambientes
 tipo: abordagem
-source_hash: e7dc1aadf8bc9810f31269c74cc91b725ae7223024f7fdbe037553679f2e2623
+source_hash: 456f6faa798f9aba332bcf003bc0097dc7b1909a862b8b331479fbe2bef88a1b
 nome: Environments
 descricao: "Copies of the system with different purposes: one to develop, one to test and one for people to use."
 ---

@@ -556,6 +556,11 @@ describe('abertura dos guias (spec sessao-editorial, requisito 8)', () => {
     expect(separarAbertura(prosa)[0]?.__html).toContain('<p>a</p>');
   });
 
+  it('vale também para "The idea" da página em inglês', () => {
+    const prosa = raw('<div class="prose"><h2 id="the-idea">The idea</h2><p>a</p><h2 id="x">Rest</h2></div>', 'markdown');
+    expect(separarAbertura(prosa)[0]?.__html).toContain('<p>a</p>');
+  });
+
   it('deixa como está a nota sem o bloco', () => {
     const prosa = raw('<div class="prose"><h2 id="x">Resto</h2></div>', 'markdown');
     expect(separarAbertura(prosa)).toEqual([null, prosa]);

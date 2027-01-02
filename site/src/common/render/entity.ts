@@ -413,11 +413,11 @@ export function notaConceitual(ctx: Ctx, page: Page, campos: Campos): Html {
 }
 
 /**
- * Who is starting reads the short path first (spec sessao-editorial, requirement 8): the section "Se é a primeira vez" of a guide, or "A ideia" of a pattern, leaves the
+ * Who is starting reads the short path first (spec sessao-editorial, requirement 8): the section "Se é a primeira vez" of a guide, or "A ideia" ("The idea" in English) of a concept, leaves the
  * end of the page, after diagrams and decision tables, and opens it. A note without the section stays as it is.
  */
 export function separarAbertura(prose: Html): [Html | null, Html] {
-  const secao = /<h2 id="(?:se-e-a-primeira-vez|a-ideia)"[\s\S]*?(?=<h2[ >])/.exec(prose.__html)?.[0];
+  const secao = /<h2 id="(?:se-e-a-primeira-vez|a-ideia|the-idea)"[\s\S]*?(?=<h2[ >])/.exec(prose.__html)?.[0];
   if (!secao) return [null, prose];
   return [
     raw(`<div class="prose abertura">${secao}</div>`, 'markdown'),

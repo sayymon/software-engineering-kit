@@ -11,38 +11,48 @@ quando_usar:
 quando_evitar:
   - Como desculpa para centralizar toda decisão e criar dependência de um time.
   - Antes de entender a jornada real de quem desenvolve e os gargalos que mais doem.
-status: rascunho
+status: publicado
 fonte_ids:
-  - accelerate
   - team_topologies
-  - dora
+  - dora_plataforma
+  - dora_metricas
 fontes:
-  - id: accelerate
-    tipo: livro
-    titulo: Accelerate, The Science of Lean Software and DevOps
-    link: https://itrevolution.com/product/accelerate/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-  - id: team_topologies
-    tipo: livro
-    titulo: Team Topologies
-    link: https://teamtopologies.com/book
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-  - id: dora
+  - id: dora_plataforma
     tipo: artigo
-    titulo: DORA, Research and Assessment
-    link: https://dora.dev/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-dataVerificacao: 2026-12-02
+    titulo: "Capabilities: Platform engineering (DORA)"
+    link: https://dora.dev/capabilities/platform-engineering/
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+  - id: dora_metricas
+    tipo: artigo
+    titulo: "DORA's software delivery performance metrics"
+    link: https://dora.dev/guides/dora-metrics/
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+dataVerificacao: 2027-01-02
 tags:
   - fundamentos
   - plataforma
   - entrega
 ---
 # Plataforma e experiência de desenvolvimento
-Plataforma é o conjunto de produtos e serviços internos que permite a um time entregar software com autonomia: construir, testar, publicar, observar, proteger e operar. Experiência de desenvolvimento é o que a pessoa sente ao atravessar essa jornada.
+
+## A ideia
+Uma cozinha de restaurante já tem fogão, facas e ingredientes no lugar. Quem cozinha só cozinha. Plataforma é essa cozinha para **quem faz software**.
+
+```mermaid
+flowchart TD
+  T["Time precisa de um serviço novo"]:::base --> S{"Existe um caminho pronto?"}:::foco
+  S -- "não" --> F["Cinco pedidos, cinco filas"]:::ruim
+  S -- "sim" --> P["Cria sozinho, em horas, já seguro"]:::bom
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
+```
+
+O caminho pronto precisa ser **o mais fácil**, e não o obrigatório. Experiência de desenvolvimento é o que a pessoa sente nesse percurso.
 
 ## Plataforma como produto
 - Usuário: o time que entrega software, não a área de infraestrutura.
@@ -69,8 +79,9 @@ Plataforma é o conjunto de produtos e serviços internos que permite a um time 
 ## Métricas de entrega
 - Tempo de mudança: do commit à produção.
 - Frequência de entrega: quantas vezes o time publica.
-- Taxa de falha: quantas mudanças causam incidente.
-- Tempo de recuperação: quanto tempo para restaurar o serviço.
+- Taxa de falha: quantas entregas exigem correção imediata.
+- Tempo de recuperação: quanto tempo para se recuperar de uma entrega que falhou.
+- Taxa de retrabalho: quantas entregas não planejadas vieram de um incidente.
 - Custo por serviço e por time, com visibilidade para quem decide.
 - Meça tendência e gargalo, não vaidade; compare o time com ele mesmo.
 
@@ -95,5 +106,15 @@ Plataforma é o conjunto de produtos e serviços internos que permite a um time 
 3. Transforme a solução em caminho padrão, com documentação e suporte.
 4. Meça adoção e resultado, e revise com quem usa.
 5. Expanda por demanda, não por catálogo de desejos.
+
+## Para quem já tem experiência
+- Comece pela menor plataforma que serve: um caminho, para o trabalho mais comum.
+- A pesquisa da DORA registra que plataforma mal cuidada pode **reduzir** a velocidade e a estabilidade. Meça antes e depois.
+- Independência é o teste: quantas vezes o time precisou chamar alguém para concluir?
+- Deixe uma saída para o caso diferente, com dono e custo claros.
+- Converse com quem **não** usa a plataforma. Eles sabem o que falta.
+
+## Próximo passo
+Ainda sem entrega automática? Comece pelo guia [[configurar_ci_cd|Configurar CI/CD]].
 
 Relacionado: [[monolito_modular|Monolito modular]], [[microservices|Microsserviços]], [[api_gateway|API gateway]], [[service_mesh|Service mesh]] e [[strangler_fig|Strangler fig]].

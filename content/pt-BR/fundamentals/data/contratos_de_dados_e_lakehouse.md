@@ -11,31 +11,47 @@ quando_usar:
 quando_evitar:
   - Análise descartável de uma fonte única
   - Contrato sem dono e sem validação automática
-status: rascunho
+status: publicado
 fonte_ids:
-  - datacontract
   - lakehouse_paper
+  - odcs_contrato
 fontes:
-  - id: datacontract
-    tipo: artigo
-    titulo: Data Contract Specification
-    link: https://datacontract.com/
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
   - id: lakehouse_paper
     tipo: artigo
     titulo: Lakehouse, A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics
     link: https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-dataVerificacao: 2026-12-02
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+  - id: odcs_contrato
+    tipo: artigo
+    titulo: "Open Data Contract Standard"
+    link: https://bitol-io.github.io/open-data-contract-standard/latest/
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+dataVerificacao: 2027-01-02
 tags:
   - fundamentos
   - dados
   - governanca
 ---
 # Contratos de dados e lakehouse
-Contrato de dados é o acordo entre quem produz e quem consome. Lakehouse é a plataforma que guarda dado bruto e tratado com transação, metadados e histórico, sem separar o mundo analítico do operacional por cópia frágil.
+
+## A ideia
+O **contrato** é o rótulo do pote: o que tem dentro, quem fez e até quando vale. O **lakehouse** é a despensa: guarda tudo num lugar só, com ordem e com o histórico do que mudou.
+
+```mermaid
+flowchart TD
+  P["Time de pedidos muda uma coluna"]:::base --> C{"O contrato permite?"}:::foco
+  C -- "não" --> B["O pipeline barra e avisa"]:::bom
+  C -- "sim" --> T["Tabela em nova versão, com histórico"]:::base
+  T --> U["Relatórios continuam certos"]:::bom
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+```
+
+Sem contrato, quem usa descobre a mudança pelo relatório quebrado. Lakehouse junta o depósito barato de arquivos com as garantias de um banco analítico.
 
 ## Contrato
 - Schema: nomes, tipos, campos obrigatórios e chave.
@@ -46,9 +62,9 @@ Contrato de dados é o acordo entre quem produz e quem consome. Lakehouse é a p
 - Validação: teste executável no pipeline, não documento parado.
 
 ## Lakehouse
-- Tabela com transação e metadados permite leitura consistente e time travel.
+- Tabela com transação e metadados permite leitura consistente e consulta ao passado.
 - Camadas separam dado bruto, tratado e consumo; cada uma tem dono e contrato.
-- Formato aberto reduz lock-in, mas exige governança de arquivo e compactação.
+- Formato aberto reduz a dependência de um fornecedor, mas exige governança de arquivo e compactação.
 - Batch e streaming compartilham a mesma tabela quando o formato suporta.
 - Catálogo e linhagem tornam a origem e o impacto visíveis.
 
@@ -62,9 +78,19 @@ Contrato de dados é o acordo entre quem produz e quem consome. Lakehouse é a p
 ## Anti-padrões
 - Contrato sem dono e sem validação.
 - Schema alterado direto no produtor sem aviso.
-- Data swamp sem catálogo e sem camada.
+- Depósito sem catálogo e sem camada.
 - Pipeline que copia tabela inteira sem necessidade.
 - Painel que lê camada bruta e cria métrica própria.
 - Retenção infinita por falta de política.
+
+## Para quem já tem experiência
+- O contrato vale quando o pipeline o verifica. Documento parado é opinião.
+- Comece pelo consumidor: que três promessas ele precisa? O resto é detalhe que ninguém confere.
+- Contrato não exige lakehouse, e lakehouse não traz contrato. Dá para adotar um sem o outro.
+- Muitos arquivos pequenos deixam a consulta lenta. Agende a compactação e a limpeza de versões antigas.
+- Apagar dado pessoal inclui as versões guardadas no histórico.
+
+## Próximo passo
+Quer saber quando o dado chega errado? Veja [[observabilidade_de_dados|Observabilidade de dados]].
 
 Relacionado: [[observabilidade_de_dados|Observabilidade de dados]], [[modelagem_dimensional|Modelagem dimensional]], [[change_data_capture|Change data capture]], [[transactional_outbox|Transactional outbox]], [[event_carried_state_transfer|Event-carried state transfer]] e [[consistencia_e_consenso|Consistência e consenso]].

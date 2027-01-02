@@ -3,7 +3,7 @@ id: consistencia_e_consenso
 tipo: abordagem
 nome: Consistência e consenso
 descricao: O que um sistema distribuído pode garantir quando a rede falha, os relógios divergem e várias réplicas precisam concordar.
-exemplo: Uma compra Gravada em uma réplica pode ainda não aparecer em outra; sem um modelo de consistência explícito, cada tela mostra uma verdade diferente.
+exemplo: Uma compra gravada em uma réplica pode ainda não aparecer em outra; sem um modelo de consistência explícito, cada tela mostra uma verdade diferente.
 quando_usar:
   - Ao replicar dado, dividir carga ou coordenar escrita entre serviços.
   - Ao decidir entre consistência forte e disponibilidade durante uma partição.
@@ -11,32 +11,56 @@ quando_usar:
 quando_evitar:
   - Como justificativa para complexidade distribuída quando um banco único resolve.
   - Para prometer consistência forte sem medir o custo de coordenação e latência.
-status: rascunho
+status: publicado
 fonte_ids:
-  - ddia
-  - cap
-  - lamport
+  - jepsen_modelos
+  - wiki_pacelc
+  - lamport_relogios
 fontes:
-  - id: cap
+  - id: jepsen_modelos
     tipo: artigo
-    titulo: Towards Robust Distributed Systems
-    link: https://doi.org/10.1145/343477.343502
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-  - id: lamport
+    titulo: "Consistency Models (Jepsen)"
+    link: https://jepsen.io/consistency/models
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+  - id: wiki_pacelc
     tipo: artigo
-    titulo: Time, Clocks, and the Ordering of Events in a Distributed System
-    link: https://doi.org/10.1145/359545.359563
-    status_revisao: pendente
-    proxima_revisao: 2027-12-02
-dataVerificacao: 2026-12-02
+    titulo: "PACELC design principle (Wikipedia)"
+    link: https://en.wikipedia.org/wiki/PACELC_design_principle
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+  - id: lamport_relogios
+    tipo: artigo
+    titulo: "Time, Clocks, and the Ordering of Events in a Distributed System"
+    link: https://lamport.azurewebsites.net/pubs/time-clocks.pdf
+    status_revisao: revisada
+    proxima_revisao: 2028-01-02
+dataVerificacao: 2027-01-02
 tags:
   - fundamentos
   - distribuidos
   - dados
 ---
 # Consistência e consenso
-Em um sistema distribuído, falha parcial é normal: uma máquina responde, outra não, e a rede pode atrasar, duplicar ou perder mensagem. Consistência descreve o que o cliente observa; consenso descreve como réplicas chegam a um acordo apesar disso.
+
+## A ideia
+Três amigos anotam o mesmo placar em cadernos diferentes. Se um fica sem sinal, o caderno dele atrasa. **Consistência** é o que você pode esperar ao ler qualquer caderno. **Consenso** é como eles combinam um placar só.
+
+```mermaid
+flowchart TD
+  E["Ana grava: saldo 50"]:::base --> A["Cópia A: 50"]:::bom
+  A -. "a rede caiu" .-> B["Cópia B: ainda 80"]:::ruim
+  B --> Q{"Caio pergunta à cópia B"}:::foco
+  Q -- "prefiro não errar" --> N["Recusa até a rede voltar"]:::base
+  Q -- "prefiro responder" --> V["Responde 80, que é antigo"]:::base
+  linkStyle default stroke:#8a94a6,stroke-width:2px
+  classDef base fill:#e8eefc,stroke:#3b5bdb,color:#1f1f1f
+  classDef foco fill:#fff4d6,stroke:#b7791f,color:#1f1f1f
+  classDef bom fill:#e6f4ea,stroke:#1e7f45,color:#1f1f1f
+  classDef ruim fill:#fde8e8,stroke:#b42318,color:#1f1f1f
+```
+
+Não existe resposta certa para tudo. Para saldo, recusar pode ser melhor. Para curtidas, um número antigo serve.
 
 ## Modelos de falha
 - Parada: o nó para de responder.
@@ -86,5 +110,15 @@ Em um sistema distribuído, falha parcial é normal: uma máquina responde, outr
 2. Escolha o custo aceitável de coordenação: latência, disponibilidade ou complexidade.
 3. Torne repetição segura antes de prometer entrega.
 4. Teste partição, atraso, duplicação e recuperação, não só o caminho feliz.
+
+## Para quem já tem experiência
+- Escreva a garantia por operação, na definição da API. "Eventual" sem prazo não é garantia.
+- Ler o que você mesmo acabou de gravar resolve a maior parte das reclamações, e custa bem menos do que consistência forte em tudo.
+- Não escreva o seu algoritmo de consenso. Use um sistema que já o implementa e entenda o que ele faz quando perde a maioria.
+- Teste com falha de rede de verdade. Os defeitos moram na volta, e não na queda.
+- Relógio sincronizado ajuda a depurar, mas não decide quem veio antes.
+
+## Próximo passo
+Ainda cabe em um banco só? Fique nele, e leia [[modelagem_indices_e_transacoes|Modelagem, índices e transações]].
 
 Relacionado: [[fundamentos_de_redes|Fundamentos de redes]], [[modelagem_indices_e_transacoes|Modelagem, índices e transações]] e [[leader_election|Leader election]].
